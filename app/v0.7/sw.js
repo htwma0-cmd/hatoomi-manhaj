@@ -1,4 +1,4 @@
-const SHELL_VER = 'hatoomi-shell-v0.7-1';
+const SHELL_VER = 'hatoomi-shell-v0.7-2';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 const PAGES = 'hatoomi-pages-v1';
 const API = 'hatoomi-api-v1';
@@ -25,7 +25,7 @@ function isPageImg(url) {
   return false;
 }
 function isApi(url) {
-  return url.origin === self.location.origin && /^\/api\/(quran\/(page|words|tafsir|chapters|timings|surah)|manhaj|version)/.test(url.pathname);
+  return url.origin === self.location.origin && /^\/api\/(quran\/(page|words|tafsir|chapters|timings|surah)|manhaj|pubmed\/(search|abstract)|version)/.test(url.pathname);
 }
 function isAudio(url) {
   return url.pathname.indexOf('/api/quran/audio/') === 0 || url.hostname === 'download.quranicaudio.com' || /\.mp3($|\?)/.test(url.pathname);
