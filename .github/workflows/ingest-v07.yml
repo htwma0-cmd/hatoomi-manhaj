@@ -1,0 +1,27 @@
+name: ingest-v07
+on:
+  push:
+    paths:
+      - '.github/workflows/ingest-v07.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download bundle
+        run: curl -fsSL "[[file-download-link-TXLP]]" -o /tmp/bundle.tar.gz
+      - name: Extract into app/v0.7
+        run: |
+          mkdir -p app/v0.7
+          tar -xzf /tmp/bundle.tar.gz -C app/v0.7
+          ls -la app/v0.7
+      - name: Commit
+        run: |
+          git config user.name "hatoomi-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/v0.7
+          git commit -m "Add hatoomi v0.7 app files (German section)" || echo "no changes"
+          git push
