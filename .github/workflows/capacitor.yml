@@ -4,17 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       version_name:
-        description: "App version name (e.g. 0.9.24)"
+        description: "App version name (e.g. 0.9.25)"
         required: true
-        default: "0.9.24"
+        default: "0.9.25"
       version_code:
         description: "App version code (integer, increase each build)"
         required: true
-        default: "924"
+        default: "925"
       release_tag:
         description: "GitHub release tag for the APK"
         required: true
-        default: "v0.9-24-capacitor-apk"
+        default: "v0.9-25-capacitor-apk"
 
 permissions:
   contents: write
@@ -74,6 +74,9 @@ jobs:
           python3 capacitor/tools/patch_android.py capacitor/android "$ICON" "${{ inputs.version_name }}" "${{ inputs.version_code }}"
           mkdir -p capacitor/android/app/src/main/java/app/htwma0/hatoomi
           cp capacitor/native/MainActivity.java capacitor/android/app/src/main/java/app/htwma0/hatoomi/MainActivity.java
+          mkdir -p capacitor/android/app/src/main/assets
+          cp capacitor/native/hatnative_bridge.js capacitor/android/app/src/main/assets/hatnative_bridge.js
+          grep -n "androidx.biometric" capacitor/android/app/build.gradle
           grep -n "versionName\|versionCode" capacitor/android/app/build.gradle | head -5
 
       - name: Prepare keystore
@@ -127,6 +130,7 @@ jobs:
           echo "$BADGING" | grep -q "versionName='${{ inputs.version_name }}'" || { echo "versionName mismatch"; exit 1; }
           echo "$BADGING" | grep -q "RECORD_AUDIO" || { echo "RECORD_AUDIO permission missing"; exit 1; }
           echo "$BADGING" | grep -q "INTERNET" || { echo "INTERNET permission missing"; exit 1; }
+          unzip -l "$APK" | grep -q "assets/hatnative_bridge.js" || { echo "hatnative_bridge.js asset missing"; exit 1; }
           echo "APK checks passed"
 
       - name: Publish release
@@ -142,6 +146,8 @@ jobs:
           cp "$APK" "dist/hatoomi-${VERSION_NAME}.apk"
           cp "$APK" dist/hatoomi.apk
           NOTES="تطبيق حتومي ${VERSION_NAME} (Capacitor WebView) يفتح https://hatoomi.htwma0.workers.dev بملء الشاشة بلا شريط متصفح.
+          - بصمة أصلية (androidx.biometric BiometricPrompt) بدل WebAuthn — التفعيل والدخول بالبصمة.
+          - تسميع وأوامر صوتية عبر SpeechRecognizer الأصلي (window.HatNative + جسر JS) بدل Web Speech.
           - versionCode: ${VERSION_CODE}
           - package: app.htwma0.hatoomi
           - SHA-256: ${SHA256_FINGERPRINT}"
