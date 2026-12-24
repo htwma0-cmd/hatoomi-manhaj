@@ -4,17 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       version_name:
-        description: "App version name (e.g. 0.9.23)"
+        description: "App version name (e.g. 0.9.26)"
         required: true
-        default: "0.9.23"
+        default: "0.9.26"
       version_code:
         description: "App version code (integer, increase each build)"
         required: true
-        default: "923"
+        default: "926"
       release_tag:
         description: "GitHub release tag for the APK"
         required: true
-        default: "v0.9-23-apk"
+        default: "v0.9-26-apk"
 
 permissions:
   contents: write
@@ -142,6 +142,15 @@ jobs:
             exit 1
           fi
           echo "signature ok: $SIGNED_SHA"
+          python3 - <<'PY'
+          import sys, zipfile
+          z = zipfile.ZipFile("twa/app-release-signed.apk")
+          arsc = z.read("resources.arsc")
+          ok = (b"webview" in arsc) or ("webview".encode("utf-16-le") in arsc)
+          print("fallbackType webview in resources.arsc:", ok)
+          if not ok:
+              sys.exit("APK fallback strategy is not webview")
+          PY
 
       - name: Collect outputs
         env:
@@ -201,6 +210,7 @@ jobs:
           - SHA-256 للشهادة: ${SHA256_FINGERPRINT}
           - assetlinks.json مرفق لإثبات ملكية الدومين
           - التوقيع: keystore ثابت محفوظ في artifact باسم hatoomi-keystore (لا يُفقد، يُستخدم لكل تحديث)
+          - احتياط: لو فشل تحقق TWA على الجهاز يفتح داخل WebView (بلا شريط متصفح) — البصمة والتسميع الصوتي يحتاجان Chrome: ثبّت PWA من كروم «إضافة إلى الشاشة الرئيسية»
           EOF
           )"
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
