@@ -1,13 +1,21 @@
 package app.htwma0.hatoomi;
 
+import android.Manifest;
 import android.app.DownloadManager;
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
 import android.util.Base64;
 import android.webkit.CookieManager;
 import android.webkit.DownloadListener;
@@ -17,13 +25,40 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+
 import com.getcapacitor.BridgeActivity;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 
 public class MainActivity extends BridgeActivity {
+
+    private static final int REQ_AUDIO = 7401;
+
+    /* ---- حالة التعرّف الصوتي الأصلي ---- */
+    private SpeechRecognizer sr = null;
+    private String srCb = null;
+    private String pendingSpeechCb = null;
+    private String pendingSpeechLang = "ar-SA";
+    private final Handler mainH = new Handler(Looper.getMainLooper());
+
+    /* ---- جسر JS يُحقن في الصفحة (احتياطي للنسخ المخزّنة/القديمة) ---- */
+    private String bridgeJs = null;
+    private int injectTries = 0;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -47,6 +82,7 @@ public class MainActivity extends BridgeActivity {
         } catch (Exception ignored) {}
 
         web.addJavascriptInterface(new NativeSaver(), "HatNativeSaver");
+        web.addJavascriptInterface(new HatNative(), "HatNative");
         web.setDownloadListener(new DownloadListener() {
             @Override
             public void onDownloadStart(String url, String userAgent, String contentDisposition, String mimetype, long contentLength) {
@@ -68,6 +104,49 @@ public class MainActivity extends BridgeActivity {
                 }
             }
         });
+
+        scheduleBridgeInject();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        scheduleBridgeInject();
+    }
+
+    private void scheduleBridgeInject() {
+        injectTries = 0;
+        mainH.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                WebView w = (bridge != null) ? bridge.getWebView() : null;
+                if (w == null) return;
+                if (injectTries++ < 12) mainH.postDelayed(this, 700);
+                injectBridge(w);
+            }
+        }, 600);
+    }
+
+    private void injectBridge(WebView w) {
+        try {
+            if (bridgeJs == null) bridgeJs = loadAsset("hatnative_bridge.js");
+            if (bridgeJs == null || bridgeJs.length() == 0) return;
+            w.evaluateJavascript(bridgeJs, null);
+        } catch (Exception ignored) {}
+    }
+
+    private String loadAsset(String name) {
+        try {
+            InputStream is = getAssets().open(name);
+            BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = br.readLine()) != null) sb.append(line).append('\n');
+            br.close();
+            return sb.toString();
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     @Override
@@ -84,6 +163,321 @@ public class MainActivity extends BridgeActivity {
         try { Toast.makeText(this, msg, Toast.LENGTH_LONG).show(); } catch (Exception ignored) {}
     }
 
+    /* ================= إرسال رسائل إلى JS ================= */
+    private void emitJson(JSONObject o) {
+        final WebView w = (bridge != null) ? bridge.getWebView() : null;
+        if (w == null || o == null) return;
+        String s = o.toString().replace("\u2028", "\\u2028").replace("\u2029", "\\u2029");
+        final String js = "window.HatNativeCallback&&window.HatNativeCallback(" + s + ");";
+        w.post(new Runnable() {
+            @Override public void run() {
+                try { w.evaluateJavascript(js, null); } catch (Exception ignored) {}
+            }
+        });
+    }
+
+    private void emitBiometric(String cb, boolean ok, String reason, int code) {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("type", "biometric");
+            o.put("cb", cb == null ? "" : cb);
+            o.put("ok", ok);
+            o.put("reason", reason == null ? "" : reason);
+            o.put("code", code);
+            emitJson(o);
+        } catch (Exception ignored) {}
+    }
+
+    private void emitSpeech(String cb, String event, String text, String error, ArrayList<String> alternatives) {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("type", "speech");
+            o.put("cb", cb == null ? "" : cb);
+            o.put("event", event);
+            if (text != null) o.put("text", text);
+            if (error != null) o.put("error", error);
+            if (alternatives != null) {
+                JSONArray a = new JSONArray();
+                for (String x : alternatives) { if (x != null) a.put(x); }
+                o.put("alternatives", a);
+            }
+            emitJson(o);
+        } catch (Exception ignored) {}
+    }
+
+    /* ================= واجهة JS: window.HatNative ================= */
+    public class HatNative {
+
+        @JavascriptInterface
+        public boolean isNative() { return true; }
+
+        @JavascriptInterface
+        public String platform() { return "android"; }
+
+        @JavascriptInterface
+        public String appVersion() {
+            try {
+                return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            } catch (Exception e) { return ""; }
+        }
+
+        @JavascriptInterface
+        public boolean biometricAvailable() {
+            return biometricStatus() == BiometricManager.BIOMETRIC_SUCCESS;
+        }
+
+        @JavascriptInterface
+        public int biometricStatus() {
+            try {
+                int allowed = BiometricManager.Authenticators.BIOMETRIC_STRONG
+                        | BiometricManager.Authenticators.BIOMETRIC_WEAK;
+                return BiometricManager.from(MainActivity.this).canAuthenticate(allowed);
+            } catch (Exception e) {
+                return BiometricManager.BIOMETRIC_ERROR_UNSUPPORTED;
+            }
+        }
+
+        @JavascriptInterface
+        public void biometricPrompt(final String cb, final String title, final String subtitle, final String cancel) {
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    showBiometricPrompt(cb, title, subtitle, cancel);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean speechAvailable() {
+            try { return SpeechRecognizer.isRecognitionAvailable(MainActivity.this); }
+            catch (Exception e) { return false; }
+        }
+
+        @JavascriptInterface
+        public void speechStart(final String cb, final String lang) {
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    startNativeSpeech(cb, lang);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void speechStop() {
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    try { if (sr != null) sr.stopListening(); } catch (Exception ignored) {}
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void speechAbort() {
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    destroySpeech();
+                }
+            });
+        }
+    }
+
+    /* ================= البصمة ================= */
+    private void showBiometricPrompt(final String cb, String title, String subtitle, String cancel) {
+        try {
+            if (isFinishing() || isDestroyed()) {
+                emitBiometric(cb, false, "unavailable", -1);
+                return;
+            }
+            String t = (title != null && title.length() > 0) ? title : "حتومي";
+            String sub = (subtitle != null && subtitle.length() > 0) ? subtitle : "تأكيد البصمة";
+            String neg = (cancel != null && cancel.length() > 0) ? cancel : "إلغاء";
+
+            BiometricPrompt.AuthenticationCallback cbObj = new BiometricPrompt.AuthenticationCallback() {
+                @Override
+                public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                    emitBiometric(cb, true, "ok", 0);
+                }
+
+                @Override
+                public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                    emitBiometric(cb, false, bioReason(errorCode), errorCode);
+                }
+
+                @Override
+                public void onAuthenticationFailed() {
+                    // المحاولة فشلت لكن النافذة تظل مفتوحة — النظام يتولّى إعادة المحاولة
+                }
+            };
+
+            BiometricPrompt bp = new BiometricPrompt(
+                    MainActivity.this,
+                    ContextCompat.getMainExecutor(MainActivity.this),
+                    cbObj
+            );
+
+            BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
+                    .setTitle(t)
+                    .setSubtitle(sub)
+                    .setNegativeButtonText(neg)
+                    .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG
+                            | BiometricManager.Authenticators.BIOMETRIC_WEAK)
+                    .setConfirmationRequired(false)
+                    .build();
+            bp.authenticate(info);
+        } catch (Exception e) {
+            emitBiometric(cb, false, "error", -1);
+        }
+    }
+
+    private String bioReason(int code) {
+        if (code == BiometricPrompt.ERROR_NEGATIVE_BUTTON
+                || code == BiometricPrompt.ERROR_USER_CANCELED
+                || code == BiometricPrompt.ERROR_CANCELED) return "canceled";
+        if (code == 3) return "timeout"; // ERROR_TIMEOUT
+        if (code == BiometricPrompt.ERROR_LOCKOUT) return "lockout";
+        if (code == BiometricPrompt.ERROR_LOCKOUT_PERMANENT) return "lockout_permanent";
+        if (code == BiometricPrompt.ERROR_NO_BIOMETRICS) return "none_enrolled";
+        if (code == BiometricPrompt.ERROR_HW_NOT_PRESENT
+                || code == BiometricPrompt.ERROR_HW_UNAVAILABLE
+                || code == BiometricPrompt.ERROR_UNAVAILABLE) return "unavailable";
+        return "error";
+    }
+
+    /* ================= التعرّف الصوتي ================= */
+    private void destroySpeech() {
+        try {
+            if (sr != null) {
+                try { sr.cancel(); } catch (Exception ignored) {}
+                try { sr.destroy(); } catch (Exception ignored) {}
+            }
+        } catch (Exception ignored) {}
+        sr = null;
+        srCb = null;
+    }
+
+    private void startNativeSpeech(final String cb, String lang) {
+        destroySpeech();
+        final String useLang = (lang == null || lang.length() == 0) ? "ar-SA" : lang;
+
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+                != PackageManager.PERMISSION_GRANTED) {
+            pendingSpeechCb = cb;
+            pendingSpeechLang = useLang;
+            try {
+                ActivityCompat.requestPermissions(MainActivity.this,
+                        new String[]{Manifest.permission.RECORD_AUDIO}, REQ_AUDIO);
+            } catch (Exception e) {
+                pendingSpeechCb = null;
+                emitSpeech(cb, "error", null, "not-allowed", null);
+                emitSpeech(cb, "end", null, null, null);
+            }
+            return;
+        }
+
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            emitSpeech(cb, "error", null, "service-not-allowed", null);
+            emitSpeech(cb, "end", null, null, null);
+            return;
+        }
+
+        try {
+            sr = SpeechRecognizer.createSpeechRecognizer(this);
+            srCb = cb;
+            sr.setRecognitionListener(new RecognitionListener() {
+                @Override public void onReadyForSpeech(Bundle params) {
+                    emitSpeech(cb, "start", null, null, null);
+                }
+                @Override public void onBeginningOfSpeech() {}
+                @Override public void onRmsChanged(float rmsdB) {}
+                @Override public void onBufferReceived(byte[] buffer) {}
+                @Override public void onEndOfSpeech() {}
+                @Override public void onEvent(int eventType, Bundle params) {}
+
+                @Override public void onPartialResults(Bundle partialResults) {
+                    try {
+                        ArrayList<String> list = partialResults.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                        if (list != null && list.size() > 0 && list.get(0) != null && list.get(0).length() > 0) {
+                            emitSpeech(cb, "partial", list.get(0), null, list);
+                        }
+                    } catch (Exception ignored) {}
+                }
+
+                @Override public void onResults(Bundle results) {
+                    try {
+                        ArrayList<String> list = results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                        String best = (list != null && list.size() > 0 && list.get(0) != null) ? list.get(0) : "";
+                        emitSpeech(cb, "result", best, null, list);
+                    } catch (Exception ignored) {
+                        emitSpeech(cb, "result", "", null, null);
+                    }
+                    emitSpeech(cb, "end", null, null, null);
+                    if (cb.equals(srCb)) destroySpeech();
+                }
+
+                @Override public void onError(int error) {
+                    emitSpeech(cb, "error", null, speechErrName(error), null);
+                    emitSpeech(cb, "end", null, null, null);
+                    if (cb.equals(srCb)) destroySpeech();
+                }
+            });
+
+            Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, useLang);
+            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, useLang);
+            intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+            intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+            intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
+            intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1400L);
+            intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1400L);
+            intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 700L);
+            sr.startListening(intent);
+        } catch (Exception e) {
+            destroySpeech();
+            emitSpeech(cb, "error", null, "audio-capture", null);
+            emitSpeech(cb, "end", null, null, null);
+        }
+    }
+
+    private String speechErrName(int code) {
+        switch (code) {
+            case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS: return "not-allowed";
+            case SpeechRecognizer.ERROR_NETWORK_TIMEOUT:
+            case SpeechRecognizer.ERROR_NETWORK:
+            case SpeechRecognizer.ERROR_SERVER: return "network";
+            case SpeechRecognizer.ERROR_NO_MATCH:
+            case SpeechRecognizer.ERROR_SPEECH_TIMEOUT: return "no-speech";
+            case SpeechRecognizer.ERROR_AUDIO: return "audio-capture";
+            case SpeechRecognizer.ERROR_CLIENT: return "aborted";
+            case SpeechRecognizer.ERROR_RECOGNIZER_BUSY: return "busy";
+            case 11: return "network"; // ERROR_SERVER_DISCONNECTED
+            case 12: return "language-not-supported"; // ERROR_LANGUAGE_NOT_SUPPORTED
+            case 13: return "language-not-supported"; // ERROR_LANGUAGE_UNAVAILABLE
+            default: return "unknown";
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_AUDIO) {
+            final String cb = pendingSpeechCb;
+            final String lang = pendingSpeechLang;
+            pendingSpeechCb = null;
+            if (cb != null) {
+                boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+                if (granted) {
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() { startNativeSpeech(cb, lang); }
+                    });
+                } else {
+                    emitSpeech(cb, "error", null, "not-allowed", null);
+                    emitSpeech(cb, "end", null, null, null);
+                }
+            }
+        }
+    }
+
+    /* ================= حفظ الملفات (كما في ٠.٩.٢٤) ================= */
     private static String jsQuote(String v) {
         if (v == null) return "\"\"";
         return "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "\\r") + "\"";
