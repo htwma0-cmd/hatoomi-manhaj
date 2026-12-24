@@ -20,8 +20,8 @@
     "path": "./hatoomi-release.keystore",
     "alias": "hatoomi"
   },
-  "appVersion": "0.9.24",
-  "appVersionCode": 924,
+  "appVersion": "0.9.26",
+  "appVersionCode": 926,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://hatoomi.htwma0.workers.dev/manifest.webmanifest",
