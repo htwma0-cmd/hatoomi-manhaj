@@ -131,10 +131,23 @@ with open(manifest_path, "r", encoding="utf-8") as f:
 extra_perms = (
     '\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />'
     '\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />'
+    '\n    <uses-permission android:name="android.permission.VIBRATE" />'
     '\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />'
 )
 if "RECORD_AUDIO" not in man:
     man = man.replace("</manifest>", extra_perms + "\n</manifest>", 1)
+
+# الكشف عن خدمة التعرّف الصوتي في أندرويد 11+ (SpeechRecognizer الأصلي)
+if "android.permission.VIBRATE" not in man:
+    man = man.replace("</manifest>", '\n    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>', 1)
+
+if "android.speech.RecognitionService" not in man:
+    QUERIES = ('\n    <queries>\n'
+               '        <intent>\n'
+               '            <action android:name="android.speech.RecognitionService" />\n'
+               '        </intent>\n'
+               '    </queries>')
+    man = man.replace("<application", QUERIES + "\n\n    <application", 1)
 
 if "usesCleartextTraffic" not in man:
     man = man.replace(
@@ -187,6 +200,14 @@ android {
 """
 if "Hatoomi release signing patch" not in g:
     g += SIGNING
+
+# ---------- 7) androidx.biometric for native fingerprint prompt ----------
+if "androidx.biometric:biometric" not in g:
+    dep = '    implementation "androidx.biometric:biometric:1.1.0"\n'
+    if re.search(r"^dependencies\s*\{\s*$", g, flags=re.M):
+        g = re.sub(r"(^dependencies\s*\{\s*\n)", r"\1" + dep, g, count=1, flags=re.M)
+    else:
+        g += "\ndependencies {\n" + dep + "}\n"
 with open(gradle_path, "w", encoding="utf-8") as f:
     f.write(g)
 
