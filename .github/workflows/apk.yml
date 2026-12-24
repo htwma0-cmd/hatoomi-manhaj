@@ -51,8 +51,10 @@ jobs:
           TOOLS="$SDK/cmdline-tools/latest/bin"
           export PATH="$TOOLS:$PATH"
           yes | "$TOOLS/sdkmanager" --licenses > /dev/null 2>&1 || true
-          "$TOOLS/sdkmanager" --install "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0" "platform-tools" > /dev/null
-          ls "$SDK/platforms" "$SDK/build-tools"
+          "$TOOLS/sdkmanager" --install "platforms;android-36" "build-tools;36.0.0" "build-tools;36.1.0" "build-tools;35.0.0" "platform-tools" > /dev/null
+          mkdir -p "$SDK/bin"
+          ln -sf "$TOOLS/sdkmanager" "$SDK/bin/sdkmanager"
+          ls "$SDK/bin" "$SDK/platforms" "$SDK/build-tools"
 
       - name: Install Bubblewrap CLI
         run: npm install -g @bubblewrap/cli@1.28.1
