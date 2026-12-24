@@ -338,7 +338,7 @@ public class MainActivity extends BridgeActivity {
         if (code == BiometricPrompt.ERROR_NO_BIOMETRICS) return "none_enrolled";
         if (code == BiometricPrompt.ERROR_HW_NOT_PRESENT
                 || code == BiometricPrompt.ERROR_HW_UNAVAILABLE
-                || code == BiometricPrompt.ERROR_UNAVAILABLE) return "unavailable";
+                || code == 2) return "unavailable"; // ERROR_UNAVAILABLE (ثابت مخفي في biometric 1.1.0)
         return "error";
     }
 
