@@ -1,0 +1,162 @@
+name: Build Hatoomi APK (Capacitor WebView)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "App version name (e.g. 0.9.24)"
+        required: true
+        default: "0.9.24"
+      version_code:
+        description: "App version code (integer, increase each build)"
+        required: true
+        default: "924"
+      release_tag:
+        description: "GitHub release tag for the APK"
+        required: true
+        default: "v0.9-24-capacitor-apk"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hatoomi-capacitor
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK packages
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          TOOLS="$SDK/cmdline-tools/latest/bin"
+          export PATH="$TOOLS:$PATH"
+          yes | "$TOOLS/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$TOOLS/sdkmanager" --install "platforms;android-34" "build-tools;34.0.0" "platform-tools" > /dev/null
+          ls "$SDK/platforms" "$SDK/build-tools"
+
+      - name: Create Capacitor Android project
+        run: |
+          set -euo pipefail
+          cd capacitor
+          npm install --no-audit --no-fund
+          rm -rf android
+          npx cap add android
+          ls -la android
+          echo "--- embedded capacitor.config.json"
+          cat android/app/src/main/assets/capacitor.config.json
+
+      - name: Patch Android project (icons, splash, permissions)
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          ICON=/tmp/hatoomi-icon.png
+          curl -fsSL "https://hatoomi.htwma0.workers.dev/icons/icon-512.png" -o "$ICON"
+          python3 capacitor/tools/patch_android.py capacitor/android "$ICON" "${{ inputs.version_name }}" "${{ inputs.version_code }}"
+          mkdir -p capacitor/android/app/src/main/java/app/htwma0/hatoomi
+          cp capacitor/native/MainActivity.java capacitor/android/app/src/main/java/app/htwma0/hatoomi/MainActivity.java
+          grep -n "versionName\|versionCode" capacitor/android/app/build.gradle | head -5
+
+      - name: Prepare keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          K_PASS: ${{ secrets.KEY_PASSWORD }}
+          K_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          ALIAS="${K_ALIAS:-hatoomi}"
+          STORE_PASS="${KS_PASS:-HatoomiApk2026}"
+          KEY_PASS="${K_PASS:-$STORE_PASS}"
+          test -n "$KEYSTORE_B64" || { echo "KEYSTORE_BASE64 secret is missing"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > capacitor/android/app/hatoomi-release.keystore
+          {
+            echo "HATOOMI_STORE_PASS=$STORE_PASS"
+            echo "HATOOMI_KEY_PASS=$KEY_PASS"
+            echo "HATOOMI_KEY_ALIAS=$ALIAS"
+          } >> "$GITHUB_ENV"
+          FP="$(keytool -list -v -keystore capacitor/android/app/hatoomi-release.keystore -alias "$ALIAS" -storepass "$STORE_PASS" | grep -i 'SHA256:' | head -1 | sed 's/.*SHA256:[[:space:]]*//' | tr -d ' \r')"
+          test -n "$FP"
+          echo "SHA256_FINGERPRINT=$FP" >> "$GITHUB_ENV"
+          echo "keystore fingerprint: $FP"
+
+      - name: Build release APK
+        run: |
+          set -euo pipefail
+          cd capacitor/android
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Verify APK
+        run: |
+          set -euo pipefail
+          BT="$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -1)"
+          APK=capacitor/android/app/build/outputs/apk/release/app-release.apk
+          ls -la "$APK"
+          "$BT/aapt" dump badging "$APK" | head -30
+          "$BT/apksigner" verify --print-certs "$APK" | grep -i 'SHA-256'
+          SIGNED_SHA="$("$BT/apksigner" verify --print-certs "$APK" | grep -i 'SHA-256' | head -1 | sed 's/.*: //' | tr -d ' :\r' | tr '[:lower:]' '[:upper:]')"
+          EXPECTED_SHA="$(echo "$SHA256_FINGERPRINT" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          if [ "$SIGNED_SHA" != "$EXPECTED_SHA" ]; then
+            echo "signature fingerprint mismatch: signed=$SIGNED_SHA expected=$EXPECTED_SHA"
+            exit 1
+          fi
+          echo "signature ok: $SIGNED_SHA"
+          BADGING="$("$BT/aapt" dump badging "$APK")"
+          echo "$BADGING" | grep -q "package: name='app.htwma0.hatoomi'" || { echo "package mismatch"; exit 1; }
+          echo "$BADGING" | grep -q "versionCode='${{ inputs.version_code }}'" || { echo "versionCode mismatch"; exit 1; }
+          echo "$BADGING" | grep -q "versionName='${{ inputs.version_name }}'" || { echo "versionName mismatch"; exit 1; }
+          echo "$BADGING" | grep -q "RECORD_AUDIO" || { echo "RECORD_AUDIO permission missing"; exit 1; }
+          echo "$BADGING" | grep -q "INTERNET" || { echo "INTERNET permission missing"; exit 1; }
+          echo "APK checks passed"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          APK=capacitor/android/app/build/outputs/apk/release/app-release.apk
+          cp "$APK" "dist/hatoomi-${VERSION_NAME}.apk"
+          cp "$APK" dist/hatoomi.apk
+          NOTES="تطبيق حتومي ${VERSION_NAME} (Capacitor WebView) يفتح https://hatoomi.htwma0.workers.dev بملء الشاشة بلا شريط متصفح.
+          - versionCode: ${VERSION_CODE}
+          - package: app.htwma0.hatoomi
+          - SHA-256: ${SHA256_FINGERPRINT}"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/hatoomi-${VERSION_NAME}.apk" dist/hatoomi.apk --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" "dist/hatoomi-${VERSION_NAME}.apk" dist/hatoomi.apk --repo "$GITHUB_REPOSITORY" --title "حتومي APK ${VERSION_NAME} (Capacitor)" --notes "$NOTES"
+          fi
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hatoomi-capacitor-apk-${{ inputs.version_name }}
+          path: |
+            dist/hatoomi-${{ inputs.version_name }}.apk
+            dist/hatoomi.apk
+          if-no-files-found: error
