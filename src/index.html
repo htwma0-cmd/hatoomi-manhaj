@@ -2723,7 +2723,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
    store: المصدر الوحيد لكل مفاتيح localStorage (بادئة واحدة hatoomi.) + ترحيل من المفاتيح القديمة.
    DATA : المصدر الوحيد لكل مسارات /api وروابط بيانات المصحف/المنهج/الألمانية/البحث العلمي.
    ============================================================ */
-const APP_VERSION = 'v0.9-34';
+const APP_VERSION = 'v0.9-35';
 const store = {
 PREFIX: 'hatoomi.',
 MIGRATIONS: { 'hat_mk3d': 'mk3d' },
@@ -3074,7 +3074,7 @@ h += '<div class="list-item"><input aria-label="تمّت المهمة" type="che
 });
 h += '<div class="rec-row"><input aria-label="مهمة جديدة" type="text" id="newtask" placeholder="مهمة جديدة…" onkeydown="if(event.key===\'Enter\')H.addTask()"><button class="btn primary" onclick="H.addTask()">أضف</button></div>';
 h += '</div>';
-h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ٠.٩-٣٤ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
+h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ٠.٩-٣٥ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
 h += '</div>';
 return h;
 }
@@ -6560,7 +6560,7 @@ h += '<div class="panel">' +
 '<div class="list-item"><div class="grow">الصفحات المحفوظة للأوفلاين<span class="muted" style="display:block">'+toArabicNum(state.offline.length)+' صفحة محفوظة على الجهاز</span></div><button class="btn sm ghost" onclick="H.clearOffline()">حذف</button></div>' +
 '<div class="list-item"><div class="grow">تنزيل صفحات<span class="muted" style="display:block">'+(state.dl.busy && !state.dl.all ? ('جاري التنزيل '+toArabicNum(state.dl.done)+'/'+toArabicNum(state.dl.total)) : ('نزّل ١٠ صفحات من صفحة '+toArabicNum(state.page)))+'</span></div><button class="btn sm" onclick="H.downloadRange(10)">تنزيل</button></div>' +
 '</div>';
-h += '<div class="muted" style="text-align:center;margin-top:22px;font-size:13px">حتومي · نسخة ٠.٩-٣٤ — القرآن والمنهج والألمانية والبحث العلمي<br>الخط: مصحف المدينة (KFGQPC) · التلاوة: ٢٠ قارئًا · التفسير: ٢٩ تفسيرًا/ترجمة (٩ كتب + ٢٠ من Quran.com)</div>';
+h += '<div class="muted" style="text-align:center;margin-top:22px;font-size:13px">حتومي · نسخة ٠.٩-٣٥ — القرآن والمنهج والألمانية والبحث العلمي<br>الخط: مصحف المدينة (KFGQPC) · التلاوة: ٢٠ قارئًا · التفسير: ٢٩ تفسيرًا/ترجمة (٩ كتب + ٢٠ من Quran.com)</div>';
 h += '</div>';
 return h;
 }
@@ -6758,7 +6758,7 @@ h += '</div>';
 }
 h += '</div>';
 });
-h += '<div class="muted" style="text-align:center;margin-top:18px;font-size:13px">حتومي · نسخة ٠.٩-٣٤ — الألمانية (Netzwerk neu A1/A2)</div>';
+h += '<div class="muted" style="text-align:center;margin-top:18px;font-size:13px">حتومي · نسخة ٠.٩-٣٥ — الألمانية (Netzwerk neu A1/A2)</div>';
 return h;
 }
 function deLessonHtml(L){
@@ -11300,7 +11300,7 @@ h += '<div class="list-item"><input aria-label="تمّت المهمة" type="che
 });
 h += '<div class="rec-row"><input aria-label="مهمة جديدة" type="text" id="newtask" placeholder="مهمة جديدة…" onkeydown="if(event.key===\'Enter\')H.addTask()"><button class="btn primary" onclick="H.addTask()">أضف</button></div>';
 h += '</div>';
-h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٤ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
+h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٥ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
 h += '</div>';
 return h;
 };
@@ -11318,7 +11318,7 @@ h += tile(icon('chart'), 'تقدّمي', 'وردك من القرآن والصف�
 SECTIONS.forEach(function(s){ h += tile(v9Icon(s.ico), uiEsc(s.title), uiEsc(s.sub), 'H.go(\'' + s.id + '\')'); });
 h += tile(icon('settings'), 'الإعدادات', 'المظهر · القراءة · الصوت · الإشعارات · الخصوصية · البيانات والقواعد', 'H.go(\'settings\')');
 h += '</div>';
-h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٤</div></div>';
+h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٥</div></div>';
 return h;
 };
 /* ============================================================
@@ -11333,7 +11333,7 @@ const V9SET = [
 ['data', 'database', 'الذاكرة والبيانات', 'ما يحفظه التطبيق · نسخة احتياطية · مسح', function(){ return ''; }],
 ['storage', 'download', 'التخزين والأوفلاين', 'تنزيل البيانات · الصفحات المحفوظة · الحجم', function(){ const n = (typeof H.dlSaved === 'function') ? H.dlSaved() : 0; return toArabicNum(n) + ' صفحة محفوظة'; }],
 ['rules', 'sliders', 'القواعد', 'قواعد تشغيل التطبيق وتفضيلاتك الثابتة', function(){ return ''; }],
-['about', 'info', 'عن التطبيق', 'الإصدار · المصادر · التحديثات', function(){ return '٠.٩-٣٤'; }]
+['about', 'info', 'عن التطبيق', 'الإصدار · المصادر · التحديثات', function(){ return '٠.٩-٣٥'; }]
 ];
 function v9SetRow(title, sub, control){
 if(control && control.indexOf('aria-label') < 0 && control.indexOf('type="checkbox"') >= 0) control = control.replace('<input ', '<input aria-label="' + esc(title) + '" ');
@@ -11489,14 +11489,14 @@ h += '<div class="set-group">' +
 }
 if(sec === 'about'){
 h += '<div class="set-group">' +
-'<div class="set-kv"><span>الإصدار</span><b>حتومي ٠.٩-٣٤</b></div>' +
+'<div class="set-kv"><span>الإصدار</span><b>حتومي ٠.٩-٣٥</b></div>' +
 '<div class="set-kv"><span>المحتوى</span><span>القرآن · المنهج (تحفة والجزرية والشاطبية وأصول حفص) · الألمانية · البحث العلمي · التصميم · العروض · التغذية</span></div>' +
 '<div class="set-kv"><span>الخطوط</span><span>مصحف المدينة KFGQPC · Amiri · IBM Plex Sans Arabic · Reem Kufi</span></div>' +
 '<div class="set-kv"><span>التلاوة</span><span>٢٠ قارئًا · التفسير: ٢٩ تفسيرًا/ترجمة (٩ كتب + ٢٠ من Quran.com)</span></div>' +
 '</div>';
 h += '<div class="set-group">' +
 '<div class="set-row"><div class="grow"><b>التحقق من التحديث</b><span>يسأل الخادم عن أحدث نسخة منشورة</span></div><button class="btn sm" onclick="H.uiCheckUpdate()">تحقق</button></div>' +
-'<div class="set-row"><div class="grow"><b>ما الجديد في ٠.٩-٣٤</b><span>٣٤ أضاف ثلاث شاشات كاملة داخل التطبيق (إطار بملء الشاشة مع زر رجوع): «البطاقات» (محرّك بطاقات المراجعة — cards-engine.html)، و«مهامي اليومية» (المهام والتقويم — daily-tasks.html) من الرئيسية، و«تدقيق التجويد» (مدقّق أحكام التجويد — tajweed-audit.html) من باب التجويد والمتون. أُضيفت الثلاثة إلى إصدار النشر (٢٤ أصلاً) وإلى كاش الـservice worker، ومسارات /cards-engine.html و/daily-tasks.html و/tajweed-audit.html في العامل (v60).</span></div></div>' +
+'<div class="set-row"><div class="grow"><b>ما الجديد في ٠.٩-٣٥</b><span>٣٥ أضاف تدقيق التسميع داخل شاشة التسميع: بعد ما تسمّع تظهر دقة الكلمات والحروف (٪) مع قائمة الكلمات الناقصة والزائدة والخطأ وسببها، وفق وحدة tashmi-verify.js (ES module يخدمه العامل على /tashmi-verify.js ويخزّنه الـservice worker). أحكام التجويد (المد والغنة والإدغام) تظهر «لا يمكن الحكم» لأن النص لا يقيس الصوت.</span></div></div>' +
 '</div>';
 h += '<div class="set-note">تطبيق حتومي بيئة شخصية للقرآن والتعلّم والمهام اليومية. كل بياناتك على جهازك، والنسخة الاحتياطية بيدك.</div>';
 }
@@ -11517,7 +11517,7 @@ const val = s[4] ? s[4]() : '';
 h += '<button class="v9-set-item" onclick="H.uiSet(\'' + s[0] + '\')"><span class="ico">' + v9Icon(s[1]) + '</span><div class="txt"><b>' + s[2] + '</b><span>' + s[3] + '</span></div>' + (val ? '<span class="val">' + uiEsc(val) + '</span>' : '') + '<span class="chev">‹</span></button>';
 });
 h += '</div>';
-h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٤</div></div>';
+h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٥</div></div>';
 return h;
 };
 H.uiSet = function(id){ state.uiSec = id; render(); window.scrollTo(0, 0); };
@@ -13510,7 +13510,7 @@ window.HatAyahPress = { duration: 480, isSuppressed: function(){ return Date.now
 function tshModeSegHtml(){ return ''; }
 function twDefaults(){
 return { wIdx: 0, wSt: [], wErr: [], wHear: '', wInterim: '', wPlaying: false, wErrAt: -1, wDone: false,
-wTimer: null, wAudio: null, wWait: null, wSeg: null, wFinal: '', wPage: null, wPos: null, _errStopped: false };
+wTimer: null, wAudio: null, wWait: null, wSeg: null, wFinal: '', wPage: null, wPos: null, _errStopped: false, wHeardIdx: {} };
 }
 function twS(){
 var T = tshS(); var D = twDefaults();
@@ -18370,7 +18370,7 @@ h += '<div class="list-item"><input aria-label="تمّت المهمة" type="che
 });
 h += '<div class="rec-row"><input aria-label="مهمة جديدة" type="text" id="newtask" placeholder="مهمة جديدة…" onkeydown="if(event.key===\'Enter\')H.addTask()"><button class="btn primary" onclick="H.addTask()">أضف</button></div>';
 h += '</div>';
-h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ٠.٩-٣٤ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
+h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ٠.٩-٣٥ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
 h += '</div>';
 return h;
 }
@@ -18396,7 +18396,7 @@ h += s7HomeSecCard('leaf', 'التغذية', '٤ دروس · حاسبة احتي
 h += s7HomeSecCard('settings', 'الإعدادات', 'المظهر · القراءة · الصوت · الخصوصية · البيانات', "H.go('settings')");
 h += '</div>';
 h += '<div class="muted" style="text-align:center;margin-top:14px;font-size:13px">الأبواب المجتازة في التجويد: ' + s7Num(tj.passed) + '/' + s7Num(tj.total) + '</div>';
-h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٤</div></div>';
+h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٥</div></div>';
 return h;
 }
 /* ============================================================
@@ -18938,12 +18938,14 @@ var nm = r10TwNorm(all[k]);
 if(!nm) continue;
 var ref = active[idx];
 if(v4TshEq(nm, ref.norm)){
+T.wHeardIdx[idx] = all[k];
 if(T.wSt[idx] !== 1){ T.wSt[idx] = 1; changed = true; }
 idx++;
 continue;
 }
 var isFinalTok = (k < nFin) || (ti.length === 0);
 if(!isFinalTok) break;
+T.wHeardIdx[idx] = all[k];
 err = { idx: idx, tok: all[k], ref: ref };
 break;
 }
@@ -18975,6 +18977,7 @@ T.wErrAt = -1; T.wDone = false; T.wSeg = null;
 if(resetIdx !== false) T.wIdx = 0;
 T.wPage = state.page;
 T.wStartAyah = T.startAyah || null;
+T.wHeardIdx = {};
 T._sessIdx0 = null; T._r10Scrolled = -1; T._micPause = false; T._errStopped = false;
 return T;
 };
@@ -19155,6 +19158,7 @@ return '<div class="tw-done">' +
 (errs ? '<div class="tsh-errs" style="margin-top:10px">' + errs + '</div>' : '<div class="tsh-noerr">ما في أخطاء — أتقنت الصفحة كلها.</div>') +
 '<div class="btns" style="margin-top:10px"><button class="btn sm primary" onclick="H.r10TshReset()">↺ أعد التسميع كلمة بكلمة</button>' +
 '<button class="btn sm" onclick="H.r10TshGo(1)">الصفحة التالية</button></div>' +
+tvSummaryHtml() +
 '</div>';
 };
 twPaint = function(){
@@ -19228,7 +19232,7 @@ return h;
 }
 tshEnsureRefs();
 var active = twActive();
-if(T.wPage !== state.page || T.wStartAyah !== (T.startAyah || null) || !T.wSt || T.wSt.length !== active.length) twInit();
+if(T.wPage !== state.page || T.wStartAyah !== (T.startAyah || null) || !T.wSt || T.wSt.length !== active.length || !T.wHeardIdx) twInit();
 if(!active.length){
 h += '<div class="tsh-loading"><div class="muted">ما في كلمات في هذه الصفحة</div></div></div></div>';
 return h;
@@ -19265,6 +19269,7 @@ h += '</div>';
 return h;
 };
 function r10TashmiAfterRender(){
+try{ tvEnsure(); }catch(e){}
 try{
 if(state.curPage && state.curPage.number === state.page && state.curPage.ayahs){
 var seen = {};
@@ -19327,6 +19332,7 @@ twPlayWord();
 r10TshSkip: function(){
 var T = twS(); var active = twActive(); if(T.wDone) return;
 var i = T.wIdx; if(i >= active.length) return;
+if(T.wHeardIdx) delete T.wHeardIdx[i];
 if(T.wErrAt === i && T.wSt[i] === 2){ T.wErrAt = -1; }
 else {
 T.wSt[i] = 2;
@@ -19348,6 +19354,7 @@ var T = twS(); var active = twActive();
 var i = (T.wErrAt >= 0) ? T.wErrAt : T.wIdx;
 T.wErr = (T.wErr || []).filter(function(e){ return e.idx !== i; });
 if(T.wSt[i] === 2) T.wSt[i] = 0;
+if(T.wHeardIdx) delete T.wHeardIdx[i];
 T.wIdx = i; T.wErrAt = -1; T.wHear = ''; T.wInterim = ''; T._sessIdx0 = null; T._r10Scrolled = -1;
 T.on = true; T.err = ''; T._errStopped = false; T._micPause = false;
 try{ twStopAudio(); }catch(e){}
@@ -19360,6 +19367,7 @@ if(T.wDone){ T.wDone = false; var d = r10Id('twDoneBox'); if(d) d.innerHTML = ''
 var i = Math.max(0, T.wIdx - 1);
 T.wIdx = i; T.wErrAt = -1;
 T.wSt[i] = 0;
+if(T.wHeardIdx) delete T.wHeardIdx[i];
 T.wErr = (T.wErr || []).filter(function(e){ return e.idx !== i; });
 T._sessIdx0 = null; T._r10Scrolled = -1;
 if(T._errStopped){ T._errStopped = false; T.on = true; T.err = ''; r10TwErrMsg(); }
@@ -19414,10 +19422,147 @@ try{
 window.addEventListener('scroll', function(){ try{ r10PosErrFloat(); }catch(e){} }, true);
 window.addEventListener('resize', function(){ try{ r10PosErrFloat(); }catch(e){} }, { passive: true });
 }catch(e){}
+/* ---------- v0.9-35: تدقيق التسميع بوحدة tashmi-verify.js (ES module) ---------- */
+var TV_STATE = 'idle';
+function tvMod(){ try{ return (typeof window !== 'undefined' && window.HatTashmiVerify && typeof window.HatTashmiVerify.verify === 'function') ? window.HatTashmiVerify : null; }catch(e){ return null; } }
+function tvEnsure(){
+if(tvMod()){ TV_STATE = 'ready'; return; }
+if(TV_STATE === 'loading') return;
+TV_STATE = 'loading';
+try{
+var p = import('/tashmi-verify.js');
+if(p && p.then){
+p.then(function(m){
+try{ if(m && typeof m.verify === 'function') window.HatTashmiVerify = m; }catch(e){}
+TV_STATE = (m && typeof m.verify === 'function') ? 'ready' : 'failed';
+try{ tvRefresh(); }catch(e){}
+}).catch(function(){ TV_STATE = 'failed'; try{ tvRefresh(); }catch(e){} });
+} else { TV_STATE = 'failed'; }
+}catch(e){ TV_STATE = 'failed'; }
+}
+function tvRefresh(){
+var T = twS();
+if(!T || !T.wDone) return;
+var box = r10Id('twDoneBox');
+if(box){ try{ box.innerHTML = twSummaryHtml(); }catch(e){} }
+}
+function tvAyahOnPage(page, n){
+if(!page || !page.ayahs) return null;
+for(var i = 0; i < page.ayahs.length; i++){ var a = page.ayahs[i]; if(a && a.number === n) return a; }
+return null;
+}
+function tvCollect(){
+var T = twS(); var m = tvMod();
+if(!m) return null;
+var page = (state.curPage && state.curPage.number === state.page) ? state.curPage : null;
+if(!page || !page.ayahs) return null;
+var active = twActive();
+if(!active.length) return null;
+var groups = {}, order = [];
+active.forEach(function(r, i){
+if(!groups[r.ayah]){ groups[r.ayah] = { ayah: r.ayah, nInSurah: r.nInSurah, tokens: [] }; order.push(r.ayah); }
+var h = (T.wHeardIdx && T.wHeardIdx[i] != null) ? String(T.wHeardIdx[i]).trim() : '';
+if(h) groups[r.ayah].tokens.push(h);
+});
+var heard = 0, items = [];
+order.forEach(function(n){
+var g = groups[n]; var a = tvAyahOnPage(page, n);
+if(!a || !a.text) return;
+var res = null;
+try{ res = m.verify(a.text, g.tokens); }catch(e){ res = null; }
+if(!res) return;
+heard += g.tokens.length;
+items.push({ nInSurah: g.nInSurah, res: res });
+});
+if(!heard || !items.length) return null;
+var out = { accuracy: 0, counts: { words: 0, correct: 0, wrong: 0, missing: 0, extra: 0, repeated: 0, rulesOk: 0, rulesViolated: 0, rulesNotJudged: 0 }, missing: [], extra: [], wrong: [], ruleGroups: [], notice: null };
+var accSum = 0, denom = 0, rg = {};
+items.forEach(function(it){
+var r = it.res; var c = r.counts || {};
+var n = 0;
+(r.words || []).forEach(function(w){ if(w.status !== 'skipped') n++; });
+var size = n + (c.extra || 0);
+denom += size; accSum += (r.accuracy || 0) * size;
+out.counts.words += c.words || 0; out.counts.correct += c.correct || 0; out.counts.wrong += c.wrong || 0;
+out.counts.missing += c.missing || 0; out.counts.extra += c.extra || 0; out.counts.repeated += c.repeated || 0;
+out.counts.rulesOk += c.rulesOk || 0; out.counts.rulesViolated += c.rulesViolated || 0; out.counts.rulesNotJudged += c.rulesNotJudged || 0;
+(r.missingWords || []).forEach(function(w){ out.missing.push({ text: w.text, reason: w.reason || '', ayah: it.nInSurah }); });
+(r.extraWords || []).forEach(function(w){ out.extra.push({ text: w.text, reason: w.reason || '', repeated: !!w.repeated, ayah: it.nInSurah }); });
+(r.words || []).forEach(function(w){
+if(w.status === 'wrong'){
+var why = [];
+(w.letters || []).forEach(function(l){ if(l && l.reason) why.push(String(l.reason)); });
+out.wrong.push({ text: w.text, heard: w.heard || '', reason: why.join(' · '), ayah: it.nInSurah });
+}
+(w.rules || []).forEach(function(rule){
+var k = (rule.kind || '') + '|' + (rule.verdict || '');
+if(!rg[k]) rg[k] = { kind: rule.kind || '', verdict: rule.verdict || '', count: 0, names: [], reason: rule.reason || '' };
+rg[k].count++;
+if(rule.name && rg[k].names.indexOf(rule.name) < 0) rg[k].names.push(rule.name);
+});
+});
+if(r.notice && !out.notice) out.notice = r.notice;
+});
+out.accuracy = denom ? Math.floor(accSum / denom) : 0;
+Object.keys(rg).forEach(function(k){ out.ruleGroups.push(rg[k]); });
+return out;
+}
+function tvRuleKindAr(kind){
+if(kind === 'madd') return 'المد';
+if(kind === 'ghunna') return 'الغنة';
+if(kind === 'idgham') return 'الإدغام';
+return 'الحكم';
+}
+function tvSummaryHtml(){
+var mod = tvMod();
+if(!mod && TV_STATE !== 'failed'){ try{ tvEnsure(); }catch(e){} }
+var agg = null;
+try{ agg = tvCollect(); }catch(e){ agg = null; }
+if(!mod){
+if(TV_STATE === 'failed') return '<div class="tvd-box tvd-note">تدقيق التسميع غير متاح الآن — ما حمّلت وحدة التدقيق.</div>';
+return '<div class="tvd-box tvd-note">جاري تجهيز تدقيق التسميع…</div>';
+}
+if(!agg) return '';
+var T = twS(); var C = agg.counts;
+var h = '<div class="tvd-box">';
+h += '<div class="tvd-head"><b>تدقيق التسميع — دقة الكلمات والحروف</b><span class="tvd-pct">' + toArabicNum(agg.accuracy) + '٪</span></div>';
+h += '<div class="tvd-sub">' + toArabicNum(C.correct) + ' كلمة صحيحة · ' + toArabicNum(C.wrong) + ' خطأ · ' + toArabicNum(C.missing) + ' ناقصة · ' + toArabicNum(C.extra) + ' زائدة' + (C.repeated ? ' · ' + toArabicNum(C.repeated) + ' إعادة' : '') + '</div>';
+if(agg.missing.length){
+h += '<div class="tvd-list"><div class="tvd-t">الكلمات الناقصة (' + toArabicNum(agg.missing.length) + ')</div>';
+agg.missing.slice(0, 30).forEach(function(w){ h += '<div class="tvd-item">' + (T.hideAyah ? '•••' : esc(w.text)) + ' — ' + esc(w.reason || 'لم تُقرأ') + ' · آية ' + toArabicNum(w.ayah) + '</div>'; });
+if(agg.missing.length > 30) h += '<div class="tvd-note">و' + toArabicNum(agg.missing.length - 30) + ' كلمة أخرى.</div>';
+h += '</div>';
+}
+if(agg.extra.length){
+h += '<div class="tvd-list"><div class="tvd-t">الكلمات الزائدة (' + toArabicNum(agg.extra.length) + ')</div>';
+agg.extra.slice(0, 30).forEach(function(w){ h += '<div class="tvd-item">' + esc(w.text) + ' — ' + esc(w.reason || '') + ' · آية ' + toArabicNum(w.ayah) + '</div>'; });
+if(agg.extra.length > 30) h += '<div class="tvd-note">و' + toArabicNum(agg.extra.length - 30) + ' كلمة أخرى.</div>';
+h += '</div>';
+}
+if(agg.wrong.length){
+h += '<div class="tvd-list"><div class="tvd-t">الكلمات الخطأ (' + toArabicNum(agg.wrong.length) + ')</div>';
+agg.wrong.slice(0, 30).forEach(function(w){ h += '<div class="tvd-item">' + (T.hideAyah ? '•••' : esc(w.text)) + (w.heard ? ' — قلت: ' + esc(w.heard) : '') + (w.reason ? ' — ' + esc(w.reason) : '') + ' · آية ' + toArabicNum(w.ayah) + '</div>'; });
+if(agg.wrong.length > 30) h += '<div class="tvd-note">و' + toArabicNum(agg.wrong.length - 30) + ' كلمة أخرى.</div>';
+h += '</div>';
+}
+if(agg.ruleGroups.length){
+h += '<div class="tvd-rules"><div class="tvd-t">أحكام التجويد</div>';
+agg.ruleGroups.forEach(function(g){
+var label = g.verdict === 'cannot_judge' ? 'لا يمكن الحكم' : (g.verdict === 'ok' ? 'طابق القياس' : 'مخالفة');
+h += '<div class="tvd-item">' + tvRuleKindAr(g.kind) + ': ' + label + ' (' + toArabicNum(g.count) + ' موضعًا)' + (g.names.length ? ' — ' + esc(g.names.slice(0, 4).join('، ')) : '') + '</div>';
+if(g.verdict === 'cannot_judge' && g.reason) h += '<div class="tvd-note">' + esc(g.reason) + '</div>';
+});
+h += '<div class="tvd-note">' + esc(agg.notice || 'النسبة للكلمات والحروف فقط. الأحكام التي بلا قياس صوتي لم يُحكم عليها بصواب ولا خطأ.') + '</div></div>';
+}
+h += '</div>';
+return h;
+}
 try{
 window.HatR10 = {
 feed: function(f, t){ try{ r10TwProcess(f || [], t || []); }catch(e){} },
 twState: function(){ return twS(); },
+verifyInfo: function(){ try{ return tvCollect(); }catch(e){ return null; } },
+ensureVerify: function(){ try{ tvEnsure(); }catch(e){} },
 legendSheet: function(){ return r10LegendSheetHtml(); },
 legendBar: function(){ return r10TjBarHtml(); },
 scrollPage: function(p){ return r10ScrollPageHtml(p); }
@@ -20416,7 +20561,7 @@ deSourcesPage = de26SourcesPage;
 try{ if(typeof window !== 'undefined' && typeof setInterval === 'function' && !window.__de26Tick){ window.__de26Tick = setInterval(de26TimerTick, 1000); } }catch(e){}
 
 /* ============================================================
-   حتومي ٠.٩-٣٤ — «مركز القرآن» (qhub): مدخل واحد للقرآن بـ٩ أبواب
+   حتومي ٠.٩-٣٥ — «مركز القرآن» (qhub): مدخل واحد للقرآن بـ٩ أبواب
    شاشة الدخول عند اختيار «القرآن» من الشريط السفلي أو بطاقة الرئيسية،
    وفيها باب «المصحف» للوصول السريع. وشاشة «الختمات» صارت مستقلة.
    ============================================================ */
@@ -20451,7 +20596,7 @@ h += qhubDoor('palette', 'الآية الملوّنة', 'المصحف بأحكا
 h += qhubDoor('check', 'الختمات', 'خطط ختمة بمدة · متابعة · تذكير يومي', "H.nav('q:khatma')", false);
 h += qhubDoor('settings', 'إعدادات القرآن', 'الورق · الخط · الطبعة · نطق الكلمة', "H.v94Settings('reading')", false);
 h += '</div>';
-h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٤</div>';
+h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٥</div>';
 h += '</div>';
 return h;
 }
@@ -20473,7 +20618,7 @@ return qhubPrevRenderQuran.apply(this, arguments);
 })();
 
 /* ============================================================
-   حتومي ٠.٩-٣٤ — ثلاث شاشات كاملة (iframe + زر رجوع):
+   حتومي ٠.٩-٣٥ — ثلاث شاشات كاملة (iframe + زر رجوع):
    «البطاقات» (cards-engine.html) · «مهامي اليومية» (daily-tasks.html) · «تدقيق التجويد» (tajweed-audit.html)
    ============================================================ */
 function v934ScreenHtml(id, title, sub, src, backCall, backLabel){
@@ -20545,5 +20690,14 @@ body.dtrain .topbar{display:none !important}
 .dtrain-ttl b{font-size:15px;font-weight:700;color:var(--text)}
 .dtrain-ttl span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dtrain-frame{flex:1;width:100%;min-height:0;border:0;display:block;background:var(--panel)}</style>
+<style id="v935-tv-css">.tvd-box{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.tvd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;color:var(--text)}
+.tvd-pct{font-size:22px;font-weight:800;color:var(--gold)}
+.tvd-sub{margin-top:4px;font-size:12.5px;line-height:1.8;color:var(--muted)}
+.tvd-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.tvd-t{font-size:13px;font-weight:700;color:var(--text)}
+.tvd-item{font-size:12.5px;line-height:1.7;color:var(--text);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.tvd-rules{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.tvd-note{margin-top:6px;font-size:12.5px;line-height:1.8;color:var(--muted)}</style>
 </body>
 </html>
