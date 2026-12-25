@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>ألعاب الإنجليزية</title>
+<link rel="icon" href="data:,">
+<style>
+/* ===== Design tokens (the only :root block) ===== */
+:root{
+  --bg:#f7f4ed; --panel:#ffffff; --panel2:#f1ecdf; --line:#d9d2c1; --line-strong:#8b9189;
+  --text:#15241e; --muted:#53655c; --accent:#0f6b53; --accent-dark:#0b5340; --accent-soft:#e0eee8; --on-accent:#ffffff;
+  --gold:#7d5a1a; --gold-soft:#f6ecd6;
+  --ok:#17663a; --ok-soft:#e2f2e6; --bad:#a3301a; --bad-soft:#fbe8e3;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --r1:10px; --r2:16px; --tap:48px;
+  --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
+  --font:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;
+  --shell:720px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-m)/1.65 var(--font);padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.in-session{padding-bottom:var(--s5)}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1{font-size:1.5rem;line-height:1.35} h2{font-size:1.125rem;line-height:1.4}
+h1:focus{outline:none}
+[lang=en]{unicode-bidi:isolate}
+main{max-width:var(--shell);margin:0 auto;padding:var(--s4);display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr)}
+.muted{color:var(--muted)} .small{font-size:var(--fs-s)}
+.row{display:flex;align-items:center;gap:var(--s2)} .grow{flex:1;min-width:0}
+.stack{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Controls */
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:var(--tap);min-width:var(--tap);border-radius:var(--r1);border:1px solid var(--line-strong);background:var(--panel);padding:var(--s2) var(--s4);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:default}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.primary:hover{background:var(--accent-dark)}
+.wide{width:100%}
+.icon{padding:0;display:inline-grid;place-items:center;flex:none}
+.ghost{border-color:transparent;background:transparent}
+svg{display:block}
+.with-icon{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2)}
+
+/* Panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.today{background:var(--accent-dark);color:var(--on-accent);border:0}
+.today .primary{background:var(--on-accent);color:var(--accent-dark)}
+.today .big{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
+.notice{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r1);padding:var(--s3)}
+
+/* Deck list */
+.decks{list-style:none;display:grid;gap:var(--s2);grid-template-columns:minmax(0,1fr)}
+.deck{width:100%;text-align:start;display:grid;gap:var(--s2);padding:var(--s3) var(--s4);border-color:var(--line);border-radius:var(--r2)}
+.deck:hover{border-color:var(--accent)}
+.deck strong{font-size:1.0625rem}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.due{background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:0 var(--s3);font-size:var(--fs-s);white-space:nowrap}
+
+/* Exercise picker */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.types button{text-align:start;display:grid;align-content:space-between;min-height:76px;border-color:var(--line)}
+.types strong{font-weight:600}
+
+/* Word rows */
+.words{list-style:none}
+.words li{display:flex;gap:var(--s3);align-items:center;padding:var(--s2) 0;border-top:1px solid var(--line)}
+.words li:first-child{border-top:0}
+summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::before{content:"";width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-end:var(--s3)}
+details[open]>summary::before{transform:rotate(-135deg)}
+
+/* Session */
+.top{display:flex;align-items:center;gap:var(--s3)} .top .bar{margin-top:var(--s1)}
+.prompt{font-size:var(--fs-l);line-height:1.6}
+.sentence{font-size:var(--fs-l);line-height:2;text-align:left}
+.word{font-size:var(--fs-xl);font-weight:700;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.audio{display:grid;grid-template-columns:2fr 1fr;gap:var(--s2)}
+.answer{width:100%;min-height:56px;border:2px solid var(--line-strong);border-radius:var(--r1);background:var(--panel);padding:var(--s2) var(--s4);font-size:var(--fs-l);text-align:left}
+.answer.good{border-color:var(--ok);background:var(--ok-soft)} .answer.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.gap{display:inline-block;min-width:4em;border-bottom:2px solid var(--accent);text-align:center;line-height:1.4}
+.options{display:grid;gap:var(--s2)}
+.options button{text-align:start;font-size:1.0625rem}
+button.good,button.good:disabled{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:600}
+button.wrong,button.wrong:disabled{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:600}
+button.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.tray{display:flex;flex-wrap:wrap;gap:var(--s2);align-content:flex-start;min-height:120px;padding:var(--s3);border-radius:var(--r1);border:2px dashed var(--line-strong);background:var(--panel)}
+.tray.bank{border:0;background:var(--panel2);min-height:72px}
+.tray.good{border:2px solid var(--ok)} .tray.wrong{border:2px solid var(--bad)}
+.chip{font-size:1.0625rem;padding:var(--s2) var(--s3)}
+.tray .chip{touch-action:none;user-select:none;-webkit-user-select:none}
+.chip.drag{position:relative;z-index:5;border-color:var(--accent);box-shadow:0 6px 16px rgb(18 48 36 / .25)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.pairs>div{display:grid;gap:var(--s2);grid-auto-rows:1fr}
+.pairs button{padding:var(--s2);min-height:60px;overflow-wrap:anywhere;hyphens:auto}
+.fb{border-radius:var(--r2);padding:var(--s4);display:grid;gap:var(--s2);border:1px solid}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)} .fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb h2{color:var(--ok)} .fb.no h2{color:var(--bad)}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.grades button{padding:var(--s2) var(--s1);display:grid;gap:0;justify-items:center;min-height:60px}
+.score{font-size:3rem;font-weight:700;line-height:1.1;color:var(--accent)}
+
+/* Progress table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse} th,td{padding:var(--s2);text-align:start;border-top:1px solid var(--line);white-space:nowrap}
+thead th{border-top:0;font-size:var(--fs-s);color:var(--muted)} tbody th{white-space:normal;font-weight:600}
+
+/* Bottom navigation */
+nav{position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom,0px));z-index:10}
+nav>div{max-width:var(--shell);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:var(--s2)}
+nav button{border-color:transparent;background:transparent;padding:var(--s2)}
+nav button[aria-current]{background:var(--accent-soft);color:var(--accent-dark);font-weight:600}
+[hidden]{display:none!important}
+@media (min-width:640px){.decks{grid-template-columns:repeat(2,minmax(0,1fr))}.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){button{transition:background-color .15s,border-color .15s}.fb{animation:rise .18s ease-out}@keyframes rise{from{transform:translateY(8px)}}}
+
+/* English course additions */
+.accents{display:flex;gap:var(--s1);flex:none;direction:ltr}
+.chip2{display:inline-flex;align-items:center;gap:2px;padding:0 var(--s2);font-size:var(--fs-s);font-weight:600;border-color:var(--line)}
+.chip2 svg{width:18px;height:18px}
+.ipa{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif;color:var(--muted);font-weight:400}
+.text{font-size:1.0625rem;line-height:1.8;text-align:left} .text p+p{margin-top:var(--s3)}
+.text mark{background:var(--gold-soft);color:var(--gold);border-radius:4px;padding:0 3px}
+.ltr{direction:ltr;text-align:left}
+.lines{list-style:none;display:grid;gap:var(--s2)} .lines li{padding:var(--s2) var(--s3);border-radius:var(--r1);text-align:left}
+.lines li.on{background:var(--accent-soft)}
+del{color:var(--bad)} ins{color:var(--ok);font-weight:600;text-decoration:none}
+td,th{white-space:normal;vertical-align:top} td [lang=en]{display:inline-block}
+textarea{width:100%;min-height:180px;border:2px solid var(--line-strong);border-radius:var(--r1);background:var(--panel);padding:var(--s3);line-height:1.7;resize:vertical}
+a.link{display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:var(--s2) var(--s4);border:1px solid var(--line-strong);border-radius:var(--r1);background:var(--panel);color:var(--accent-dark);font-weight:600;text-decoration:none;text-align:center}
+.sections{display:grid;gap:var(--s2);list-style:none} .sections button{width:100%;text-align:start;display:flex;align-items:center;gap:var(--s3);border-color:var(--line)}
+.done{color:var(--ok);flex:none} .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.q{display:grid;gap:var(--s2);padding-top:var(--s3);border-top:1px solid var(--line)} .q:first-of-type{border-top:0;padding-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:var(--s2);text-align:center} .stats strong{display:block;font-size:1.5rem;line-height:1.3}
+nav button{min-width:0;font-size:.9375rem;padding-inline:2px}
+ol.steps{margin:0;padding-inline-start:1.4em;display:grid;gap:var(--s2)}
+/* Games */
+select{width:100%;min-height:var(--tap);border:1px solid var(--line-strong);border-radius:var(--r1);background:var(--panel);padding:var(--s2) var(--s3);font:inherit;color:inherit}
+label{display:grid;gap:var(--s1)}
+.hearts{display:flex;gap:4px;color:var(--bad)} .hearts svg{width:22px;height:22px} .hearts .full{fill:currentColor} .today .hearts{color:var(--on-accent);justify-content:center}
+.today .bar{background:rgb(255 255 255 / .25)} .today .bar i{background:var(--on-accent)}
+.path{list-style:none;margin:0;padding:0;display:grid} .path li{position:relative;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) 0}
+.path .dot{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid var(--line-strong);background:var(--panel);font-weight:700}
+.path li+li::before{content:"";position:absolute;inset-inline-start:23px;top:-50%;height:100%;border-inline-start:2px solid var(--line-strong)}
+.path .past .dot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)} .path .now .dot{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)} .cards button{min-height:88px;padding:var(--s1);overflow-wrap:anywhere;font-weight:600;line-height:1.4}
+.cards .down{background:var(--accent);border-color:var(--accent-dark);color:var(--on-accent);font-size:var(--fs-l)}
+.story{font-size:1.0625rem;line-height:1.9;text-align:left} .story button{min-width:5.5em;min-height:44px;padding:0 var(--s2);margin:2px;vertical-align:middle;line-height:1.3} .story button:disabled{opacity:1}
+.story button{scroll-margin-block:80px 40vh}
+.dock{position:sticky;bottom:0;background:var(--bg);padding:var(--s2) 0 var(--s3);gap:var(--s2)} .dock .tray{max-height:27vh;overflow-y:auto;gap:var(--s1);padding:var(--s2);min-height:0} .dock .chip{touch-action:manipulation;font-size:var(--fs-m);padding:var(--s1) 10px;min-height:44px}
+.timer.low i{background:var(--bad)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s1);list-style:none;text-align:center} .week li{padding:var(--s2) 0;border-radius:var(--r1);background:var(--panel2)} .week .hit{background:var(--accent-soft);color:var(--accent-dark);font-weight:600} .week strong{display:block}
+.badges{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)} .badges li{border:1px dashed var(--line-strong);border-radius:var(--r1);padding:var(--s3)} .badges .got{border:1px solid var(--gold);background:var(--gold-soft)} .badges .got strong{color:var(--gold)}
+.big-play{min-height:96px;font-size:var(--fs-l)}
+[data-focus]:focus{outline:none}
+@media (min-width:640px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.badges{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" aria-label="التنقل الرئيسي" hidden></nav>
+<input id="file" type="file" accept="application/json,.json" aria-label="اختيار ملف التقدّم للاستيراد" hidden>
+
+<script>
+'use strict';
+/* ===== DOM helpers ===== */
+const $ = id => document.getElementById(id);
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'on') for (const [e, f] of Object.entries(v)) el.addEventListener(e, f);
+    else if (k === 'cls') el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(Infinity).filter(x => x != null && x !== false && x !== ''));
+  return el;
+}
+const en = (text, cls) => h('span', { lang:'en', dir:'ltr', cls }, text);
+const isAr = s => /[\u0600-\u06ff]/.test(s);
+// Arabic text with English fragments: isolate each English run so the direction stays right
+const rich = s => s.split(/([A-Za-z](?:[A-Za-z0-9 ',.!?/–-]*[A-Za-z0-9!?])?)/).map((p, i) => i % 2 ? en(p) : p);
+const mix = s => isAr(s) ? rich(s) : en(s);
+const btn = (label, fn, cls, ...kids) => h('button', { type:'button', 'aria-label':label, cls, on:{ click:fn } }, kids.length ? kids : label);
+function svg(path) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  for (const [k, v] of Object.entries({ viewBox:'0 0 24 24', width:24, height:24, fill:'none', stroke:'currentColor', 'stroke-width':2, 'stroke-linecap':'round', 'stroke-linejoin':'round', 'aria-hidden':'true' })) s.setAttribute(k, v);
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', path); s.append(p);
+  return s;
+}
+const ICON = { sound:'M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12', back:'M9 5l7 7-7 7', close:'M6 6l12 12M18 6L6 18', check:'M5 13l4 4L19 7' };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const go = hash => { if (location.hash.slice(1) === hash) render(); else location.hash = hash; };
+const bar = (pct, label) => h('div', { cls:'bar', role:'progressbar', 'aria-label':label, 'aria-valuemin':0, 'aria-valuemax':100, 'aria-valuenow':Math.round(pct) }, h('i', { style:`width:${pct}%` }));
+const header = (title, sub, back) => h('header', { cls:'top' }, back != null && btn('العودة', () => go(back), 'icon', svg(ICON.back)), h('div', { cls:'grow' }, h('h1', { tabindex:-1 }, title), sub && h('p', { cls:'muted' }, sub)));
+
+/* ===== Days, storage ===== */
+const DAY = 864e5;
+// Day number in the user's own time zone
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / DAY); };
+const int = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
+const cleanDays = a => Array.isArray(a) ? [...new Set(a.filter(d => int(d, 1e6)))].sort((x, y) => x - y).slice(-800) : [];
+// Consecutive active days that end today, or yesterday if today has not started yet
+function streakOf(days) {
+  const set = new Set(days); let d = today(), n = 0;
+  if (!set.has(d)) d--;
+  while (set.has(d)) { n++; d--; }
+  return n;
+}
+let storageOk = true;
+const put = (key, value) => { try { localStorage.setItem(key, value); return storageOk = true; } catch { return storageOk = false; } };
+const get = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+const storageNotice = () => !storageOk && h('p', { cls:'notice', role:'alert' }, 'تعذّر الحفظ على هذا الجهاز. صدّر تقدّمك إلى ملف قبل إغلاق الصفحة.');
+function download(name, data) {
+  const d = new Date(), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type:'application/json' }));
+  const a = h('a', { href:url, download:`${name}-${stamp}.json` }); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1e4);
+}
+
+/* ===== Speech: British and American English ===== */
+// voiceState: 'ok' = English voice found; 'none' = no speech engine, or voices but no English one;
+// 'unknown' = empty voice list. We still try then, because some phones speak without listing their voices.
+const synth = window.speechSynthesis;
+let voices = { gb:[], us:[], any:[] }, voiceState = 'unknown', waited = false, keep = null, playId = 0;
+function pickVoice() {
+  const list = synth ? synth.getVoices() : [], tag = x => x.lang.replace('_', '-').toLowerCase();
+  const local = (a, b) => b.localService - a.localService;
+  voices = { gb:list.filter(x => tag(x) === 'en-gb').sort(local), us:list.filter(x => tag(x) === 'en-us').sort(local), any:list.filter(x => /^en(-|$)/.test(tag(x))).sort(local) };
+  voiceState = voices.any.length ? 'ok' : !synth || list.length ? 'none' : 'unknown';
+}
+const noVoice = () => voiceState === 'none';
+function utterance(text, o = {}) {
+  const acc = o.acc || accent(), pool = voices[acc].length ? voices[acc] : voices.any;
+  const u = new SpeechSynthesisUtterance(text.replace(/[[\]]/g, ''));
+  u.lang = acc === 'us' ? 'en-US' : 'en-GB';
+  const second = o.second && pool.length > 1; if (pool.length) u.voice = pool[second ? 1 : 0];
+  u.pitch = o.second && !second ? 1.35 : 1;                    // one voice only: a higher pitch marks the second speaker
+  u.rate = o.slow ? 0.6 : 0.95;
+  u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') soundFailed(); };
+  return u;
+}
+function stopSpeech() { playId++; if (synth) synth.cancel(); }
+function speak(text, o) { if (noVoice()) return; stopSpeech(); keep = utterance(text, o); synth.speak(keep); }   // kept in a variable: Chrome can drop it mid-speech otherwise
+// Read a dialogue line by line; onLine(-1) means finished
+function playLines(lines, o, onLine) {
+  if (noVoice()) return; stopSpeech();
+  const id = playId, first = lines[0][0];
+  const step = i => {
+    if (id !== playId) return; onLine(i < lines.length ? i : -1); if (i >= lines.length) return;
+    keep = utterance(lines[i][1], { ...o, second:lines[i][0] !== first });
+    keep.onend = () => setTimeout(() => step(i + 1), 250);
+    const err = keep.onerror; keep.onerror = e => { err(e); if (id === playId) onLine(-1); };
+    synth.speak(keep);
+  };
+  step(0);
+}
+function soundFailed() {
+  if (!$('sound-err')) $('app').prepend(h('p', { id:'sound-err', cls:'notice', role:'alert' }, 'تعذّر تشغيل الصوت. اضغط زر الاستماع مرة أخرى، أو اقرأ النص المكتوب.'));
+}
+const soundBtn = (text, name) => !noVoice() && btn('استمع إلى ' + name, () => speak(text), 'icon ghost', svg(ICON.sound));
+// Two buttons: British and American
+const accentBtns = (text, name) => !noVoice() && h('div', { cls:'accents', role:'group', 'aria-label':'نطق ' + name },
+  btn(`${name}، نطق بريطاني`, () => speak(text, { acc:'gb' }), 'chip2', svg(ICON.sound), 'UK'), btn(`${name}، نطق أمريكي`, () => speak(text, { acc:'us' }), 'chip2', svg(ICON.sound), 'US'));
+function voiceNotice() {
+  const text = noVoice() ? 'لا يوجد صوت إنجليزي على هذا الجهاز، لذلك يظهر النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الإنجليزية من إعدادات تحويل النص إلى كلام في جهازك.'
+    : voiceState === 'unknown' && waited ? 'لم نجد قائمة أصوات على هذا الجهاز. إن لم تسمع شيئًا فاقرأ النص المكتوب، أو أضِف اللغة الإنجليزية من إعدادات تحويل النص إلى كلام.' : '';
+  return h('p', { id:'voice-note', cls:'notice', role:'status', hidden:!text }, text);
+}
+// The computer may have only one of the two accents: say which button is using another voice
+const accentNote = () => { const miss = voiceState === 'ok' && (!voices.gb.length ? ['بريطاني', 'UK'] : !voices.us.length ? ['أمريكي', 'US'] : null); return miss && h('p', { cls:'small muted' }, `لا يوجد صوت ${miss[0]} على هذا الجهاز، فيستعمل زر `, en(miss[1]), ' صوتًا إنجليزيًا آخر.'); };
+function refreshVoice() { const before = voiceState; pickVoice(); if (voiceState !== before && typeof busy === 'function' && !busy()) render(); }
+pickVoice();
+synth?.addEventListener?.('voiceschanged', refreshVoice);
+// The list can arrive late. If it is still empty after 3 seconds, say so without redrawing the page.
+setTimeout(() => { waited = true; refreshVoice(); $('voice-note')?.replaceWith(voiceNotice()); }, 3000);
+addEventListener('pagehide', stopSpeech);
+
+/* ===== Data files ===== */
+// Fetched data always wins. A page opened straight from disk cannot fetch, so the reader may pick the files once;
+// they are then kept in localStorage.
+const DATA_KEY = 'hatoomi-english-data.';
+async function loadFiles(names, valid) {
+  const out = {}, missing = [];
+  await Promise.all(names.map(async n => {
+    if (location.protocol !== 'file:') try { const r = await fetch(n); if (r.ok) { const j = await r.json(); if (valid(n, j)) { out[n] = j; return; } } } catch { /* offline or blocked: try the saved copy */ }
+    const saved = get(DATA_KEY + n); if (saved && valid(n, saved)) out[n] = saved; else missing.push(n);
+  }));
+  return { out, missing };
+}
+// Start the page: load, or explain what to do. done(map) runs once every file is there.
+async function boot(names, valid, done) {
+  const app = $('app');
+  app.replaceChildren(h('p', { cls:'panel', role:'status' }, 'جارٍ تحميل المحتوى…'));
+  const { out, missing } = await loadFiles(names, valid);
+  if (!missing.length) return done(out);
+  const disk = location.protocol === 'file:', msg = h('div', { role:'status' });
+  const pick = h('input', { type:'file', accept:'.json,application/json', multiple:true, hidden:true, 'aria-label':'اختيار ملفات المحتوى', on:{ change:async e => {
+    const files = [...e.target.files]; e.target.value = ''; let bad = 0;
+    for (const f of files) { let j = null; try { j = JSON.parse(await f.text()); } catch { /* counted below */ } if (names.includes(f.name) && valid(f.name, j)) { out[f.name] = j; put(DATA_KEY + f.name, JSON.stringify(j)); } else bad++; }
+    const left = names.filter(n => !out[n]); if (!left.length) return done(out);
+    msg.replaceChildren(h('p', {}, (bad ? `ملفات غير مناسبة: ${bad}. ` : '') + 'ما زالت هذه الملفات ناقصة: ', en(left.join(', '))));
+  } } });
+  app.replaceChildren(h('section', { cls:'panel stack' }, h('h1', { tabindex:-1 }, disk ? 'الصفحة مفتوحة من القرص مباشرة' : 'تعذّر تحميل المحتوى'),
+    h('p', {}, disk ? 'المتصفح يمنع الصفحة المفتوحة بهذه الطريقة من قراءة ملفات المحتوى. افتحها من خلال موقع أو خادم محلي، أو اختر الملفات بنفسك مرة واحدة من المجلد نفسه وستبقى محفوظة على هذا المتصفح.' : 'تأكد من الاتصال ومن وجود ملفات المحتوى بجانب الصفحة، ثم أعد المحاولة.'),
+    h('p', { cls:'small muted' }, 'الملفات المطلوبة: ', en(missing.sort().join(', '))),
+    !disk && btn('أعد المحاولة', () => boot(names, valid, done), 'primary wide'),
+    btn('اختر ملفات المحتوى', () => pick.click(), disk ? 'primary wide' : 'wide'), pick, msg));
+}
+const LEVELS = { a1:['A1', 'مبتدئ'], a2:['A2', 'أساسي'], b1:['B1', 'متوسط'], b2:['B2', 'فوق المتوسط'], c1:['C1', 'متقدم'], ex:['IELTS / TOEFL', 'تحضير الامتحانات'] };
+const LV = Object.keys(LEVELS), fileOf = l => `english-data-${l}.json`;
+const validCourse = (n, j) => !!j && j.v === 1 && fileOf(j.level) === n && Array.isArray(j.units) && j.units.length > 0;
+
+/* ===== Course data: one level at a time ===== */
+let LEVEL = '', UNITS = [], UNIT = new Map(), WORDS = [], WORD = new Map();
+function setData(file) {
+  LEVEL = file.level; UNITS = file.units.map(u => ({ ...u }));
+  for (const u of UNITS) u.words = u.words.map(([w, ipa, ar, ex, exAr]) => { const m = ex.match(/^(.*)\[(.+)\](.*)$/); return { id:w, w, ipa, ar, ex:ex.replace(/[[\]]/g, ''), pre:m[1], form:m[2], post:m[3], exAr, unit:u }; });
+  UNIT = new Map(UNITS.map(u => [u.id, u])); WORDS = UNITS.flatMap(u => u.words); WORD = new Map(WORDS.map(w => [w.id, w]));
+}
+
+/* ===== Games ===== */
+const GAMES = {
+  sprint:{ name:'سباق الكلمات', how:'60 ثانية. اختر معنى كل كلمة. الخطأ يخصم 3 ثوانٍ.', best:'أكثر إجابات صحيحة' },
+  listen:{ name:'اسمع واختر', how:'10 كلمات تسمعها ثم تختارها من كلمات متقاربة.', best:'أفضل نتيجة من 10', hearts:true },
+  build:{ name:'ركّب الجملة', how:'6 جمل. رتّب الكلمات بالضغط أو بالسحب.', best:'أفضل نتيجة من 6', hearts:true },
+  memory:{ name:'أزواج الذاكرة', how:'6 كلمات ومعانيها. اكشف الأزواج بأقل عدد من المحاولات.', best:'أقل عدد محاولات' },
+  speed:{ name:'تحدي السرعة', how:'هل المعنى صحيح؟ الوقت يقصر مع كل إجابة، وأول خطأ ينهي الجولة.', best:'أكثر إجابات متتالية' },
+  story:{ name:'قصص الفراغات', how:'أعد الكلمات الناقصة إلى مكانها في قصة قصيرة.', best:'أكثر كلمات صحيحة من أول مرة', hearts:true }
+};
+const EXTRA = { practice:'تدريب الأخطاء', week:'تحدي الأسبوع' };
+const nameOf = g => GAMES[g]?.name || EXTRA[g];
+const GOAL = 50, MAX_HEARTS = 5, REFILL = 20 * 6e4, WEEK_Q = 15, WEEK_PASS = 12;
+// Five short stations a day. The timed one changes from day to day.
+const pathOf = d => [d % 2 ? 'speed' : 'sprint', 'listen', 'build', 'memory', 'story'];
+const weekNo = d => Math.floor((d - 2) / 7);          // day 2 (3 January 1970) was a Saturday, so weeks run Saturday to Friday
+const weekStart = n => n * 7 + 2;
+
+/* ===== Saved progress ===== */
+const KEY = 'hatoomi-english-games.v1', TRAINER = 'hatoomi-english-trainer.v1';
+const blank = () => ({ v:1, level:null, unit:'', xp:{}, best:{}, plays:{}, hearts:{ n:MAX_HEARTS, at:0 }, path:{ day:0, done:0 }, paths:0, miss:{}, stories:{}, weeks:{}, badges:{} });
+const isUnit = s => typeof s === 'string' && /^(a1|a2|b1|b2|c1|ex)-(0[1-9]|1[0-2])$/.test(s);
+// Accept only known ids and sane numbers; used for both saved and imported data
+function clean(raw) {
+  if (!raw || typeof raw !== 'object' || raw.v !== 1 || !raw.xp || typeof raw.xp !== 'object') return null;
+  const out = blank(), list = o => Object.entries(o && typeof o === 'object' ? o : {});
+  for (const [d, n] of list(raw.xp)) if (int(+d, 1e6) && int(n, 1e5) && n) out.xp[+d] = n;
+  if (LV.includes(raw.level)) out.level = raw.level; if (isUnit(raw.unit)) out.unit = raw.unit;
+  for (const g of Object.keys(GAMES)) { if (int(raw.best?.[g], 1e4)) out.best[g] = raw.best[g]; if (int(raw.plays?.[g], 1e6)) out.plays[g] = raw.plays[g]; }
+  if (int(raw.hearts?.n, MAX_HEARTS) && Number.isFinite(raw.hearts.at) && raw.hearts.at >= 0) out.hearts = { n:raw.hearts.n, at:raw.hearts.at };
+  if (int(raw.path?.day, 1e6) && int(raw.path?.done, 5)) out.path = { day:raw.path.day, done:raw.path.done };
+  if (int(raw.paths, 1e5)) out.paths = raw.paths;
+  for (const [id, l] of list(raw.miss).slice(0, 400)) if (id.length < 50 && LV.includes(l)) out.miss[id] = l;
+  for (const [id, x] of list(raw.stories)) if (isUnit(id) && x) out.stories[id] = 1;
+  for (const [n, x] of list(raw.weeks)) if (int(+n, 1e5) && int(x, WEEK_Q)) out.weeks[+n] = x;
+  for (const b of BADGES) if (int(raw.badges?.[b.id], 1e6)) out.badges[b.id] = raw.badges[b.id];
+  return { state:out };
+}
+let state = blank(), americanVoice = false;
+const accent = () => americanVoice ? 'us' : 'gb';       // the choice made on the course page
+const save = () => put(KEY, JSON.stringify(state));
+const xpToday = () => state.xp[today()] || 0;
+const xpTotal = s => Object.values(s.xp).reduce((a, b) => a + b, 0);
+const streak = s => streakOf(Object.keys(s.xp).map(Number));
+const pathDone = () => state.path.day === today() ? state.path.done : 0;
+
+/* ===== Hearts: five, one comes back every 20 minutes ===== */
+function hearts() {
+  const H = state.hearts, now = Date.now();
+  if (H.at > now) H.at = now;                           // the clock was moved back
+  if (H.n >= MAX_HEARTS) { H.n = MAX_HEARTS; H.at = now; }
+  else { const add = Math.floor((now - H.at) / REFILL); if (add > 0) { H.n = Math.min(MAX_HEARTS, H.n + add); H.at = H.n === MAX_HEARTS ? now : H.at + add * REFILL; } }
+  return H.n;
+}
+function loseHeart() { hearts(); state.hearts.n = Math.max(0, state.hearts.n - 1); save(); }
+const nextHeart = () => Math.max(1, Math.ceil((state.hearts.at + REFILL - Date.now()) / 6e4));
+const HEART = 'M12 20s-7.5-4.7-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.500 15.300 12 20 12 20z';
+function heartRow() {
+  const n = hearts();
+  return h('div', { cls:'hearts', role:'img', 'aria-label':`القلوب: ${n} من ${MAX_HEARTS}` }, Array.from({ length:MAX_HEARTS }, (_, i) => { const s = svg(HEART); if (i < n) s.classList.add('full'); return s; }));
+}
+
+/* ===== Badges ===== */
+const BADGES = [
+  { id:'first', name:'البداية', how:'أنهِ أول جولة', ok:s => Object.values(s.plays).some(n => n > 0) },
+  { id:'path', name:'يوم كامل', how:'أكمل مسار يوم واحد', ok:s => s.paths >= 1 },
+  { id:'d3', name:'ثلاثة أيام', how:'حافظ على سلسلة 3 أيام', ok:s => streak(s) >= 3 },
+  { id:'d7', name:'أسبوع كامل', how:'حافظ على سلسلة 7 أيام', ok:s => streak(s) >= 7 },
+  { id:'d30', name:'شهر كامل', how:'حافظ على سلسلة 30 يومًا', ok:s => streak(s) >= 30 },
+  { id:'x100', name:'أول 100', how:'اجمع 100 نقطة', ok:s => xpTotal(s) >= 100 },
+  { id:'x1000', name:'ألف نقطة', how:'اجمع 1000 نقطة', ok:s => xpTotal(s) >= 1000 },
+  { id:'x5000', name:'خمسة آلاف', how:'اجمع 5000 نقطة', ok:s => xpTotal(s) >= 5000 },
+  { id:'sprint20', name:'سريع', how:'20 إجابة صحيحة في سباق الكلمات', ok:s => s.best.sprint >= 20 },
+  { id:'speed15', name:'تركيز', how:'15 إجابة متتالية في تحدي السرعة', ok:s => s.best.speed >= 15 },
+  { id:'memory9', name:'ذاكرة قوية', how:'أنهِ أزواج الذاكرة في 9 محاولات أو أقل', ok:s => s.best.memory > 0 && s.best.memory <= 9 },
+  { id:'listen10', name:'أذن دقيقة', how:'10 من 10 في اسمع واختر', ok:s => s.best.listen >= 10 },
+  { id:'build6', name:'باني الجمل', how:'6 من 6 في ركّب الجملة', ok:s => s.best.build >= 6 },
+  { id:'story10', name:'قارئ', how:'أكمل 10 قصص مختلفة', ok:s => Object.keys(s.stories).length >= 10 },
+  { id:'week1', name:'بطل الأسبوع', how:'اجتز تحدي أسبوع', ok:s => Object.values(s.weeks).some(x => x >= WEEK_PASS) },
+  { id:'week4', name:'بطل الشهر', how:'اجتز 4 تحديات أسبوعية', ok:s => Object.values(s.weeks).filter(x => x >= WEEK_PASS).length >= 4 }
+];
+function award() { const fresh = BADGES.filter(b => !(b.id in state.badges) && b.ok(state)); for (const b of fresh) state.badges[b.id] = today(); return fresh; }
+
+/* ===== Questions ===== */
+// Repeatable random numbers, so the weekly challenge keeps the same questions all week (mulberry32)
+const seeded = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const mixed = (a, rnd) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const chosenUnits = () => UNIT.has(state.unit) ? [UNIT.get(state.unit)] : UNITS;
+const pool = () => chosenUnits().flatMap(u => u.words);
+// Up to a third of a round are words the player missed before
+function pickWords(n, ok = () => true) {
+  let p = pool().filter(ok); if (p.length < n) p = WORDS.filter(ok);
+  const miss = shuffle(p.filter(w => state.miss[w.id])).slice(0, Math.ceil(n / 3));
+  return shuffle([...miss, ...shuffle(p.filter(w => !miss.includes(w)))].slice(0, n));
+}
+// Two Arabic meanings that share a word could both look right, so they never appear together
+const parts = s => s.replace(/[()،؛,./]/g, ' ').split(/\s+/).map(x => x.replace(/^(وال|بال|لل|ال)/, '')).filter(x => x.length > 2);
+const clash = (a, b) => a.w === b.w || a.ar === b.ar || parts(a.ar).some(x => parts(b.ar).includes(x));
+const low = w => !w.pre && /^[a-z]/.test(w.w) ? w.form[0].toLowerCase() + w.form.slice(1) : w.form;   // a capital would give the answer away
+const alike = (a, b) => (a[0] === b[0] ? 3 : 0) + (a.slice(-2) === b.slice(-2) ? 2 : 0) - Math.abs(a.length - b.length);
+function ask(kind, w, rnd = Math.random) {
+  const f = kind === 'mean' ? x => x.ar : kind === 'gap' ? low : x => x.w;
+  let c = mixed(WORDS.filter(x => !clash(x, w)), rnd); if (kind === 'listen') c = c.sort((a, b) => alike(b.w, w.w) - alike(a.w, w.w)).slice(0, 8);
+  const opts = [f(w)]; for (const x of kind === 'listen' ? mixed(c, rnd) : c) { if (opts.length === 4) break; if (!opts.includes(f(x))) opts.push(f(x)); }
+  return { kind, w, ok:f(w), opts:mixed(opts, rnd) };
+}
+const PROMPT = {
+  mean:q => [h('p', { cls:'muted' }, 'ما معنى هذه الكلمة؟'), h('p', { cls:'word' }, en(q.w.w))],
+  word:q => [h('p', { cls:'muted' }, 'اختر الكلمة الإنجليزية'), h('p', { cls:'word' }, q.w.ar)],
+  gap:q => [h('p', { cls:'sentence', lang:'en', dir:'ltr' }, q.w.pre, h('span', { cls:'gap' }, '\u00a0'), q.w.post), h('p', { cls:'muted' }, q.w.exAr)],
+  listen:q => noVoice() ? [h('p', { cls:'muted' }, 'اقرأ الرمز الصوتي ثم اختر الكلمة'), h('p', { cls:'word ipa ltr' }, en(`/${q.w.ipa}/`))]
+    : [h('p', { cls:'muted' }, 'استمع ثم اختر الكلمة'), btn('استمع مرة أخرى', () => speak(q.w.w), 'primary wide with-icon big-play', svg(ICON.sound), 'استمع'), btn('استمع ببطء', () => speak(q.w.w, { slow:true }), 'wide', 'ببطء')]
+};
+const optionBtns = (q, fn) => q.opts.map(o => btn(o, () => fn(o), '', q.kind === 'mean' ? o : en(o)));
+const paint = (q, bs, o) => bs.forEach((b, i) => { b.disabled = true; if (q.opts[i] === q.ok) b.classList.add('good'); else if (q.opts[i] === o) b.classList.add('wrong'); });
+const wordLine = w => h('div', { cls:'row' }, h('div', { cls:'grow' }, h('p', {}, h('strong', {}, en(w.w)), ' ', h('span', { cls:'ipa' }, en(`/${w.ipa}/`)), ' = ' + w.ar), h('p', { cls:'small ltr' }, en(w.ex))), soundBtn(w.w, w.w));
+
+/* ===== Clock for the timed games. It stops while the page is hidden. ===== */
+let ticker = null;
+const stopClock = () => { clearInterval(ticker); ticker = null; };
+function countdown(ms, onTick, onEnd) {
+  stopClock(); const c = { left:ms, paused:false }; let last = performance.now();
+  ticker = setInterval(() => {
+    const now = performance.now(); if (!document.hidden && !c.paused) c.left -= Math.min(500, now - last); last = now;
+    onTick(Math.max(0, c.left)); if (c.left <= 0) { stopClock(); onEnd(); }
+  }, 100);
+  return c;
+}
+function timerBar() {
+  const i = h('i', { style:'width:100%' }), el = h('div', { cls:'bar timer', role:'timer', 'aria-label':'الوقت المتبقي' }, i);
+  return { el, set(part) { i.style.width = part * 100 + '%'; el.classList.toggle('low', part < .25); } };
+}
+
+/* ===== A round ===== */
+let session = null;
+const busy = () => !!session;
+const alive = s => session === s && !s.over;
+function start(game, path = false) {
+  if (GAMES[game]?.hearts && !hearts()) return go('hearts');
+  const s = session = { game, path, i:0, right:0, tries:0 };
+  if (game === 'listen') s.qs = pickWords(10).map(w => ask('listen', w));
+  if (game === 'practice') { const miss = WORDS.filter(w => state.miss[w.id]); s.qs = shuffle([...shuffle(miss), ...shuffle(pool().filter(w => !miss.includes(w)))].slice(0, 8)).map((w, i) => ask(['mean', 'gap', 'word'][i % 3], w)); }
+  if (game === 'week') { const rnd = seeded(weekNo(today()) * 10 + LV.indexOf(LEVEL)); s.qs = mixed(WORDS, rnd).slice(0, WEEK_Q).map((w, i) => { const k = ['mean', 'gap', 'word', 'listen'][i % 4], q = ask(k, w, rnd); return q; }); }
+  if (game === 'build') s.qs = pickSentences(6);
+  if (game === 'story') s.unit = nextStory();
+  if (location.hash === '#play') render(); else location.hash = 'play';
+}
+const leave = () => go(session && !session.path && GAMES[session.game] ? 'games' : '');
+function topBar(done, all, withHearts) {
+  return h('div', { cls:'top' }, btn('إنهاء الجولة والعودة', leave, 'icon', svg(ICON.close)),
+    h('div', { cls:'grow' }, h('h1', { tabindex:-1, style:'font-size:1rem' }, nameOf(session.game)), all && bar(100 * done / all, 'تقدّم الجولة')),
+    withHearts ? heartRow() : all && h('span', { cls:'num muted small' }, `${Math.min(done + 1, all)} من ${all}`));
+}
+// Close the round: points, best score, station, week, badges
+function end(out = false) {
+  const s = session, g = s.game, t = today(); if (!s || s.over) return; s.over = true; s.out = out; stopClock();
+  const complete = !out && (g === 'memory' || s.right > 0), week = weekNo(t);
+  let xp = g === 'memory' ? 10 + (s.tries <= 9 ? 5 : 0) : g === 'build' ? 2 * s.right : g === 'week' ? 2 * Math.max(0, s.right - (state.weeks[week] || 0)) : g === 'practice' || GAMES[g].hearts ? s.right : Math.min(20, s.right);
+  if (complete && GAMES[g]?.hearts) xp += 5;
+  if (complete) {
+    if (GAMES[g]) {
+      state.plays[g] = (state.plays[g] || 0) + 1;
+      const score = g === 'memory' ? s.tries : s.right, old = state.best[g]; s.record = old != null && (g === 'memory' ? score < old : score > old);
+      if (old == null || s.record) state.best[g] = score;
+    }
+    if (g === 'story') state.stories[s.unit.id] = 1;
+    if (g === 'practice' && s.right * 2 >= s.qs.length && hearts() < MAX_HEARTS) { state.hearts.n++; s.heart = true; }
+    if (s.path) { const done = pathDone() + 1; state.path = { day:t, done }; xp += 5; if (done === 5) state.paths++; }
+  }
+  if (g === 'week') state.weeks[week] = Math.max(state.weeks[week] || 0, s.right);
+  if (xp) state.xp[t] = xpToday() + xp;
+  s.xp = xp; s.badges = award(); save(); render();
+}
+function resultScreen() {
+  const s = session, g = s.game, done = pathDone(), next = s.path && done < 5 && !s.out ? pathOf(today())[done] : null;
+  const score = g === 'memory' ? ['عدد المحاولات', s.tries] : s.qs ? ['الإجابات الصحيحة', `${s.right} من ${s.qs.length}`] : g === 'story' ? ['من أول مرة', `${s.right} من ${s.total}`] : ['الإجابات الصحيحة', s.right];
+  return { nodes:[h('section', { cls:'panel stack', style:'text-align:center' }, h('h1', { tabindex:-1 }, s.out ? 'انتهت القلوب' : g === 'week' ? (s.right >= WEEK_PASS ? 'اجتزت تحدي الأسبوع' : 'انتهى التحدي') : 'انتهت الجولة'),
+    h('p', { cls:'muted' }, nameOf(g)), h('p', {}, score[0]), h('p', { cls:'score num' }, score[1]), s.record && h('p', { cls:'due', style:'justify-self:center' }, 'أفضل نتيجة لك'),
+    h('p', { cls:'num' }, `النقاط: +${s.xp}. مجموع اليوم: ${xpToday()} من ${GOAL}.`), s.heart && h('p', {}, 'كسبت قلبًا.'), g === 'week' && s.right < WEEK_PASS && h('p', { cls:'muted' }, `تحتاج إلى ${WEEK_PASS} إجابة صحيحة. يمكنك إعادة المحاولة حتى يوم الجمعة.`), storageNotice()),
+    s.last && h('section', { cls:'panel stack' }, h('h2', {}, 'الكلمة الأخيرة'), wordLine(s.last)),
+    s.badges.length > 0 && h('section', { cls:'panel stack' }, h('h2', {}, 'أوسمة جديدة'), h('ul', { cls:'badges' }, s.badges.map(b => h('li', { cls:'got' }, h('strong', {}, b.name), h('p', { cls:'small' }, b.how))))),
+    s.out ? btn('راجع أخطاءك واكسب قلبًا', () => start('practice'), 'primary wide') : next ? btn('المحطة التالية: ' + nameOf(next), () => start(next, true), 'primary wide') : s.path ? h('p', { cls:'notice' }, 'أكملت مسار اليوم. نلتقي غدًا.') : btn(g === 'story' ? 'القصة التالية' : 'العب مرة أخرى', () => start(g), 'primary wide'),
+    btn('العودة', leave, 'wide')] };
+}
+
+const PLAY = {};
+// Questions with an explanation after each answer
+PLAY.listen = PLAY.practice = PLAY.week = () => {
+  const s = session, q = s.qs[s.i], useHearts = !!GAMES[s.game]?.hearts, box = h('div', { cls:'stack' });
+  const bs = optionBtns(q, o => {
+    const ok = o === q.ok, last = s.i === s.qs.length - 1; paint(q, bs, o);
+    if (ok) { s.right++; if (s.game === 'practice') delete state.miss[q.w.id]; } else { state.miss[q.w.id] = LEVEL; if (useHearts) loseHeart(); }
+    save(); const out = useHearts && !ok && !hearts() && !last;
+    const next = btn(out || last ? 'عرض النتيجة' : 'السؤال التالي', () => { if (out || last) return end(out); s.i++; render(); }, 'primary wide');
+    box.replaceChildren(h('section', { cls:'fb ' + (ok ? 'ok' : 'no'), role:'status' }, h('h2', {}, ok ? 'صحيح' : 'غير صحيح'), wordLine(q.w)), next);
+    next.focus({ preventScroll:true }); box.scrollIntoView({ block:'nearest' });
+  });
+  return { say:q.kind === 'listen' && q.w.w, nodes:[topBar(s.i, s.qs.length, useHearts), h('section', { cls:'panel stack', style:'text-align:center' }, PROMPT[q.kind](q)), h('div', { cls:'options' }, bs), box] };
+};
+// Word sprint: 60 seconds, instant marking
+PLAY.sprint = () => {
+  const s = session, box = h('div', { cls:'stack' }), t = timerBar(), info = h('p', { cls:'row num' }), ALL = 6e4; let queue = [], clock;
+  const tell = left => { t.set(left / ALL); info.replaceChildren(h('span', { cls:'grow' }, `الوقت: ${Math.ceil(left / 1000)} ث`), h('strong', {}, `صحيح: ${s.right}`)); };
+  function next() {
+    if (!alive(s)) return; if (!queue.length) queue = pickWords(30); const w = queue.pop(), q = ask(Math.random() < .5 ? 'mean' : 'word', w); s.last = null;
+    const bs = optionBtns(q, o => {
+      const ok = o === q.ok; paint(q, bs, o); if (ok) s.right++; else { state.miss[w.id] = LEVEL; clock.left -= 3000; clock.paused = true; }
+      tell(Math.max(0, clock.left)); setTimeout(() => { clock.paused = false; next(); }, ok ? 180 : 1100);
+    });
+    box.replaceChildren(h('section', { cls:'panel stack', style:'text-align:center', tabindex:-1, 'data-focus':true }, PROMPT[q.kind](q)), h('div', { cls:'options' }, bs)); box.firstChild.focus({ preventScroll:true });
+  }
+  tell(ALL);
+  return { nodes:[topBar(), t.el, info, box], start() { clock = countdown(ALL, tell, () => end()); next(); } };
+};
+// Speed challenge: true or false, less time after every right answer, the first mistake ends it
+PLAY.speed = () => {
+  const s = session, box = h('div', { cls:'stack' }), t = timerBar(), info = h('p', { cls:'num', role:'status' }); let queue = [];
+  function next() {
+    if (!alive(s)) return; if (!queue.length) queue = pickWords(30);
+    const w = queue.pop(), truth = Math.random() < .5, shown = truth ? w : shuffle(WORDS.filter(x => !clash(x, w)))[0], all = Math.max(2000, 6000 - 200 * s.right);
+    info.textContent = `إجابات متتالية: ${s.right}`; t.set(1);
+    const lose = () => { if (!alive(s)) return; state.miss[w.id] = LEVEL; s.last = w; end(); };
+    const say = v => { stopClock(); bs.forEach(b => b.disabled = true); if (v !== truth) return lose(); s.right++; bs[v ? 0 : 1].classList.add('good'); setTimeout(next, 180); };
+    const bs = [btn('المعنى صحيح', () => say(true), '', 'صحيح'), btn('المعنى خطأ', () => say(false), '', 'خطأ')];
+    box.replaceChildren(h('section', { cls:'panel stack', style:'text-align:center', tabindex:-1, 'data-focus':true }, h('p', { cls:'word' }, en(w.w)), h('p', { cls:'prompt' }, shown.ar)), h('div', { cls:'two' }, bs)); box.firstChild.focus({ preventScroll:true });
+    countdown(all, left => t.set(left / all), lose);
+  }
+  return { nodes:[topBar(), t.el, info, h('p', { cls:'muted' }, 'هل هذا هو معنى الكلمة؟'), box], start:next };
+};
+// Memory pairs
+PLAY.memory = () => {
+  const s = session, ws = pickWords(6, w => w.w.length <= 11 && w.ar.length <= 13).reduce((a, w) => a.some(x => clash(x, w)) ? a : [...a, w], []);
+  for (const w of shuffle(WORDS)) { if (ws.length >= 6) break; if (w.w.length <= 11 && w.ar.length <= 13 && !ws.some(x => clash(x, w))) ws.push(w); }
+  const note = h('p', { role:'status', cls:'num' }, 'المحاولات: 0'); let open = [], found = 0, timer = 0;
+  const cards = shuffle(ws.flatMap(w => [{ w, side:'en' }, { w, side:'ar' }]));
+  cards.forEach((c, i) => { c.b = btn('', () => flip(c)); c.n = i + 1; hide(c); });
+  function hide(c) { c.up = false; c.b.className = 'down'; c.b.replaceChildren('؟'); c.b.setAttribute('aria-label', `بطاقة ${c.n}، مقلوبة`); }
+  function reveal(c) { c.up = true; c.b.className = 'sel'; c.b.replaceChildren(c.side === 'en' ? en(c.w.w) : c.w.ar); c.b.setAttribute('aria-label', `بطاقة ${c.n}: ${c.side === 'en' ? c.w.w : c.w.ar}`); }
+  const close = () => { clearTimeout(timer); timer = 0; open.forEach(hide); open = []; };
+  function flip(c) {
+    if (c.up || !alive(s)) return; if (open.length === 2) close();
+    reveal(c); open.push(c); if (c.side === 'en') speak(c.w.w); if (open.length < 2) return;
+    s.tries++; const [a, b] = open, ok = a.w === b.w;
+    note.replaceChildren(`المحاولات: ${s.tries}. `, ok ? h('span', {}, 'زوج صحيح: ', en(a.w.w), ' = ' + a.w.ar) : 'غير متطابقتين.');
+    if (!ok) { timer = setTimeout(() => { if (alive(s)) close(); }, 1300); return; }
+    open.forEach(x => { x.b.disabled = true; x.b.className = 'good'; }); open = []; if (++found === ws.length) setTimeout(() => { if (alive(s)) end(); }, 700);
+  }
+  return { nodes:[topBar(), h('p', { cls:'muted' }, 'اكشف بطاقتين في كل محاولة: كلمة ومعناها.'), note, h('div', { cls:'cards', role:'group', 'aria-label':'بطاقات الذاكرة' }, cards.map(c => c.b))] };
+};
+// Sentence builder. First and last words keep their capital and full stop, so there is one natural order.
+// Lists (eggs, milk, rice) and pairs of names are left out, because their parts can swap places.
+function pickSentences(n) {
+  const from = us => us.flatMap(u => [...u.words.map(w => [w.ex, w.exAr]), ...u.grammar.ex]).filter(([e]) => { const k = e.split(' ').length; return k >= 4 && k <= 9 && !/[–—"…:;]|[.!?].+$/.test(e.replace(/[.!?]$/, '')) && (e.match(/,/g) || []).length < 2 && !/^[A-Z]\w+ and [A-Z]/.test(e); });
+  let list = shuffle(from(chosenUnits())); if (list.length < n) list = shuffle(from(UNITS));
+  return list.slice(0, n).map(([e, ar]) => ({ full:e, ar, tokens:e.split(' ') }));
+}
+PLAY.build = () => {
+  const s = session, q = s.qs[s.i], box = h('div', { cls:'stack' }); let bank = shuffle(q.tokens.map((_, i) => i)), line = [], locked = false;
+  while (bank.map(i => q.tokens[i]).join(' ') === q.full) bank = shuffle(bank);
+  const A = h('div', { cls:'tray', dir:'ltr', role:'group', 'aria-label':'جملتك' }), B = h('div', { cls:'tray bank', dir:'ltr', role:'group', 'aria-label':'الكلمات المتاحة' });
+  const check = btn('تحقّق من ترتيب الجملة', submit, 'primary wide', 'تحقّق');
+  const move = (k, to) => { bank = bank.filter(x => x !== k); line = line.filter(x => x !== k); if (to < 0) bank.push(k); else line.splice(to, 0, k); draw(k); };
+  // Tap to move a word, or drag it to a position
+  function chip(k) {
+    const inLine = line.includes(k), word = q.tokens[k]; let from = null, moved = false;
+    const c = btn(inLine ? `${word}، إعادة إلى الكلمات المتاحة` : `${word}، إضافة إلى الجملة`, () => { if (!moved && !locked) move(k, inLine ? -1 : line.length); moved = false; }, 'chip', en(word));
+    c.dataset.k = k;
+    c.addEventListener('pointerdown', e => { if (locked || e.button) return; from = [e.clientX, e.clientY]; moved = false; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', e => {
+      if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (!moved && Math.hypot(dx, dy) < 8) return;
+      moved = true; c.classList.add('drag'); c.style.transform = `translate(${dx}px,${dy}px)`;
+    });
+    c.addEventListener('pointerup', e => {
+      if (!from) return; from = null; if (!moved) return; const r = A.getBoundingClientRect(), x = e.clientX, y = e.clientY;
+      if (y < r.top - 16 || y > r.bottom + 16) return move(k, -1);
+      // Position = number of other words before the drop point (left to right, row by row)
+      move(k, [...A.children].filter(o => o !== c && 'k' in o.dataset).filter(o => { const b = o.getBoundingClientRect(); return b.bottom < y || (b.top <= y && b.left + b.width / 2 < x); }).length);
+    });
+    c.addEventListener('pointercancel', () => { from = null; moved = false; c.classList.remove('drag'); c.style.transform = ''; });
+    return c;
+  }
+  function draw(k) {
+    A.replaceChildren(...(line.length ? line.map(chip) : [h('span', { cls:'muted', dir:'rtl' }, 'اضغط الكلمات بالترتيب أو اسحبها إلى هنا')])); B.replaceChildren(...bank.map(chip));
+    check.disabled = bank.length > 0; check.style.opacity = bank.length ? .5 : 1; if (k != null) document.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll:true });
+  }
+  function submit() {
+    if (locked || bank.length) return; locked = true; const got = line.map(i => q.tokens[i]).join(' '), ok = got === q.full, last = s.i === s.qs.length - 1;
+    A.classList.add(ok ? 'good' : 'wrong'); A.querySelectorAll('button').forEach(b => b.disabled = true); B.hidden = check.hidden = true; if (ok) s.right++; else loseHeart();
+    const out = !ok && !hearts() && !last, next = btn(out || last ? 'عرض النتيجة' : 'الجملة التالية', () => { if (out || last) return end(out); s.i++; render(); }, 'primary wide');
+    box.replaceChildren(h('section', { cls:'fb ' + (ok ? 'ok' : 'no'), role:'status' }, h('h2', {}, ok ? 'صحيح' : 'الترتيب مختلف'), !ok && h('p', {}, 'الجملة المطلوبة:'), h('div', { cls:'row' }, h('p', { cls:'grow ltr' }, en(q.full)), soundBtn(q.full, 'الجملة')), h('p', { cls:'muted' }, q.ar)), next);
+    next.focus({ preventScroll:true }); box.scrollIntoView({ block:'nearest' }); if (ok) speak(q.full);
+  }
+  draw();
+  return { nodes:[topBar(s.i, s.qs.length, true), h('p', { cls:'prompt' }, 'رتّب الكلمات: ', h('strong', {}, q.ar)), A, B, check, box] };
+};
+// Gap story: the marked words of a unit's reading go back into the text
+const marksOf = u => u.reading.text.split(/\[([^\]]+)\]/).filter((_, i) => i % 2);
+function nextStory() { const us = chosenUnits(), left = us.filter(u => !state.stories[u.id]); return left[0] || shuffle(us)[0]; }
+// The deck word behind a mark, for the hint. Phrases are compared word by word, so "looking forward to" finds "look forward to".
+const IRREGULAR = { broke:'break', won:'win' };
+function wordOf(u, mark) {
+  const m = mark.toLowerCase(), hit = u.words.find(w => [w.w.toLowerCase(), w.form.toLowerCase()].includes(m) || w.w === IRREGULAR[m]); if (hit) return hit;
+  const common = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i; }, ms = m.split(' ');
+  const [w, n] = u.words.map(x => { const ws = x.w.toLowerCase().split(' '); return [x, ws.length === ms.length ? ws.reduce((sum, y, i) => sum + common(y, ms[i]), 0) : 0]; }).sort((a, b) => b[1] - a[1])[0];
+  return n >= 3 && n >= Math.min(4, w.w.length - 1) ? w : null;       // null: the hint shows the first letter instead
+}
+PLAY.story = () => {
+  const s = session, u = s.unit, segs = u.reading.text.split(/\[([^\]]+)\]/), gaps = []; let at = 0, over = false;
+  const note = h('p', { role:'status', cls:'muted' }, 'اختر الكلمة المناسبة للفراغ المحدد.'), box = h('div', { cls:'stack' });
+  const body = h('div', { cls:'story', lang:'en', dir:'ltr' }, segs.map((x, i) => {
+    if (i % 2 === 0) return x.split('\n').flatMap((t, j) => j ? [h('br'), t] : t);
+    const g = { mark:x, n:gaps.length, tries:0, w:wordOf(u, x) }; g.b = btn(`فراغ ${g.n + 1}`, () => { if (!g.full && !over) { at = g.n; draw(); } }, '', String(g.n + 1)); gaps.push(g); return g.b;
+  }));
+  s.total = gaps.length;
+  const bank = shuffle(gaps.map(g => g.mark)).map(m => { const b = btn(m + '، ضع في الفراغ المحدد', () => put1(m, b), 'chip', en(m)); return b; });
+  const hintText = g => g.w ? [`الفراغ ${g.n + 1}: المعنى «${g.w.ar}».`] : [`الفراغ ${g.n + 1}: يبدأ بحرف `, en(g.mark[0]), '.'];
+  const hint = btn('أظهر معنى الكلمة الناقصة', () => { gaps[at].tries = Math.max(1, gaps[at].tries); note.replaceChildren(...hintText(gaps[at])); }, '', 'تلميح');
+  function draw() { gaps.forEach(g => { if (g.full) return; g.b.className = g.n === at ? 'sel' : ''; g.b.setAttribute('aria-pressed', String(g.n === at)); }); }
+  function put1(m, b) {
+    const g = gaps[at]; if (over || g.full) return;
+    if (m === g.mark) {
+      g.full = true; g.b.disabled = true; g.b.className = 'good'; g.b.replaceChildren(m); g.b.setAttribute('aria-label', `فراغ ${g.n + 1}: ${m}`); b.hidden = true; if (!g.tries) s.right++;
+      note.replaceChildren('صحيح: ', en(m), g.w ? ` = ${g.w.ar}` : ''); const rest = gaps.filter(x => !x.full); if (!rest.length) return done(false);
+      at = (rest.find(x => x.n > g.n) || rest[0]).n; draw(); gaps[at].b.scrollIntoView({ block:'nearest' }); return;
+    }
+    // The first miss in a gap only brings a hint. After that each miss costs a heart.
+    if (g.tries++) { loseHeart(); if (g.w) state.miss[g.w.id] = LEVEL; top.replaceWith(top = topBar(gaps.filter(x => x.full).length, gaps.length, true)); }
+    note.replaceChildren(h('strong', {}, 'ليست هذه الكلمة. '), ...hintText(g)); if (!hearts()) done(true);
+  }
+  function done(out) {
+    over = true; dock.hidden = true; const next = btn('عرض النتيجة', () => end(out), 'primary wide');
+    box.replaceChildren(h('section', { cls:'fb ' + (out ? 'no' : 'ok'), role:'status' }, h('h2', {}, out ? 'انتهت القلوب' : 'اكتملت القصة'), !out && !noVoice() && btn('استمع إلى القصة كاملة', () => speak(u.reading.text), 'wide with-icon', svg(ICON.sound), 'استمع إلى القصة')), next); next.focus({ preventScroll:true }); box.scrollIntoView({ block:'nearest' });
+  }
+  // The word bank stays at the bottom of the screen while the text scrolls
+  const dock = h('div', { cls:'dock stack' }, h('div', { cls:'row' }, h('div', { cls:'grow' }, note), hint), h('div', { cls:'tray bank', dir:'ltr', role:'group', 'aria-label':'الكلمات المتاحة' }, bank));
+  let top = topBar(0, gaps.length, true); draw();
+  return { nodes:[top, h('section', { cls:'panel stack' }, h('h2', { cls:'ltr' }, en(u.reading.title)), body), dock, box] };
+};
+
+/* ===== Screens ===== */
+const levelName = () => [en(LEVELS[LEVEL][0]), state.unit && UNIT.has(state.unit) ? `، ${UNIT.get(state.unit).ar}` : `، ${LEVELS[LEVEL][1]}`];
+const heartInfo = () => { const n = hearts(); return n < MAX_HEARTS && h('p', { cls:'small', style:'text-align:center' }, `القلب التالي بعد ${nextHeart()} دقيقة تقريبًا.`); };
+function homeScreen() {
+  const done = pathDone(), order = pathOf(today()), xp = xpToday(), w = weekNo(today()), best = state.weeks[w], left = weekStart(w + 1) - today();
+  return { nodes:[header('ألعاب الإنجليزية', levelName()), storageNotice(), voiceNotice(),
+    h('section', { cls:'panel today stack' }, h('div', { cls:'stats' }, h('div', {}, h('strong', { cls:'num' }, xp), 'نقاط اليوم'), h('div', {}, h('strong', { cls:'num' }, streak(state)), 'سلسلة الأيام'), h('div', {}, h('strong', { cls:'num' }, `${done}/5`), 'محطات اليوم')),
+      bar(Math.min(100, 100 * xp / GOAL), 'هدف اليوم'), h('p', { cls:'small num', style:'text-align:center' }, xp >= GOAL ? 'وصلت إلى هدف اليوم.' : `باقي ${GOAL - xp} نقطة على هدف اليوم.`), heartRow(), heartInfo(),
+      done < 5 ? btn(done ? `تابع من حيث توقفت: ${nameOf(order[done])}` : 'ابدأ مسار اليوم', () => start(order[done], true), 'primary wide') : btn('جولة إضافية', () => go('games'), 'primary wide')),
+    h('section', { cls:'panel' }, h('h2', {}, 'مسار اليوم'), h('p', { cls:'small muted' }, 'خمس محطات قصيرة، من 5 إلى 10 دقائق.'), h('ol', { cls:'path' }, order.map((g, i) => h('li', { cls:i < done ? 'past' : i === done ? 'now' : '', 'aria-current':i === done && 'step' }, h('span', { cls:'dot', 'aria-hidden':'true' }, i < done ? svg(ICON.check) : i + 1), h('div', { cls:'grow' }, h('strong', {}, nameOf(g)), h('p', { cls:'small muted' }, i < done ? 'اكتملت' : i === done ? 'المحطة التالية' : 'بعد المحطة السابقة')))))),
+    h('section', { cls:'panel stack' }, h('h2', {}, 'تحدي الأسبوع'), h('p', { cls:'muted' }, `${WEEK_Q} سؤالًا من مستواك، وهي نفسها طوال الأسبوع. تجتازه بـ${WEEK_PASS} إجابة صحيحة، ولا يستهلك القلوب.`), h('p', { cls:'num' }, (best == null ? 'لم تجرّبه هذا الأسبوع.' : `أفضل نتيجة لك: ${best} من ${WEEK_Q}${best >= WEEK_PASS ? '، اجتزته' : ''}.`) + (left === 1 ? ' ينتهي اليوم.' : ` الأيام المتبقية: ${left}.`)), btn(best == null ? 'ابدأ التحدي' : 'أعد التحدي', () => start('week'), 'wide')),
+    h('div', { cls:'two' }, h('a', { cls:'link', href:'english-trainer.html' }, 'الكورس'), h('a', { cls:'link', href:'english-exam.html' }, 'مركز الامتحانات'))] };
+}
+function gamesScreen() {
+  const pick = (label, value, opts, fn) => { const el = h('select', { 'aria-label':label, on:{ change:() => fn(el.value) } }, opts.map(([v, t]) => h('option', { value:v }, t))); el.value = value; return h('label', {}, h('span', { cls:'small muted' }, label), el); };
+  const miss = WORDS.filter(w => state.miss[w.id]).length;
+  return { nodes:[h('h1', { tabindex:-1 }, 'الألعاب'), h('div', { cls:'two' }, pick('المستوى', LEVEL, LV.map(l => [l, LEVELS[l].join(' · ')]), openLevel), pick('الكلمات', state.unit, [['', 'كل وحدات المستوى'], ...UNITS.map((u, i) => [u.id, `${i + 1}. ${u.ar}`])], v => { state.unit = v; save(); render(); })),
+    h('div', { cls:'row' }, h('span', { cls:'grow' }, heartRow()), h('span', { cls:'small muted' }, hearts() < MAX_HEARTS ? `القلب التالي بعد ${nextHeart()} د` : 'القلوب كاملة')),
+    h('ul', { cls:'decks' }, Object.entries(GAMES).map(([g, x]) => h('li', {}, btn(`${x.name}. ${x.how}`, () => start(g), 'deck', h('span', { cls:'row' }, h('strong', { cls:'grow' }, x.name), x.hearts && h('span', { cls:'small muted' }, 'بالقلوب')), h('span', { cls:'muted' }, x.how), h('span', { cls:'small muted num' }, g === 'story' ? `القصص المكتملة في هذا المستوى: ${UNITS.filter(u => state.stories[u.id]).length} من ${UNITS.length}` : state.best[g] == null ? 'لم تلعبها بعد' : `${x.best}: ${state.best[g]}`))))),
+    h('section', { cls:'panel stack' }, h('h2', {}, EXTRA.practice), h('p', { cls:'muted' }, miss ? `كلمات أخطأت فيها في هذا المستوى: ${miss}. التدريب بلا قلوب، ويعيد لك قلبًا.` : 'لا أخطاء مسجّلة في هذا المستوى. يمكنك التدرّب على كلمات عشوائية بلا قلوب.'), btn('ابدأ التدريب', () => start('practice'), 'wide'))] };
+}
+function heartsScreen() {
+  if (hearts()) return homeScreen();
+  return { nodes:[header('لا توجد قلوب الآن', null, ''), h('section', { cls:'panel stack', style:'justify-items:center;text-align:center' }, heartRow(), h('p', {}, `القلب التالي بعد ${nextHeart()} دقيقة تقريبًا. راجع أخطاءك الآن لتكسب قلبًا، أو العب لعبة لا تستهلك القلوب.`)),
+    btn('راجع أخطاءك واكسب قلبًا', () => start('practice'), 'primary wide'), ['sprint', 'speed', 'memory'].map(g => btn(nameOf(g), () => start(g), 'wide'))] };
+}
+let importMsg = null;
+function awardsScreen() {
+  const msg = importMsg; importMsg = null; const from = weekStart(weekNo(today())), names = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'], short = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'], got = BADGES.filter(b => b.id in state.badges).length;
+  return { nodes:[h('h1', { tabindex:-1 }, 'الإنجازات'), storageNotice(),
+    h('section', { cls:'panel stack' }, h('div', { cls:'stats num' }, h('div', {}, h('strong', {}, xpTotal(state)), 'مجموع النقاط'), h('div', {}, h('strong', {}, streak(state)), 'سلسلة الأيام'), h('div', {}, h('strong', {}, Object.values(state.plays).reduce((a, b) => a + b, 0)), 'جولات مكتملة')), h('h2', {}, 'نقاط هذا الأسبوع'),
+      h('ol', { cls:'week', style:'margin:0;padding:0' }, names.map((n, i) => { const x = state.xp[from + i] || 0; return h('li', { cls:x >= GOAL && 'hit', 'aria-label':`${n}: ${x} نقطة` }, h('span', { 'aria-hidden':'true' }, h('strong', {}, short[i]), h('span', { cls:'num small' }, x))); })), h('p', { cls:'small muted' }, `الأيام الملوّنة وصلت إلى هدف ${GOAL} نقطة.`)),
+    h('section', { cls:'panel stack' }, h('h2', {}, `الأوسمة: ${got} من ${BADGES.length}`), h('ul', { cls:'badges' }, BADGES.map(b => { const on = b.id in state.badges; return h('li', { cls:on && 'got' }, h('strong', {}, b.name), h('p', { cls:'small' }, b.how), h('p', { cls:'small muted' }, on ? 'حصلت عليه' : 'لم تحصل عليه بعد')); }))),
+    h('section', { cls:'panel stack' }, h('h2', {}, 'نسخة من تقدّمك'), h('p', { cls:'muted' }, 'تقدّم الألعاب محفوظ على هذا الجهاز فقط، وهو منفصل عن تقدّم الكورس.'), h('div', { cls:'two' }, btn('تصدير تقدّم الألعاب إلى ملف JSON', () => download('english-games', { app:'english-games', exported:new Date().toISOString(), ...state }), 'primary', 'تصدير'), btn('استيراد تقدّم الألعاب من ملف JSON', () => $('file').click(), '', 'استيراد')), h('div', { id:'import-msg', role:'status' }, msg))] };
+}
+// Keep the higher value of everything (memory: the lower number of tries)
+function merge(a, b) {
+  const out = structuredClone(a), max = k => { for (const [x, n] of Object.entries(b[k])) out[k][x] = Math.max(out[k][x] || 0, n); };
+  max('xp'); max('plays'); max('weeks'); out.paths = Math.max(a.paths, b.paths);
+  for (const [g, n] of Object.entries(b.best)) out.best[g] = out.best[g] == null ? n : g === 'memory' ? Math.min(out.best[g], n) : Math.max(out.best[g], n);
+  out.stories = { ...b.stories, ...a.stories }; out.miss = { ...b.miss, ...a.miss }; if (b.path.day > a.path.day || (b.path.day === a.path.day && b.path.done > a.path.done)) out.path = b.path;
+  for (const [id, d] of Object.entries(b.badges)) out.badges[id] = Math.min(out.badges[id] ?? d, d);
+  return out;
+}
+$('file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let r = null; try { const j = JSON.parse(await f.text()); if (!j.app || j.app === 'english-games') r = clean(j); } catch { /* not JSON: reported below */ }
+  const box = $('import-msg'); if (!box) return;
+  if (!r) { box.replaceChildren(h('p', { cls:'notice' }, 'هذا الملف ليس نسخة صالحة من تقدّم الألعاب. اختر ملف JSON صدّرته من هذه الصفحة. لم يتغيّر شيء.')); return; }
+  const apply = next => { state = { ...next, level:LEVEL, unit:state.unit }; award(); save(); importMsg = h('p', {}, 'تم الاستيراد.'); render(); };
+  box.replaceChildren(h('div', { cls:'notice stack' }, h('p', { cls:'num' }, `مجموع النقاط في الملف: ${xpTotal(r.state)}.`),
+    btn('ادمجه مع تقدّمي', () => apply(merge(state, r.state)), 'primary'), btn('استبدل تقدّمي به', () => apply(r.state)), btn('إلغاء الاستيراد', () => box.replaceChildren(), 'ghost', 'إلغاء')));
+});
+
+/* ===== Routing ===== */
+function render() {
+  if (!UNITS.length) return;
+  const hash = location.hash.slice(1); stopSpeech(); stopClock(); if (hash !== 'play') session = null;
+  const view = session ? (session.over ? resultScreen() : PLAY[session.game]()) : hash === 'games' ? gamesScreen() : hash === 'awards' ? awardsScreen() : hash === 'hearts' ? heartsScreen() : homeScreen();
+  $('app').replaceChildren(...view.nodes.flat(Infinity).filter(Boolean));
+  document.body.classList.toggle('in-session', !!session); $('nav').hidden = !!session;
+  const tab = (name, to, on) => { const x = btn(name, () => go(to)); if (on) x.setAttribute('aria-current', 'page'); return x; };
+  $('nav').replaceChildren(h('div', {}, tab('اليوم', '', !['games', 'awards'].includes(hash)), tab('الألعاب', 'games', hash === 'games'), tab('الإنجازات', 'awards', hash === 'awards')));
+  scrollTo(0, 0); $('app').querySelector('h1')?.focus({ preventScroll:true });
+  if (view.say) speak(view.say); view.start?.();
+}
+// Load a level. The old one stays saved as the choice until the new one is ready.
+function openLevel(l) {
+  UNITS = []; session = null; $('nav').hidden = true;
+  return boot([fileOf(l)], validCourse, files => { setData(files[fileOf(l)]); state.level = l; if (!UNIT.has(state.unit)) state.unit = ''; save(); render(); });
+}
+addEventListener('hashchange', render);
+// Another tab changed the progress: reload it so that this tab does not overwrite it
+addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || session) return; const r = clean(get(KEY)); if (r) { state = { ...r.state, level:LEVEL, unit:UNIT.has(r.state.unit) ? r.state.unit : '' }; render(); } });
+{
+  const course = get(TRAINER); americanVoice = course?.acc === 'us';
+  state = clean(get(KEY))?.state || blank(); openLevel(state.level || (LV.includes(course?.level) ? course.level : 'a1'));
+}
+</script>
+</body>
+</html>
