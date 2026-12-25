@@ -1,0 +1,57 @@
+name: Sync src from release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "وسم الإصدار الذي تُنسخ أصوله إلى src/ (مثال: v0.9-30)"
+        required: true
+        default: "v0.9-30"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-src
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch release assets into src/
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p src
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern index.html --pattern sw.js --pattern manifest.webmanifest \
+            --dir src --clobber
+          ls -l src/index.html src/sw.js src/manifest.webmanifest
+          sha256sum src/index.html src/sw.js src/manifest.webmanifest
+          test -s src/index.html
+          test -s src/sw.js
+          test -s src/manifest.webmanifest
+
+      - name: Commit to src/
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/index.html src/sw.js src/manifest.webmanifest
+          if git diff --cached --quiet; then
+            echo "src/ already matches $TAG — nothing to commit."
+            exit 0
+          fi
+          git commit -m "src: نسخ مصدر حتومي من الإصدار $TAG"
+          git push
