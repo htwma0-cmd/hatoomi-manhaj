@@ -1,0 +1,13 @@
+diff --git a/index.html b/index.html
+index a99752c..9a11781 100644
+--- a/index.html
++++ b/index.html
+@@ -17088,7 +17088,7 @@ return ret;
+ (function(){
+ 'use strict';
+ var ROUTE_KEY = 'lastRoute';
+-var VIEWS = ['home', 'quran', 'sections', 'settings', 'german', 'research', 'design', 'deck', 'nutrition', 'cards', 'tasks', 'secretary'];
++var VIEWS = ['home', 'quran', 'sections', 'settings', 'german', 'research', 'design', 'deck', 'nutrition', 'cards', 'tasks', 'secretary', 'english'];
+ var UI_SECS = ['appearance', 'reading', 'audio', 'notify', 'privacy', 'data', 'storage', 'rules', 'sync', 'about'];
+ function uGet(k, d){ return store.get('u9_' + k, d); }
+ function uSet(k, v){ store.set('u9_' + k, v); }
