@@ -1,0 +1,695 @@
+{"file":"german-b1-practice",
+"level":"B1",
+"decks":{"arbeit":{"order":[
+{"ok":["Ich interessiere mich für die Stelle, die Sie in der Zeitung angeboten haben."],"ar":"أنا مهتم بالوظيفة التي عرضتموها في الجريدة.","why":"في جملة الوصل يأتي الضمير {die} ثم الفاعل، والفعل المصرّف {haben} في الآخر."},
+{"ok":["Weil der Chef krank ist, wird die Besprechung verschoben."],"ar":"يؤجَّل الاجتماع لأن المدير مريض.","why":"بعد جملة {weil} يأتي فعل الجملة الرئيسية مباشرة."},
+{"ok":["Er arbeitet jeden Samstag, um mehr Geld zu verdienen."],"ar":"يعمل كل سبت ليكسب مالًا أكثر.","why":"في {um … zu} يأتي المصدر مع {zu} في آخر الجملة."},
+{"ok":["Könnten Sie mir bitte sagen, wann das Gespräch beginnt?"],"ar":"هل يمكنك أن تخبرني متى تبدأ المقابلة من فضلك؟","why":"في السؤال غير المباشر يقع الفعل في الآخر."},
+{"ok":["Obwohl sie viel Erfahrung hat, bekommt sie keine Stelle."],"ar":"لا تحصل على وظيفة مع أن لديها خبرة كبيرة.","why":"فعل جملة {obwohl} في آخرها، ثم يأتي فعل الجملة الرئيسية."},
+{"ok":["Die Kollegin, mit der ich arbeite, ist sehr hilfsbereit."],"ar":"الزميلة التي أعمل معها متعاونة جدًا.","why":"حرف الجر {mit} يسبق ضمير الوصل."},
+{"ok":["Nachdem er gekündigt hatte, suchte er eine neue Arbeit."],"ar":"بعد أن استقال بحث عن عمل جديد.","why":"{hatte} في آخر جملة {nachdem}، ثم يأتي فعل الجملة الرئيسية."},
+{"ok":["An deiner Stelle würde ich mit dem Chef sprechen."],"ar":"لو كنت مكانك لتحدثت مع المدير.","why":"{würde} في الموضع الثاني والمصدر في الآخر."}
+],
+"errors":[
+{"pre":"Ich habe gestern mit dem ","bad":"Kunde","ok":["Kunden"],"post":" telefoniert.","ar":"اتصلت أمس بالزبون.","why":"الاسم {der Kunde} يأخذ {n} في كل الحالات ما عدا Nominativ."},
+{"pre":"Nachdem er gegessen ","bad":"hat","ok":["hatte"],"post":", ging er ins Büro zurück.","ar":"بعد أن أكل عاد إلى المكتب.","why":"الجملة الرئيسية في الماضي، فجملة {nachdem} تحتاج إلى {hatte}."},
+{"pre":"Wir suchen einen ","bad":"neue","ok":["neuen"],"post":" Mitarbeiter.","ar":"نبحث عن موظف جديد.","why":"مذكر في Akkusativ بعد {einen}، فالنهاية {en}."},
+{"pre":"Die Rechnungen ","bad":"wurde","ok":["wurden"],"post":" gestern bezahlt.","ar":"دُفعت الفواتير أمس.","why":"الفاعل جمع، فالفعل {wurden}."},
+{"pre":"Er freut sich schon ","bad":"für","ok":["auf"],"post":" seinen Urlaub im Juli.","ar":"يتطلع إلى إجازته في يوليو.","why":"لشيء قادم نقول {sich freuen auf}."},
+{"pre":"Ich arbeite hier ","bad":"für","ok":["seit"],"post":" drei Jahren.","ar":"أعمل هنا منذ ثلاث سنوات.","why":"لبداية ما زالت مستمرة نستعمل {seit} مع Dativ."},
+{"pre":"Sie hat vergessen, den Chef ","bad":"anrufen","ok":["anzurufen"],"post":".","ar":"نسيت أن تتصل بالمدير.","why":"بعد {vergessen} نحتاج {zu}، وهي تدخل في وسط الفعل المنفصل."},
+{"pre":"Der Computer, ","bad":"der","ok":["den"],"post":" ich benutze, ist alt.","ar":"الحاسوب الذي أستعمله قديم.","why":"الضمير مفعول به في جملة الوصل، فنستعمل {den}."}
+],
+"cases":[
+{"s":"Ich spreche morgen mit ___ Chefin.","hint":"mein","ok":["meiner"],"ar":"سأتحدث غدًا مع مديرتي.","why":"{mit} تأخذ Dativ، والاسم مؤنث: {meiner}."},
+{"s":"Er hat ___ Vertrag unterschrieben.","hint":"der","ok":["den"],"ar":"وقّع العقد.","why":"مفعول به مذكر في Akkusativ: {den}."},
+{"s":"Wegen ___ Besprechung kann ich nicht kommen.","hint":"die","ok":["der"],"ar":"لا أستطيع المجيء بسبب الاجتماع.","why":"{wegen} تأخذ Genitiv، والاسم مؤنث: {der}."},
+{"s":"Wir suchen eine ___ Kollegin.","hint":"neu","ok":["neue"],"ar":"نبحث عن زميلة جديدة.","why":"مؤنث في Akkusativ بعد {eine}: النهاية {e}."},
+{"s":"Der Computer steht auf ___ Schreibtisch.","hint":"der","ok":["dem"],"ar":"الحاسوب على المكتب.","why":"مكان ثابت، والاسم مذكر في Dativ: {dem}."},
+{"s":"Er kümmert sich ___ die neuen Kollegen.","hint":"حرف الجر","ok":["um"],"ar":"يهتم بالزملاء الجدد.","why":"الفعل {sich kümmern} يأتي مع {um}."},
+{"s":"Nach ___ Ausbildung möchte sie weiterlernen.","hint":"die","ok":["der"],"ar":"تريد مواصلة التعلم بعد التدريب المهني.","why":"{nach} تأخذ Dativ، والاسم مؤنث: {der}."},
+{"s":"Ich danke ___ für die Hilfe.","hint":"Sie","ok":["Ihnen"],"ar":"أشكركم على المساعدة.","why":"{danken} يأخذ Dativ، ومنه {Ihnen} بحرف كبير."}
+],
+"paras":[
+{"title":"اليوم الأول في العمل","why":"الضمائر {ihn} و{sie} تعود على ما سبق، والكلمات {danach} و{zuerst} و{am Ende} ترتّب الأحداث.","parts":["Am Montag hatte Samir seinen ersten Arbeitstag in einer Bäckerei.","Um fünf Uhr morgens begrüßte ihn die Chefin an der Tür.","Danach zeigte sie ihm die Küche und stellte ihm die Kollegen vor.","Zuerst durfte er nur zuschauen, aber später machte er selbst Brötchen.","Am Ende des Tages war er müde, aber sehr zufrieden."]},
+{"title":"رسالة للتقدّم إلى وظيفة","why":"تبدأ الرسالة بالتحية ثم سبب الكتابة، وتأتي {außerdem} بعد السبب الأول، وتنتهي بالتحية الختامية.","parts":["Sehr geehrte Frau Berger,","in der Zeitung habe ich gelesen, dass Sie eine Verkäuferin suchen.","Diese Arbeit interessiert mich sehr, weil ich gern mit Menschen arbeite.","Außerdem habe ich schon zwei Jahre in einem Geschäft gearbeitet.","Über eine Einladung zu einem Gespräch würde ich mich freuen.","Mit freundlichen Grüßen, Lina Haddad"]}
+],
+"writing":[
+{"title":"أنت مريض","task":"اكتب رسالة إلى زميلك توماس، فأنت مريض ولا تستطيع المجيء إلى العمل غدًا.","points":["سبب غيابك","ما الذي يجب أن يفعله بدلًا منك","كلمة شكر"],"phrases":["Leider kann ich morgen nicht …","Könntest du bitte …?","Vielen Dank für deine Hilfe!"],"min":50,"model":["Hallo Thomas,","leider bin ich krank und kann morgen nicht zur Arbeit kommen. Ich habe Fieber und starke Kopfschmerzen, deshalb gehe ich gleich zum Arzt. Könntest du mich bitte bei der Besprechung um zehn Uhr vertreten? Die Unterlagen liegen auf meinem Schreibtisch. Außerdem muss jemand Herrn Krüger anrufen, weil er auf eine Antwort wartet.","Vielen Dank für deine Hilfe! Ich melde mich, sobald ich mehr weiß.","Viele Grüße","Samir"]},
+{"title":"العمل من البيت","task":"يناقش منتدى على الإنترنت العمل من البيت. اكتب رأيك.","points":["ميزة واحدة على الأقل","عيب واحد على الأقل","رأيك الشخصي"],"phrases":["Das hat Vorteile: …","Andererseits …","Meiner Meinung nach …"],"min":50,"model":["Immer mehr Menschen arbeiten zu Hause. Das hat Vorteile: Man spart Zeit, weil man nicht mehr zur Arbeit fahren muss, und man kann in Ruhe arbeiten. Andererseits sieht man die Kollegen nur selten und fühlt sich manchmal allein. Außerdem ist es schwer, Arbeit und Freizeit zu trennen.","Meiner Meinung nach ist eine Mischung am besten: Zwei Tage zu Hause und drei Tage im Büro finde ich ideal."]}
+]},
+"gesundheit":{"order":[
+{"ok":["Ich gehe zum Arzt, weil ich seit einer Woche huste."],"ar":"سأذهب إلى الطبيب لأنني أسعل منذ أسبوع.","why":"بعد {weil} يقع الفعل {huste} في آخر الجملة."},
+{"ok":["Der Arzt hat gesagt, dass ich mehr Wasser trinken soll."],"ar":"قال الطبيب إن عليّ أن أشرب ماء أكثر.","why":"في جملة {dass} يأتي المصدر ثم الفعل المصرّف {soll} في الآخر."},
+{"ok":["Wenn du gesund bleiben willst, solltest du dich mehr bewegen."],"ar":"إذا أردت أن تبقى بصحة جيدة فعليك أن تتحرك أكثر.","why":"بعد جملة {wenn} يأتي الفعل {solltest} مباشرة ثم الفاعل."},
+{"ok":["Das Medikament, das mir der Arzt verschrieben hat, hilft gut.","Das Medikament, das der Arzt mir verschrieben hat, hilft gut."],"ar":"الدواء الذي وصفه لي الطبيب مفيد.","why":"جملة الوصل بين فاصلتين وفعلها في الآخر، ثم يكمل فعل الجملة الرئيسية."},
+{"ok":["Bevor Sie die Tabletten nehmen, sollten Sie etwas essen."],"ar":"قبل أن تأخذ الحبوب ينبغي أن تأكل شيئًا.","why":"فعل جملة {bevor} في آخرها، وبعد الفاصلة يأتي الفعل الرئيسي."},
+{"ok":["Der Patient muss im Krankenhaus operiert werden."],"ar":"يجب أن تُجرى للمريض عملية في المستشفى.","why":"في المجهول مع الفعل الناقص يأتي التصريف الثالث ثم {werden} في الآخر."},
+{"ok":["Er hat aufgehört zu rauchen, um gesünder zu leben."],"ar":"توقف عن التدخين ليعيش حياة أكثر صحة.","why":"{zu} تسبق المصدر في الجزأين، والغرض يبدأ بـ {um}."},
+{"ok":["Können Sie mir einen Termin für nächste Woche geben?","Können Sie mir für nächste Woche einen Termin geben?"],"ar":"هل يمكنك أن تعطيني موعدًا للأسبوع القادم؟","why":"الفعل الناقص أولًا في السؤال، والمصدر {geben} في الآخر."}
+],
+"errors":[
+{"pre":"Ich hatte ","bad":"seit","ok":["vor"],"post":" drei Tagen einen Unfall.","ar":"وقع لي حادث قبل ثلاثة أيام.","why":"لحدث انتهى في الماضي نستعمل {vor} بمعنى «قبل»."},
+{"pre":"Er nimmt keine Tabletten, ","bad":"trotzdem","ok":["obwohl"],"post":" er krank ist.","ar":"لا يأخذ حبوبًا مع أنه مريض.","why":"الفعل {ist} في آخر الجملة، فنحتاج إلى الرابط {obwohl}."},
+{"pre":"Die Ärztin hilft ","bad":"die","ok":["den","dem"],"post":" Patienten.","ar":"تساعد الطبيبة المرضى.","why":"الفعل {helfen} يأخذ Dativ، والجمع هنا {den}."},
+{"pre":"Wenn ich mehr Zeit ","bad":"habe","ok":["hätte"],"post":", würde ich Sport machen.","ar":"لو كان لدي وقت أكثر لمارست الرياضة.","why":"مع {würde} في الجملة الثانية يكون الشرط غير حقيقي: {hätte}."},
+{"pre":"Nach ","bad":"die","ok":["der"],"post":" Operation musste sie im Bett bleiben.","ar":"اضطرت إلى البقاء في السرير بعد العملية.","why":"{nach} تأخذ Dativ، والاسم مؤنث: {der}."},
+{"pre":"Ich interessiere ","bad":"mir","ok":["mich"],"post":" für gesunde Ernährung.","ar":"أهتم بالتغذية الصحية.","why":"الضمير المنعكس مع {sich interessieren} في Akkusativ: {mich}."},
+{"pre":"Das ist ","bad":"ein","ok":["eine"],"post":" gefährliche Krankheit.","ar":"هذا مرض خطير.","why":"{die Krankheit} مؤنث: {eine}."},
+{"pre":"Der Arzt hat ihm ","bad":"geratet","ok":["geraten"],"post":", weniger zu arbeiten.","ar":"نصحه الطبيب بأن يعمل أقل.","why":"{raten} فعل غير منتظم، وتصريفه الثالث {geraten}."}
+],
+"cases":[
+{"s":"Nehmen Sie die Tropfen vor ___ Essen!","hint":"das","ok":["dem"],"ar":"خذ القطرات قبل الأكل!","why":"{vor} للزمن تأخذ Dativ، والاسم محايد: {dem}."},
+{"s":"Das Medikament hilft gegen ___ Husten.","hint":"der","ok":["den"],"ar":"هذا الدواء مفيد للسعال.","why":"{gegen} تأخذ Akkusativ، والاسم مذكر: {den}."},
+{"s":"Der Arzt hat ___ ein Rezept gegeben.","hint":"ich","ok":["mir"],"ar":"أعطاني الطبيب وصفة.","why":"الشخص مع {geben} في Dativ: {mir}."},
+{"s":"Bei ___ Schmerzen rufen Sie bitte an!","hint":"stark","ok":["starken"],"ar":"اتصل من فضلك عند الشعور بآلام شديدة!","why":"{bei} تأخذ Dativ، والجمع بلا أداة نهايته {en}."},
+{"s":"Sie hat sich ___ Arm gebrochen.","hint":"der","ok":["den"],"ar":"كُسرت ذراعها.","why":"مفعول به مذكر في Akkusativ: {den}."},
+{"s":"Er leidet ___ einer Allergie.","hint":"حرف الجر","ok":["an","unter"],"ar":"يعاني من حساسية.","why":"الفعل {leiden} يأتي مع {an} أو {unter} وDativ."},
+{"s":"Während ___ Untersuchung müssen Sie ruhig liegen.","hint":"die","ok":["der"],"ar":"يجب أن تستلقي بهدوء أثناء الفحص.","why":"{während} تأخذ Genitiv، والاسم مؤنث: {der}."},
+{"s":"Ich fühle ___ heute viel besser.","hint":"الضمير المنعكس","ok":["mich"],"ar":"أشعر اليوم بتحسن كبير.","why":"مع {ich} الضمير المنعكس {mich}."}
+],
+"paras":[
+{"title":"زيارة الطبيب","why":"{deshalb} تأتي بعد السبب، و{dort} تعود على العيادة، ثم الفحص، ثم النتيجة بعد أيام.","parts":["Letzte Woche bekam Nadia plötzlich starke Halsschmerzen.","Deshalb rief sie am nächsten Morgen in der Praxis an.","Dort bekam sie noch am selben Tag einen Termin.","Der Arzt untersuchte ihren Hals und verschrieb ihr Tabletten.","Nach drei Tagen waren die Schmerzen endlich weg."]},
+{"title":"نصائح لنوم أفضل","why":"المشكلة أولًا، ثم سببها مع {das liegt daran}، ثم النصيحة الأولى مع {deshalb}، ثم {außerdem}.","parts":["Viele Menschen können abends nicht gut einschlafen.","Das liegt oft daran, dass sie bis spät auf ihr Handy schauen.","Deshalb sollte man das Handy eine Stunde vor dem Schlafen weglegen.","Außerdem hilft es, jeden Tag um die gleiche Zeit ins Bett zu gehen.","Wer trotzdem wach liegt, kann ein paar Seiten lesen."]}
+],
+"writing":[
+{"title":"تأجيل موعد","task":"لديك موعد عند الطبيبة كيلر، لكنك لا تستطيع الحضور. اكتب إلى العيادة.","points":["أي موعد تقصد","سبب عدم حضورك","اقتراح موعد آخر"],"phrases":["Ich habe am … einen Termin bei …","Leider kann ich nicht kommen, weil …","Könnten Sie mir bitte einen neuen Termin geben?"],"min":50,"model":["Sehr geehrte Damen und Herren,","ich habe am Dienstag, dem 14. März, um 9 Uhr einen Termin bei Frau Dr. Keller. Leider kann ich nicht kommen, weil ich an diesem Tag beruflich nach Köln fahren muss. Könnten Sie mir bitte einen neuen Termin geben? Am besten passt es mir am Donnerstag oder Freitag nach 15 Uhr.","Für eine kurze Antwort wäre ich Ihnen dankbar.","Mit freundlichen Grüßen","Nadia Saleh"]},
+{"title":"كيف تحافظ على صحتك؟","task":"اكتب نصًا قصيرًا عمّا تفعله من أجل صحتك.","points":["الطعام والشراب","الحركة","النوم"],"phrases":["Für meine Gesundheit tue ich …","Zweimal in der Woche …","Seitdem ich das mache, …"],"min":50,"model":["Für meine Gesundheit tue ich mehrere Dinge. Ich esse jeden Tag Obst und Gemüse und trinke viel Wasser. Süßigkeiten kaufe ich nur noch selten. Zweimal in der Woche gehe ich schwimmen, und zur Arbeit fahre ich mit dem Fahrrad, obwohl der Weg ziemlich lang ist.","Wichtig ist mir auch der Schlaf: Ich gehe meistens vor elf Uhr ins Bett. Seitdem ich das mache, fühle ich mich viel besser."]}
+]},
+"umwelt":{"order":[
+{"ok":["Wir sollten weniger Plastik benutzen, damit das Meer sauber bleibt."],"ar":"ينبغي أن نستعمل بلاستيكًا أقل حتى يبقى البحر نظيفًا.","why":"الفاعلان مختلفان، فتأتي {damit} والفعل في الآخر."},
+{"ok":["Viele Menschen trennen ihren Müll, weil sie die Umwelt schützen wollen."],"ar":"يفرز كثير من الناس نفاياتهم لأنهم يريدون حماية البيئة.","why":"في جملة {weil} يأتي المصدر ثم الفعل المصرّف {wollen}."},
+{"ok":["Wenn es nicht regnet, fahre ich mit dem Fahrrad."],"ar":"إذا لم تمطر أذهب بالدراجة.","why":"بعد جملة {wenn} يأتي الفعل الرئيسي مباشرة."},
+{"ok":["In dieser Stadt wird zu viel Energie verbraucht."],"ar":"تُستهلك في هذه المدينة طاقة كثيرة جدًا.","why":"المجهول: {wird} في الموضع الثاني والتصريف الثالث في الآخر."},
+{"ok":["Der Fluss, in dem wir früher gebadet haben, ist schmutzig."],"ar":"النهر الذي كنا نسبح فيه سابقًا متسخ.","why":"حرف الجر {in} يسبق ضمير الوصل، والفعل المصرّف في آخر جملة الوصل."},
+{"ok":["Es ist wichtig, das Licht beim Verlassen des Zimmers auszumachen.","Es ist wichtig, beim Verlassen des Zimmers das Licht auszumachen."],"ar":"من المهم إطفاء النور عند مغادرة الغرفة.","why":"المصدر مع {zu} يقع في آخر الجملة: {auszumachen}."},
+{"ok":["Trotz des Regens haben wir im Wald Müll gesammelt.","Trotz des Regens haben wir Müll im Wald gesammelt."],"ar":"جمعنا النفايات في الغابة رغم المطر.","why":"إذا بدأت الجملة بـ {trotz} جاء الفعل بعدها ثم الفاعل."},
+{"ok":["Ich frage mich, ob das Klima noch gerettet werden kann."],"ar":"أتساءل إن كان إنقاذ المناخ ما زال ممكنًا.","why":"بعد {ob} يقع الفعل المصرّف {kann} في آخر الجملة."}
+],
+"errors":[
+{"pre":"Die Luft ist heute ","bad":"sauber","ok":["sauberer"],"post":" als gestern.","ar":"الهواء اليوم أنظف من أمس.","why":"قبل {als} نحتاج إلى صيغة المقارنة: {sauberer}."},
+{"pre":"Wegen ","bad":"dem","ok":["des"],"post":" Regens bleiben wir zu Hause.","ar":"نبقى في البيت بسبب المطر.","why":"{wegen} تأخذ Genitiv، والاسم {Regens} يدل على ذلك."},
+{"pre":"Der Müll wird jeden Montag ","bad":"abholen","ok":["abgeholt"],"post":".","ar":"تُجمع النفايات كل يوم اثنين.","why":"المجهول يحتاج إلى التصريف الثالث: {abgeholt}."},
+{"pre":"Wir müssen die Tiere ","bad":"schützten","ok":["schützen"],"post":".","ar":"يجب أن نحمي الحيوانات.","why":"بعد الفعل الناقص يأتي المصدر."},
+{"pre":"Ohne ","bad":"einem","ok":["ein"],"post":" Auto lebt man auch gut.","ar":"يمكن العيش جيدًا بلا سيارة أيضًا.","why":"{ohne} تأخذ Akkusativ، والاسم محايد: {ein}."},
+{"pre":"Das ist der See, in ","bad":"den","ok":["dem"],"post":" wir gebadet haben.","ar":"هذه هي البحيرة التي سبحنا فيها.","why":"مكان ثابت، والاسم مذكر في Dativ: {dem}."},
+{"pre":"Er trennt den Müll, ","bad":"damit","ok":["um"],"post":" die Umwelt zu schützen.","ar":"يفرز النفايات لحماية البيئة.","why":"مع {zu} والمصدر نستعمل {um}."},
+{"pre":"Im Wald leben viele ","bad":"Tieren","ok":["Tiere"],"post":".","ar":"تعيش في الغابة حيوانات كثيرة.","why":"فاعل جمع في Nominativ: {Tiere}. أما {Tieren} فهي Dativ."}
+],
+"cases":[
+{"s":"Wir sorgen für ___ Schutz der Tiere.","hint":"der","ok":["den"],"ar":"نعمل على حماية الحيوانات.","why":"{für} تأخذ Akkusativ، والاسم مذكر: {den}."},
+{"s":"In ___ Wald leben viele Tiere.","hint":"dieser","ok":["diesem"],"ar":"تعيش في هذه الغابة حيوانات كثيرة.","why":"مكان ثابت، والاسم مذكر في Dativ: {diesem}."},
+{"s":"Über ___ Wolken scheint immer die Sonne.","hint":"die","ok":["den"],"ar":"الشمس مشرقة دائمًا فوق الغيوم.","why":"مكان ثابت، والاسم جمع في Dativ: {den}."},
+{"s":"Durch ___ Sturm sind viele Bäume umgefallen.","hint":"der","ok":["den"],"ar":"سقطت أشجار كثيرة بسبب العاصفة.","why":"{durch} تأخذ Akkusativ، والاسم مذكر: {den}."},
+{"s":"Trotz ___ Hitze arbeiten sie draußen.","hint":"die","ok":["der"],"ar":"يعملون في الخارج رغم الحر.","why":"{trotz} تأخذ Genitiv، والاسم مؤنث: {der}."},
+{"s":"Wir brauchen ___ Luft.","hint":"sauber","ok":["saubere"],"ar":"نحتاج إلى هواء نظيف.","why":"{die Luft} مؤنث في Akkusativ بلا أداة: النهاية {e}."},
+{"s":"Viele Fische sterben an ___ Plastik im Meer.","hint":"das","ok":["dem"],"ar":"تموت أسماك كثيرة بسبب البلاستيك في البحر.","why":"{sterben an} تأخذ Dativ، والاسم محايد: {dem}."},
+{"s":"Der Strom kommt aus ___ Kraftwerk am Fluss.","hint":"ein","ok":["einem"],"ar":"تأتي الكهرباء من محطة توليد على النهر.","why":"{aus} تأخذ Dativ، والاسم محايد: {einem}."}
+],
+"paras":[
+{"title":"تنظيف حديقة الحي","why":"نبدأ بالمكان، ثم المشكلة مع {leider}، ثم الحل مع {deshalb}، ثم ما فعلوه، ثم النتيجة مع {seitdem}.","parts":["In unserem Viertel gibt es einen kleinen Park.","Leider lag dort im Frühling sehr viel Müll.","Deshalb haben sich die Nachbarn an einem Samstag getroffen.","Gemeinsam haben sie drei Stunden lang aufgeräumt.","Seitdem ist der Park sauber, und die Kinder spielen wieder dort."]},
+{"title":"توفير الطاقة","why":"{der erste Schritt} ثم {als Nächstes}، و{diese} تعود على المصابيح الحديثة، والنتيجة في آخر السنة.","parts":["Strom wird immer teurer, deshalb wollen viele Menschen Energie sparen.","Der erste Schritt ist einfach: Man macht das Licht aus, wenn man ein Zimmer verlässt.","Als Nächstes kann man alte Lampen durch moderne ersetzen.","Diese brauchen viel weniger Strom als die alten.","Am Ende des Jahres sieht man den Unterschied auf der Rechnung."]}
+],
+"writing":[
+{"title":"أكياس البلاستيك","task":"قرأت في منتدى سؤالًا: هل ينبغي منع أكياس البلاستيك؟ اكتب تعليقك.","points":["رأيك","سببان","رد على رأي مخالف"],"phrases":["Ich finde es richtig, dass …","Außerdem …","Manche Leute sagen, dass …"],"min":45,"model":["Ich finde es richtig, dass Plastiktüten verboten werden. Viele Tüten landen im Meer, und dort sterben Fische und Vögel daran. Außerdem ist es gar nicht schwer, eine Tasche aus Stoff mitzunehmen.","Manche Leute sagen, dass Plastik praktisch und billig ist. Das stimmt, aber die Folgen für die Natur sind sehr teuer. Wenn alle mitmachen, können wir viel erreichen."]},
+{"title":"دعوة إلى يوم تنظيف","task":"ادع جيرانك إلى تنظيف الحديقة معًا.","points":["متى وأين تلتقون","ماذا يحضرون معهم","ماذا يحدث بعد العمل"],"phrases":["Wir treffen uns um …","Bitte bringt … mit!","Ich freue mich auf euch!"],"min":50,"model":["Liebe Nachbarn,","in unserem Park liegt leider viel Müll. Deshalb möchten wir ihn am Samstag, dem 6. April, gemeinsam aufräumen. Wir treffen uns um zehn Uhr am Spielplatz. Bitte bringt Handschuhe und große Säcke mit! Nach der Arbeit gibt es für alle Kaffee und Kuchen. Auch Kinder sind herzlich willkommen.","Wer mitmachen möchte, kann mir einfach eine Nachricht schreiben. Ich freue mich auf euch!","Euer Karim"]}
+]},
+"medien":{"order":[
+{"ok":["Ich habe vergessen, das Handy leise zu stellen."],"ar":"نسيت أن أجعل الهاتف صامتًا.","why":"بعد {vergessen} تأتي {zu} مع المصدر في الآخر."},
+{"ok":["Die Nachricht, die du mir geschickt hast, kann ich nicht öffnen."],"ar":"لا أستطيع فتح الرسالة التي أرسلتها إليّ.","why":"جملة الوصل بعد {Nachricht} مباشرة، ثم يأتي الفعل {kann} قبل الفاعل."},
+{"ok":["Weißt du, wie man dieses Programm installiert?"],"ar":"هل تعرف كيف يُثبَّت هذا البرنامج؟","why":"في السؤال غير المباشر يقع الفعل في الآخر."},
+{"ok":["Als es noch kein Internet gab, schrieben die Leute Briefe."],"ar":"عندما لم يكن هناك إنترنت كان الناس يكتبون الرسائل.","why":"الفعل {gab} في آخر جملة {als}، ثم يأتي فعل الجملة الرئيسية."},
+{"ok":["Das Video wurde von tausend Menschen angesehen."],"ar":"شاهد الفيديو ألف شخص.","why":"المجهول: {wurde} في الموضع الثاني، ثم {von} مع من قام بالفعل، ثم التصريف الثالث."},
+{"ok":["Er sieht so viel fern, dass er kaum schläft."],"ar":"يشاهد التلفاز كثيرًا حتى إنه لا يكاد ينام.","why":"البادئة {fern} في آخر الجملة الأولى، وفعل جملة {dass} في الآخر."},
+{"ok":["Ich glaube nicht, dass diese Nachricht wahr ist."],"ar":"لا أعتقد أن هذا الخبر صحيح.","why":"بعد {dass} يأتي الفاعل، والفعل في الآخر."},
+{"ok":["Obwohl das Passwort richtig ist, kann ich mich nicht anmelden."],"ar":"لا أستطيع تسجيل الدخول مع أن كلمة السر صحيحة.","why":"بعد جملة {obwohl} يأتي الفعل ثم الفاعل ثم الضمير المنعكس."}
+],
+"errors":[
+{"pre":"Ich habe die E-Mail noch nicht ","bad":"gelest","ok":["gelesen"],"post":".","ar":"لم أقرأ البريد الإلكتروني بعد.","why":"{lesen} غير منتظم، وتصريفه الثالث {gelesen}."},
+{"pre":"Kannst du mir sagen, wie das ","bad":"funktionieren","ok":["funktioniert"],"post":"?","ar":"هل يمكنك أن تقول لي كيف يعمل هذا؟","why":"الفاعل {das} مفرد، فالفعل {funktioniert}."},
+{"pre":"Sie hat mir ","bad":"ein","ok":["eine"],"post":" Nachricht geschickt.","ar":"أرسلت إليّ رسالة.","why":"{die Nachricht} مؤنث: {eine}."},
+{"pre":"Er sitzt den ganzen Tag vor ","bad":"den","ok":["dem"],"post":" Computer.","ar":"يجلس أمام الحاسوب طوال اليوم.","why":"مكان ثابت، والاسم مذكر في Dativ: {dem}."},
+{"pre":"Ich weiß nicht, ","bad":"wenn","ok":["wann"],"post":" die Sendung beginnt.","ar":"لا أعرف متى يبدأ البرنامج.","why":"السؤال عن الوقت يكون بـ {wann}."},
+{"pre":"Das Handy, ","bad":"dass","ok":["das"],"post":" ich gekauft habe, ist kaputt.","ar":"الهاتف الذي اشتريته معطّل.","why":"هنا ضمير وصل يعود على {das Handy}، فيُكتب بحرف {s} واحد."},
+{"pre":"Früher ","bad":"haben","ok":["hatten"],"post":" wir keinen Fernseher.","ar":"لم يكن لدينا تلفاز في الماضي.","why":"الكلام عن الماضي: {hatten}."},
+{"pre":"Die Zeitung ","bad":"werden","ok":["wird"],"post":" jeden Morgen gebracht.","ar":"تُحضر الجريدة كل صباح.","why":"الفاعل {die Zeitung} مفرد: {wird}."}
+],
+"cases":[
+{"s":"Ich suche im Internet nach ___ guten Rezept.","hint":"ein","ok":["einem"],"ar":"أبحث في الإنترنت عن وصفة جيدة.","why":"{suchen nach} تأخذ Dativ، والاسم محايد: {einem}."},
+{"s":"Das Foto hängt an ___ Wand.","hint":"die","ok":["der"],"ar":"الصورة معلقة على الحائط.","why":"مكان ثابت، والاسم مؤنث في Dativ: {der}."},
+{"s":"Stell das Radio bitte auf ___ Tisch!","hint":"der","ok":["den"],"ar":"ضع الراديو على الطاولة من فضلك!","why":"حركة نحو مكان مع {stellen}: Akkusativ {den}."},
+{"s":"Er hat ___ Freund eine Nachricht geschrieben.","hint":"sein","ok":["seinem"],"ar":"كتب لصديقه رسالة.","why":"الشخص الذي نكتب له في Dativ: {seinem}."},
+{"s":"Der Film handelt ___ einer Familie in Berlin.","hint":"حرف الجر","ok":["von"],"ar":"يدور الفيلم حول عائلة في برلين.","why":"الفعل {handeln} يأتي مع {von} وDativ."},
+{"s":"Ich habe den Artikel in ___ Zeitung gelesen.","hint":"eine","ok":["einer"],"ar":"قرأت المقال في جريدة.","why":"مكان ثابت، والاسم مؤنث في Dativ: {einer}."},
+{"s":"Wir sprechen über ___ neuen Film.","hint":"der","ok":["den"],"ar":"نتحدث عن الفيلم الجديد.","why":"{sprechen über} تأخذ Akkusativ، والاسم مذكر: {den}."},
+{"s":"Das ist ein ___ Programm.","hint":"kostenlos","ok":["kostenloses"],"ar":"هذا برنامج مجاني.","why":"محايد في Nominativ بعد {ein}: النهاية {es}."}
+],
+"paras":[
+{"title":"هاتف ضائع","why":"{es} و{er} يعودان على الهاتف وعمر، وكلمات {sofort} و{zum Glück} و{eine Stunde später} ترتّب الأحداث.","parts":["Gestern hat Omar sein Handy im Bus vergessen.","Er hat es erst zu Hause bemerkt.","Sofort hat er mit dem Telefon seiner Mutter seine eigene Nummer angerufen.","Zum Glück hat sich der Busfahrer gemeldet.","Eine Stunde später konnte Omar das Handy am Bahnhof abholen."]},
+{"title":"التلفاز بين الأمس واليوم","why":"{früher} ثم {heute}، وبعد الميزة {einen Vorteil} يأتي العيب {einen Nachteil}، ثم النتيجة مع {deshalb}.","parts":["Früher saß die ganze Familie abends vor dem Fernseher.","Heute ist das anders, denn jeder schaut auf seinem eigenen Gerät.","Das hat einen Vorteil: Jeder kann sehen, was ihm gefällt.","Es gibt aber auch einen Nachteil: Man spricht weniger miteinander.","Deshalb macht unsere Familie freitags immer einen gemeinsamen Filmabend."]}
+],
+"writing":[
+{"title":"سماعة لا تعمل","task":"اشتريت سماعة رأس من متجر على الإنترنت، لكنها لا تعمل. اكتب إلى المتجر.","points":["ماذا اشتريت ومتى","ما المشكلة","ماذا تريد من المتجر"],"phrases":["Am … habe ich … bestellt.","Leider funktioniert … nicht.","Bitte teilen Sie mir mit, …"],"min":50,"model":["Sehr geehrte Damen und Herren,","am 2. Juni habe ich in Ihrem Online-Shop einen Kopfhörer bestellt. Gestern ist das Paket angekommen, aber der Kopfhörer funktioniert leider nicht. Auf der linken Seite hört man gar nichts, obwohl ich die Anleitung genau gelesen habe.","Ich möchte das Gerät zurückschicken und bitte Sie um einen neuen Kopfhörer oder um mein Geld. Bitte teilen Sie mir mit, was ich tun soll.","Mit freundlichen Grüßen","Omar Khalil"]},
+{"title":"هاتف للأطفال؟","task":"يسأل منتدى للآباء: متى ينبغي أن يحصل الطفل على هاتف؟ اكتب رأيك.","points":["ميزة","خطر أو عيب","اقتراحك"],"phrases":["Einerseits …","Andererseits …","Wichtig ist außerdem, dass …"],"min":50,"model":["Viele Kinder haben schon in der Grundschule ein eigenes Handy. Einerseits können die Eltern ihr Kind jederzeit erreichen, und das ist beruhigend. Andererseits spielen manche Kinder stundenlang am Handy, statt draußen mit Freunden zu sein.","Ich denke, dass ein einfaches Telefon für kleine Kinder genügt. Ein Smartphone sollten sie erst mit zwölf Jahren bekommen. Wichtig ist außerdem, dass die Eltern klare Regeln machen."]}
+]},
+"gesellschaft":{"order":[
+{"ok":["Viele Leute helfen ihren Nachbarn, ohne Geld dafür zu bekommen.","Viele Leute helfen ihren Nachbarn, ohne dafür Geld zu bekommen."],"ar":"يساعد كثير من الناس جيرانهم دون أن يحصلوا على مال مقابل ذلك.","why":"في {ohne … zu} يأتي المصدر مع {zu} في الآخر."},
+{"ok":["Die Familie, der wir geholfen haben, wohnt nebenan."],"ar":"العائلة التي ساعدناها تسكن بجوارنا.","why":"{helfen} يأخذ Dativ، فضمير الوصل {der}، والفعل المصرّف في آخر جملة الوصل."},
+{"ok":["In Deutschland wird alle vier Jahre gewählt."],"ar":"تُجرى الانتخابات في ألمانيا كل أربع سنوات.","why":"مجهول بلا فاعل: {wird} في الموضع الثاني والتصريف الثالث في الآخر."},
+{"ok":["Ich finde es gut, dass junge Menschen sich engagieren.","Ich finde es gut, dass sich junge Menschen engagieren."],"ar":"يعجبني أن الشباب يشاركون في العمل العام.","why":"الفعل {engagieren} في آخر جملة {dass}."},
+{"ok":["Wenn ich mehr Zeit hätte, würde ich im Verein mitarbeiten."],"ar":"لو كان لدي وقت أكثر لشاركت في عمل الجمعية.","why":"بعد جملة الشرط يأتي {würde} مباشرة، والمصدر في الآخر."},
+{"ok":["Seitdem er in der Stadt wohnt, kennt er kaum Nachbarn."],"ar":"منذ أن سكن في المدينة لا يكاد يعرف جيرانه.","why":"فعل جملة {seitdem} في آخرها، ثم الفعل الرئيسي."},
+{"ok":["Die Polizei sucht einen Zeugen, der den Unfall gesehen hat."],"ar":"تبحث الشرطة عن شاهد رأى الحادث.","why":"ضمير الوصل {der} هو الفاعل، والفعل المصرّف في الآخر."},
+{"ok":["Man darf nicht vergessen, dass alle Menschen gleich sind."],"ar":"يجب ألا ننسى أن الناس جميعًا متساوون.","why":"بعد {darf nicht} يأتي المصدر، ثم جملة {dass} وفعلها في الآخر."}
+],
+"errors":[
+{"pre":"Er kümmert sich ","bad":"für","ok":["um"],"post":" seine alten Nachbarn.","ar":"يعتني بجيرانه المسنين.","why":"الفعل {sich kümmern} يأتي مع {um}."},
+{"pre":"Alle Menschen haben die ","bad":"gleiche","ok":["gleichen"],"post":" Rechte.","ar":"لكل الناس الحقوق نفسها.","why":"جمع بعد أداة التعريف، فالنهاية {en}."},
+{"pre":"Die Regierung ","bad":"haben","ok":["hat"],"post":" ein neues Gesetz gemacht.","ar":"أصدرت الحكومة قانونًا جديدًا.","why":"{die Regierung} مفرد: {hat}."},
+{"pre":"Wir leben in ","bad":"eine","ok":["einer"],"post":" großen Stadt.","ar":"نعيش في مدينة كبيرة.","why":"مكان ثابت، والاسم مؤنث في Dativ: {einer}."},
+{"pre":"Ich kenne ","bad":"dieser","ok":["diesen"],"post":" Politiker aus dem Fernsehen.","ar":"أعرف هذا السياسي من التلفاز.","why":"مفعول به مذكر في Akkusativ: {diesen}."},
+{"pre":"Obwohl sie wenig Geld ","bad":"haben","ok":["hat"],"post":", hilft sie anderen.","ar":"تساعد الآخرين مع أن مالها قليل.","why":"الفاعل {sie} مفرد كما يظهر من {hilft}: {hat}."},
+{"pre":"Er hat mich gefragt, ","bad":"dass","ok":["ob"],"post":" ich mitkommen möchte.","ar":"سألني إن كنت أريد أن آتي معه.","why":"بعد السؤال الذي جوابه نعم أو لا نستعمل {ob}."},
+{"pre":"Die Frau, ","bad":"der","ok":["die"],"post":" nebenan wohnt, kommt aus Polen.","ar":"المرأة التي تسكن بجوارنا من بولندا.","why":"الاسم مؤنث والضمير فاعل: {die}."}
+],
+"cases":[
+{"s":"Die Nachbarn helfen ___ alten Frau.","hint":"die","ok":["der"],"ar":"يساعد الجيران المرأة المسنة.","why":"{helfen} يأخذ Dativ، والاسم مؤنث: {der}."},
+{"s":"Er wohnt noch bei ___ Eltern.","hint":"sein","ok":["seinen"],"ar":"ما زال يسكن عند والديه.","why":"{bei} تأخذ Dativ، والاسم جمع: {seinen}."},
+{"s":"Das Fest findet in ___ Park statt.","hint":"der","ok":["dem"],"ar":"يُقام الاحتفال في الحديقة.","why":"مكان ثابت، والاسم مذكر في Dativ: {dem}."},
+{"s":"Viele Menschen kämpfen für ___ Frieden.","hint":"der","ok":["den"],"ar":"يناضل كثير من الناس من أجل السلام.","why":"{für} تأخذ Akkusativ، والاسم مذكر: {den}."},
+{"s":"Kinder brauchen ___ sicheren Platz zum Spielen.","hint":"ein","ok":["einen"],"ar":"يحتاج الأطفال إلى مكان آمن للعب.","why":"مفعول به مذكر في Akkusativ: {einen}."},
+{"s":"Das ist die Meinung ___ Mehrheit.","hint":"die","ok":["der"],"ar":"هذا رأي الأغلبية.","why":"ملكية في Genitiv، والاسم مؤنث: {der}."},
+{"s":"Er hat Respekt ___ anderen Menschen.","hint":"حرف الجر","ok":["vor"],"ar":"يحترم الآخرين.","why":"العبارة هي {Respekt haben vor} مع Dativ."},
+{"s":"Wir laden alle ___ Freunde ein.","hint":"unser","ok":["unsere"],"ar":"ندعو كل أصدقائنا.","why":"جمع في Akkusativ: {unsere}."}
+],
+"paras":[
+{"title":"احتفال الشارع","why":"{schon Wochen vorher}، ثم صباح يوم الاحتفال، ثم {dann}، ثم آخر المساء.","parts":["Jedes Jahr im Juni feiern wir in unserer Straße ein Fest.","Schon Wochen vorher planen die Nachbarn, wer was mitbringt.","Am Morgen des Festes stellen alle zusammen Tische auf die Straße.","Dann wird gegessen, getanzt und viel gelacht.","Spät am Abend räumen wir gemeinsam auf und freuen uns schon auf das nächste Jahr."]},
+{"title":"رسالة إلى البلدية","why":"التحية أولًا، ثم من أنت، و{dort} تعود على الشارع، و{das} على السرعة، ثم الطلب مع {deshalb}.","parts":["Sehr geehrte Damen und Herren,","ich wohne seit fünf Jahren in der Gartenstraße.","Dort fahren die Autos leider viel zu schnell.","Das ist besonders für die Schulkinder gefährlich.","Deshalb möchte ich Sie bitten, ein Schild aufzustellen.","Mit freundlichen Grüßen, Karim Nasser"]}
+],
+"writing":[
+{"title":"دعوة للجارة","task":"انتقلت حديثًا إلى بيت جديد. ادع جارتك السيدة شولتس إلى القهوة.","points":["سبب الدعوة","اليوم والساعة","اطلب منها أن ترد"],"phrases":["Wir würden unsere Nachbarn gern besser kennenlernen.","Deshalb möchten wir Sie am … einladen.","Könnten Sie uns bis … antworten?"],"min":55,"model":["Liebe Frau Schulz,","seit zwei Wochen wohnen wir nun in diesem Haus, und wir würden unsere Nachbarn gern besser kennenlernen. Deshalb möchten wir Sie am Sonntag um 16 Uhr zu Kaffee und Kuchen einladen. Wir wohnen im dritten Stock links. Sie brauchen nichts mitzubringen. Essen Sie vielleicht etwas nicht? Dann sagen Sie uns bitte Bescheid.","Könnten Sie uns bis Freitag kurz antworten? Wir freuen uns sehr auf Sie!","Ihre Familie Haddad"]},
+{"title":"عيد في بلدك","task":"اكتب لأصدقائك في ألمانيا عن عيد مهم في بلدك.","points":["متى يكون","ماذا يفعل الناس","لماذا تحبه"],"phrases":["Das wichtigste Fest in meinem Land ist …","Am ersten Morgen …","Ich liebe dieses Fest, weil …"],"min":50,"model":["Das wichtigste Fest in meinem Land ist das Zuckerfest. Es findet am Ende des Fastenmonats Ramadan statt und dauert drei Tage. Am ersten Morgen ziehen alle neue Kleidung an und besuchen ihre Familie. Die Kinder bekommen Geld und Süßigkeiten. Überall wird gekocht und gelacht.","Ich liebe dieses Fest, weil dann auch die Verwandten kommen, die weit weg wohnen. Wenn ich heute daran denke, bekomme ich ein bisschen Heimweh."]}
+]},
+"studium":{"order":[
+{"ok":["Ich lerne jeden Tag, damit ich die Prüfung bestehe."],"ar":"أذاكر كل يوم حتى أنجح في الامتحان.","why":"الفعل {bestehe} في آخر جملة {damit}."},
+{"ok":["Der Lehrer hat uns erklärt, wie man die Aufgabe löst."],"ar":"شرح لنا المعلم كيف تُحل المسألة.","why":"التصريف الثالث في آخر الجملة الأولى، وفعل السؤال غير المباشر في آخره."},
+{"ok":["Nachdem sie das Abitur gemacht hatte, studierte sie Medizin."],"ar":"بعد أن أنهت الثانوية درست الطب.","why":"{hatte} في آخر جملة {nachdem}، ثم فعل الجملة الرئيسية."},
+{"ok":["Weißt du, ob der Unterricht morgen stattfindet?","Weißt du, ob morgen der Unterricht stattfindet?"],"ar":"هل تعرف إن كان الدرس سيُعقد غدًا؟","why":"الفعل المنفصل {stattfindet} متصل في آخر الجملة الفرعية."},
+{"ok":["Ich hätte gern mehr Zeit für meine Hausaufgaben.","Ich hätte gern für meine Hausaufgaben mehr Zeit."],"ar":"أتمنى لو كان لدي وقت أكثر لواجباتي.","why":"{hätte} في الموضع الثاني، وتأتي {gern} بعدها."},
+{"ok":["Er hat Angst vor der Prüfung, obwohl er viel gelernt hat."],"ar":"يخاف من الامتحان مع أنه ذاكر كثيرًا.","why":"الفعل المصرّف {hat} في آخر جملة {obwohl}."},
+{"ok":["Das Buch, das ich für den Kurs brauche, ist teuer."],"ar":"الكتاب الذي أحتاج إليه للدورة غالٍ.","why":"جملة الوصل بين فاصلتين، وفعلها {brauche} في آخرها."},
+{"ok":["Könntest du mir bei der Aufgabe helfen?"],"ar":"هل يمكنك أن تساعدني في المسألة؟","why":"في السؤال المهذب يأتي {könntest} أولًا والمصدر في الآخر."}
+],
+"errors":[
+{"pre":"Sie hat die Prüfung ","bad":"bestehen","ok":["bestanden"],"post":".","ar":"نجحت في الامتحان.","why":"بعد {hat} يأتي التصريف الثالث: {bestanden}."},
+{"pre":"Ich nehme ","bad":"in","ok":["an"],"post":" einem Deutschkurs teil.","ar":"أشارك في دورة لتعلّم الألمانية.","why":"الفعل {teilnehmen} يأتي مع {an} وDativ."},
+{"pre":"Er konnte die Frage nicht ","bad":"beantwortet","ok":["beantworten"],"post":".","ar":"لم يستطع الإجابة عن السؤال.","why":"بعد الفعل الناقص يأتي المصدر."},
+{"pre":"Meine Note ist ","bad":"gut","ok":["besser"],"post":" als deine.","ar":"درجتي أفضل من درجتك.","why":"قبل {als} نحتاج إلى صيغة المقارنة: {besser}."},
+{"pre":"Wenn ich die Prüfung bestehe, ","bad":"würde","ok":["werde"],"post":" ich feiern.","ar":"إذا نجحت في الامتحان فسأحتفل.","why":"الشرط هنا حقيقي مع المضارع، فالنتيجة بـ {werde}."},
+{"pre":"","bad":"Wenn","ok":["Als"],"post":" ich in der ersten Klasse war, hatte ich einen netten Lehrer.","ar":"عندما كنت في الصف الأول كان لدي معلم لطيف.","why":"فترة واحدة من الماضي: {als}."},
+{"pre":"Der Professor hat den ","bad":"Student","ok":["Studenten"],"post":" gelobt.","ar":"مدح الأستاذ الطالب.","why":"{der Student} يأخذ {en} في Akkusativ."},
+{"pre":"Ich habe keine Lust, heute zu ","bad":"gelernt","ok":["lernen"],"post":".","ar":"ليست لدي رغبة في المذاكرة اليوم.","why":"بعد {zu} يأتي المصدر."}
+],
+"cases":[
+{"s":"Sie nimmt an ___ Sprachkurs teil.","hint":"ein","ok":["einem"],"ar":"تشارك في دورة لغة.","why":"{teilnehmen an} تأخذ Dativ، والاسم مذكر: {einem}."},
+{"s":"Ich bereite mich ___ die Prüfung vor.","hint":"حرف الجر","ok":["auf"],"ar":"أستعد للامتحان.","why":"الفعل {sich vorbereiten} يأتي مع {auf} وAkkusativ."},
+{"s":"Während ___ Unterrichts darf man nicht telefonieren.","hint":"der","ok":["des"],"ar":"لا يُسمح بالاتصال أثناء الدرس.","why":"{während} تأخذ Genitiv، والاسم مذكر: {des}."},
+{"s":"Die Lehrerin ist mit ___ Arbeit zufrieden.","hint":"unser","ok":["unserer"],"ar":"المعلمة راضية عن عملنا.","why":"{mit} تأخذ Dativ، والاسم مؤنث: {unserer}."},
+{"s":"Er lernt seit ___ Jahr Deutsch.","hint":"ein","ok":["einem"],"ar":"يتعلم الألمانية منذ سنة.","why":"{seit} تأخذ Dativ، والاسم محايد: {einem}."},
+{"s":"Legt bitte die Hefte auf ___ Tisch!","hint":"der","ok":["den"],"ar":"ضعوا الدفاتر على الطاولة من فضلكم!","why":"حركة نحو مكان مع {legen}: Akkusativ {den}."},
+{"s":"Wir haben einen sehr ___ Professor.","hint":"streng","ok":["strengen"],"ar":"لدينا أستاذ صارم جدًا.","why":"مذكر في Akkusativ بعد {einen}: النهاية {en}."},
+{"s":"Das Buch gehört ___ Bibliothek.","hint":"die","ok":["der"],"ar":"الكتاب ملك للمكتبة.","why":"{gehören} يأخذ Dativ، والاسم مؤنث: {der}."}
+],
+"paras":[
+{"title":"يوم الامتحان","why":"ليلة الامتحان، ثم الصباح مع {trotzdem}، ثم {zuerst} و{danach}، ثم النتيجة بعد أسبوعين.","parts":["Am Abend vor der Prüfung konnte Lara nicht einschlafen.","Trotzdem stand sie früh auf und frühstückte in Ruhe.","In der Schule las sie zuerst alle Aufgaben genau durch.","Danach begann sie mit den leichten Fragen.","Zwei Wochen später bekam sie das Ergebnis: Sie hatte bestanden."]},
+{"title":"كيف تحفظ الكلمات","why":"المشكلة أولًا، ثم الحل الأفضل، و{dieser Wörter} تعود على الكلمات العشر، ثم اليوم التالي، ثم النتيجة مع {so}.","parts":["Viele Lernende schreiben lange Wortlisten und vergessen sie schnell wieder.","Besser ist es, jeden Tag nur zehn neue Wörter zu lernen.","Zu jedem dieser Wörter schreibt man einen eigenen Satz.","Am nächsten Tag wiederholt man zuerst die alten Wörter.","So bleiben sie langfristig im Gedächtnis."]}
+],
+"writing":[
+{"title":"معلومات عن دورة","task":"تريد الالتحاق بدورة ألمانية مستوى B1. اكتب إلى مدرسة اللغات.","points":["مستواك الحالي","سؤالان على الأقل","كلمة شكر"],"phrases":["Ich interessiere mich für …","Nun hätte ich einige Fragen: …","Ich würde auch gern wissen, …"],"min":55,"model":["Sehr geehrte Damen und Herren,","ich interessiere mich für einen Deutschkurs auf dem Niveau B1. Im letzten Jahr habe ich einen Kurs auf dem Niveau A2 besucht und die Prüfung bestanden. Nun hätte ich einige Fragen: Wann beginnt der nächste Abendkurs, und wie viel kostet er? Ich würde auch gern wissen, wie viele Personen in einer Gruppe sind. Muss ich vorher einen Test machen?","Vielen Dank für Ihre Antwort!","Mit freundlichen Grüßen","Lara Mansour"]},
+{"title":"صديق خائف من الامتحان","task":"كتب لك صديقك آدم أنه متوتر قبل الامتحان. انصحه.","points":["أظهر تفهّمك","نصيحتان","اقتراح للمذاكرة معًا"],"phrases":["Das kann ich gut verstehen.","An deiner Stelle würde ich …","Du solltest auch …"],"min":50,"model":["Lieber Adam,","du hast geschrieben, dass du vor der Prüfung nervös bist. Das kann ich gut verstehen, mir ging es genauso. An deiner Stelle würde ich einen Plan machen und jeden Tag nur zwei Stunden lernen. Du solltest auch genug schlafen und Pausen machen.","Vielleicht können wir am Wochenende zusammen üben? Ich habe noch Aufgaben vom letzten Jahr. Mach dir keine Sorgen, du schaffst das bestimmt!","Liebe Grüße","Sami"]}
+]},
+"reisen":{"order":[
+{"ok":["Als wir am Bahnhof ankamen, war der Zug schon weg."],"ar":"عندما وصلنا إلى المحطة كان القطار قد غادر.","why":"الفعل المنفصل متصل في آخر جملة {als}، ثم فعل الجملة الرئيسية."},
+{"ok":["Wir übernachten in einem Hotel, das direkt am Strand liegt."],"ar":"نبيت في فندق يقع على الشاطئ مباشرة.","why":"ضمير الوصل {das} يعود على {Hotel}، والفعل في الآخر."},
+{"ok":["Können Sie mir sagen, von welchem Gleis der Zug abfährt?"],"ar":"هل يمكنك أن تخبرني من أي رصيف يغادر القطار؟","why":"حرف الجر يسبق كلمة السؤال، والفعل المنفصل متصل في الآخر."},
+{"ok":["Wegen des Nebels konnte das Flugzeug nicht landen."],"ar":"لم تستطع الطائرة الهبوط بسبب الضباب.","why":"بعد عبارة {wegen} يأتي الفعل ثم الفاعل."},
+{"ok":["Ich freue mich darauf, nächstes Jahr nach Wien zu fahren."],"ar":"أتطلع إلى السفر إلى فيينا العام القادم.","why":"بعد {darauf} فاصلة، ثم المصدر مع {zu} في الآخر."},
+{"ok":["Bevor wir losfahren, müssen wir noch die Koffer packen.","Bevor wir losfahren, müssen wir die Koffer noch packen."],"ar":"قبل أن ننطلق علينا أن نحزم الحقائب.","why":"الفعل المنفصل متصل في آخر جملة {bevor}، ثم الفعل الناقص."},
+{"ok":["Nächsten Sommer möchte ich mit dem Zug durch Europa reisen.","Nächsten Sommer möchte ich durch Europa mit dem Zug reisen."],"ar":"أريد في الصيف القادم أن أسافر عبر أوروبا بالقطار.","why":"بعد الزمن يأتي الفعل ثم الفاعل، والمصدر في الآخر."},
+{"ok":["Unser Flug wurde gestrichen, deshalb mussten wir warten."],"ar":"أُلغيت رحلتنا، لذلك اضطررنا إلى الانتظار.","why":"بعد {deshalb} يأتي الفعل مباشرة ثم الفاعل."}
+],
+"errors":[
+{"pre":"Wir sind mit dem Auto nach Italien ","bad":"gefahrt","ok":["gefahren"],"post":".","ar":"سافرنا إلى إيطاليا بالسيارة.","why":"{fahren} غير منتظم، وتصريفه الثالث {gefahren}."},
+{"pre":"Letztes Jahr ","bad":"haben","ok":["sind"],"post":" wir nach Spanien geflogen.","ar":"سافرنا العام الماضي إلى إسبانيا بالطائرة.","why":"{fliegen} فعل انتقال، فيأخذ {sein}."},
+{"pre":"Er wartet am Bahnhof ","bad":"für","ok":["auf"],"post":" den Zug.","ar":"ينتظر القطار في المحطة.","why":"الفعل {warten} يأتي مع {auf}."},
+{"pre":"Das Hotel liegt in der Nähe ","bad":"der","ok":["des"],"post":" Bahnhofs.","ar":"يقع الفندق بالقرب من المحطة.","why":"{der Bahnhof} مذكر في Genitiv: {des Bahnhofs}."},
+{"pre":"Können Sie mir sagen, wo der Ausgang ","bad":"sein","ok":["ist"],"post":"?","ar":"هل يمكنك أن تخبرني أين المخرج؟","why":"الفاعل {der Ausgang} مفرد: {ist}."},
+{"pre":"Im Sommer fahren wir ","bad":"am","ok":["ans"],"post":" Meer.","ar":"نسافر في الصيف إلى البحر.","why":"الجواب عن {Wohin?} يكون في Akkusativ: {ans} أي {an das}."},
+{"pre":"Der Zug hatte Verspätung, ","bad":"weil","ok":["deshalb","darum","deswegen","daher","also"],"post":" kamen wir zu spät.","ar":"تأخر القطار، لذلك وصلنا متأخرين.","why":"بعد الفراغ النتيجة والفعل مباشرة، فنستعمل {deshalb}."},
+{"pre":"Nach der Landung ","bad":"musst","ok":["mussten"],"post":" wir lange auf das Gepäck warten.","ar":"بعد الهبوط اضطررنا إلى انتظار الأمتعة طويلًا.","why":"الفاعل {wir} والكلام عن الماضي: {mussten}."}
+],
+"cases":[
+{"s":"Wir fahren mit ___ Zug nach Hamburg.","hint":"der","ok":["dem"],"ar":"نسافر إلى هامبورغ بالقطار.","why":"{mit} تأخذ Dativ، والاسم مذكر: {dem}."},
+{"s":"Letztes Jahr waren wir in ___ Türkei.","hint":"die","ok":["der"],"ar":"كنا العام الماضي في تركيا.","why":"مكان ثابت، والاسم مؤنث في Dativ: {der}."},
+{"s":"Die Bushaltestelle ist gegenüber ___ Bahnhof.","hint":"der","ok":["dem"],"ar":"موقف الحافلة مقابل المحطة.","why":"{gegenüber} تأخذ Dativ، والاسم مذكر: {dem}."},
+{"s":"Ich habe ein Zimmer mit ___ Balkon gebucht.","hint":"groß","ok":["großem"],"ar":"حجزت غرفة بشرفة كبيرة.","why":"{mit} تأخذ Dativ، ومذكر بلا أداة: النهاية {em}."},
+{"s":"Der Weg führt durch ___ Wald.","hint":"der","ok":["den"],"ar":"يمر الطريق عبر الغابة.","why":"{durch} تأخذ Akkusativ، والاسم مذكر: {den}."},
+{"s":"Er kommt gerade aus ___ Urlaub zurück.","hint":"der","ok":["dem"],"ar":"هو عائد من الإجازة الآن.","why":"{aus} تأخذ Dativ، والاسم مذكر: {dem}."},
+{"s":"Stellen Sie den Koffer bitte neben ___ Schrank!","hint":"der","ok":["den"],"ar":"ضع الحقيبة بجانب الخزانة من فضلك!","why":"حركة نحو مكان مع {stellen}: Akkusativ {den}."},
+{"s":"Das ist der ___ Weg zum Strand.","hint":"kurz, صيغة التفضيل","ok":["kürzeste"],"ar":"هذا أقصر طريق إلى الشاطئ.","why":"صيغة التفضيل من {kurz} بأوملاوت، والنهاية بعد {der} هي {e}."}
+],
+"paras":[
+{"title":"رحلة بالقطار","why":"الخطة أولًا، ثم المشكلة مع {aber}، ثم السؤال مع {also}، ثم الحل، ثم النتيجة مع {so}.","parts":["Wir wollten am Freitag mit dem Zug nach Salzburg fahren.","Am Bahnhof hörten wir aber, dass unser Zug ausfällt.","Also gingen wir zum Schalter und fragten nach einer anderen Verbindung.","Die Mitarbeiterin fand einen Zug, der eine Stunde später abfuhr.","So kamen wir doch noch am selben Abend in Salzburg an."]},
+{"title":"شكوى من فندق","why":"التحية، ثم متى كنت هناك، ثم عدم الرضا مع {leider}، ثم التفاصيل، ثم الطلب مع {deshalb}.","parts":["Sehr geehrte Damen und Herren,","vom 3. bis zum 10. Mai war ich Gast in Ihrem Hotel.","Leider war ich mit meinem Zimmer nicht zufrieden.","Die Heizung funktionierte nicht, und nachts war es sehr laut.","Obwohl ich das an der Rezeption gesagt habe, hat mir niemand geholfen.","Deshalb bitte ich Sie, mir einen Teil des Geldes zurückzuzahlen."]}
+],
+"writing":[
+{"title":"حجز غرفة","task":"تريد قضاء أيام مع صديق في فندق. اكتب إلى الفندق.","points":["المدة ونوع الغرفة","سؤالان","اطلب تأكيدًا"],"phrases":["Ich möchte vom … bis zum … ein Zimmer reservieren.","Könnten Sie mir bitte sagen, ob …?","Bitte schicken Sie mir eine Bestätigung."],"min":50,"model":["Sehr geehrte Damen und Herren,","ich möchte vom 10. bis zum 14. August ein Doppelzimmer mit Balkon reservieren. Wir sind zwei Erwachsene und reisen mit dem Auto an. Könnten Sie mir bitte sagen, ob es beim Hotel einen Parkplatz gibt? Außerdem würde ich gern wissen, ob das Frühstück im Preis enthalten ist.","Bitte schicken Sie mir eine Bestätigung mit dem Gesamtpreis. Vielen Dank im Voraus!","Mit freundlichen Grüßen","Yasmin Farid"]},
+{"title":"رحلة لا تُنسى","task":"اكتب عن رحلة قمت بها.","points":["إلى أين ومع من","ماذا فعلتم","شيء غير متوقع حدث"],"phrases":["Im letzten Sommer bin ich …","Am ersten Tag haben wir …","Zum Glück …"],"min":50,"model":["Im letzten Sommer bin ich mit meinem Bruder nach Hamburg gefahren. Wir haben in einer kleinen Pension am Hafen übernachtet. Am ersten Tag haben wir eine Bootsfahrt gemacht und viel fotografiert. Am zweiten Tag hat es leider stark geregnet, deshalb sind wir ins Museum gegangen. Dort habe ich meinen Rucksack vergessen! Zum Glück hat ihn jemand an der Kasse abgegeben.","Trotz des Regens war es eine wunderbare Reise."]}
+]},
+"gefuehle":{"order":[
+{"ok":["Ich ärgere mich darüber, dass er nie pünktlich ist."],"ar":"يزعجني أنه لا يلتزم بالمواعيد أبدًا.","why":"{darüber} تمهّد لجملة {dass}، والفعل في آخرها."},
+{"ok":["Sie war so glücklich, dass sie weinen musste."],"ar":"كانت سعيدة حتى إنها لم تستطع منع دموعها.","why":"بعد {dass} يأتي المصدر ثم الفعل الناقص المصرّف في الآخر."},
+{"ok":["Wenn du traurig bist, kannst du mich anrufen."],"ar":"إذا كنت حزينًا فيمكنك الاتصال بي.","why":"بعد جملة {wenn} يأتي الفعل ثم الفاعل، والمصدر في الآخر."},
+{"ok":["Als Kind hatte ich Angst vor der Dunkelheit."],"ar":"كنت أخاف من الظلام في طفولتي.","why":"بعد {als Kind} يأتي الفعل ثم الفاعل."},
+{"ok":["Obwohl sie nervös war, hat sie ruhig gesprochen."],"ar":"تكلمت بهدوء مع أنها كانت متوترة.","why":"فعل جملة {obwohl} في آخرها، ثم المساعد {hat} مباشرة."},
+{"ok":["Er hat sich bei mir für sein Verhalten entschuldigt.","Er hat sich für sein Verhalten bei mir entschuldigt."],"ar":"اعتذر لي عن تصرفه.","why":"الضمير المنعكس بعد المساعد، والتصريف الثالث في الآخر."},
+{"ok":["Ich wünschte, ich könnte dir besser helfen."],"ar":"ليتني أستطيع أن أساعدك أكثر.","why":"بعد {ich wünschte} تأتي جملة رئيسية فعلها في الموضع الثاني."},
+{"ok":["Das ist der Freund, auf den ich mich immer verlasse."],"ar":"هذا هو الصديق الذي أعتمد عليه دائمًا.","why":"{sich verlassen auf} مع Akkusativ، وحرف الجر يسبق ضمير الوصل."}
+],
+"errors":[
+{"pre":"Ich bin sehr stolz ","bad":"für","ok":["auf"],"post":" dich.","ar":"أنا فخور بك جدًا.","why":"الصفة {stolz} تأتي مع {auf}."},
+{"pre":"Er hat sich ","bad":"mit","ok":["in"],"post":" sie verliebt.","ar":"وقع في حبها.","why":"الفعل {sich verlieben} يأتي مع {in} وAkkusativ."},
+{"pre":"Ich ","bad":"war","ok":["wäre"],"post":" froh, wenn du kommen könntest.","ar":"سأكون سعيدًا لو استطعت المجيء.","why":"الجملة غير محققة مع {könntest}، فنستعمل {wäre}."},
+{"pre":"Das Geschenk hat ","bad":"mich","ok":["mir"],"post":" sehr gefallen.","ar":"أعجبتني الهدية كثيرًا.","why":"الفعل {gefallen} يأخذ Dativ: {mir}."},
+{"pre":"Er ist wütend, weil ich zu spät gekommen ","bad":"habe","ok":["bin"],"post":".","ar":"هو غاضب لأنني جئت متأخرًا.","why":"الفعل {kommen} يأخذ {sein}: {bin}."},
+{"pre":"Sie vermisst ","bad":"ihrer","ok":["ihre"],"post":" Familie sehr.","ar":"تشتاق إلى عائلتها كثيرًا.","why":"الفعل {vermissen} يأخذ Akkusativ، والاسم مؤنث: {ihre}."},
+{"pre":"Ich kann dich gut ","bad":"verstehe","ok":["verstehen"],"post":".","ar":"أستطيع أن أفهمك جيدًا.","why":"بعد الفعل الناقص يأتي المصدر."},
+{"pre":"Sie hat Angst ","bad":"von","ok":["vor"],"post":" Spinnen.","ar":"تخاف من العناكب.","why":"العبارة هي {Angst haben vor} مع Dativ."}
+],
+"cases":[
+{"s":"Ich habe mich über ___ Brief sehr gefreut.","hint":"dein","ok":["deinen"],"ar":"فرحت برسالتك كثيرًا.","why":"{sich freuen über} تأخذ Akkusativ، والاسم مذكر: {deinen}."},
+{"s":"Sie hat Angst vor ___ Hund.","hint":"der","ok":["dem"],"ar":"تخاف من الكلب.","why":"{Angst haben vor} تأخذ Dativ، والاسم مذكر: {dem}."},
+{"s":"Er ist böse auf ___ Bruder.","hint":"sein","ok":["seinen"],"ar":"هو غاضب من أخيه.","why":"{böse auf} تأخذ Akkusativ، والاسم مذكر: {seinen}."},
+{"s":"Wir gratulieren ___ zum Geburtstag.","hint":"du","ok":["dir"],"ar":"نهنئك بعيد ميلادك.","why":"الفعل {gratulieren} يأخذ Dativ: {dir}."},
+{"s":"Das war ein ___ Moment.","hint":"schön","ok":["schöner"],"ar":"كانت لحظة جميلة.","why":"{der Moment} مذكر في Nominativ بعد {ein}: النهاية {er}."},
+{"s":"Ich erinnere mich gern ___ unsere Reise.","hint":"حرف الجر","ok":["an"],"ar":"أحب أن أتذكر رحلتنا.","why":"الفعل {sich erinnern} يأتي مع {an} وAkkusativ."},
+{"s":"Mit ___ Freunden ist das Leben schöner.","hint":"gut","ok":["guten"],"ar":"الحياة أجمل مع أصدقاء جيدين.","why":"{mit} تأخذ Dativ، والجمع بلا أداة نهايته {en}."},
+{"s":"Sie hat ___ Mut verloren.","hint":"der","ok":["den"],"ar":"فقدت شجاعتها.","why":"مفعول به مذكر في Akkusativ: {den}."}
+],
+"paras":[
+{"title":"صديقتان تتصالحان","why":"الشجار أولًا، ثم {danach}، ثم {schließlich}، و{darin} تعود على الرسالة، ثم رد فعل ميرا.","parts":["Vor einem Monat haben sich Jana und Mira heftig gestritten.","Danach haben sie drei Wochen lang nicht miteinander gesprochen.","Schließlich hat Jana ihrer Freundin einen Brief geschrieben.","Darin hat sie sich für ihre harten Worte entschuldigt.","Mira hat sofort angerufen, und jetzt sind die beiden wieder Freundinnen."]},
+{"title":"الخوف من التكلم","why":"الخوف وسببه أولًا، ثم {eines Tages}، و{dort} تعود على الطبيب، ثم النتيجة مع {seit diesem Tag}.","parts":["Als ich nach Deutschland kam, hatte ich Angst, Deutsch zu sprechen.","Ich dachte, dass alle über meine Fehler lachen würden.","Eines Tages musste ich aber allein zum Arzt gehen.","Dort hat die Ärztin mir geduldig zugehört und mich gelobt.","Seit diesem Tag spreche ich viel mutiger."]}
+],
+"writing":[
+{"title":"عيد ميلاد منسي","task":"نسيت عيد ميلاد صديقتك ميرا. اكتب لها.","points":["اعتذارك","سبب النسيان","اقتراح لتعويضها"],"phrases":["Es tut mir sehr leid, dass …","Ich wünsche dir nachträglich …","Darf ich dich … einladen?"],"min":50,"model":["Liebe Mira,","es tut mir sehr leid, dass ich deinen Geburtstag vergessen habe! In den letzten Wochen hatte ich so viel Arbeit, dass ich an nichts anderes denken konnte. Das ist natürlich keine gute Entschuldigung. Ich wünsche dir nachträglich alles Gute und viel Glück im neuen Lebensjahr.","Darf ich dich am Samstag zum Essen einladen? Dein Geschenk bringe ich dann mit. Sei mir bitte nicht böse!","Deine Jana"]},
+{"title":"يوم سعيد","task":"اكتب عن يوم كنت فيه سعيدًا جدًا.","points":["ماذا حدث","كيف شعرت","كيف احتفلت"],"phrases":["Der schönste Tag … war …","Ich war so aufgeregt, dass …","Vor Freude habe ich …"],"min":50,"model":["Der schönste Tag in diesem Jahr war für mich der 12. Mai. An diesem Tag habe ich erfahren, dass ich die Prüfung bestanden habe. Ich war so aufgeregt, dass ich den Brief zuerst nicht öffnen konnte. Dann habe ich vor Freude geweint und sofort meine Eltern angerufen. Abends haben wir mit Freunden gefeiert.","An diesen Tag denke ich oft, wenn ich müde bin und keine Lust zum Lernen habe."]}
+]}},
+"reading":[
+{"id":"b1-arbeit-1",
+"deck":"arbeit",
+"de":"Ein neuer Anfang",
+"ar":"بداية جديدة",
+"text":[
+"Tarek Nasser ist vor vier Jahren nach Leipzig gekommen. In seiner Heimat hatte er als Elektriker gearbeitet, aber in Deutschland wollte er etwas anderes machen. Weil er schon immer gern gekocht hat, bewarb er sich bei einem kleinen Restaurant um einen Ausbildungsplatz.",
+"Der Anfang war nicht leicht. Tarek musste früh aufstehen, lange stehen und viele neue Wörter lernen. Abends war er oft so müde, dass er sofort einschlief. Zum Glück hatte er eine geduldige Chefin, die ihm alles in Ruhe erklärte.",
+"Im letzten Sommer hat Tarek die Prüfung bestanden. Jetzt arbeitet er fest in demselben Restaurant. Jeden Freitag steht ein Gericht aus seiner Heimat auf der Karte, und an diesem Tag sind alle Tische besetzt. In ein paar Jahren möchte er ein eigenes Lokal eröffnen."
+],
+"qs":[
+{"q":"Warum hat Tarek eine Ausbildung als Koch gemacht?","opts":["Weil er schon immer gern gekocht hat.","Weil er als Elektriker keine Stelle gefunden hat.","Weil seine Chefin es ihm empfohlen hat."],"why":"السبب مذكور في الفقرة الأولى: {Weil er schon immer gern gekocht hat}."},
+{"q":"Was war am Anfang schwierig?","opts":["Die Arbeit war anstrengend, und er musste viele Wörter lernen.","Die Chefin hatte keine Geduld mit ihm.","Der Weg zur Arbeit war sehr lang."],"why":"الفقرة الثانية تذكر الاستيقاظ المبكر والوقوف الطويل و{viele neue Wörter lernen}، أما المديرة فكانت {geduldig}."},
+{"q":"Was passiert jeden Freitag?","opts":["Es gibt ein Gericht aus Tareks Heimat.","Das Restaurant bleibt geschlossen.","Tarek hat seinen freien Tag."],"why":"يقول النص: {Jeden Freitag steht ein Gericht aus seiner Heimat auf der Karte}."}
+],
+"gloss":[
+["der Ausbildungsplatz","مكان للتدريب المهني"],
+["einschlafen","ينام"],
+["geduldig","صبور"],
+["die Prüfung bestehen","ينجح في الامتحان"],
+["besetzt","مشغول، ممتلئ"],
+["das Lokal","مطعم أو مقهى"]
+]},
+{"id":"b1-gesundheit-1",
+"deck":"gesundheit",
+"de":"Was gehört in die Hausapotheke?",
+"ar":"ماذا تضع في صيدلية البيت؟",
+"text":[
+"Kopfschmerzen am Sonntag oder ein kleiner Unfall in der Küche: Wer eine gute Hausapotheke hat, muss nicht sofort zum Arzt. Was sollte darin sein? Wichtig sind Pflaster, Verbände, ein Fieberthermometer und eine Salbe für kleine Wunden. Auch ein Mittel gegen Schmerzen gehört dazu.",
+"Viele Leute bewahren ihre Medikamente im Badezimmer auf. Das ist keine gute Idee, denn dort ist es oft warm und feucht. Besser ist ein Schrank im Schlafzimmer oder im Flur, den Kinder nicht erreichen können.",
+"Einmal im Jahr sollte man prüfen, ob alle Medikamente noch haltbar sind. Alte Tabletten darf man nicht mehr nehmen. In den meisten Orten kann man sie in den Hausmüll werfen, aber auf keinen Fall in die Toilette. Und wenn die Beschwerden nach drei Tagen nicht besser werden, sollte man trotzdem einen Arzt fragen."
+],
+"qs":[
+{"q":"Wo sollte man Medikamente aufbewahren?","opts":["In einem Schrank im Schlafzimmer oder im Flur.","Im Badezimmer.","In der Küche neben dem Herd."],"why":"الحمّام دافئ ورطب، لذلك ينصح النص بمكان آخر: {ein Schrank im Schlafzimmer oder im Flur}."},
+{"q":"Was soll man einmal im Jahr tun?","opts":["Kontrollieren, ob die Medikamente noch gut sind.","Zum Arzt gehen.","Alle Medikamente neu kaufen."],"why":"كلمة {prüfen} معناها {kontrollieren}، والمقصود صلاحية الأدوية: {ob alle Medikamente noch haltbar sind}."},
+{"q":"Was darf man mit alten Tabletten nicht machen?","opts":["Sie in die Toilette werfen.","Sie in den Hausmüll werfen.","Sie vom Arzt prüfen lassen."],"why":"المنع في عبارة {auf keinen Fall in die Toilette}، أما {der Hausmüll} فمسموح في معظم الأماكن."}
+],
+"gloss":[
+["das Pflaster","لاصق جروح"],
+["der Verband","ضمادة"],
+["die Salbe","مرهم"],
+["aufbewahren","يحفظ، يخزّن"],
+["haltbar","صالح للاستعمال"],
+["die Beschwerden","الأعراض، الشكوى"]
+]},
+{"id":"b1-umwelt-1",
+"deck":"umwelt",
+"de":"Reparieren statt wegwerfen",
+"ar":"الإصلاح بدل الرمي",
+"text":[
+"Der Toaster ist kaputt, und ein neuer kostet nur zwanzig Euro. Viele Menschen werfen das alte Gerät dann einfach weg. Im Reparaturcafé in der Südstadt denkt man anders. Dort treffen sich jeden ersten Samstag im Monat Leute, die gern reparieren, und helfen anderen Besuchern kostenlos.",
+"„Wir machen die Arbeit nicht für die Gäste, sondern mit ihnen“, erklärt Herr Vogt, der das Café vor sechs Jahren gegründet hat. „So lernt jeder etwas dabei.“ Während man wartet, kann man Kaffee trinken und selbst gebackenen Kuchen essen.",
+"Nicht jedes Gerät lässt sich retten. Ungefähr ein Drittel bleibt kaputt, weil es keine Ersatzteile mehr gibt. Trotzdem gehen die meisten Besucher zufrieden nach Hause. Wer etwas spenden möchte, kann am Ausgang Geld in eine Dose werfen. Davon werden neue Werkzeuge gekauft."
+],
+"qs":[
+{"q":"Wann ist das Reparaturcafé geöffnet?","opts":["Einmal im Monat.","Jeden Samstag.","Jeden Tag außer Sonntag."],"why":"انتبه إلى التفصيل: {jeden ersten Samstag im Monat} تعني السبت الأول فقط من كل شهر."},
+{"q":"Wer repariert die Geräte?","opts":["Die Helfer und die Besucher zusammen.","Nur Herr Vogt.","Die Firma, die das Gerät verkauft hat."],"why":"يقول السيد {Vogt} إنهم يعملون مع الضيوف لا بدلًا منهم: {nicht für die Gäste, sondern mit ihnen}."},
+{"q":"Warum bleiben manche Geräte kaputt?","opts":["Weil es keine Ersatzteile mehr gibt.","Weil die Reparatur zu teuer ist.","Weil die Helfer keine Zeit haben."],"why":"السبب مذكور بوضوح بعد {weil}: {weil es keine Ersatzteile mehr gibt}."}
+],
+"gloss":[
+["gründen","يؤسّس"],
+["sich retten lassen","يمكن إنقاذه"],
+["das Drittel","الثلث"],
+["das Ersatzteil","قطعة غيار"],
+["spenden","يتبرّع"],
+["das Werkzeug","أداة عمل"]
+]},
+{"id":"b1-medien-1",
+"deck":"medien",
+"de":"Ein Wochenende ohne Handy",
+"ar":"عطلة أسبوع بلا هاتف",
+"text":[
+"Letzten Monat wollte Familie Brandt etwas ausprobieren: ein ganzes Wochenende ohne Handy, Computer und Fernseher. Am Freitagabend legten alle ihre Geräte in einen Schrank, und die Mutter schloss ihn ab.",
+"Der Samstagmorgen war ungewohnt. Der vierzehnjährige Jonas griff ständig in seine leere Tasche, und seine Schwester wusste nicht, was sie mit ihrer Zeit anfangen sollte. Am Nachmittag machten sie dann einen langen Spaziergang am Fluss, und abends spielten sie bis elf Uhr Karten. So viel gelacht hatten sie schon lange nicht mehr.",
+"Am Sonntag gab es ein Problem: Die Großeltern hatten mehrmals angerufen und machten sich Sorgen, weil niemand antwortete. Das nächste Mal will die Familie deshalb vorher allen Bescheid sagen. Denn wiederholen möchten sie das Experiment auf jeden Fall, sogar Jonas."
+],
+"qs":[
+{"q":"Was machte die Familie am Freitagabend?","opts":["Sie schloss alle Geräte weg.","Sie spielte Karten.","Sie besuchte die Großeltern."],"why":"وُضعت الأجهزة في خزانة وأُغلقت: {die Mutter schloss ihn ab}. أما لعب الورق فكان مساء السبت."},
+{"q":"Wie war der Samstag für die Kinder?","opts":["Am Morgen fehlte ihnen etwas, aber am Abend hatten sie Spaß.","Sie langweilten sich den ganzen Tag.","Sie benutzten heimlich den Computer."],"why":"كان الصباح {ungewohnt}، ثم ضحكوا كثيرًا في المساء: {So viel gelacht hatten sie schon lange nicht mehr}."},
+{"q":"Was will die Familie beim nächsten Mal anders machen?","opts":["Sie will vorher andere informieren.","Sie will Jonas das Handy lassen.","Sie will nur einen Tag ohne Geräte bleiben."],"why":"عبارة {allen Bescheid sagen} معناها إبلاغ الجميع مسبقًا."}
+],
+"gloss":[
+["ausprobieren","يجرّب"],
+["abschließen","يُقفل"],
+["ungewohnt","غير مألوف"],
+["greifen","يمدّ يده إلى"],
+["sich Sorgen machen","يقلق"],
+["Bescheid sagen","يُبلغ"]
+]},
+{"id":"b1-gesellschaft-1",
+"deck":"gesellschaft",
+"de":"Ein Garten für alle",
+"ar":"حديقة للجميع",
+"text":[
+"Noch vor drei Jahren war der Platz hinter der Goethestraße leer und voller Müll. Heute wachsen dort Tomaten, Salat und Sonnenblumen. Die Idee kam von Frau Öztürk, die in der Nähe wohnt. Sie schrieb einen Brief an die Stadt und bekam nach einigen Monaten die Erlaubnis, auf dem Platz einen Garten anzulegen.",
+"Inzwischen machen über vierzig Nachbarn mit. Jeder darf ein kleines Beet benutzen, aber die Werkzeuge gehören allen gemeinsam. Mittwochs treffen sich die Gärtner, um zusammen zu arbeiten und Pläne zu machen. Dabei haben sich viele Nachbarn kennengelernt, die vorher nie miteinander gesprochen hatten.",
+"Im September feiern sie ein Fest, zu dem das ganze Viertel eingeladen ist. Es gibt Suppe aus dem eigenen Gemüse. Nur eines fehlt noch: Wasser. Bis jetzt müssen die Gärtner es in Eimern aus den Häusern holen."
+],
+"qs":[
+{"q":"Wie hat das Projekt angefangen?","opts":["Frau Öztürk hat die Stadt um Erlaubnis gebeten.","Die Stadt hat einen Gärtner eingestellt.","Die Nachbarn haben den Platz gekauft."],"why":"كتبت السيدة {Öztürk} رسالة إلى المدينة ثم حصلت على {die Erlaubnis}."},
+{"q":"Was gehört allen zusammen?","opts":["Die Werkzeuge.","Die Beete.","Die Häuser am Platz."],"why":"لكل واحد حوض صغير، أما الأدوات فمشتركة: {die Werkzeuge gehören allen gemeinsam}."},
+{"q":"Welches Problem haben die Gärtner noch?","opts":["Es gibt im Garten kein Wasser.","Es machen zu wenige Nachbarn mit.","Die Stadt will den Platz zurückhaben."],"why":"يقول النص: {Nur eines fehlt noch: Wasser}، فهم يحملونه من البيوت."}
+],
+"gloss":[
+["einen Garten anlegen","ينشئ حديقة"],
+["das Beet","حوض الزرع"],
+["mitmachen","يشارك"],
+["die Erlaubnis","الإذن"],
+["das Viertel","الحي"],
+["der Eimer","الدلو"]
+]},
+{"id":"b1-studium-1",
+"deck":"studium",
+"de":"Mit 45 wieder zur Schule",
+"ar":"العودة إلى المدرسة في سن 45",
+"text":[
+"Monika Hartl ist 45 Jahre alt und geht seit einem Jahr wieder zur Schule, allerdings erst nach der Arbeit. Viermal in der Woche besucht sie von 18 bis 21 Uhr eine Abendschule, um das Abitur nachzuholen.",
+"Als junge Frau hatte sie die Schule verlassen, weil ihre Familie Geld brauchte. „Das habe ich immer bereut“, sagt sie. Jetzt sind ihre Kinder groß, und sie hat endlich Zeit für sich selbst.",
+"Am schwersten fällt ihr Mathematik. Ihr Sohn, der Ingenieur werden will, erklärt ihr am Wochenende die Aufgaben. In Geschichte dagegen hat sie die besten Noten der Klasse, denn vieles hat sie selbst erlebt.",
+"In zwei Jahren möchte sie die Prüfungen ablegen und danach vielleicht soziale Arbeit studieren. Und wenn sie dann die Älteste an der Universität ist? Monika lacht: „Zum Lernen ist es nie zu spät.“"
+],
+"qs":[
+{"q":"Warum hatte Monika die Schule früher verlassen?","opts":["Weil ihre Familie Geld brauchte.","Weil sie schlechte Noten hatte.","Weil sie Kinder bekommen hatte."],"why":"السبب في الفقرة الثانية: {weil ihre Familie Geld brauchte}."},
+{"q":"Wer hilft ihr in Mathematik?","opts":["Ihr Sohn.","Ihre Lehrerin.","Ein Kollege."],"why":"يقول النص: {Ihr Sohn … erklärt ihr am Wochenende die Aufgaben}."},
+{"q":"Was plant Monika für die Zukunft?","opts":["Sie möchte vielleicht studieren.","Sie möchte Geschichte unterrichten.","Sie möchte Ingenieurin werden."],"why":"تريد بعد الامتحانات أن تدرس الخدمة الاجتماعية: {danach vielleicht soziale Arbeit studieren}. أما الهندسة فهي هدف ابنها."}
+],
+"gloss":[
+["die Abendschule","مدرسة مسائية"],
+["das Abitur nachholen","يحصل على شهادة الثانوية لاحقًا"],
+["bereuen","يندم على"],
+["dagegen","في المقابل"],
+["eine Prüfung ablegen","يؤدي امتحانًا"],
+["erleben","يعيش (تجربة)"]
+]},
+{"id":"b1-reisen-1",
+"deck":"reisen",
+"de":"Mit dem Nachtzug nach Wien",
+"ar":"بالقطار الليلي إلى فيينا",
+"text":[
+"Eigentlich wollten Leila und Ben von Hamburg nach Wien fliegen. Weil der Flug aber teurer war als gedacht, entschieden sie sich für den Nachtzug. Sie stiegen um kurz vor acht Uhr abends ein und teilten sich ein Abteil mit einem älteren Ehepaar aus Dänemark.",
+"Zuerst war Leila skeptisch: „In diesem schmalen Bett werde ich kein Auge zumachen!“ Doch nachdem sie noch eine Stunde aus dem Fenster geschaut hatte, schlief sie schnell ein. Ben hatte weniger Glück, denn der Mann über ihm schnarchte laut.",
+"Am Morgen brachte der Schaffner Kaffee und Brötchen, und kurz nach neun kam der Zug pünktlich in Wien an. Das Hotelzimmer war noch nicht fertig, aber sie konnten ihr Gepäck dort lassen und sofort die Stadt besichtigen. „So haben wir einen ganzen Tag gewonnen“, meint Ben, „und im Café kann ich ja den Schlaf nachholen.“"
+],
+"qs":[
+{"q":"Warum sind Leila und Ben mit dem Zug gefahren?","opts":["Weil das Flugticket zu teuer war.","Weil Leila Angst vor dem Fliegen hat.","Weil alle Flüge ausgebucht waren."],"why":"يقول النص: {Weil der Flug aber teurer war als gedacht}."},
+{"q":"Warum hat Ben schlecht geschlafen?","opts":["Weil ein anderer Reisender geschnarcht hat.","Weil das Bett zu kurz war.","Weil er zu lange aus dem Fenster geschaut hat."],"why":"السبب: {der Mann über ihm schnarchte laut}. أما النظر من النافذة فكان من {Leila}."},
+{"q":"Was machten sie nach der Ankunft?","opts":["Sie ließen ihr Gepäck im Hotel und sahen sich die Stadt an.","Sie gingen sofort ins Hotelzimmer und schliefen.","Sie suchten ein neues Hotel."],"why":"لم تكن الغرفة جاهزة، فتركا الأمتعة وبدآ الجولة: {sofort die Stadt besichtigen}."}
+],
+"gloss":[
+["das Abteil","مقصورة القطار"],
+["schmal","ضيّق"],
+["kein Auge zumachen","لا يغمض له جفن"],
+["schnarchen","يشخر"],
+["der Schaffner","مفتش القطار"],
+["den Schlaf nachholen","يعوّض النوم"]
+]},
+{"id":"b1-gefuehle-1",
+"deck":"gefuehle",
+"de":"Der vergessene Geburtstag",
+"ar":"عيد الميلاد المنسي",
+"text":[
+"Paul wurde am Donnerstag dreißig. Schon beim Frühstück wartete er darauf, dass seine Freundin Mira ihm gratulierte. Doch sie trank nur schnell ihren Kaffee und fragte, ob er am Abend einkaufen könne. Auch im Büro sagte niemand etwas. Paul war enttäuscht, wollte es aber nicht zeigen.",
+"Nach der Arbeit kaufte er Brot und Käse und ging langsam nach Hause. „Vielleicht bin ich den anderen nicht so wichtig“, dachte er traurig. Als er die Wohnungstür öffnete, war es dunkel. Plötzlich ging das Licht an, und zwanzig Leute riefen: „Überraschung!“ Sogar sein Bruder, der in Spanien lebt, war gekommen.",
+"Paul musste gleichzeitig lachen und weinen. Später gestand ihm Mira, dass sie die Feier seit Wochen geplant hatte. „Am schwersten war es, heute Morgen nichts zu sagen“, erzählte sie."
+],
+"qs":[
+{"q":"Wie fühlte sich Paul im Büro?","opts":["Er war enttäuscht.","Er war stolz.","Er war wütend auf Mira."],"why":"لم يهنّئه أحد، والنص يقول: {Paul war enttäuscht, wollte es aber nicht zeigen}."},
+{"q":"Warum hat Mira am Morgen nichts gesagt?","opts":["Weil sie eine Überraschung vorbereitet hatte.","Weil sie den Geburtstag vergessen hatte.","Weil sie sich mit Paul gestritten hatte."],"why":"اعترفت لاحقًا بأنها خططت للحفلة منذ أسابيع: {dass sie die Feier seit Wochen geplant hatte}."},
+{"q":"Was erfahren wir über Pauls Bruder?","opts":["Er ist aus Spanien gekommen.","Er hat die Feier geplant.","Er wohnt mit Paul zusammen."],"why":"يقول النص: {Sogar sein Bruder, der in Spanien lebt, war gekommen}."}
+],
+"gloss":[
+["gratulieren","يهنّئ"],
+["enttäuscht","خائب الأمل"],
+["das Licht geht an","يُضاء النور"],
+["gleichzeitig","في الوقت نفسه"],
+["gestehen","يعترف"],
+["die Feier","الحفلة"]
+]},
+{"id":"b1-arbeit-2",
+"deck":"arbeit",
+"de":"Praktikum im Hotel Seeblick",
+"ar":"تدريب في فندق",
+"text":[
+"Sie sprechen gern mit Menschen und möchten in den Ferien erste Erfahrungen in einem Hotel sammeln? Dann sind Sie bei uns richtig! Unser Familienhotel am Bodensee sucht für die Monate Juli und August zwei Praktikantinnen oder Praktikanten.",
+"Ihre Aufgaben: Sie begrüßen die Gäste an der Rezeption, beantworten E-Mails und helfen beim Frühstück.",
+"Das erwarten wir: Sie sind mindestens 18 Jahre alt, freundlich und zuverlässig. Gute Deutschkenntnisse sind notwendig, Englisch ist von Vorteil. Berufserfahrung brauchen Sie nicht.",
+"Das bieten wir: 900 Euro im Monat, ein kostenloses Zimmer im Haus und zwei freie Tage pro Woche. Am Ende erhalten Sie natürlich ein Zeugnis.",
+"Interessiert? Schicken Sie Ihren Lebenslauf und ein kurzes Schreiben bis zum 15. April per E-Mail an Frau Amann. Bitte rufen Sie nicht an, denn telefonisch können wir keine Fragen beantworten."
+],
+"qs":[
+{"q":"Was muss man für das Praktikum mitbringen?","opts":["Gute Deutschkenntnisse.","Erfahrung in einem Hotel.","Sehr gutes Englisch."],"why":"كلمة {notwendig} تعني أن الألمانية شرط، أما الإنجليزية فهي {von Vorteil} أي ميزة إضافية فقط."},
+{"q":"Was bekommt man außer dem Geld?","opts":["Ein Zimmer, für das man nichts bezahlt.","Eine Fahrkarte für den Bus.","Jeden Tag ein Abendessen."],"why":"يعرض الفندق {ein kostenloses Zimmer im Haus}، أي غرفة مجانية."},
+{"q":"Wie soll man sich bewerben?","opts":["Per E-Mail.","Am Telefon.","Persönlich an der Rezeption."],"why":"يطلب الإعلان الإرسال {per E-Mail an Frau Amann}، ويطلب عدم الاتصال: {Bitte rufen Sie nicht an}."}
+],
+"gloss":[
+["Erfahrungen sammeln","يكتسب خبرة"],
+["mindestens","على الأقل"],
+["zuverlässig","يُعتمد عليه"],
+["notwendig","ضروري"],
+["von Vorteil sein","يُعدّ ميزة"],
+["das Zeugnis","شهادة تقييم"]
+]},
+{"id":"b1-gesellschaft-2",
+"deck":"gesellschaft",
+"de":"Unsere Hausordnung",
+"ar":"نظام البيت",
+"text":[
+"Liebe Mieterinnen und Mieter, damit das Zusammenleben in unserem Haus gut funktioniert, bitten wir Sie, folgende Regeln zu beachten:",
+"Zwischen 13 und 15 Uhr sowie nach 22 Uhr ist Ruhezeit. Bitte hören Sie dann nur leise Musik. Wenn Sie eine Feier planen, informieren Sie Ihre Nachbarn rechtzeitig.",
+"Die Waschmaschinen im Keller können alle benutzen. Tragen Sie sich bitte in die Liste ein, die an der Tür hängt. Sonntags darf nicht gewaschen werden.",
+"Fahrräder und Kinderwagen dürfen nicht im Treppenhaus stehen, weil der Weg im Notfall frei sein muss. Für Fahrräder gibt es einen Raum neben der Garage.",
+"Der Müll wird getrennt: Papier kommt in die blaue Tonne, Verpackungen kommen in die gelbe.",
+"Falls im Haus etwas kaputt ist, melden Sie sich bitte beim Hausmeister, Herrn Pohl. Sie erreichen ihn montags bis freitags von 8 bis 12 Uhr. Vielen Dank für Ihr Verständnis!"
+],
+"qs":[
+{"q":"Was soll man tun, wenn man eine Party macht?","opts":["Den Nachbarn vorher Bescheid sagen.","Den Hausmeister einladen.","Zwischen 13 und 15 Uhr feiern."],"why":"المطلوب إبلاغ الجيران في وقت مبكر: {informieren Sie Ihre Nachbarn rechtzeitig}. وبين 13 و15 وقت هدوء."},
+{"q":"Wo darf man sein Fahrrad abstellen?","opts":["In einem Raum neben der Garage.","Im Treppenhaus.","Im Keller bei den Waschmaschinen."],"why":"المدخل يجب أن يبقى خاليًا، وللدراجات مكان خاص: {einen Raum neben der Garage}."},
+{"q":"Wann kann man den Hausmeister erreichen?","opts":["Von Montag bis Freitag am Vormittag.","Jeden Tag bis 22 Uhr.","Nur am Wochenende."],"why":"يقول النص: {montags bis freitags von 8 bis 12 Uhr}."}
+],
+"gloss":[
+["beachten","يراعي، يلتزم بـ"],
+["die Ruhezeit","وقت الهدوء"],
+["sich eintragen","يسجّل اسمه"],
+["das Treppenhaus","بيت الدرج"],
+["der Notfall","حالة الطوارئ"],
+["der Hausmeister","حارس المبنى المسؤول عن الصيانة"]
+]},
+{"id":"b1-umwelt-2",
+"deck":"umwelt",
+"de":"Forum: Mit dem Rad zur Arbeit?",
+"ar":"منتدى: إلى العمل بالدراجة؟",
+"text":[
+"Carla: Ich wohne zwölf Kilometer von meinem Büro entfernt und überlege, ob ich mit dem Fahrrad fahren soll. Das Benzin wird immer teurer, und ich bewege mich zu wenig. Hat jemand Erfahrung damit?",
+"Timo: Ja, ich mache das seit zwei Jahren! Am Anfang war ich total erschöpft, aber nach einem Monat hat sich mein Körper daran gewöhnt. Wichtig ist gute Kleidung, denn es gibt kein schlechtes Wetter.",
+"Sabine: Ich würde nicht jeden Tag fahren. Im Winter sind die Straßen dunkel und glatt, deshalb nehme ich von November bis Februar lieber den Bus.",
+"Milan: Zwölf Kilometer sind viel, wenn man danach im Büro nicht duschen kann. Ich habe mir ein E-Bike gekauft und komme jetzt an, ohne zu schwitzen. Es war zwar teuer, aber ich habe dafür mein Auto verkauft.",
+"Carla: Danke für eure Antworten! Ich fange erst einmal mit zwei Tagen pro Woche an."
+],
+"qs":[
+{"q":"Warum möchte Carla mit dem Rad fahren?","opts":["Sie will Geld sparen und sich mehr bewegen.","Ihr Auto ist kaputt.","Es fährt kein Bus zu ihrem Büro."],"why":"تذكر سببين: البنزين {immer teurer}، والحركة القليلة: {ich bewege mich zu wenig}."},
+{"q":"Was macht Sabine im Winter?","opts":["Sie fährt mit dem Bus.","Sie fährt mit dem E-Bike.","Sie arbeitet zu Hause."],"why":"من نوفمبر إلى فبراير تفضّل الحافلة: {nehme ich … lieber den Bus}."},
+{"q":"Was sagt Milan über sein E-Bike?","opts":["Er schwitzt auf dem Weg zur Arbeit nicht mehr.","Es war sehr günstig.","Er benutzt es nur im Sommer."],"why":"يقول إنه يصل {ohne zu schwitzen}، ويذكر أن الدراجة كانت غالية."}
+],
+"gloss":[
+["entfernt","على بُعد"],
+["erschöpft","منهك"],
+["sich gewöhnen an","يعتاد على"],
+["glatt","زلق"],
+["schwitzen","يتعرّق"],
+["erst einmal","في البداية، مبدئيًا"]
+]},
+{"id":"b1-gefuehle-2",
+"deck":"gefuehle",
+"de":"Eine E-Mail aus Bremen",
+"ar":"رسالة من مدينة جديدة",
+"text":[
+"Liebe Franzi, jetzt wohne ich schon seit sechs Wochen in Bremen, und endlich finde ich Zeit, dir zu schreiben. Der Umzug war ziemlich chaotisch: Der Lastwagen hatte eine Panne, sodass meine Möbel erst zwei Tage später ankamen. Ich habe also auf dem Boden geschlafen!",
+"Meine Wohnung ist klein, aber hell, und vom Balkon aus sehe ich einen Park. Die neue Arbeit gefällt mir gut, obwohl ich mir noch nicht alle Namen merken kann. Die Kollegen sind nett, aber nach Feierabend gehen alle schnell nach Hause.",
+"Ehrlich gesagt fühle ich mich abends manchmal einsam. Deshalb habe ich mich letzte Woche bei einem Chor angemeldet. Am Dienstag war ich zum ersten Mal dort, und eine Frau hat mich gleich zum Essen eingeladen.",
+"Wann kommst du mich besuchen? Das Sofa ist für dich reserviert! Liebe Grüße, Hala"
+],
+"qs":[
+{"q":"Was ist beim Umzug passiert?","opts":["Die Möbel kamen zu spät an.","Die Möbel gingen kaputt.","Hala hat den Schlüssel verloren."],"why":"تعطلت الشاحنة، ولذلك وصل الأثاث بعد يومين: {sodass meine Möbel erst zwei Tage später ankamen}."},
+{"q":"Warum ist Hala zu einem Chor gegangen?","opts":["Weil sie sich abends einsam fühlt.","Weil ihre Kollegen dort singen.","Weil sie beruflich Musik macht."],"why":"الرابط {deshalb} يصل النتيجة بالسبب قبله: {fühle ich mich abends manchmal einsam}."},
+{"q":"Was wünscht sich Hala von Franzi?","opts":["Dass Franzi sie besucht.","Dass Franzi ihr Möbel schickt.","Dass Franzi auch nach Bremen zieht."],"why":"تسألها: {Wann kommst du mich besuchen?}"}
+],
+"gloss":[
+["der Umzug","الانتقال إلى بيت جديد"],
+["die Panne","عطل"],
+["sich merken","يحفظ في ذاكرته"],
+["der Feierabend","نهاية يوم العمل"],
+["ehrlich gesagt","بصراحة"],
+["der Chor","جوقة غناء"]
+]}
+],
+"exam":{"lesen":[
+{"de":"Brief: Arbeiten an der Heizung",
+"text":["Sehr geehrte Mieterinnen und Mieter,","in der Woche vom 8. bis zum 12. September wird in unserem Haus die Heizung erneuert. Deshalb müssen die Handwerker auch in Ihre Wohnung. Wir bitten Sie, an dem Tag, der für Ihre Etage vorgesehen ist, zwischen 8 und 14 Uhr zu Hause zu sein. Den genauen Plan finden Sie im Eingang neben den Briefkästen.","Falls Sie an diesem Tag nicht da sein können, geben Sie Ihren Schlüssel bitte einem Nachbarn oder der Hausverwaltung. Räumen Sie außerdem die Möbel weg, die vor der Heizung stehen.","Während der Arbeiten gibt es kein warmes Wasser. Ab Freitagabend funktioniert alles wieder wie gewohnt. Wegen der Störung zahlen Sie im September fünf Prozent weniger Miete. Sie müssen dafür nichts tun, wir ziehen den Betrag automatisch ab.","Mit freundlichen Grüßen, Hausverwaltung Kern"],
+"qs":[{"q":"Warum müssen die Handwerker in die Wohnungen?","opts":["Weil die Heizung erneuert wird.","Weil ein Rohr kaputt ist.","Weil die Briefkästen ausgetauscht werden."],"why":"تذكر الرسالة السبب في أولها: {wird in unserem Haus die Heizung erneuert}، ثم {Deshalb müssen die Handwerker auch in Ihre Wohnung}."},{"q":"Wer nicht zu Hause ist, soll den Schlüssel in den Briefkasten werfen.","opts":["Falsch","Richtig"],"why":"يُعطى المفتاح لجار أو لإدارة المبنى: {einem Nachbarn oder der Hausverwaltung}. صناديق البريد ذُكرت لأن الجدول معلّق بجانبها."},{"q":"Während der Arbeiten haben die Mieter kein warmes Wasser.","opts":["Richtig","Falsch"],"why":"الجملة موجودة في النص حرفيًا تقريبًا: {Während der Arbeiten gibt es kein warmes Wasser}."},{"q":"Was müssen die Mieter tun, um weniger Miete zu zahlen?","opts":["Nichts.","Einen Antrag schreiben.","Die Hausverwaltung anrufen."],"why":"تقول الرسالة: {Sie müssen dafür nichts tun}، فالخصم تلقائي."}]},
+{"de":"Blog: Mein erster Marathon",
+"text":["Gestern bin ich meinen ersten Marathon gelaufen! Noch vor einem Jahr hätte ich darüber gelacht. Damals war ich schon nach zwei Kilometern müde. Angefangen hat alles mit einer Wette: Mein Bruder meinte, ich würde das nie schaffen.","Also habe ich viermal in der Woche trainiert, zuerst allein und später mit einer Laufgruppe. Das hat mir sehr geholfen, weil man gemeinsam nicht so schnell aufgibt. Im März musste ich drei Wochen pausieren, da mein Knie wehtat.","Der Lauf selbst war hart. Bis Kilometer 30 ging es mir gut, aber dann wurden meine Beine immer schwerer. Ich wollte schon aufhören, als ich plötzlich meinen Bruder am Straßenrand sah. Er hielt ein Schild hoch, auf dem stand: „Ich habe mich geirrt!“","Nach vier Stunden und fünfzig Minuten war ich im Ziel. Nächstes Jahr möchte ich wieder mitmachen, aber dann läuft mein Bruder neben mir. Das hat er mir versprochen. Eure Jana"],
+"qs":[{"q":"Wie kam Jana auf die Idee, einen Marathon zu laufen?","opts":["Durch eine Wette mit ihrem Bruder.","Durch ihre Laufgruppe.","Durch einen Rat ihres Arztes."],"why":"تقول جانا: {Angefangen hat alles mit einer Wette}. مجموعة الجري جاءت لاحقًا."},{"q":"Jana hat die ganze Zeit allein trainiert.","opts":["Falsch","Richtig"],"why":"تدربت {zuerst allein und später mit einer Laufgruppe}، أي وحدها ثم مع مجموعة."},{"q":"Warum hat Jana im März nicht trainiert?","opts":["Weil sie Schmerzen im Knie hatte.","Weil sie keine Zeit hatte.","Weil das Wetter zu schlecht war."],"why":"السبب مذكور بعد {da}: {da mein Knie wehtat}."},{"q":"Janas Bruder will nächstes Jahr auch laufen.","opts":["Richtig","Falsch"],"why":"تقول: {dann läuft mein Bruder neben mir. Das hat er mir versprochen}."}]},
+{"de":"Aushang: Neue Regeln in der Stadtbibliothek",
+"text":["Ab dem 1. Februar gelten in der Stadtbibliothek neue Regeln. Bücher können Sie jetzt vier Wochen behalten, Filme und Spiele zwei Wochen. Wenn niemand anders das Buch bestellt hat, können Sie es zweimal verlängern, und zwar im Internet oder am Telefon.","Die Bibliothek ist länger geöffnet: dienstags bis freitags von 10 bis 20 Uhr und samstags von 10 bis 16 Uhr. Montags bleibt sie geschlossen. Zurückgeben können Sie Ihre Medien aber jederzeit, denn neben dem Eingang steht ein Automat.","Der Ausweis kostet für Erwachsene 18 Euro im Jahr. Kinder und Jugendliche unter 18 Jahren bezahlen nichts. Wer seinen Ausweis verliert, muss für einen neuen 5 Euro zahlen.","Neu ist auch unser Lernraum im zweiten Stock. Dort gibt es zwölf Arbeitsplätze mit Computern. Reservieren Sie bitte vorher, denn die Plätze sind sehr beliebt. Essen ist im Lernraum verboten, Wasser dürfen Sie mitbringen."],
+"qs":[{"q":"Filme darf man genauso lange behalten wie Bücher.","opts":["Falsch","Richtig"],"why":"الكتب أربعة أسابيع، أما {Filme und Spiele} فأسبوعان فقط."},{"q":"Wann kann man Bücher zurückgeben?","opts":["Zu jeder Zeit.","Nur von Dienstag bis Samstag.","Nur montags."],"why":"كلمة {jederzeit} تعني في أي وقت، لأن هناك جهازًا بجانب المدخل."},{"q":"Was bezahlt ein fünfzehnjähriger Schüler für den Ausweis?","opts":["Nichts.","5 Euro.","18 Euro."],"why":"يقول الإعلان: {Kinder und Jugendliche unter 18 Jahren bezahlen nichts}."},{"q":"Im Lernraum darf man Wasser trinken.","opts":["Richtig","Falsch"],"why":"الأكل ممنوع، أما الماء فمسموح: {Wasser dürfen Sie mitbringen}."}]},
+{"de":"Zeitung: Happy End am Bahnhof",
+"text":["Große Aufregung am Samstagnachmittag: Der fünfjährige Emil ist auf dem Weihnachtsmarkt in Erfurt verloren gegangen. Seine Eltern hatten nur kurz an einem Stand bezahlt, und schon war der Junge weg. Sofort riefen sie die Polizei.","Mehr als eine Stunde lang suchten zwanzig Polizisten, Verkäufer und Besucher nach dem Kind. Gefunden wurde Emil schließlich nicht auf dem Markt, sondern am Bahnhof, der fast einen Kilometer entfernt ist. Dort saß er ganz ruhig neben der Busfahrerin Heike Lorenz und trank Kakao.","„Er erzählte mir, dass er nach Hause fahren wollte, weil ihm kalt war“, sagt Lorenz. Weil Emil seinen Nachnamen kannte, konnte sie die Polizei schnell informieren.","Die Eltern waren überglücklich. Als Dank haben sie die Busfahrerin zum Weihnachtsessen eingeladen. Und Emil? Der trägt jetzt immer einen Zettel mit der Telefonnummer seiner Eltern in der Jacke."],
+"qs":[{"q":"Wo wurde Emil gefunden?","opts":["Am Bahnhof.","Auf dem Weihnachtsmarkt.","Zu Hause."],"why":"يقول الخبر: {nicht auf dem Markt, sondern am Bahnhof}."},{"q":"Warum ist Emil weggegangen?","opts":["Weil er fror und nach Hause wollte.","Weil er Kakao trinken wollte.","Weil er sich mit seinen Eltern gestritten hatte."],"why":"نقلت سائقة الحافلة كلامه: {dass er nach Hause fahren wollte, weil ihm kalt war}."},{"q":"Nur die Polizei hat nach Emil gesucht.","opts":["Falsch","Richtig"],"why":"شارك أيضًا بائعون وزوار: {zwanzig Polizisten, Verkäufer und Besucher}."},{"q":"Die Busfahrerin hat der Polizei Bescheid gegeben.","opts":["Richtig","Falsch"],"why":"يقول النص عنها: {konnte sie die Polizei schnell informieren}."}]}
+],
+"hoeren":[
+{"de":"Durchsage am Bahnhof",
+"text":["Achtung am Gleis sieben! Der Intercity nach Stuttgart, planmäßige Abfahrt vierzehn Uhr zwanzig, fährt heute ungefähr dreißig Minuten später ab. Grund dafür ist ein technisches Problem. Reisende nach Mannheim können den Regionalzug um vierzehn Uhr fünfunddreißig von Gleis zwei nehmen. Wir bitten um Entschuldigung."],
+"qs":[{"q":"Wann fährt der Intercity nach Stuttgart ungefähr ab?","opts":["Um 14:50 Uhr.","Um 14:20 Uhr.","Um 14:35 Uhr."],"why":"الموعد الأصلي 14:20 والتأخير نحو ثلاثين دقيقة: {ungefähr dreißig Minuten später}."},{"q":"Was sollen Reisende nach Mannheim machen?","opts":["Zu Gleis 2 gehen.","Auf den Intercity warten.","Mit dem Bus fahren."],"why":"القطار البديل ينطلق {von Gleis zwei}."}]},
+{"de":"Nachricht auf der Mailbox",
+"text":["Hallo Amira, hier ist Jonas. Du, wir wollten doch heute Abend um acht ins Kino gehen. Leider muss ich länger arbeiten und schaffe es nicht pünktlich. Zum Glück läuft der Film auch morgen, und zwar schon um sieben. Passt dir das? Die Karten kann ich noch umtauschen. Ruf mich bitte bis sechs zurück, danach bin ich in einer Besprechung. Tschüss!"],
+"qs":[{"q":"Warum kann Jonas heute nicht um acht ins Kino gehen?","opts":["Er muss länger arbeiten.","Er hat keine Karten bekommen.","Er fühlt sich krank."],"why":"يقول يوناس: {Leider muss ich länger arbeiten}."},{"q":"Was soll Amira tun?","opts":["Jonas vor sechs Uhr anrufen.","Die Karten umtauschen.","Allein ins Kino gehen."],"why":"يطلب منها: {Ruf mich bitte bis sechs zurück}. أما التذاكر فيستبدلها هو."}]},
+{"de":"Wetterbericht im Radio",
+"text":["Und nun das Wetter für morgen, Donnerstag. Im Norden bleibt es den ganzen Tag bewölkt, und an der Küste weht ein starker Wind. Im Süden scheint am Vormittag die Sonne, am Nachmittag kann es aber Gewitter geben. Die Temperaturen liegen zwischen fünfzehn Grad an der Nordsee und vierundzwanzig Grad in München. Am Wochenende wird es dann in ganz Deutschland sonnig und warm."],
+"qs":[{"q":"Wie wird das Wetter morgen Nachmittag im Süden?","opts":["Es kann Gewitter geben.","Es bleibt sonnig.","Es schneit."],"why":"الشمس صباحًا فقط: {am Nachmittag kann es aber Gewitter geben}."},{"q":"Was sagt der Sprecher über das Wochenende?","opts":["Überall scheint die Sonne.","Nur im Norden wird es schön.","Es wird kälter."],"why":"عبارة {in ganz Deutschland sonnig und warm} تعني في كل ألمانيا."}]},
+{"de":"Anrufbeantworter einer Arztpraxis",
+"text":["Guten Tag, hier ist die Praxis von Doktor Neumann. Wir machen vom dritten bis zum vierzehnten August Urlaub. In dringenden Fällen gehen Sie bitte in die Praxis von Frau Doktor Schreiber in der Gartenstraße. Ab dem siebzehnten August sind wir wieder für Sie da, montags bis freitags von acht bis zwölf Uhr, dienstags und donnerstags auch nachmittags von fünfzehn bis achtzehn Uhr. Rezepte können Sie jederzeit über unsere Internetseite bestellen."],
+"qs":[{"q":"Was soll man tun, wenn man Anfang August dringend einen Arzt braucht?","opts":["Zu einer anderen Ärztin gehen.","Auf den Anrufbeantworter sprechen.","Bis zum 17. August warten."],"why":"في الحالات العاجلة: {gehen Sie bitte in die Praxis von Frau Doktor Schreiber}."},{"q":"Wann ist die Praxis auch am Nachmittag geöffnet?","opts":["Dienstags und donnerstags.","Montags und freitags.","Jeden Tag."],"why":"سمعت: {dienstags und donnerstags auch nachmittags}."}]},
+{"de":"Durchsage im Kaufhaus",
+"text":["Liebe Kundinnen und Kunden! Heute haben wir ein besonderes Angebot für Sie: In der Sportabteilung im dritten Stock bekommen Sie auf alle Winterjacken dreißig Prozent Rabatt. Das Angebot gilt nur bis achtzehn Uhr. Und noch ein Hinweis: Der kleine Max wartet an der Information im Erdgeschoss auf seine Mutter. Er trägt eine rote Mütze. Unser Haus schließt heute schon um neunzehn Uhr. Wir wünschen Ihnen einen schönen Einkauf!"],
+"qs":[{"q":"Was ist heute billiger?","opts":["Winterjacken.","Mützen.","Alle Sportschuhe."],"why":"الخصم على {alle Winterjacken}. أما القبعة الحمراء فيلبسها الطفل ماكس."},{"q":"Wo wartet Max?","opts":["Im Erdgeschoss.","Im dritten Stock.","Vor dem Eingang."],"why":"ينتظر {an der Information im Erdgeschoss}، والطابق الثالث هو قسم الرياضة."}]},
+{"de":"Kurze Information im Team",
+"text":["Guten Morgen zusammen, ich habe drei kurze Informationen. Erstens: Die Besprechung am Mittwoch findet nicht im kleinen Raum statt, sondern in der Kantine, weil diesmal alle Abteilungen kommen. Zweitens: Ab Montag arbeitet Frau Costa bei uns. Sie übernimmt die Aufgaben von Herrn Lang, der in Rente geht. Und drittens: Bitte tragt euren Urlaub bis Ende der Woche in die Liste ein, sonst kann ich nichts mehr planen."],
+"qs":[{"q":"Warum trifft man sich am Mittwoch in der Kantine?","opts":["Weil mehr Leute kommen als sonst.","Weil der kleine Raum renoviert wird.","Weil es Essen für alle gibt."],"why":"السبب: {weil diesmal alle Abteilungen kommen}، فالغرفة الصغيرة لا تكفي."},{"q":"Was sollen die Mitarbeiter bis Ende der Woche machen?","opts":["Ihren Urlaub eintragen.","Frau Costa begrüßen.","Herrn Lang etwas schenken."],"why":"الطلب الأخير: {tragt euren Urlaub bis Ende der Woche in die Liste ein}."}]}
+],
+"gaps":[
+{"s":"Sehr ___ Frau Weber, ich schreibe Ihnen wegen der Wohnung.",
+"hint":"geehrt",
+"ok":["geehrte"],
+"ar":"سيدتي الفاضلة، أكتب إليك بخصوص الشقة.",
+"why":"التحية الرسمية للمرأة {Sehr geehrte Frau}، وللرجل {Sehr geehrter Herr}."},
+{"s":"Leider kann ich morgen nicht kommen, ___ ich krank bin.",
+"hint":"رابط السبب",
+"ok":["weil","da"],
+"ar":"لا أستطيع المجيء غدًا لأنني مريض.",
+"why":"الفعل {bin} في آخر الجملة، فالرابط {weil} أو {da} وليس {denn}."},
+{"s":"Könnten Sie ___ bitte die Unterlagen schicken?",
+"hint":"ich",
+"ok":["mir"],
+"ar":"هل يمكنك أن ترسل إليّ الأوراق من فضلك؟",
+"why":"الشخص الذي نرسل إليه يأتي في Dativ: {mir}."},
+{"s":"Ich interessiere mich ___ die Stelle als Verkäufer.",
+"hint":"حرف الجر",
+"ok":["für"],
+"ar":"أنا مهتم بوظيفة البائع.",
+"why":"الفعل {sich interessieren} يأتي مع {für}."},
+{"s":"Gestern ___ ich leider nicht anrufen, denn mein Handy war kaputt.",
+"hint":"können",
+"ok":["konnte"],
+"ar":"لم أستطع الاتصال أمس لأن هاتفي كان معطلًا.",
+"why":"الحدث في الماضي، و{können} تصبح {konnte} بلا نقطتين."},
+{"s":"Ich ___ mich sehr freuen, wenn Sie bald antworten könnten.",
+"hint":"werden",
+"ok":["würde"],
+"ar":"سأكون سعيدًا جدًا إن أمكنك الرد قريبًا.",
+"why":"للتعبير المهذب نستعمل Konjunktiv II: {ich würde … freuen}."},
+{"s":"Vielen Dank ___ Ihre schnelle Antwort!",
+"hint":"حرف الجر",
+"ok":["für"],
+"ar":"شكرًا جزيلًا على ردك السريع!",
+"why":"العبارة هي {Danke für} مع Akkusativ."},
+{"s":"Mit ___ Grüßen, Karim Saleh",
+"hint":"freundlich",
+"ok":["freundlichen"],
+"ar":"مع أطيب التحيات، كريم صالح",
+"why":"{mit} تأخذ Dativ، والجمع بلا أداة نهايته {en}."},
+{"s":"Nachdem ich den Vertrag gelesen ___, rief ich sofort an.",
+"hint":"haben",
+"ok":["hatte"],
+"ar":"بعد أن قرأت العقد اتصلت فورًا.",
+"why":"الجملة الرئيسية في الماضي {rief}، فتحتاج جملة {nachdem} إلى {hatte}."},
+{"s":"Das Paket wurde gestern ___.",
+"hint":"schicken",
+"ok":["geschickt"],
+"ar":"أُرسل الطرد أمس.",
+"why":"المجهول: {wurde} مع التصريف الثالث {geschickt}."}
+],
+"orders":[
+{"ok":["Ich möchte mich für die Verspätung entschuldigen."],
+"ar":"أود أن أعتذر عن التأخير.",
+"why":"{möchte} في الموضع الثاني، والمصدر {entschuldigen} في الآخر."},
+{"ok":["Wenn Sie Fragen haben, rufen Sie mich bitte an.","Wenn Sie Fragen haben, rufen Sie bitte mich an."],
+"ar":"إذا كانت لديكم أسئلة فاتصلوا بي من فضلكم.",
+"why":"فعل جملة {wenn} في آخرها، وبعد الفاصلة يأتي الفعل، والبادئة {an} في النهاية."},
+{"ok":["Könnten Sie mir sagen, wann der Kurs beginnt?"],
+"ar":"هل يمكنكم أن تخبروني متى تبدأ الدورة؟",
+"why":"السؤال غير المباشر: الفعل {beginnt} في الآخر."},
+{"ok":["Die Wohnung, die ich gemietet habe, liegt im Zentrum."],
+"ar":"الشقة التي استأجرتها تقع في وسط المدينة.",
+"why":"جملة الوصل بين فاصلتين وفعلها المصرّف {habe} في آخرها."},
+{"ok":["Obwohl es geregnet hat, war das Fest sehr schön."],
+"ar":"كان الاحتفال جميلًا جدًا مع أن المطر هطل.",
+"why":"{hat} في آخر جملة {obwohl}، ثم يأتي {war} قبل الفاعل."},
+{"ok":["Ich lerne Deutsch, um in Österreich zu studieren."],
+"ar":"أتعلم الألمانية لأدرس في النمسا.",
+"why":"{um} في أول الجملة الثانية، و{zu} مع المصدر في آخرها."}
+],
+"writing":[
+{"title":"زيارة صديقة",
+"task":"كتبت لك صديقتك إيفا أنها ستزور مدينتك في الشهر القادم. ردّ عليها برسالة.",
+"points":["فرحتك بالزيارة","أين يمكنها أن تنام","ماذا ستفعلان معًا","سؤال عن موعد وصولها"],
+"phrases":["Ich freue mich sehr, dass …","Du kannst gern bei mir …","Sag mir bitte noch, wann …"],
+"min":60,
+"model":["Liebe Eva,","ich freue mich sehr, dass du mich im nächsten Monat besuchst! Du kannst gern bei mir schlafen, denn das Sofa im Wohnzimmer ist groß und bequem. Am Samstag möchte ich dir die Altstadt zeigen, und abends können wir in meinem Lieblingsrestaurant essen. Wenn das Wetter schön ist, machen wir am Sonntag einen Ausflug an den See.","Sag mir bitte noch, wann dein Zug ankommt. Dann hole ich dich am Bahnhof ab. Was möchtest du sonst noch sehen?","Bis bald und liebe Grüße","Nadia"]}
+]}}
