@@ -54,6 +54,15 @@
     ['الصوت', 'الإعدادات', 'قارئ سرعة تكرار', set('audio')], ['الإشعارات', 'الإعدادات', 'تنبيه تذكير', set('notify')], ['الخصوصية والقفل', 'الإعدادات', 'رمز سري بصمة', set('privacy')],
     ['الذاكرة والبيانات', 'الإعدادات', 'نسخة احتياطية تصدير استيراد مسح', set('data')], ['التخزين والأوفلاين', 'الإعدادات', 'تنزيل', set('storage')], ['القواعد', 'الإعدادات', 'شاشة البداية', set('rules')], ['عن التطبيق', 'الإعدادات', 'اصدار تحديث', set('about')]
   ];
+  /* Screens that came with version 1.3. An older copy of the app has no page for them, so they stay out of its search */
+  var FIND13 = [
+    ['الإنجليزية', 'الأقسام', 'كورس انجليزي انقليزي english a1 a2 b1 b2 c1 ielts toefl ايلتس توفل', function (H) { H.go('english'); H.v130EngTab('trainer'); }],
+    ['ألعاب الإنجليزية', 'الإنجليزية', 'لعبة انجليزي english games', function (H) { H.go('english'); H.v130EngTab('games'); }],
+    ['الألمانية B1/B2', 'الألمانية', 'الماني german deutsch', function (H) { H.go('german'); H.deView('b1b2'); }],
+    ['السكرتير', 'الأقسام', 'سكرتيرك مواعيد تخطيط عادات ملاحظات تقارير secretary', go('secretary')],
+    ['المزامنة', 'الإعدادات', 'اقتران ربط جهاز كود sync', set('sync')]
+  ];
+  function places() { return window.H && window.H.v130EngTab ? FIND.concat(FIND13) : FIND; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   /* One spelling for every way of typing the same word */
   function plain(s) { return String(s).toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim(); }
@@ -89,7 +98,7 @@
     menu.hidden = !!q; hits.hidden = !q; found = [];
     if (!q) return;
     var tasks = read('hatoomi.tasks', []);
-    found = FIND.concat((Array.isArray(tasks) ? tasks : []).map(function (t) { return [String(t && t.text || ''), t && t.done ? 'مهمة منجزة' : 'مهمة', '', go('home')]; }))
+    found = places().concat((Array.isArray(tasks) ? tasks : []).map(function (t) { return [String(t && t.text || ''), t && t.done ? 'مهمة منجزة' : 'مهمة', '', go('home')]; }))
       .map(function (f) { var name = plain(f[0]), all = name + ' ' + plain(f[1]) + ' ' + plain(f[2]); return { f: f, ok: name && words.every(function (w) { return all.indexOf(w) >= 0; }), first: name.indexOf(q) === 0 ? 0 : name.indexOf(q) > 0 ? 1 : 2 }; })
       .filter(function (x) { return x.ok; }).sort(function (a, b) { return a.first - b.first; }).slice(0, 8).map(function (x) { return x.f; });
     hits.querySelector('p').textContent = found.length ? 'النتائج: ' + found.length.toLocaleString('ar-EG') : 'لا توجد نتيجة';
@@ -124,7 +133,8 @@
     if (!on) return;
     var now = place();
     side.querySelectorAll('[data-place]').forEach(function (b) {
-      var me = b.dataset.place === now || (b.dataset.place === 'sections' && ['german', 'research', 'deck', 'nutrition'].indexOf(now) >= 0);
+      if (now === 'deskprev') now = 'settings'; /* the preview of a desktop sample, opened from the settings */
+      var me = b.dataset.place === now || (b.dataset.place === 'sections' && ['german', 'english', 'research', 'deck', 'nutrition', 'secretary'].indexOf(now) >= 0);
       if (me) b.setAttribute('aria-current', b.dataset.place === now ? 'page' : 'true'); else b.removeAttribute('aria-current');
     });
   }

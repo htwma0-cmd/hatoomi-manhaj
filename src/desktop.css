@@ -222,9 +222,9 @@ html.desk-on[data-desk="c"] .sec-title{font-size:19px;font-weight:700}
 html.desk-on[data-desk="c"] .hello-row>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}
 /* A colour for each section: the same lightness and strength, another hue. The place decides, not the order */
 html.desk-on[data-desk="c"] :is(.s7-hcard,.s7-cont){--desk-tile:var(--panel);--desk-mark:var(--accent)}
-html.desk-on[data-desk="c"] :is(.s7-hcard,.s7-cont):is([onclick*="q:"],[onclick*="'german'"],[onclick*="deGoLesson"],[onclick*="'research'"],[onclick*="'design'"],[onclick*="'deck'"],[onclick*="'nutrition'"],[onclick*="'cards'"],[onclick*="'tasks'"]),
+html.desk-on[data-desk="c"] :is(.s7-hcard,.s7-cont):is([onclick*="q:"],[onclick*="'german'"],[onclick*="deGoLesson"],[onclick*="'research'"],[onclick*="'design'"],[onclick*="'deck'"],[onclick*="'nutrition'"],[onclick*="'cards'"],[onclick*="'tasks'"],[onclick*="'english'"],[onclick*="'secretary'"]),
 html.desk-on[data-desk="c"] .s7-cont[onclick*="'sections'"]{--desk-tile:oklch(.94 .03 var(--desk-s));--desk-mark:oklch(.46 .091 var(--desk-s))}
-html.desk-on[data-desk="c"]:not(.light) :is(.s7-hcard,.s7-cont):is([onclick*="q:"],[onclick*="'german'"],[onclick*="deGoLesson"],[onclick*="'research'"],[onclick*="'design'"],[onclick*="'deck'"],[onclick*="'nutrition'"],[onclick*="'cards'"],[onclick*="'tasks'"]),
+html.desk-on[data-desk="c"]:not(.light) :is(.s7-hcard,.s7-cont):is([onclick*="q:"],[onclick*="'german'"],[onclick*="deGoLesson"],[onclick*="'research'"],[onclick*="'design'"],[onclick*="'deck'"],[onclick*="'nutrition'"],[onclick*="'cards'"],[onclick*="'tasks'"],[onclick*="'english'"],[onclick*="'secretary'"]),
 html.desk-on[data-desk="c"]:not(.light) .s7-cont[onclick*="'sections'"]{--desk-tile:oklch(.29 .038 var(--desk-s));--desk-mark:oklch(.83 .087 var(--desk-s))}
 html.desk-on[data-desk="c"] [onclick*="q:"]{--desk-s:170}
 html.desk-on[data-desk="c"] :is([onclick*="'german'"],[onclick*="deGoLesson"]){--desk-s:80}
@@ -234,6 +234,8 @@ html.desk-on[data-desk="c"] [onclick*="'deck'"]{--desk-s:38}
 html.desk-on[data-desk="c"] [onclick*="'nutrition'"]{--desk-s:125}
 html.desk-on[data-desk="c"] [onclick*="'cards'"]{--desk-s:290}
 html.desk-on[data-desk="c"] [onclick*="'tasks'"]{--desk-s:205}
+html.desk-on[data-desk="c"] [onclick*="'english'"]{--desk-s:12}
+html.desk-on[data-desk="c"] [onclick*="'secretary'"]{--desk-s:148}
 /* A chosen paper has its own ground, day or night, so the cards take their colour from it */
 html.desk-on[data-desk="c"][data-paper] #app :is(.s7-hcard,.s7-cont){--desk-tile:var(--panel);--desk-mark:var(--accent)}
 /* Home: today's tasks beside the sections, what is in progress on a wide panel under them */
