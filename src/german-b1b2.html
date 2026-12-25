@@ -137,6 +137,15 @@ button.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:i
 table{width:100%;border-collapse:collapse} th,td{padding:var(--s2);text-align:start;border-top:1px solid var(--line);white-space:nowrap}
 thead th{border-top:0;font-size:var(--fs-s);color:var(--muted)} tbody th{white-space:normal;font-weight:600}
 
+/* Small parts used by both pages */
+mark{background:var(--gold-soft);color:var(--gold);border-radius:4px;padding:0 3px;font-weight:600}
+.g{font-weight:600}
+.head{display:flex;align-items:center;gap:var(--s3)}
+.item{border-top:1px solid var(--line);padding:var(--s3) 0;display:grid;gap:var(--s1);grid-template-columns:minmax(0,1fr)}
+.item:first-of-type{border-top:0}
+.check{display:flex;align-items:center;gap:var(--s3);min-height:var(--tap);cursor:pointer}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--accent);margin:0}
+
 /* Bottom navigation */
 nav{position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:var(--s2) var(--s2) calc(var(--s2) + env(safe-area-inset-bottom,0px));z-index:10}
 nav>div{max-width:var(--shell);margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--s1)}
@@ -146,18 +155,13 @@ nav button[aria-current]{background:var(--accent-soft);color:var(--accent-dark);
 @media (min-width:640px){.decks{grid-template-columns:repeat(2,minmax(0,1fr))}.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:no-preference){button{transition:background-color .15s,border-color .15s}.fb{animation:rise .18s ease-out}@keyframes rise{from{transform:translateY(8px)}}}
 /* ===== Parts that only this page needs ===== */
-mark{background:var(--gold-soft);color:var(--gold);border-radius:4px;padding:0 3px;font-weight:600}
 mark.miss{background:var(--bad-soft);color:var(--bad)}
-.g{font-weight:600}
-.head{display:flex;align-items:center;gap:var(--s3)}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
 .grades button{padding:var(--s2) var(--s1);display:grid;gap:0;justify-items:center;min-height:60px}
 .tray.col{flex-direction:column;flex-wrap:nowrap;align-items:stretch;min-height:72px}
 .tray.col .chip{text-align:left;display:flex;gap:var(--s2);align-items:baseline;touch-action:manipulation}
 .order-no{color:var(--accent);font-weight:700}
 .fb.cmp{background:var(--panel);border-color:var(--line-strong)} .fb.cmp h2{color:var(--text)}
-.item{border-top:1px solid var(--line);padding:var(--s3) 0;display:grid;gap:var(--s1);grid-template-columns:minmax(0,1fr)}
-.item:first-of-type{border-top:0}
 .item .bad::before{content:"✗ ";color:var(--bad);font-weight:700} .item .good::before{content:"✓ ";color:var(--ok);font-weight:700}
 .rules td,.rules th{white-space:normal;min-width:84px;vertical-align:top}
 .rules tbody tr>*:first-child{font-weight:600}
@@ -167,8 +171,6 @@ mark.miss{background:var(--bad-soft);color:var(--bad)}
 .gloss dt{text-align:left;font-weight:600;overflow-wrap:anywhere;hyphens:auto} .gloss dd{margin:0}
 .q{display:grid;gap:var(--s2);grid-template-columns:minmax(0,1fr)} .q h3{text-align:left}
 .q .options button{text-align:left}
-.check{display:flex;align-items:center;gap:var(--s3);min-height:var(--tap);cursor:pointer}
-.check input{width:24px;height:24px;flex:none;accent-color:var(--accent);margin:0}
 .passbar{position:relative;height:14px;border-radius:7px;background:var(--panel2);overflow:hidden}
 .passbar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent)}
 .passbar b{position:absolute;inset-block:0;width:2px;background:var(--text)}
@@ -312,11 +314,11 @@ function transferPanel({ app, note, get, clean, merge, apply, describe }) {
     h('details', {}, h('summary', {}, 'لم يبدأ التنزيل؟ انقله بالنسخ واللصق'), h('div', { cls:'stack' }, btn('نسخ تقدّمي نصًا', copy, 'wide'), copied, paste, btn('استيراد النص الملصوق', () => read(paste.value), 'wide'))));
 }
 
-/* ----- SM-2 ----- */
 const DAY = 864e5;
 // Day number in the user's own time zone
 const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / DAY); };
 const int = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
+/* ----- SM-2 ----- */
 const pair = s => Array.isArray(s) && int(s[0], 1e7) && int(s[1], 1e7) && s[0] <= s[1];
 const okCard = c => c && Number.isFinite(c.ef) && c.ef >= 1.3 && c.ef <= 10 && int(c.reps, 1e4) && int(c.ivl, 36500) && int(c.due, 1e6) && int(c.last, 1e6);
 const bareCard = c => ({ ef:c.ef, reps:c.reps, ivl:c.ivl, due:c.due, last:c.last });
@@ -482,6 +484,20 @@ function typeBox(label, onSubmit, { value = '', multi = false, action = 'تحق�
   return { input, el };
 }
 
+/* ----- Sentences to sort ----- */
+const bareWords = s => s.split(' ').map(t => t.replace(/[,.!?]+$/, ''));
+// Words that occur in lower case inside a sentence. The first word of a sentence to sort is shown that way, so its capital gives nothing away.
+const lowWords = (words, decks) => new Set([...words.map(x => x.ex), ...decks.flatMap(d => d.order.flatMap(x => x.ok))].flatMap(s => bareWords(s).slice(1)).filter(x => x === x.toLowerCase()));
+function tokens(s) {
+  const t = bareWords(s);
+  if (!/^(Sie|Ihr|Ihre[mnrs]?)$/.test(t[0]) && db().low.has(t[0].toLowerCase())) t[0] = t[0].toLowerCase();
+  return t;
+}
+const flat = s => bareWords(s).join(' ').toLowerCase();
+const upper = s => s.charAt(0).toUpperCase() + s.slice(1);
+// The accepted order that matches the learner's line, if any
+function orderOk(s, got) { return s.ok.find(o => flat(o) === got.toLowerCase()); }
+
 /* ----- Ordering: tap an item to move it between the two areas, or drag a word to its place ----- */
 // items = texts, bank = start order of all indexes, line = indexes already placed. onChange(line, full) runs after every move.
 function sorter(items, { bank, line = [], end = '', column = false, names, empty, onChange }) {
@@ -569,7 +585,6 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); storag
 /* ===== 2. Level data (three JSON files per level, loaded when the level is opened) ===== */
 const FILES = L => ['words', 'grammar', 'practice'].map(x => `german-${L}-${x}.json`);
 const DB = {}, loading = {};
-const bareWords = s => s.split(' ').map(t => t.replace(/[,.!?]+$/, ''));
 async function load(L) {
   const [w, g, p] = await Promise.all(FILES(L).map(getFile));
   const decks = w.decks.map(d => {
@@ -580,22 +595,13 @@ async function load(L) {
     return deck;
   });
   const words = decks.flatMap(d => d.words);
-  // Words that occur in lower case inside a sentence. The first word of a sentence to sort is shown that way, so its capital gives nothing away.
-  const low = new Set([...words.map(x => x.ex), ...decks.flatMap(d => d.order.flatMap(x => x.ok))].flatMap(s => bareWords(s).slice(1)).filter(x => x === x.toLowerCase()));
-  DB[L] = { decks, words, low, lessons:g.lessons, reading:p.reading, exam:p.exam };
+  DB[L] = { decks, words, low:lowWords(words, decks), lessons:g.lessons, reading:p.reading, exam:p.exam };
 }
 async function ensure(L) {
   if (DB[L]) return true;
   try { await (loading[L] ||= load(L)); return true; } catch { return false; } finally { delete loading[L]; }
 }
 const db = () => DB[state.level];
-function tokens(s) {
-  const t = bareWords(s);
-  if (!/^(Sie|Ihr|Ihre[mnrs]?)$/.test(t[0]) && db().low.has(t[0].toLowerCase())) t[0] = t[0].toLowerCase();
-  return t;
-}
-const flat = s => bareWords(s).join(' ').toLowerCase();
-const upper = s => s.charAt(0).toUpperCase() + s.slice(1);
 const wordCount = s => bare(s).length;
 const deckOf = id => db().decks.find(d => d.id === id);
 
@@ -698,7 +704,6 @@ function gapView(s) {
 const gapOk = (s, got) => s.ok.some(a => got === a || (s.s.startsWith('___') && got.toLowerCase() === a.toLowerCase()));
 const gapWhy = (s, got) => (got && fold(got) === fold(s.ok[0]) ? whyTyped(got, s.ok[0]) + ' ' : '') + s.why;
 const gapFull = (s, a = s.ok[0]) => s.s.replace('___', a);
-function orderOk(s, got) { return s.ok.find(o => flat(o) === got.toLowerCase()); }
 
 /* ----- The exercises. Each returns { body:[nodes], focus?, say? } ----- */
 const EX = {
@@ -913,6 +918,7 @@ function homeScreen() {
     h('ul', { cls:'decks' }, db().decks.map(d => { const x = summary(d.words); return h('li', {}, btn(`${d.ar}، تعلّمت ${x.learned} من ${x.total}، الإتقان ${x.pct} بالمئة`, () => go('deck/' + d.id), 'deck',
       h('span', { cls:'row' }, h('span', { cls:'grow' }, h('strong', {}, d.ar), h('br'), h('span', { cls:'muted small' }, de(d.de))), x.due > 0 && h('span', { cls:'due num' }, `${x.due} للمراجعة`)),
       bar(x.pct, 'نسبة الإتقان'), h('span', { cls:'small muted num' }, `تعلّمت ${x.learned} من ${x.total}، والإتقان ${x.pct}%`))); })),
+    h('a', { cls:'linkbtn', href:'german-games.html' }, 'ألعاب ومسار يومي على كلمات المستويات كلها'),
     h('a', { cls:'linkbtn', href:'german-trainer.html' }, h('span', {}, 'المستوى ', de('A1–A2'), ' في صفحة مستقلة'))
   ] };
 }
