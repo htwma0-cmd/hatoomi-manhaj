@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "وسم الإصدار الذي تُنسخ أصوله إلى src/ (مثال: v0.9-32)"
+        description: "وسم الإصدار الذي تُنسخ أصوله إلى src/ (مثال: v0.9-33)"
         required: true
-        default: "v0.9-32"
+        default: "v0.9-33"
 
 permissions:
   contents: write
@@ -33,14 +33,15 @@ jobs:
           set -euo pipefail
           mkdir -p src
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
-            --pattern index.html --pattern sw.js --pattern manifest.webmanifest --pattern design-lab.html \
+            --pattern index.html --pattern sw.js --pattern manifest.webmanifest --pattern design-lab.html --pattern german-trainer.html \
             --dir src --clobber
-          ls -l src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html
-          sha256sum src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html
+          ls -l src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html src/german-trainer.html
+          sha256sum src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html src/german-trainer.html
           test -s src/index.html
           test -s src/sw.js
           test -s src/manifest.webmanifest
           test -s src/design-lab.html
+          test -s src/german-trainer.html
 
       - name: Commit to src/
         env:
@@ -49,7 +50,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html
+          git add src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html src/german-trainer.html
           if git diff --cached --quiet; then
             echo "src/ already matches $TAG — nothing to commit."
             exit 0
