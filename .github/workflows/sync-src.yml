@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "وسم الإصدار الذي تُنزَّل أصوله إلى src/ (مثال: v0.9-35)"
+        description: "وسم الإصدار الذي تُنزَّل أصوله إلى src/ (مثال: v0.9-36)"
         required: true
-        default: "v0.9-35"
+        default: "v0.9-36"
 
 permissions:
   contents: write
@@ -37,9 +37,10 @@ jobs:
             --pattern design-lab.html --pattern german-trainer.html \
             --pattern cards-engine.html --pattern daily-tasks.html --pattern tajweed-audit.html \
             --pattern tashmi-verify.js --pattern tashmi-verify.test.mjs \
+            --pattern tajweed-content.json \
             --dir src --clobber
-          ls -l src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html src/german-trainer.html src/cards-engine.html src/daily-tasks.html src/tajweed-audit.html src/tashmi-verify.js src/tashmi-verify.test.mjs
-          sha256sum src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html src/german-trainer.html src/cards-engine.html src/daily-tasks.html src/tajweed-audit.html src/tashmi-verify.js src/tashmi-verify.test.mjs
+          ls -l src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html src/german-trainer.html src/cards-engine.html src/daily-tasks.html src/tajweed-audit.html src/tashmi-verify.js src/tashmi-verify.test.mjs src/tajweed-content.json
+          sha256sum src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html src/german-trainer.html src/cards-engine.html src/daily-tasks.html src/tajweed-audit.html src/tashmi-verify.js src/tashmi-verify.test.mjs src/tajweed-content.json
           test -s src/index.html
           test -s src/sw.js
           test -s src/manifest.webmanifest
@@ -50,6 +51,7 @@ jobs:
           test -s src/tajweed-audit.html
           test -s src/tashmi-verify.js
           test -s src/tashmi-verify.test.mjs
+          test -s src/tajweed-content.json
 
       - name: Commit to src/
         env:
@@ -58,7 +60,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html src/german-trainer.html src/cards-engine.html src/daily-tasks.html src/tajweed-audit.html src/tashmi-verify.js src/tashmi-verify.test.mjs
+          git add src/index.html src/sw.js src/manifest.webmanifest src/design-lab.html src/german-trainer.html src/cards-engine.html src/daily-tasks.html src/tajweed-audit.html src/tashmi-verify.js src/tashmi-verify.test.mjs src/tajweed-content.json
           if git diff --cached --quiet; then
             echo "src/ already matches $TAG — nothing to commit."
             exit 0
