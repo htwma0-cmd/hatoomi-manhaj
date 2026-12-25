@@ -1,0 +1,174 @@
+diff --git a/index.html b/index.html
+index a99752c..0683a8c 100644
+--- a/index.html
++++ b/index.html
+@@ -9957,6 +9957,8 @@ if(jsn(cur) !== jsn(s)) history.replaceState({__ht: 1, d: (history.state.d || 0)
+ }catch(e){}
+ }
+ window.__htPatch = patchCurrent;
++/* رابط الاقتران يُقرأ هنا لأن السطور التالية تمسح ما بعد «#» من العنوان */
++window.__syHash = String(location.hash || '');
+ try{
+ if(history.state && history.state.__ht && history.state.s){
+ state._hdepth = history.state.d || 0;
+@@ -21053,17 +21055,34 @@ return d.toLocaleString('ar-EG', { day:'numeric', month:'short', hour:'2-digit',
+ }catch(e){ return String(iso || ''); }
+ }
+ function syModAt(){ try{ return +store.get('_modAt', 0) || 0; }catch(e){ return 0; } }
++/* نسخة احتياطية من بيانات هذا الجهاز قبل أن يبدّلها الربط. لا تُرفع إلى الخادم. */
++var SY_BAK = 'hatoomi.syncBackup';
++function syBakGet(){
++try{ var b = JSON.parse(localStorage.getItem(SY_BAK)); return b && b.ls && typeof b.ls === 'object' ? b : null; }catch(e){ return null; }
++}
++function syBakSave(ls){ localStorage.setItem(SY_BAK, JSON.stringify({ at: new Date().toISOString(), ls: ls })); }
++function syRawSet(k, v){ try{ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
++/* يكتب البيانات ويرمي خطأ لو امتلأت المساحة. exact: تصبح البيانات مطابقة للنسخة تمامًا. */
++function syPut(ls, exact){
++if(exact) Object.keys(sySnapshot().ls).forEach(function(k){ localStorage.removeItem(k); });
++var n = 0;
++Object.keys(ls).forEach(function(k){
++if(k.indexOf('hatoomi.') !== 0 || k === 'hatoomi.sync' || k === SY_BAK) return;
++localStorage.setItem(k, ls[k]); n++;
++});
++return n;
++}
+ function sySnapshot(){
+ var ls = {};
+ try{ ls = store.exportAll(); }catch(e){ ls = {}; }
+-try{ delete ls['hatoomi.sync']; delete ls['hatoomi.nativeBioPriv']; delete ls['hatoomi._modAt']; }catch(e){}
++try{ delete ls['hatoomi.sync']; delete ls[SY_BAK]; delete ls['hatoomi.nativeBioPriv']; delete ls['hatoomi._modAt']; }catch(e){}
+ return { app:'hatoomi', v:1, updatedAt: new Date(syModAt() || Date.now()).toISOString(), ls: ls };
+ }
+ function syApply(st){
+ if(!st || !st.ls || typeof st.ls !== 'object') return 0;
+ var n = 0;
+ Object.keys(st.ls).forEach(function(k){
+-if(k.indexOf('hatoomi.') !== 0 || k === 'hatoomi.sync') return;
++if(k.indexOf('hatoomi.') !== 0 || k === 'hatoomi.sync' || k === SY_BAK) return;
+ try{ localStorage.setItem(k, st.ls[k]); n++; }catch(e){}
+ });
+ return n;
+@@ -21120,6 +21139,8 @@ h += '<div class="set-group"><div class="set-row"><div class="grow"><b>تعار
+ '<div class="set-row"><button class="btn sm primary" onclick="H.syForce(\'local\')">احتفظ بنسخة هذا الجهاز</button><button class="btn sm" onclick="H.syForce(\'remote\')">استخدم نسخة الخادم</button></div></div>';
+ }
+ }
++var bak = syBakGet();
++if(bak) h += '<div class="set-group"><div class="set-row"><div class="grow"><b>نسخة احتياطية على هذا الجهاز</b><span>بياناتك قبل آخر تبديل' + (bak.at ? ' (' + syEsc(syArDate(bak.at)) + ')' : '') + '</span></div><button class="btn sm" onclick="H.syRestore()" ' + (SYNC_UI.busy ? 'disabled' : '') + '>استرجاع</button></div></div>';
+ if(SYNC_UI.msg) h += '<div class="set-note" id="syMsg">' + syEsc(SYNC_UI.msg) + '</div>';
+ if(SYNC_UI.err) h += '<div class="set-note" style="color:var(--danger)" id="syErr">' + syEsc(SYNC_UI.err) + '</div>';
+ h += '</div>';
+@@ -21148,40 +21169,82 @@ if(e && e.code === 'CONFLICT'){ SYNC_UI.conflict = true; SYNC_UI.msg = 'حصل 
+ else { SYNC_UI.err = (e && e.message) ? e.message : 'تعذّر إتمام المزامنة.'; SYNC_UI.msg = ''; }
+ try{ render(); }catch(_e){}
+ }
+-function syConnectDo(raw){
++/* fresh: كود جديد وُلِّد على هذا الجهاز، فلا توجد نسخة سابقة على الخادم */
++function syConnectDo(raw, fresh){
+ var link = syExtract(raw);
+ if(!link){ SYNC_UI.err = 'الرابط أو الكود غير صحيح — انسخ رابط الاقتران كاملاً من الجهاز الأول.'; SYNC_UI.msg = ''; try{ render(); }catch(e){} return; }
++var prev = null, prevLink = SYNC_UI.link;
++try{ prev = localStorage.getItem('hatoomi.sync'); }catch(e){}
+ SYNC_UI.busy = true; SYNC_UI.err = ''; SYNC_UI.msg = 'جارٍ الاتصال…'; SYNC_UI.conflict = false;
+ try{ render(); }catch(e){}
+ syLoad().then(function(m){
++/* يرجع الجهاز لحالة الربط التي كان عليها */
++var undo = function(){ syRawSet('hatoomi.sync', prev); SYNC_UI.link = prev ? (m.getLink() || '') : (fresh ? '' : prevLink); SYNC_CACHE = m.getStatus(); };
++var stop = function(msg, err){ undo(); SYNC_UI.busy = false; SYNC_UI.msg = msg; SYNC_UI.err = err; try{ render(); }catch(e){} };
+ return m.connect(link).then(function(r){
++var has = r ? r.hasRemote : null;
++if(has === null && !fresh){ stop('', 'تعذّر الوصول إلى الخادم، فلم يتم الربط ولم يتغير شيء على جهازك. أعد المحاولة عند عودة الاتصال.'); return; }
++if(has && !confirm('الكود ' + link.split('.')[0] + ' عليه بيانات محفوظة من جهاز آخر.\n\nموافق: تتبدّل بيانات هذا الجهاز ببيانات الجهاز الآخر، وقد يتبدّل معها الرقم السري. تُحفظ نسخة احتياطية من بياناتك الحالية، وتسترجعها من صفحة المزامنة.\n\nإلغاء: لا يتم الربط ولا يتغير شيء.')){
++stop('أُلغي الربط، وبيانات هذا الجهاز كما هي.', ''); return;
++}
++var state0 = sySnapshot(), oldBak = null;
++if(has){
++try{ oldBak = localStorage.getItem(SY_BAK); syBakSave(state0.ls); }
++catch(e){ stop('', 'لم يتم الربط ولم يتغير شيء: لا توجد مساحة كافية على الجهاز لحفظ نسخة احتياطية من بياناتك.'); return; }
++}
+ SYNC_UI.link = m.getLink() || '';
+-var state0 = sySnapshot();
+-var p = (r && r.hasRemote) ? m.sync(state0, { strategy:'remote' }) : m.sync(state0, { strategy:'local' });
+-return p.then(function(res){
++return m.sync(state0, { strategy: has ? 'remote' : 'local' }).then(function(res){
+ SYNC_UI.busy = false;
+-if(res && res.action === 'pulled' && res.state){
+-var n = syApply(res.state);
++if(res && res.action === 'pulled'){
++var n = 0;
++try{
++if(!res.state || !res.state.ls || typeof res.state.ls !== 'object') throw new Error('bad state');
++n = syPut(res.state.ls);
++}catch(e){
++try{ syPut(state0.ls, true); syRawSet(SY_BAK, oldBak); }catch(_e){}
++stop('', 'تعذّر حفظ نسخة الجهاز الآخر هنا، فرجعت بياناتك كما كانت ولم يتم الربط.');
++return;
++}
+ SYNC_UI.msg = 'تم الربط وتنزيل نسخة الخادم (' + toArabicNum(n) + ' عنصر) — جارٍ إعادة التشغيل…';
+ try{ render(); }catch(e){}
+ setTimeout(function(){ try{ location.reload(); }catch(e){} }, 900);
+ return;
+ }
++if(has) syRawSet(SY_BAK, oldBak); /* لم يتبدّل شيء */
+ if(res && res.action === 'queued'){ SYNC_UI.msg = res.message || 'تم الربط — التغييرات تُرفع عند عودة الاتصال.'; }
+ else { SYNC_UI.msg = (r && r.message) || 'تم الربط.'; if(res && res.version) SYNC_UI.msg += ' (إصدار ' + toArabicNum(res.version) + ')'; }
+ SYNC_CACHE = m.getStatus();
+ try{ render(); }catch(e){}
++}, function(e){
++if(has){ syRawSet(SY_BAK, oldBak); undo(); }
++throw e;
+ });
+ });
+ }).catch(syFail);
+ }
++H.syRestore = function(){
++var b = syBakGet(); if(!b || SYNC_UI.busy) return;
++if(!confirm('ترجع بيانات هذا الجهاز كما كانت' + (b.at ? ' في ' + syArDate(b.at) : '') + '؟\n\nيُلغى ربط المزامنة من هذا الجهاز، وتُحفظ بياناتك الحالية مكان النسخة الاحتياطية.')) return;
++var cur = sySnapshot().ls;
++try{ syBakSave(cur); syPut(b.ls, true); }
++catch(e){
++try{ syPut(cur, true); syRawSet(SY_BAK, JSON.stringify(b)); }catch(_e){}
++SYNC_UI.msg = ''; SYNC_UI.err = 'تعذّر الاسترجاع لأن مساحة التخزين لا تكفي، ولم يتغير شيء.';
++try{ render(); }catch(_e){} return;
++}
++syRawSet('hatoomi.sync', null);
++SYNC_UI.link = ''; SYNC_UI.conflict = false; SYNC_UI.err = ''; SYNC_CACHE = { connected:false };
++SYNC_UI.msg = 'رجعت بياناتك السابقة — جارٍ إعادة التشغيل…';
++try{ render(); }catch(e){}
++setTimeout(function(){ try{ location.reload(); }catch(e){} }, 900);
++};
+ H.syGen = function(){
+ SYNC_UI.busy = true; SYNC_UI.err = ''; SYNC_UI.msg = 'جارٍ توليد الكود…'; SYNC_UI.conflict = false;
+ try{ render(); }catch(e){}
+ syLoad().then(function(m){
+ var cc = m.createCode();
+ SYNC_UI.link = cc.link;
+-syConnectDo(cc.link);
++syConnectDo(cc.link, true);
+ }).catch(syFail);
+ };
+ H.syConnect = function(){
+@@ -21296,16 +21359,20 @@ window.addEventListener('offline', function(){ try{ syRefresh(); }catch(e){} });
+ }catch(e){}
+ /* رابط اقتران وارد: #sync=HAT-XXXXXX.السر — يُنظّف من العنوان ويُطلب إذن المستخدم قبل الربط */
+ try{
+-var syHash = /[#&]sync=([^&]+)/.exec(String(location.hash || ''));
++var syHash = /[#&]sync=([^&]+)/.exec(window.__syHash || '');
++window.__syHash = '';
+ if(syHash){
+ var syIncoming = '';
+ try{ syIncoming = decodeURIComponent(syHash[1]); }catch(e){ syIncoming = syHash[1]; }
+-try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+-setTimeout(function(){
++if(location.hash){ try{ history.replaceState(history.state, '', location.pathname + location.search); }catch(e){} }
++setTimeout(function syAskLink(){
+ var lk = syExtract(syIncoming);
+ if(!lk){ return; }
++/* لا سؤال ولا ربط قبل فتح القفل */
++if(!state.unlocked){ setTimeout(syAskLink, 500); return; }
+ try{
+-if(confirm('وصلك رابط مزامنة (' + lk.split('.')[0] + '). تربط هذا الجهاز وتستخدم نسخة الخادم؟')){
++if(confirm('وصلك رابط مزامنة (' + lk.split('.')[0] + '). تربط هذا الجهاز به؟')){
++state.view = 'settings'; state.uiSec = 'sync';
+ syConnectDo(syIncoming);
+ }
+ }catch(e){}

@@ -1,0 +1,2 @@
+# Line endings matter: a patch checked out with Windows endings does not apply
+*.patch -text

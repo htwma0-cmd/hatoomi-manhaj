@@ -1,0 +1,17 @@
+diff --git a/index.html b/index.html
+index a99752c..558a228 100644
+--- a/index.html
++++ b/index.html
+@@ -1074,10 +1074,10 @@ html:not(.light) .btn.primary{color:#04150e}
+ .iconbtn{border-radius:var(--r-md);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+ .iconbtn svg{width:19px;height:19px}
+ .bottomnav{border-top:1px solid var(--line);transition:opacity .22s,transform .22s;position:fixed;left:0;right:0;bottom:calc(10px + var(--safe));z-index:80;display:flex;justify-content:center;padding:0 14px;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;height:auto;pointer-events:none}
+-.bottomnav .inner{pointer-events:auto;display:grid;grid-template-columns:repeat(4,1fr) !important;gap:var(--sp-1);width:100%;max-width:480px;height:62px;padding:var(--sp-1h);background:var(--nav-bg);border:1px solid var(--line2);border-radius:var(--r-xl);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 14px 40px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.06);overflow:visible !important}
++.bottomnav .inner{pointer-events:auto;display:grid;grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--sp-1);width:100%;max-width:480px;height:62px;padding:var(--sp-1h);background:var(--nav-bg);border:1px solid var(--line2);border-radius:var(--r-xl);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 14px 40px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.06);overflow:visible !important}
+ .navbtn svg{width:21px;height:21px}
+ .navbtn.on{color:var(--accent)}
+-.navbtn.on::before{content:"";position:absolute;inset:2px;border-radius:16px;background:var(--nav-on);z-index:-1;animation:navIn .28s var(--ease)}
++.navbtn.on::before{content:"";position:absolute;inset:2px;width:auto;height:auto;border-radius:16px;background:var(--nav-on);z-index:-1;animation:navIn .28s var(--ease)}
+ .navbtn:active{transform:scale(.93)}
+ .v9-hello{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin:14px 2px 16px}
+ .v9-hello h1{margin:0;font-size:26px;font-weight:700;line-height:1.25}

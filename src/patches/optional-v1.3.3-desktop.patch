@@ -1,0 +1,69 @@
+diff --git a/index.html b/index.html
+index a99752c..cf25fdf 100644
+--- a/index.html
++++ b/index.html
+@@ -15,6 +15,7 @@
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet"></noscript>
++<link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/components.css">
+ <style id="ds-tokens">:root{
+ --paper-ink:#eaf2ed;
+ --bg:#f7f4ed;
+@@ -2070,6 +2071,7 @@ html.light .tj[data-tj="n"],html.light .tvt[data-tj="n"]{color:#2b55c7 !importan
+ .de26-hwsec{font-size:13px;font-weight:700;margin:10px 2px 4px;color:var(--gold)}
+ 
+ </style>
++<link rel="stylesheet" href="/desktop.css"><script src="/desktop.js"></script><script src="/components.js" defer></script>
+ </head>
+ <body>
+ <div id="app"></div>
+@@ -11337,7 +11339,7 @@ let h = '<div class="set-head"><button class="set-back" onclick="H.uiBack()" ari
+ if(sec === 'appearance'){
+ h += '<div class="set-group">' +
+ v9SetRow('المظهر', 'فاتح ورقي، داكن، أو تلقائي حسب النظام', v9Seg([['light','فاتح'],['dark','داكن'],['auto','تلقائي']], uiGet('theme','auto'), 'H.uiKey(\'theme\',\'__V__\')')) +
+-v9SetRow('تخطيط سطح المكتب', 'شكل شاشة الكمبيوتر: A كثيف · B الأخضر (الافتراضي) · C بطاقات', v9Seg([['a','A'],['b','B'],['c','C']], uiGet('desk', 'b'), 'H.uiKey(\'desk\',\'__V__\')')) +
++v9SetRow('تخطيط سطح المكتب', 'شكل شاشة الكمبيوتر: A هادئ · B تحريري (الافتراضي) · C بطاقات', v9Seg([['a','A'],['b','B'],['c','C']], uiGet('desk', 'b'), 'H.uiKey(\'desk\',\'__V__\')')) +
+ '<div class="set-row"><div class="grow"><b>معاينة تخطيط سطح المكتب</b><span>افتح العيّنة المختارة في شاشة كاملة</span></div><button class="btn sm" onclick="H.v130DeskPreview()">معاينة</button></div>' +
+ '<div class="set-row"><div class="grow"><b>لون التمييز</b><span>اللون الأساسي للأزرار والتفاصيل</span></div><div class="swatches">' +
+ [['emerald','#0f6b53','زمردي'],['gold','#a9781f','ذهبي'],['blue','#1c5d99','أزرق'],['violet','#5b4b9a','بنفسجي']].map(function(c){
+@@ -17456,7 +17458,8 @@ uiKey: function(k, v){
+ uSet(k, v);
+ if(k === 'theme') state.light = themeLight();
+ applyVisual();
+-if(k === 'theme' || k === 'accent' || k === 'uifont') syncSegGroup('uiKey', [k, v]);
++if(k === 'desk' && window.HDesk) HDesk.set(v);
++if(k === 'theme' || k === 'accent' || k === 'uifont' || k === 'desk') syncSegGroup('uiKey', [k, v]);
+ saveRouteSoon();
+ },
+ cycleTheme: function(){
+diff --git a/sw.js b/sw.js
+index 0892830..48a31eb 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,7 +1,7 @@
+ // v1.3.0: نسخة ١.٣.٠ — يضيف الإنجليزية A1–C1 والألمانية B1/B2 وعيّنات سطح المكتب والتصميم إلى الـshell (شبكة أولاً ثم الـshell)
+ const SHELL_VER = 'hatoomi-shell-v1.3.3';
+ const APP_VER = 'v1.3.3';
+-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/design-lab-layout.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tashmi-verify.js', '/tajweed-content.json', '/reciter-path.json', '/secretary.html', '/secretary-logic.js', '/sync-client.js', '/english-trainer.html', '/english-games.html', '/german-b1b2.html', '/desktop-sample-a.html', '/desktop-sample-b.html', '/desktop-sample-c.html', '/design-samples-a.html', '/design-samples-b.html', '/design-samples-c.html', '/sync-demo.html', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json'];
++const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/design-lab-layout.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tashmi-verify.js', '/tokens.css', '/components.css', '/components.js', '/desktop.css', '/desktop.js', '/tajweed-content.json', '/reciter-path.json', '/secretary.html', '/secretary-logic.js', '/sync-client.js', '/english-trainer.html', '/english-games.html', '/german-b1b2.html', '/desktop-sample-a.html', '/desktop-sample-b.html', '/desktop-sample-c.html', '/design-samples-a.html', '/design-samples-b.html', '/design-samples-c.html', '/sync-demo.html', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json'];
+ const FRAME_PAGES = { '/secretary.html': 'السكرتير', '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد', '/design-lab-layout.html': 'التخطيط والنشر', '/english-trainer.html': 'كورس الإنجليزية', '/english-games.html': 'ألعاب الإنجليزية', '/german-b1b2.html': 'الألمانية B1/B2', '/desktop-sample-a.html': 'تخطيط سطح المكتب A', '/desktop-sample-b.html': 'تخطيط سطح المكتب B', '/desktop-sample-c.html': 'تخطيط سطح المكتب C', '/design-samples-a.html': 'عيّنة تصميم A', '/design-samples-b.html': 'عيّنة تصميم B', '/design-samples-c.html': 'عيّنة تصميم C', '/sync-demo.html': 'تجربة المزامنة' };
+ const PAGES = 'hatoomi-pages-v1';
+ const API = 'hatoomi-api-v1';
+@@ -173,6 +173,16 @@ self.addEventListener('fetch', e => {
+     return;
+   }
+ 
++  // تخطيط الكمبيوتر: شبكة أولاً ثم نسخة الـshell
++  if (url.origin === self.location.origin && ['/tokens.css', '/components.css', '/components.js', '/desktop.css', '/desktop.js'].includes(url.pathname)) {
++    e.respondWith((async () => {
++      const c = await caches.open(SHELL_VER);
++      try { const r = await fetchT(req, 8000); if (r && r.ok) { c.put(url.pathname, r.clone()).catch(() => {}); return r; } } catch (err) {}
++      return (await c.match(url.pathname)) || Response.error();
++    })());
++    return;
++  }
++
+ 
+   // v0.9-38: محتوى الأحكام العلمية (١٧ باباً · ٢٤ حكماً) — شبكة أولاً ثم نسخة الـshell (يشتغل أوفلاين)
+   if (url.origin === self.location.origin && (url.pathname === '/api/tajweed-content' || url.pathname === '/tajweed-content.json')) {
