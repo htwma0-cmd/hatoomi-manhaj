@@ -174,7 +174,7 @@ const TajweedAudit = (() => {
   // Combining marks, written as escapes because they are unreadable alone.
   const FATHA='\u064E', DAMMA='\u064F', KASRA='\u0650', SHADDA='\u0651', SUKUN='\u0652', SUKUN_U='\u06E1',
         MADDAH='\u0653', HAMZA_UP='\u0654', HAMZA_DOWN='\u0655', DAGGER='\u0670',
-        SILENT='\u06DF', SILENT_WASL='\u06E0', TATWEEL='\u0640';
+        SILENT='\u06DF', SILENT_WASL='\u06E0', TASHIL='\u06EC', TATWEEL='\u0640';
   // Tanween: standard, "open" (08Fx) and the King Fahd Complex encodings (0657/065E/0656).
   const TAN = {'\u064B':'an','\u08F0':'an','\u0657':'an','\u064C':'un','\u08F1':'un','\u065E':'un','\u064D':'in','\u08F2':'in','\u0656':'in'};
   const SMALL_MEEM = ['\u06E2','\u06ED'];
@@ -305,6 +305,7 @@ const TajweedAudit = (() => {
       if (SMALL_LETTER[c]) { if (last) { last.madd = SMALL_LETTER[c]; last.silah = last.c === 'ه' && i === units.length - 1; } continue; }
       if (c === 'ٱ') { if (!P.length) w.wasl = true; continue; }
 
+      if (c === 'ا' && u.m.has(TASHIL)) { P.push({c:'أ', v:'a', madd:null}); continue; } // ءا۬عجمي (41:44): an eased hamza, no madd
       if (c === 'ا') {
         if (!P.length) { w.wasl = true; continue; }            // bare initial alif is hamzat al-wasl
         if (tan) { last.tan = tan; last.v = null; continue; }  // tanween typed on the alif
