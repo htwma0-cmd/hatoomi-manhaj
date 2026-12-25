@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>بطاقات حتومي</title>
+<style>
+/* ---------- Design tokens (the only token block) ---------- */
+:root{
+  color-scheme:light;
+  --bg:#f7f4ed; --bg2:#efe9dc; --panel:#ffffff; --panel2:#f4efe4;
+  --line:rgba(18,48,36,.10); --line2:rgba(18,48,36,.45);
+  --text:#15241e; --muted:#55675e;
+  --accent:#0f6b53; --accent2:#0b5340; --on-accent:#ffffff; --tint:#e3efe9;
+  --gold:#7d5a1a; --gold-tint:#f6ecd6;
+  --danger:#a33318; --danger-tint:#fae7e1;
+  --hard:#8a5a00; --hard-tint:#fbefd2; --easy:#1d5c8a; --easy-tint:#e2eef7;
+  --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:20px; --sp6:24px;
+  --r-sm:12px; --r-md:14px; --r-lg:18px; --r-pill:99px;
+  --tap:44px; --navh:66px; --shell:740px;
+  --safe:env(safe-area-inset-bottom,0px);
+  --font:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --fs-sm:13px; --fs-md:15px; --fs-lg:18px; --fs-xl:23px; --fs-card:25px;
+  --shadow:0 4px 16px rgba(25,45,35,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-md)/1.7 var(--font);padding-bottom:calc(var(--navh) + var(--safe) + var(--sp5))}
+body.studying{padding-bottom:0}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Shell ---------- */
+.top,main{max-width:var(--shell);margin:0 auto;padding-inline:var(--sp4)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp3);padding-block:var(--sp4) var(--sp3)}
+.top h1{font-size:var(--fs-xl);line-height:1.3}
+.streak{display:inline-flex;align-items:center;gap:var(--sp1);padding:5px 12px;border-radius:var(--r-pill);background:var(--gold-tint);color:var(--gold);font-size:var(--fs-sm);font-weight:700;white-space:nowrap}
+.streak svg{width:18px;height:18px}
+main{display:flex;flex-direction:column;gap:var(--sp4)}
+nav{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:center;background:var(--panel);border-top:1px solid var(--line);padding:var(--sp1) var(--sp2) calc(var(--sp1) + var(--safe))}
+nav button{flex:1;max-width:160px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:var(--r-sm);background:none;color:var(--muted);font-size:var(--fs-sm);line-height:1.3}
+nav button[aria-current=page]{background:var(--tint);color:var(--accent);font-weight:700}
+
+/* ---------- Generic pieces ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp4);box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:var(--sp3)}
+.row{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:var(--fs-sm)}
+h2{font-size:var(--fs-lg);line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp2);min-height:var(--tap);min-width:var(--tap);padding:8px 16px;border:1px solid var(--line2);border-radius:var(--r-md);background:var(--panel);font-weight:600;line-height:1.4}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:active{background:var(--accent2)}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn.icon{padding:0;border-color:transparent;background:transparent;color:var(--muted)}
+.btn.wide{width:100%;min-height:52px}
+.btn:disabled{opacity:.5;cursor:default}
+label.f,.f{display:flex;flex-direction:column;gap:var(--sp1);font-size:var(--fs-sm);font-weight:600}
+input,select,textarea{width:100%;min-height:var(--tap);padding:9px 12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--panel);font-size:16px;font-weight:400}
+textarea{min-height:84px;resize:vertical;line-height:1.7}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp1);padding:var(--sp1);border-radius:var(--r-md);background:var(--bg2)}
+.seg button{min-height:var(--tap);border:0;border-radius:var(--r-sm);background:none;font-size:var(--fs-sm);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--accent);box-shadow:var(--shadow)}
+.err{color:var(--danger);font-size:var(--fs-sm);font-weight:600}
+.empty{text-align:center;padding:var(--sp6) var(--sp4)}
+
+/* ---------- Home ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp2);text-align:center}
+.stats b{display:block;font-size:28px;line-height:1.3}
+.stats .due b{color:var(--danger)} .stats .new b{color:var(--easy)} .stats .ok b{color:var(--accent)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--sp1);text-align:center;font-size:12px;color:var(--muted)}
+.week i{display:grid;place-items:center;height:32px;margin-top:2px;border-radius:var(--r-sm);background:var(--bg2);font-style:normal;font-weight:700}
+.week .on i{background:var(--accent);color:var(--on-accent)}
+.deck{border-top:1px solid var(--line);padding-top:var(--sp3)}
+.deck h3{font-size:var(--fs-md);overflow-wrap:anywhere;line-height:1.5}
+
+/* ---------- Tables ---------- */
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-sm)}
+th{text-align:start;color:var(--muted);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line2)}
+td{padding:4px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+th:nth-child(2),td:nth-child(2){width:27%} th:nth-child(3),td:nth-child(3){width:25%} th:last-child,td:last-child{width:52px}
+.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--fs-md);line-height:1.5}
+.tag{display:inline-block;margin:2px 0 0 4px;padding:0 8px;border-radius:var(--r-pill);background:var(--panel2);font-size:12px;overflow-wrap:anywhere}
+.count{padding:1px 10px;border-radius:var(--r-pill);background:var(--bg2);font-size:var(--fs-sm);font-weight:700}
+
+/* ---------- Study ---------- */
+.study{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:var(--sp3);padding-block:var(--sp3) calc(var(--sp4) + var(--safe))}
+.bar{height:6px;border-radius:var(--r-pill);background:var(--bg2);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent)}
+.card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp4);text-align:center;overflow-wrap:anywhere}
+.side{width:100%;font-size:var(--fs-card);line-height:1.7;white-space:pre-wrap;font-weight:600}
+.card hr{width:100%;border:0;border-top:1px solid var(--line2);margin:0}
+.card img,.thumb{max-width:100%;max-height:34vh;border-radius:var(--r-md);object-fit:contain}
+.gap{padding:0 10px;border-radius:var(--sp2);background:var(--gold-tint);color:var(--gold)}
+.fill{color:var(--accent);background:var(--tint);border-radius:var(--sp2);padding:0 6px}
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp2)}
+.rates button{min-height:64px;padding:6px 2px;border:1px solid currentColor;border-radius:var(--r-md);font-weight:700;line-height:1.4}
+.rates small{display:block;font-weight:500;font-size:12px}
+.r1{background:var(--danger-tint);color:var(--danger)} .r3{background:var(--hard-tint);color:var(--hard)}
+.r4{background:var(--tint);color:var(--accent)} .r5{background:var(--easy-tint);color:var(--easy)}
+
+/* ---------- Dialogs and toast ---------- */
+dialog{width:min(560px,100%);max-width:100%;max-height:94dvh;margin:auto auto 0;padding:var(--sp4) var(--sp4) calc(var(--sp4) + var(--safe));border:0;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--bg);color:var(--text);overflow:auto}
+dialog::backdrop{background:rgba(10,25,18,.5)}
+@media(min-width:600px){dialog{margin:auto;border-radius:var(--r-lg)}}
+.toast{position:fixed;inset:auto var(--sp4) calc(var(--navh) + var(--safe) + var(--sp3));z-index:9;margin:auto;width:fit-content;max-width:calc(100% - 32px);padding:10px 18px;border-radius:var(--r-md);background:var(--text);color:var(--bg);font-size:var(--fs-md);text-align:center}
+</style>
+</head>
+<body>
+<header class="top" id="top"><h1>بطاقات حتومي</h1><span class="streak" id="streak"></span></header>
+<main id="main"></main>
+<nav id="nav" aria-label="التنقل"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="filePick" aria-label="اختيار ملف" hidden>
+
+<script>
+'use strict';
+/* =====================================================================
+   Hatoomi flashcard engine. One file, no dependencies.
+   - Notes, schedule and review log: localStorage (KEY).
+   - Uploaded images and audio: IndexedDB, referenced as "idb:<id>".
+   - A note yields one card (basic), two (reverse), or one per cloze number.
+   ===================================================================== */
+const KEY = 'hatoomi.cardsEngine.v1';
+const TYPES = { basic: 'عادية', reverse: 'بوجهين', cloze: 'فراغات' };
+const LIMITS = { text: 20000, image: 8e6, audio: 15e6, csv: 10e6, json: 300e6 };
+const isId = v => typeof v === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/i.test(v);
+const PAGE = 30; // rows shown per table before "show more"
+
+/* ---------- Small helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = n => Number(n).toLocaleString('ar-EG', { useGrouping: false });
+const uid = () => [...crypto.getRandomValues(new Uint8Array(10))].map(b => b.toString(16).padStart(2, '0')).join('');
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const ICON = {
+  study: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>', cards: '<path d="M4 5h16v14H4zM4 10h16M10 10v9"/>',
+  add: '<path d="M12 5v14M5 12h14"/>', move: '<path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  sound: '<path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  undo: '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>', fire: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 4 4 1-2 1-5 0-8z"/>'
+};
+const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+
+/* ---------- Local-time days ("YYYY-MM-DD", compared as strings) ---------- */
+const pad = n => String(n).padStart(2, '0');
+const dayStr = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseDay = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parseDay(s); return dayStr(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)); };
+const isDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && dayStr(parseDay(s)) === s;
+const daysBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 864e5);
+const fmtDay = s => parseDay(s).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' });
+const fmtDays = n => n === 0 ? num(0) : n < 30 ? fmtIv(n) : num(n) + ' يومًا';
+function fmtIv(n) {
+  if (n <= 0) return 'اليوم';
+  if (n < 30) return n === 1 ? 'يوم' : n === 2 ? 'يومان' : num(n) + (n <= 10 ? ' أيام' : ' يومًا');
+  return n < 365 ? num(Math.round(n / 30)) + ' شهر' : num(Math.round(n / 36.5) / 10) + ' سنة';
+}
+
+/* ---------- SM-2 ----------
+   q: Again=1, Hard=3, Good=4, Easy=5.
+   Ease uses the original formula EF' = EF + 0.1 - (5-q)(0.08 + (5-q)0.02), minimum 1.3,
+   and stays unchanged on a failure. "Good" gives the original 1, 6, then I*EF' days.
+   Hard and Easy get Anki-like shorter/longer intervals so the four buttons differ. */
+function sm2(card, q, today = dayStr()) {
+  const c = { ...card, last: Date.now() };
+  if (q < 3) {
+    if (card.last) c.lapses = card.lapses + 1;
+    c.reps = 0; c.iv = 0; c.due = today; // comes back in this session, until it is passed
+    return c;
+  }
+  c.ef = Math.max(1.3, Math.round((card.ef + 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)) * 100) / 100);
+  let hard, good, easy;
+  if (card.reps === 0) [hard, good, easy] = [1, 1, 4];
+  else if (card.reps === 1) { hard = Math.max(card.iv, 3); good = Math.max(6, hard + 1); easy = good + 2; }
+  else {
+    hard = Math.max(card.iv + 1, Math.round(card.iv * 1.2));
+    good = Math.max(hard, Math.round(card.iv * c.ef));
+    easy = Math.max(good + 1, Math.round(card.iv * c.ef * 1.3));
+  }
+  c.iv = Math.min(36500, { 3: hard, 4: good, 5: easy }[q]);
+  c.reps = card.reps + 1;
+  c.due = addDays(today, c.iv);
+  return c;
+}
+const newCard = (n, o) => ({ n, o, ef: 2.5, reps: 0, iv: 0, due: '', lapses: 0, last: 0 });
+
+/* ---------- Cloze ---------- */
+const clozeRe = () => /\{\{c(\d{1,3})::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g;
+const clozeNums = t => [...new Set([...t.matchAll(clozeRe())].filter(m => m[2].trim()).map(m => +m[1]))].sort((a, b) => a - b);
+const clozePlain = t => t.replace(clozeRe(), '$2');
+/* Safe HTML for one cloze card: the active number is hidden or highlighted, the others are plain. */
+function clozeHtml(text, n, reveal) {
+  let out = '', at = 0;
+  for (const m of text.matchAll(clozeRe())) {
+    out += esc(text.slice(at, m.index)); at = m.index + m[0].length;
+    out += +m[1] !== n ? esc(m[2]) : reveal ? `<span class="fill">${esc(m[2])}</span>` : `<span class="gap">[${esc(m[3] || '…')}]</span>`;
+  }
+  return out + esc(text.slice(at));
+}
+
+/* ---------- State ---------- */
+const blank = () => ({ v: 1, decks: [], notes: [], cards: Object.create(null), log: Object.create(null), newPerDay: 20 });
+let S = blank(), lastSaved = null, corrupt = false;
+
+const parseTags = v => [...new Set((Array.isArray(v) ? v.map(String) : String(v ?? '').split(/[\s,،;]+/)).map(t => t.trim().replace(/\s+/g, '_').replace(/^#/, '').slice(0, 60)).filter(Boolean))].slice(0, 50);
+/* Media fields hold "", an http(s) URL, or "idb:<id>". Anything else is dropped. */
+function cleanMedia(v) {
+  v = String(v ?? '').trim();
+  if (v.startsWith('idb:')) return isId(v.slice(4)) ? v : '';
+  try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; }
+}
+/* Returns { note } or { error } from form input, CSV rows and JSON backups alike. */
+function cleanNote(r) {
+  if (!isObj(r)) return { error: 'صيغة غير صحيحة' };
+  const text = v => (v == null ? '' : String(v)).replace(/\r\n?/g, '\n');
+  const type = Object.hasOwn(TYPES, r.type) ? r.type : 'basic';
+  const note = {
+    id: isId(r.id) ? r.id : uid(), deck: String(r.deck ?? ''), type, front: text(r.front), back: text(r.back),
+    tags: parseTags(r.tags), img: cleanMedia(r.img), audio: cleanMedia(r.audio), mod: Number.isFinite(r.mod) ? r.mod : Date.now()
+  };
+  if (note.front.length > LIMITS.text || note.back.length > LIMITS.text) return { error: 'النص طويل جدًا' };
+  if (type === 'cloze') { if (!clozeNums(note.front).length) return { error: 'حدّد كلمة واحدة على الأقل كفراغ، مثل {{c1::كلمة}}' }; }
+  else {
+    if (!note.front.trim() && !note.img) return { error: 'اكتب نص الوجه أو أضف صورة' };
+    if (!note.back.trim()) return { error: 'اكتب نص الظهر' };
+  }
+  return { note };
+}
+function cleanCard(c, n, o) {
+  const base = newCard(n, o);
+  if (!isObj(c) || !(Number.isFinite(c.last) && c.last > 0) || !isDay(c.due)) return base;
+  const int = (v, max) => Number.isFinite(v) ? Math.min(max, Math.max(0, Math.round(v))) : 0;
+  return { ...base, ef: Number.isFinite(c.ef) ? Math.min(6, Math.max(1.3, c.ef)) : 2.5, reps: int(c.reps, 1e5), iv: int(c.iv, 36500), due: c.due, lapses: int(c.lapses, 1e5), last: c.last };
+}
+const ordsOf = n => n.type === 'cloze' ? clozeNums(n.front).map(x => 'c' + x) : n.type === 'reverse' ? ['f', 'r'] : ['f'];
+/* Validates a whole data set (localStorage or backup). Throws when it is not ours. */
+function cleanState(raw) {
+  if (!isObj(raw) || !Array.isArray(raw.decks) || !Array.isArray(raw.notes)) throw new Error('الملف ليس نسخة احتياطية صحيحة لبطاقات حتومي');
+  const s = blank(), ids = new Set(), seen = new Set(), src = isObj(raw.cards) ? raw.cards : {};
+  for (const d of raw.decks) {
+    const name = isObj(d) ? String(d.name ?? '').trim().slice(0, 80) : '';
+    if (name && isId(d.id) && !ids.has(d.id)) { ids.add(d.id); s.decks.push({ id: d.id, name }); }
+  }
+  let skipped = 0;
+  for (const r of raw.notes) {
+    const { note } = cleanNote(r);
+    if (!note || seen.has(note.id) || !ids.has(note.deck)) { skipped++; continue; }
+    seen.add(note.id); s.notes.push(note);
+    for (const o of ordsOf(note)) { const k = note.id + ':' + o; s.cards[k] = cleanCard(Object.hasOwn(src, k) ? src[k] : null, note.id, o); }
+  }
+  if (isObj(raw.log)) for (const [d, v] of Object.entries(raw.log))
+    if (isDay(d) && isObj(v)) s.log[d] = { r: Math.max(0, Math.round(+v.r || 0)), n: Math.max(0, Math.round(+v.n || 0)) };
+  if (Number.isInteger(raw.newPerDay) && raw.newPerDay >= 0 && raw.newPerDay <= 9999) s.newPerDay = raw.newPerDay;
+  return { state: s, skipped };
+}
+function load() {
+  lastSaved = null;
+  try { lastSaved = localStorage.getItem(KEY); } catch { /* storage blocked */ }
+  if (!lastSaved) { S = blank(); return; }
+  try { S = cleanState(JSON.parse(lastSaved)).state; }
+  catch { // keep the unreadable copy aside rather than overwrite it
+    try { localStorage.setItem(KEY + '.corrupt', lastSaved); } catch { /* ignore */ }
+    corrupt = true; S = blank();
+  }
+}
+/* Persists the state; when storage is full, goes back to the last saved copy. */
+function save() {
+  const txt = JSON.stringify(S);
+  try { localStorage.setItem(KEY, txt); lastSaved = txt; return true; }
+  catch {
+    S = lastSaved ? cleanState(JSON.parse(lastSaved)).state : blank();
+    toast('لم يُحفظ التغيير: مساحة التخزين ممتلئة أو محجوبة');
+    return false;
+  }
+}
+
+/* ---------- Media store (IndexedDB) ---------- */
+let dbp = null;
+const mediaUrls = new Map();
+function db() {
+  return dbp ||= new Promise((ok, no) => {
+    const r = indexedDB.open('hatoomi-cards-media', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('media', { keyPath: 'id' });
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => { dbp = null; no(r.error); };
+  });
+}
+async function idb(mode, fn) {
+  const t = (await db()).transaction('media', mode), req = fn(t.objectStore('media'));
+  return new Promise((ok, no) => { t.oncomplete = () => ok(req?.result); t.onerror = t.onabort = () => no(t.error); });
+}
+const mediaPut = list => idb('readwrite', s => { list.forEach(m => s.put(m)); });
+const mediaAll = () => idb('readonly', s => s.getAll());
+const usedMedia = () => new Set(S.notes.flatMap(n => [n.img, n.audio]).filter(v => v.startsWith('idb:')).map(v => v.slice(4)));
+/* Deletes files that no note uses any more. */
+async function mediaSweep() {
+  if (corrupt) return; // the set-aside copy may still refer to these files
+  try {
+    const used = usedMedia(), gone = (await idb('readonly', s => s.getAllKeys())).filter(k => !used.has(k));
+    if (!gone.length) return;
+    await idb('readwrite', s => { gone.forEach(k => s.delete(k)); });
+    gone.forEach(k => { if (mediaUrls.has(k)) { URL.revokeObjectURL(mediaUrls.get(k)); mediaUrls.delete(k); } });
+  } catch { /* a leftover file does no harm */ }
+}
+async function mediaSrc(ref) {
+  if (!ref.startsWith('idb:')) return ref;
+  const id = ref.slice(4);
+  if (!mediaUrls.has(id)) {
+    const m = await idb('readonly', s => s.get(id));
+    if (!m) throw new Error('missing media');
+    if (!mediaUrls.has(id)) mediaUrls.set(id, URL.createObjectURL(m.blob));
+  }
+  return mediaUrls.get(id);
+}
+/* Fills <img data-media> placeholders after a render. */
+function hydrate(root) {
+  root.querySelectorAll('img[data-media]').forEach(async im => {
+    const fail = () => { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'تعذّر عرض الصورة'; im.replaceWith(p); };
+    im.onerror = fail; im.referrerPolicy = 'no-referrer';
+    try { im.src = await mediaSrc(im.dataset.media); } catch { fail(); }
+  });
+}
+const player = new Audio();
+async function play(ref) {
+  try { player.pause(); player.src = await mediaSrc(ref); await player.play(); }
+  catch (e) { if (e.name !== 'AbortError') toast('تعذّر تشغيل الصوت. تأكد من الرابط أو الملف'); }
+}
+
+/* ---------- Queries ---------- */
+const deckOf = id => S.decks.find(d => d.id === id);
+const noteOf = id => S.notes.find(n => n.id === id);
+const cardId = c => c.n + ':' + c.o;
+const bucket = (c, t = dayStr()) => !c.last ? 'new' : c.due <= t ? 'due' : 'ok';
+const allTags = () => [...new Set(S.notes.flatMap(n => n.tags))].sort((a, b) => a.localeCompare(b, 'ar'));
+/* Cards in a scope, split into the three buckets. */
+function split({ deck = '', tag = '', q = '' } = {}) {
+  const notes = new Map(), out = { due: [], new: [], ok: [] }, t = dayStr(), needle = q.trim().toLowerCase();
+  for (const n of S.notes)
+    if ((!deck || n.deck === deck) && (!tag || n.tags.includes(tag)) && (!needle || (n.front + '\n' + n.back + '\n' + n.tags.join(' ')).toLowerCase().includes(needle))) notes.set(n.id, n);
+  for (const n of notes.values()) for (const o of ordsOf(n)) { const c = S.cards[n.id + ':' + o]; if (c) out[bucket(c, t)].push(c); }
+  out.due.sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : a.last - b.last);
+  out.ok.sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : 0);
+  return out;
+}
+const newLeft = () => Math.max(0, S.newPerDay - (S.log[dayStr()]?.n || 0));
+/* Days in a row with a review; today not yet studied does not break the run. */
+function streak() {
+  let d = dayStr(), n = 0;
+  if (!S.log[d]?.r) d = addDays(d, -1);
+  while (S.log[d]?.r) { n++; d = addDays(d, -1); }
+  return n;
+}
+function syncCards(note) {
+  const keep = new Set(ordsOf(note));
+  for (const k of Object.keys(S.cards)) if (S.cards[k].n === note.id && !keep.has(S.cards[k].o)) delete S.cards[k];
+  for (const o of keep) S.cards[note.id + ':' + o] ||= newCard(note.id, o);
+}
+function deckByName(name) {
+  name = name.trim().slice(0, 80);
+  let d = S.decks.find(x => x.name === name);
+  if (!d) S.decks.push(d = { id: uid(), name });
+  return d;
+}
+
+/* ---------- Toast and dialogs ---------- */
+let toastT;
+function toast(msg) {
+  const t = $('#toast');
+  ([...document.querySelectorAll('dialog[open]')].pop() || document.body).append(t); // stay above an open modal
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3800);
+}
+function openDialog(html, label) {
+  const d = document.createElement('dialog');
+  d.setAttribute('aria-label', label); d.innerHTML = html;
+  document.body.append(d);
+  d.addEventListener('close', () => { if (d.contains($('#toast'))) document.body.append($('#toast')); d.remove(); });
+  d.showModal();
+  return d;
+}
+/* Question dialog. Resolves to null when cancelled, else the button value ({value, input}). */
+function ask({ title, body = '', input = null, buttons }) {
+  return new Promise(done => {
+    const d = openDialog(`<form method="dialog" class="stack"><h2>${esc(title)}</h2>${body ? `<p>${esc(body)}</p>` : ''}
+      ${input != null ? `<input name="t" aria-label="${esc(title)}" maxlength="80" dir="auto" value="${esc(input)}">` : ''}
+      ${buttons.map(b => `<button class="btn wide ${b.cls || ''}" value="${b.value}" aria-label="${esc(b.text)}">${esc(b.text)}</button>`).join('')}
+      <button type="button" class="btn wide" data-x aria-label="إلغاء">إلغاء</button></form>`, title);
+    $('[data-x]', d).onclick = () => d.close('');
+    d.addEventListener('close', () => done(d.returnValue ? { value: d.returnValue, input: $('input', d)?.value.trim() } : null));
+  });
+}
+function pickFile(accept) {
+  return new Promise(done => {
+    const i = $('#filePick'); i.value = ''; i.accept = accept;
+    i.onchange = () => done(i.files[0] || null); i.oncancel = () => done(null);
+    i.click();
+  });
+}
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+
+/* ---------- Views ---------- */
+let view = 'home', sess = null, filt = { deck: '', tag: '', q: '' }, studyTag = '', more = { due: PAGE, new: PAGE, ok: PAGE };
+const options = (list, sel) => list.map(([v, t]) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(t)}</option>`).join('');
+const deckOpts = sel => options(S.decks.map(d => [d.id, d.name]), sel);
+const tagOpts = sel => options([['', 'كل الوسوم'], ...allTags().map(t => [t, t])], sel);
+
+function render() {
+  const studying = view === 'study';
+  document.body.classList.toggle('studying', studying);
+  $('#top').hidden = $('#nav').hidden = studying;
+  const s = streak();
+  $('#streak').innerHTML = icon('fire') + (s ? 'السلسلة: ' + fmtDays(s) : 'ابدأ سلسلتك');
+  $('#nav').innerHTML = [['home', 'study', 'المراجعة'], ['cards', 'cards', 'البطاقات'], ['add', 'add', 'إضافة'], ['move', 'move', 'نقل ونسخ']]
+    .map(([v, i, t]) => `<button data-act="nav" data-v="${v}" aria-label="${t}"${v === view ? ' aria-current="page"' : ''}>${icon(i)}${t}</button>`).join('');
+  $('#main').innerHTML = { home: homeHtml, cards: cardsHtml, move: moveHtml, study: studyHtml }[view]();
+  if (view === 'cards') renderTables();
+  hydrate($('#main'));
+}
+
+function homeHtml() {
+  if (!allTags().includes(studyTag)) studyTag = '';
+  if (!S.decks.length) return `<section class="panel stack empty"><h2>لا توجد بطاقات بعد</h2><p class="muted">أنشئ مجموعة وأضف بطاقاتك، أو جرّب بمجموعة جاهزة.</p>
+    <button class="btn primary wide" data-act="deckNew" aria-label="مجموعة جديدة">مجموعة جديدة</button>
+    <button class="btn wide" data-act="sample" aria-label="إضافة مجموعة تجريبية">إضافة مجموعة تجريبية</button></section>`;
+  const all = split({ tag: studyTag }), left = newLeft(), ready = all.due.length + Math.min(left, all.new.length), t = dayStr();
+  const week = Array.from({ length: 7 }, (_, i) => addDays(t, i - 6)).map(d => {
+    const r = S.log[d]?.r || 0;
+    return `<div class="${r ? 'on' : ''}">${parseDay(d).toLocaleDateString('ar-EG', { weekday: 'short' })}<i>${num(r)}</i></div>`;
+  }).join('');
+  return `<section class="panel stack">
+    <div class="stats"><div class="due"><b>${num(all.due.length)}</b>مستحقة</div><div class="new"><b>${num(all.new.length)}</b>جديدة</div><div class="ok"><b>${num(all.ok.length)}</b>متعلَّمة</div></div>
+    ${ready ? `<button class="btn primary wide" data-act="study" data-deck="" aria-label="ابدأ المراجعة">ابدأ المراجعة (${num(ready)})</button>`
+      : `<p class="muted" style="text-align:center">${all.new.length ? 'أنهيت حصة اليوم من البطاقات الجديدة.' : 'لا شيء مستحق الآن.'}</p>`}
+    ${!ready && all.new.length ? `<button class="btn wide" data-act="study" data-deck="" data-extra="10" aria-label="تعلّم بطاقات جديدة إضافية">تعلّم ${num(Math.min(10, all.new.length))} بطاقات إضافية</button>` : ''}
+    <label class="f">راجع وسمًا محددًا<select data-chg="studyTag" aria-label="الوسم المراد مراجعته">${tagOpts(studyTag)}</select></label>
+  </section>
+  <section class="panel stack"><h2>مراجعات آخر ٧ أيام</h2><div class="week">${week}</div></section>
+  <section class="panel stack"><div class="row between"><h2>المجموعات</h2><button class="btn" data-act="deckNew" aria-label="مجموعة جديدة">${icon('add')}جديدة</button></div>
+    ${S.decks.map(d => {
+      const s = split({ deck: d.id, tag: studyTag }), can = s.due.length + Math.min(left, s.new.length);
+      return `<div class="deck"><div class="row"><div class="grow"><h3 dir="auto">${esc(d.name)}</h3><p class="muted">${num(s.due.length)} مستحقة، ${num(s.new.length)} جديدة، ${num(s.ok.length)} متعلَّمة</p></div>
+        <button class="btn icon" data-act="deckRename" data-id="${d.id}" aria-label="تغيير اسم ${esc(d.name)}">${icon('edit')}</button>
+        <button class="btn icon" data-act="deckDel" data-id="${d.id}" aria-label="حذف ${esc(d.name)}">${icon('trash')}</button>
+        <button class="btn" data-act="study" data-deck="${d.id}" aria-label="مراجعة ${esc(d.name)}"${can ? '' : ' disabled'}>راجع</button></div></div>`;
+    }).join('')}
+  </section>
+  <section class="panel"><label class="f">عدد البطاقات الجديدة يوميًا<input type="number" inputmode="numeric" min="0" max="9999" value="${S.newPerDay}" data-chg="newPerDay" aria-label="عدد البطاقات الجديدة يوميًا"></label></section>`;
+}
+
+/* ---------- Tables view ---------- */
+function cardsHtml() {
+  if (!deckOf(filt.deck)) filt.deck = '';
+  if (!allTags().includes(filt.tag)) filt.tag = '';
+  return `<section class="panel stack">
+    <input type="search" data-inp="q" value="${esc(filt.q)}" placeholder="ابحث في البطاقات" aria-label="البحث في البطاقات">
+    <div class="row"><select class="grow" data-chg="fDeck" aria-label="تصفية بالمجموعة"><option value="">كل المجموعات</option>${deckOpts(filt.deck)}</select>
+    <select class="grow" data-chg="fTag" aria-label="تصفية بالوسم">${tagOpts(filt.tag)}</select></div></section><div class="stack" id="tables"></div>`;
+}
+const ORD = o => o === 'f' ? '' : o === 'r' ? 'عكسية' : 'فراغ ' + num(o.slice(1));
+function renderTables() {
+  const s = split(filt), t = dayStr();
+  const table = (key, title, col, cell, none) => {
+    const list = s[key];
+    return `<section class="panel stack"><div class="row between"><h2>${title}</h2><span class="count">${num(list.length)}</span></div>
+      ${list.length ? `<table data-table="${key}"><thead><tr><th scope="col">البطاقة</th><th scope="col">المجموعة</th><th scope="col">${col}</th><th scope="col"></th></tr></thead><tbody>${list.slice(0, more[key]).map(c => {
+        const n = noteOf(c.n), main = n.type === 'cloze' ? clozePlain(n.front) : c.o === 'r' ? n.back : n.front || '(صورة)';
+        return `<tr><td><span class="clip" dir="auto">${esc(main)}</span>${[ORD(c.o), ...n.tags].filter(Boolean).slice(0, 4).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</td>
+          <td>${esc(deckOf(n.deck).name)}</td><td>${cell(c, n)}</td><td><button class="btn icon" data-act="edit" data-id="${n.id}" aria-label="تعديل ${esc(main.slice(0, 40))}">${icon('edit')}</button></td></tr>`;
+      }).join('')}</tbody></table>${list.length > more[key] ? `<button class="btn wide" data-act="more" data-k="${key}" aria-label="عرض المزيد من ${title}">عرض المزيد</button>` : ''}` : `<p class="muted">${none}</p>`}</section>`;
+  };
+  $('#tables').innerHTML =
+    table('due', 'المستحقة', 'التأخر', c => c.due === t ? 'اليوم' : fmtIv(daysBetween(c.due, t)), 'لا توجد بطاقات مستحقة.') +
+    table('ok', 'المتعلَّمة', 'الموعد القادم', c => fmtDay(c.due), 'لا توجد بطاقات متعلَّمة بعد.') +
+    table('new', 'الجديدة', 'النوع', (c, n) => TYPES[n.type], 'لا توجد بطاقات جديدة.');
+}
+
+/* ---------- Import / export view ---------- */
+function moveHtml() {
+  const none = S.notes.length ? '' : ' disabled';
+  const b = (act, t, cls = '', dis = none) => `<button class="btn wide ${cls}" data-act="${act}" aria-label="${t}"${dis}>${t}</button>`;
+  return `<section class="panel stack"><h2>نسخة احتياطية كاملة (JSON)</h2><p class="muted">تشمل البطاقات ومواعيد المراجعة والسلسلة اليومية والصور والأصوات المرفوعة.</p>
+    ${b('expJson', 'تصدير JSON', 'primary')}${b('impJson', 'استيراد JSON', '', '')}</section>
+  <section class="panel stack"><h2>جدول بطاقات (CSV)</h2><p class="muted">للفتح في Excel. يشمل النصوص والوسوم وروابط الصور والصوت، ولا يشمل الملفات المرفوعة ولا مواعيد المراجعة.</p>
+    ${b('expCsv', 'تصدير CSV', 'primary')}${b('impCsv', 'استيراد CSV', '', '')}
+    <p class="muted">أعمدة الاستيراد: <span dir="ltr">deck, type, front, back, tags, image, audio</span>. يكفي عمودان: الوجه ثم الظهر.</p></section>
+  <section class="panel stack"><h2>تصدير إلى Anki</h2><p class="muted">هذا ملف CSV يستورده Anki من File ثم Import، وليس ملف <span dir="ltr">.apkg</span> حقيقيًا. لا يشمل الملفات المرفوعة ولا مواعيد المراجعة.</p>
+    ${b('expAnki', 'تصدير CSV لـ Anki', 'primary')}</section>`;
+}
+
+/* ---------- Study session ---------- */
+function startStudy(deck, extra = 0) {
+  const s = split({ deck, tag: studyTag });
+  // First cards of every note come before their reverse/extra cloze cards, so siblings are spread out.
+  const fresh = s.new.map(c => [c, ordsOf(noteOf(c.n)).indexOf(c.o)]).sort((a, b) => a[1] - b[1]).map(x => x[0]).slice(0, extra || newLeft());
+  sess = { queue: [...s.due, ...fresh].map(cardId), done: 0, shown: false, undo: null };
+  view = 'study'; render(); focusStudy(); scrollTo(0, 0);
+}
+function studyHtml() {
+  sess.queue = sess.queue.filter(k => S.cards[k]); // a card may vanish after an edit
+  const undo = `<button class="btn icon" data-act="undo" aria-label="تراجع عن آخر إجابة"${sess.undo ? '' : ' disabled'}>${icon('undo')}</button>`;
+  const exit = `<button class="btn icon" data-act="exit" aria-label="إنهاء الجلسة">${icon('close')}</button>`;
+  if (!sess.queue.length) return `<div class="study"><div class="row between">${exit}${undo}</div><div class="card"><h2>أحسنت، انتهت الجلسة</h2><p>راجعت ${num(sess.done)} بطاقة. سلسلتك: ${fmtDays(streak())}.</p>
+    <button class="btn primary wide" data-act="exit" aria-label="العودة للرئيسية">العودة للرئيسية</button></div></div>`;
+  const c = S.cards[sess.queue[0]], n = noteOf(c.n), shown = sess.shown;
+  const text = h => `<div class="side" dir="auto">${h}</div>`;
+  const img = n.img ? `<img data-media="${esc(n.img)}" alt="صورة البطاقة">` : '';
+  const snd = n.audio ? `<button class="btn" data-act="play" data-ref="${esc(n.audio)}" aria-label="تشغيل النطق">${icon('sound')}استمع</button>` : '';
+  let q, a;
+  if (n.type === 'cloze') { // the sound may contain the hidden word, so it waits for the answer
+    q = img + text(clozeHtml(n.front, +c.o.slice(1), shown));
+    a = (n.back.trim() ? text(esc(n.back)) : '') + snd;
+  } else {
+    const front = img + (n.front.trim() ? text(esc(n.front)) : '') + snd, back = text(esc(n.back));
+    [q, a] = c.o === 'r' ? [back, front] : [front, back];
+  }
+  const total = sess.done + sess.queue.length;
+  return `<div class="study"><div class="row between">${exit}<span class="muted">${num(sess.queue.length)} متبقية</span><div class="row">
+      <button class="btn icon" data-act="edit" data-id="${n.id}" aria-label="تعديل البطاقة">${icon('edit')}</button>${undo}</div></div>
+    <div class="bar"><span style="width:${Math.round(sess.done / total * 100)}%"></span></div>
+    <div class="card panel">${q}${shown && a ? '<hr>' + a : ''}</div>
+    ${shown ? `<div class="rates">${[[1, 'مرة أخرى'], [3, 'صعبة'], [4, 'جيدة'], [5, 'سهلة']].map(([v, t]) => {
+      const iv = v === 1 ? 'الآن' : fmtIv(sm2(c, v).iv);
+      return `<button class="r${v}" data-act="rate" data-q="${v}" aria-label="${t}، المراجعة القادمة: ${iv}">${t}<small>${iv}</small></button>`;
+    }).join('')}</div>` : `<button class="btn primary wide" id="reveal" data-act="reveal" aria-label="أظهر الإجابة">أظهر الإجابة</button>`}</div>`;
+}
+const focusStudy = () => ($('#reveal') || $('.r4') || $('[data-act=exit]'))?.focus({ preventScroll: true });
+function rate(q) {
+  if (!sess?.shown || !sess.queue.length) return;
+  const k = sess.queue[0], c = S.cards[k], t = dayStr(), day = S.log[t];
+  const undo = { k, card: c, day: day && { ...day }, t, queue: [...sess.queue], done: sess.done };
+  S.cards[k] = sm2(c, q, t);
+  S.log[t] = { r: (day?.r || 0) + 1, n: (day?.n || 0) + (c.last ? 0 : 1) };
+  if (!save()) return render();
+  sess.queue.shift();
+  if (q < 3) sess.queue.push(k); else sess.done++;
+  sess.undo = undo; sess.shown = false;
+  player.pause(); render(); focusStudy(); scrollTo(0, 0);
+}
+function undoRate() {
+  const u = sess?.undo; if (!u) return;
+  if (S.cards[u.k]) S.cards[u.k] = u.card;
+  if (u.day) S.log[u.t] = u.day; else delete S.log[u.t];
+  save(); Object.assign(sess, { queue: u.queue, done: u.done, shown: true, undo: null });
+  render(); focusStudy();
+}
+
+/* ---------- Note editor ---------- */
+let lastDeck = '';
+function openEditor(id) {
+  if (!S.decks.length) { deckByName('بطاقاتي'); if (!save()) return; }
+  const old = id ? noteOf(id) : null;
+  const n = old || { type: 'basic', front: '', back: '', tags: [], img: '', audio: '', deck: deckOf(lastDeck) ? lastDeck : S.decks[0].id };
+  let type = n.type;
+  const med = { img: { ref: n.img, file: null }, audio: { ref: n.audio, file: null } }; // files are stored only on save
+  let previewUrl = '';
+  const media = (k, title, ph) => `<div class="f">${title}<input type="url" dir="ltr" data-url="${k}" placeholder="${ph}" aria-label="رابط ${title}" value="${esc(n[k].startsWith('idb:') ? '' : n[k])}">
+    <div class="row"><button type="button" class="btn" data-up="${k}" aria-label="رفع ملف ${title}">رفع ملف</button><span class="row" data-box="${k}"></span></div></div>`;
+  const d = openDialog(`<form class="stack" novalidate><div class="row between"><h2>${old ? 'تعديل البطاقة' : 'بطاقة جديدة'}</h2><button type="button" class="btn icon" data-x aria-label="إغلاق">${icon('close')}</button></div>
+    <div class="seg" role="group" aria-label="نوع البطاقة">${Object.entries(TYPES).map(([k, t]) => `<button type="button" data-type="${k}" aria-label="نوع البطاقة: ${t}">${t}</button>`).join('')}</div>
+    <p class="muted" data-hint></p>
+    <label class="f">المجموعة<select name="deck" aria-label="المجموعة">${deckOpts(n.deck)}</select></label>
+    <label class="f"><span data-fl></span><textarea name="front" dir="auto" aria-label="نص الوجه">${esc(n.front)}</textarea></label>
+    <div class="stack" data-cloze><button type="button" class="btn" data-mark aria-label="اجعل الكلمة المحددة فراغًا">اجعل الكلمة المحددة فراغًا</button><p class="side panel" style="font-size:var(--fs-lg)" dir="auto" data-prev></p></div>
+    <label class="f"><span data-bl></span><textarea name="back" dir="auto" aria-label="نص الظهر">${esc(n.back)}</textarea></label>
+    <label class="f">الوسوم (افصل بينها بمسافة)<input name="tags" dir="auto" aria-label="الوسوم" value="${esc(n.tags.join(' '))}"></label>
+    ${media('img', 'الصورة', 'https://…/image.jpg')}${media('audio', 'النطق', 'https://…/word.mp3')}
+    <p class="err" role="alert" data-err></p>
+    <button class="btn primary wide" aria-label="حفظ البطاقة">حفظ</button>
+    ${old ? '<button type="button" class="btn danger wide" data-del aria-label="حذف البطاقة">حذف البطاقة</button>' : ''}</form>`, old ? 'تعديل البطاقة' : 'بطاقة جديدة');
+  const form = $('form', d), front = form.elements.front, err = m => { $('[data-err]', d).textContent = m; };
+
+  const refresh = () => {
+    d.querySelectorAll('[data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === type));
+    const cz = type === 'cloze';
+    $('[data-hint]', d).textContent = { basic: 'سؤال على الوجه وإجابة على الظهر.', reverse: 'تنشئ بطاقتين: من الوجه للظهر، ومن الظهر للوجه.', cloze: 'اكتب جملة، ثم حدّد كلمة لتصبح فراغًا. كل رقم c يصبح بطاقة.' }[type];
+    $('[data-fl]', d).textContent = cz ? 'الجملة' : 'الوجه';
+    $('[data-bl]', d).textContent = cz ? 'ملاحظة تظهر مع الإجابة (اختياري)' : 'الظهر';
+    $('[data-cloze]', d).hidden = !cz;
+    const nums = clozeNums(front.value);
+    $('[data-prev]', d).innerHTML = nums.length ? clozeHtml(front.value, nums[0], false) : 'المعاينة تظهر هنا';
+  };
+  const box = k => {
+    const m = med[k], el = $(`[data-box=${k}]`, d), t = k === 'img' ? 'الصورة' : 'النطق';
+    URL.revokeObjectURL(previewUrl);
+    if (!m.file && !m.ref) { el.innerHTML = ''; return; }
+    el.innerHTML = (k === 'img' ? '<img class="thumb" style="max-height:72px;max-width:110px" alt="معاينة الصورة">' : `<button type="button" class="btn icon" data-try aria-label="تجربة النطق">${icon('sound')}</button>`) +
+      `<button type="button" class="btn icon" data-rm aria-label="إزالة ${t}">${icon('trash')}</button>`;
+    if (k === 'img') {
+      const im = $('img', el); im.referrerPolicy = 'no-referrer'; im.onerror = () => err('تعذّر عرض الصورة. تأكد من الرابط أو الملف');
+      if (m.file) im.src = previewUrl = URL.createObjectURL(m.file); else mediaSrc(m.ref).then(s => { im.src = s; }).catch(() => im.onerror());
+    } else $('[data-try]', el).onclick = () => {
+      if (!m.file) return play(m.ref);
+      const u = URL.createObjectURL(m.file); player.src = u; player.onended = () => URL.revokeObjectURL(u);
+      player.play().catch(() => err('تعذّر تشغيل هذا الملف الصوتي'));
+    };
+    $('[data-rm]', el).onclick = () => { med[k] = { ref: '', file: null }; $(`[data-url=${k}]`, d).value = ''; box(k); };
+  };
+  d.querySelectorAll('[data-type]').forEach(b => { b.onclick = () => { type = b.dataset.type; refresh(); }; });
+  d.querySelectorAll('[data-url]').forEach(i => { i.onchange = () => {
+    const v = i.value.trim(), ref = v ? cleanMedia(v) : '';
+    if (v && (!ref || ref.startsWith('idb:'))) return err('الرابط يجب أن يبدأ بـ https:// أو http://');
+    err(''); med[i.dataset.url] = { ref, file: null }; box(i.dataset.url);
+  }; });
+  d.querySelectorAll('[data-up]').forEach(b => { b.onclick = async () => {
+    const k = b.dataset.up, kind = k === 'img' ? 'image' : 'audio', f = await pickFile(kind + '/*');
+    if (!f) return;
+    if (!f.type.startsWith(kind + '/')) return err(k === 'img' ? 'اختر ملف صورة' : 'اختر ملفًا صوتيًا');
+    if (f.size > LIMITS[kind]) return err(`الملف كبير. الحد الأقصى ${num(LIMITS[kind] / 1e6)} ميجابايت`);
+    err(''); med[k] = { ref: '', file: f }; $(`[data-url=${k}]`, d).value = ''; box(k);
+  }; });
+  front.oninput = refresh;
+  /* Wraps the selection, or the word at the caret, in the next cloze number. */
+  $('[data-mark]', d).onclick = () => {
+    let a = front.selectionStart, b = front.selectionEnd; const v = front.value;
+    if (a === b) { while (a > 0 && !/\s/.test(v[a - 1])) a--; while (b < v.length && !/\s/.test(v[b])) b++; }
+    while (a < b && /\s/.test(v[a])) a++; while (b > a && /\s/.test(v[b - 1])) b--;
+    if (a === b) return err('حدّد كلمة داخل الجملة أولًا');
+    if ([...v.matchAll(clozeRe())].some(m => a < m.index + m[0].length && b > m.index)) return err('هذه الكلمة داخل فراغ بالفعل');
+    const next = Math.max(0, ...clozeNums(v)) + 1;
+    front.setRangeText(`{{c${next}::${v.slice(a, b)}}}`, a, b, 'end'); err(''); front.focus(); refresh();
+  };
+  $('[data-x]', d).onclick = () => d.close();
+  d.addEventListener('close', () => { URL.revokeObjectURL(previewUrl); player.pause(); });
+  if (old) $('[data-del]', d).onclick = async () => {
+    if (!await ask({ title: 'حذف البطاقة؟', body: 'ستُحذف البطاقة وسجل مراجعتها نهائيًا.', buttons: [{ value: 'y', text: 'حذف', cls: 'danger' }] })) return;
+    S.notes = S.notes.filter(x => x.id !== id);
+    for (const o of ordsOf(old)) delete S.cards[id + ':' + o];
+    if (sess) sess.undo = null;
+    if (save()) mediaSweep();
+    d.close(); render(); toast('حُذفت البطاقة');
+  };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const btn = $('.primary', form); if (btn.disabled) return;
+    for (const i of d.querySelectorAll('[data-url]')) if (i.value.trim() && !cleanMedia(i.value)) return err('الرابط يجب أن يبدأ بـ https:// أو http://');
+    const put = [];
+    const ref = k => { if (!med[k].file) return med[k].ref; const f = med[k].file, m = { id: uid(), blob: f, type: f.type, name: f.name }; put.push(m); return 'idb:' + m.id; };
+    const el = form.elements, r = cleanNote({ id: old?.id, deck: el.deck.value, type, front: el.front.value, back: el.back.value, tags: el.tags.value, img: ref('img'), audio: ref('audio') });
+    if (r.error) return err(r.error);
+    btn.disabled = true;
+    try { if (put.length) await mediaPut(put); } catch { btn.disabled = false; return err('تعذّر حفظ الملف على هذا الجهاز. قد تكون المساحة ممتلئة'); }
+    const at = S.notes.findIndex(x => x.id === r.note.id);
+    if (at >= 0) S.notes[at] = r.note; else S.notes.push(r.note);
+    syncCards(r.note); lastDeck = r.note.deck;
+    const ok = save(); mediaSweep();
+    if (!ok) { btn.disabled = false; return; }
+    d.close(); render(); toast(old ? 'حُفظ التعديل' : 'أُضيفت البطاقة');
+  };
+  refresh(); box('img'); box('audio');
+  if (!old) front.focus();
+}
+
+/* ---------- CSV ---------- */
+const csvCell = v => { v = String(v ?? ''); return /[",;\t\r\n]|^\s|\s$|^#/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+const toCsv = rows => rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+/* RFC 4180 reader: quoted fields, doubled quotes, line breaks inside quotes. */
+function parseCsv(text, sep) {
+  const rows = []; let row = [], cell = '', q = false, was = false;
+  const endCell = () => { row.push(cell); cell = ''; was = false; };
+  const endRow = () => { endCell(); if (row.length > 1 || row[0].trim()) rows.push(row); row = []; };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch !== '"') cell += ch; else if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+    else if (ch === '"' && !cell && !was) q = was = true;
+    else if (ch === sep) endCell();
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; endRow(); }
+    else cell += ch;
+  }
+  if (q) throw new Error('ملف CSV غير مكتمل: علامة تنصيص لم تُغلق');
+  if (cell || row.length || was) endRow();
+  return rows;
+}
+function guessSep(text) { // most frequent separator outside quotes in the first record
+  const n = { ',': 0, ';': 0, '\t': 0 }; let q = false;
+  for (const ch of text) { if (ch === '"') q = !q; else if (!q && ch === '\n') break; else if (!q && ch in n) n[ch]++; }
+  return Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+}
+const COLS = { deck: 'deck', 'المجموعة': 'deck', type: 'type', notetype: 'type', 'النوع': 'type', front: 'front', question: 'front', text: 'front', 'الوجه': 'front', 'السؤال': 'front', back: 'back', answer: 'back', 'back extra': 'back', 'الظهر': 'back', 'الإجابة': 'back', 'الاجابة': 'back', tags: 'tags', 'الوسوم': 'tags', image: 'img', img: 'img', 'الصورة': 'img', audio: 'audio', sound: 'audio', 'الصوت': 'audio', 'النطق': 'audio' };
+const TYPE_IN = { basic: 'basic', 'عادية': 'basic', reverse: 'reverse', 'basic (and reversed card)': 'reverse', 'بوجهين': 'reverse', cloze: 'cloze', 'فراغات': 'cloze' };
+const colOf = h => { h = h.trim().toLowerCase(); return Object.hasOwn(COLS, h) ? COLS[h] : null; };
+const unHtml = s => new DOMParser().parseFromString(s.replace(/\r?\n/g, ' ').replace(/<br\s*\/?>/gi, '\n'), 'text/html').body.textContent;
+/* Reads our CSV, Anki text exports (leading "#key:value" lines) and plain two-column files. */
+function readCsv(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const dir = {}; let m;
+  while ((m = /^#([a-z ]+):(.*?)(?:\r\n|\n|\r|$)/i.exec(text))) { dir[m[1].toLowerCase()] = m[2].trim(); text = text.slice(m[0].length); }
+  const names = { comma: ',', semicolon: ';', tab: '\t', pipe: '|', colon: ':', space: ' ' }, s = dir.separator;
+  const sep = s ? names[s.toLowerCase()] || s[0] : guessSep(text);
+  const rows = parseCsv(text, sep);
+  let head = dir.columns ? dir.columns.split(sep).map(colOf) : null, line = 1;
+  if (!head && Object.keys(dir).some(k => / column$/.test(k))) { // Anki's own exports give positions, not names
+    const at = { [dir['notetype column']]: 'type', [dir['deck column']]: 'deck', [dir['tags column']]: 'tags', [dir['guid column']]: null }, rest = ['front', 'back'];
+    head = Array.from({ length: Math.max(0, ...rows.map(r => r.length)) }, (_, i) => String(i + 1) in at ? at[i + 1] : rest.shift() || null);
+  }
+  if (!head?.includes('front')) {
+    head = rows[0]?.map(colOf);
+    if (head?.includes('front')) { rows.shift(); line++; } else head = ['front', 'back', 'tags'];
+  }
+  const html = /^true$/i.test(dir.html || ''), notes = [], errors = [];
+  rows.forEach((r, i) => {
+    const o = {}; head.forEach((k, j) => { if (k && r[j] !== undefined) o[k] = r[j]; });
+    if (html) for (const k of ['front', 'back']) if (o[k]) o[k] = unHtml(o[k]);
+    const t = (o.type || '').trim().toLowerCase();
+    o.type = Object.hasOwn(TYPE_IN, t) ? TYPE_IN[t] : clozeNums(o.front || '').length ? 'cloze' : 'basic';
+    const deck = (o.deck || '').trim(), c = cleanNote({ ...o, img: /^idb:/.test(o.img) ? '' : o.img, audio: /^idb:/.test(o.audio) ? '' : o.audio });
+    if (c.error) errors.push(`السجل ${num(i + line)}: ${c.error}`); else notes.push({ note: c.note, deck });
+  });
+  return { notes, errors };
+}
+const noteKey = (deck, n) => JSON.stringify([deck, n.type, n.front, n.back]);
+/* Adds parsed CSV notes; exact repeats in the same deck are skipped. */
+function addCsvNotes(list) {
+  const have = new Set(S.notes.map(n => noteKey(deckOf(n.deck).name, n))); let added = 0;
+  for (const { note, deck } of list) {
+    const name = (deck || 'مستوردة').slice(0, 80), k = noteKey(name, note);
+    if (have.has(k)) continue;
+    have.add(k); note.deck = deckByName(name).id; S.notes.push(note); syncCards(note); added++;
+  }
+  return added;
+}
+const localMedia = v => v.startsWith('idb:') ? '' : v;
+const csvText = () => '\uFEFF' + toCsv([['deck', 'type', 'front', 'back', 'tags', 'image', 'audio'],
+  ...S.notes.map(n => [deckOf(n.deck).name, n.type, n.front, n.back, n.tags.join(' '), localMedia(n.img), localMedia(n.audio)])]);
+/* Anki text import format: header lines, then HTML fields. Names are Anki's English note types. */
+function ankiText() {
+  const h = s => esc(s).replace(/\n/g, '<br>'), kind = { basic: 'Basic', reverse: 'Basic (and reversed card)', cloze: 'Cloze' };
+  const rows = S.notes.map(n => [kind[n.type], deckOf(n.deck).name,
+    h(n.front) + (localMedia(n.img) ? `<br><img src="${esc(n.img)}">` : ''),
+    h(n.back) + (localMedia(n.audio) ? `<br><a href="${esc(n.audio)}">🔊</a>` : ''), n.tags.join(' ')]);
+  return '#separator:Comma\n#html:true\n#notetype column:1\n#deck column:2\n#tags column:5\n#columns:Notetype,Deck,Front,Back,Tags\n' + toCsv(rows);
+}
+/* Excel on Arabic Windows often saves CSV as windows-1256, so fall back to it. */
+function decodeText(buf) {
+  const b = new Uint8Array(buf);
+  if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder('utf-16le').decode(buf);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { return new TextDecoder('windows-1256').decode(buf); }
+}
+
+/* ---------- JSON backup ---------- */
+const toB64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
+async function backupText() {
+  const used = usedMedia(), media = [];
+  if (used.size) for (const m of await mediaAll()) if (used.has(m.id)) media.push({ id: m.id, name: m.name, type: m.type, data: await toB64(m.blob) });
+  return JSON.stringify({ app: 'hatoomi-cards', exportedAt: new Date().toISOString(), ...S, media });
+}
+function readBackup(text) {
+  let raw; try { raw = JSON.parse(text); } catch { throw new Error('الملف ليس JSON صحيحًا'); }
+  if (!isObj(raw) || raw.app !== 'hatoomi-cards' || raw.v !== 1) throw new Error('الملف ليس نسخة احتياطية صحيحة لبطاقات حتومي');
+  const { state, skipped } = cleanState(raw), media = [];
+  for (const m of Array.isArray(raw.media) ? raw.media : []) {
+    if (!isObj(m) || !isId(m.id) || !/^(image|audio)\/[\w.+-]+/.test(m.type) || typeof m.data !== 'string') continue;
+    try { media.push({ id: m.id, name: String(m.name ?? ''), type: m.type, blob: new Blob([Uint8Array.from(atob(m.data), c => c.charCodeAt(0))], { type: m.type }) }); } catch { /* damaged file */ }
+  }
+  return { state, skipped, media };
+}
+/* Merge keeps the newer copy of each note, the latest review of each card, and the larger daily counts. */
+function mergeState(inc) {
+  const map = new Map(inc.decks.map(d => [d.id, deckByName(d.name).id])), at = new Map(S.notes.map((n, i) => [n.id, i]));
+  for (const n of inc.notes) {
+    const note = { ...n, deck: map.get(n.deck) }, i = at.get(n.id);
+    if (i === undefined) S.notes.push(note); else if (n.mod > S.notes[i].mod) S.notes[i] = note;
+    for (const o of ordsOf(n)) { const k = n.id + ':' + o, c = inc.cards[k]; if (!S.cards[k] || c.last > S.cards[k].last) S.cards[k] = c; }
+    syncCards(i === undefined ? note : S.notes[i]);
+  }
+  for (const [d, v] of Object.entries(inc.log)) S.log[d] = { r: Math.max(v.r, S.log[d]?.r || 0), n: Math.max(v.n, S.log[d]?.n || 0) };
+}
+async function applyBackup({ state, media }, replace) {
+  if (media.length) await mediaPut(media);
+  const have = new Set(await idb('readonly', s => s.getAllKeys()));
+  for (const n of state.notes) for (const k of ['img', 'audio']) if (n[k].startsWith('idb:') && !have.has(n[k].slice(4))) n[k] = '';
+  if (replace) S = state; else mergeState(state);
+  const ok = save(); await mediaSweep();
+  return ok;
+}
+
+/* ---------- Actions ---------- */
+const stamp = () => dayStr();
+const missNote = () => S.notes.some(n => (n.img + n.audio).includes('idb:')) ? ' الملفات المرفوعة غير مشمولة؛ استخدم JSON لها.' : '';
+const ACT = {
+  nav: b => { if (b.dataset.v === 'add') return openEditor(); view = b.dataset.v; render(); scrollTo(0, 0); },
+  study: b => startStudy(b.dataset.deck, +b.dataset.extra || 0),
+  reveal: () => { sess.shown = true; render(); focusStudy(); },
+  rate: b => rate(+b.dataset.q), undo: undoRate, play: b => play(b.dataset.ref),
+  exit: () => { player.pause(); sess = null; view = 'home'; render(); scrollTo(0, 0); },
+  edit: b => openEditor(b.dataset.id),
+  more: b => { more[b.dataset.k] += 100; renderTables(); },
+  deckNew: async () => {
+    const r = await ask({ title: 'اسم المجموعة', input: '', buttons: [{ value: 'ok', text: 'إنشاء', cls: 'primary' }] });
+    if (!r?.input) return;
+    if (S.decks.some(d => d.name === r.input)) return toast('توجد مجموعة بهذا الاسم');
+    lastDeck = deckByName(r.input).id; save(); render();
+  },
+  deckRename: async b => {
+    const d = deckOf(b.dataset.id), r = await ask({ title: 'اسم المجموعة', input: d.name, buttons: [{ value: 'ok', text: 'حفظ', cls: 'primary' }] });
+    if (!r?.input || r.input === d.name) return;
+    if (S.decks.some(x => x.name === r.input)) return toast('توجد مجموعة بهذا الاسم');
+    deckOf(d.id).name = r.input; save(); render();
+  },
+  deckDel: async b => {
+    const d = deckOf(b.dataset.id), c = S.notes.filter(n => n.deck === d.id).length;
+    if (!await ask({ title: `حذف «${d.name}»؟`, body: c ? `ستُحذف المجموعة وكل محتواها (${num(c)}) نهائيًا.` : 'المجموعة فارغة.', buttons: [{ value: 'y', text: 'حذف', cls: 'danger' }] })) return;
+    const gone = new Set(S.notes.filter(n => n.deck === d.id).map(n => n.id));
+    S.decks = S.decks.filter(x => x.id !== d.id); S.notes = S.notes.filter(n => !gone.has(n.id));
+    for (const k of Object.keys(S.cards)) if (gone.has(S.cards[k].n)) delete S.cards[k];
+    if (save()) mediaSweep(); render();
+  },
+  sample: () => {
+    addCsvNotes([['basic', 'das Haus', 'البيت', 'ألمانية اسم'], ['reverse', 'lernen', 'يتعلّم', 'ألمانية فعل'], ['cloze', 'Ich {{c1::gehe::فعل الذهاب}} nach {{c2::Hause}}.', 'أنا ذاهب إلى البيت.', 'ألمانية جملة']]
+      .map(([type, front, back, tags]) => ({ deck: 'تجربة: ألمانية', note: cleanNote({ type, front, back, tags }).note })));
+    save(); render();
+  },
+  expCsv: () => { download(`hatoomi-cards-${stamp()}.csv`, csvText(), 'text/csv;charset=utf-8'); toast('صُدّر ملف CSV.' + missNote()); },
+  expAnki: () => { download(`hatoomi-anki-${stamp()}.csv`, ankiText(), 'text/csv;charset=utf-8'); toast('صُدّر ملف CSV لـ Anki.' + missNote()); },
+  expJson: async () => {
+    try { download(`hatoomi-cards-${stamp()}.json`, await backupText(), 'application/json'); toast('صُدّرت النسخة الاحتياطية'); }
+    catch { toast('تعذّر قراءة الملفات المرفوعة، لم يكتمل التصدير'); }
+  },
+  impCsv: async () => {
+    const f = await pickFile('.csv,.tsv,.txt,text/csv,text/plain'); if (!f) return;
+    if (f.size > LIMITS.csv) return toast('الملف أكبر من ١٠ ميجابايت');
+    let r; try { r = readCsv(decodeText(await f.arrayBuffer())); } catch (e) { return toast(e.message); }
+    if (!r.notes.length) return toast('لم أجد بطاقات صالحة. ' + (r.errors[0] || ''));
+    const bad = r.errors.length ? ` سيُتخطّى ${num(r.errors.length)} سجل. ${r.errors.slice(0, 3).join('، ')}.` : '';
+    if (!await ask({ title: `استيراد ${num(r.notes.length)} من CSV؟`, body: 'السجلات المكررة لن تُضاف مرة ثانية.' + bad, buttons: [{ value: 'y', text: 'استيراد', cls: 'primary' }] })) return;
+    const added = addCsvNotes(r.notes);
+    if (save()) toast(`أُضيف ${num(added)}، وتُخطّي ${num(r.notes.length - added)} مكرر`);
+    render();
+  },
+  impJson: async () => {
+    const f = await pickFile('.json,application/json'); if (!f) return;
+    if (f.size > LIMITS.json) return toast('الملف كبير جدًا');
+    let r; try { r = readBackup(await f.text()); } catch (e) { return toast(e.message); }
+    const c = await ask({ title: `استيراد ${num(r.state.notes.length)} من النسخة؟`, body: 'الدمج يحتفظ ببطاقاتك الحالية. الاستبدال يحذفها ويضع النسخة مكانها.' + (r.skipped ? ` سيُتخطّى ${num(r.skipped)} سجل غير صالح.` : ''),
+      buttons: [{ value: 'merge', text: 'دمج مع بطاقاتي', cls: 'primary' }, { value: 'replace', text: 'استبدال كل بطاقاتي', cls: 'danger' }] });
+    if (!c) return;
+    try { if (await applyBackup(r, c.value === 'replace')) toast('اكتمل الاستيراد'); } catch { toast('تعذّر حفظ الصور أو الأصوات، لم يكتمل الاستيراد'); }
+    render();
+  }
+};
+const CHG = {
+  studyTag: v => { studyTag = v; render(); },
+  newPerDay: v => { const n = Math.round(+v); if (v !== '' && n >= 0 && n <= 9999) { S.newPerDay = n; save(); } render(); },
+  fDeck: v => { filt.deck = v; renderTables(); }, fTag: v => { filt.tag = v; renderTables(); }
+};
+
+/* ---------- Events ---------- */
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) ACT[b.dataset.act](b); });
+document.addEventListener('change', e => { const k = e.target.dataset?.chg; if (k) CHG[k](e.target.value); });
+document.addEventListener('input', e => { if (e.target.dataset?.inp === 'q') { filt.q = e.target.value; renderTables(); } });
+document.addEventListener('keydown', e => { // 1-4 rate the shown card
+  if (view === 'study' && sess.shown && !$('dialog[open]') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && '1234'.includes(e.key)) rate([1, 3, 4, 5][e.key - 1]);
+});
+addEventListener('storage', e => { if (e.key === KEY) { load(); if (sess) sess.undo = null; if (!$('dialog[open]')) render(); } }); // another tab changed the data
+let shownDay = dayStr();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && dayStr() !== shownDay && !$('dialog[open]')) { shownDay = dayStr(); render(); } });
+
+load(); render(); mediaSweep();
+/* Small public API, also used by the tests. */
+window.HatoomiCards = { sm2, newCard, addDays, dayStr, streak, parseCsv, readCsv, csvText, ankiText, backupText, readBackup, applyBackup, addCsvNotes, clozeHtml, clozeNums, split, save, render, get state() { return S; } };
+</script>
+</body>
+</html>

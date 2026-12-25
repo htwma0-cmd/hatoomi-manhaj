@@ -1,6 +1,7 @@
-const SHELL_VER = 'hatoomi-shell-v0.9-33';
-const APP_VER = 'v0.9-33';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/german-trainer.html'];
+const SHELL_VER = 'hatoomi-shell-v0.9-34';
+const APP_VER = 'v0.9-34';
+const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html'];
+const FRAME_PAGES = { '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد' };
 const PAGES = 'hatoomi-pages-v1';
 const API = 'hatoomi-api-v1';
 const STATIC = 'hatoomi-static-v1';
@@ -109,6 +110,26 @@ self.addEventListener('fetch', e => {
       } catch (err) {}
       if (hit) return hit;
       return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدرّب الألماني</title><body style="background:#07130f;color:#eaf2ed;font-family:system-ui,Tahoma,sans-serif;text-align:center;padding:50px 22px"><div style="font-size:20px;font-weight:700;color:#e2b866;margin-bottom:10px">مدرّب الألماني</div><div style="line-height:1.9">ما وصل مدرّب الألماني. اتصل بالإنترنت وحاول مرة تانية.</div></body></html>', { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    })());
+    return;
+  }
+
+  // v0.9-34: ثلاث شاشات مستقلة داخل iframe (البطاقات · مهامي اليومية · تدقيق التجويد) — شبكة أولاً ثم كاش الـshell
+  if (url.origin === self.location.origin && FRAME_PAGES[url.pathname]) {
+    const pth = url.pathname;
+    const pageTitle = FRAME_PAGES[pth];
+    e.respondWith((async () => {
+      let hit = null;
+      try { const c0 = await caches.open(SHELL_VER); hit = await c0.match(pth); } catch (err) {}
+      try {
+        const res = await fetchT(req, 8000);
+        if (res && res.ok) {
+          try { const c1 = await caches.open(SHELL_VER); c1.put(pth, res.clone()).catch(() => {}); } catch (err) {}
+          return res;
+        }
+      } catch (err) {}
+      if (hit) return hit;
+      return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + pageTitle + '</title><body style="background:#07130f;color:#eaf2ed;font-family:system-ui,Tahoma,sans-serif;text-align:center;padding:50px 22px"><div style="font-size:20px;font-weight:700;color:#e2b866;margin-bottom:10px">' + pageTitle + '</div><div style="line-height:1.9">ما وصل ' + pageTitle + '. اتصل بالإنترنت وحاول مرة تانية.</div></body></html>', { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
     })());
     return;
   }

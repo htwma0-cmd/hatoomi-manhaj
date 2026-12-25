@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مدقّق أحكام التجويد — حتومي</title>
+<style>
+/* Design tokens (light palette of the Hatoomi app) */
+:root{
+  --bg:#f7f4ed; --bg2:#efe9dc; --panel:#ffffff; --panel2:#f4efe4;
+  --line:rgba(18,48,36,.10); --line2:rgba(18,48,36,.38);
+  --text:#15241e; --muted:#54665d; --accent:#0f6b53; --accent2:#0b5340; --on-accent:#ffffff;
+  --gold:#7d5a1a; --danger:#a3331b;
+  --ok-bg:#e3f1ea; --bad-bg:#fbe9e4; --warn-bg:#f8eed6; --shade:rgba(10,25,18,.5);
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
+  --r-sm:12px; --r-md:14px; --r-lg:18px; --r-pill:99px;
+  --tap:46px; --shell:740px;
+  --font-ui:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --font-quran:'Amiri Quran','Amiri','Scheherazade New','Noto Naskh Arabic','Traditional Arabic',serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.75 var(--font-ui)}
+main{max-width:var(--shell);margin:0 auto;padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-4)}
+h1{font-size:23px;line-height:1.35;margin:0}
+h2{font-size:17px;margin:0 0 var(--sp-2)}
+h3{font-size:15px;margin:var(--sp-3) 0 var(--sp-1)}
+p{margin:0 0 var(--sp-2)}
+.sub{color:var(--muted);margin:var(--sp-1) 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-4);min-width:0}
+.small{font-size:13px;color:var(--muted)}
+label.field{display:block;font-weight:600;margin-bottom:var(--sp-1)}
+button,select,textarea,summary{font:inherit;color:inherit}
+textarea,select{width:100%;min-height:var(--tap);background:var(--panel);border:1px solid var(--line2);border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-3)}
+textarea{resize:vertical;display:block}
+#text{font-family:var(--font-quran);font-size:22px;line-height:2.1}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+.btn{min-height:var(--tap);min-width:var(--tap);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-md);border:1px solid var(--line2);background:var(--panel);font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);flex:1 1 100%}
+.btn:active{background:var(--bg2)} .btn.primary:active{background:var(--accent2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.check{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--tap);margin-top:var(--sp-2);cursor:pointer}
+.check input{width:44px;height:44px;margin:0;flex:none;accent-color:var(--accent)}
+/* Word chips: same row acts as the editor and as the marked-up result */
+.words{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.chip{min-width:48px;min-height:56px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--panel);padding:var(--sp-1) var(--sp-3);cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.chip .w{font-family:var(--font-quran);font-size:22px;line-height:1.9}
+.chip .n{font-size:12px;line-height:1.4;color:var(--muted)}
+.chip.ok{background:var(--ok-bg);border-color:var(--accent)}
+.chip.bad{background:var(--bad-bg);border:2px solid var(--danger)}
+.chip.unjudged{background:var(--panel2);border-style:dashed}
+.stop{flex-basis:100%;height:0;border-top:1px dashed var(--line2)}
+#result{display:contents}
+.score{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap}
+.score b{font-size:42px;line-height:1.2;color:var(--accent)}
+.tally{list-style:none;margin:var(--sp-3) 0 0;padding:0}
+.tally li{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:var(--sp-2) 0}
+.card{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3);margin-top:var(--sp-3);background:var(--bad-bg)}
+.card .w{font-family:var(--font-quran);font-size:24px;line-height:1.9}
+.tag{display:inline-block;background:var(--danger);color:var(--on-accent);border-radius:var(--r-pill);padding:0 var(--sp-3);font-size:13px;font-weight:600}
+.eg{display:grid;grid-template-columns:auto 1fr;gap:0 var(--sp-3);margin:var(--sp-2) 0}
+.eg dt{color:var(--muted)} .eg dd{margin:0;font-weight:600}
+.note{background:var(--warn-bg);border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-3);margin-top:var(--sp-3)}
+.plain{margin:0;padding-inline-start:var(--sp-5)}
+summary{min-height:var(--tap);display:flex;align-items:center;font-weight:700;cursor:pointer}
+summary::before{content:'＋';margin-inline-end:var(--sp-2);color:var(--accent)}
+details[open]>summary::before{content:'－'}
+pre{background:var(--panel2);border-radius:var(--r-sm);padding:var(--sp-3);white-space:pre-wrap;margin:var(--sp-2) 0;font:14px/1.9 var(--font-ui)}
+dialog{border:0;border-radius:var(--r-lg);padding:var(--sp-4);width:min(440px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:var(--panel);color:var(--text)}
+dialog::backdrop{background:var(--shade)}
+dialog .big{font-family:var(--font-quran);font-size:30px;line-height:2;text-align:center;margin:0}
+.claim{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);border-top:1px solid var(--line);padding:var(--sp-1) 0}
+#undoBar{position:fixed;inset-inline:var(--sp-3);bottom:calc(var(--sp-3) + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);background:var(--text);color:var(--on-accent);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-2)}
+#undoBar .btn{color:var(--text)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>مدقّق أحكام التجويد</h1>
+    <p class="sub">يستخرج الأحكام المطلوبة من النص المشكول (رواية حفص)، ويقارنها بالأحكام التي كتبتها.</p>
+  </header>
+
+  <p class="note" style="margin:0">الأداة لا تسمع التلاوة ولا تحكم على نطقك، ولا تغني عن معلّم. هي تراجع ما كتبته فقط.</p>
+
+  <section class="panel" aria-labelledby="h-text">
+    <h2 id="h-text">١. النص</h2>
+    <label class="field" for="sample">مثال جاهز</label>
+    <select id="sample" aria-label="اختر مثالًا جاهزًا"></select>
+    <p class="small">قوائم الأمثلة فيها أخطاء مقصودة للتجربة.</p>
+    <label class="field" for="text">النص المشكول (كل آية في سطر)</label>
+    <textarea id="text" rows="5" aria-label="النص المشكول" spellcheck="false"></textarea>
+    <p class="small">نهاية السطر أو رقم الآية تعني الوقف. علامات الوقف الجائز لا تُعدّ وقفًا. اكتب همزة القطع (أ إ)، فالألف بلا همزة تُعدّ همزة وصل.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-words">
+    <h2 id="h-words">٢. الأحكام</h2>
+    <p class="small">اضغط على كلمة لتضيف حكمها، أو اكتب القائمة بنفسك. الحكم المطلوب الذي لا تكتبه يُحسب ناقصًا.</p>
+    <div id="words" class="words"></div>
+    <label class="field" for="rules" style="margin-top:var(--sp-4)">قائمة الأحكام</label>
+    <textarea id="rules" rows="6" aria-label="قائمة الأحكام" spellcheck="false"></textarea>
+    <details>
+      <summary aria-label="شرح طريقة كتابة القائمة">طريقة كتابة القائمة</summary>
+      <p>سطر لكل كلمة: الكلمة أو رقمها، ثم الحكم، ثم عدد حركات المد إن وُجد.</p>
+      <pre>٣ | غنة
+جَاءَ | مد متصل | ٤
+الضالين | مد لازم ٦ + مد عارض ٤
+# سطر ملاحظة لا يُقرأ</pre>
+      <ul class="plain">
+        <li>إذا تكررت الكلمة فاكتب رقمها. بدون رقم تُطبَّق الأسطر المتشابهة على مواضعها بالترتيب.</li>
+        <li>حكم النون أو الميم بين كلمتين يُكتب على الكلمة الأولى.</li>
+        <li>الحكم الواحد يغطي كل مواضعه داخل الكلمة نفسها.</li>
+        <li>الإظهار والمد الطبيعي والعارض واللين اختيارية: تُراجع فقط إذا كتبتها.</li>
+        <li>الأحكام المقبولة: <span id="ruleNames"></span>. وتُقبل الأسماء العامة: مد، إدغام، إخفاء، إظهار.</li>
+      </ul>
+    </details>
+    <label class="check"><input type="checkbox" id="strict" aria-label="اعتبر المد الطبيعي والعارض واللين مطلوبة أيضًا"><span>اعتبر المد الطبيعي والعارض واللين مطلوبة أيضًا</span></label>
+    <div class="row">
+      <button class="btn primary" id="run" aria-label="دقّق الأحكام">دقّق الأحكام</button>
+      <button class="btn" id="fill" aria-label="اكتب الأحكام المطلوبة بدل القائمة الحالية">اكتب الأحكام المطلوبة</button>
+      <button class="btn" id="clear" aria-label="امسح قائمة الأحكام">امسح القائمة</button>
+    </div>
+  </section>
+
+  <div id="result"></div>
+
+  <section class="panel" aria-labelledby="h-limits">
+    <h2 id="h-limits">ما الذي تكشفه الأداة وما الذي لا تكشفه</h2>
+    <h3>تكشف</h3>
+    <ul class="plain">
+      <li>المد الذي كُتب أقل من مقداره: المتصل والمنفصل ٤ أو ٥، واللازم ٦، والطبيعي ٢، والعارض واللين ٢ أو ٤ أو ٦.</li>
+      <li>الغنة المنسية في النون والميم المشددتين والإخفاء والإقلاب والإدغام بغنة وأحكام الميم الساكنة.</li>
+      <li>الإدغام الخطأ: نوع غير صحيح، أو مكان الإظهار، أو داخل كلمة واحدة مثل الدنيا وقنوان.</li>
+    </ul>
+    <h3>لا تكشف</h3>
+    <ul class="plain">
+      <li>أي شيء في الصوت: طول المد الفعلي، والمخارج، والصفات، والتفخيم والترقيق، والقلقلة.</li>
+      <li>صحة نص الآية أو تشكيلها. الخطأ في التشكيل يعطي حكمًا خطأ.</li>
+      <li>الكلمات بلا تشكيل كافٍ: تظهر «لم يُحكم عليها» ولا تدخل في النسبة.</li>
+      <li>أوجه الروايات الأخرى، وقصر المنفصل، والوقف الاختياري وسط الآية إلا إذا بدأت بعده سطرًا جديدًا.</li>
+      <li>بعض الكلمات الخاصة في الرسم قد تحتاج مراجعة معلّم، خصوصًا في النص الإملائي غير العثماني.</li>
+    </ul>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgWord">
+  <p class="big" id="dlgWord" tabindex="-1"></p>
+  <div id="dlgClaims" aria-live="polite"></div>
+  <label class="field" for="dlgRule" style="margin-top:var(--sp-3)">الحكم</label>
+  <select id="dlgRule" aria-label="الحكم"></select>
+  <div id="dlgCountBox">
+    <label class="field" for="dlgCount" style="margin-top:var(--sp-3)">عدد حركات المد</label>
+    <select id="dlgCount" aria-label="عدد حركات المد"></select>
+  </div>
+  <div class="row">
+    <button class="btn primary" id="dlgAdd" aria-label="أضف الحكم للكلمة">أضف الحكم</button>
+    <button class="btn" id="dlgClose" aria-label="أغلق نافذة الكلمة">إغلاق</button>
+  </div>
+</dialog>
+
+<div id="undoBar" role="status" hidden>
+  <span>تغيّر المحتوى السابق.</span>
+  <button class="btn" id="undo" type="button" aria-label="تراجع وارجع للمحتوى السابق">تراجع</button>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   ENGINE. Pure functions, no DOM. Pipeline:
+   text -> words (tokenize) -> phonemes (parseWord) -> expected rules (derive)
+   rule list -> claims (parseClaims) -> comparison and score (audit)
+   ===================================================================== */
+const TajweedAudit = (() => {
+  // Combining marks, written as escapes because they are unreadable alone.
+  const FATHA='\u064E', DAMMA='\u064F', KASRA='\u0650', SHADDA='\u0651', SUKUN='\u0652', SUKUN_U='\u06E1',
+        MADDAH='\u0653', HAMZA_UP='\u0654', HAMZA_DOWN='\u0655', DAGGER='\u0670',
+        SILENT='\u06DF', SILENT_WASL='\u06E0', TATWEEL='\u0640';
+  // Tanween: standard, "open" (08Fx) and the King Fahd Complex encodings (0657/065E/0656).
+  const TAN = {'\u064B':'an','\u08F0':'an','\u0657':'an','\u064C':'un','\u08F1':'un','\u065E':'un','\u064D':'in','\u08F2':'in','\u0656':'in'};
+  const SMALL_MEEM = ['\u06E2','\u06ED'];
+  const MARK = /[\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u08F0-\u08F2]/;
+  const SMALL_LETTER = {'\u06E5':'w','\u06E6':'y','\u06E7':'y'}; // small waw, small yeh, small high yeh
+  const HAMZA = 'ءأإؤئ';
+  const HALQ = HAMZA + 'هعحغخ', IKHFA = 'صذثكجشقسدطزفتضظ';
+
+  /* Rule catalogue. fam: madd | noon | meem | ghunna | other. nasal = carries a ghunna. */
+  const RULES = {
+    ghunna:          {name:'غنة', fam:'ghunna', nasal:true, must:true},
+    ikhfa:           {name:'إخفاء حقيقي', fam:'noon', nasal:true, must:true},
+    iqlab:           {name:'إقلاب', fam:'noon', nasal:true, must:true},
+    idgham_ghunna:   {name:'إدغام بغنة', fam:'noon', nasal:true, must:true, idgham:true},
+    idgham_no_ghunna:{name:'إدغام بلا غنة', fam:'noon', must:true, idgham:true},
+    izhar:           {name:'إظهار حلقي', fam:'noon'},
+    izhar_mutlaq:    {name:'إظهار مطلق', fam:'noon'},
+    ikhfa_shafawi:   {name:'إخفاء شفوي', fam:'meem', nasal:true, must:true},
+    idgham_shafawi:  {name:'إدغام شفوي', fam:'meem', nasal:true, must:true, idgham:true},
+    izhar_shafawi:   {name:'إظهار شفوي', fam:'meem'},
+    madd_muttasil:   {name:'مد متصل', fam:'madd', must:true, allowed:[4,5]},
+    madd_munfasil:   {name:'مد منفصل', fam:'madd', must:true, allowed:[4,5]},
+    madd_lazim:      {name:'مد لازم', fam:'madd', must:true, allowed:[6]},
+    madd_natural:    {name:'مد طبيعي', fam:'madd', allowed:[2]},
+    madd_aarid:      {name:'مد عارض', fam:'madd', allowed:[2,4,6]},
+    madd_leen:       {name:'مد لين', fam:'madd', allowed:[2,4,6]},
+    idgham_other:    {name:'إدغام متماثلين أو متجانسين أو متقاربين', fam:'other', idgham:true},
+    idgham_shamsi:   {name:'إدغام شمسي', fam:'other', idgham:true}
+  };
+  // Generic claims: the exact rules each one may stand for, best match first.
+  const GENERIC = {
+    any_madd:  {name:'مد', fam:'madd', of:['madd_lazim','madd_muttasil','madd_munfasil','madd_aarid','madd_leen','madd_natural']},
+    any_idgham:{name:'إدغام', fam:'noon', idgham:true, of:['idgham_ghunna','idgham_no_ghunna','idgham_shafawi','idgham_other']},
+    any_ikhfa: {name:'إخفاء', fam:'noon', nasal:true, of:['ikhfa','ikhfa_shafawi']},
+    any_izhar: {name:'إظهار', fam:'noon', of:['izhar','izhar_mutlaq','izhar_shafawi']}
+  };
+  const info = t => RULES[t] || GENERIC[t];
+
+  const toArabicDigits = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const toLatinDigits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0);
+  const stripMarks = s => [...s].filter(c => !MARK.test(c) && c !== TATWEEL && !SMALL_LETTER[c]).join('');
+  /* Comparison key: letters only, hamza seats unified. */
+  const key = s => stripMarks(s).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A]/g,'');
+  /* Looser key: also drops alif and hamza, so imlaei and Uthmani spellings meet. */
+  const looseKey = s => key(s).replace(/[اء]/g,'');
+
+  /* ---------- 1. Tokenizer ---------- */
+  function tokenize(text) {
+    const src = String(text || '')
+      .replace(/[\uFB50-\uFDCF\uFE70-\uFEFC]/g, c => c.normalize('NFKC'))
+      .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '');
+    const words = [];
+    const stop = () => { if (words.length) words[words.length - 1].stop = true; };
+    for (const line of src.split(/\r?\n/)) {
+      // Ayah numbers, the ayah sign, full stops, * and | all mean "stopped here".
+      const prepared = line.replace(/[﴿﴾()\[\]{}«»"“”]/g, ' ').replace(/[0-9٠-٩۰-۹\u06DD.*|]+/g, ' \u0001 ').replace(/[،,؛;:؟?!\u06DE\u06E9-]/g, ' ');
+      for (const tok of prepared.split(/\s+/)) {
+        if (!tok) continue;
+        if (tok === '\u0001') { stop(); continue; }
+        if (!/\p{L}/u.test(tok)) {            // detached pause sign: keep it with the previous word
+          if (words.length) { words[words.length - 1].raw += ' ' + tok; if (tok.includes('\u06D8')) stop(); }
+          continue;
+        }
+        words.push({raw: tok, text: tok, stop: tok.includes('\u06D8')});
+      }
+      stop();
+    }
+    stop();
+    words.forEach((w, i) => { w.n = i + 1; w.first = i === 0 || words[i - 1].stop; });
+    return words;
+  }
+
+  /* ---------- 2. Word -> units (base letter + marks) ---------- */
+  function toUnits(word) {
+    const units = [];
+    for (const ch of word) {
+      if (/[\u06D6-\u06DB\u06DC\u06E3]/.test(ch)) continue;                    // pause signs, small seen
+      if (SMALL_LETTER[ch]) { units.push({c: ch, m: new Set()}); continue; }
+      if (ch === '\u06E8') { units.push({c: 'ن', m: new Set([SUKUN])}); continue; } // small high noon
+      if (MARK.test(ch)) { if (units.length) units[units.length - 1].m.add(ch === '\u06E4' ? MADDAH : ch); continue; }
+      units.push({c: ch, m: new Set()});
+    }
+    const out = [];
+    for (const u of units) {
+      const last = out[out.length - 1];
+      if (u.c === TATWEEL) {
+        if (u.m.has(HAMZA_UP) || u.m.has(HAMZA_DOWN)) u.c = 'ء';                // hamza seated on a tatweel
+        else { if (last) u.m.forEach(x => last.m.add(x)); continue; }           // tatweel only carries the marks
+      }
+      if (u.m.has(HAMZA_UP) || u.m.has(HAMZA_DOWN)) {
+        const seat = {'ا': u.m.has(HAMZA_DOWN) ? 'إ' : 'أ', 'و':'ؤ', 'ي':'ئ', 'ى':'ئ'}[u.c];
+        if (seat) u.c = seat;
+      }
+      if (u.c === 'ا' && u.m.has(MADDAH)) u.c = 'آ';
+      out.push(u);
+    }
+    return out;
+  }
+
+  // Disconnected opening letters. Value: nasal rules heard inside the letter names (optional ones).
+  const OPENERS = {'الم':['idgham_shafawi'],'المص':['idgham_shafawi'],'الر':[],'المر':['idgham_shafawi'],'كهيعص':['ikhfa'],'طه':[],'طسم':['idgham_ghunna'],'طس':['ikhfa'],'يس':[],'ص':[],'حم':[],'عسق':['ikhfa'],'ق':[],'ن':[]};
+
+  /* ---------- 3. Units -> phonemes ----------
+     Phoneme: {c consonant, v 'a|u|i' or null, sh shadda, tan tanween, suk explicit sukun,
+               madd 'a|w|y' long vowel that follows it, dagger, silah}                       */
+  function parseWord(w, ctx) {
+    const units = toUnits(w.text), P = [];
+    w.p = P; w.wasl = false; w.judged = true; w.opener = null;
+    const letters = units.map(u => u.c).join('');
+    const HARAKA = [FATHA, DAMMA, KASRA, SHADDA, SUKUN, SUKUN_U, DAGGER, ...Object.keys(TAN)];
+    const vocalised = units.some(u => HARAKA.some(m => u.m.has(m)));
+    const bareKey = letters.replace(/آ/g,'ا');
+    if (!vocalised && Object.hasOwn(OPENERS, bareKey) && (w.first || units.some(u => u.m.has(MADDAH)))) { w.opener = bareKey; return; }
+    if (!/^[\u0621-\u064A\u0671\u06E5-\u06E7]+$/.test(letters)) { w.judged = false; w.reason = 'فيها رموز ليست حروفًا عربية.'; }
+    else if (!vocalised) { w.judged = false; w.reason = 'بلا تشكيل.'; }
+
+    const vowelOf = u => u.m.has(FATHA) ? 'a' : u.m.has(DAMMA) ? 'u' : u.m.has(KASRA) ? 'i' : null;
+    const tanOf = u => { for (const m of u.m) if (TAN[m]) return TAN[m]; return null; };
+    const isSuk = u => u.m.has(SUKUN) || u.m.has(SUKUN_U);
+    const isBare = u => !vowelOf(u) && !tanOf(u) && !isSuk(u) && !u.m.has(SHADDA) && !u.m.has(DAGGER);
+
+    for (let i = 0; i < units.length; i++) {
+      const u = units[i], c = u.c, last = P[P.length - 1], nx = units[i + 1], nx2 = units[i + 2];
+      const v = vowelOf(u), sh = u.m.has(SHADDA), suk = isSuk(u), dag = u.m.has(DAGGER);
+      let tan = tanOf(u);
+      const smallMeem = SMALL_MEEM.some(m => u.m.has(m));
+      if (u.m.has(SILENT)) continue;
+      if (SMALL_LETTER[c]) { if (last) { last.madd = SMALL_LETTER[c]; last.silah = last.c === 'ه' && i === units.length - 1; } continue; }
+      if (c === 'ٱ') { if (!P.length) w.wasl = true; continue; }
+
+      if (c === 'ا') {
+        if (!P.length) { w.wasl = true; continue; }            // bare initial alif is hamzat al-wasl
+        if (tan) { last.tan = tan; last.v = null; continue; }  // tanween typed on the alif
+        if (last.tan || last.suk || last.madd) continue;       // supporting or silent alif
+        // Imlaei prefix + hamzat al-wasl, as in والشمس / واعبدوا / فاتقوا / لاتخذوك / أفاتخذتم
+        if (nx && nx2 && P.length <= 3 && P.every(x => 'أوفبكل'.includes(x.c))) {
+          if (nx.c === 'ل' && (isBare(nx) || isSuk(nx) || nx.m.has(SHADDA))) continue;
+          if (isSuk(nx)) continue;
+          if (!ctx.uthmani && nx.m.has(SHADDA) && 'وفل'.includes(last.c) && 'تدطذظزصث'.includes(nx.c)) continue;
+        }
+        if (last.v === 'a') last.madd = 'a';
+        else if (last.v === null && !'وي'.includes(last.c)) { last.v = 'a'; last.madd = 'a'; } // fatha left out before alif
+        if (u.m.has(SILENT_WASL)) last.stopOnly = true;        // as in أنا۠: heard only when stopping
+        continue;
+      }
+      if (c === 'آ') {
+        const strong = nx && (HAMZA.includes(nx.c) || nx.m.has(SHADDA) || (nx.c === 'ل' && isBare(nx) && nx2 && nx2.m.has(SHADDA)) || (isSuk(nx) && nx2));
+        if (last && !last.suk && !last.madd && (last.v === 'a' || last.v === null) && (!nx || strong)) { last.v = 'a'; last.madd = 'a'; }
+        else P.push({c:'ء', v:'a', madd:'a'});                 // آ = hamza + alif
+        continue;
+      }
+      const weak = 'ويى'.includes(c) && !v && !tan && !sh;
+      if (weak && last) {
+        if (dag) { if (!last.suk) { last.v = 'a'; last.madd = 'a'; } continue; } // الصلوٰة / موسىٰ
+        if (last.tan) continue;                                                // هدًى
+        if (c === 'و' && last.v === 'u') {
+          if (suk && u.m.has(SUKUN) && ctx.kfgqpc) continue;                   // that encoding marks silent letters this way
+          if (silentUlaWaw(P, units, i)) continue;
+          last.madd = 'w'; continue;
+        }
+        if (c !== 'و' && last.v === 'i') { last.madd = 'y'; continue; }
+        if (c === 'ى' && !suk && last.v !== 'u') { if (!last.suk) { last.v = 'a'; last.madd = 'a'; } continue; }
+      }
+      const ph = {c: c === 'ى' ? 'ي' : c, v: dag && !v ? 'a' : v, sh, tan, suk, madd: dag ? 'a' : null, dagger: dag};
+      if (HAMZA.includes(c) && u.m.has(MADDAH)) { ph.v = 'a'; ph.madd = 'a'; } // أٓ
+      if (smallMeem) { if (c === 'ن' && !v) ph.suk = true; else if (v && !tan) { ph.tan = {a:'an',u:'un',i:'in'}[v]; ph.v = null; } }
+      P.push(ph);
+    }
+    if (!P.length) { w.judged = false; w.reason = w.reason || 'بلا تشكيل.'; return; }
+    // Too few marks to be sure of the reading: report instead of guessing.
+    const marked = P.filter(x => x.v || x.tan || x.suk || x.sh).length;
+    if (w.judged && marked / P.length < 0.5) { w.judged = false; w.reason = 'تشكيلها ناقص.'; }
+    if (w.judged) impliedLongVowels(w);
+  }
+
+  // The waw of أولئك / أولي / أولو / أولات is written but not read (unlike أُولى).
+  function silentUlaWaw(P, units, i) {
+    if (P[P.length - 1].c !== 'أ' || P.length > 2 || (P.length === 2 && !'وفلبي'.includes(P[0].c))) return false;
+    const l = units[i + 1], a = units[i + 2], b = units[i + 3];
+    if (!l || l.c !== 'ل') return false;
+    if (l.m.has(KASRA) || l.m.has(DAMMA) || l.m.has(DAGGER)) return true;
+    return !!a && (a.c === 'ئ' || ('اآ'.includes(a.c) && !!b && 'تء'.includes(b.c)));
+  }
+
+  // Long vowels that imlaei spelling leaves out: هذا، ذلك، لكن، الرحمن، إله، هؤلاء، أولئك، الله.
+  function impliedLongVowels(w) {
+    const cs = w.p.map(x => x.c).join('');
+    const add = (re, offset, ok) => { const m = re.exec(cs); if (!m) return; const x = w.p[m.index + m[0].length - offset]; if (x && !x.madd && !x.tan && !x.suk && (x.v === 'a' || x.v === null) && (!ok || ok(m.index + m[0].length - offset))) { x.v = 'a'; x.madd = 'a'; x.dagger = true; } };
+    add(/^[وفبكل]*هذ/, 2);
+    add(/^[وفبك]*ذلك/, 3);
+    add(/^و?لكن/, 3, i => w.p[i + 1].v === 'i');
+    add(/رحمن/, 2);
+    add(/إله/, 2);
+    add(/^[وفبل]*هؤل/, 3);
+    add(/^[وفبل]*ألئك/, 3);
+    add(/لله(م)?$/, cs.endsWith('م') ? 3 : 2, i => w.p[i].sh);
+  }
+
+  // Words whose final ha is not the pronoun (or, for يرضه, is read short), so it has no silah.
+  const ROOT_HA = /^([وفل]?[أنيت](فقه|كره|شبه|نته|سفه)|[وفل]?يرضه|[وفل]?(ال)?(فوكه|متشبه|تشبه|سفه))$/;
+
+  /* ---------- 4. Phonemes -> expected rules ---------- */
+  function derive(words, ctx) {
+    words.forEach((w, i) => {
+      w.expected = [];
+      if (!w.judged) return;
+      const next = w.stop ? null : words[i + 1];
+      const add = (type, why, extra) => {
+        const entry = Object.assign({type, why, must: !!RULES[type].must, allowed: RULES[type].allowed || null}, extra);
+        const old = w.expected.find(e => e.type === type);     // one entry per rule per word
+        if (!old) w.expected.push(entry);
+        else if (entry.must && !old.must) Object.assign(old, entry); // a required case outranks an optional one
+
+      };
+      if (w.opener) {
+        const long = [...w.opener].filter(c => 'نقصعسلكم'.includes(c));
+        // The ain may also be read with 4 counts; its neighbours in the same word still need 6.
+        if (long.length) add('madd_lazim', `حرف من فواتح السور يُمد ست حركات (${long.join('، ')}).` + (long.includes('ع') ? ' ويجوز في العين ٤ أيضًا.' : ''));
+        if (/[حيطهر]/.test(w.opener)) add('madd_natural', 'من حروف فواتح السور التي تُمد حركتين.');
+        OPENERS[w.opener].forEach(t => add(t, 'يقع في أسماء حروف الفاتحة عند وصلها.', {must:false}));
+        return;
+      }
+      const P = w.p, end = P.length - 1, L = P[end];
+      const nextFirst = !next ? null : next.wasl ? 'wasl' : next.opener ? next.opener[0] : next.p[0] ? next.p[0].c : null;
+      const cs = P.map(x => x.c).join('');
+
+      /* -- word-final adjustments that depend on what follows -- */
+      const silahLike = !ctx.uthmani && L.c === 'ه' && (L.v === 'u' || L.v === 'i') && !L.madd && end >= 1 && P[end-1].v && !P[end-1].madd && !ROOT_HA.test(cs);
+      if (silahLike && next && nextFirst !== 'wasl') { L.madd = L.v === 'u' ? 'w' : 'y'; L.silah = true; }
+      if (L.silah && w.stop) L.madd = null;                    // the pronoun's vowel drops when stopping
+      const isAna = /^[وف]?أن$/.test(cs) && L.v === 'a' && !L.sh && P[end-1].v === 'a';
+      if (L.madd && !w.stop && (isAna || L.stopOnly)) L.madd = null;
+
+      /* -- madd -- */
+      P.forEach((x, j) => {
+        const n = P[j + 1], n2 = P[j + 2];
+        const tanAlif = n && n.tan === 'an' && n.c !== 'ة';
+        const lastAtStop = n && j + 1 === end && w.stop && !n.madd && !tanAlif;
+        if (x.madd) {
+          if (!n) {
+            if (w.stop) add('madd_natural', 'حرف مد في آخر الكلمة عند الوقف.');
+            else if (nextFirst === 'wasl' || nextFirst === null) return; // dropped before a sakin letter
+            else if (HAMZA.includes(nextFirst)) add('madd_munfasil', `حرف المد آخر الكلمة، والهمزة أول «${next.text}».`);
+            else add('madd_natural', 'حرف مد ليس بعده همزة ولا سكون.');
+          } else if (HAMZA.includes(n.c)) {
+            const atHead = j === 0 || (j === 1 && 'وف'.includes(P[0].c));
+            const vocative = x.c === 'ي' && atHead && x.madd === 'a' && j + 1 < end;
+            const pointing = x.c === 'ه' && atHead && x.madd === 'a' && (x.dagger || /هأنتم/.test(cs));
+            if (vocative || pointing) add('madd_munfasil', `«${x.c}ا» كلمة مستقلة متصلة في الرسم، وبعدها همزة.`);
+            else add('madd_muttasil', 'حرف المد والهمزة في كلمة واحدة.', lastAtStop ? {allowed:[4,5,6]} : null);
+          } else if (n.sh) add('madd_lazim', `بعد حرف المد حرف مشدد (${n.c}) في الكلمة نفسها.`);
+          else if (x.madd === 'a' && n.c === 'ل' && !n.v && !n.tan && n2 && (n2.sh || n.suk)) add('madd_lazim', 'بعد حرف المد سكون أصلي في الكلمة نفسها.');
+          else if (lastAtStop) add('madd_aarid', 'حرف المد قبل آخر حرف، وسكّن الوقف الحرف الأخير.');
+          else add('madd_natural', 'حرف مد ليس بعده همزة ولا سكون.');
+        } else if ('وي'.includes(x.c) && !x.v && !x.tan && !x.sh && j > 0 && P[j-1].v === 'a' && !P[j-1].madd && lastAtStop && !n.sh) {
+          add('madd_leen', 'واو أو ياء ساكنة بعد فتح قبل الحرف الموقوف عليه.');
+        }
+      });
+
+      /* -- mushaddad noon and meem. A shadda on the first letter only shows idgham from the word before. -- */
+      P.forEach((x, j) => { if (x.sh && 'نم'.includes(x.c)) add('ghunna', `${x.c === 'ن' ? 'نون' : 'ميم'} مشددة تُغن بمقدار حركتين.`, j === 0 ? {must:false} : null); });
+
+      /* -- noon sakina, tanween, meem sakina, other idgham -- */
+      P.forEach((x, j) => {
+        const inWord = j < end, n = P[j + 1];
+        const f = inWord ? n.c : nextFirst;                    // the following consonant
+        if (!f || f === 'wasl') return;
+        const sakin = !x.v && !x.tan && !x.sh && (x.suk || (inWord ? !!(n.v || n.sh || n.tan || n.suk) : !(j > 0 && P[j-1].madd)));
+        const after = x.tan ? 'بعده' : 'بعدها', where = inWord ? `${after} (${f}) في الكلمة نفسها` : `${after} (${f}) أول «${next.text}»`;
+        const nFirst = inWord ? n : next.p[0];
+        if ((x.c === 'ن' && sakin) || (x.tan && !inWord)) {
+          const who = x.tan ? 'تنوين' : 'نون ساكنة';
+          if (inWord && 'ويمن'.includes(f)) add('izhar_mutlaq', `${who} ${where}. الإدغام لا يكون إلا بين كلمتين، فالحكم إظهار مطلق.`);
+          else if (HALQ.includes(f)) add('izhar', `${who} ${where}، وهو من حروف الحلق.`);
+          else if (f === 'ب') add('iqlab', `${who} ${where}، فتُقلب ميمًا مع الغنة.`);
+          else if ('ينمو'.includes(f)) add('idgham_ghunna', `${who} ${where}، وهو من حروف (ينمو).`);
+          else if ('لر'.includes(f)) { if (!(cs === 'من' && key(next.text) === 'راق')) add('idgham_no_ghunna', `${who} ${where}، واللام والراء تُدغمان بلا غنة.`); }
+          else if (IKHFA.includes(f)) add('ikhfa', `${who} ${where}، وهو من حروف الإخفاء.`);
+        } else if (x.c === 'م' && sakin) {
+          if (f === 'ب') add('ikhfa_shafawi', `ميم ساكنة ${where}.`);
+          else if (f === 'م') add('idgham_shafawi', `ميم ساكنة ${where}.`);
+          else add('izhar_shafawi', `ميم ساكنة ${where}، والميم تُظهر قبل غير الباء والميم.`);
+        } else if (sakin) {
+          const near = ['دت','تد','تط','طت','ذظ','ثذ','لر','قك'].includes(x.c + f) || (x.c + f === 'بم' && nFirst && nFirst.sh);
+          const article = x.c === 'ل' && inWord && n.sh && !x.suk;
+          const sakt = cs === 'بل' && key(next ? next.text : '') === 'ران'; // Hafs pauses here, no idgham
+          if (article && f !== 'ل') add('idgham_shamsi', `لام التعريف بعدها حرف شمسي (${f}).`);
+          else if (!article && !sakt && (x.c === f || near)) add('idgham_other', `${x.c} ساكنة ${where}.`);
+        }
+      });
+      // Real recitation order is not needed; keep required rules first for display.
+      w.expected.sort((a, b) => b.must - a.must);
+    });
+    return words;
+  }
+
+  function analyze(text) {
+    const src = String(text || '');
+    const ctx = {uthmani: /[ٱ\u06E5\u06E6\u06E1\u06DF]/.test(src), kfgqpc: /\u06E1/.test(src)};
+    const words = tokenize(src);
+    words.forEach(w => parseWord(w, ctx));
+    return derive(words, ctx);
+  }
+
+  /* ---------- 5. Rule list parser ---------- */
+  function parseRule(label) {
+    const latin = toLatinDigits(label).trim();
+    const counts = (latin.match(/\d+/g) || []).map(Number);
+    const s = stripMarks(latin.replace(/\d+/g, ' ')).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/(^|\s)ال/g,'$1').replace(/[^\u0621-\u064A ]/g,' ').replace(/حرك(ات|تان|تين|ه)/g,' ').replace(/\s+/g,' ').trim();
+    const has = re => re.test(s);
+    let type = null;
+    if (has(/^(مد|صله|لين)/)) type = has(/متصل|واجب/) ? 'madd_muttasil' : has(/منفصل|كبري|جائز/) ? 'madd_munfasil' : has(/لازم/) ? 'madd_lazim' : has(/عارض/) ? 'madd_aarid' : has(/لين/) ? 'madd_leen' : has(/طبيعي|اصلي|بدل|عوض|تمكين|صله/) ? 'madd_natural' : s === 'مد' ? 'any_madd' : null;
+    else if (has(/^ادغام/)) type = has(/شفوي/) ? 'idgham_shafawi' : has(/شمسي/) ? 'idgham_shamsi' : has(/متماثل|متجانس|متقارب|مثلين/) ? 'idgham_other' : has(/(بلا|بدون|بغير|غير) غنه/) ? 'idgham_no_ghunna' : has(/غنه/) ? 'idgham_ghunna' : s === 'ادغام' ? 'any_idgham' : null;
+    else if (has(/^(اقلاب|قلب)$/)) type = 'iqlab';
+    else if (has(/^اخفاء/)) type = has(/شفوي/) ? 'ikhfa_shafawi' : has(/حقيقي/) ? 'ikhfa' : s === 'اخفاء' ? 'any_ikhfa' : null;
+    else if (has(/^اظهار/)) type = has(/شفوي/) ? 'izhar_shafawi' : has(/مطلق/) ? 'izhar_mutlaq' : has(/حلقي/) ? 'izhar' : s === 'اظهار' ? 'any_izhar' : null;
+    else if (has(/^((حرف )?غنه( مشدده?)?|(نون|ميم) مشدده)$/)) type = 'ghunna';
+    return type ? {type, counts} : null;
+  }
+
+  /* Returns {claims:[{n,type,counts,label,line}], problems:[{line,text,msg}], notes:[…]} */
+  function parseClaims(list, words) {
+    const claims = [], problems = [], notes = [];
+    String(list || '').split(/\r?\n/).forEach((rawLine, i) => {
+      const text = rawLine.trim();
+      if (!text || text.startsWith('#')) return;
+      const bad = msg => problems.push({line: i + 1, text, msg});
+      const parts = text.split(/[|\t،,؛;]/).map(s => s.trim()).filter(Boolean);
+      if (parts.length < 2) return bad('السطر ناقص. اكتب: الكلمة | الحكم | عدد الحركات.');
+      if (parts.length > 3) return bad('في السطر أجزاء زائدة. اجمع أكثر من حكم بعلامة +.');
+      const rules = parts[1].split('+').map(s => s.trim()).filter(Boolean).map(label => Object.assign({label}, parseRule(label)));
+      const unknown = rules.find(r => !r.type);
+      if (!rules.length || unknown) return bad(`الحكم «${unknown ? unknown.label : ''}» غير معروف.`);
+      if (parts[2] !== undefined) {
+        const c = toLatinDigits(parts[2]);
+        if (!/^\d+(\s*(-|أو|او)\s*\d+)?(\s*حرك\S*)?$/.test(c)) return bad(`عدد الحركات «${parts[2]}» ليس رقمًا.`);
+        if (rules.length > 1) return bad('مع أكثر من حكم اكتب العدد بجانب كل مد.');
+        rules[0].counts = c.match(/\d+/g).map(Number);
+      }
+      // Target word: "3", "3 الناس" or "الناس"
+      const m = toLatinDigits(parts[0]).match(/^(\d+)\s*(.*)$/s);
+      let word;
+      if (m) {
+        word = words[+m[1] - 1];
+        if (!word) return bad(`لا توجد كلمة رقمها ${toArabicDigits(m[1])}.`);
+        if (key(m[2]) && looseKey(m[2]) !== looseKey(word.text)) return bad(`الكلمة رقم ${toArabicDigits(m[1])} في النص هي «${word.text}» وليست «${m[2]}».`);
+      } else {
+        if (!key(parts[0])) return bad(`«${parts[0]}» ليست كلمة عربية.`);
+        let hits = words.filter(w => w.text === parts[0]);
+        if (!hits.length) hits = words.filter(w => key(w.text) === key(parts[0]));
+        // Uthmani spelling drops many alifs. Very short keys are too ambiguous for this fallback.
+        const loose = !hits.length && looseKey(parts[0]).length >= 3;
+        if (loose) hits = words.filter(w => looseKey(w.text) === looseKey(parts[0]));
+        if (!hits.length) return bad(`الكلمة «${parts[0]}» ليست في النص.`);
+        // Repeated word: identical lines go to successive occurrences.
+        word = hits.find(w => !claims.some(c => c.n === w.n && rules.some(r => r.type === c.type))) || hits[hits.length - 1];
+        if (hits.length > 1) notes.push(`السطر ${toArabicDigits(i + 1)}: «${parts[0]}» مكررة، فطُبّق على الكلمة رقم ${toArabicDigits(word.n)}. اكتب الرقم للتحديد.`);
+        else if (loose) notes.push(`السطر ${toArabicDigits(i + 1)}: «${parts[0]}» طُبّق على «${word.text}» لأن الرسم مختلف.`);
+      }
+      rules.forEach(r => claims.push({n: word.n, type: r.type, counts: r.counts, label: r.label, line: i + 1}));
+    });
+    return {claims, problems, notes};
+  }
+
+  /* ---------- 6. Comparison ---------- */
+  const KINDS = {short_madd:'مد ناقص', missing_ghunna:'غنة ناقصة', wrong_idgham:'إدغام خطأ', other:'حكم أو مقدار غير صحيح'};
+  const countText = a => toArabicDigits(a.join(' أو '));
+  const expText = e => RULES[e.type].name + (!e.allowed ? '' : e.allowed.join() === '2' ? ' (حركتان)' : ` (${countText(e.allowed)} حركات)`);
+  const claimText = c => info(c.type).name + (c.counts.length ? ` (${toArabicDigits(c.counts.join(' أو '))})` : '');
+
+  function compareWord(w, claims) {
+    const flags = [], notes = [];
+    // Said when a claim has no basis: often the reason is simply the stop.
+    const atStop = w.stop && w.p.length && (w.p[w.p.length - 1].tan || 'نم'.includes(w.p[w.p.length - 1].c)) ? ' والوقف على الكلمة يلغي حكم آخرها مع ما بعدها.' : '';
+    const exp = w.expected.map(e => Object.assign({}, e)), left = [];
+    const flag = (kind, e, c, why) => flags.push({kind, expected: e ? expText(e) : 'لا يوجد هذا الحكم هنا', given: c ? claimText(c) : 'لم يُذكر', why});
+    const take = types => { for (const t of types) { const i = exp.findIndex(e => e.type === t && !e.used); if (i >= 0) { exp[i].used = true; return exp[i]; } } return null; };
+
+    const checkCount = (e, c) => {
+      if (e.allowed) {
+        if (!c.counts.length) { notes.push(`لم تكتب مقدار ${RULES[e.type].name}. المطلوب ${countText(e.allowed)}.`); return; }
+        const low = Math.min(...c.counts), min = e.allowed[0];
+        if (low < min) flag('short_madd', e, c, `${e.why} أقل مقدار له ${toArabicDigits(min)}، والمكتوب ${toArabicDigits(low)}.`);
+        else if (c.counts.some(k => !e.allowed.includes(k))) flag('other', e, c, `${e.why} المقدار المقبول ${countText(e.allowed)}.`);
+      } else if (RULES[e.type].nasal && c.counts.length && Math.min(...c.counts) < 2) flag('missing_ghunna', e, c, `${e.why} الغنة حركتان، والمكتوب أقل.`);
+    };
+
+    // Pass A: exact names first, so a generic claim never steals an exact one's rule.
+    const seen = new Set();
+    claims.filter(c => { const k = c.type + c.counts; if (seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a, b) => !!GENERIC[a.type] - !!GENERIC[b.type])
+      .forEach(c => {
+        const e = take(GENERIC[c.type] ? GENERIC[c.type].of : [c.type]);
+        if (!e) return left.push(c);
+        if (GENERIC[c.type]) notes.push(`الاسم الدقيق: ${RULES[e.type].name}.`);
+        checkCount(e, c);
+      });
+
+    // Pass B: remaining claims against the remaining rules of the same family.
+    left.forEach(c => {
+      const ci = info(c.type), open = exp.filter(e => !e.used);
+      if (ci.fam === 'madd') {
+        const e = open.find(x => RULES[x.type].fam === 'madd' && x.must) || open.find(x => RULES[x.type].fam === 'madd');
+        if (!e) return flag('other', null, c, 'لا يوجد في الكلمة سبب لهذا المد.');
+        e.used = true;
+        const counts = c.counts.length ? c.counts : (ci.allowed ? [ci.allowed[0]] : [2]);
+        const min = e.allowed[0];
+        return Math.min(...counts) < min
+          ? flag('short_madd', e, c, `${e.why} أقل مقدار له ${toArabicDigits(min)}، والمكتوب ${toArabicDigits(Math.min(...counts))}.`)
+          : flag('other', e, c, `${e.why} نوع المد المكتوب غير صحيح.`);
+      }
+      if (c.type === 'ghunna') {
+        const nasal = open.find(x => RULES[x.type].nasal);
+        if (nasal) { nasal.used = true; notes.push(`الاسم الدقيق: ${RULES[nasal.type].name}.`); return checkCount(nasal, c); }
+        const e = open.find(x => ['noon','meem'].includes(RULES[x.type].fam));
+        if (e) e.used = true;
+        return flag(e && RULES[e.type].idgham ? 'wrong_idgham' : 'other', e, c, (e ? e.why : 'لا توجد نون أو ميم مشددة ولا حكم فيه غنة.') + ' لا غنة هنا.');
+      }
+      // Noon / meem / idgham claims. Prefer the matching letter, then required rules.
+      const pool = open.filter(x => ['noon','meem'].includes(RULES[x.type].fam) || (ci.idgham && x.type === 'idgham_other'));
+      const e = pool.find(x => RULES[x.type].fam === ci.fam && x.must) || pool.find(x => x.must) || pool.find(x => RULES[x.type].fam === ci.fam) || pool[0];
+      // A bare "إدغام" may mean the lam of the article, unless the word is a noon trap such as الدنيا.
+      const shamsi = c.type === 'any_idgham' && !pool.some(x => x.type === 'izhar_mutlaq') && open.find(x => x.type === 'idgham_shamsi');
+      if (shamsi) { shamsi.used = true; notes.push('الاسم الدقيق: إدغام شمسي.'); return; }
+      if (!e) return flag(ci.idgham ? 'wrong_idgham' : 'other', null, c, (ci.idgham ? 'لا توجد نون ساكنة أو تنوين أو ميم ساكنة بعدها حرف إدغام.' : 'لا يوجد في الكلمة سبب لهذا الحكم.') + atStop);
+      e.used = true;
+      const er = RULES[e.type];
+      if (ci.idgham || er.idgham) {
+        let more = '';
+        if (e.type === 'idgham_ghunna' && c.type === 'idgham_no_ghunna') more = ' يجب بقاء الغنة.';
+        else if (e.type === 'idgham_no_ghunna' && ci.nasal) more = ' لا غنة مع اللام والراء.';
+        else if (!er.idgham) more = ' فلا إدغام هنا.';
+        return flag('wrong_idgham', e, c, e.why + more);
+      }
+      if (er.nasal && !ci.nasal) return flag('missing_ghunna', e, c, `${e.why} والحكم المكتوب بلا غنة.`);
+      flag('other', e, c, e.why);
+    });
+
+    // Pass C: required rules nobody mentioned.
+    exp.filter(e => !e.used && e.must).forEach(e => {
+      const r = RULES[e.type];
+      if (r.fam === 'madd') flag('short_madd', e, null, e.why + (e.allowed[0] > 2 ? ' لم تذكره، فعُدّ حركتين فقط.' : ' لم تذكره في القائمة.'));
+      else if (r.nasal) flag('missing_ghunna', e, null, `${e.why} لم تذكره، فالغنة ناقصة.`);
+      else flag('wrong_idgham', e, null, `${e.why} لم تذكر الإدغام.`);
+    });
+    return {flags, notes};
+  }
+
+  function audit(text, list, opts = {}) {
+    const words = analyze(text);
+    if (opts.strict) words.forEach(w => w.expected.forEach(e => { if (['madd_natural','madd_aarid','madd_leen'].includes(e.type)) e.must = true; }));
+    const parsed = parseClaims(list, words);
+    const tally = {short_madd:0, missing_ghunna:0, wrong_idgham:0, other:0};
+    let checked = 0, correct = 0;
+    words.forEach(w => {
+      w.claims = parsed.claims.filter(c => c.n === w.n);
+      w.flags = []; w.notes = [];
+      if (!w.judged) { w.status = 'unjudged'; return; }
+      if (!parsed.claims.length || (!w.claims.length && !w.expected.some(e => e.must))) { w.status = 'none'; return; }
+      Object.assign(w, compareWord(w, w.claims));
+      w.flags.forEach(f => tally[f.kind]++);
+      checked++; if (!w.flags.length) correct++;
+      w.status = w.flags.length ? 'bad' : 'ok';
+    });
+    return {words, problems: parsed.problems, notes: parsed.notes, tally, checked, correct,
+      score: checked ? Math.round(correct / checked * 100) : null, unjudged: words.filter(w => !w.judged)};
+  }
+
+  /* One line per word, listing its required rules. */
+  function modelList(text, strict) {
+    return toArabicDigits(audit(text, '', {strict}).words.filter(w => w.judged && w.expected.some(e => e.must))
+      .map(w => `${w.n} ${stripMarks(w.text)} | ` + w.expected.filter(e => e.must).map(e => RULES[e.type].name + (e.allowed ? ' ' + e.allowed[0] : '')).join(' + ')).join('\n'));
+  }
+  return {RULES, KINDS, analyze, audit, parseClaims, modelList, stripMarks, claimText, expText, toArabicDigits};
+})();
+
+/* =====================================================================
+   UI. All user text goes through textContent, never innerHTML.
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k === 'class' ? e.className = v : k.startsWith('on') ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
+  kids.flat().forEach(k => k != null && e.append(k));
+  return e;
+};
+const ar = TajweedAudit.toArabicDigits;
+
+/* Samples: short, well-known verses. Every rule list holds deliberate mistakes. */
+const SAMPLES = [
+  {name:'سورة الإخلاص (رسم إملائي)', text:'قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ', rules:'7 لم | إظهار شفوي\n12 يكن | إدغام بغنة\n14 كفوا | إظهار حلقي'},
+  {name:'سورة الكوثر (رسم عثماني)', text:'إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَٱنْحَرْ\nإِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ', rules:'1 إنا | غنة + مد منفصل 2\n6 وانحر | إظهار حلقي\n8 شانئك | مد طبيعي 2'},
+  {name:'سورة النصر (رسم عثماني)', text:'إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ\nوَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا\nفَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا', rules:'2 جاء | مد متصل | 2\n7 الناس | غنة'},
+  {name:'سورة الفلق (رسم إملائي)', text:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِنْ شَرِّ مَا خَلَقَ\nوَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ', rules:'5 من | إخفاء\n9 ومن | إظهار\n11 غاسق | إدغام\n14 ومن | إخفاء حقيقي\n16 النفاثات | غنة\n19 ومن | إخفاء حقيقي'},
+  {name:'آخر الفاتحة (رسم عثماني)', text:'صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ', rules:'3 أنعمت | إظهار حلقي\n9 الضالين | مد لازم 4 + مد عارض 4'}
+];
+
+let current = null;   // last audit result, drives the chips
+let editing = 0;      // word number open in the dialog
+
+function renderChips() {
+  const words = current ? current.words : TajweedAudit.audit($('text').value, $('rules').value, {strict: $('strict').checked}).words;
+  const box = $('words');
+  box.replaceChildren();
+  if (!words.length) { box.append(el('p', {class:'small'}, 'اكتب نصًا مشكولًا لتظهر كلماته هنا.')); return; }
+  const state = {ok:'صحيحة', bad:'فيها ملاحظة', unjudged:'لم يُحكم عليها', none:''};
+  words.forEach((w, i) => {
+    const st = current ? w.status : w.judged ? 'none' : 'unjudged';
+    const info = w.claims.length ? w.claims.map(c => TajweedAudit.claimText(c)).join('، ') : '';
+    const mark = {ok:' ✓', bad:' ✕', unjudged:' ؟'}[st] || '';
+    box.append(el('button', {class:'chip ' + st, type:'button', 'data-n':w.n, 'aria-label':`الكلمة ${ar(w.n)}: ${w.text}. ${state[st]} ${info}`, onclick:() => openWord(w.n)},
+      el('span', {class:'w'}, w.raw), el('span', {class:'n'}, ar(w.n) + (current ? mark : (w.claims.length ? ' حكم' : '') + mark))));
+    if (w.stop && i < words.length - 1) box.append(el('span', {class:'stop', 'aria-hidden':'true'}));
+  });
+}
+
+function renderResult() {
+  const box = $('result'), r = current;
+  box.replaceChildren();
+  if (!r) return;
+  const panel = el('section', {class:'panel', 'aria-label':'نتيجة التدقيق' + (r.score === null ? '' : `: ${ar(r.score)} بالمئة`), id:'score', tabindex:'-1'}, el('h2', {}, 'النتيجة'));
+  box.append(panel);
+  const hasClaims = r.words.some(w => w.claims.length);
+  if (!r.words.length) panel.append(el('p', {}, 'لا يوجد نص للتدقيق.'));
+  else if (!hasClaims) panel.append(el('p', {}, 'لم تكتب أحكامًا بعد، فلا توجد نسبة. الأحكام المستخرجة من النص موجودة تحت.'));
+  else {
+    panel.append(el('div', {class:'score'}, el('b', {}, r.score === null ? '—' : ar(r.score) + '٪'), el('span', {}, `${ar(r.correct)} كلمة صحيحة من ${ar(r.checked)}`)),
+      el('p', {class:'small'}, 'النسبة = الكلمات الصحيحة ÷ الكلمات التي فيها حكم مطلوب أو كتبت لها حكمًا × ١٠٠. الكلمة التي فيها خطأ واحد لا تُحسب صحيحة.'),
+      el('ul', {class:'tally'}, Object.entries(TajweedAudit.KINDS).map(([k, name]) => el('li', {}, el('span', {}, name), el('b', {}, ar(r.tally[k]))))));
+  }
+  if (r.problems.length) panel.append(el('div', {class:'note'}, el('b', {}, 'أسطر لم تُقرأ ولم تُحسب'), el('ul', {class:'plain'}, r.problems.map(p => el('li', {}, `السطر ${ar(p.line)}: ${p.msg}`)))));
+  if (r.notes.length) panel.append(el('div', {class:'note'}, el('ul', {class:'plain'}, r.notes.map(n => el('li', {}, n)))));
+  if (r.unjudged.length) panel.append(el('div', {class:'note'}, el('b', {}, 'كلمات لم يُحكم عليها'), el('ul', {class:'plain'}, r.unjudged.map(w => el('li', {}, `${ar(w.n)}. ${w.text}: ${w.reason}`)))));
+
+  const bad = r.words.filter(w => w.flags.length);
+  if (bad.length) box.append(el('section', {class:'panel', 'aria-label':'الملاحظات'}, el('h2', {}, 'الملاحظات'),
+    bad.map(w => el('article', {class:'card'}, el('div', {class:'w'}, `${ar(w.n)}. ${w.text}`),
+      w.flags.map(f => el('div', {}, el('span', {class:'tag'}, TajweedAudit.KINDS[f.kind]),
+        el('dl', {class:'eg'}, el('dt', {}, 'المطلوب'), el('dd', {}, f.expected), el('dt', {}, 'المكتوب'), el('dd', {}, f.given)),
+        el('p', {}, f.why)))))));
+
+  // Every rule derived from the text, so the user can check the tool itself.
+  box.append(el('section', {class:'panel'}, el('details', hasClaims ? {} : {open:''}, el('summary', {'aria-label':'كل الأحكام المستخرجة من النص'}, 'كل الأحكام المستخرجة من النص'),
+    el('ul', {class:'plain'}, r.words.filter(w => w.expected.length).map(w => el('li', {}, el('b', {}, `${ar(w.n)}. ${w.text}`),
+      el('ul', {class:'plain'}, w.expected.map(e => el('li', {}, `${TajweedAudit.expText(e)}${e.must ? '' : ' (اختياري)'}. ${e.why}`)),
+        w.notes.map(n => el('li', {class:'small'}, n)))))))));
+}
+
+function run(scroll) {
+  current = TajweedAudit.audit($('text').value, $('rules').value, {strict: $('strict').checked});
+  renderChips(); renderResult();
+  if (scroll) { $('score').focus({preventScroll:true}); $('score').scrollIntoView({block:'start'}); }
+}
+/* Any edit makes the old result stale, so it is removed. */
+function stale() { current = null; renderResult(); renderChips(); }
+
+/* ---------- word dialog ---------- */
+function openWord(n) { editing = n; fillDialog(); if (!$('dlg').open) $('dlg').showModal(); }
+function fillDialog() {
+  const a = TajweedAudit.audit($('text').value, $('rules').value), w = a.words[editing - 1];
+  if (!w) return $('dlg').close();
+  $('dlgWord').textContent = `${w.text} (${ar(w.n)})`;
+  $('dlgClaims').replaceChildren(...(w.claims.length ? w.claims.map(c => el('div', {class:'claim'}, el('span', {}, TajweedAudit.claimText(c)),
+    el('button', {class:'btn', type:'button', 'aria-label':`احذف ${TajweedAudit.claimText(c)}`, onclick:() => removeClaim(w, c)}, 'حذف')))
+    : [el('p', {class:'small'}, w.judged ? 'لا توجد أحكام مكتوبة لهذه الكلمة.' : `لن يُحكم على هذه الكلمة: ${w.reason}`)]));
+}
+/* Rewrites only the line the claim came from; other rules on that line are kept. */
+function removeClaim(w, claim) {
+  dropUndo();
+  setRules(withoutClaim(w, claim));
+  $('dlgWord').focus();                                        // the pressed button is gone
+}
+function withoutClaim(w, claim) {
+  const lines = $('rules').value.split(/\r?\n/);
+  const rest = w.claims.filter(c => c.line === claim.line && c !== claim);
+  if (rest.length) lines[claim.line - 1] = claimLine(w, rest); else lines.splice(claim.line - 1, 1);
+  return lines.join('\n');
+}
+const claimLine = (w, claims) => `${ar(w.n)} ${TajweedAudit.stripMarks(w.text)} | ` + claims.map(c => c.label + (c.counts.length && !/[\d٠-٩]/.test(c.label) ? ' ' + ar(c.counts.join('-')) : '')).join(' + ');
+function setRules(v) { $('rules').value = v; const had = !!current; stale(); if (had) run(false); if ($('dlg').open) fillDialog(); }
+function addClaim() {
+  const type = $('dlgRule').value, r = TajweedAudit.RULES[type];
+  const w = TajweedAudit.audit($('text').value, $('rules').value).words[editing - 1];
+  if (!w) return;
+  dropUndo();
+  const same = w.claims.find(c => c.type === type);            // same rule again: replace it
+  const base = same ? withoutClaim(w, same) : $('rules').value;
+  const count = r.allowed ? ' ' + ar($('dlgCount').value) : '';
+  setRules((base.trimEnd() + `\n${ar(w.n)} ${TajweedAudit.stripMarks(w.text)} | ${r.name}${count}`).trim());
+}
+
+/* ---------- wiring ---------- */
+const names = Object.entries(TajweedAudit.RULES);
+$('ruleNames').textContent = names.map(([, r]) => r.name).join('، ');
+names.forEach(([id, r]) => $('dlgRule').append(el('option', {value:id}, r.name)));
+[1,2,3,4,5,6].forEach(n => $('dlgCount').append(el('option', {value:n}, ar(n))));
+const syncCount = () => { const r = TajweedAudit.RULES[$('dlgRule').value]; $('dlgCountBox').hidden = !r.allowed; if (r.allowed) $('dlgCount').value = r.allowed[0]; };
+$('dlgRule').addEventListener('change', syncCount); syncCount();
+$('dlgAdd').addEventListener('click', addClaim);
+$('dlgClose').addEventListener('click', () => $('dlg').close());
+SAMPLES.forEach((s, i) => $('sample').append(el('option', {value:i}, s.name)));
+$('sample').append(el('option', {value:'own'}, 'نص من عندي'));
+const loadSample = () => { const s = SAMPLES[$('sample').value]; $('text').value = s ? s.text : ''; $('rules').value = s ? ar(s.rules) : ''; stale(); };
+
+/* One-step undo for actions that replace what the user typed. */
+let saved = null, lastSample = '0';
+const pristine = () => { const x = SAMPLES[lastSample]; return x ? $('text').value === x.text && $('rules').value === ar(x.rules) : !$('text').value.trim() && !$('rules').value.trim(); };
+const keep = () => { if (pristine()) return dropUndo(); saved = {text:$('text').value, rules:$('rules').value, sample:lastSample}; $('undoBar').hidden = false; };
+const dropUndo = () => { saved = null; $('undoBar').hidden = true; };
+$('undo').addEventListener('click', () => { $('text').value = saved.text; $('sample').value = lastSample = saved.sample; setRules(saved.rules); dropUndo(); $('rules').focus({preventScroll:true}); });
+
+/* Typing: drop the old result at once, redraw the word chips after a short pause. */
+let timer = 0;
+const typed = () => { current = null; renderResult(); dropUndo(); clearTimeout(timer); timer = setTimeout(renderChips, 200); };
+$('sample').addEventListener('change', () => { keep(); lastSample = $('sample').value; loadSample(); });
+$('text').addEventListener('input', () => { $('sample').value = lastSample = 'own'; typed(); });
+$('rules').addEventListener('input', typed);
+$('dlg').addEventListener('close', () => { const c = document.querySelector(`.chip[data-n="${editing}"]`); if (c) c.focus(); });
+$('strict').addEventListener('change', () => current ? run(false) : null);
+$('run').addEventListener('click', () => { clearTimeout(timer); dropUndo(); run(true); });
+$('fill').addEventListener('click', () => { keep(); setRules(TajweedAudit.modelList($('text').value, $('strict').checked)); });
+$('clear').addEventListener('click', () => { keep(); setRules(''); });
+loadSample();
+</script>
+</body>
+</html>
