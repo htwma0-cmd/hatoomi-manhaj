@@ -13477,7 +13477,7 @@ window.HatAyahPress = { duration: 480, isSuppressed: function(){ return Date.now
 /* ---------- (ب) التسميع كلمة بكلمة مع صوت القارئ ---------- */
 function twDefaults(){
 return { wIdx: 0, wSt: [], wErr: [], wHear: '', wInterim: '', wPlaying: false, wErrAt: -1, wDone: false,
-wTimer: null, wAudio: null, wWait: null, wSeg: null, wFinal: '', wPage: null, wPos: null, _errStopped: false, wHeardIdx: {} };
+wTimer: null, wAudio: null, wWait: null, wSeg: null, wFinal: '', wPage: null, wPos: null, _errStopped: false, wHeardIdx: {}, wTries: [] };
 }
 function twS(){
 var T = tshS(); var D = twDefaults();
@@ -18837,7 +18837,8 @@ continue;
 }
 var isFinalTok = (k < nFin) || (ti.length === 0);
 if(!isFinalTok) break;
-T.wHeardIdx[idx] = all[k];
+/* wTries: كل كلمة سُمعت وأوقفت التسميع، تبقى للتقرير حتى بعد إعادة المحاولة أو التجاوز */
+delete T.wHeardIdx[idx]; T.wTries.push({ i: idx, t: all[k] });
 err = { idx: idx, tok: all[k], ref: ref };
 break;
 }
@@ -18869,7 +18870,7 @@ T.wErrAt = -1; T.wDone = false; T.wSeg = null;
 if(resetIdx !== false) T.wIdx = 0;
 T.wPage = state.page;
 T.wStartAyah = T.startAyah || null;
-T.wHeardIdx = {};
+T.wHeardIdx = {}; T.wTries = [];
 T._sessIdx0 = null; T._r10Scrolled = -1; T._micPause = false; T._errStopped = false;
 return T;
 };
@@ -19362,6 +19363,15 @@ var groups = {}, order = [];
 active.forEach(function(r, i){
 if(!groups[r.ayah]){ groups[r.ayah] = { ayah: r.ayah, nInSurah: r.nInSurah, tokens: [], wiIdx: {} }; order.push(r.ayah); }
 groups[r.ayah].wiIdx[r.wi] = i;
+(T.wTries || []).forEach(function(w){
+if(w.i !== i) return;
+/* إعادة آخر كلمة من الآية السابقة تُحسب على آيتها */
+var p = active[i - 1];
+var back = p && p.ayah !== r.ayah && v4TshEq(r10TwNorm(w.t), p.norm);
+var g = groups[back ? p.ayah : r.ayah], s = String(w.t).trim();
+g.tokens.push(s);
+if(T.wHeardIdx && T.wHeardIdx[i] != null) (g.fixed = g.fixed || []).push({ t: s, raw: r.raw });
+});
 var h = (T.wHeardIdx && T.wHeardIdx[i] != null) ? String(T.wHeardIdx[i]).trim() : '';
 if(h) groups[r.ayah].tokens.push(h);
 });
@@ -19372,7 +19382,7 @@ if(!a || !a.text) return;
 var res = null;
 try{ res = m.verify(a.text, g.tokens); }catch(e){ res = null; }
 if(!res) return;
-items.push({ nInSurah: g.nInSurah, res: res, wiIdx: g.wiIdx });
+items.push({ nInSurah: g.nInSurah, res: res, wiIdx: g.wiIdx, fixed: g.fixed || [] });
 });
 if(!items.length) return null;
 var out = { accuracy: 0, counts: { words: 0, correct: 0, wrong: 0, missing: 0, extra: 0, repeated: 0, rulesOk: 0, rulesViolated: 0, rulesNotJudged: 0 }, missing: [], extra: [], repeatedWords: [], wrong: [], ruleGroups: [], notice: null, states: states };
@@ -19401,6 +19411,8 @@ out.counts.rulesOk += c.rulesOk || 0; out.counts.rulesViolated += c.rulesViolate
 (r.missingWords || []).forEach(function(w){ out.missing.push({ text: w.text, reason: w.reason || '', ayah: it.nInSurah }); });
 (r.extraWords || []).forEach(function(w){
 var item = { text: w.text, reason: w.reason || '', repeated: !!w.repeated, ayah: it.nInSurah };
+var fx = w.repeated ? null : it.fixed.filter(function(f){ return f.t === w.text; })[0];
+if(fx) item.reason = 'سُمعت مكان «' + fx.raw + '»، ثم قُرئت الكلمة صحيحة.';
 if(w.repeated) out.repeatedWords.push(item); else out.extra.push(item);
 });
 (r.words || []).forEach(function(w){
