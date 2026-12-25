@@ -74,6 +74,7 @@
   --danger-soft:color-mix(in srgb,var(--danger) 10%,var(--panel-solid));
   --field:var(--panel-solid);                  /* ground of an input */
   --focus:var(--accent); --focus-w:2px;        /* focus ring */
+  --primary:var(--accent); --on-primary:var(--on-accent); /* the main button. B paints it in ink */
   --head-weight:700;
 }
 
@@ -135,7 +136,7 @@ html.light,:root:where([data-theme="light"]){
     --r-xs:0px; --r-sm:0px; --r-md:0px; --r-lg:0px; --r-xl:0px; --r-pill:0px; --radius:0px;
     --font-ui:"Hatoomi Naskh","Amiri","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;
     --font-head:var(--font-ui);
-    --focus-w:3px;
+    --focus-w:3px; --primary:var(--text); --on-primary:var(--bg);
     --desk-rule:6px; --desk-hero:112px; --desk-title:34px; --desk-nav:21px; --desk-num:74px;
     color-scheme:light;
   }
