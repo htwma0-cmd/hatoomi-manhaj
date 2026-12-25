@@ -16230,7 +16230,7 @@ function tvLoad(tv){
 tv.loading = true; tv.err = '';
 var pageP;
 if(tv.page >= 1 && tv.page <= 604) pageP = Promise.resolve(tv.page);
-else pageP = DATA.get(DATA.u.ayahpage(tv.s, tv.a), 12000).then(function(r){ return r.json(); }).then(function(j){
+else pageP = DATA.get(DATA.u.ayahPage(tv.s, tv.a), 12000).then(function(r){ return r.json(); }).then(function(j){
 var pg = j && (j.page || (j.data && j.data.page));
 if(!pg) throw new Error('no-page');
 return pg;
