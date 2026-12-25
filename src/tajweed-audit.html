@@ -131,6 +131,7 @@ dialog .big{font-family:var(--font-quran);font-size:30px;line-height:2;text-alig
       <li>المد الذي كُتب أقل من مقداره: المتصل والمنفصل ٤ أو ٥، واللازم ٦، والطبيعي ٢، والعارض واللين ٢ أو ٤ أو ٦.</li>
       <li>الغنة المنسية في النون والميم المشددتين والإخفاء والإقلاب والإدغام بغنة وأحكام الميم الساكنة.</li>
       <li>الإدغام الخطأ: نوع غير صحيح، أو مكان الإظهار، أو داخل كلمة واحدة مثل الدنيا وقنوان.</li>
+      <li>الكلمة المكتوبة في القائمة بهمزة مختلفة، مثل «مومن» بدل «مؤمن» أو «شيا» بدل «شيئا»: لا يُقبل السطر، ويظهر السبب.</li>
     </ul>
     <h3>لا تكشف</h3>
     <ul class="plain">
@@ -216,10 +217,11 @@ const TajweedAudit = (() => {
   const toArabicDigits = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const toLatinDigits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0);
   const stripMarks = s => [...s].filter(c => !MARK.test(c) && c !== TATWEEL && !SMALL_LETTER[c]).join('');
-  /* Comparison key: letters only, hamza seats unified. */
+  /* A word without its marks. A hamza written as a mark is a letter, so it stays: شَيْـًٔا gives شيئا, never شيا. */
+  const SEAT = {'ا':'أ','و':'ؤ','ي':'ئ','ى':'ئ','ـ':'ئ'};
+  const wordName = s => stripMarks(s.replace(/([اويىـ])([^\u0621-\u064A\u0671]*?)([\u0654\u0655])/g, (_, c, marks, hamza) => (c === 'ا' && hamza === HAMZA_DOWN ? 'إ' : SEAT[c]) + marks));
+  /* Rough key: hamza seats unified. For fixed words and hints only, never to accept a word (see sameWord). */
   const key = s => stripMarks(s).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A]/g,'');
-  /* Looser key: also drops alif and hamza, so imlaei and Uthmani spellings meet. */
-  const looseKey = s => key(s).replace(/[اء]/g,'');
 
   /* ---------- 1. Tokenizer ---------- */
   function tokenize(text) {
@@ -251,7 +253,8 @@ const TajweedAudit = (() => {
   function toUnits(word) {
     const units = [];
     for (const ch of word) {
-      if (/[\u06D6-\u06DB\u06DC\u06E3]/.test(ch)) continue;                    // pause signs, small seen
+      if (/[\u06DC\u06E3]/.test(ch)) { const p = units[units.length - 1]; if (p && p.c === 'ص') p.seen = true; continue; } // small seen
+      if (/[\u06D6-\u06DB]/.test(ch)) continue;                                // pause signs
       if (SMALL_LETTER[ch]) { units.push({c: ch, m: new Set()}); continue; }
       if (ch === '\u06E8') { units.push({c: 'ن', m: new Set([SUKUN])}); continue; } // small high noon
       if (MARK.test(ch)) { if (units.length) units[units.length - 1].m.add(ch === '\u06E4' ? MADDAH : ch); continue; }
@@ -274,6 +277,10 @@ const TajweedAudit = (() => {
     return out;
   }
 
+  const vowelOf = u => u.m.has(FATHA) ? 'a' : u.m.has(DAMMA) ? 'u' : u.m.has(KASRA) ? 'i' : null;
+  const tanOf = u => { for (const m of u.m) if (TAN[m]) return TAN[m]; return null; };
+  const isSuk = u => u.m.has(SUKUN) || u.m.has(SUKUN_U);
+
   // Disconnected opening letters. Value: nasal rules heard inside the letter names (optional ones).
   const OPENERS = {'الم':['idgham_shafawi'],'المص':['idgham_shafawi'],'الر':[],'المر':['idgham_shafawi'],'كهيعص':['ikhfa'],'طه':[],'طسم':['idgham_ghunna'],'طس':['ikhfa'],'يس':[],'ص':[],'حم':[],'عسق':['ikhfa'],'ق':[],'ن':[]};
 
@@ -291,9 +298,6 @@ const TajweedAudit = (() => {
     if (!/^[\u0621-\u064A\u0671\u06E5-\u06E7]+$/.test(letters)) { w.judged = false; w.reason = 'فيها رموز ليست حروفًا عربية.'; }
     else if (!vocalised) { w.judged = false; w.reason = 'بلا تشكيل.'; }
 
-    const vowelOf = u => u.m.has(FATHA) ? 'a' : u.m.has(DAMMA) ? 'u' : u.m.has(KASRA) ? 'i' : null;
-    const tanOf = u => { for (const m of u.m) if (TAN[m]) return TAN[m]; return null; };
-    const isSuk = u => u.m.has(SUKUN) || u.m.has(SUKUN_U);
     const isBare = u => !vowelOf(u) && !tanOf(u) && !isSuk(u) && !u.m.has(SHADDA) && !u.m.has(DAGGER);
 
     for (let i = 0; i < units.length; i++) {
@@ -385,15 +389,17 @@ const TajweedAudit = (() => {
       const next = w.stop ? null : words[i + 1];
       const add = (type, why, extra) => {
         const entry = Object.assign({type, why, must: !!RULES[type].must, allowed: RULES[type].allowed || null}, extra);
-        const old = w.expected.find(e => e.type === type);     // one entry per rule per word
+        const old = !entry.own && w.expected.find(e => e.type === type); // one entry per rule per word
         if (!old) w.expected.push(entry);
         else if (entry.must && !old.must) Object.assign(old, entry); // a required case outranks an optional one
 
       };
       if (w.opener) {
         const long = [...w.opener].filter(c => 'نقصعسلكم'.includes(c));
-        // The ain may also be read with 4 counts; its neighbours in the same word still need 6.
-        if (long.length) add('madd_lazim', `حرف من فواتح السور يُمد ست حركات (${long.join('، ')}).` + (long.includes('ع') ? ' ويجوز في العين ٤ أيضًا.' : ''));
+        const six = long.filter(c => c !== 'ع');
+        if (six.length) add('madd_lazim', `حرف من فواتح السور يُمد ست حركات (${six.join('، ')}).`);
+        // The ain may be read with 4 to 6, so it has its own entry. Not required, because one line usually covers the word.
+        if (long.includes('ع')) add('madd_lazim', 'العين من فواتح السور، وتُمد ست حركات، ويجوز فيها ٤ أيضًا.', {own:true, must:false, allowed:[4,5,6]});
         if (/[حيطهر]/.test(w.opener)) add('madd_natural', 'من حروف فواتح السور التي تُمد حركتين.');
         OPENERS[w.opener].forEach(t => add(t, 'يقع في أسماء حروف الفاتحة عند وصلها.', {must:false}));
         return;
@@ -463,7 +469,10 @@ const TajweedAudit = (() => {
           const article = x.c === 'ل' && inWord && n.sh && !x.suk;
           const sakt = cs === 'بل' && key(next ? next.text : '') === 'ران'; // Hafs pauses here, no idgham
           if (article && f !== 'ل') add('idgham_shamsi', `لام التعريف بعدها حرف شمسي (${f}).`);
-          else if (!article && !sakt && (x.c === f || near)) add('idgham_other', `${x.c} ساكنة ${where}.`);
+          else if (!article && !sakt && (x.c === f || near)) {
+            add('idgham_other', `${x.c} ساكنة ${where}.`);
+            if (x.c + f === 'بم') add('ghunna', 'الباء أُدغمت في الميم فصارت ميمًا مشددة تُغن بمقدار حركتين.'); // ٱركب مّعنا
+          }
         }
       });
       // Real recitation order is not needed; keep required rules first for display.
@@ -480,7 +489,102 @@ const TajweedAudit = (() => {
     return derive(words, ctx);
   }
 
-  /* ---------- 5. Rule list parser ---------- */
+  /* ---------- 5. Is this the same word? ----------
+     Same letter rules as spellings() in tashmi-verify.js: change both together.
+     A word is a list of units {c: letter, ok: letters accepted for it, opt: may be absent}. This absorbs
+     differences of spelling (الصلوٰة / الصلاة). A hamza may sit on any seat, but a hamza written as a plain
+     waw or ya (مومن for مؤمن), or left out (شيا for شيئا), is another word. So is أمن for آمن. */
+  const LETTER_NAMES = {'ا':'الف','ل':'لام','م':'ميم','ص':'صاد','ر':'را','ك':'كاف','ه':'ها','ي':'يا','ع':'عين','ط':'طا','س':'سين','ح':'حا','ق':'قاف','ن':'نون'};
+  // Words whose usual spelling has no alif where the mushaf has a small one.
+  const NO_ALIF = /^[وفبكلا]*(هذ|هذه|هذا|هذان|هذين|هانتم|هولا|هولاء|هكذا|ذلك|ذلكم|ذلكما|ذلكن|كذلك|لكن|لكنا|لكنه|لكنهم|لكني|لكنكم|اله|الها|الهكم|الهنا|الهه|الهك|الهين|الله|لله|اللهم|رحمن|لرحمن|اءله|هذن|اوليك|اوليكم|طه|يس)$/;
+  // Words written so differently from ordinary spelling that no general rule covers them.
+  const OTHER_SPELLING = {'يبنوم':'ياابنأم', 'ليكه':'الأيكة', 'لتخذت':'لاتخذت'};
+  const ACCEPTED = {'ا':'أإٱى', 'ي':'ى', 'ى':'اي', 'ة':'هت', 'ت':'ة'};
+  for (const h of HAMZA) ACCEPTED[h] = HAMZA + 'ا';
+
+  function spellings(w) {
+    // alt adds to the letters usually accepted, only replaces them.
+    const unit = (c, {alt = '', only, opt = false} = {}) => ({c, ok: c + (only ?? ACCEPTED[c] ?? '') + alt, opt});
+    if (w.opener) {
+      const named = [];
+      for (const c of w.opener) { for (const x of LETTER_NAMES[c]) named.push(unit(x)); if ('رهيطح'.includes(c)) named.push(unit('ء', {opt: true})); }
+      return [[...w.opener].map(c => unit(c)), named];
+    }
+    const U = toUnits(w.text), out = [], bare = key(w.text).replace(/ة/g, 'ه'), noAlif = NO_ALIF.test(bare);
+    const isSilent = u => u.m.has(SILENT) || u.m.has(SILENT_WASL);
+    const onAlif = i => !!U[i - 1] && vowelOf(U[i - 1]) === 'a';             // a hamza after a fatha sits on an alif
+    U.forEach((u, i) => {
+      const c = u.c, prev = U[i - 1], nx = U[i + 1], dag = u.m.has(DAGGER), silent = isSilent(u);
+      const unmarked = !vowelOf(u) && !tanOf(u) && !u.m.has(SHADDA) && !isSuk(u);
+      const afterHamza = !!prev && HAMZA.includes(prev.c);
+      // A final ى and ا sound the same (عصا / عصى), but not in إلى and إلا.
+      const ending = !nx && /^[وف]?ال[اي]$/.test(bare);
+      if (c === '\u06E7') out.push(unit('ي'));                               // إبراهـۧم
+      else if (SMALL_LETTER[c]) {
+        // The long vowel of the pronoun (لهۥ) is not spelled. Inside a word it is (يلوۥن / يلوون).
+        const waw = c === '\u06E5';
+        out.push(unit(waw ? 'و' : 'ي', {alt: waw ? 'ؤ' : 'ئ', opt: !nx || bare.includes('داود')}));
+      }
+      else if (c === 'ٱ') {
+        out.push(unit('ا', {opt: !!nx && nx.c === 'ب' && /^[وف]?ابن/.test(bare)})); // عيسى بن مريم
+        if (nx && nx.c === 'ل' && nx.m.has(SHADDA)) out.push(unit('ل', {opt: true})); // ٱلَّيل / الليل
+      }
+      else if (c === 'ا' && u.m.has(TASHIL)) out.push(unit('أ'));            // ءا۬عجمي
+      else if (c === 'ا' || c === 'آ') {
+        // The alif of tanween is always spelled (خيرًا), except after some hamzas (ملجأ).
+        // After a hamza, أ alone is not a long alif: أمن is not آمن.
+        const tan = tanOf(u) || (prev && tanOf(prev));
+        out.push(unit('ا', tan ? {alt: 'ن', opt: silent || (afterHamza && onAlif(i - 1))}
+          : {only: afterHamza ? 'ٱى' : ending ? 'أإٱ' : undefined, opt: silent && !/^[وف]?انا$/.test(bare)}));
+      }
+      else if (ending && c === 'ى' && unmarked) out.push(unit('ى', {only: 'ي'}));
+      else if ('ويى'.includes(c) && dag && unmarked) out.push(unit('ا', {alt: c === 'و' ? 'و' : 'ي'})); // الصلوٰة، موسىٰ
+      else if (c === 'ى') out.push(unit(unmarked && prev && (vowelOf(prev) === 'a' || tanOf(prev)) ? 'ى' : 'ي', {opt: silent})); // على or فى
+      else {
+        // Hamza + long alif may be written with a plain alif (امنوا), so there the hamza may be absent.
+        const long = HAMZA.includes(c) && !tanOf(u) && (dag || (!!nx && 'اآ'.includes(nx.c) && !isSilent(nx) && !nx.m.has(TASHIL)));
+        const seated = HAMZA.includes(c) && tanOf(u) === 'an' && !!nx && !onAlif(i);  // شيئا: شيا has lost the hamza
+        out.push(unit(c, {opt: silent || long, alt: u.seen ? 'س' : '', only: seated ? HAMZA : undefined}));
+        if (dag) out.push(unit('ا', {opt: noAlif, only: HAMZA.includes(c) ? 'ٱى' : undefined}));
+        if (tanOf(u) === 'an' && !nx) out.push(unit('ا', {opt: true, alt: 'ن'}));
+      }
+    });
+    // Letters that ordinary spelling adds: واسأل for وسـٔل, جاءوا for جآءو, يحيي for يحى.
+    const head = U[0], second = U[1], tail = U[U.length - 1];
+    if (second && 'وف'.includes(head.c) && second.c === 'س' && isSuk(second) && U[2] && U[2].c === 'ء') out.splice(1, 0, unit('ا', {opt: true}));
+    if (tail.c === 'و' && !vowelOf(tail) && !tail.m.has(SHADDA)) out.push(unit('ا', {opt: true}));
+    if (/حي$/.test(bare) && vowelOf(tail) === 'i') out.push(unit('ي', {opt: true}));
+    return OTHER_SPELLING[bare] ? [out, [...OTHER_SPELLING[bare]].map(c => unit(c))] : [out];
+  }
+
+  /* آ becomes hamza + alif. A word typed in Uthmani script goes through the same conversion as the text. */
+  function typedLetters(s) {
+    if (/[ٱ\u0654\u0655\u0670\u06DF-\u06E8]/.test(s)) return spellings({text: s})[0].map(u => u.c).join('');
+    return stripMarks(s).replace(/آ/g, 'أا').replace(/[^\u0621-\u064A]/g, '');
+  }
+
+  /* True when the typed letters can be read along the units with nothing wrong, missing or extra. */
+  function fits(units, typed) {
+    let at = new Set([0]);                                    // positions in typed reached so far
+    for (const u of units) {
+      const go = new Set(u.opt ? at : []);
+      for (const j of at) if (j < typed.length && u.ok.includes(typed[j])) go.add(j + 1);
+      at = go;
+    }
+    return at.has(typed.length);
+  }
+
+  /* The very letters of the text, as the tool itself writes them (أعطينك). A plain alif may stand for أ إ آ ٱ. */
+  function sameLetters(w, s) {
+    const a = [...wordName(w.text)], b = [...wordName(s)];
+    return a.length === b.length && a.every((c, i) => c === b[i] || (b[i] === 'ا' && 'أإآٱ'.includes(c)));
+  }
+  const sameSpelling = (w, s) => { const typed = typedLetters(s); return spellings(w).some(u => fits(u, typed)); };
+  const sameWord = (w, s) => sameLetters(w, s) || sameSpelling(w, s);
+  const HAMZA_HINT = 'الفرق في الهمزة: لا تُكتب واوًا أو ياءً ولا تُحذف.';
+  const onlyHamza = (w, s) => { const bare = x => key(x).replace(/[اءوي]/g, ''); return /[ءأإؤئآ\u0654\u0655]/.test(w.text + s) && bare(w.text) === bare(s); };
+
+  /* ---------- 6. Rule list parser ---------- */
   function parseRule(label) {
     const latin = toLatinDigits(label).trim();
     const counts = (latin.match(/\d+/g) || []).map(Number);
@@ -521,15 +625,17 @@ const TajweedAudit = (() => {
       if (m) {
         word = words[+m[1] - 1];
         if (!word) return bad(`لا توجد كلمة رقمها ${toArabicDigits(m[1])}.`);
-        if (key(m[2]) && looseKey(m[2]) !== looseKey(word.text)) return bad(`الكلمة رقم ${toArabicDigits(m[1])} في النص هي «${word.text}» وليست «${m[2]}».`);
+        if (key(m[2]) && !sameWord(word, m[2])) return bad(`الكلمة رقم ${toArabicDigits(m[1])} في النص هي «${word.text}» وليست «${m[2]}».` + (onlyHamza(word, m[2]) ? ' ' + HAMZA_HINT : ''));
       } else {
         if (!key(parts[0])) return bad(`«${parts[0]}» ليست كلمة عربية.`);
         let hits = words.filter(w => w.text === parts[0]);
-        if (!hits.length) hits = words.filter(w => key(w.text) === key(parts[0]));
-        // Uthmani spelling drops many alifs. Very short keys are too ambiguous for this fallback.
-        const loose = !hits.length && looseKey(parts[0]).length >= 3;
-        if (loose) hits = words.filter(w => looseKey(w.text) === looseKey(parts[0]));
-        if (!hits.length) return bad(`الكلمة «${parts[0]}» ليست في النص.`);
+        if (!hits.length) hits = words.filter(w => sameLetters(w, parts[0]));
+        const loose = !hits.length;                            // the text spells it differently
+        if (loose) hits = words.filter(w => sameSpelling(w, parts[0]));
+        if (!hits.length) {
+          const near = words.find(w => onlyHamza(w, parts[0]));
+          return bad(`الكلمة «${parts[0]}» ليست في النص.` + (near ? ` الأقرب لها «${near.text}». ${HAMZA_HINT}` : ''));
+        }
         // Repeated word: identical lines go to successive occurrences.
         word = hits.find(w => !claims.some(c => c.n === w.n && rules.some(r => r.type === c.type))) || hits[hits.length - 1];
         if (hits.length > 1) notes.push(`السطر ${toArabicDigits(i + 1)}: «${parts[0]}» مكررة، فطُبّق على الكلمة رقم ${toArabicDigits(word.n)}. اكتب الرقم للتحديد.`);
@@ -540,7 +646,7 @@ const TajweedAudit = (() => {
     return {claims, problems, notes};
   }
 
-  /* ---------- 6. Comparison ---------- */
+  /* ---------- 7. Comparison ---------- */
   const KINDS = {short_madd:'مد ناقص', missing_ghunna:'غنة ناقصة', wrong_idgham:'إدغام خطأ', other:'حكم أو مقدار غير صحيح'};
   const countText = a => toArabicDigits(a.join(' أو '));
   const expText = e => RULES[e.type].name + (!e.allowed ? '' : e.allowed.join() === '2' ? ' (حركتان)' : ` (${countText(e.allowed)} حركات)`);
@@ -552,7 +658,14 @@ const TajweedAudit = (() => {
     const atStop = w.stop && w.p.length && (w.p[w.p.length - 1].tan || 'نم'.includes(w.p[w.p.length - 1].c)) ? ' والوقف على الكلمة يلغي حكم آخرها مع ما بعدها.' : '';
     const exp = w.expected.map(e => Object.assign({}, e)), left = [];
     const flag = (kind, e, c, why) => flags.push({kind, expected: e ? expText(e) : 'لا يوجد هذا الحكم هنا', given: c ? claimText(c) : 'لم يُذكر', why});
-    const take = types => { for (const t of types) { const i = exp.findIndex(e => e.type === t && !e.used); if (i >= 0) { exp[i].used = true; return exp[i]; } } return null; };
+    const take = (types, counts) => {
+      for (const t of types) {
+        const open = exp.filter(e => e.type === t && !e.used);
+        const e = open.find(x => !x.allowed || counts.every(k => x.allowed.includes(k))) || open[0];
+        if (e) { e.used = true; return e; }
+      }
+      return null;
+    };
 
     const checkCount = (e, c) => {
       if (e.allowed) {
@@ -568,7 +681,7 @@ const TajweedAudit = (() => {
     claims.filter(c => { const k = c.type + c.counts; if (seen.has(k)) return false; seen.add(k); return true; })
       .sort((a, b) => !!GENERIC[a.type] - !!GENERIC[b.type])
       .forEach(c => {
-        const e = take(GENERIC[c.type] ? GENERIC[c.type].of : [c.type]);
+        const e = take(GENERIC[c.type] ? GENERIC[c.type].of : [c.type], c.counts);
         if (!e) return left.push(c);
         if (GENERIC[c.type]) notes.push(`الاسم الدقيق: ${RULES[e.type].name}.`);
         checkCount(e, c);
@@ -647,9 +760,9 @@ const TajweedAudit = (() => {
   /* One line per word, listing its required rules. */
   function modelList(text, strict) {
     return toArabicDigits(audit(text, '', {strict}).words.filter(w => w.judged && w.expected.some(e => e.must))
-      .map(w => `${w.n} ${stripMarks(w.text)} | ` + w.expected.filter(e => e.must).map(e => RULES[e.type].name + (e.allowed ? ' ' + e.allowed[0] : '')).join(' + ')).join('\n'));
+      .map(w => `${w.n} ${wordName(w.text)} | ` + w.expected.filter(e => e.must).map(e => RULES[e.type].name + (e.allowed ? ' ' + e.allowed[0] : '')).join(' + ')).join('\n'));
   }
-  return {RULES, KINDS, analyze, audit, parseClaims, modelList, stripMarks, claimText, expText, toArabicDigits};
+  return {RULES, KINDS, analyze, audit, parseClaims, sameWord, sameSpelling, modelList, wordName, claimText, expText, toArabicDigits};
 })();
 
 /* =====================================================================
@@ -754,7 +867,7 @@ function withoutClaim(w, claim) {
   if (rest.length) lines[claim.line - 1] = claimLine(w, rest); else lines.splice(claim.line - 1, 1);
   return lines.join('\n');
 }
-const claimLine = (w, claims) => `${ar(w.n)} ${TajweedAudit.stripMarks(w.text)} | ` + claims.map(c => c.label + (c.counts.length && !/[\d٠-٩]/.test(c.label) ? ' ' + ar(c.counts.join('-')) : '')).join(' + ');
+const claimLine = (w, claims) => `${ar(w.n)} ${TajweedAudit.wordName(w.text)} | ` + claims.map(c => c.label + (c.counts.length && !/[\d٠-٩]/.test(c.label) ? ' ' + ar(c.counts.join('-')) : '')).join(' + ');
 function setRules(v) { $('rules').value = v; const had = !!current; stale(); if (had) run(false); if ($('dlg').open) fillDialog(); }
 function addClaim() {
   const type = $('dlgRule').value, r = TajweedAudit.RULES[type];
@@ -764,7 +877,7 @@ function addClaim() {
   const same = w.claims.find(c => c.type === type);            // same rule again: replace it
   const base = same ? withoutClaim(w, same) : $('rules').value;
   const count = r.allowed ? ' ' + ar($('dlgCount').value) : '';
-  setRules((base.trimEnd() + `\n${ar(w.n)} ${TajweedAudit.stripMarks(w.text)} | ${r.name}${count}`).trim());
+  setRules((base.trimEnd() + `\n${ar(w.n)} ${TajweedAudit.wordName(w.text)} | ${r.name}${count}`).trim());
 }
 
 /* ---------- wiring ---------- */
