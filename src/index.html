@@ -2723,7 +2723,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
    store: المصدر الوحيد لكل مفاتيح localStorage (بادئة واحدة hatoomi.) + ترحيل من المفاتيح القديمة.
    DATA : المصدر الوحيد لكل مسارات /api وروابط بيانات المصحف/المنهج/الألمانية/البحث العلمي.
    ============================================================ */
-const APP_VERSION = 'v0.9-30';
+const APP_VERSION = 'v0.9-32';
 const store = {
 PREFIX: 'hatoomi.',
 MIGRATIONS: { 'hat_mk3d': 'mk3d' },
@@ -3074,7 +3074,7 @@ h += '<div class="list-item"><input aria-label="تمّت المهمة" type="che
 });
 h += '<div class="rec-row"><input aria-label="مهمة جديدة" type="text" id="newtask" placeholder="مهمة جديدة…" onkeydown="if(event.key===\'Enter\')H.addTask()"><button class="btn primary" onclick="H.addTask()">أضف</button></div>';
 h += '</div>';
-h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ٠.٩-٣٠ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
+h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ٠.٩-٣٢ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
 h += '</div>';
 return h;
 }
@@ -6560,7 +6560,7 @@ h += '<div class="panel">' +
 '<div class="list-item"><div class="grow">الصفحات المحفوظة للأوفلاين<span class="muted" style="display:block">'+toArabicNum(state.offline.length)+' صفحة محفوظة على الجهاز</span></div><button class="btn sm ghost" onclick="H.clearOffline()">حذف</button></div>' +
 '<div class="list-item"><div class="grow">تنزيل صفحات<span class="muted" style="display:block">'+(state.dl.busy && !state.dl.all ? ('جاري التنزيل '+toArabicNum(state.dl.done)+'/'+toArabicNum(state.dl.total)) : ('نزّل ١٠ صفحات من صفحة '+toArabicNum(state.page)))+'</span></div><button class="btn sm" onclick="H.downloadRange(10)">تنزيل</button></div>' +
 '</div>';
-h += '<div class="muted" style="text-align:center;margin-top:22px;font-size:13px">حتومي · نسخة ٠.٩-٣٠ — القرآن والمنهج والألمانية والبحث العلمي<br>الخط: مصحف المدينة (KFGQPC) · التلاوة: ٢٠ قارئًا · التفسير: ٢٩ تفسيرًا/ترجمة (٩ كتب + ٢٠ من Quran.com)</div>';
+h += '<div class="muted" style="text-align:center;margin-top:22px;font-size:13px">حتومي · نسخة ٠.٩-٣٢ — القرآن والمنهج والألمانية والبحث العلمي<br>الخط: مصحف المدينة (KFGQPC) · التلاوة: ٢٠ قارئًا · التفسير: ٢٩ تفسيرًا/ترجمة (٩ كتب + ٢٠ من Quran.com)</div>';
 h += '</div>';
 return h;
 }
@@ -6757,7 +6757,7 @@ h += '</div>';
 }
 h += '</div>';
 });
-h += '<div class="muted" style="text-align:center;margin-top:18px;font-size:13px">حتومي · نسخة ٠.٩-٣٠ — الألمانية (Netzwerk neu A1/A2)</div>';
+h += '<div class="muted" style="text-align:center;margin-top:18px;font-size:13px">حتومي · نسخة ٠.٩-٣٢ — الألمانية (Netzwerk neu A1/A2)</div>';
 return h;
 }
 function deLessonHtml(L){
@@ -10109,7 +10109,7 @@ b2_4: {t:'تجربة امتحان FSP', b:'تدرّب أنس مع زميله ع�
 /* ===== v0.8-19: القصص المصوّرة Die Netzwerk-WG (قراءة بصرية من Netzwerk neu A1/A2 — Kursbuch) ===== */
 let WG_STORIES = null; /* v0.9-19: قصص Die Netzwerk-WG في /api/data وتُدمج على DE عند وصول البيانات */
 /* ===== v0.8-7: أقسام التصميم والعروض والتغذية (حزمة الدرس) + أدوات تفاعلية ===== */
-const SECSTATE = { design: {sub:'lessons', sel:0}, deck: {sub:'lessons', sel:0}, nutrition: {sub:'lessons', sel:0} };
+const SECSTATE = { design: {sub:'lab', sel:0}, deck: {sub:'lessons', sel:0}, nutrition: {sub:'lessons', sel:0} };
 let DESIGN_LESSONS = null, DECK_LESSONS = null, NUTRI_LESSONS = null; /* v0.9-19: دروس التصميم والعروض والتغذية في /api/data */
 function srsCardsSec(deck){
 const out = [];
@@ -10209,9 +10209,19 @@ h += '</div>';
 h += v4LessonObj(lessons[sel] || lessons[0]);
 return h;
 }
+function v932LabHtml(){
+return '<div class="dlab" id="dlab">' +
+'<div class="dlab-bar">' +
+'<button class="dlab-back" onclick="H.secSub(\'design\',\'lessons\')" aria-label="رجوع إلى قسم التصميم">' + icon('back') + '<span>رجوع</span></button>' +
+'<div class="dlab-ttl"><b>مختبر التصميم</b><span>لوح متجه ومحرر صور — يعمل دون اتصال</span></div>' +
+'</div>' +
+'<iframe class="dlab-frame" id="dlabFrame" src="/design-lab.html" title="مختبر التصميم" loading="eager"></iframe>' +
+'</div>';
+}
 function v4RenderDesign(){
-if(!DESIGN_LESSONS) return hDataLoading('التصميم','دروس التصميم','data');
 const S = SECSTATE.design;
+if(S.sub === 'lab') return v932LabHtml();
+if(!DESIGN_LESSONS) return hDataLoading('التصميم','دروس التصميم','data');
 let sub = '';
 if(S.sub === 'colors'){
 sub = '<div class="panel dz-panel">' +
@@ -10240,7 +10250,7 @@ sub = '<div class="panel dz-panel">' +
 } else {
 sub = v4LessonsList('design', DESIGN_LESSONS);
 }
-return v4SecShell('design','التصميم','بيئة التصميم','دروس التصميم على «حزمة الدرس» (شرح، صوت، فيديو، تمارين، أنميشن، مراجع، تطبيقات، قصص) + مختبر ألوان ومقياس خطوط للتطبيق الفوري.', [['lessons','الدروس'],['colors','مختبر الألوان'],['type','مقياس الخطوط']], sub);
+return v4SecShell('design','التصميم','بيئة التصميم','دروس التصميم على «حزمة الدرس» (شرح، صوت، فيديو، تمارين، أنميشن، مراجع، تطبيقات، قصص) + مختبر ألوان ومقياس خطوط للتطبيق الفوري.', [['lab','مختبر التصميم'],['lessons','الدروس'],['colors','مختبر الألوان'],['type','مقياس الخطوط']], sub);
 }
 function v4RenderDeck(){
 if(!DECK_LESSONS) return hDataLoading('العروض','دروس العروض','data');
@@ -11287,7 +11297,7 @@ h += '<div class="list-item"><input aria-label="تمّت المهمة" type="che
 });
 h += '<div class="rec-row"><input aria-label="مهمة جديدة" type="text" id="newtask" placeholder="مهمة جديدة…" onkeydown="if(event.key===\'Enter\')H.addTask()"><button class="btn primary" onclick="H.addTask()">أضف</button></div>';
 h += '</div>';
-h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٠ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
+h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٢ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
 h += '</div>';
 return h;
 };
@@ -11305,7 +11315,7 @@ h += tile(icon('chart'), 'تقدّمي', 'وردك من القرآن والصف�
 SECTIONS.forEach(function(s){ h += tile(v9Icon(s.ico), uiEsc(s.title), uiEsc(s.sub), 'H.go(\'' + s.id + '\')'); });
 h += tile(icon('settings'), 'الإعدادات', 'المظهر · القراءة · الصوت · الإشعارات · الخصوصية · البيانات والقواعد', 'H.go(\'settings\')');
 h += '</div>';
-h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٠</div></div>';
+h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٢</div></div>';
 return h;
 };
 /* ============================================================
@@ -11320,7 +11330,7 @@ const V9SET = [
 ['data', 'database', 'الذاكرة والبيانات', 'ما يحفظه التطبيق · نسخة احتياطية · مسح', function(){ return ''; }],
 ['storage', 'download', 'التخزين والأوفلاين', 'تنزيل البيانات · الصفحات المحفوظة · الحجم', function(){ const n = (typeof H.dlSaved === 'function') ? H.dlSaved() : 0; return toArabicNum(n) + ' صفحة محفوظة'; }],
 ['rules', 'sliders', 'القواعد', 'قواعد تشغيل التطبيق وتفضيلاتك الثابتة', function(){ return ''; }],
-['about', 'info', 'عن التطبيق', 'الإصدار · المصادر · التحديثات', function(){ return '٠.٩-٣٠'; }]
+['about', 'info', 'عن التطبيق', 'الإصدار · المصادر · التحديثات', function(){ return '٠.٩-٣٢'; }]
 ];
 function v9SetRow(title, sub, control){
 if(control && control.indexOf('aria-label') < 0 && control.indexOf('type="checkbox"') >= 0) control = control.replace('<input ', '<input aria-label="' + esc(title) + '" ');
@@ -11476,14 +11486,14 @@ h += '<div class="set-group">' +
 }
 if(sec === 'about'){
 h += '<div class="set-group">' +
-'<div class="set-kv"><span>الإصدار</span><b>حتومي ٠.٩-٣٠</b></div>' +
+'<div class="set-kv"><span>الإصدار</span><b>حتومي ٠.٩-٣٢</b></div>' +
 '<div class="set-kv"><span>المحتوى</span><span>القرآن · المنهج (تحفة والجزرية والشاطبية وأصول حفص) · الألمانية · البحث العلمي · التصميم · العروض · التغذية</span></div>' +
 '<div class="set-kv"><span>الخطوط</span><span>مصحف المدينة KFGQPC · Amiri · IBM Plex Sans Arabic · Reem Kufi</span></div>' +
 '<div class="set-kv"><span>التلاوة</span><span>٢٠ قارئًا · التفسير: ٢٩ تفسيرًا/ترجمة (٩ كتب + ٢٠ من Quran.com)</span></div>' +
 '</div>';
 h += '<div class="set-group">' +
 '<div class="set-row"><div class="grow"><b>التحقق من التحديث</b><span>يسأل الخادم عن أحدث نسخة منشورة</span></div><button class="btn sm" onclick="H.uiCheckUpdate()">تحقق</button></div>' +
-'<div class="set-row"><div class="grow"><b>ما الجديد في ٠.٩-٣٠</b><span>٣٠ أُضيف: «مركز القرآن» — شاشة دخول واحدة بـ٩ أبواب كبيرة (المصحف · التسميع · الحفظ · التجويد والمتون · التفسير · البحث والانتقال · الآية الملوّنة · الختمات · إعدادات القرآن) صارت مدخل «القرآن» من الشريط السفلي ومن بطاقة الرئيسية بدل فتح المصحف مباشرة، وداخلها باب «المصحف» للوصول السريع؛ وشاشة «الختمات» مستقلة؛ وأُزيل شريط التبويبات القديم من شاشات القرآن.</span></div></div>' +
+'<div class="set-row"><div class="grow"><b>ما الجديد في ٠.٩-٣٢</b><span>٣٢ أضاف «مختبر التصميم»: أول باب في قسم التصميم، يفتح صفحة مختبر التصميم داخل التطبيق (لوح رسم متجه ومحرر صور يعملان دون اتصال مع حفظ المشروع على الجهاز)، وبقيت دروس التصميم ومختبر الألوان ومقياس الخطوط كما هي — القسم القديم يُعاد بناؤه لاحقاً.</span></div></div>' +
 '</div>';
 h += '<div class="set-note">تطبيق حتومي بيئة شخصية للقرآن والتعلّم والمهام اليومية. كل بياناتك على جهازك، والنسخة الاحتياطية بيدك.</div>';
 }
@@ -11504,7 +11514,7 @@ const val = s[4] ? s[4]() : '';
 h += '<button class="v9-set-item" onclick="H.uiSet(\'' + s[0] + '\')"><span class="ico">' + v9Icon(s[1]) + '</span><div class="txt"><b>' + s[2] + '</b><span>' + s[3] + '</span></div>' + (val ? '<span class="val">' + uiEsc(val) + '</span>' : '') + '<span class="chev">‹</span></button>';
 });
 h += '</div>';
-h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٠</div></div>';
+h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٢</div></div>';
 return h;
 };
 H.uiSet = function(id){ state.uiSec = id; render(); window.scrollTo(0, 0); };
@@ -11859,6 +11869,8 @@ else body = renderSoon(state.view);
 const reader = state.view === 'quran' && state.qtab === 'mushaf' && (state.qmode === 'page' || state.qmode === 'text');
 const _pkey = [state.view, state.qtab, state.qmode, state.mstage, state.mchap, state.mjchap, state.uiSec, state.utab, state.uchap, state.rs && state.rs.sheet ? 1 : 0].join('|');
 const _py = (typeof window !== 'undefined' && window.scrollY) || 0;
+const labv = state.view === 'design' && typeof SECSTATE !== 'undefined' && SECSTATE.design && SECSTATE.design.sub === 'lab';
+document.body.classList.toggle('dlab', labv);
 app.innerHTML = mvWrap(body, reader) + navHtml() + overlayHtml();
 document.body.classList.toggle('reader', reader);
 document.body.classList.toggle('chromeless', reader && state.chromeless && state.qmode !== 'text');
@@ -18308,10 +18320,6 @@ function s7HomeHtml(){
 var d = new Date();
 var dateStr = '';
 try{ dateStr = d.toLocaleDateString('ar-EG', { weekday:'long', day:'numeric', month:'long' }); }catch(e){}
-var pagesRead = state.pagesRead || [];
-var pct = Math.max(0, Math.min(100, Math.round(pagesRead.length / TOTAL_PAGES * 100)));
-var ch = chaptersForPage(state.page);
-var tj = s7ManhajProg();
 var de = s7GermanProg();
 var rs = s7ResearchProg();
 var dg = s7SideProg('design');
@@ -18332,7 +18340,6 @@ h += s7HomeSecCard('flask', 'البحث العلمي', '٨ مستويات · ٥ 
 h += s7HomeSecCard('palette', 'التصميم', '٨ دروس + مختبر ألوان ومقياس خطوط', "H.go('design')");
 h += s7HomeSecCard('deck', 'العروض', '٤ دروس + مولّد مخطط العرض', "H.go('deck')");
 h += s7HomeSecCard('leaf', 'التغذية', '٤ دروس + حاسبة الاحتياج', "H.go('nutrition')");
-h += s7HomeSecCard('chart', 'تقدّمي', 'وردك وصفحاتك وعلاماتك', "H.nav('q:progress')");
 h += s7HomeSecCard('settings', 'الإعدادات', 'المظهر · القراءة · الصوت · الخصوصية', "H.go('settings')");
 h += '</div>';
 h += '<div class="sec-title">واصل فيه</div>';
@@ -18342,18 +18349,8 @@ var deAct = de.next ? ("H.deGoLesson('" + de.next.id + "')") : "H.go('german')";
 h += s7HomeContCard('globe', 'الألمانية', deSub, deReady ? s7Pct(de.done, de.total) : 0, deAct);
 var rsSub = !bundleReady ? '…' : ('مستويات ' + s7Num(rs.lvDone) + '/' + s7Num(rs.lvTotal) + ' · أوراق ' + s7Num(rs.papers) + '/' + s7Num(rs.papersTotal) + ' · خطة ' + s7Num(rs.plan) + '/' + s7Num(rs.planTotal) + (rs.next ? ' · التالي: ' + rs.next.title : ''));
 h += s7HomeContCard('flask', 'البحث العلمي', rsSub, bundleReady ? Math.round(s7Pct(rs.lvDone, rs.lvTotal) * 0.6 + s7Pct(rs.plan, rs.planTotal) * 0.4) : 0, "H.go('research')");
-var tjSub = 'أبواب مجتازة ' + s7Num(tj.passed) + '/' + s7Num(tj.total) + ' · بدأت ' + s7Num(tj.started) + ' · أيام خطة ' + s7Num(tj.days);
-h += s7HomeContCard('layers', 'المنهج والتجويد', tjSub, s7Pct(tj.passed, tj.total), "H.nav('q:manhaj')");
 var sideSub = !bundleReady ? '…' : ('التصميم ' + s7Num(dg.passed) + '/' + s7Num(dg.total) + ' · العروض ' + s7Num(dk.passed) + '/' + s7Num(dk.total) + ' · التغذية ' + s7Num(nu.passed) + '/' + s7Num(nu.total) + ' دروس مجتازة');
 h += s7HomeContCard('palette', 'الدروس الجانبية', sideSub, bundleReady ? s7Pct(dg.passed + dk.passed + nu.passed, dg.total + dk.total + nu.total) : 0, "H.go('sections')");
-h += '<div class="sec-title">تابع القراءة</div>';
-h += '<button class="hero" onclick="H.nav(\'q:mushaf\')">' +
-'<div class="hero-top"><span class="hero-ico">' + icon('bookopen') + '</span><span class="hero-kicker">تابع القراءة</span></div>' +
-'<div class="hero-title">نكمل من صفحة ' + s7Num(state.page) + (ch ? ' · ' + s7Esc(ch) : '') + '</div>' +
-'<div class="progress"><span style="width:' + pct + '%"></span></div>' +
-'<div class="hero-sub"><span>' + s7Num(pagesRead.length) + ' صفحة من ' + s7Num(TOTAL_PAGES) + '</span><span>' + s7Num(pct) + '٪</span></div>' +
-'<div class="hero-cta">تابع القراءة ' + icon('next') + '</div>' +
-'</button>';
 h += '<div class="sec-title">مهام اليوم</div><div class="panel">';
 if(!state.tasks.length) h += '<div class="muted" style="padding:4px 2px 10px">ما في مهام لسه — أضف مهمة تحت</div>';
 state.tasks.forEach(function(t, i){
@@ -18361,7 +18358,7 @@ h += '<div class="list-item"><input aria-label="تمّت المهمة" type="che
 });
 h += '<div class="rec-row"><input aria-label="مهمة جديدة" type="text" id="newtask" placeholder="مهمة جديدة…" onkeydown="if(event.key===\'Enter\')H.addTask()"><button class="btn primary" onclick="H.addTask()">أضف</button></div>';
 h += '</div>';
-h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ٠.٩-٣٠ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
+h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ٠.٩-٣٢ — القرآن والمنهج والألمانية والبحث العلمي والتصميم والعروض والتغذية</div>';
 h += '</div>';
 return h;
 }
@@ -18387,7 +18384,7 @@ h += s7HomeSecCard('leaf', 'التغذية', '٤ دروس · حاسبة احتي
 h += s7HomeSecCard('settings', 'الإعدادات', 'المظهر · القراءة · الصوت · الخصوصية · البيانات', "H.go('settings')");
 h += '</div>';
 h += '<div class="muted" style="text-align:center;margin-top:14px;font-size:13px">الأبواب المجتازة في التجويد: ' + s7Num(tj.passed) + '/' + s7Num(tj.total) + '</div>';
-h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٠</div></div>';
+h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٢</div></div>';
 return h;
 }
 /* ============================================================
@@ -20397,7 +20394,7 @@ deSourcesPage = de26SourcesPage;
 try{ if(typeof window !== 'undefined' && typeof setInterval === 'function' && !window.__de26Tick){ window.__de26Tick = setInterval(de26TimerTick, 1000); } }catch(e){}
 
 /* ============================================================
-   حتومي ٠.٩-٣٠ — «مركز القرآن» (qhub): مدخل واحد للقرآن بـ٩ أبواب
+   حتومي ٠.٩-٣٢ — «مركز القرآن» (qhub): مدخل واحد للقرآن بـ٩ أبواب
    شاشة الدخول عند اختيار «القرآن» من الشريط السفلي أو بطاقة الرئيسية،
    وفيها باب «المصحف» للوصول السريع. وشاشة «الختمات» صارت مستقلة.
    ============================================================ */
@@ -20432,7 +20429,7 @@ h += qhubDoor('palette', 'الآية الملوّنة', 'المصحف بأحكا
 h += qhubDoor('check', 'الختمات', 'خطط ختمة بمدة · متابعة · تذكير يومي', "H.nav('q:khatma')", false);
 h += qhubDoor('settings', 'إعدادات القرآن', 'الورق · الخط · الطبعة · نطق الكلمة', "H.v94Settings('reading')", false);
 h += '</div>';
-h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٠</div>';
+h += '<div class="v9-foot">حتومي · نسخة ٠.٩-٣٢</div>';
 h += '</div>';
 return h;
 }
@@ -20473,5 +20470,17 @@ try{ render(); }catch(e){ if(window.__hatoomiBootError) window.__hatoomiBootErro
 .qhub-main .qhub-s{color:var(--txt)}
 .qhub-back{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--accent);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
 </style>
+<style id="v932-designlab-css">body.dlab{overflow:hidden}
+body.dlab .bottomnav{display:none !important}
+body.dlab .topbar{display:none !important}
+.dlab{height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+.dlab-bar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;border-bottom:1px solid var(--line);background:var(--panel)}
+.dlab-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:13px;font-weight:600}
+.dlab-back:active{transform:scale(.95)}
+.dlab-back svg{width:18px;height:18px}
+.dlab-ttl{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.dlab-ttl b{font-size:15px;font-weight:700;color:var(--text)}
+.dlab-ttl span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlab-frame{flex:1;width:100%;min-height:0;border:0;display:block;background:var(--panel)}</style>
 </body>
 </html>
