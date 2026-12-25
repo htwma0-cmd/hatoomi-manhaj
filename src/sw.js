@@ -1,0 +1,165 @@
+const SHELL_VER = 'hatoomi-shell-v0.9-30';
+const APP_VER = 'v0.9-30';
+const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
+const PAGES = 'hatoomi-pages-v1';
+const API = 'hatoomi-api-v1';
+const STATIC = 'hatoomi-static-v1';
+
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    try {
+      const c = await caches.open(SHELL_VER);
+      await Promise.all(SHELL.map(async u => {
+        try {
+          const r = await fetch(new Request(u, { cache: 'reload' }));
+          if (r && r.ok) await c.put(u, r.clone());
+        } catch (err) {}
+      }));
+    } catch (err) {}
+    try { await self.skipWaiting(); } catch (err) {}
+  })());
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => {
+        if (k.indexOf('hatoomi-shell-') === 0 && k !== SHELL_VER) return caches.delete(k);
+      }));
+      // v0.9-14: نظّف مفاتيح de/data/mk3d القديمة من كاش الـAPI حتى لا تتراكم نسخة لكل إصدار
+      const api = await caches.open(API);
+      const reqs = await api.keys();
+      await Promise.all(reqs.map(r => {
+        try {
+          const u = new URL(r.url);
+          const v = u.searchParams.get('v');
+          if (/^\/api\/(de|data|mk3d\/)/.test(u.pathname) && (u.searchParams.has('retry') || (v && v !== APP_VER))) return api.delete(r);
+        } catch (e) {}
+        return null;
+      }));
+      // v0.9-15: نظّف مفاتيح retry القديمة من كاش صفحات المصحف كذلك (لا يُخزَّن أي رابط فيه retry بعد الآن)
+      const pages = await caches.open(PAGES);
+      const preqs = await pages.keys();
+      await Promise.all(preqs.map(r => {
+        try {
+          if (new URL(r.url).searchParams.has('retry')) return pages.delete(r);
+        } catch (e) {}
+        return null;
+      }));
+    } catch (err) {}
+    try { await self.clients.claim(); } catch (err) {}
+  })());
+});
+
+function isPageImg(url) {
+  if (url.pathname.indexOf('/api/quran/pageimg/') === 0) return true;
+  if (/(^|\.)jsdelivr\.net$/.test(url.hostname) && /\/p\d+\.png$/.test(url.pathname)) return true;
+  if (url.hostname === 'raw.githubusercontent.com' && /\/p\d+\.png$/.test(url.pathname)) return true;
+  return false;
+}
+function isApi(url) {
+  return url.origin === self.location.origin && /^\/api\/(quran\/(page|words|tafsir|chapters|timings|surah)|manhaj|pubmed\/(search|abstract)|version|offline|de|data|tts|mk3d)/.test(url.pathname);
+}
+function isAudio(url) {
+  return url.pathname.indexOf('/api/quran/audio/') === 0 || url.hostname === 'download.quranicaudio.com' || /\.mp3($|\?)/.test(url.pathname);
+}
+function fetchT(req, ms) {
+  return new Promise((resolve, reject) => {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => { try { ctl.abort(); } catch (e) {} reject(new Error('timeout')); }, ms || 15000);
+    fetch(req, { signal: ctl.signal }).then(res => { clearTimeout(timer); resolve(res); }, err => { clearTimeout(timer); reject(err); });
+  });
+}
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  if (req.mode === 'navigate') {
+    e.respondWith((async () => {
+      const shell = await caches.open(SHELL_VER);
+      // شبكة أولاً: لا تخدم نسخة HTML قديمة من الكاش إلا إذا فشلت الشبكة
+      try {
+        const res = await fetchT(req, 4500);
+        if (res && res.ok) { shell.put('/', res.clone()).catch(() => {}); return res; }
+      } catch (err) {}
+      const hit = await shell.match('/').catch(() => null);
+      if (hit) return hit;
+      try {
+        const res2 = await fetchT(req, 15000);
+        if (res2 && res2.ok) { shell.put('/', res2.clone()).catch(() => {}); return res2; }
+      } catch (err) {}
+      return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حتومي</title><body style="background:#07130f;color:#eaf2ed;font-family:system-ui,Tahoma,sans-serif;text-align:center;padding:50px 22px"><div style="font-size:22px;font-weight:700;color:#e2b866;margin-bottom:10px">حتومي</div><div style="line-height:1.9">ما وصل الاتصال. افتح حتومي وأنت متصل مرة عشان يتخزن التطبيق للأوفلاين.</div><button onclick="location.reload()" style="margin-top:18px;padding:12px 24px;border-radius:14px;border:0;background:#2ec495;color:#04150e;font-size:15px;font-weight:700;font-family:inherit">إعادة المحاولة</button></body></html>', { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    })());
+    return;
+  }
+
+  if (isPageImg(url)) {
+    e.respondWith((async () => {
+      const noCache = url.searchParams.has('retry');
+      const c = await caches.open(PAGES);
+      const hit = noCache ? null : await c.match(req);
+      if (hit) return hit;
+      try {
+        const res = await fetchT(req, 15000);
+        if (!noCache && res && (res.ok || res.type === 'opaque')) c.put(req, res.clone()).catch(() => {});
+        return res;
+      } catch (err) {
+        return hit || Response.error();
+      }
+    })());
+    return;
+  }
+
+  if (url.origin === self.location.origin && url.pathname.indexOf('/api/matn/audio/') === 0) {
+    e.respondWith((async () => {
+      try {
+        const c = await caches.open('hatoomi-audio-v1');
+        const hit = await c.match(url.pathname);
+        if (hit) return hit;
+      } catch (err) {}
+      try { return await fetch(req); } catch (err) { return Response.error(); }
+    })());
+    return;
+  }
+  if (isAudio(url)) return;
+
+  if (isApi(url)) {
+    e.respondWith((async () => {
+      const noCache = url.searchParams.has('retry');
+      const c = await caches.open(API);
+      try {
+        const res = await fetchT(req, 15000);
+        if (!noCache && res && res.ok) c.put(req, res.clone()).catch(() => {});
+        return res;
+      } catch (err) {
+        const hit = noCache ? null : await c.match(req);
+        if (hit) return hit;
+        return new Response(JSON.stringify({ code: 503, status: 'OFFLINE', message: 'لا يوجد اتصال' }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } });
+      }
+    })());
+    return;
+  }
+
+  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+    e.respondWith((async () => {
+      const c = await caches.open(STATIC);
+      const hit = await c.match(req);
+      const net = fetch(req).then(res => {
+        if (res && res.ok) c.put(req, res.clone()).catch(() => {});
+        return res;
+      }).catch(() => hit);
+      if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+      return net;
+    })());
+    return;
+  }
+});
+
+self.addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.type === 'SKIP_WAITING') self.skipWaiting();
+  if (d.type === 'CLEAR_PAGES') caches.delete(PAGES);
+});
