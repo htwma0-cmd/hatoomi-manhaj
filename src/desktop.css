@@ -1,0 +1,301 @@
+/* ============================================================
+   Hatoomi on a desktop: a side menu and a content column. Needs tokens.css and desktop.js.
+
+   Every rule hangs on html.desk-on, which desktop.js sets only from 1024px and only when the
+   app is unlocked. So nothing here can reach the phone. Colours, type and corners come from
+   tokens.css; this file is about places and shapes.
+
+   1. Frame      the same for all three
+   2. Pages      home, sections, Quran hub, settings: the shared skeleton
+   3. B          editorial: rules, big type, numbers, no icons (default)
+   4. A          calm: hairlines and air, no boxes
+   5. C          warm cards: a colour for each section
+   ============================================================ */
+
+.desk-side[hidden]{display:none}
+
+/* ---------- 1. Frame ---------- */
+html.desk-on{--navh:0px;scrollbar-gutter:stable}
+html.desk-on body{padding-left:var(--desk-side);background:var(--bg);font-family:var(--font-ui)}
+html.desk-on body.chromeless{padding-left:0}
+html.desk-on body.chromeless .desk-side{display:none}
+html.desk-on .bottomnav{display:none !important}
+/* The menu is on the left in all three samples, on the far side from where Arabic starts */
+.desk-side{position:fixed;inset:0 auto 0 0;z-index:70;display:flex;flex-direction:column;width:var(--desk-side);overflow:hidden auto;scrollbar-width:thin;
+  background:var(--nav-bg);color:var(--text);font-family:var(--font-ui);font-size:var(--desk-nav);line-height:1.4}
+.desk-side *{box-sizing:border-box}
+.desk-side ul{margin:0;padding:0;list-style:none}
+.desk-side [hidden]{display:none}
+.desk-side svg{flex:none;width:22px;height:22px}
+.desk-side button{margin:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.desk-brand{flex:none;min-height:48px;font-weight:700}
+.desk-item{display:flex;align-items:center;gap:12px;width:100%;min-height:48px}
+.desk-item span{flex:1;min-width:0}
+.desk-item small{display:block;color:var(--muted);font-size:var(--fs-sm)}
+.desk-side kbd{flex:none;direction:ltr;unicode-bidi:isolate;color:var(--muted);font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5px}
+.desk-find{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;color:var(--muted)}
+.desk-side .desk-find input{flex:1;min-width:0;height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--text);font:inherit;outline:0;box-shadow:none}
+.desk-find input::placeholder{color:var(--muted);opacity:1}
+.desk-count{margin:0;color:var(--muted);font-size:var(--fs-sm)}
+.desk-menu{display:flex;flex:1;flex-direction:column}
+.desk-end{margin-top:auto !important}
+.desk-skip{position:absolute;inset:8px 8px auto;z-index:1;padding:12px;background:var(--text);color:var(--bg);text-align:center;translate:0 -200%}
+.desk-skip:focus{translate:0}
+html.desk-on :is(button,a,input,select,textarea,summary,[tabindex="0"]):focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px;box-shadow:none}
+.desk-side .desk-item:focus-visible{outline-offset:-3px}
+html.desk-on #app:focus{outline:0}
+
+/* The app's own top bar keeps its tools and loses what the menu already has */
+html.desk-on .topbar{position:relative;height:56px;padding:0 var(--desk-pad);border:0;background:none !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.desk-on .topbar .brand{display:none}
+html.desk-on .topbar .iconbtn{border-color:transparent;background:none;box-shadow:none}
+html.desk-on .topbar .iconbtn:hover{background:var(--panel2)}
+
+/* Things pinned to the window start after the menu */
+html.desk-on body:not(.chromeless) :is(.playerbar,.r10-tjbar,.r10-twfloat,.tw-errbox.tw-errfloat){left:var(--desk-side);width:auto}
+html.desk-on .r10-twfloat{max-width:var(--desk-text);margin-inline:auto}
+html.desk-on body:not(.chromeless) #toast{right:calc((100% - var(--desk-side))/2)}
+/* A sheet that slides up from the bottom is a phone habit. Here it is a window in the middle */
+html.desk-on .sheet-bg{align-items:center;padding:24px}
+html.desk-on .sheet-bg .sheet{max-width:620px;max-height:86vh;border-radius:var(--r-xl);padding:12px 24px 24px;animation:fadeIn .18s}
+html.desk-on .sheet::before{display:none}
+/* Reading: a page as wide as a page, with its tools under it */
+html.desk-on .reader-dock.rd2{max-width:var(--desk-text) !important;margin-inline:auto !important}
+html.desk-on :is(.r10-scroller,.v94-scroller){max-width:var(--desk-text);margin-inline:auto}
+
+/* ---------- 2. Pages ---------- */
+html.desk-on .shell{max-width:calc(var(--desk-text) + 2*var(--desk-pad));padding:8px var(--desk-pad) 72px}
+html.desk-on body.has-player .shell{padding-bottom:140px}
+html.desk-on .shell:is(:has(>.s7-home-grid),:has(>.qhub-grid),:has(>.v9-set-list)){max-width:calc(var(--desk-content) + 2*var(--desk-pad))}
+/* The app forces one green on every chosen segment, so this has to be forced too */
+html.desk-on .segbtn.on.on,html.desk-on :is(.tab,.mgt-tab).on{background:var(--primary) !important;color:var(--on-primary) !important;box-shadow:none !important}
+html.desk-on :is(.progress,.de-bar,.dlbar,.tsh-prog) span{background:var(--accent)}
+/* The one large panel at the top of a page: ink or accent by day, a raised surface by night */
+html.desk-on .hz-hero{background:var(--panel2);color:#fff;box-shadow:none}
+html.desk-on.light .hz-hero{background:var(--accent)}
+html.desk-on.light[data-desk="b"] .hz-hero{background:var(--text)}
+html.desk-on.light .btn.gold{color:color-mix(in oklab,var(--gold),var(--text) 18%)}
+html.desk-on .btn.primary{background:var(--primary);color:var(--on-primary);box-shadow:none}
+html.desk-on :is(.hello,.v9-hello h1,.qhub-title,.sec-title,.v9-sec-title .t,.sheet-head h4){font-family:var(--font-head)}
+html.desk-on :is(.hello,.v9-hello h1,.qhub-title){margin:0;color:var(--text);font-size:var(--desk-hero);font-weight:var(--head-weight);line-height:1.25}
+html.desk-on :is(.hello-row,.v9-hello,.qhub-head){margin:0 0 var(--desk-gap)}
+html.desk-on :is(.s7-hcard,.s7-cont,.qhub-door,.v9-set-item){min-width:0;cursor:pointer}
+html.desk-on .s7-hcard p,html.desk-on .qhub-s{text-wrap:balance}
+html.desk-on :is(.s7-home-grid,.qhub-grid,.v9-set-list){display:grid;gap:var(--desk-gap);margin:0}
+html.desk-on .v9-set-list{grid-template-columns:1fr 1fr}
+html.desk-on .v9-set-list+.set-group{margin-top:calc(var(--desk-gap)*1.6)}
+/* Home: the sections in one column, what is in progress and today's tasks beside them.
+   The app writes them as one flat list, so each one is given its cell here */
+html.desk-on .shell:has(>.hello-row){display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:calc(var(--desk-gap)*2);grid-auto-rows:auto;align-items:start}
+html.desk-on .shell:has(>.hello-row)>*{grid-column:2}
+html.desk-on .shell:has(>.hello-row)>:is(.hello-row,[role="alert"],.muted){grid-column:1/-1}
+html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.s7-home-grid){grid-column:1}
+html.desk-on .shell:has(>.hello-row)>.s7-home-grid{grid-column:1;grid-row-end:span 7}
+html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.s7-cont){grid-row-start:var(--desk-row,2)}
+html.desk-on .shell:has(>[role="alert"]){--desk-row:3}
+html.desk-on .shell:has(>.hello-row)>.panel:not([role="alert"]){align-self:start}
+html.desk-on .shell:has(>.hello-row)>.muted{margin-top:40px !important}
+html.desk-on .sec-title{margin:0 0 12px;color:var(--text);letter-spacing:0}
+html.desk-on .s7-cont~.sec-title{margin-top:calc(var(--desk-gap)*1.6)}
+html.desk-on .shell>[role="alert"]{margin-bottom:var(--desk-gap) !important}
+
+/* ---------- 3. B: editorial ---------- */
+html.desk-on[data-desk="b"] .desk-side{padding:8px 18px 14px;border-right:1px solid var(--line)}
+html.desk-on[data-desk="b"] .desk-brand{padding:0;font-size:42px;line-height:1.35}
+html.desk-on[data-desk="b"] .desk-find{border-top:var(--desk-rule) solid var(--line-strong);border-bottom:1px solid var(--line)}
+html.desk-on[data-desk="b"] .desk-find:focus-within{border-bottom-color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+html.desk-on[data-desk="b"] .desk-side li{border-bottom:1px solid var(--line)}
+html.desk-on[data-desk="b"] .desk-end li{border-top:1px solid var(--line);border-bottom:0}
+html.desk-on[data-desk="b"] .desk-item{min-height:54px}
+html.desk-on[data-desk="b"] .desk-item svg{display:none} /* the menu is a table of contents */
+html.desk-on[data-desk="b"] .desk-item:hover{color:var(--accent)}
+html.desk-on[data-desk="b"] .desk-item[aria-current]{color:var(--accent);font-weight:700;box-shadow:inset 0 -5px var(--accent)}
+html.desk-on[data-desk="b"] .desk-count{padding:10px 0}
+html.desk-on[data-desk="b"] .topbar{margin-inline:var(--desk-pad);padding:0;border-bottom:2px solid var(--line-strong)}
+/* The editorial page has no rounded boxes. Rings, switches and colour dots stay round */
+html.desk-on[data-desk="b"] #app .shell :not(.spin,.sw i,.swatch,.swatch *,svg *){border-radius:0}
+html.desk-on[data-desk="b"] :is(.hello-row,.v9-hello,.qhub-head){margin-bottom:26px;padding-bottom:18px;border-bottom:var(--desk-rule) solid var(--line-strong)}
+html.desk-on[data-desk="b"] :is(.v9-hello,.qhub-head) :is(h1,.qhub-title){font-size:calc(var(--desk-hero)*.6)}
+html.desk-on[data-desk="b"] .hello{font-size:calc(var(--desk-hero)*.76);line-height:1.2} /* the font copy is enlarged by 1.32 */
+html.desk-on[data-desk="b"] .hello-row>div{display:flex;flex:1;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 32px}
+html.desk-on[data-desk="b"] :is(.hello-row .date,.v9-hello .sub,.qhub-sub){margin:0;color:var(--accent);font-size:18px}
+html.desk-on[data-desk="b"] .qhub-kicker{display:none}
+html.desk-on[data-desk="b"] .sec-title{padding-top:8px;border-top:2px solid var(--line-strong);font-size:22px;font-weight:700}
+/* Sections: an index in headline type. The Quran leads, white on ink */
+html.desk-on[data-desk="b"] .s7-home-grid{grid-template-columns:1fr 1fr;gap:0 28px}
+html.desk-on[data-desk="b"] .s7-hcard{gap:0;min-height:104px;padding:10px 0 14px;border:0;border-bottom:1px solid var(--line);background:none}
+html.desk-on[data-desk="b"] .s7-hcard .ico{display:none}
+html.desk-on[data-desk="b"] .s7-hcard h3{font-size:var(--desk-title);font-weight:700;line-height:1.35}
+html.desk-on[data-desk="b"] .s7-hcard p{font-size:14px}
+html.desk-on[data-desk="b"] .s7-hcard:hover h3{color:var(--accent)}
+html.desk-on[data-desk="b"] .s7-hcard:first-child{grid-column:1/-1;justify-content:flex-end;min-height:190px;padding:16px 26px 20px;border:0;background:var(--text);color:var(--bg)}
+html.desk-on[data-desk="b"] .s7-hcard:first-child h3{color:inherit;font-size:var(--desk-num);line-height:1.2}
+html.desk-on[data-desk="b"] .s7-hcard:first-child p{color:inherit;font-size:16px}
+html.desk-on[data-desk="b"] .s7-hcard:first-child:hover h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:14px}
+/* In progress: a title, a figure and a thick bar */
+html.desk-on[data-desk="b"] .s7-cont{display:grid;grid-template-columns:1fr;gap:6px;margin:0;padding:10px 0 14px;border:0;border-bottom:1px solid var(--line);background:none}
+html.desk-on[data-desk="b"] .s7-cont .ico{display:none}
+html.desk-on[data-desk="b"] .s7-cont b{font-size:19px}
+html.desk-on[data-desk="b"] .s7-cont:hover b{color:var(--accent)}
+html.desk-on[data-desk="b"] .s7-cont .pbar{width:100%}
+html.desk-on[data-desk="b"] .s7-bar{height:4px;margin:0;background:var(--line)}
+html.desk-on[data-desk="b"] .shell:has(>.hello-row)>.panel:not([role="alert"]){padding:0;border:0}
+html.desk-on[data-desk="b"] .shell:has(>.hello-row)>.panel .list-item{margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none}
+html.desk-on[data-desk="b"] .rec-row{margin-top:14px}
+/* Quran hub: numbered doors on one ruled sheet, the mushaf as large as four of them */
+html.desk-on[data-desk="b"] .qhub-grid{counter-reset:door;grid-template-columns:repeat(4,1fr);gap:1px;border-block:1px solid var(--line);background:var(--line)}
+html.desk-on[data-desk="b"] .qhub-door{counter-increment:door;gap:0;min-height:176px;padding:12px 18px 16px;border:0;background:var(--bg)}
+html.desk-on[data-desk="b"] .qhub-ico{display:none}
+html.desk-on[data-desk="b"] .qhub-door::before{content:counter(door,arabic-indic);content:counter(door,arabic-indic)/"";color:var(--accent);font-size:44px;font-weight:700;line-height:1.1}
+html.desk-on[data-desk="b"] .qhub-t{margin-top:auto;font-size:21px}
+html.desk-on[data-desk="b"] .qhub-s{font-size:14px}
+html.desk-on[data-desk="b"] .qhub-door:hover{background:var(--panel2)}
+html.desk-on[data-desk="b"] .qhub-main{grid-area:span 2/span 2;min-height:353px;padding:20px 28px 26px;background:var(--text);color:var(--bg)}
+html.desk-on[data-desk="b"] .qhub-main::before{color:inherit;font-size:130px;line-height:1}
+html.desk-on[data-desk="b"] .qhub-main .qhub-t{font-size:var(--desk-num)}
+html.desk-on[data-desk="b"] .qhub-main .qhub-s{color:inherit;font-size:16px}
+html.desk-on[data-desk="b"] .qhub-main:hover{background:var(--text)}
+html.desk-on[data-desk="b"] .qhub-main:hover .qhub-t{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:14px}
+/* Settings: two ruled columns */
+html.desk-on[data-desk="b"] .v9-set-list{gap:0 40px}
+html.desk-on[data-desk="b"] .v9-set-item{min-height:78px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none}
+html.desk-on[data-desk="b"] .v9-set-item .ico{display:none}
+html.desk-on[data-desk="b"] .v9-set-item .txt b{font-size:19px}
+html.desk-on[data-desk="b"] .v9-set-item:hover .txt b{color:var(--accent)}
+html.desk-on[data-desk="b"] .set-group{padding:0;border:0;border-top:2px solid var(--line-strong)}
+
+/* ---------- 4. A: calm ---------- */
+html.desk-on[data-desk="a"] .desk-side{padding:14px;border-right:1px solid var(--line)}
+html.desk-on[data-desk="a"] .desk-brand{padding:0 12px;color:var(--accent);font-size:20px;font-weight:600}
+html.desk-on[data-desk="a"] .desk-find{margin:6px 0 16px;padding:0 12px;border-bottom:1px solid var(--line)}
+html.desk-on[data-desk="a"] .desk-find:focus-within{border-color:var(--accent);box-shadow:0 1px var(--accent)}
+html.desk-on[data-desk="a"] .desk-side ul{display:grid;gap:4px}
+html.desk-on[data-desk="a"] .desk-item{padding:0 12px;border-radius:var(--r-md);color:var(--muted)}
+html.desk-on[data-desk="a"] .desk-item:hover{color:var(--text)}
+html.desk-on[data-desk="a"] .desk-item[aria-current]{background:var(--nav-on);color:var(--accent);font-weight:600}
+html.desk-on[data-desk="a"] .desk-count{padding:0 12px 8px}
+html.desk-on[data-desk="a"] .topbar{padding-block:8px 0}
+html.desk-on[data-desk="a"] .hello-row,html.desk-on[data-desk="a"] .v9-hello,html.desk-on[data-desk="a"] .qhub-head{margin-bottom:36px}
+html.desk-on[data-desk="a"] .sec-title{color:var(--muted);font-size:14px;font-weight:400}
+/* Home: three quiet columns, sections, in progress, tasks */
+html.desk-on[data-desk="a"] .shell:has(>.hello-row){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(32px,4vw,72px)}
+html.desk-on[data-desk="a"] .shell:has(>.hello-row)>:is(.sec-title:has(+.panel),.panel:not([role="alert"])){grid-column:3}
+html.desk-on[data-desk="a"] .shell:has(>.hello-row)>.sec-title:has(+.panel){grid-row-start:var(--desk-row,2);margin-top:0}
+html.desk-on[data-desk="a"] .shell:has(>.hello-row)>.panel:not([role="alert"]){grid-row:calc(var(--desk-row,2) + 1)/span 4;padding:0;border:0;background:none}
+html.desk-on[data-desk="a"] .shell:has(>.hello-row)>.panel .list-item{margin:0;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+html.desk-on[data-desk="a"] .s7-home-grid{grid-template-columns:1fr;gap:0}
+html.desk-on[data-desk="a"] .shell:not(:has(>.hello-row))>.s7-home-grid{grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,88px)}
+html.desk-on[data-desk="a"] :is(.s7-hcard,.qhub-door:not(.qhub-main)){display:grid;grid-template-columns:22px 1fr;align-content:center;gap:0 16px;min-height:76px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+html.desk-on[data-desk="a"] :is(.s7-hcard .ico,.qhub-door:not(.qhub-main) .qhub-ico){grid-row:1/3;align-self:center;width:22px;height:22px;background:none}
+html.desk-on[data-desk="a"] :is(.s7-hcard h3,.qhub-t){font-family:inherit;font-size:16px;font-weight:600;line-height:1.5}
+html.desk-on[data-desk="a"] :is(.s7-hcard p,.qhub-s){font-size:13px}
+html.desk-on[data-desk="a"] :is(.s7-hcard:hover h3,.qhub-door:hover .qhub-t,.s7-cont:hover b,.v9-set-item:hover b){color:var(--accent)}
+html.desk-on[data-desk="a"] .s7-cont{display:grid;grid-template-columns:22px 1fr;gap:8px 16px;margin:0;padding:12px 0;border:0;border-radius:0;background:none}
+html.desk-on[data-desk="a"] .s7-cont .ico{width:22px;height:22px;background:none}
+html.desk-on[data-desk="a"] .s7-cont .pbar{grid-column:2;width:100%}
+html.desk-on[data-desk="a"] .s7-bar{height:2px;margin:0;background:var(--line)}
+/* Quran hub: the mushaf is the one filled surface, the doors are a list beside it */
+html.desk-on[data-desk="a"] .qhub-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,4vw,72px)}
+html.desk-on[data-desk="a"] .qhub-main{grid-column:1;grid-row:1/span 4;justify-content:center;gap:10px;padding:28px;border:0;border-radius:var(--radius);background:var(--panel2)}
+html.desk-on[data-desk="a"] .qhub-main .qhub-ico{background:none}
+html.desk-on[data-desk="a"] .qhub-main .qhub-t{font-size:30px;font-weight:600}
+html.desk-on[data-desk="a"] .qhub-main .qhub-s{font-size:14px}
+html.desk-on[data-desk="a"] .v9-set-list{gap:0 clamp(32px,5vw,88px)}
+html.desk-on[data-desk="a"] .v9-set-item{min-height:76px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+html.desk-on[data-desk="a"] .v9-set-item .ico{width:28px;background:none}
+
+/* ---------- 5. C: warm cards ---------- */
+html.desk-on[data-desk="c"]{--desk-side:264px} /* the panel is 248px and floats 16px off the edge */
+html.desk-on[data-desk="c"] .desk-side{inset:16px auto 16px 16px;width:calc(var(--desk-side) - 16px);padding:14px 12px 12px;border-radius:var(--radius)}
+html.desk-on[data-desk="c"] .desk-brand{align-self:flex-start;padding:0 24px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:18px}
+html.desk-on[data-desk="c"] .desk-find{margin:14px 0;padding:0 14px;border-radius:99px;background:var(--panel-solid)}
+html.desk-on[data-desk="c"] .desk-find:focus-within{outline:var(--focus-w) solid var(--focus)}
+html.desk-on[data-desk="c"] .desk-side ul{display:grid;gap:4px}
+html.desk-on[data-desk="c"] .desk-item{min-height:52px;padding:0 14px;border-radius:var(--r-md);color:var(--muted);font-weight:500}
+html.desk-on[data-desk="c"] .desk-item:hover{background:var(--panel-solid);color:var(--text)}
+html.desk-on[data-desk="c"] .desk-item[aria-current]{background:var(--nav-on);color:var(--text);font-weight:700}
+html.desk-on[data-desk="c"] .desk-item[aria-current] :is(svg,kbd){color:var(--accent)}
+html.desk-on[data-desk="c"] .desk-count{padding:0 14px 8px}
+html.desk-on[data-desk="c"] .topbar{padding-block:12px 0;height:64px}
+html.desk-on[data-desk="c"] .topbar .iconbtn{border-radius:50%;background:var(--panel)}
+html.desk-on[data-desk="c"] .sec-title{font-size:19px;font-weight:700}
+html.desk-on[data-desk="c"] .hello-row>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}
+/* A colour for each section: the same lightness and strength, another hue. The place decides, not the order */
+html.desk-on[data-desk="c"] :is(.s7-hcard,.s7-cont){--desk-tile:var(--panel);--desk-mark:var(--accent)}
+html.desk-on[data-desk="c"] :is(.s7-hcard,.s7-cont):is([onclick*="q:"],[onclick*="'german'"],[onclick*="deGoLesson"],[onclick*="'research'"],[onclick*="'design'"],[onclick*="'deck'"],[onclick*="'nutrition'"],[onclick*="'cards'"],[onclick*="'tasks'"]),
+html.desk-on[data-desk="c"] .s7-cont[onclick*="'sections'"]{--desk-tile:oklch(.94 .03 var(--desk-s));--desk-mark:oklch(.46 .091 var(--desk-s))}
+html.desk-on[data-desk="c"]:not(.light) :is(.s7-hcard,.s7-cont):is([onclick*="q:"],[onclick*="'german'"],[onclick*="deGoLesson"],[onclick*="'research'"],[onclick*="'design'"],[onclick*="'deck'"],[onclick*="'nutrition'"],[onclick*="'cards'"],[onclick*="'tasks'"]),
+html.desk-on[data-desk="c"]:not(.light) .s7-cont[onclick*="'sections'"]{--desk-tile:oklch(.29 .038 var(--desk-s));--desk-mark:oklch(.83 .087 var(--desk-s))}
+html.desk-on[data-desk="c"] [onclick*="q:"]{--desk-s:170}
+html.desk-on[data-desk="c"] :is([onclick*="'german'"],[onclick*="deGoLesson"]){--desk-s:80}
+html.desk-on[data-desk="c"] [onclick*="'research'"]{--desk-s:250}
+html.desk-on[data-desk="c"] :is([onclick*="'design'"],.s7-cont[onclick*="'sections'"]){--desk-s:345}
+html.desk-on[data-desk="c"] [onclick*="'deck'"]{--desk-s:38}
+html.desk-on[data-desk="c"] [onclick*="'nutrition'"]{--desk-s:125}
+html.desk-on[data-desk="c"] [onclick*="'cards'"]{--desk-s:290}
+html.desk-on[data-desk="c"] [onclick*="'tasks'"]{--desk-s:205}
+/* A chosen paper has its own ground, day or night, so the cards take their colour from it */
+html.desk-on[data-desk="c"][data-paper] #app :is(.s7-hcard,.s7-cont){--desk-tile:var(--panel);--desk-mark:var(--accent)}
+/* Home: today's tasks beside the sections, what is in progress on a wide panel under them */
+html.desk-on[data-desk="c"] .shell:has(>.hello-row){grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--desk-gap)}
+html.desk-on[data-desk="c"] .shell:has(>.hello-row)>.sec-title:has(+.s7-home-grid),
+html.desk-on[data-desk="c"] .shell:has(>.hello-row)>.s7-home-grid{grid-column:1/5;grid-row-end:auto}
+html.desk-on[data-desk="c"] .shell:has(>.hello-row)>.sec-title:has(+.panel){grid-column:5/-1;grid-row-start:var(--desk-row,2);margin-top:0}
+html.desk-on[data-desk="c"] .shell:has(>.hello-row)>.panel:not([role="alert"]){grid-column:5/-1;grid-row-start:calc(var(--desk-row,2) + 1);align-self:stretch;border:0}
+html.desk-on[data-desk="c"] .shell:has(>.hello-row)>.panel .list-item{margin:0;padding:8px 0;border:0;background:none}
+html.desk-on[data-desk="c"] .shell:has(>.hello-row)>.sec-title:has(+.s7-cont){grid-column:1/-1;grid-row-start:calc(var(--desk-row,2) + 2);margin-top:calc(var(--desk-gap)*2)}
+html.desk-on[data-desk="c"] .shell:has(>.hello-row)>.s7-cont{grid-column:span 2;align-self:stretch}
+html.desk-on[data-desk="c"] .s7-home-grid{grid-template-columns:repeat(4,1fr)}
+html.desk-on[data-desk="c"] .s7-hcard{min-height:158px;padding:16px;border:0;border-radius:var(--radius);background:var(--desk-tile)}
+html.desk-on[data-desk="c"] .s7-hcard .ico{width:44px;height:44px;margin-bottom:auto;border-radius:var(--r-sm);background:var(--panel-solid);color:var(--desk-mark)}
+html.desk-on[data-desk="c"] .s7-hcard h3{font-size:17px;font-weight:700}
+html.desk-on[data-desk="c"] :is(.s7-hcard p,.s7-cont .sub){color:var(--text);opacity:.82}
+html.desk-on[data-desk="c"] .s7-cont{display:grid;grid-template-columns:44px 1fr;gap:10px 12px;margin:0;padding:16px;border:0;border-radius:var(--radius);background:var(--panel)}
+html.desk-on[data-desk="c"] .s7-cont .ico{width:44px;height:44px;background:var(--desk-tile);color:var(--desk-mark)}
+html.desk-on[data-desk="c"] .s7-cont .pbar{grid-column:1/-1;width:100%}
+html.desk-on[data-desk="c"] .s7-bar{height:8px;margin:0;background:var(--line)}
+/* The accent card with the lit arch: the one loud spot of a view */
+html.desk-on[data-desk="c"] :is(.shell>.s7-home-grid>.s7-hcard:first-child,.qhub-main){position:relative;overflow:hidden;background:var(--desk-loud);color:#fff}
+html.desk-on[data-desk="c"]{--desk-loud:var(--accent)}
+html.desk-on[data-desk="c"]:not(.light){--desk-loud:oklch(.47 .09 var(--desk-hue))}
+html.desk-on[data-desk="c"][data-paper="night"]{--desk-loud:#0f6b53}
+html.desk-on[data-desk="c"][data-paper]:is([data-paper="paper"],[data-paper="beige"]){--desk-loud:var(--accent)}
+html.desk-on[data-desk="c"] .shell>.s7-home-grid>.s7-hcard:first-child{grid-column:span 2}
+html.desk-on[data-desk="c"] .shell>.s7-home-grid>.s7-hcard:first-child :is(h3,p){padding-inline-end:120px;color:#fff;opacity:1}
+html.desk-on[data-desk="c"] .shell>.s7-home-grid>.s7-hcard:first-child h3{font-size:26px}
+html.desk-on[data-desk="c"] :is(.shell>.s7-home-grid>.s7-hcard:first-child,.qhub-main)::after{content:"";position:absolute;inset-inline-end:34px;bottom:-8px;width:74px;height:112px;border-radius:37px 37px 0 0;background:var(--desk-lamp);
+  box-shadow:0 0 0 10px color-mix(in oklab,var(--desk-loud),#fff 20%);transition:translate .3s}
+html.desk-on[data-desk="c"] :is(.s7-hcard:first-child,.qhub-main):hover::after{translate:0 -6px}
+/* Quran hub: the mushaf is a tall portal */
+html.desk-on[data-desk="c"] .qhub-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+html.desk-on[data-desk="c"] .qhub-door{min-height:196px;padding:18px;border:0;border-radius:var(--radius);background:var(--panel)}
+html.desk-on[data-desk="c"] .qhub-ico{width:46px;height:46px;margin-bottom:auto;border-radius:var(--r-sm);background:var(--panel-solid);color:var(--accent)}
+html.desk-on[data-desk="c"] .qhub-t{font-size:17px}
+html.desk-on[data-desk="c"] .qhub-main{grid-column:1;grid-row:1/3;background:var(--desk-loud)}
+html.desk-on[data-desk="c"] .qhub-main .qhub-ico{display:none}
+html.desk-on[data-desk="c"] .qhub-main .qhub-t{font-size:28px}
+html.desk-on[data-desk="c"] .qhub-main .qhub-s{color:#fff}
+html.desk-on[data-desk="c"] .qhub-main::after{inset-inline:22px;width:auto;height:52%;border-radius:999px 999px 0 0}
+html.desk-on[data-desk="c"] :is(.s7-hcard,.qhub-door,.s7-cont,.v9-set-item){transition:translate .15s}
+html.desk-on[data-desk="c"] :is(.s7-hcard,.qhub-door,.s7-cont,.v9-set-item):hover{translate:0 -2px}
+html.desk-on[data-desk="c"] .v9-set-item{min-height:80px;padding:14px 18px;border:0;border-radius:var(--radius);background:var(--panel)}
+html.desk-on[data-desk="c"] .v9-set-item .ico{width:46px;height:46px;border-radius:var(--r-sm);background:var(--panel-solid)}
+html.desk-on[data-desk="c"] .set-group{border:0;border-radius:var(--radius)}
+
+/* ---------- Small desktops, short windows, less motion ---------- */
+@media (max-width:1279px){
+  html.desk-on{--desk-hero:min(84px,8vw)}
+  html.desk-on:is([data-desk="a"],[data-desk="c"]){--desk-hero:34px}
+  html.desk-on[data-desk="b"]{--desk-title:27px;--desk-num:56px}
+  html.desk-on[data-desk="c"] .s7-home-grid{grid-template-columns:repeat(3,1fr)}
+  html.desk-on[data-desk="c"] .qhub-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.desk-on[data-desk="c"] .qhub-main{grid-row:1/4}
+  html.desk-on[data-desk="a"] .shell:has(>.hello-row){column-gap:28px}
+}
+@media (max-height:760px){
+  html.desk-on[data-desk="b"]{--desk-hero:76px}
+  html.desk-on[data-desk] .desk-item{min-height:44px}
+  html.desk-on[data-desk="b"] .desk-brand{font-size:34px}
+}
+html.desk-on.reduce-motion :is(.s7-hcard,.qhub-door,.s7-cont,.v9-set-item){transition:none}
+@media (prefers-reduced-motion:reduce){html.desk-on :is(.s7-hcard,.qhub-door,.s7-cont,.v9-set-item,.s7-hcard::after,.qhub-main::after){transition:none !important}}

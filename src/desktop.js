@@ -1,0 +1,149 @@
+/* ============================================================
+   Hatoomi on a desktop. Needs tokens.css and desktop.css. Load it in <head>, without defer:
+   the theme is then on <html> before the first paint.
+
+   What it does
+   - Reads the theme the person chose, "b" (default), "a" or "c", from the app's own settings
+     (u9_desk, stored as hatoomi.u9_desk) and writes it to <html data-desk>.
+   - From 1024px, once the app is unlocked, puts <html class="desk-on"> and shows a side menu.
+     Below 1024px both are gone and the app is exactly the phone app.
+   - Never changes a screen of the app. The menu stands beside #app and calls the app's
+     own H.go and H.nav.
+
+   From outside: HDesk.theme() reads the theme, HDesk.set('a') changes and saves it.
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.HDesk) return;
+  var KEY = 'hatoomi.u9_desk', THEMES = ['b', 'a', 'c'];
+  var root = document.documentElement, wide = window.matchMedia('(min-width:1024px)');
+
+  function read(key, fallback) { try { var v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } }
+  function theme() { var t = read(KEY, 'b'); return THEMES.indexOf(t) < 0 ? 'b' : t; }
+  function paint() { var t = theme(); if (root.dataset.desk !== t) root.dataset.desk = t; }
+  paint();
+
+  /* ---------- Places ----------
+     id: how the place is recognised, view or view:quran tab. go: what a press calls */
+  var P = {
+    home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', book: 'M4 5.2A2.2 2.2 0 0 1 6.2 3H20v18H6.2A2.2 2.2 0 0 1 4 18.8zM8 3v18M12 8h4M12 12h4',
+    grid: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z', pen: 'M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4',
+    cards: 'M4 7h12v14H4zM8 7V3h12v14h-4', check: 'M4 4h16v16H4zM8 12l3 3 5-6', gear: 'M4 7h8M16 7h4M4 17h4M12 17h8M16 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM12 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
+    find: 'M16.5 16.5 21 21M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z'
+  };
+  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + P[n] + '"/></svg>'; }
+  function go(v) { return function (H) { H.go(v); }; }
+  function nav(q) { return function (H) { H.nav('q:' + q); }; }
+  function set(sec) { return function (H) { H.go('settings'); H.uiSet(sec); }; }
+  var MENU = [
+    ['home', 'الرئيسية', 'home', go('home')], ['quran', 'القرآن', 'book', nav('hub')], ['sections', 'الأقسام', 'grid', go('sections')],
+    ['design', 'التصميم', 'pen', go('design')], ['cards', 'البطاقات', 'cards', go('cards')], ['tasks', 'المهام', 'check', go('tasks')]
+  ];
+  var SETTINGS = ['settings', 'الإعدادات', 'gear', go('settings')];
+  /* Everything the search box can open: [label, where it lives, more words to match, call] */
+  var FIND = [
+    ['الرئيسية', '', 'البداية', go('home')], ['مركز القرآن', 'القرآن', '', nav('hub')], ['المصحف', 'القرآن', 'قراءة صفحة ورد', nav('mushaf')],
+    ['التسميع', 'القرآن', 'ميكروفون صوت', nav('tashmi')], ['الحفظ', 'القرآن', 'مراجعة حلقات', nav('hifz')],
+    ['التجويد والمتون', 'القرآن', 'منهج تحفة جزرية شاطبية مخارج احكام', nav('manhaj')], ['التفسير', 'القرآن', 'ترجمة ميسر ابن كثير', nav('tafsir')],
+    ['الختمات', 'القرآن', 'خطة ختمة', nav('khatma')], ['تقدّمي', 'القرآن', 'احصائيات علامات', nav('progress')],
+    ['البحث في الآيات', 'القرآن', 'اية سورة', function (H) { H.qSearchOpen(); }], ['الآية الملوّنة', 'القرآن', 'الوان تجويد', function (H) { H.openColoredMushaf(); }],
+    ['كل الأقسام', '', '', go('sections')], ['الألمانية', 'الأقسام', 'الماني german deutsch a1 a2 b1 b2 fsp', go('german')], ['البحث العلمي', 'الأقسام', 'pubmed اوراق احصاء', go('research')],
+    ['التصميم', 'الأقسام', 'الوان خطوط مختبر', go('design')], ['العروض', 'الأقسام', 'بوربوينت شرائح', go('deck')], ['التغذية', 'الأقسام', 'وجبات سعرات', go('nutrition')],
+    ['البطاقات', 'الأقسام', 'مراجعة كلمات', go('cards')], ['مهامي اليومية', 'الأقسام', 'مهام تقويم', go('tasks')],
+    ['الإعدادات', '', '', go('settings')], ['المظهر', 'الإعدادات', 'ليلي فاتح داكن لون خط تخطيط الكمبيوتر', set('appearance')], ['القراءة', 'الإعدادات', 'خط تجويد', set('reading')],
+    ['الصوت', 'الإعدادات', 'قارئ سرعة تكرار', set('audio')], ['الإشعارات', 'الإعدادات', 'تنبيه تذكير', set('notify')], ['الخصوصية والقفل', 'الإعدادات', 'رمز سري بصمة', set('privacy')],
+    ['الذاكرة والبيانات', 'الإعدادات', 'نسخة احتياطية تصدير استيراد مسح', set('data')], ['التخزين والأوفلاين', 'الإعدادات', 'تنزيل', set('storage')], ['القواعد', 'الإعدادات', 'شاشة البداية', set('rules')], ['عن التطبيق', 'الإعدادات', 'اصدار تحديث', set('about')]
+  ];
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  /* One spelling for every way of typing the same word */
+  function plain(s) { return String(s).toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim(); }
+
+  /* ---------- The menu ---------- */
+  var side = null, box, menu, hits, found = [];
+  function item(m, i) {
+    return '<li><button type="button" class="desk-item" data-place="' + m[0] + '"' + (i ? ' aria-keyshortcuts="Alt+' + i + '"' : '') + '>' + svg(m[2]) + '<span>' + m[1] + '</span>' + (i ? '<kbd aria-hidden="true">Alt ' + i + '</kbd>' : '') + '</button></li>';
+  }
+  function build() {
+    side = document.createElement('div'); side.className = 'desk-side'; side.hidden = true;
+    side.innerHTML = '<a class="desk-skip" href="#app">تخطَّ إلى المحتوى</a>' +
+      '<button type="button" class="desk-brand" aria-label="حتومي، الرئيسية">حتومي</button>' +
+      '<div class="desk-find" role="search">' + svg('find') + '<input type="text" aria-label="ابحث عن باب أو قسم أو مهمة" aria-keyshortcuts="Control+K" placeholder="ابحث" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd aria-hidden="true">Ctrl K</kbd></div>' +
+      '<div class="desk-hits"><p class="desk-count" role="status"></p><ul></ul></div>' +
+      '<nav class="desk-menu" aria-label="القائمة"><ul>' + MENU.map(function (m, i) { return item(m, i + 1); }).join('') + '</ul><ul class="desk-end">' + item(SETTINGS, 0) + '</ul></nav>';
+    document.body.insertBefore(side, document.body.firstChild);
+    box = side.querySelector('input'); menu = side.querySelector('nav'); hits = side.querySelector('.desk-hits'); hits.hidden = true;
+    side.addEventListener('click', click);
+    side.addEventListener('keydown', keys);
+    box.addEventListener('input', search);
+  }
+  function open(fn) { var H = window.H; if (!H || !root.classList.contains('desk-on')) return; box.value = ''; search(); fn(H); sync(); }
+  function click(e) {
+    var b = e.target.closest('button,a'); if (!b) return;
+    if (b.classList.contains('desk-skip')) { e.preventDefault(); var app = document.getElementById('app'); app.tabIndex = -1; app.focus(); return; }
+    if (b.classList.contains('desk-brand')) return open(MENU[0][3]);
+    if (b.dataset.hit) return open(found[+b.dataset.hit][3]);
+    var m = MENU.concat([SETTINGS]).filter(function (x) { return x[0] === b.dataset.place; })[0]; if (m) open(m[3]);
+  }
+  function search() {
+    var q = plain(box.value), words = q.split(' ');
+    menu.hidden = !!q; hits.hidden = !q; found = [];
+    if (!q) return;
+    var tasks = read('hatoomi.tasks', []);
+    found = FIND.concat((Array.isArray(tasks) ? tasks : []).map(function (t) { return [String(t && t.text || ''), t && t.done ? 'مهمة منجزة' : 'مهمة', '', go('home')]; }))
+      .map(function (f) { var name = plain(f[0]), all = name + ' ' + plain(f[1]) + ' ' + plain(f[2]); return { f: f, ok: name && words.every(function (w) { return all.indexOf(w) >= 0; }), first: name.indexOf(q) === 0 ? 0 : name.indexOf(q) > 0 ? 1 : 2 }; })
+      .filter(function (x) { return x.ok; }).sort(function (a, b) { return a.first - b.first; }).slice(0, 8).map(function (x) { return x.f; });
+    hits.querySelector('p').textContent = found.length ? 'النتائج: ' + found.length.toLocaleString('ar-EG') : 'لا توجد نتيجة';
+    hits.querySelector('ul').innerHTML = found.map(function (f, i) { return '<li><button type="button" class="desk-item" data-hit="' + i + '"><span>' + esc(f[0]) + (f[1] ? '<small>' + esc(f[1]) + '</small>' : '') + '</span></button></li>'; }).join('');
+  }
+  /* The app turns the page of the mushaf on left and right, wherever the focus is. Keys pressed in the menu stay in it */
+  function keys(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    e.stopPropagation();
+    if (e.key === 'Escape' && box.value) { box.value = ''; search(); box.focus(); return; }
+    if (e.key === 'Enter' && e.target === box) { if (found.length) { e.preventDefault(); open(found[0][3]); } return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    var all = [box].concat([].filter.call(side.querySelectorAll('.desk-item'), function (b) { return b.offsetParent; }));
+    var i = all.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
+    if (i >= 0 && i < all.length) { e.preventDefault(); all[i].focus(); }
+  }
+  window.addEventListener('keydown', function (e) {
+    if (!root.classList.contains('desk-on') || side.hidden || e.shiftKey || document.querySelector('.sheet-bg,dialog[open]')) return;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK') { e.preventDefault(); box.focus(); box.select(); return; }
+    var n = e.altKey && !e.ctrlKey && !e.metaKey && /^Digit([1-6])$/.exec(e.code);
+    if (n) { e.preventDefault(); open(MENU[n[1] - 1][3]); }
+  }, true);
+
+  /* ---------- Following the app ---------- */
+  function place() { var s = window.history.state && window.history.state.s; return s ? s.v : ''; }
+  function sync() {
+    paint();
+    if (!side) return;
+    /* The lock screen has no bottom bar, so it gets no menu either */
+    var on = wide.matches && !!document.querySelector('#app .bottomnav');
+    root.classList.toggle('desk-on', on); side.hidden = !on;
+    if (!on) return;
+    var now = place();
+    side.querySelectorAll('[data-place]').forEach(function (b) {
+      var me = b.dataset.place === now || (b.dataset.place === 'sections' && ['german', 'research', 'deck', 'nutrition'].indexOf(now) >= 0);
+      if (me) b.setAttribute('aria-current', b.dataset.place === now ? 'page' : 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+  function start() {
+    var app = document.getElementById('app'); if (!app) return;
+    build(); sync();
+    /* Every render of the app replaces the children of #app. This runs before the next paint */
+    new MutationObserver(sync).observe(app, { childList: true });
+    if (wide.addEventListener) wide.addEventListener('change', sync); else wide.addListener(sync);
+    /* A slow computer can report the change above late, so the window's own events are heard too */
+    window.addEventListener('resize', function () { if (wide.matches !== root.classList.contains('desk-on')) sync(); });
+    window.addEventListener('load', sync);
+    window.addEventListener('popstate', function () { setTimeout(sync, 0); });
+    window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) sync(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+
+  window.HDesk = {
+    theme: theme,
+    set: function (t) { if (THEMES.indexOf(t) < 0) return false; try { localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) { return false; } sync(); return true; }
+  };
+})();
