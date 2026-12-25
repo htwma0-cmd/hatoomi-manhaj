@@ -1,6 +1,6 @@
-// v0.9-36: يخزّن /tajweed-content.json ضمن الـshell ويحوّل /api/tajweed-content إلى كاش الشبكة-أولاً
-const SHELL_VER = 'hatoomi-shell-v0.9-36';
-const APP_VER = 'v0.9-36';
+// v0.9-38: نسخة ٠.٩-٣٨ — يخدم /api/tajweed-content و/tajweed-content.json أوفلاين من كاش الـshell (شبكة أولاً ثم الـshell)
+const SHELL_VER = 'hatoomi-shell-v1.0.0';
+const APP_VER = 'v1.0.0';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tashmi-verify.js', '/tajweed-content.json'];
 const FRAME_PAGES = { '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد' };
 const PAGES = 'hatoomi-pages-v1';
@@ -149,6 +149,25 @@ self.addEventListener('fetch', e => {
       } catch (err) {}
       if (hit) return hit;
       return new Response('export function verify(){ return null; }', { status: 503, headers: { 'content-type': 'text/javascript; charset=utf-8' } });
+    })());
+    return;
+  }
+
+
+  // v0.9-38: محتوى الأحكام العلمية (١٧ باباً · ٢٤ حكماً) — شبكة أولاً ثم نسخة الـshell (يشتغل أوفلاين)
+  if (url.origin === self.location.origin && (url.pathname === '/api/tajweed-content' || url.pathname === '/tajweed-content.json')) {
+    e.respondWith((async () => {
+      let hit = null;
+      try { const c0 = await caches.open(SHELL_VER); hit = await c0.match('/tajweed-content.json'); } catch (err) {}
+      try {
+        const res = await fetchT(req, 9000);
+        if (res && res.ok) {
+          try { const c1 = await caches.open(SHELL_VER); c1.put('/tajweed-content.json', res.clone()).catch(() => {}); } catch (err) {}
+          return res;
+        }
+      } catch (err) {}
+      if (hit) return hit;
+      return new Response(JSON.stringify({ code: 503, status: 'OFFLINE', message: 'لا يوجد اتصال' }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
     })());
     return;
   }
