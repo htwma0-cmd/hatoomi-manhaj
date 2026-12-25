@@ -1,6 +1,7 @@
-const SHELL_VER = 'hatoomi-shell-v0.9-35';
-const APP_VER = 'v0.9-35';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tashmi-verify.js'];
+// v0.9-36: يخزّن /tajweed-content.json ضمن الـshell ويحوّل /api/tajweed-content إلى كاش الشبكة-أولاً
+const SHELL_VER = 'hatoomi-shell-v0.9-36';
+const APP_VER = 'v0.9-36';
+const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tashmi-verify.js', '/tajweed-content.json'];
 const FRAME_PAGES = { '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد' };
 const PAGES = 'hatoomi-pages-v1';
 const API = 'hatoomi-api-v1';
@@ -60,7 +61,7 @@ function isPageImg(url) {
   return false;
 }
 function isApi(url) {
-  return url.origin === self.location.origin && /^\/api\/(quran\/(page|words|tafsir|chapters|timings|surah)|manhaj|pubmed\/(search|abstract)|version|offline|de|data|tts|mk3d)/.test(url.pathname);
+  return url.origin === self.location.origin && /^\/api\/(quran\/(page|words|tafsir|chapters|timings|surah)|manhaj|pubmed\/(search|abstract)|version|offline|de|data|tts|mk3d|tajweed-content)/.test(url.pathname);
 }
 function isAudio(url) {
   return url.pathname.indexOf('/api/quran/audio/') === 0 || url.hostname === 'download.quranicaudio.com' || /\.mp3($|\?)/.test(url.pathname);
