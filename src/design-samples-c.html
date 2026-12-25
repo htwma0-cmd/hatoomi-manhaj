@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<!-- Hatoomi design sample. Direction C: warm card-based. Standalone: no libraries, no network.
+     Same texts as samples a and b. This direction has its own home layout, a sections view,
+     three identity colours (clay, emerald and blue) and a night mode for each of them. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>حتومي: عيّنة تصميم</title>
+<style>
+/* ---------- Tokens: one colour structure for every identity ----------
+   1. White is the ground.
+   2. The quiet steps (wash, soft, line, text) are white and black with a breath of the identity hue.
+   3. The identity colour leads: the reading card, buttons, progress and the current screen.
+   4. Each section keeps one colour of its own. All of them share the same lightness and strength.
+   An identity is only a hue and a leading colour for day and night. The steps are written once for
+   the day and once for the night. A picker swatch repeats data-identity, so it shows its own colours. */
+:root,[data-identity]{
+  --h:45; --day:#a33d1d; --night:#ab441f;               /* clay, the default identity */
+  --bg:#fff; --card:#fff;
+  --wash:oklch(.97 .008 var(--h)); --soft:oklch(.93 .034 var(--h)); --line:oklch(.905 .016 var(--h));
+  --muted:oklch(.49 .026 var(--h)); --ink:oklch(.25 .03 var(--h));
+  --accent:var(--day); --accent-ink:var(--accent); --on-accent:#fff;
+  --deep:color-mix(in oklab,var(--accent),#000 28%);    /* on the accent card: bar track */
+  --ring:color-mix(in oklab,var(--accent),#fff 20%);    /* on the accent card: arch frame */
+  --lamp:#ffd98f; --arch:var(--lamp);                   /* what the arch opens on: daylight, or the night sky below */
+  --tile:.94 .03; --mark:.46 .091;                      /* section colours: lightness and strength. --s is the hue */
+  --cast:oklch(.45 .05 var(--h)/.28);
+  --font:"Dubai","SF Arabic Rounded","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --fs-s:14px; --fs:16px; --fs-l:20px; --fs-xl:29px;
+  --r:24px; --r-s:16px; --gap:16px; --g:10px; --block:36px; --max:640px; --tap:48px;
+  --shadow:0 1px 0 var(--line),0 14px 28px -20px var(--cast);
+  --safe:env(safe-area-inset-bottom,0px);
+}
+[data-identity=emerald]{--h:170;--day:#0f6b53;--night:#14735a} /* the live app's emerald */
+[data-identity=blue]{--h:250;--day:#1c5d99;--night:#2265a3}    /* the live app's blue */
+[data-theme=dark],[data-theme=dark] [data-identity]{
+  --bg:oklch(.18 .02 var(--h)); --card:oklch(.25 .027 var(--h));
+  --wash:oklch(.215 .024 var(--h)); --soft:oklch(.345 .05 var(--h)); --line:oklch(.35 .032 var(--h));
+  --muted:oklch(.755 .03 var(--h)); --ink:oklch(.95 .012 var(--h));
+  --accent:var(--night); --accent-ink:oklch(.8 .1 var(--h));
+  --arch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 148' fill='%23ffd98f'%3E%3Cpath d='M64 55.5A17 17 0 0 1 43 34.5 17 17 0 1 0 64 55.5z'/%3E%3Ccircle cx='64' cy='88' r='1.8'/%3E%3Ccircle cx='28' cy='104' r='1.3'/%3E%3C/svg%3E") 50% 0/100% auto no-repeat,oklch(.27 .05 var(--h));
+  --tile:.29 .038; --mark:.83 .087;
+  --cast:#0009;
+}
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 var(--fs)/1.55 var(--font);padding-bottom:calc(108px + var(--safe));overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+button:active{transform:scale(.97)}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,p{margin:0}
+h1:focus{outline:0}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+.ico{width:24px;height:24px;flex:none}
+.top,.view,.foot{max-width:var(--max);margin-inline:auto;padding-inline:var(--gap)}
+h1{font-size:var(--fs-xl);font-weight:700;line-height:1.35}
+h2{font-size:var(--fs-l);font-weight:700;line-height:1.4}
+.row{display:flex;justify-content:space-between;align-items:center}
+.t{font-weight:700;font-size:17px;line-height:1.4}
+.s{font-size:var(--fs-s);line-height:1.5;color:var(--muted)}
+.s[dir]{text-align:right} /* a Latin subtitle still lines up with its Arabic title */
+.bar{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--accent-ink)}
+/* ---------- Header ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:14px}
+.brand{min-height:var(--tap);padding:0 20px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-weight:700}
+.tools{display:flex;gap:8px}
+.tools button{width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;background:var(--wash)}
+/* ---------- Home, part 1: today ---------- */
+.hello{padding:22px 4px 16px}
+.hello p,.hubhead p{color:var(--muted)}
+/* Reading: the one saturated card. The arch stands on its lower edge */
+.read button{position:relative;overflow:hidden;display:block;width:100%;min-height:206px;padding:24px 22px;padding-inline-end:166px;
+  border-radius:var(--r);background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow)}
+.read button::before,.doors li:first-child .door::after{content:"";position:absolute;inset-inline-end:36px;bottom:0;width:92px;height:148px;
+  border-radius:46px 46px 0 0;background:var(--arch);box-shadow:0 0 0 14px var(--ring)}
+.k{display:block;font-size:var(--fs-s)}
+.big{display:block;margin:2px 0 18px;font-size:25px;font-weight:700;line-height:1.35}
+.read .bar{background:var(--deep)}
+.read .bar i{background:var(--lamp)}
+.meta{display:flex;justify-content:space-between;margin-top:8px;font-size:var(--fs-s);white-space:nowrap}
+.pct{font-weight:700}
+/* Tasks: a quiet card on white */
+.tasks{margin-top:14px;padding:16px;border-radius:var(--r);background:var(--wash)}
+.tasks .row{padding-inline:4px}
+.tasks li{display:flex;align-items:center;gap:4px}
+.tasks label{flex:1;padding:10px 0;overflow-wrap:anywhere}
+.tasks .done label{color:var(--muted);text-decoration:line-through}
+.tasks input[type=checkbox]{appearance:none;width:46px;height:46px;margin:0;flex:none;border:10px solid transparent;border-radius:18px;
+  background:padding-box;box-shadow:inset 0 0 0 2px var(--accent-ink);cursor:pointer}
+.tasks input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 7px var(--accent),inset 0 0 0 14px var(--lamp)}
+.tasks form{display:flex;gap:8px;margin-top:8px}
+.tasks form input{flex:1;min-width:0;height:var(--tap);border:0;border-radius:var(--r-s);background:var(--card);padding:0 14px}
+.tasks form input::placeholder{color:var(--muted);opacity:1}
+.tasks form button{min-width:72px;height:var(--tap);border-radius:var(--r-s);text-align:center;background:var(--accent);color:var(--on-accent);font-weight:700}
+/* ---------- Home, part 2: in progress. A band across the screen sets it apart ---------- */
+.continue{margin-top:var(--block);padding-block:26px 30px;background:var(--wash);box-shadow:0 0 0 100vmax var(--wash);clip-path:inset(0 -100vmax)}
+.continue h2{margin:0 4px 12px}
+.continue ul{padding:4px 16px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.continue li+li{border-top:1px solid var(--line)}
+.cont{display:grid;grid-template:"ico t s" auto "ico bar bar" auto/48px 1fr auto;gap:6px 14px;align-items:center;width:100%;padding:14px 0}
+.cont .ico{grid-area:ico;width:48px;height:48px;padding:12px;border-radius:var(--r-s);background:oklch(var(--tile) var(--s));color:oklch(var(--mark) var(--s))}
+.cont .t{grid-area:t}.cont .s{grid-area:s}.cont .bar{grid-area:bar}
+/* ---------- Home, part 3: the sections ---------- */
+.sections{margin-top:28px}
+.sections .row{padding-inline:4px;margin-bottom:8px}
+.more{display:flex;align-items:center;gap:2px;min-height:var(--tap);font-size:var(--fs-s);font-weight:700;color:var(--accent-ink)}
+.more .ico{width:18px;height:18px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--g)}
+.tiles li{grid-column:span 2}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:16px;width:100%;height:100%;min-height:108px;padding:14px 12px;
+  border-radius:20px;background:oklch(var(--tile) var(--s))}
+.tile .ico{width:28px;height:28px;color:oklch(var(--mark) var(--s))}
+.tile .t{font-size:var(--fs)}
+/* Progress and settings are not for learning: neutral, half a row each */
+.tiles li:nth-child(n+7){grid-column:span 3}
+.tile.plain{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;min-height:60px;padding:0 16px;background:var(--wash)}
+.plain .ico{color:var(--accent-ink)}
+/* ---------- Sections view: every section with its details ---------- */
+.list{display:grid;gap:var(--g)}
+.sec{display:grid;grid-template:"ico t" auto "ico s" auto/50px 1fr;gap:0 14px;align-items:center;width:100%;min-height:84px;padding:16px;
+  border-radius:var(--r);background:oklch(var(--tile) var(--s))}
+.sec .ico{grid-area:ico;width:50px;height:50px;padding:12px;border-radius:var(--r-s);background:var(--card);color:oklch(var(--mark) var(--s))}
+.sec.plain{background:var(--wash)}
+.sec.plain .ico{color:var(--accent-ink)}
+/* ---------- Quran hub: one section, so its doors share the identity colour ---------- */
+.back{display:inline-flex;align-items:center;gap:4px;min-height:var(--tap);margin-top:14px;padding:0 12px 0 18px;border-radius:99px;background:var(--wash)}
+.back .ico{width:20px;height:20px}
+.hubhead{padding:18px 4px 16px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.door{display:flex;flex-direction:column;width:100%;height:100%;min-height:150px;padding:16px;border-radius:var(--r);background:var(--wash)}
+.door .ico{width:46px;height:46px;padding:11px;border-radius:var(--r-s);background:var(--card);color:var(--accent-ink)}
+.door .t{margin-top:auto;padding-top:14px}
+.door .s{text-wrap:balance}
+.doors li:first-child{grid-column:1/-1}
+.doors li:first-child .door{position:relative;overflow:hidden;min-height:196px;padding:22px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow)}
+.doors li:first-child .t{font-size:27px}
+.doors li:first-child .s{color:inherit;max-width:12em}
+/* ---------- Footer, floating bar, notice ---------- */
+.foot{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+.foot span{display:block}
+.direction{color:var(--ink)}
+.nav{position:fixed;inset:auto 0 calc(12px + var(--safe));width:min(358px,calc(100% - 32px));margin-inline:auto;display:flex;gap:4px;padding:6px;
+  border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 12px 30px -10px var(--cast)}
+.nav button{flex:1;min-height:58px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+.nav [aria-current]{background:var(--soft);color:var(--ink);font-weight:700}
+.nav [aria-current] .ico{color:var(--accent-ink)}
+.toast{position:fixed;inset-inline:24px;bottom:calc(98px + var(--safe));max-width:380px;margin-inline:auto;padding:14px 18px;border-radius:var(--r-s);
+  background:var(--ink);color:var(--bg);font-size:var(--fs-s);text-align:center;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.toast.on{visibility:visible;opacity:1;transform:none}
+/* ---------- Identity picker: a bottom sheet with a small preview of each identity ---------- */
+.sheet{width:min(480px,100%);max-width:100%;margin:auto auto 0;padding:0;border:0;border-radius:var(--r) var(--r) 0 0;background:var(--card);color:var(--ink)}
+.sheet::backdrop{background:rgba(20,20,20,.22)} /* light, so the new colours show behind the sheet */
+.sheet form{padding:22px var(--gap) calc(20px + var(--safe))} /* padding sits here: a tap on the dialog itself is a tap outside */
+.sheet h2{margin:0 4px 14px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.option{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);font-weight:700}
+.option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer} /* the whole card is the control */
+.mini{display:grid;grid-template:48px 32px/1fr 1fr;gap:6px;width:100%;padding:8px;border-radius:var(--r-s);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.mini i{border-radius:8px;background:var(--wash)}
+.mini i:first-child{grid-column:1/-1;overflow:hidden;display:flex;justify-content:flex-end;align-items:flex-end;padding-inline-end:10px;background:var(--accent)}
+.mini i:first-child::before{content:"";width:20px;height:34px;border-radius:10px 10px 0 0;background:var(--arch);box-shadow:0 0 0 3px var(--ring)}
+.mini i:last-child{background:var(--soft)}
+.option .name{padding:2px 14px;border-radius:99px}
+.option :checked~.mini{box-shadow:0 0 0 3px var(--accent-ink)}
+.option :checked~.name{background:var(--accent);color:var(--on-accent)}
+.option :focus-visible~.mini{outline:3px solid var(--ink);outline-offset:5px}
+.sheet-close{display:block;width:100%;min-height:var(--tap);margin-top:20px;border-radius:var(--r-s);background:var(--accent);color:var(--on-accent);font-weight:700;text-align:center}
+/* ---------- Other widths ---------- */
+@media (max-width:359px){
+  .read button{padding-inline-end:122px}
+  .read button::before{inset-inline-end:24px;width:66px}
+}
+@media (min-width:600px){
+  .sheet{margin:auto;border-radius:var(--r)}
+  .tiles{grid-template-columns:repeat(12,1fr)}.tiles li:nth-child(n+7){grid-column:span 6}
+  .doors{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+/* Apply the saved choices before the first paint, so the default colours never flash */
+try {
+  document.documentElement.dataset.identity = localStorage.getItem('hatoomi.sample.identity') || 'clay';
+  document.documentElement.dataset.theme = localStorage.getItem('hatoomi.sample.theme') || 'light';
+} catch { /* storage blocked: start with the defaults */ }
+</script>
+</head>
+<body>
+<header class="top">
+  <button class="brand" data-go="home" aria-label="حتومي، الرئيسية">حتومي</button>
+  <div class="tools">
+    <button id="themeBtn" aria-label="الوضع الليلي"></button>
+    <button id="identityBtn" aria-label="لون الهوية" aria-haspopup="dialog"></button>
+    <button class="gear" data-demo="الإعدادات" aria-label="الإعدادات"></button>
+  </div>
+</header>
+
+<main id="home" class="view" aria-label="الرئيسية"></main>
+<main id="hub" class="view" aria-label="مركز القرآن" hidden></main>
+<main id="sections" class="view" aria-label="الأقسام" hidden></main>
+
+<footer class="foot">
+  <strong class="direction">الاتجاه ج: بطاقات دافئة</strong>
+  <span>عيّنة تصميم، والأرقام للعرض فقط</span>
+</footer>
+
+<nav class="nav" aria-label="التنقل الرئيسي">
+  <button data-go="home" data-ico="home" aria-label="الرئيسية"><span>الرئيسية</span></button>
+  <button data-go="hub" data-ico="bookopen" aria-label="القرآن"><span>القرآن</span></button>
+  <button data-go="sections" data-ico="layers" aria-label="الأقسام"><span>الأقسام</span></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="sheet" id="identityDlg" aria-labelledby="identityTitle">
+  <form method="dialog">
+    <h2 id="identityTitle">لون الهوية</h2>
+    <div class="options" id="options" role="radiogroup" aria-labelledby="identityTitle"></div>
+    <button class="sheet-close" aria-label="تم، أغلق النافذة">تم</button>
+  </form>
+</dialog>
+
+<script>
+'use strict';
+/* ---------- Sample content: the same texts as in samples a and b ---------- */
+// [icon, title, subtitle, hue, target view]. The hue is the section's own colour in every identity.
+// The last two are not for learning, so they stay neutral
+const SECTIONS = [
+  ['book', 'القرآن', 'المصحف · التفسير · التسميع · الحفظ · التجويد', 170, 'hub'],
+  ['globe', 'الألمانية', 'Netzwerk neu A1–A2 · B1/B2 · FSP', 80],
+  ['flask', 'البحث العلمي', '٨ مستويات · ٥ أوراق · أدوات · خطة ١٢ أسبوع', 250],
+  ['palette', 'التصميم', '٨ دروس + مختبر ألوان ومقياس خطوط', 345],
+  ['deck', 'العروض', '٤ دروس + مولّد مخطط العرض', 38],
+  ['leaf', 'التغذية', '٤ دروس + حاسبة الاحتياج', 125],
+  ['chart', 'تقدّمي', 'وردك وصفحاتك وعلاماتك'],
+  ['settings', 'الإعدادات', 'المظهر · القراءة · الصوت · الخصوصية']
+];
+// [icon, title, status, percent, hue of its section]
+const CONTINUE = [
+  ['globe', 'الألمانية', '٦ من ٢٤ درسًا', 25, 80],
+  ['flask', 'البحث العلمي', '٢ من ٨ مستويات', 25, 250],
+  ['layers', 'المنهج والتجويد', '٤ من ١٠ أبواب', 40, 170],
+  ['palette', 'الدروس الجانبية', '٨ من ١٦ درسًا', 50, 345]
+];
+// The nine doors, worded as in the live Quran hub
+const DOORS = [
+  ['book', 'المصحف', 'تابع القراءة من صفحة ١٢١ من ٦٠٤'],
+  ['mic', 'التسميع', 'تسميع كلمة بكلمة مع الصوت'],
+  ['bookmark', 'الحفظ', 'حلقات مراجعة وورد يومي'],
+  ['layers', 'التجويد والمتون', 'تحفة · جزرية · شاطبية · مخارج · خطة'],
+  ['bookopen', 'التفسير', '٢٩ تفسيرًا/ترجمة · الميسّر وابن كثير'],
+  ['search', 'البحث والانتقال', 'ابحث في كل آيات المصحف واقفز لنتيجة'],
+  ['palette', 'الآية الملوّنة', 'المصحف بأحكام التجويد ملوّنة'],
+  ['check', 'الختمات', 'خطط ختمة بمدة · متابعة · تذكير يومي'],
+  ['settings', 'إعدادات القرآن', 'الورق · الخط · الطبعة · نطق الكلمة']
+];
+let tasks = [
+  { text: 'قراءة ورد اليوم', done: true },
+  { text: 'مراجعة بطاقات الألمانية', done: false }
+];
+// The home has three parts: today (reading and tasks), what is in progress, and the way to every section
+const HOME_ORDER = ['hello', 'read', 'tasks', 'continue', 'sections'];
+
+/* ---------- Icons (24px strokes, same family as the live app) ---------- */
+const ICONS = {
+  home: '<path d="M3 10.8 12 3l9 7.8V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  book: '<path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H20v18H6.2A2.2 2.2 0 0 1 4 18.8z"/><path d="M8 3v18M12 8h4M12 12h4"/>',
+  bookopen: '<path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.2-.9-1.7-.9-2.7 0-.9.7-1.5 1.7-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/>',
+  check: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.4 2.4 4.6-5"/>',
+  settings: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3z"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5 8a2.4 2.4 0 0 0 2 3.6h10a2.4 2.4 0 0 0 2-3.6l-5-8V3"/><path d="M7.5 15h9"/>',
+  deck: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  leaf: '<path d="M20 4C10 4 4 8.5 4 15a5 5 0 0 0 5 5c6.5 0 11-6 11-16z"/><path d="M4 20c2-5 6-8 11-10"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  back: '<path d="m9 5 7 7-7 7"/>',
+  more: '<path d="m15 5-7 7 7 7"/>',
+  moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'
+};
+const icon = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = id => document.getElementById(id);
+
+/* ---------- Templates ---------- */
+const ar = n => n.toLocaleString('ar-EG');
+// One entry (section or door): icon, title, subtitle. A tile on the home shows no subtitle.
+// The space before a separator dot does not break, so no line starts with the dot
+const entry =(cls, [ico, title, sub, hue, go], short) => `<li${hue ? ` style="--s:${hue}"` : ''}>
+  <button class="${cls}" ${go ? `data-go="${go}"` : `data-demo="${title}"`} aria-label="${title}: ${sub}">${icon(ico)}<span class="t">${title}</span>${short ? '' : `<span class="s" dir="auto">${sub.replace(/ ·/g, '&nbsp;·')}</span>`}</button></li>`;
+const bar = pct => `<span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span>`;
+
+const BLOCKS = {
+  hello: () => {
+    const date = new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+    return `<div class="hello"><h1 tabindex="-1">أهلًا يا حاتم</h1><p>${date}</p></div>`;
+  },
+  read: () => `<section class="read"><button data-demo="المصحف" aria-label="تابع القراءة من صفحة ١٢١">
+    <span class="k">تابع القراءة</span><span class="big">نكمل من صفحة&nbsp;١٢١</span>${bar(20)}
+    <span class="meta"><span>١٢١ صفحة من ٦٠٤</span><span class="pct">٢٠٪</span></span></button></section>`,
+  tasks: () => `<section class="tasks"><div class="row"><h2>مهام اليوم</h2><span class="s" id="taskCount"></span></div><ul id="taskList"></ul>
+    <form id="taskForm"><input id="newTask" type="text" aria-label="مهمة جديدة" placeholder="مهمة جديدة…" autocomplete="off"><button aria-label="أضف المهمة">أضف</button></form></section>`,
+  continue: () => `<section class="continue"><h2>واصل فيه</h2><ul>${CONTINUE.map(([i, t, s, p, hue]) => `<li style="--s:${hue}">
+    <button class="cont" data-demo="${t}" aria-label="${t}: ${s}">${icon(i)}<span class="t">${t}</span><span class="s">${s}</span>${bar(p)}</button></li>`).join('')}</ul></section>`,
+  sections: () => `<section class="sections"><div class="row"><h2>الأقسام</h2><button class="more" data-go="sections" aria-label="كل الأقسام بالتفاصيل">التفاصيل ${icon('more')}</button></div>
+    <ul class="tiles">${SECTIONS.map(s => entry(s[3] ? 'tile' : 'tile plain', s, true)).join('')}</ul></section>`
+};
+
+const countTasks = () => { $('taskCount').textContent = `تم ${ar(tasks.filter(t => t.done).length)} من ${ar(tasks.length)}`; };
+function drawTasks() {
+  $('taskList').innerHTML = tasks.map((t, i) =>
+    `<li class="${t.done ? 'done' : ''}"><input type="checkbox" id="task${i}" data-task="${i}" aria-label="تمّت المهمة: ${esc(t.text)}" ${t.done ? 'checked' : ''}><label for="task${i}">${esc(t.text)}</label></li>`).join('');
+  countTasks();
+}
+
+/* ---------- Behaviour ---------- */
+let toastTimer;
+function notice(name) {
+  $('toast').textContent = `«${name}» لا يفتح هنا، هذه عيّنة تصميم`;
+  $('toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2600);
+}
+// The hash holds the current view, so the browser back button works.
+// The slash keeps it from matching an element id, which would make the browser scroll to it
+const VIEWS = ['home', 'hub', 'sections'];
+function show(moveFocus) {
+  const view = VIEWS.includes(location.hash.slice(2)) ? location.hash.slice(2) : 'home';
+  for (const id of VIEWS) $(id).hidden = id !== view;
+  document.querySelectorAll('.nav [data-go]').forEach(b =>
+    b.dataset.go === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  $('toast').classList.remove('on');
+  scrollTo(0, 0);
+  if (moveFocus) $(view).querySelector('h1').focus({ preventScroll: true });
+}
+
+$('home').innerHTML = HOME_ORDER.map(k => BLOCKS[k]()).join('');
+$('hub').innerHTML = `<button class="back" data-go="home" aria-label="رجوع إلى الرئيسية">${icon('back')}<span>رجوع</span></button>
+  <div class="hubhead"><h1 tabindex="-1">مركز القرآن</h1><p>كل أبواب القرآن في مكان واحد: ٩ أبواب</p></div>
+  <ul class="doors">${DOORS.map(d => entry('door', d)).join('')}</ul>`;
+$('sections').innerHTML = `<div class="hubhead"><h1 tabindex="-1">كل الأقسام</h1><p>٨ أقسام</p></div>
+  <ul class="list">${SECTIONS.map(s => entry(s[3] ? 'sec' : 'sec plain', s)).join('')}</ul>`;
+document.querySelector('.gear').innerHTML = icon('settings');
+document.querySelectorAll('.nav button').forEach(b => b.insertAdjacentHTML('afterbegin', icon(b.dataset.ico)));
+drawTasks();
+show(false);
+
+addEventListener('hashchange', () => show(true));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go],[data-demo]');
+  if (!b) return;
+  if (b.dataset.go) location.hash = '/' + b.dataset.go; else notice(b.dataset.demo);
+});
+document.addEventListener('change', e => {
+  if (!e.target.dataset.task) return;
+  tasks[e.target.dataset.task].done = e.target.checked;
+  e.target.closest('li').classList.toggle('done', e.target.checked);
+  countTasks();
+});
+$('taskForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = $('newTask').value.trim();
+  if (!text) return $('newTask').focus();
+  tasks.push({ text, done: false });
+  $('newTask').value = '';
+  drawTasks();
+});
+
+/* ---------- Identity colour and night mode. Both choices are shared with desktop-sample-c.html ---------- */
+// [id used in the CSS tokens, name]. Emerald and blue are named as in the live app's settings
+const IDENTITIES = [['clay', 'فخّاري'], ['emerald', 'زمردي'], ['blue', 'أزرق']];
+const root = document.documentElement;
+const save = (key, value) => { try { localStorage.setItem(key, value); } catch { /* storage blocked: lasts until reload */ } };
+function paint(identity, theme) {
+  root.dataset.identity = identity;
+  root.dataset.theme = theme;
+  $('themeBtn').innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
+  $('themeBtn').setAttribute('aria-pressed', theme === 'dark');
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).backgroundColor;
+}
+// A damaged saved value falls back to clay by day
+paint(IDENTITIES.some(([id]) => id === root.dataset.identity) ? root.dataset.identity : 'clay', root.dataset.theme === 'dark' ? 'dark' : 'light');
+$('themeBtn').addEventListener('click', () => {
+  paint(root.dataset.identity, root.dataset.theme === 'dark' ? 'light' : 'dark');
+  save('hatoomi.sample.theme', root.dataset.theme);
+});
+
+$('identityBtn').innerHTML = icon('palette');
+// data-identity on each option gives its preview that identity's own colours
+$('options').innerHTML = IDENTITIES.map(([id, name]) =>
+  `<label class="option" data-identity="${id}"><input type="radio" name="identity" value="${id}" aria-label="${name}" ${id === root.dataset.identity ? 'checked' : ''}>
+    <span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><span class="name">${name}</span></label>`).join('');
+
+$('identityBtn').addEventListener('click', () => {
+  $('identityDlg').showModal();
+  $('options').querySelector(':checked').focus();
+});
+$('options').addEventListener('change', e => {
+  paint(e.target.value, root.dataset.theme);
+  save('hatoomi.sample.identity', e.target.value);
+});
+$('identityDlg').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+</script>
+</body>
+</html>
