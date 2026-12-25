@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>مركز IELTS وTOEFL</title>
+<link rel="icon" href="data:,">
+<style>
+/* ===== Design tokens (the only :root block) ===== */
+:root{
+  --bg:#f7f4ed; --panel:#ffffff; --panel2:#f1ecdf; --line:#d9d2c1; --line-strong:#8b9189;
+  --text:#15241e; --muted:#53655c; --accent:#0f6b53; --accent-dark:#0b5340; --accent-soft:#e0eee8; --on-accent:#ffffff;
+  --gold:#7d5a1a; --gold-soft:#f6ecd6;
+  --ok:#17663a; --ok-soft:#e2f2e6; --bad:#a3301a; --bad-soft:#fbe8e3;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --r1:10px; --r2:16px; --tap:48px;
+  --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
+  --font:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;
+  --shell:720px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-m)/1.65 var(--font);padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.in-session{padding-bottom:var(--s5)}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1{font-size:1.5rem;line-height:1.35} h2{font-size:1.125rem;line-height:1.4}
+h1:focus{outline:none}
+[lang=en]{unicode-bidi:isolate}
+main{max-width:var(--shell);margin:0 auto;padding:var(--s4);display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr)}
+.muted{color:var(--muted)} .small{font-size:var(--fs-s)}
+.row{display:flex;align-items:center;gap:var(--s2)} .grow{flex:1;min-width:0}
+.stack{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Controls */
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:var(--tap);min-width:var(--tap);border-radius:var(--r1);border:1px solid var(--line-strong);background:var(--panel);padding:var(--s2) var(--s4);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:default}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.primary:hover{background:var(--accent-dark)}
+.wide{width:100%}
+.icon{padding:0;display:inline-grid;place-items:center;flex:none}
+.ghost{border-color:transparent;background:transparent}
+svg{display:block}
+.with-icon{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2)}
+
+/* Panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.today{background:var(--accent-dark);color:var(--on-accent);border:0}
+.today .primary{background:var(--on-accent);color:var(--accent-dark)}
+.today .big{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
+.notice{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r1);padding:var(--s3)}
+
+/* Deck list */
+.decks{list-style:none;display:grid;gap:var(--s2);grid-template-columns:minmax(0,1fr)}
+.deck{width:100%;text-align:start;display:grid;gap:var(--s2);padding:var(--s3) var(--s4);border-color:var(--line);border-radius:var(--r2)}
+.deck:hover{border-color:var(--accent)}
+.deck strong{font-size:1.0625rem}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.due{background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:0 var(--s3);font-size:var(--fs-s);white-space:nowrap}
+
+/* Exercise picker */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.types button{text-align:start;display:grid;align-content:space-between;min-height:76px;border-color:var(--line)}
+.types strong{font-weight:600}
+
+/* Word rows */
+.words{list-style:none}
+.words li{display:flex;gap:var(--s3);align-items:center;padding:var(--s2) 0;border-top:1px solid var(--line)}
+.words li:first-child{border-top:0}
+summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::before{content:"";width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-end:var(--s3)}
+details[open]>summary::before{transform:rotate(-135deg)}
+
+/* Session */
+.top{display:flex;align-items:center;gap:var(--s3)} .top .bar{margin-top:var(--s1)}
+.prompt{font-size:var(--fs-l);line-height:1.6}
+.sentence{font-size:var(--fs-l);line-height:2;text-align:left}
+.word{font-size:var(--fs-xl);font-weight:700;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.audio{display:grid;grid-template-columns:2fr 1fr;gap:var(--s2)}
+.answer{width:100%;min-height:56px;border:2px solid var(--line-strong);border-radius:var(--r1);background:var(--panel);padding:var(--s2) var(--s4);font-size:var(--fs-l);text-align:left}
+.answer.good{border-color:var(--ok);background:var(--ok-soft)} .answer.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.gap{display:inline-block;min-width:4em;border-bottom:2px solid var(--accent);text-align:center;line-height:1.4}
+.options{display:grid;gap:var(--s2)}
+.options button{text-align:start;font-size:1.0625rem}
+button.good,button.good:disabled{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:600}
+button.wrong,button.wrong:disabled{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:600}
+button.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.tray{display:flex;flex-wrap:wrap;gap:var(--s2);align-content:flex-start;min-height:120px;padding:var(--s3);border-radius:var(--r1);border:2px dashed var(--line-strong);background:var(--panel)}
+.tray.bank{border:0;background:var(--panel2);min-height:72px}
+.tray.good{border:2px solid var(--ok)} .tray.wrong{border:2px solid var(--bad)}
+.chip{font-size:1.0625rem;padding:var(--s2) var(--s3)}
+.tray .chip{touch-action:none;user-select:none;-webkit-user-select:none}
+.chip.drag{position:relative;z-index:5;border-color:var(--accent);box-shadow:0 6px 16px rgb(18 48 36 / .25)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.pairs>div{display:grid;gap:var(--s2);grid-auto-rows:1fr}
+.pairs button{padding:var(--s2);min-height:60px;overflow-wrap:anywhere;hyphens:auto}
+.fb{border-radius:var(--r2);padding:var(--s4);display:grid;gap:var(--s2);border:1px solid}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)} .fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb h2{color:var(--ok)} .fb.no h2{color:var(--bad)}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.grades button{padding:var(--s2) var(--s1);display:grid;gap:0;justify-items:center;min-height:60px}
+.score{font-size:3rem;font-weight:700;line-height:1.1;color:var(--accent)}
+
+/* Progress table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse} th,td{padding:var(--s2);text-align:start;border-top:1px solid var(--line);white-space:nowrap}
+thead th{border-top:0;font-size:var(--fs-s);color:var(--muted)} tbody th{white-space:normal;font-weight:600}
+
+/* Bottom navigation */
+nav{position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom,0px));z-index:10}
+nav>div{max-width:var(--shell);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:var(--s2)}
+nav button{border-color:transparent;background:transparent;padding:var(--s2)}
+nav button[aria-current]{background:var(--accent-soft);color:var(--accent-dark);font-weight:600}
+[hidden]{display:none!important}
+@media (min-width:640px){.decks{grid-template-columns:repeat(2,minmax(0,1fr))}.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){button{transition:background-color .15s,border-color .15s}.fb{animation:rise .18s ease-out}@keyframes rise{from{transform:translateY(8px)}}}
+
+/* English course additions */
+.accents{display:flex;gap:var(--s1);flex:none;direction:ltr}
+.chip2{display:inline-flex;align-items:center;gap:2px;padding:0 var(--s2);font-size:var(--fs-s);font-weight:600;border-color:var(--line)}
+.chip2 svg{width:18px;height:18px}
+.ipa{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif;color:var(--muted);font-weight:400}
+.text{font-size:1.0625rem;line-height:1.8;text-align:left} .text p+p{margin-top:var(--s3)}
+.text mark{background:var(--gold-soft);color:var(--gold);border-radius:4px;padding:0 3px}
+.ltr{direction:ltr;text-align:left}
+.lines{list-style:none;display:grid;gap:var(--s2)} .lines li{padding:var(--s2) var(--s3);border-radius:var(--r1);text-align:left}
+.lines li.on{background:var(--accent-soft)}
+del{color:var(--bad)} ins{color:var(--ok);font-weight:600;text-decoration:none}
+td,th{white-space:normal;vertical-align:top} td [lang=en]{display:inline-block}
+textarea{width:100%;min-height:180px;border:2px solid var(--line-strong);border-radius:var(--r1);background:var(--panel);padding:var(--s3);line-height:1.7;resize:vertical}
+a.link{display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:var(--s2) var(--s4);border:1px solid var(--line-strong);border-radius:var(--r1);background:var(--panel);color:var(--accent-dark);font-weight:600;text-decoration:none;text-align:center}
+.sections{display:grid;gap:var(--s2);list-style:none} .sections button{width:100%;text-align:start;display:flex;align-items:center;gap:var(--s3);border-color:var(--line)}
+.done{color:var(--ok);flex:none} .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.q{display:grid;gap:var(--s2);padding-top:var(--s3);border-top:1px solid var(--line)} .q:first-of-type{border-top:0;padding-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:var(--s2);text-align:center} .stats strong{display:block;font-size:1.5rem;line-height:1.3}
+nav button{min-width:0;font-size:.9375rem;padding-inline:2px}
+ol.steps{margin:0;padding-inline-start:1.4em;display:grid;gap:var(--s2)}
+/* Exam centre */
+.today .bar{background:rgb(255 255 255 / .25)} .today .bar i{background:var(--on-accent)}
+h3{margin:0;font-size:var(--fs-m);line-height:1.5}
+.dots{margin:0;padding:0;list-style:none;display:grid;gap:var(--s2)} .dots li{position:relative;padding-inline-start:18px} .dots li::before{content:"";position:absolute;inset-inline-start:2px;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;gap:var(--s2)} .facts span{background:var(--accent-soft);color:var(--accent-dark);border-radius:var(--r1);padding:var(--s1) var(--s3);font-size:var(--fs-s);font-weight:600}
+.yes{color:var(--ok)} .nope{color:var(--bad)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)} .three button{padding:var(--s2) var(--s1)}
+.options button[aria-pressed=true],.three button[aria-pressed=true]{font-weight:600}
+.band{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:0 var(--s3);align-items:baseline} .band dt{font-weight:700;font-size:var(--fs-l);color:var(--accent);text-align:center} .band dd{margin:0;padding:var(--s2) 0} .band dl{margin:0} dl{margin:0}
+.big-play{min-height:80px;font-size:var(--fs-l)}
+.clock{font-size:var(--fs-l);white-space:nowrap} .clock.low{color:var(--bad)}
+
+/* Text and questions: one at a time on a phone, side by side on a wide screen */
+.pane:focus{outline:none} .pane.off{display:none}
+.dock{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:var(--s2) 0 calc(var(--s3) + env(safe-area-inset-bottom,0px));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--s2)} .dock button{padding:var(--s2)}
+@media (min-width:1000px){
+  .wide-view main{max-width:1160px} .panes.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);align-items:start}
+  .dock.both{display:none} .pair .pane.mate{display:grid} .pair .source{position:sticky;top:var(--s4);max-height:calc(100vh - 110px);overflow:auto}
+}
+
+/* Complete the Words */
+.cloze{font-size:1.0625rem;line-height:3.2;text-align:left} .cloze span{white-space:nowrap}
+.cloze input{height:44px;min-width:44px;padding:0 6px;border:2px solid var(--line-strong);border-radius:8px;background:var(--panel);text-align:left;letter-spacing:1px;vertical-align:middle}
+
+/* Task 1 figures */
+.chart{--c1:#2a6fd0;--c2:#c2410c;--c3:#0f8a6a;position:relative;direction:ltr;max-width:560px;width:100%;margin:0 auto} .chart:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
+.plot{width:100%;height:auto;touch-action:pan-y} .plot text{font-size:13px;fill:var(--muted);font-variant-numeric:tabular-nums} .plot .grid{stroke:var(--line);stroke-width:1} .plot .hair{stroke:var(--line-strong);stroke-width:1}
+.plot .line,.legend .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round} .plot .pt,.legend .pt{stroke:var(--panel);stroke-width:2;paint-order:stroke}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);direction:ltr;justify-content:center} .legend li{display:flex;align-items:center;gap:6px;font-size:var(--fs-s)}
+.tip{position:absolute;top:8px;z-index:2;pointer-events:none;background:var(--panel);border:1px solid var(--line-strong);border-radius:8px;padding:var(--s1) var(--s2);font-size:var(--fs-s);line-height:1.5;text-align:left;white-space:nowrap;box-shadow:0 2px 8px rgb(18 48 36 / .15)} .tip i{display:inline-block;width:12px;height:2px;vertical-align:middle;margin-right:6px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:24px;counter-reset:s} .flow li{position:relative;border:1px solid var(--line-strong);border-radius:var(--r1);padding:var(--s2) var(--s3);text-align:left;background:var(--panel2);counter-increment:s} .flow li::before{content:counter(s) ". ";font-weight:700}
+.flow li+li::after{content:"";position:absolute;left:50%;top:-20px;width:9px;height:9px;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateX(-50%) rotate(45deg)}
+.figtable th,.figtable td{text-align:left} .figtable td{font-variant-numeric:tabular-nums}
+@media (min-width:640px){.decks.one{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" aria-label="التنقل الرئيسي" hidden></nav>
+<input id="file" type="file" accept="application/json,.json" aria-label="اختيار ملف التقدّم للاستيراد" hidden>
+
+<script>
+'use strict';
+/* ===== DOM helpers ===== */
+const $ = id => document.getElementById(id);
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'on') for (const [e, f] of Object.entries(v)) el.addEventListener(e, f);
+    else if (k === 'cls') el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(Infinity).filter(x => x != null && x !== false && x !== ''));
+  return el;
+}
+const en = (text, cls) => h('span', { lang:'en', dir:'ltr', cls }, text);
+const isAr = s => /[\u0600-\u06ff]/.test(s);
+// Arabic text with English fragments: isolate each English run so the direction stays right
+const rich = s => s.split(/([A-Za-z](?:[A-Za-z0-9 ',.!?/–-]*[A-Za-z0-9!?])?)/).map((p, i) => i % 2 ? en(p) : p);
+const mix = s => isAr(s) ? rich(s) : en(s);
+const btn = (label, fn, cls, ...kids) => h('button', { type:'button', 'aria-label':label, cls, on:{ click:fn } }, kids.length ? kids : label);
+function svg(path) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  for (const [k, v] of Object.entries({ viewBox:'0 0 24 24', width:24, height:24, fill:'none', stroke:'currentColor', 'stroke-width':2, 'stroke-linecap':'round', 'stroke-linejoin':'round', 'aria-hidden':'true' })) s.setAttribute(k, v);
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', path); s.append(p);
+  return s;
+}
+const ICON = { sound:'M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12', back:'M9 5l7 7-7 7', close:'M6 6l12 12M18 6L6 18', check:'M5 13l4 4L19 7' };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const go = hash => { if (location.hash.slice(1) === hash) render(); else location.hash = hash; };
+const bar = (pct, label) => h('div', { cls:'bar', role:'progressbar', 'aria-label':label, 'aria-valuemin':0, 'aria-valuemax':100, 'aria-valuenow':Math.round(pct) }, h('i', { style:`width:${pct}%` }));
+const header = (title, sub, back) => h('header', { cls:'top' }, back != null && btn('العودة', () => go(back), 'icon', svg(ICON.back)), h('div', { cls:'grow' }, h('h1', { tabindex:-1 }, title), sub && h('p', { cls:'muted' }, sub)));
+
+/* ===== Days, storage ===== */
+const DAY = 864e5;
+// Day number in the user's own time zone
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / DAY); };
+const int = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
+const cleanDays = a => Array.isArray(a) ? [...new Set(a.filter(d => int(d, 1e6)))].sort((x, y) => x - y).slice(-800) : [];
+// Consecutive active days that end today, or yesterday if today has not started yet
+function streakOf(days) {
+  const set = new Set(days); let d = today(), n = 0;
+  if (!set.has(d)) d--;
+  while (set.has(d)) { n++; d--; }
+  return n;
+}
+let storageOk = true;
+const put = (key, value) => { try { localStorage.setItem(key, value); return storageOk = true; } catch { return storageOk = false; } };
+const get = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+const storageNotice = () => !storageOk && h('p', { cls:'notice', role:'alert' }, 'تعذّر الحفظ على هذا الجهاز. صدّر تقدّمك إلى ملف قبل إغلاق الصفحة.');
+function download(name, data) {
+  const d = new Date(), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type:'application/json' }));
+  const a = h('a', { href:url, download:`${name}-${stamp}.json` }); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1e4);
+}
+
+/* ===== Speech: British and American English ===== */
+// voiceState: 'ok' = English voice found; 'none' = no speech engine, or voices but no English one;
+// 'unknown' = empty voice list. We still try then, because some phones speak without listing their voices.
+const synth = window.speechSynthesis;
+let voices = { gb:[], us:[], any:[] }, voiceState = 'unknown', waited = false, keep = null, playId = 0;
+function pickVoice() {
+  const list = synth ? synth.getVoices() : [], tag = x => x.lang.replace('_', '-').toLowerCase();
+  const local = (a, b) => b.localService - a.localService;
+  voices = { gb:list.filter(x => tag(x) === 'en-gb').sort(local), us:list.filter(x => tag(x) === 'en-us').sort(local), any:list.filter(x => /^en(-|$)/.test(tag(x))).sort(local) };
+  voiceState = voices.any.length ? 'ok' : !synth || list.length ? 'none' : 'unknown';
+}
+const noVoice = () => voiceState === 'none';
+function utterance(text, o = {}) {
+  const acc = o.acc || accent(), pool = voices[acc].length ? voices[acc] : voices.any;
+  const u = new SpeechSynthesisUtterance(text.replace(/[[\]]/g, ''));
+  u.lang = acc === 'us' ? 'en-US' : 'en-GB';
+  const second = o.second && pool.length > 1; if (pool.length) u.voice = pool[second ? 1 : 0];
+  u.pitch = o.second && !second ? 1.35 : 1;                    // one voice only: a higher pitch marks the second speaker
+  u.rate = o.slow ? 0.6 : 0.95;
+  u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') soundFailed(); };
+  return u;
+}
+function stopSpeech() { playId++; if (synth) synth.cancel(); }
+function speak(text, o) { if (noVoice()) return; stopSpeech(); keep = utterance(text, o); synth.speak(keep); }   // kept in a variable: Chrome can drop it mid-speech otherwise
+// Read a dialogue line by line; onLine(-1) means finished
+function playLines(lines, o, onLine) {
+  if (noVoice()) return; stopSpeech();
+  const id = playId, first = lines[0][0];
+  const step = i => {
+    if (id !== playId) return; onLine(i < lines.length ? i : -1); if (i >= lines.length) return;
+    keep = utterance(lines[i][1], { ...o, second:lines[i][0] !== first });
+    keep.onend = () => setTimeout(() => step(i + 1), 250);
+    const err = keep.onerror; keep.onerror = e => { err(e); if (id === playId) onLine(-1); };
+    synth.speak(keep);
+  };
+  step(0);
+}
+function soundFailed() {
+  if (!$('sound-err')) $('app').prepend(h('p', { id:'sound-err', cls:'notice', role:'alert' }, 'تعذّر تشغيل الصوت. اضغط زر الاستماع مرة أخرى، أو اقرأ النص المكتوب.'));
+}
+const soundBtn = (text, name) => !noVoice() && btn('استمع إلى ' + name, () => speak(text), 'icon ghost', svg(ICON.sound));
+// Two buttons: British and American
+const accentBtns = (text, name) => !noVoice() && h('div', { cls:'accents', role:'group', 'aria-label':'نطق ' + name },
+  btn(`${name}، نطق بريطاني`, () => speak(text, { acc:'gb' }), 'chip2', svg(ICON.sound), 'UK'), btn(`${name}، نطق أمريكي`, () => speak(text, { acc:'us' }), 'chip2', svg(ICON.sound), 'US'));
+function voiceNotice() {
+  const text = noVoice() ? 'لا يوجد صوت إنجليزي على هذا الجهاز، لذلك يظهر النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الإنجليزية من إعدادات تحويل النص إلى كلام في جهازك.'
+    : voiceState === 'unknown' && waited ? 'لم نجد قائمة أصوات على هذا الجهاز. إن لم تسمع شيئًا فاقرأ النص المكتوب، أو أضِف اللغة الإنجليزية من إعدادات تحويل النص إلى كلام.' : '';
+  return h('p', { id:'voice-note', cls:'notice', role:'status', hidden:!text }, text);
+}
+// The computer may have only one of the two accents: say which button is using another voice
+const accentNote = () => { const miss = voiceState === 'ok' && (!voices.gb.length ? ['بريطاني', 'UK'] : !voices.us.length ? ['أمريكي', 'US'] : null); return miss && h('p', { cls:'small muted' }, `لا يوجد صوت ${miss[0]} على هذا الجهاز، فيستعمل زر `, en(miss[1]), ' صوتًا إنجليزيًا آخر.'); };
+function refreshVoice() { const before = voiceState; pickVoice(); if (voiceState !== before && typeof busy === 'function' && !busy()) render(); }
+pickVoice();
+synth?.addEventListener?.('voiceschanged', refreshVoice);
+// The list can arrive late. If it is still empty after 3 seconds, say so without redrawing the page.
+setTimeout(() => { waited = true; refreshVoice(); $('voice-note')?.replaceWith(voiceNotice()); }, 3000);
+addEventListener('pagehide', stopSpeech);
+
+/* ===== Data files ===== */
+// Fetched data always wins. A page opened straight from disk cannot fetch, so the reader may pick the files once;
+// they are then kept in localStorage.
+const DATA_KEY = 'hatoomi-english-data.';
+async function loadFiles(names, valid) {
+  const out = {}, missing = [];
+  await Promise.all(names.map(async n => {
+    if (location.protocol !== 'file:') try { const r = await fetch(n); if (r.ok) { const j = await r.json(); if (valid(n, j)) { out[n] = j; return; } } } catch { /* offline or blocked: try the saved copy */ }
+    const saved = get(DATA_KEY + n); if (saved && valid(n, saved)) out[n] = saved; else missing.push(n);
+  }));
+  return { out, missing };
+}
+// Start the page: load, or explain what to do. done(map) runs once every file is there.
+async function boot(names, valid, done) {
+  const app = $('app');
+  app.replaceChildren(h('p', { cls:'panel', role:'status' }, 'جارٍ تحميل المحتوى…'));
+  const { out, missing } = await loadFiles(names, valid);
+  if (!missing.length) return done(out);
+  const disk = location.protocol === 'file:', msg = h('div', { role:'status' });
+  const pick = h('input', { type:'file', accept:'.json,application/json', multiple:true, hidden:true, 'aria-label':'اختيار ملفات المحتوى', on:{ change:async e => {
+    const files = [...e.target.files]; e.target.value = ''; let bad = 0;
+    for (const f of files) { let j = null; try { j = JSON.parse(await f.text()); } catch { /* counted below */ } if (names.includes(f.name) && valid(f.name, j)) { out[f.name] = j; put(DATA_KEY + f.name, JSON.stringify(j)); } else bad++; }
+    const left = names.filter(n => !out[n]); if (!left.length) return done(out);
+    msg.replaceChildren(h('p', {}, (bad ? `ملفات غير مناسبة: ${bad}. ` : '') + 'ما زالت هذه الملفات ناقصة: ', en(left.join(', '))));
+  } } });
+  app.replaceChildren(h('section', { cls:'panel stack' }, h('h1', { tabindex:-1 }, disk ? 'الصفحة مفتوحة من القرص مباشرة' : 'تعذّر تحميل المحتوى'),
+    h('p', {}, disk ? 'المتصفح يمنع الصفحة المفتوحة بهذه الطريقة من قراءة ملفات المحتوى. افتحها من خلال موقع أو خادم محلي، أو اختر الملفات بنفسك مرة واحدة من المجلد نفسه وستبقى محفوظة على هذا المتصفح.' : 'تأكد من الاتصال ومن وجود ملفات المحتوى بجانب الصفحة، ثم أعد المحاولة.'),
+    h('p', { cls:'small muted' }, 'الملفات المطلوبة: ', en(missing.sort().join(', '))),
+    !disk && btn('أعد المحاولة', () => boot(names, valid, done), 'primary wide'),
+    btn('اختر ملفات المحتوى', () => pick.click(), disk ? 'primary wide' : 'wide'), pick, msg));
+}
+const LEVELS = { a1:['A1', 'مبتدئ'], a2:['A2', 'أساسي'], b1:['B1', 'متوسط'], b2:['B2', 'فوق المتوسط'], c1:['C1', 'متقدم'], ex:['IELTS / TOEFL', 'تحضير الامتحانات'] };
+const LV = Object.keys(LEVELS), fileOf = l => `english-data-${l}.json`;
+const validCourse = (n, j) => !!j && j.v === 1 && fileOf(j.level) === n && Array.isArray(j.units) && j.units.length > 0;
+
+/* ===== Exam content (filled by boot) ===== */
+const FILES = ['ielts', 'toefl', 'awl'], fileFor = e => `english-exam-${e}.json`;
+const validExam = (n, j) => !!j && j.v === 1 && fileFor(j.exam) === n && Array.isArray(j.sets) && j.sets.length > 0;
+const EXAMS = { ielts:'IELTS', toefl:'TOEFL iBT' }, TFN = ['True', 'False', 'Not given'];
+const KIND = {
+  ielts:{ reading:'القراءة', listening:'الاستماع', language:'المفردات والقواعد', writing:'الكتابة', speaking:'المحادثة' },
+  toefl:{ words:'إكمال الكلمات', daily:'نصوص الحياة اليومية', reading:'النصوص الأكاديمية', response:'اختيار الرد', conversation:'المحادثات', announcement:'الإعلانات', talk:'المحاضرات', build:'ترتيب الجملة' }
+};
+let X = null;
+const SETS = new Map(), TASK = new Map(), DECK = new Map(), WORD = new Map();
+// Question types: x true/false/not given, c choice, r choose a response, f typed answer, b build a sentence, w missing letters
+function item([t, q, ...r]) {
+  const why = r.pop();
+  return t === 'x' ? { t, q, opts:TFN, ok:'TFN'.indexOf(r[0]), why } : t === 'f' ? { t, q, all:r[0].split('/'), why } : t === 'b' ? { t, q, chunks:r[0], why } : { t, q, opts:r, ok:0, why };
+}
+function prepare(s, exam) {
+  s.exam = exam;
+  s.items = s.words ? [...s.words.matchAll(/([A-Za-z]*)\{([a-z]+)\}/g)].map((m, i) => ({ t:'w', head:m[1], rest:m[2], why:s.why[i].split(' = ')[1] })) : s.qs.map(item);
+  return s;
+}
+function setData(files) {
+  X = Object.fromEntries(FILES.map(e => [e, files[fileFor(e)]])); const { ielts, toefl, awl } = X;
+  for (const e of ['ielts', 'toefl']) for (const s of X[e].sets) SETS.set(s.id, prepare(s, e));
+  for (const m of ielts.minis) m.sets.forEach(s => prepare(s, 'mini'));
+  const task = (id, exam, name, minutes, min, x) => TASK.set(id, { ...x, id, exam, name, minutes, min });
+  ielts.task1.forEach((x, i) => task(`task1-${i + 1}`, 'ielts', 'المهمة الأولى: ' + x.title, 20, 150, x));
+  task('letter', 'ielts', 'المهمة الأولى: ' + ielts.letter.title, 20, 150, ielts.letter);
+  ielts.task2.forEach((x, i) => task(`task2-${i + 1}`, 'ielts', 'المهمة الثانية: ' + x.title, 40, 250, x));
+  task('email', 'toefl', toefl.email.title, 0, 0, toefl.email); task('discussion', 'toefl', toefl.discussion.title, 0, 0, toefl.discussion);
+  const deck = (id, name, list) => { const words = list.map(([w, ipa, pos, ar, ex, alt]) => ({ w, ipa, pos, ar, ex, alt })); DECK.set(id, { id, name, words }); for (const w of words) WORD.set(w.w, w); };
+  awl.sets.forEach((ws, i) => deck(`awl-${i + 1}`, `القائمة ${i + 1}`, ws)); deck('campus', 'كلمات الحياة الجامعية', toefl.vocab);
+}
+
+/* ===== Saved progress: { v, tab, sets:{id:{n,a,best}}, minis:{id:{best,last,times}}, drafts, cards, days } ===== */
+const KEY = 'hatoomi-english-exam.v1', TRAINER = 'hatoomi-english-trainer.v1', MINI_Q = 14;
+const blank = () => ({ v:1, tab:'ielts', sets:{}, minis:{}, drafts:{}, cards:{}, days:[] });
+const draftId = id => TASK.has(id) || /^cue-(1[0-2]|[1-9])$/.test(id);
+// Accept only known ids and sane values; used for both saved and imported data
+function clean(raw) {
+  if (!raw || typeof raw !== 'object' || raw.v !== 1 || !raw.sets || typeof raw.sets !== 'object') return null;
+  const out = blank(), list = o => Object.entries(o && typeof o === 'object' ? o : {}); let skipped = 0;
+  for (const [id, r] of list(raw.sets)) {
+    const s = SETS.get(id); if (!s || !r || !int(r.n, 1e5)) { skipped++; continue; } const a = {};
+    for (const [i, v] of list(r.a)) { const it = /^\d+$/.test(i) && s.items[i]; if (it && (it.opts ? int(v, it.opts.length - 1) : typeof v === 'string' && v.length <= 300)) a[i] = v; }
+    out.sets[id] = { n:r.n, a, best:int(r.best, s.items.length) ? r.best : null };
+  }
+  for (const m of X.ielts.minis) { const r = raw.minis?.[m.id]; if (r && int(r.best, MINI_Q) && int(r.last, MINI_Q) && int(r.times, 1e5) && r.times) out.minis[m.id] = { best:r.best, last:r.last, times:r.times }; }
+  for (const [id, t] of list(raw.drafts)) if (draftId(id) && typeof t === 'string' && t) out.drafts[id] = t.slice(0, 12000);
+  for (const [id, c] of list(raw.cards)) {
+    if (WORD.has(id) && c && Number.isFinite(c.ef) && c.ef >= 1.3 && c.ef <= 10 && int(c.reps, 1e4) && int(c.ivl, 36500) && int(c.due, 1e6) && int(c.last, 1e6)) out.cards[id] = { ef:c.ef, reps:c.reps, ivl:c.ivl, due:c.due, last:c.last }; else skipped++;
+  }
+  out.days = cleanDays(raw.days); if (raw.tab === 'toefl') out.tab = 'toefl';
+  return { state:out, skipped };
+}
+let state = blank(), zone = 'ielts', american = false, session = null, typing = false;
+// IELTS audio is British, TOEFL audio is American, words use the accent chosen in the course
+const accent = () => zone === 'toefl' || (zone === 'words' && american) ? 'us' : 'gb';
+const busy = () => !!session || typing;
+const save = () => put(KEY, JSON.stringify(state));
+function active() { const t = today(); if (!state.days.includes(t)) state.days.push(t); }
+
+/* ===== Answers ===== */
+const rec = s => state.sets[s.id], answers = s => rec(s)?.a || {};
+const plain = x => x.toLowerCase().replace(/[£$€%,.!?"'’‘]/g, '').replace(/\s+/g, ' ').trim().replace(/^(a|an|the) /, '');
+const right = (it, v) => it.t === 'w' ? v.trim().toLowerCase() === it.rest : it.t === 'f' ? it.all.some(x => plain(x) === plain(v)) : it.t === 'b' ? v === it.chunks.join(' ') : v === it.ok;
+const solution = it => it.t === 'w' ? it.head + it.rest : it.t === 'f' ? it.all[0] : it.t === 'b' ? it.chunks.join(' ') : it.opts[it.ok];
+function tally(s) { const a = Object.entries(answers(s)); return { done:a.length, all:s.items.length, right:a.filter(([i, v]) => right(s.items[i], v)).length }; }
+const total = e => X[e].sets.map(tally).reduce((a, t) => ({ done:a.done + t.done, all:a.all + t.all, right:a.right + t.right }), { done:0, all:0, right:0 });
+const open = s => tally(s).done < s.items.length;
+const nextSet = (e, not) => X[e].sets.find(s => s !== not && open(s));
+function answer(s, i, v) {
+  const r = (state.sets[s.id] ||= { n:0, a:{}, best:null }); r.a[i] = v; const t = tally(s);
+  if (t.done === t.all) r.best = Math.max(r.best || 0, t.right); active(); save();
+}
+function reset(s) { const r = rec(s); if (r) { r.n++; r.a = {}; save(); } }
+// Options keep one order during an attempt, also after a reload (mulberry32 with a seed from the set and the attempt)
+const seeded = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const mixed = (a, rnd) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const seedOf = s => [...s].reduce((a, c) => Math.imul(a, 31) + c.charCodeAt(0) | 0, 7);
+function order(s, i, attempt = rec(s)?.n || 0) { const it = s.items[i]; if (!it.opts) return null; const ix = it.opts.map((_, k) => k); return it.t === 'x' ? ix : mixed(ix, seeded(seedOf(`${s.id}/${attempt}/${i}`))); }
+
+/* ===== Words: SM-2, the same rules as in the course ===== */
+function sm2(card, q, day) {
+  const c = card ? { ...card } : { ef:2.5, reps:0, ivl:0, due:day, last:day };
+  if (q < 3) { c.reps = 0; c.ivl = 0; }
+  else { c.ef = Math.max(1.3, c.ef + 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)); c.ivl = c.reps === 0 ? 1 : c.reps === 1 ? 6 : Math.min(36500, Math.round(c.ivl * c.ef)); c.reps++; }
+  c.due = day + c.ivl; c.last = day; return c;
+}
+const card = w => state.cards[w.w], isNew = w => !card(w), isDue = w => !!card(w) && card(w).due <= today();
+const summary = ws => ({ total:ws.length, learned:ws.filter(w => card(w)?.reps > 0).length, mastered:ws.filter(w => card(w)?.reps && card(w).ivl >= 21).length, due:ws.filter(isDue).length, fresh:ws.filter(isNew).length });
+const daysText = n => n === 0 ? 'اليوم' : n === 1 ? 'غدًا' : n === 2 ? 'بعد يومين' : n <= 10 ? `بعد ${n} أيام` : `بعد ${n} يومًا`;
+const POS = { n:'اسم', v:'فعل', adj:'صفة', adv:'ظرف', prep:'حرف جر', conj:'أداة ربط' }, posName = p => p.split(' ').map(x => POS[x]).join('، ');
+// Two Arabic meanings that share a word could both look right, so they never appear in one question
+const parts = s => s.replace(/[()،؛,./]/g, ' ').split(/\s+/).map(x => x.replace(/^(وال|بال|لل|ال)/, '')).filter(x => x.length > 2);
+const clash = (a, b) => a.w === b.w || a.ar === b.ar || parts(a.ar).some(x => parts(b.ar).includes(x));
+
+/* ===== Clock: runs on real time, also while the screen is off, like the clock in the exam room ===== */
+let ticker = null;
+const stopClock = () => { clearInterval(ticker); ticker = null; };
+function clock(ms, onTick, onEnd) {
+  stopClock(); const end = Date.now() + ms;
+  const tick = () => { const left = Math.max(0, end - Date.now()); onTick(left); if (!left) { stopClock(); onEnd(); } };
+  ticker = setInterval(tick, 250); tick();
+}
+const mmss = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+/* ===== Shared parts ===== */
+const setLabel = (b, t) => { b.textContent = t; b.setAttribute('aria-label', t); };
+const withGap = q => { const [a, b] = q.split('___'); return b == null ? en(q) : h('span', { lang:'en', dir:'ltr' }, a, h('span', { cls:'gap' }, '\u00a0'), b); };
+const paras = t => h('div', { cls:'text', lang:'en', dir:'ltr' }, (Array.isArray(t) ? t : t.split('\n')).map(x => h('p', {}, x)));
+const dots = (xs, f = rich) => h('ul', { cls:'dots' }, xs.map(x => h('li', {}, f(x))));
+const table = (rows, cls) => h('div', { cls:'scroll', tabindex:0, role:'region', 'aria-label':'جدول، يمكن تمريره أفقيًا' }, h('table', { cls }, h('thead', {}, h('tr', {}, rows[0].map(x => h('th', { scope:'col' }, mix(x))))), h('tbody', {}, rows.slice(1).map(r => h('tr', {}, r.map((x, i) => i ? h('td', {}, x ? mix(x) : 'غير منشور') : h('th', { scope:'row' }, mix(x))))))));
+const row = (name, note, to, done) => h('li', {}, btn(name + (done ? '، مكتمل' : ''), () => go(to), '', h('span', { cls:'grow' }, h('strong', {}, mix(name)), h('br'), h('span', { cls:'small muted' }, note)), done && h('span', { cls:'done' }, svg(ICON.check))));
+const links = list => h('section', { cls:'panel stack' }, h('h2', {}, 'المصادر الرسمية'), h('p', { cls:'small muted' }, 'رُوجعت هذه المعلومات في 25 ديسمبر 2026. تأكد من موقع الامتحان قبل الحجز.'), list.map(([t, url]) => h('a', { cls:'link', href:url, target:'_blank', rel:'noopener noreferrer', 'aria-label':`${t}، يفتح في نافذة جديدة` }, en(t))));
+function topBar(title, back, all) {
+  const i = h('i'), b = h('div', { cls:'bar', role:'progressbar', 'aria-label':'التقدّم', 'aria-valuemin':0, 'aria-valuemax':all }, i), n = h('span', { cls:'num muted small' });
+  return { el:h('div', { cls:'top' }, btn('الخروج والعودة', () => go(back), 'icon', svg(ICON.close)), h('div', { cls:'grow' }, h('h1', { tabindex:-1, style:'font-size:1rem' }, title), b), n),
+    set(done) { i.style.width = 100 * done / all + '%'; b.setAttribute('aria-valuenow', done); n.textContent = `${done} من ${all}`; } };
+}
+// Text and questions: buttons at the bottom switch between them on a phone. "mate" is the part shown beside it on a wide screen.
+const WIDE = matchMedia('(min-width:1000px)');
+function panes(list) {
+  let at = 0; const pos = list.map(() => 0), els = list.map(p => h('div', { cls:'pane stack' + (p.source ? ' source' : ''), tabindex:-1, role:'group', 'aria-label':p.name }, p.nodes)), wrap = h('div', { cls:'panes' }, els), bs = list.map((p, i) => btn(p.name, () => show(i)));
+  function show(i, first) {
+    const beside = WIDE.matches && list[i].mate === at; if (!beside) pos[at] = scrollY; at = i;
+    els.forEach((el, j) => { el.classList.toggle('off', j !== i); el.classList.toggle('mate', list[i].mate === j); }); wrap.classList.toggle('pair', list[i].mate != null);
+    bs.forEach((b, j) => { b.classList.toggle('sel', j === i); b.setAttribute('aria-pressed', String(j === i)); });
+    if (first) return; if (!beside) scrollTo(0, pos[i]); els[i].focus({ preventScroll:true });
+  }
+  show(0, true);
+  return { nodes:[wrap, h('div', { cls:'dock' + (list.length === 2 ? ' both' : ''), role:'group', 'aria-label':'أجزاء الصفحة' }, bs)], show, bs };
+}
+// The answer control of one question. pick(v) runs on a choice, show(v) marks it as chosen, lock(v) shows right and wrong.
+function control(it, ord, n, pick, instant) {
+  if (it.opts) {
+    const bs = ord.map(k => btn(it.opts[k], () => pick(k), it.t === 'x' ? '' : 'ltr', en(it.opts[k])));
+    return { el:h('div', { cls:it.t === 'x' ? 'three' : 'options' }, bs), show:v => bs.forEach((b, j) => { b.classList.toggle('sel', ord[j] === v); b.setAttribute('aria-pressed', String(ord[j] === v)); }),
+      lock:v => bs.forEach((b, j) => { b.disabled = true; if (ord[j] === it.ok) b.classList.add('good'); else if (ord[j] === v) b.classList.add('wrong'); }) };
+  }
+  if (it.t === 'b') return builder(it.chunks, pick);
+  const input = h('input', { cls:'answer', type:'text', lang:'en', dir:'ltr', maxlength:60, autocomplete:'off', autocapitalize:'off', autocorrect:'off', spellcheck:'false', enterkeyhint:'done', 'aria-label':`إجابة السؤال ${n}`, placeholder:'اكتب الإجابة بالإنجليزية', on:{ keydown:e => { if (e.key === 'Enter') { e.preventDefault(); if (instant) send(); else input.blur(); } }, input:() => { if (!instant) pick(input.value.trim()); } } });
+  const send = () => { if (input.value.trim()) pick(input.value.trim()); else input.focus(); }, check = instant && btn(`تحقّق من إجابة السؤال ${n}`, send, '', 'تحقّق');
+  return { el:h('div', { cls:'stack' }, input, check), show() {}, lock:v => { input.value = v; input.readOnly = true; input.classList.add(right(it, v) ? 'good' : 'wrong'); if (check) check.hidden = true; } };
+}
+const verdict = (it, v) => { const ok = right(it, v); return [h('p', {}, h('strong', { cls:ok ? 'yes' : 'nope' }, ok ? 'صحيح.' : 'غير صحيح.'), !ok && [' الإجابة: ', en(solution(it))]), h('p', { cls:'small muted' }, rich(it.why))]; };
+// One question of a practice set, marked at once. A saved answer is shown again when the set is reopened.
+function question(s, i, changed) {
+  const it = s.items[i], out = h('div', { role:'status', hidden:true }), settle = v => { c.lock(v); out.hidden = false; out.replaceChildren(...verdict(it, v).filter(Boolean)); };
+  const c = control(it, order(s, i), i + 1, v => { answer(s, i, v); settle(v); changed(); }, true); if (i in answers(s)) settle(answers(s)[i]);
+  return h('div', { cls:'q', role:'group', 'aria-label':`السؤال ${i + 1}` }, h('p', { cls:'ltr' }, en(`${i + 1}. `), withGap(it.q)), c.el, out);
+}
+const textPanel = s => h('article', { cls:'panel stack' }, h('h2', { cls:'ltr' }, en(s.title)), paras(s.text));
+// Long lines are spoken sentence by sentence, because some browsers cut a long utterance
+const spoken = s => s.lines.flatMap(([who, t], j) => (t.match(/.+?[.!?]+(?=\s|$)/g) || [t]).map(x => [who, x.trim(), j]));
+const transcript = s => s.lines.map(([who, t]) => h('li', { lang:'en', dir:'ltr' }, h('strong', {}, who + ': '), t));
+function audioPanel(s) {
+  const silent = noVoice(), items = transcript(s), list = h('ul', { cls:'lines', hidden:!silent }, items), bits = spoken(s), onLine = i => items.forEach((x, j) => x.classList.toggle('on', i >= 0 && bits[i][2] === j));
+  const show = btn('أظهر النص المكتوب', () => { list.hidden = !list.hidden; setLabel(show, list.hidden ? 'أظهر النص المكتوب' : 'أخفِ النص المكتوب'); }, 'wide');
+  return h('section', { cls:'panel stack' }, h('h2', { cls:'ltr' }, en(s.title)), silent ? h('p', { cls:'muted' }, 'لا يوجد صوت إنجليزي على هذا الجهاز، فاقرأ النص ثم أجب.') : [h('p', { cls:'muted' }, 'في الامتحان تسمع التسجيل مرة واحدة. هنا يمكنك الإعادة.'),
+    h('div', { cls:'two' }, btn('استمع إلى التسجيل', () => playLines(bits, {}, onLine), 'primary with-icon', svg(ICON.sound), 'استمع'), btn('استمع ببطء', () => playLines(bits, { slow:true }, onLine), '', 'ببطء')), btn('أوقف الصوت', () => { stopSpeech(); onLine(-1); }, 'wide'), show], list);
+}
+// Sentence builder: tap a part to move it, or drag it to its place
+function builder(chunks, onDone) {
+  let bank = shuffle(chunks.map((_, i) => i)), line = [], locked = false; while (bank.every((x, i) => x === i)) bank = shuffle(bank);
+  const A = h('div', { cls:'tray', dir:'ltr', role:'group', 'aria-label':'جملتك' }), B = h('div', { cls:'tray bank', dir:'ltr', role:'group', 'aria-label':'الأجزاء المتاحة' }), check = btn('تحقّق من ترتيب الجملة', () => { if (!locked && !bank.length) onDone(line.map(i => chunks[i]).join(' ')); }, 'primary wide', 'تحقّق');
+  const move = (k, to) => { bank = bank.filter(x => x !== k); line = line.filter(x => x !== k); if (to < 0) bank.push(k); else line.splice(to, 0, k); draw(k); };
+  function chip(k) {
+    const inLine = line.includes(k); let from = null, moved = false;
+    const c = btn(inLine ? `${chunks[k]}، إعادة إلى الأجزاء المتاحة` : `${chunks[k]}، إضافة إلى الجملة`, () => { if (!moved && !locked) move(k, inLine ? -1 : line.length); moved = false; }, 'chip', en(chunks[k])); c.dataset.k = k;
+    c.addEventListener('pointerdown', e => { if (locked || e.button) return; from = [e.clientX, e.clientY]; moved = false; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', e => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (!moved && Math.hypot(dx, dy) < 8) return; moved = true; c.classList.add('drag'); c.style.transform = `translate(${dx}px,${dy}px)`; });
+    c.addEventListener('pointerup', e => {
+      if (!from) return; from = null; if (!moved) return; const r = A.getBoundingClientRect(), x = e.clientX, y = e.clientY; if (y < r.top - 16 || y > r.bottom + 16) return move(k, -1);
+      // Position = number of other parts before the drop point (left to right, row by row)
+      move(k, [...A.children].filter(o => o !== c && 'k' in o.dataset).filter(o => { const b = o.getBoundingClientRect(); return b.bottom < y || (b.top <= y && b.left + b.width / 2 < x); }).length);
+    });
+    c.addEventListener('pointercancel', () => { from = null; moved = false; c.classList.remove('drag'); c.style.transform = ''; });
+    return c;
+  }
+  function draw(k) {
+    A.replaceChildren(...(line.length ? line.map(chip) : [h('span', { cls:'muted', dir:'rtl' }, 'اضغط الأجزاء بالترتيب أو اسحبها إلى هنا')])); B.replaceChildren(...bank.map(chip));
+    check.disabled = bank.length > 0; check.style.opacity = bank.length ? .5 : 1; if (k != null) document.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll:true });
+  }
+  draw();
+  return { el:h('div', { cls:'stack' }, A, B, check), show() {}, lock:v => { locked = true; A.classList.add(v === chunks.join(' ') ? 'good' : 'wrong'); A.querySelectorAll('button').forEach(b => { b.disabled = true; }); B.hidden = check.hidden = true; } };
+}
+
+/* ===== Task 1 figures ===== */
+const S = (tag, props, ...kids) => { const el = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(props || {})) el.setAttribute(k, v); el.append(...kids); return el; };
+// Each line has its own point shape, so colour is never the only difference
+const POINT = [(x, y) => S('circle', { cx:x, cy:y, r:4.5 }), (x, y) => S('rect', { x:x - 4.5, y:y - 4.5, width:9, height:9 }), (x, y) => S('path', { d:`M${x} ${y - 5.5}l5.6 10h-11.2z` })];
+const point = (k, x, y) => { const p = POINT[k](x, y); p.setAttribute('class', 'pt'); p.style.fill = `var(--c${k + 1})`; return p; };
+function lineChart({ title, x:xs, series }) {
+  const W = 340, H = 240, L = 34, R = 10, T = 10, B = 28, n = xs.length, px = i => L + 12 + i * (W - L - R - 24) / (n - 1), py = v => H - B - v * (H - T - B) / 100;
+  const hair = S('line', { y1:T, y2:H - B, x1:0, x2:0, class:'hair', visibility:'hidden' }), tip = h('div', { cls:'tip', role:'status', hidden:true }); let at = -1;
+  const plot = S('svg', { viewBox:`0 0 ${W} ${H}`, class:'plot', 'aria-hidden':'true' }, ...[0, 20, 40, 60, 80, 100].flatMap(v => [S('line', { x1:L, x2:W - R, y1:py(v), y2:py(v), class:'grid' }), S('text', { x:L - 6, y:py(v) + 4.5, 'text-anchor':'end' }, String(v))]),
+    ...xs.map((x, i) => S('text', { x:px(i), y:H - 8, 'text-anchor':'middle' }, String(x))), hair, ...series.map(([, ys], k) => { const p = S('path', { d:'M' + ys.map((v, i) => `${px(i)} ${py(v)}`).join('L'), class:'line' }); p.style.stroke = `var(--c${k + 1})`; return p; }), ...series.flatMap(([, ys], k) => ys.map((v, i) => point(k, px(i), py(v)))));
+  // One readout lists every line at the nearest year; pointer, touch and arrow keys all move it
+  function show(i) {
+    at = i; hair.setAttribute('visibility', i < 0 ? 'hidden' : 'visible'); tip.hidden = i < 0; if (i < 0) return;
+    hair.setAttribute('x1', px(i)); hair.setAttribute('x2', px(i));
+    tip.replaceChildren(h('div', { cls:'muted' }, String(xs[i])), ...series.map(([name, ys], k) => h('div', {}, h('i', { style:`background:var(--c${k + 1})` }), h('strong', { cls:'num' }, ys[i] + '%'), ' ' + name)));
+    const left = 100 * px(i) / W, late = i > (n - 1) / 2; tip.style.left = late ? 'auto' : `calc(${left}% + 10px)`; tip.style.right = late ? `calc(${100 - left}% + 10px)` : 'auto';
+  }
+  const near = e => { const r = plot.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width; show(xs.reduce((b, _, i) => Math.abs(px(i) - x) < Math.abs(px(b) - x) ? i : b, 0)); };
+  plot.addEventListener('pointermove', near); plot.addEventListener('pointerdown', near); plot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(-1); });
+  const legend = h('ul', { cls:'legend', lang:'en' }, series.map(([name], k) => { const l = S('path', { d:'M1 7h26', class:'line' }); l.style.stroke = `var(--c${k + 1})`; return h('li', {}, S('svg', { viewBox:'0 0 28 14', width:28, height:14, 'aria-hidden':'true' }, l, point(k, 14, 7)), name); }));
+  return h('figure', { cls:'stack', style:'margin:0' }, h('figcaption', { cls:'ltr', style:'text-align:center' }, h('strong', {}, en(title))),
+    h('div', { cls:'chart', lang:'en', tabindex:0, role:'group', 'aria-label':'رسم بياني خطي. استعمل السهمين يمينًا ويسارًا لقراءة القيم، أو افتح جدول الأرقام.', on:{ keydown:e => { const d = { ArrowRight:1, ArrowLeft:-1 }[e.key]; if (d) { e.preventDefault(); show(Math.min(n - 1, Math.max(0, at + d))); } else if (e.key === 'Escape') show(-1); }, blur:() => show(-1) } }, legend, h('div', { style:'position:relative' }, plot, tip)),
+    h('details', {}, h('summary', {}, 'الأرقام في جدول'), h('div', { dir:'ltr' }, table([['%', ...xs.map(String)], ...series.map(([name, ys]) => [name, ...ys.map(String)])], 'figtable'))));
+}
+const figure = t => t.line ? [lineChart(t.line), h('p', { cls:'small muted' }, 'أرقام مبتكرة للتدريب، وليست إحصاءات حقيقية.')] : t.table ? [h('div', { dir:'ltr' }, table(t.table, 'figtable')), h('p', { cls:'small muted' }, 'أرقام مبتكرة للتدريب، وليست إحصاءات حقيقية.')] : t.steps ? h('ol', { cls:'flow', lang:'en', dir:'ltr' }, t.steps.map(x => h('li', {}, x))) : null;
+
+/* ===== Practice sets ===== */
+function finish(s) {
+  const t = tally(s), n = nextSet(s.exam, s);
+  return h('section', { cls:'panel stack', style:'text-align:center', role:'status' }, h('h2', {}, 'اكتملت المجموعة'), h('p', { cls:'score num' }, `${t.right}/${t.all}`), rec(s).best > t.right && h('p', { cls:'muted num' }, `أفضل نتيجة لك: ${rec(s).best} من ${t.all}`),
+    n && btn('المجموعة التالية: ' + n.title, () => go('set/' + n.id), 'primary wide', 'التالي: ', mix(n.title)), btn('أعد هذه المجموعة', () => { reset(s); render(); }, 'wide'), btn('كل المجموعات', () => go(s.exam + '/practice'), 'wide'));
+}
+function setScreen(s) {
+  if (s.words) return clozeScreen(s); if (!s.text && !s.lines) return singleScreen(s);
+  const top = topBar(mix(s.title), s.exam + '/practice', s.items.length), end = h('div', { cls:'stack' });
+  const changed = () => { const t = tally(s); top.set(t.done); if (p) setLabel(p.bs[1], `الأسئلة (${t.done} من ${t.all})`); if (t.done === t.all) end.replaceChildren(finish(s)); };
+  const qs = h('section', { cls:'panel stack' }, h('h2', {}, 'الأسئلة'), s.items.map((_, i) => question(s, i, changed))), source = s.text ? textPanel(s) : audioPanel(s);
+  const p = s.text && s.items.length >= 5 ? panes([{ name:'النص', nodes:source, mate:1, source:true }, { name:'الأسئلة', nodes:[qs, end], mate:0 }]) : null; changed();
+  return { wide:!!p, nodes:[top.el, storageNotice(), s.lines && voiceNotice(), p ? p.nodes : [source, qs, end]] };
+}
+// Sets without a text: one question on the screen, then the explanation
+function singleScreen(s) {
+  const i = s.items.findIndex((_, k) => !(k in answers(s))), top = topBar(mix(s.title), s.exam + '/practice', s.items.length); if (i < 0) return doneScreen(s, top); top.set(i);
+  const it = s.items[i], box = h('div', { cls:'stack' }), silent = noVoice();
+  const c = control(it, order(s, i), i + 1, v => {
+    answer(s, i, v); c.lock(v); const ok = right(it, v), last = !open(s), next = btn(last ? 'عرض النتيجة' : 'السؤال التالي', () => render(), 'primary wide');
+    box.replaceChildren(h('section', { cls:'fb ' + (ok ? 'ok' : 'no'), role:'status' }, h('h2', {}, ok ? 'صحيح' : 'غير صحيح'), it.t === 'r' && !silent && h('p', {}, 'الجملة التي سمعتها: ', en(it.q)), !ok && h('p', {}, 'الإجابة: ', en(solution(it))), h('p', {}, h('strong', {}, 'السبب: '), rich(it.why))), next);
+    next.focus({ preventScroll:true }); box.scrollIntoView({ block:'nearest' });
+  }, true);
+  const ask = it.t === 'r' ? (silent ? [h('p', { cls:'muted' }, 'اقرأ الجملة ثم اختر أفضل رد.'), h('p', { cls:'prompt ltr' }, en(it.q))] : [h('p', { cls:'muted' }, 'استمع ثم اختر أفضل رد.'), btn('استمع إلى الجملة', () => speak(it.q), 'primary wide with-icon big-play', svg(ICON.sound), 'استمع')])
+    : [it.t === 'b' && h('p', { cls:'muted' }, 'رتّب الأجزاء لتكوّن ردًا على هذه الجملة.'), h('p', { cls:'prompt ltr' }, withGap(it.q))];
+  return { say:it.t === 'r' && it.q, nodes:[top.el, storageNotice(), it.t === 'r' && voiceNotice(), h('section', { cls:'panel stack' }, ask), c.el, box] };
+}
+function doneScreen(s, top) {
+  top.set(s.items.length); const wrong = s.items.filter((it, i) => !right(it, answers(s)[i]));
+  return { nodes:[top.el, finish(s), wrong.length > 0 && h('section', { cls:'panel' }, h('h2', {}, 'أخطاؤك'), h('ul', { cls:'words' }, wrong.map(it => h('li', {}, h('div', { cls:'grow' }, h('p', { cls:'ltr' }, withGap(it.q)), h('p', { cls:'ltr' }, h('ins', {}, en(solution(it)))), h('p', { cls:'small muted' }, rich(it.why)))))))] };
+}
+// Complete the Words: the second half of some words is missing
+function clozeScreen(s) {
+  const top = topBar(mix(s.title), s.exam + '/practice', s.items.length), saved = !open(s), inputs = [], bits = s.words.split(/([A-Za-z]*\{[a-z]+\})/); top.set(saved ? s.items.length : 0);
+  const check = () => { inputs.forEach((x, i) => { (state.sets[s.id] ||= { n:0, a:{}, best:null }).a[i] = x.value.trim(); }); answer(s, 0, inputs[0].value.trim()); render(); };
+  const body = h('div', { cls:'cloze', lang:'en', dir:'ltr' }, bits.map((x, j) => {
+    if (j % 2 === 0) return x; const i = (j - 1) / 2, it = s.items[i], v = answers(s)[i];
+    if (saved) return h('span', {}, it.head, right(it, v) ? h('ins', {}, it.rest) : [v && h('del', {}, v), h('ins', {}, it.rest)]);
+    const input = h('input', { type:'text', maxlength:it.rest.length, placeholder:'_'.repeat(it.rest.length), style:`width:${it.rest.length * 13 + 18}px`, autocomplete:'off', autocapitalize:'off', autocorrect:'off', spellcheck:'false', enterkeyhint:'next', 'aria-label':`الكلمة ${i + 1}، تبدأ بـ ${it.head}، وينقصها ${it.rest.length} من الحروف`,
+      on:{ input:e => { if (!e.isComposing && input.value.length === it.rest.length) inputs[i + 1]?.focus(); }, keydown:e => { if (e.key === 'Enter') { e.preventDefault(); (inputs[i + 1] || go1).focus(); } } } }); inputs.push(input);
+    return h('span', {}, it.head, input);
+  }));
+  const go1 = btn('تحقّق من الكلمات', check, 'primary wide');
+  return { nodes:[top.el, storageNotice(), h('section', { cls:'panel stack' }, h('p', { cls:'muted' }, saved ? 'الأخضر هو الجزء الصحيح، والمشطوب ما كتبته.' : 'أكمل الحروف الناقصة. اقرأ الفقرة كلها أولًا.'), body), saved ? [finish(s), h('section', { cls:'panel' }, h('h2', {}, 'الكلمات'), h('ul', { cls:'words' }, s.items.map((it, i) => { const ok = right(it, answers(s)[i]); return h('li', {}, h('span', { cls:'grow' }, h('strong', {}, en(solution(it))), ' = ' + it.why), h('strong', { cls:'small ' + (ok ? 'yes' : 'nope') }, ok ? 'صحيح' : 'غير صحيح')); })))] : go1] };
+}
+
+/* ===== Timed mini-test: listening, then reading, no marking until the end ===== */
+const MINI_MS = 20 * 6e4;
+// Rough band from the published average marks out of 40 (16, 23, 30 and 35 for bands 5 to 8)
+const band = p => p >= .875 ? 'الدرجة 8 أو أعلى' : p >= .75 ? 'نحو الدرجة 7' : p >= .575 ? 'نحو الدرجة 6' : p >= .375 ? 'نحو الدرجة 5' : 'أقل من الدرجة 5';
+function run(s) { session = s; if (location.hash === '#run') render(); else location.hash = 'run'; }
+const startMini = m => run({ kind:'mini', guard:true, m, attempt:(state.minis[m.id]?.times || 0) + 1, a:{}, back:'ielts/mini' });
+// The recording plays once. If the voice fails, or cannot be heard, the text is offered instead.
+function onceAudio(s) {
+  const silent = noVoice(), list = h('ul', { cls:'lines', hidden:!silent }, transcript(s)), note = h('p', { cls:'muted', role:'status' }, silent ? 'لا يوجد صوت إنجليزي على هذا الجهاز، فاقرأ النص ثم أجب.' : 'اقرأ الأسئلة أولًا، ثم شغّل التسجيل. يعمل مرة واحدة.'), bits = spoken(s); let reached = -1;
+  const text = btn('لا أسمع شيئًا، اعرض النص', () => { stopSpeech(); list.hidden = false; text.hidden = play.hidden = true; note.textContent = 'اقرأ النص ثم أجب.'; }, 'ghost'), play = btn('شغّل التسجيل مرة واحدة', () => {
+    play.disabled = true; play.style.opacity = .5; text.hidden = false; note.textContent = 'التسجيل يعمل الآن.'; reached = -1;
+    playLines(bits, {}, i => { if (i >= 0) { reached = i; return; } if (reached === bits.length - 1) { note.textContent = 'انتهى التسجيل.'; text.hidden = true; } else { play.disabled = false; play.style.opacity = 1; note.textContent = 'توقف التسجيل. شغّله مرة أخرى أو اعرض النص.'; } });
+  }, 'primary wide with-icon', svg(ICON.sound), 'شغّل التسجيل'); text.hidden = true;
+  return h('section', { cls:'panel stack' }, h('h2', { cls:'ltr' }, en(s.title)), note, !silent && [play, text], list);
+}
+function testScreen() {
+  const s = session, sets = ['listening', 'reading'].map(k => s.m.sets.find(x => x.kind === k)), all = sets[0].items.length + sets[1].items.length;
+  const time = h('strong', { cls:'num clock', role:'timer', 'aria-label':'الوقت المتبقي' }), say = h('p', { cls:'small muted', role:'status' }), ask = h('section', { cls:'notice stack', hidden:true, tabindex:-1 }), count = () => Object.keys(s.a).length, tell = () => { info.textContent = `أجبت عن ${count()} من ${all}`; }, info = h('p', { cls:'small muted num' }); tell();
+  s.ask = () => { const left = all - count(); ask.hidden = false; ask.replaceChildren(h('p', {}, h('strong', {}, 'هل تريد إنهاء الاختبار؟')), h('p', {}, left ? `بقي ${left} من ${all} بلا إجابة. الوقت ما زال يعمل.` : 'أجبت عن كل الأسئلة. الوقت ما زال يعمل.'), btn('أنهِ واعرض النتيجة', () => done(false), 'primary'), btn('تابع الاختبار', () => { ask.hidden = true; }), btn('اخرج بلا نتيجة', () => { session = null; go('ielts/mini'); }, 'ghost')); ask.focus({ preventScroll:true }); ask.scrollIntoView({ block:'center' }); };
+  const list = (set, from) => h('section', { cls:'panel stack' }, h('h2', { cls:'num' }, `الأسئلة ${from + 1} إلى ${from + set.items.length}`), set.items.map((it, i) => {
+    const key = `${set.kind}-${i}`, c = control(it, order(set, i, s.attempt), from + i + 1, v => { if (v === '') delete s.a[key]; else s.a[key] = v; c.show(v); tell(); });
+    return h('div', { cls:'q', role:'group', 'aria-label':`السؤال ${from + i + 1}` }, h('p', { cls:'ltr' }, en(`${from + i + 1}. `), withGap(it.q)), c.el);
+  }));
+  const p = panes([{ name:'الاستماع', nodes:[onceAudio(sets[0]), list(sets[0], 0), btn('انتقل إلى القراءة', () => p.show(1), 'primary wide')] }, { name:'النص', nodes:textPanel(sets[1]), mate:2, source:true }, { name:'أسئلة النص', nodes:[list(sets[1], sets[0].items.length), btn('أنهِ الاختبار', () => s.ask(), 'primary wide')], mate:1 }]);
+  function done(late) {
+    stopClock(); stopSpeech(); s.over = true; s.late = late; s.rows = sets.map(set => ({ set, got:set.items.map((it, i) => { const v = s.a[`${set.kind}-${i}`]; return { it, v, ok:v != null && right(it, v) }; }) })); s.all = all; s.right = s.rows.flatMap(r => r.got).filter(x => x.ok).length;
+    const r = state.minis[s.m.id]; state.minis[s.m.id] = { best:Math.max(r?.best || 0, s.right), last:s.right, times:(r?.times || 0) + 1 }; active(); save(); render();
+  }
+  const top = h('div', { cls:'top' }, btn('إنهاء الاختبار أو الخروج', () => s.ask(), 'icon', svg(ICON.close)), h('div', { cls:'grow' }, h('h1', { tabindex:-1, style:'font-size:1rem' }, s.m.title), info), time);
+  return { wide:true, nodes:[top, say, ask, voiceNotice(), p.nodes], start() {
+    s.mounted = true; let told = 0; clock(MINI_MS, left => { time.textContent = mmss(left); time.classList.toggle('low', left < 12e4); const mark = left <= 6e4 ? 2 : left <= 3e5 ? 1 : 0; if (mark > told) { told = mark; say.textContent = mark === 2 ? 'بقيت دقيقة واحدة.' : 'بقيت 5 دقائق.'; } }, () => done(true));
+  } };
+}
+function miniResult() {
+  const s = session, part = r => `${r.got.filter(x => x.ok).length} من ${r.got.length}`; let n = 0;
+  return { nodes:[h('section', { cls:'panel stack', style:'text-align:center' }, h('h1', { tabindex:-1 }, s.late ? 'انتهى الوقت' : 'نتيجة الاختبار'), h('p', { cls:'score num' }, `${s.right}/${s.all}`), h('p', { cls:'num' }, `الاستماع: ${part(s.rows[0])}. القراءة: ${part(s.rows[1])}.`), h('p', {}, 'تقدير تقريبي: ', h('strong', {}, band(s.right / s.all))), h('p', { cls:'small muted' }, 'التقدير محسوب من متوسط الدرجات المنشور في موقع IELTS. أربعة عشر سؤالًا لا تكفي لدرجة دقيقة.'), storageNotice(), btn('العودة إلى الاختبارات', () => go(s.back), 'primary wide')),
+    s.rows.map(({ set, got }) => h('section', { cls:'panel stack' }, h('h2', {}, set.text ? 'مراجعة القراءة' : 'مراجعة الاستماع'), h('details', {}, h('summary', {}, set.text ? 'أظهر نص القراءة' : 'أظهر نص التسجيل'), set.text ? paras(set.text) : h('ul', { cls:'lines' }, transcript(set))),
+      got.map(({ it, v, ok }) => h('div', { cls:'q' }, h('p', { cls:'ltr' }, en(`${++n}. `), withGap(it.q)), h('p', {}, h('strong', { cls:ok ? 'yes' : 'nope' }, ok ? 'صحيح.' : v == null ? 'بلا إجابة.' : 'غير صحيح.'), v != null && [' إجابتك: ', en(it.opts ? it.opts[v] : v)]), !ok && h('p', {}, 'الإجابة الصحيحة: ', en(solution(it))), h('p', { cls:'small muted' }, rich(it.why))))))] };
+}
+
+/* ===== Exam screens ===== */
+function examScreen(e) {
+  const t = total(e), n = nextSet(e), started = t.done > 0, ielts = e === 'ielts', minis = Object.values(state.minis);
+  const stat = (v, name) => h('div', {}, h('strong', { cls:'num' }, v), name);
+  return { nodes:[header(h('span', {}, 'تحضير ', en(EXAMS[e])), ielts ? 'شكل الامتحان واستراتيجياته، و100 سؤال تدريبي' : 'الشكل الجديد منذ 21 يناير 2026، و80 سؤالًا تدريبيًا'), storageNotice(),
+    h('section', { cls:'panel today stack' }, h('div', { cls:'stats' }, stat(`${t.done}/${t.all}`, 'أسئلة أجبتها'), stat(started ? Math.round(100 * t.right / t.done) + '%' : '–', 'إجابات صحيحة'), stat(streakOf(state.days), 'سلسلة الأيام')), bar(100 * t.done / t.all, 'تقدّم التدريب'),
+      n ? btn((started ? 'تابع التدريب: ' : 'ابدأ التدريب: ') + n.title, () => go('set/' + n.id), 'primary wide', started ? 'تابع: ' : 'ابدأ: ', mix(n.title)) : btn('أجبت عن كل الأسئلة. راجع المجموعات', () => go(e + '/practice'), 'primary wide')),
+    h('h2', {}, 'تعرّف على الامتحان'), h('ul', { cls:'sections' }, row('شكل الامتحان والاستراتيجيات', 'الأقسام والوقت، و4 نصائح لكل مهارة', e + '/info'), ielts && row('الدرجات ومعاييرها', 'من 1 إلى 9، وما يفرّق بين الدرجات 5 و6 و7 و8', 'ielts/bands')),
+    h('h2', {}, 'تدرّب'), h('ul', { cls:'sections' }, row('الأسئلة مع الشرح', ielts ? '100 سؤال في 10 مجموعات' : `80 سؤالًا في ${X.toefl.sets.length} مجموعة`, e + '/practice', t.done === t.all), row('الكتابة', ielts ? '8 مهام مع نماذج إجابة' : 'بريد إلكتروني ونقاش أكاديمي مع نموذجين', e + '/writing'), row('المحادثة', ielts ? '12 بطاقة مع مؤقت وأسئلة الجزء الثالث' : '7 جمل للإعادة و4 أسئلة مقابلة', e + '/speaking'),
+      ielts ? row('اختباران قصيران بوقت', '14 سؤالًا في 20 دقيقة لكل اختبار', 'ielts/mini', minis.length === 2) : row('كلمات الحياة الجامعية', '40 كلمة مع النطق والمعنى', 'deck/campus')),
+    h('div', { cls:'two' }, h('a', { cls:'link', href:'english-trainer.html' }, 'الكورس'), h('a', { cls:'link', href:'english-games.html' }, 'الألعاب'))] };
+}
+function infoScreen(e) {
+  const d = X[e];
+  return { nodes:[header('شكل الامتحان والاستراتيجيات', en(EXAMS[e]), e), h('section', { cls:'panel stack' }, h('h2', {}, 'باختصار'), dots(d.facts)),
+    d.parts.map(p => h('section', { cls:'panel stack' }, h('h2', {}, p.name + ' ', en(p.en)), h('p', { cls:'facts' }, h('span', {}, p.time), h('span', {}, p.size)), h('h3', {}, 'أنواع الأسئلة'), h('div', { cls:'ltr', lang:'en', dir:'ltr' }, dots(p.types, x => x)), h('h3', {}, 'كيف تجيب؟'), dots(p.tips))),
+    d.scores && h('section', { cls:'panel stack' }, h('h2', {}, 'الدرجات'), h('p', { cls:'muted' }, 'المستوى المقابل لكل درجة كما تنشره ETS.'), table(d.scores)), links(d.sources)] };
+}
+function bandsScreen() {
+  const d = X.ielts, rows = (list, f) => h('dl', {}, list.map(x => h('div', { cls:'band' }, f(x)))), criteria = ([head, ...list]) => list.map(([name, ...cells]) => h('div', { cls:'q' }, h('h3', {}, name), rows(cells.map((c, i) => [head[i + 1], c]), ([n, c]) => [h('dt', {}, n), h('dd', {}, c)])));
+  return { nodes:[header('الدرجات ومعاييرها', en('IELTS'), 'ielts'), h('section', { cls:'panel' }, h('h2', {}, 'سلّم الدرجات'), rows(d.bands, ([n, name, ar]) => [h('dt', {}, n), h('dd', {}, h('strong', {}, en(name)), h('br'), ar)])),
+    h('section', { cls:'panel stack' }, h('h2', {}, 'كم إجابة صحيحة لكل درجة؟'), h('p', { cls:'muted' }, 'متوسط الإجابات الصحيحة من 40، ويختلف قليلًا بين نسخة وأخرى.'), table(d.raw)),
+    h('section', { cls:'panel stack' }, h('h2', {}, 'معايير الكتابة'), h('p', { cls:'muted' }, 'لكل معيار الوزن نفسه. هذا ملخص بالعربية، والنص الكامل في المصادر.'), criteria(d.writing)),
+    h('section', { cls:'panel stack' }, h('h2', {}, 'معايير المحادثة'), h('p', { cls:'muted' }, 'لكل معيار الوزن نفسه.'), criteria(d.speaking)), links(d.sources)] };
+}
+function practiceScreen(e) {
+  const t = total(e);
+  return { nodes:[header('الأسئلة مع الشرح', h('span', { cls:'num' }, `أجبت عن ${t.done} من ${t.all}`), e), Object.entries(KIND[e]).map(([k, name]) => [h('h2', {}, name), h('ul', { cls:'sections' }, X[e].sets.filter(s => s.kind === k).map(s => { const c = tally(s); return row(s.title, h('span', { cls:'num' }, c.done ? `أجبت عن ${c.done} من ${c.all}، والصحيح ${c.right}` : `${c.all} أسئلة`.replace(/^(\d{2}) أسئلة$/, (m, n) => +n > 10 ? `${n} سؤالًا` : m)), 'set/' + s.id, c.done === c.all); }))])] };
+}
+const wordCount = t => t.split(/\s+/).filter(x => /[A-Za-z0-9]/.test(x)).length;
+function writingScreen(e) {
+  return { nodes:[header('الكتابة', en(EXAMS[e]), e), h('ul', { cls:'sections' }, [...TASK.values()].filter(t => t.exam === e).map(t => row(t.name, state.drafts[t.id] ? `لديك مسودة، وعدد كلماتها ${wordCount(state.drafts[t.id])}` : t.min ? `${t.minutes} دقيقة، و${t.min} كلمة على الأقل` : 'مع نموذج إجابة', 'write/' + t.id)))] };
+}
+function draftArea(id, label, min) {
+  const count = h('p', { cls:'small muted num', role:'status' }), area = h('textarea', { lang:'en', dir:'ltr', 'aria-label':label, maxlength:12000, on:{ input:() => { if (area.value) state.drafts[id] = area.value; else delete state.drafts[id]; save(); tell(); } } });
+  const tell = () => { const n = wordCount(area.value); count.textContent = (min ? `عدد الكلمات: ${n}، والمطلوب ${min} على الأقل.` : `عدد الكلمات: ${n}.`) + ' يُحفظ ما تكتبه على هذا الجهاز.'; }; area.value = state.drafts[id] || ''; tell();
+  return [area, count];
+}
+function writeScreen(t) {
+  const face = h('p', { cls:'num clock', role:'timer', hidden:true }), say = h('p', { cls:'small', role:'status' });
+  const start = t.minutes > 0 && btn(`ابدأ مؤقت ${t.minutes} دقيقة`, () => { start.hidden = true; face.hidden = false; clock(t.minutes * 6e4, left => { face.textContent = 'الوقت المتبقي: ' + mmss(left); face.classList.toggle('low', left < 12e4); }, () => { say.textContent = 'انتهى الوقت. راجع ما كتبته.'; }); }, 'wide');
+  const model = h('section', { cls:'panel stack', hidden:true }, h('h2', {}, 'نموذج إجابة'), paras(t.model), h('p', { cls:'small muted num' }, `عدد كلمات النموذج: ${wordCount(t.model)}. قارن الأفكار والتنظيم، ولا تحفظ النص.`)), show = btn('أظهر نموذج الإجابة', () => { model.hidden = false; show.hidden = true; model.scrollIntoView({ block:'nearest' }); }, 'wide');
+  return { typing:true, nodes:[header(t.name, en(EXAMS[t.exam]), t.exam + '/writing'), storageNotice(), h('section', { cls:'panel stack' }, paras(t.prompt), figure(t)), h('section', { cls:'panel stack' }, h('h2', {}, 'إجابتك'), start, face, say, draftArea(t.id, 'إجابتك', t.min)), show, model] };
+}
+function cuesScreen() {
+  return { nodes:[header('بطاقات المحادثة', en('IELTS Speaking Part 2'), 'ielts'), h('p', { cls:'muted' }, 'دقيقة للتحضير، ثم تتكلم من دقيقة إلى دقيقتين. ثلاث بطاقات معها إجابة نموذجية.'), h('ul', { cls:'sections' }, X.ielts.cues.map((c, i) => row(c.q, c.model ? 'مع إجابة نموذجية' : 'مع سؤالين للجزء الثالث', `cue/${i + 1}`)))] };
+}
+function cueScreen(n) {
+  const c = X.ielts.cues[n - 1], face = h('p', { cls:'score num', role:'timer', style:'text-align:center' }, '1:00'), say = h('p', { role:'status', style:'text-align:center' }, 'دقيقة للتحضير، ثم دقيقتان للكلام.');
+  const run = (ms, text, end) => { say.textContent = text; clock(ms, left => { face.textContent = mmss(left); }, end), 0; };
+  const talk = () => { speak('Please start speaking now.'); run(12e4, 'تكلّم الآن. غطِّ كل نقاط البطاقة.', () => { say.textContent = 'انتهت الدقيقتان.'; setLabel(start, 'ابدأ من جديد'); start.hidden = false; skip.hidden = true; }); skip.hidden = true; };
+  const start = btn('ابدأ دقيقة التحضير', () => { start.hidden = true; skip.hidden = false; run(6e4, 'حضّر الآن. اكتب كلمات لا جملًا.', talk); }, 'primary wide'), skip = btn('أنا جاهز، ابدأ الكلام', talk, 'wide'); skip.hidden = true;
+  return { typing:true, nodes:[header('بطاقة ' + n, en('IELTS Speaking Part 2'), 'ielts/speaking'), h('section', { cls:'panel stack' }, h('p', { cls:'prompt ltr' }, en(c.q)), h('div', { cls:'ltr', lang:'en', dir:'ltr' }, h('p', { cls:'muted' }, 'You should say:'), dots(c.points, x => x))),
+    h('section', { cls:'panel stack' }, face, say, start, skip, h('h2', {}, 'ملاحظات التحضير'), draftArea(`cue-${n}`, 'ملاحظات التحضير')),
+    c.model && h('details', { cls:'panel' }, h('summary', {}, 'إجابة نموذجية'), h('div', { cls:'stack' }, paras(c.model), soundBtn(c.model, 'الإجابة النموذجية'))),
+    h('section', { cls:'panel' }, h('h2', {}, 'أسئلة الجزء الثالث'), h('ul', { cls:'words' }, c.more.map(q => h('li', {}, h('p', { cls:'grow ltr' }, en(q)), soundBtn(q, 'السؤال'))))),
+    n < X.ielts.cues.length && btn('البطاقة التالية', () => go(`cue/${n + 1}`), 'wide')] };
+}
+function toeflSpeaking() {
+  const { repeat, interview } = X.toefl, silent = noVoice(), face = h('p', { cls:'num clock', role:'timer', hidden:true, style:'text-align:center' });
+  return { nodes:[header('المحادثة', en('TOEFL iBT'), 'toefl'), voiceNotice(), h('section', { cls:'panel stack' }, h('h2', {}, 'استمع وأعد ', en('Listen and Repeat')), h('p', { cls:'muted' }, silent ? 'لا يوجد صوت على هذا الجهاز. اقرأ كل جملة مرة، ثم قلها من الذاكرة.' : 'اسمع الجملة مرة واحدة، وقلها كاملة، ثم أظهر النص لتقارن.'),
+      h('ul', { cls:'words' }, repeat.map((x, i) => { const t = h('p', { cls:'ltr', hidden:!silent }, en(x)), b = btn(`أظهر نص الجملة ${i + 1}`, () => { t.hidden = !t.hidden; setLabel(b, `${t.hidden ? 'أظهر' : 'أخفِ'} نص الجملة ${i + 1}`); }); return h('li', {}, h('div', { cls:'grow stack' }, !silent && h('div', { cls:'row' }, h('span', { cls:'grow' }, `الجملة ${i + 1}`), soundBtn(x, `الجملة ${i + 1}`)), !silent && b, t)); }))),
+    h('section', { cls:'panel stack' }, h('h2', {}, 'المقابلة ', en('Take an Interview')), h('p', { cls:'muted' }, 'أجب فورًا بلا تحضير. جرّب 45 ثانية لكل سؤال، وهي مدة تدريب مقترحة.'), btn('ابدأ مؤقت 45 ثانية', () => { face.hidden = false; clock(45e3, left => { face.textContent = left ? mmss(left) : 'انتهى الوقت'; }, () => {}); }, 'wide'), face,
+      h('ul', { cls:'words' }, interview.map((x, i) => h('li', {}, h('div', { cls:'grow' }, h('div', { cls:'row' }, h('p', { cls:'grow ltr' }, en(x.q)), soundBtn(x.q, `السؤال ${i + 1}`)), h('details', {}, h('summary', {}, 'إجابة نموذجية'), paras(x.model)))))))] };
+}
+function miniScreen() {
+  const names = ['الأول', 'الثاني'];
+  return { nodes:[header('اختباران قصيران بوقت', 'استماع ثم قراءة، 14 سؤالًا في 20 دقيقة', 'ielts'), voiceNotice(), h('section', { cls:'panel stack' }, h('h2', {}, 'قبل أن تبدأ'), dots(['الوقت لا يتوقف بعد البداية.', 'التسجيل يعمل مرة واحدة، فجهّز السماعة.', 'يمكنك التنقل بين الأجزاء وتغيير إجاباتك حتى تنهي الاختبار.', 'الإملاء مهم في الأسئلة المكتوبة.']), h('p', { cls:'small muted' }, 'هذا تدريب قصير من إعدادنا، وليس نموذجًا رسميًا من IELTS.')),
+    X.ielts.minis.map((m, i) => { const r = state.minis[m.id]; return h('section', { cls:'panel stack' }, h('h2', {}, m.title), r && h('p', { cls:'num' }, `آخر نتيجة: ${r.last} من ${MINI_Q}. أفضل نتيجة: ${r.best} من ${MINI_Q}.`), btn(`${r ? 'أعد' : 'ابدأ'} الاختبار ${names[i]}`, () => startMini(m), 'primary wide')); })] };
+}
+
+/* ===== Word lists ===== */
+const wordRow = w => h('li', { style:'align-items:flex-start' }, h('div', { cls:'grow' }, h('p', {}, h('strong', {}, en(w.w)), ' ', h('span', { cls:'ipa' }, en(`/${w.ipa}/`))), h('p', {}, h('span', { cls:'small muted' }, posName(w.pos) + ': '), w.ar), w.alt && h('p', { cls:'small muted' }, POS[w.alt.split(' ')[0]] + ' بنبر مختلف: ', h('span', { cls:'ipa' }, en(`/${w.alt.split(' ')[1]}/`))), h('p', { cls:'small ltr' }, en(w.ex)), card(w) && h('p', { cls:'small muted num' }, isDue(w) ? 'مستحقة للمراجعة الآن' : 'المراجعة القادمة ' + daysText(card(w).due - today()))), accentBtns(w.w, w.w));
+const fold = s => s.toLowerCase().replace(/[\u064b-\u0652]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
+const firstNew = () => [...DECK.values()].find(d => d.id !== 'campus' && d.words.some(isNew))?.words.filter(isNew).slice(0, 10) || [];
+function startCards(d) {
+  const all = d ? d.words : [...WORD.values()], qs = [...shuffle(all.filter(isDue)), ...(d ? d.words.filter(isNew).slice(0, 15) : firstNew())];
+  if (qs.length) run({ kind:'cards', qs, seen:0, back:d ? 'deck/' + d.id : 'awl', title:'مراجعة ' + (d ? d.name : 'اليوم') });
+}
+function startQuiz(d) {
+  const qs = shuffle(d.words).slice(0, 10).map((w, i) => { const f = i % 2 ? x => x.w : x => x.ar, opts = [f(w)]; for (const x of shuffle([...WORD.values()].filter(x => !clash(x, w) && x.pos === w.pos)).concat(shuffle([...WORD.values()].filter(x => !clash(x, w))))) { if (opts.length === 4) break; if (!opts.includes(f(x))) opts.push(f(x)); } return { w, ar:i % 2 === 0, ok:f(w), opts:shuffle(opts) }; });
+  run({ kind:'quiz', qs, i:0, right:0, missed:[], deck:d, back:'deck/' + d.id, title:'اختبار ' + d.name });
+}
+function awlScreen() {
+  const words = [...WORD.values()], s = summary(words), next = s.due + firstNew().length, out = h('div', { role:'status' });
+  const find = h('input', { cls:'answer', type:'search', 'aria-label':'ابحث عن كلمة بالإنجليزية أو بالعربية', placeholder:'ابحث بالإنجليزية أو بالعربية', style:'text-align:start', autocomplete:'off', autocapitalize:'off', spellcheck:'false', on:{ input:() => {
+    const q = fold(find.value); if (q.length < 2) return out.replaceChildren(); const hits = words.filter(w => fold(w.w).startsWith(q) || fold(w.ar).includes(q)); 
+    out.replaceChildren(hits.length ? h('ul', { cls:'words panel' }, hits.slice(0, 20).map(wordRow)) : h('p', { cls:'muted' }, 'لا توجد كلمة مطابقة في هذه القوائم.'));
+  } } });
+  return { nodes:[header('الكلمات الأكاديمية', '300 كلمة من القوائم الخمس الأولى في AWL', null), storageNotice(), voiceNotice(), h('section', { cls:'panel today stack' }, h('div', { cls:'stats num' }, h('div', {}, h('strong', {}, s.due), 'للمراجعة اليوم'), h('div', {}, h('strong', {}, s.learned), 'كلمات تعلّمتها'), h('div', {}, h('strong', {}, s.mastered), 'كلمات متقنة')), next > 0 && btn(s.due ? 'ابدأ مراجعة اليوم' : `ابدأ كلمات جديدة (${next})`, () => startCards(null), 'primary wide')), find, out,
+    h('ul', { cls:'decks' }, [...DECK.values()].map(d => { const x = summary(d.words), pct = 100 * x.learned / x.total; return h('li', {}, btn(`${d.name}، تعلّمت ${x.learned} من ${x.total}`, () => go('deck/' + d.id), 'deck', h('span', { cls:'row' }, h('strong', { cls:'grow' }, d.name), x.due > 0 && h('span', { cls:'due num' }, `${x.due} للمراجعة`)), bar(pct, 'الكلمات المتعلَّمة'), h('span', { cls:'small muted num' }, `تعلّمت ${x.learned} من ${x.total}`))); })),
+    h('p', { cls:'small muted' }, 'قائمة ', en('Academic Word List'), ' الكاملة فيها 570 عائلة كلمات في 10 قوائم. القوائم الأولى هي الأكثر استعمالًا في النصوص الأكاديمية، لذلك بدأنا بها.')] };
+}
+function deckScreen(d) {
+  const s = summary(d.words), n = s.due + Math.min(15, s.fresh);
+  return { nodes:[header(d.name, h('span', { cls:'num' }, `${s.total} كلمة، تعلّمت ${s.learned}، وأتقنت ${s.mastered}`), d.id === 'campus' ? 'toefl' : 'awl'), voiceNotice(), accentNote(), h('div', { cls:'two' }, n ? btn(`راجع بالبطاقات (${n})`, () => startCards(d), 'primary') : h('p', { cls:'muted' }, 'لا مراجعات مستحقة اليوم.'), btn('اختبار من 10 أسئلة', () => startQuiz(d))), h('ul', { cls:'words panel' }, d.words.map(wordRow))] };
+}
+function cardsScreen() {
+  const s = session, w = s.qs[0], top = topBar(s.title, s.back, s.seen + s.qs.length); top.set(s.seen);
+  if (!w) return { nodes:[h('section', { cls:'panel stack', style:'text-align:center' }, h('h1', { tabindex:-1 }, 'انتهت المراجعة'), h('p', { cls:'num' }, `عدد التقييمات في هذه الجلسة: ${s.seen}.`), btn('العودة', () => go(s.back), 'primary wide'))] };
+  const back = h('div', { cls:'stack', hidden:true }), show = btn('إظهار الإجابة', () => { show.hidden = true; back.hidden = false; back.querySelector('.grades button:nth-child(3)').focus({ preventScroll:true }); back.scrollIntoView({ block:'nearest' }); }, 'primary wide');
+  const rate = (q, name) => { const c = sm2(card(w), q, today()); return btn(`${name}، المراجعة القادمة ${daysText(c.ivl)}`, () => { state.cards[w.w] = c; active(); save(); s.seen++; s.qs.shift(); if (q < 3) s.qs.splice(Math.min(5, s.qs.length), 0, w); render(); }, '', h('strong', {}, name), h('span', { cls:'small muted' }, daysText(c.ivl))); };
+  back.append(h('p', { cls:'prompt', style:'text-align:center' }, h('strong', {}, w.ar)), h('div', { cls:'row' }, h('p', { cls:'grow ltr' }, en(w.ex)), soundBtn(w.ex, 'المثال')), h('div', { cls:'grades', role:'group', 'aria-label':'كيف كان تذكّرك؟' }, rate(1, 'نسيت'), rate(3, 'صعب'), rate(4, 'جيد'), rate(5, 'سهل')));
+  return { say:w.w, focus:show, nodes:[top.el, h('section', { cls:'panel stack', style:'justify-items:center' }, h('p', { cls:'word' }, en(w.w)), h('p', { cls:'ipa' }, en(`/${w.ipa}/`)), accentBtns(w.w, w.w), h('p', { cls:'muted' }, 'ما المعنى؟')), show, back] };
+}
+function quizScreen() {
+  const s = session, q = s.qs[s.i], top = topBar(s.title, s.back, s.qs.length), box = h('div', { cls:'stack' });
+  if (!q) return { nodes:[h('section', { cls:'panel stack', style:'text-align:center' }, h('h1', { tabindex:-1 }, 'نتيجة الاختبار'), h('p', { cls:'score num' }, `${s.right}/${s.qs.length}`), btn('اختبار جديد', () => startQuiz(s.deck), 'primary wide'), btn('العودة إلى القائمة', () => go(s.back), 'wide')), s.missed.length > 0 && h('section', { cls:'panel' }, h('h2', {}, 'كلمات للمراجعة'), h('ul', { cls:'words' }, s.missed.map(wordRow)))] };
+  top.set(s.i);
+  const bs = q.opts.map(o => btn(o, () => {
+    const ok = o === q.ok; bs.forEach((b, i) => { b.disabled = true; if (q.opts[i] === q.ok) b.classList.add('good'); else if (q.opts[i] === o) b.classList.add('wrong'); });
+    if (ok) s.right++; else { s.missed.push(q.w); state.cards[q.w.w] = sm2(card(q.w), 1, today()); } active(); save(); s.i++;       // a mistake makes the word due today
+    const next = btn(s.i === s.qs.length ? 'عرض النتيجة' : 'السؤال التالي', () => render(), 'primary wide');
+    box.replaceChildren(h('section', { cls:'fb ' + (ok ? 'ok' : 'no'), role:'status' }, h('h2', {}, ok ? 'صحيح' : 'غير صحيح'), h('p', {}, h('strong', {}, en(q.w.w)), ' = ' + q.w.ar), h('div', { cls:'row' }, h('p', { cls:'grow ltr' }, en(q.w.ex)), soundBtn(q.w.ex, 'المثال'))), next); next.focus({ preventScroll:true }); box.scrollIntoView({ block:'nearest' });
+  }, q.ar ? '' : 'ltr', q.ar ? o : en(o)));
+  return { nodes:[top.el, h('section', { cls:'panel stack', style:'text-align:center' }, h('p', { cls:'muted' }, q.ar ? 'ما معنى هذه الكلمة؟' : 'اختر الكلمة الإنجليزية'), h('p', { cls:'word' }, q.ar ? en(q.w.w) : q.w.ar)), h('div', { cls:'options' }, bs), box] };
+}
+
+/* ===== Progress, export and import ===== */
+let importMsg = null;
+function progressScreen() {
+  const msg = importMsg; importMsg = null; const s = summary([...WORD.values()]), T = ['ielts', 'toefl'].map(e => [e, total(e)]), minis = X.ielts.minis.map((m, i) => [i, state.minis[m.id]]).filter(x => x[1]);
+  return { nodes:[h('h1', { tabindex:-1 }, 'التقدّم'), storageNotice(), h('section', { cls:'panel stack' }, h('div', { cls:'stats num' }, h('div', {}, h('strong', {}, streakOf(state.days)), 'سلسلة الأيام'), h('div', {}, h('strong', {}, state.days.length), 'مجموع أيام الدراسة'), h('div', {}, h('strong', {}, s.learned), 'كلمات تعلّمتها'))),
+    T.map(([e, t]) => h('section', { cls:'panel stack' }, h('h2', {}, en(EXAMS[e])), bar(100 * t.done / t.all, 'تقدّم التدريب'), h('table', {}, h('thead', {}, h('tr', {}, ['القسم', 'أجبت', 'الصحيح'].map(x => h('th', { scope:'col' }, x)))), h('tbody', {}, Object.entries(KIND[e]).map(([k, name]) => { const c = X[e].sets.filter(x => x.kind === k).map(tally).reduce((a, x) => [a[0] + x.done, a[1] + x.all, a[2] + x.right], [0, 0, 0]); return h('tr', {}, h('th', { scope:'row' }, name), h('td', { cls:'num' }, `${c[0]} من ${c[1]}`), h('td', { cls:'num' }, c[0] ? Math.round(100 * c[2] / c[0]) + '%' : '–')); }))), e === 'ielts' && minis.map(([i, r]) => h('p', { cls:'num' }, `الاختبار القصير ${i ? 'الثاني' : 'الأول'}: أفضل نتيجة ${r.best} من ${MINI_Q}، وعدد المحاولات ${r.times}.`)))),
+    h('section', { cls:'panel stack' }, h('h2', {}, 'نسخة من تقدّمك'), h('p', { cls:'muted' }, 'تقدّم هذه الصفحة محفوظ على هذا الجهاز فقط، وهو منفصل عن تقدّم الكورس والألعاب. الملف يتضمن ما كتبته في مهام الكتابة.'), h('div', { cls:'two' }, btn('تصدير التقدّم إلى ملف JSON', () => download('english-exam', { app:'english-exam', exported:new Date().toISOString(), ...state }), 'primary', 'تصدير'), btn('استيراد التقدّم من ملف JSON', () => $('file').click(), '', 'استيراد')), h('div', { id:'import-msg', role:'status' }, msg))] };
+}
+// Keep the fuller attempt of each set, the best results, the most recent record of each word and all active days
+function merge(a, b) {
+  const out = structuredClone(a), size = r => Object.keys(r.a).length;
+  for (const [id, r] of Object.entries(b.sets)) { const o = out.sets[id], best = Math.max(o?.best ?? -1, r.best ?? -1); if (!o || size(r) > size(o)) out.sets[id] = structuredClone(r); out.sets[id].best = best < 0 ? null : best; }
+  for (const [id, r] of Object.entries(b.minis)) { const o = out.minis[id]; out.minis[id] = o ? { best:Math.max(o.best, r.best), last:o.last, times:Math.max(o.times, r.times) } : r; }
+  for (const [id, t] of Object.entries(b.drafts)) if (!out.drafts[id]) out.drafts[id] = t;
+  for (const [id, c] of Object.entries(b.cards)) { const o = out.cards[id]; if (!o || c.last > o.last || (c.last === o.last && c.reps > o.reps)) out.cards[id] = c; }
+  out.days = cleanDays([...a.days, ...b.days]); return out;
+}
+$('file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let r = null; try { const j = JSON.parse(await f.text()); if (!j.app || j.app === 'english-exam') r = clean(j); } catch { /* not JSON: reported below */ }
+  const box = $('import-msg'); if (!box) return;
+  if (!r) { box.replaceChildren(h('p', { cls:'notice' }, 'هذا الملف ليس نسخة صالحة من تقدّم هذه الصفحة. اختر ملف JSON صدّرته من هنا. لم يتغيّر شيء.')); return; }
+  const apply = next => { state = next; save(); importMsg = h('p', {}, 'تم الاستيراد.'); render(); }, n = Object.values(r.state.sets).reduce((x, y) => x + Object.keys(y.a).length, 0);
+  box.replaceChildren(h('div', { cls:'notice stack' }, h('p', { cls:'num' }, `الإجابات في الملف: ${n}. الكلمات: ${Object.keys(r.state.cards).length}.` + (r.skipped ? ` سجلات غير معروفة لن تُستورد: ${r.skipped}.` : '')),
+    btn('ادمجه مع تقدّمي', () => apply(merge(state, r.state)), 'primary'), btn('استبدل تقدّمي به', () => apply(r.state)), btn('إلغاء الاستيراد', () => box.replaceChildren(), 'ghost', 'إلغاء')));
+});
+
+/* ===== Routing ===== */
+const EXAM_SCREEN = { info:infoScreen, practice:practiceScreen, writing:writingScreen };
+function route(a, b) {
+  if (session) return session.kind === 'mini' ? (session.over ? miniResult() : testScreen()) : session.kind === 'cards' ? cardsScreen() : quizScreen();
+  if (a === 'set' && SETS.has(b)) return setScreen(SETS.get(b)); if (a === 'write' && TASK.has(b)) return writeScreen(TASK.get(b)); if (a === 'cue' && X.ielts.cues[b - 1]) return cueScreen(+b);
+  if (a === 'awl') return awlScreen(); if (a === 'deck' && DECK.has(b)) return deckScreen(DECK.get(b)); if (a === 'progress') return progressScreen();
+  if (a in EXAMS && Object.hasOwn(EXAM_SCREEN, b || '')) return EXAM_SCREEN[b](a);
+  if (a === 'ielts' && b === 'bands') return bandsScreen(); if (a === 'ielts' && b === 'mini') return miniScreen(); if (b === 'speaking' && a in EXAMS) return a === 'ielts' ? cuesScreen() : toeflSpeaking();
+  return examScreen(zone === 'toefl' ? 'toefl' : 'ielts');
+}
+function render() {
+  if (!X) return;
+  const hash = location.hash.slice(1), [a, b] = hash.split('/'), testing = session?.guard && !session.over;
+  // During a timed test the back button asks first, instead of losing the answers
+  if (testing && hash !== 'run') { location.hash = 'run'; session.ask?.(); return; } if (testing && session.mounted) return;
+  stopSpeech(); stopClock(); if (hash !== 'run') session = null;
+  zone = a === 'awl' || a === 'deck' || a === 'progress' || (session && session.kind !== 'mini') ? 'words' : a === 'set' ? SETS.get(b)?.exam || 'ielts' : a === 'write' ? TASK.get(b)?.exam || 'ielts' : a === 'cue' || session ? 'ielts' : a in EXAMS ? a : state.tab;
+  if (zone in EXAMS && zone !== state.tab) { state.tab = zone; save(); }
+  const view = route(a, b), full = !!session || a === 'set'; typing = !!view.typing || a === 'set';
+  $('app').replaceChildren(...view.nodes.flat(Infinity).filter(Boolean));
+  document.body.classList.toggle('in-session', full); document.body.classList.toggle('wide-view', !!view.wide); $('nav').hidden = full;
+  const tab = (name, to, on) => { const x = btn(name, () => go(to), '', mix(name)); if (on) x.setAttribute('aria-current', 'page'); return x; }, words = zone === 'words' && a !== 'progress';
+  $('nav').replaceChildren(h('div', {}, tab('IELTS', 'ielts', zone === 'ielts'), tab('TOEFL', 'toefl', zone === 'toefl'), tab('الكلمات', 'awl', words), tab('التقدّم', 'progress', a === 'progress')));
+  scrollTo(0, 0); (view.focus || $('app').querySelector('h1'))?.focus({ preventScroll:true });
+  if (view.say) speak(view.say); view.start?.();
+}
+addEventListener('hashchange', render);
+addEventListener('beforeunload', e => { if (session?.guard && !session.over) e.preventDefault(); });
+// Another tab changed the progress: reload it so that this tab does not overwrite it
+addEventListener('storage', e => { if (e.key === KEY && e.newValue && X) { const r = clean(get(KEY)); if (r) { state = { ...r.state, tab:state.tab }; if (!busy()) render(); } } });
+boot(FILES.map(fileFor), validExam, files => { setData(files); american = get(TRAINER)?.acc === 'us'; state = clean(get(KEY))?.state || blank(); render(); });
+</script>
+</body>
+</html>
