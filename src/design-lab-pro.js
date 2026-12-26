@@ -10,6 +10,15 @@ function icon(d) { const s = document.createElementNS(NS, 'svg'); s.setAttribute
 let ui = {}; try { ui = JSON.parse(localStorage.getItem(UI)) || {}; } catch (e) { /* nothing saved */ }
 const keep = o => { Object.assign(ui, o); try { localStorage.setItem(UI, JSON.stringify(ui)); } catch (e) { /* storage blocked */ } };
 
+/* === the design chosen in the app's settings: tokens.css reads these attributes. The lab's own day/night button wins over the app's === */
+const got = (k, d) => { try { const v = localStorage.getItem('hatoomi.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, nightNow = matchMedia('(prefers-color-scheme:dark)');
+function dress() {
+  let own = null; try { own = localStorage.getItem('hatoomi.designlab.theme'); } catch (e) { /* storage blocked */ } own = own === 'dark' || own === 'light' ? own : null; const app = got('light', null), day = own ? own === 'light' : app === null ? !nightNow.matches : !!app, desk = got('u9_desk', 'b'), acc = got('u9_accent', 'emerald'), pap = got('paper', 'auto');
+  const put = (k, v) => { if (v === null) { if (k in root.dataset) delete root.dataset[k]; } else if (root.dataset[k] !== v) root.dataset[k] = v; }; root.classList.toggle('light', day); put('theme', day ? 'light' : 'dark'); put('desk', ['a', 'b', 'c'].includes(desk) ? desk : 'b'); put('accent', ['gold', 'blue', 'violet'].includes(acc) ? acc : null); put('paper', !own && ['paper', 'beige', 'night'].includes(pap) ? pap : null);
+}
+dress(); addEventListener('storage', e => { if (e.key === null || /^hatoomi\.(u9_|light|paper|designlab\.theme)/.test(e.key)) { dress(); dispatchEvent(new Event('resize')); } }); nightNow.addEventListener('change', dress);
+new MutationObserver(() => { const t = root.dataset.theme; if (t) { const day = t === 'light'; if (root.classList.contains('light') !== day) { root.classList.toggle('light', day); delete root.dataset.paper; } } }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
 /* === shortcuts. Letters are matched by their place on the keyboard, so an Arabic layout works too === */
 const CODE = { '[': 'BracketLeft', ']': 'BracketRight', '\\': 'Backslash', '/': 'Slash', '+': 'Equal', '-': 'Minus', ',': 'Comma', '.': 'Period', ';': 'Semicolon', "'": 'Quote', '`': 'Backquote' };
 const codeOf = k => /^[A-Z]$/.test(k) ? 'Key' + k : /^\d$/.test(k) ? 'Digit' + k : CODE[k] || k;

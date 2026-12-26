@@ -1,9 +1,5 @@
-/* الواجهة الاحترافية المشتركة لمعامل التصميم. الألوان هنا رمادية محايدة حتى لا تؤثر على حكمك على ألوان عملك */
-:root{
-  --bg:light-dark(#ececee,#1b1c1e);--panel:light-dark(#fafafa,#262729);--panel-2:light-dark(#e6e6e9,#36383b);--stage:light-dark(#c9cacd,#131415);
-  --line:light-dark(#cfd0d4,#3a3c40);--line-strong:light-dark(#8a8c93,#6d7078);--text:light-dark(#1b1c1f,#ececef);--muted:light-dark(#55575e,#a9acb3);
-  --accent:light-dark(#0b6a52,#35c79c);--accent-soft:light-dark(#cfe5dd,#1f4539);--field:light-dark(#ffffff,#18191b)
-}
+/* الواجهة الاحترافية المشتركة لمعامل التصميم. الألوان والأركان والخط من tokens.css حسب التصميم المختار في الإعدادات */
+:root{--field:var(--panel)}
 #menus{display:none}.xl{display:none}#dock,.pg,#obar,#sbar{display:none}.px[hidden]{display:none}
 #phome{color:var(--accent)}
 @media(max-width:899px){#phome{display:none}#tools{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}#tools>.ib{flex:none}}
@@ -38,7 +34,7 @@ kbd{font:12px/1.4 var(--font);color:var(--muted);direction:ltr;unicode-bidi:isol
 .pro #obar{grid-area:obar;display:flex;align-items:center;gap:0 10px;min-height:38px;padding:3px 10px;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
 #oname{white-space:nowrap;font-weight:600;padding-inline-end:10px;border-inline-end:1px solid var(--line);min-height:22px;min-width:64px}#obar.empty #oname{display:none}
 #obar .sec{margin:0!important;padding:0 0 0 10px!important;border:0!important;border-left:1px solid var(--line)!important;display:flex;align-items:center;flex:none}#obar .sec:last-child{border-left:0!important}#obar h2{display:none}
-#obar .grid{display:flex;align-items:center;gap:8px}#obar .f{flex-direction:row;align-items:center;gap:5px;white-space:nowrap}#obar .f>span{font-size:12px}#obar .in{width:62px}#obar select.in{width:auto;max-width:150px}#obar .color .in{width:72px}#obar .rl{gap:5px;align-items:center}#obar .rl output{min-width:34px}#obar input[type=range]{width:92px}#obar .row{flex-wrap:nowrap;gap:3px}#obar .chk{white-space:nowrap}#obar .btn{white-space:nowrap}
+#obar .grid{display:flex;align-items:center;gap:8px}#obar .f{flex-direction:row;align-items:center;gap:5px;white-space:nowrap}#obar .f>span{font-size:12px}#obar .in{width:54px}#obar select.in{width:auto;max-width:112px}#obar .color .in{width:72px}#obar .rl{gap:5px;align-items:center}#obar .rl output{min-width:34px}#obar input[type=range]{width:92px}#obar .row{flex-wrap:nowrap;gap:3px}#obar .chk{white-space:nowrap}#obar .btn{white-space:nowrap}
 .pro #ctx{position:static;transform:none;max-width:none;overflow:visible;box-shadow:none;border:0;background:none;padding:0;gap:4px;flex:none;order:9;margin-inline-start:auto}.pro #ctx .btn{padding:0 9px}
 /* الأدوات */
 .pro #tools{width:auto;padding:5px 4px;gap:2px;flex-flow:column wrap;align-content:flex-start;height:100%;min-height:0;overflow:hidden;border:0;border-right:1px solid var(--line)}.pro[data-flip] #tools{border-right:0;border-left:1px solid var(--line)}
@@ -70,3 +66,10 @@ kbd{font:12px/1.4 var(--font);color:var(--muted);direction:ltr;unicode-bidi:isol
 @media print{.pm{display:none}}
 /* لونا الرسم */
 #fgbg{order:9;display:flex;gap:3px;align-items:center;flex:none}#fgbg input{width:var(--tap);height:var(--tap);padding:2px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel);cursor:pointer}@media(min-width:900px){.pro #fgbg{flex-direction:column;margin-top:8px}.pro #fgbg input{width:30px;height:26px}}
+/* معمل الرسم */
+.wire *{fill:none!important;stroke:var(--text)!important;stroke-width:1!important;stroke-dasharray:none!important;vector-effect:non-scaling-stroke;filter:none!important;opacity:1!important}.wire image{display:none}
+.lay.ing{box-shadow:inset 3px 0 var(--gold)}
+.sws{display:flex;flex-wrap:wrap;gap:4px}.sw{width:var(--tap);height:var(--tap);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:0;cursor:pointer}
+.fnum{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:end}.fnum .f{display:contents}.fnum .f>span{grid-column:1/-1}
+#obar .rf{display:flex;align-items:center;gap:6px}#obar .sec .full{width:auto}
+.fxd{margin:auto 12px 12px auto;width:min(340px,calc(100vw - 24px))}.fxd::backdrop{background:none}

@@ -187,10 +187,22 @@ dialog h2{font-size:var(--fs-xl);margin-bottom:var(--sp-3)}
 @media(max-height:520px) and (max-width:899px){.body{height:45dvh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="design-lab-pro.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></symbol>
+<symbol id="i-row" viewBox="0 0 24 24"><rect x="3" y="6" width="5" height="12" rx="1"/><rect x="10" y="6" width="5" height="12" rx="1"/><path d="M19 6v12"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 16M8.5 8L20 20"/></symbol>
+<symbol id="i-color" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M8 4H5v16h3M20 12h-9M14 8l-4 4 4 4"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M16 4h3v16h-3M4 12h9M10 8l4 4-4 4"/></symbol>
+<symbol id="i-size" viewBox="0 0 24 24"><path d="M4 12v8h8v-8zM12 12l8-8M14 4h6v6"/></symbol>
+<symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 4l6 6-8.500 8.500a3 3 0 0 1-4.200 0L4 21l1-5.500a3 3 0 0 1 .5-3zM11 7l6 6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></symbol>
 <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></symbol>
 <symbol id="i-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="7"/></symbol>
 <symbol id="i-line" viewBox="0 0 24 24"><path d="M5 19L19 5"/></symbol>
@@ -425,6 +437,8 @@ dialog h2{font-size:var(--fs-xl);margin-bottom:var(--sp-3)}
   <div class="row" style="margin-top:12px"><button class="btn main" id="cropOk">طبّق القص</button><button class="btn" id="cropAll">الصورة كاملة</button><button class="btn" id="cropNo">إلغاء</button></div>
 </dialog>
 
+<script src="design-lab-pro.js"></script>
+<script src="design-lab-vector-pro.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -2324,8 +2338,22 @@ new ResizeObserver(()=>{const[W, H]=stageSize();if(!W||!H)return;if(!size){size=
 }).observe($('stageWrap'));
 openTab(innerWidth>=900?'props':null);$('pname').value=project.name;render();
 /* small API for tests and for the app later */
+/* === things sent from the library page (design-lab-support.html) === */
+const swatches=el('datalist', {id:'swatches'}), SWATCH='hatoomi.designlab.swatches';document.body.append(swatches);
+const setSwatches=L=>{L=L.filter(c=>c&&HEX.test(c.value)).slice(0, 40);swatches.replaceChildren(...L.map(c=>el('option', {value:c.value})));for(const e of $$('input[type=color]'))e.setAttribute('list', 'swatches');};
+try{setSwatches(JSON.parse(localStorage.getItem(SWATCH))||[]);}catch(e){ /* none saved */ }
+async function takeInbox(){
+ let L;try{L=await idb('readonly', s=>s.get('inbox:vector'));if(!L||!L.length)return;await idb('readwrite', s=>s.delete('inbox:vector'));}catch(e){return;}
+ for(const x of L)try{
+  if(x.kind==='doc')await importText(x.json);
+  else if(x.kind==='palette'){setSwatches(x.colors);localStorage.setItem(SWATCH, JSON.stringify(x.colors));toast('وصلت ألوان «'+x.name+'». تجدها عند فتح أي لون.');}
+  else{const b=x.kind==='svg'?new Blob([x.text], {type:'image/svg+xml'}):await(await fetch(x.dataUrl)).blob();await addImages([new File([b], x.name+(x.kind==='svg'?'.svg':''), {type:b.type})]);}
+ }catch(e){toast('تعذرت إضافة «'+x.name+'».');}
+}
+addEventListener('focus', ()=>takeInbox());addEventListener('storage', e=>{if(e.key==='hatoomi.designlab.ping')takeInbox();});
+if(window.HatPro)HatPro.boot('vector',{$,CRC,FONTS,HEX,NS,TABS,ZERO,get addGuide(){return addGuide},get addLayer(){return addLayer},get addPage(){return addPage},asset,bez,get booleanSubs(){return booleanSubs},get boxOf(){return boxOf},byId,canBool,clamp,clone,get colorOf(){return colorOf},get commit(){return commit},set commit(v){commit=v},get contours(){return contours},get copyPage(){return copyPage},get dOf(){return dOf},get def(){return def},get doBool(){return doBool},set doBool(v){doBool=v},get download(){return download},get duplicate(){return duplicate},set duplicate(v){duplicate=v},edgeBox,get edit(){return edit},set edit(v){edit=v},editable,el,get ellipseSubs(){return ellipseSubs},get exportAs(){return exportAs},filled,get fit(){return fit},get fitLoop(){return fitLoop},get fitPts(){return fitPts},get fitText(){return fitText},set fitText(v){fitText=v},get flush(){return flush},frame,get geom(){return geom},set geom(v){geom=v},gone,get gradLine(){return gradLine},hex,get hints(){return hints},set hints(v){hints=v},get hrefFor(){return hrefFor},get idb(){return idb},isNz,isRtl,get joinBox(){return joinBox},get last(){return last},set last(v){last=v},layerSubs,get linGrad(){return linGrad},get loadImg(){return loadImg},get localSubs(){return localSubs},set localSubs(v){localSubs=v},get makeMask(){return makeMask},get mapSubs(){return mapSubs},get marquee(){return marquee},mctx,mk,get mkShape(){return mkShape},set mkShape(v){mkShape=v},get nameFor(){return nameFor},get nearSeg(){return nearSeg},newGrad,get normProject(){return normProject},set normProject(v){normProject=v},get numField(){return numField},numIn,get openTab(){return openTab},set openTab(v){openTab=v},get outline(){return outline},get page(){return page},set page(v){page=v},get paint(){return paint},set paint(v){paint=v},get pathLayer(){return pathLayer},get pen(){return pen},get pick(){return pick},set pick(v){pick=v},get picking(){return picking},set picking(v){picking=v},get pixels(){return pixels},placeOf,pos,prefs,get project(){return project},ptr,ptsOf,r3,get redoS(){return redoS},get regrad(){return regrad},get removeSel(){return removeSel},get render(){return render},set render(v){render=v},get renderLayers(){return renderLayers},get renderList(){return renderList},set renderList(v){renderList=v},get renderOverlay(){return renderOverlay},set renderOverlay(v){renderOverlay=v},get renderView(){return renderView},get restore(){return restore},rgb,get rotPt(){return rotPt},get rotateAll(){return rotateAll},ruleOf,run,safe,same,get saveNow(){return saveNow},get scaleAll(){return scaleAll},scr,get segPts(){return segPts},get sel(){return sel},set sel(v){sel=v},selected,get setA(){return setA},get setColor(){return setColor},get setLine(){return setLine},get setPref(){return setPref},get setSubs(){return setSubs},set setSubs(v){setSubs=v},get setTool(){return setTool},set setTool(v){setTool=v},snapPt,get space(){return space},get splitAt(){return splitAt},stage,get stageSize(){return stageSize},get startEdit(){return startEdit},startOf,get state(){return state},get stopEdit(){return stopEdit},get strokeOf(){return strokeOf},set strokeOf(v){strokeOf=v},get subsBox(){return subsBox},get subsToD(){return subsToD},get svg(){return svg},get tab(){return tab},get targets(){return targets},get textSubs(){return textSubs},set textSubs(v){textSubs=v},tf,get tidy(){return tidy},toLocal,get toPNG(){return toPNG},get toPath(){return toPath},set toPath(v){toPath=v},get toSVG(){return toSVG},set toSVG(v){toSVG=v},toWorld,get toast(){return toast},get tool(){return tool},set tool(v){tool=v},typeOf,typingIn,uid,get unMask(){return unMask},get undoS(){return undoS},unit,view,world,get worldCorners(){return worldCorners},get zoomAt(){return zoomAt},zoomBtn});
 window.HatDesignLab={
- get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get view(){return{...view};}, get selection(){return[...sel];}, ready:loadSaved(),
+ get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get view(){return{...view};}, get selection(){return[...sel];}, ready:loadSaved().then(takeInbox),
  toSVG, toPNG, importText, importSVG, addImages, addImage:f=>addImages([f]), outline, audit, booleanSubs, subsToD, saveNow, zip, showPage, undo, redo, select(ids){sel=[...ids];edit=null;render();}
 };
 })();
