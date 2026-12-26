@@ -263,3 +263,9 @@ self.addEventListener('message', e => {
 for (const p of ['/english-trainer.html', '/english-exam.html', '/english-games.html', '/english-practice.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-exam-awl.json', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json']) {
   SHELL.push(p); FRAME_PAGES[p] = 'الإنجليزية';
 }
+
+// German: the lessons and practice page, the games page and their data, kept for offline use like the other framed pages
+for (const p of ['/german.html', '/german-games.html', '/german-games.json', '/german-extra.json', '/german-a1a2-words.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json']) {
+  if (!SHELL.includes(p)) SHELL.push(p);
+  FRAME_PAGES[p] = 'الألمانية';
+}

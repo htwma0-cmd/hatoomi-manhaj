@@ -9820,8 +9820,8 @@ try{
 if(!state.unlocked) return;
 const v = state.view;
 const need = (kind === 'de')
-? (v === 'german' || v === 'home' || v === 'sections' || v === 'settings' || v === 'srs')
-: (v === 'research' || v === 'design' || v === 'deck' || v === 'nutrition' || v === 'german' || v === 'home' || v === 'sections' || v === 'settings' || v === 'srs' || (v === 'quran' && state.qtab === 'manhaj'));
+? (v === 'home' || v === 'sections' || v === 'settings' || v === 'srs')
+: (v === 'research' || v === 'design' || v === 'deck' || v === 'nutrition' || v === 'home' || v === 'sections' || v === 'settings' || v === 'srs' || (v === 'quran' && state.qtab === 'manhaj'));
 if(!need) return;
 const y = (typeof window !== 'undefined' && window.scrollY) || 0;
 render();
@@ -11846,9 +11846,9 @@ const _pkey = [state.view, state.qtab, state.qmode, state.mstage, state.mchap, s
 const _py = (typeof window !== 'undefined' && window.scrollY) || 0;
 const labv = state.view === 'design' && typeof SECSTATE !== 'undefined' && SECSTATE.design && SECSTATE.design.sub === 'lab';
 document.body.classList.toggle('dlab', labv);
-const trainv = state.view === 'german' && typeof DEUI !== 'undefined' && DEUI && DEUI.view === 'trainer';
+const trainv = false; // German is now one framed page (hscr)
 document.body.classList.toggle('dtrain', trainv);
-const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || state.view === 'english' || (state.view === 'quran' && state.qtab === 'manhaj' && state.mstage === 'audit');
+const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || state.view === 'english' || state.view === 'german' || (state.view === 'quran' && state.qtab === 'manhaj' && state.mstage === 'audit');
 document.body.classList.toggle('hscr-on', hscrv);
 app.innerHTML = mvWrap(body, reader) + navHtml() + overlayHtml();
 document.body.classList.toggle('reader', reader);
@@ -13083,8 +13083,7 @@ case 'german':
 vcPrepNav(); H.go('german'); return 'فتح الألمانية';
 case 'lesson': {
 vcPrepNav();
-if (state.view !== 'german') H.go('german');
-try { if (typeof deLesson === 'function' && deLesson(r.id)) H.deGoLesson(r.id); else { H.go('german'); return 'فتح الألمانية'; } } catch (e) { H.go('german'); }
+H.deGoLesson(r.id);
 return r.label || 'فتح الدرس';
 }
 case 'research':
@@ -18179,14 +18178,13 @@ var days = Array.isArray(plan) ? plan.length : 0;
 return { passed: passed, total: 27, att: att, started: started, days: days };
 }
 function s7GermanProg(){
-var total = (DE && DE.lessons) ? DE.lessons.length : 0;
-var done = 0, mastered = 0;
-try{
-if(DE && DE.lessons) DE.lessons.forEach(function(L){ if(deLessonDone(L.id)) done++; if(deLessonMastered(L.id)) mastered++; });
-}catch(e){}
-var next = null;
-try{ next = deNextLesson(); }catch(e){}
-return { total: total, done: done, mastered: mastered, next: next };
+var L = {}, done = 0, stars = 0;
+try{ L = (JSON.parse(localStorage.getItem('hatoomi-german.v1')) || {}).lessons || {}; }catch(e){}
+Object.keys(L).forEach(function(k){
+if(!/^(a1|a2|b1|b2)-(0[1-9]|1\d|2[0-4])$/.test(k) || !L[k] || !(L[k].n > 0)) return;
+done++; if(L[k].best >= 95) stars++;
+});
+return { total: 96, done: done, mastered: stars };
 }
 function s7ResearchProg(){
 var lvDone = (state.rLvlDone || []).length;
@@ -18228,7 +18226,7 @@ var rs = s7ResearchProg();
 var dg = s7SideProg('design');
 var dk = s7SideProg('deck');
 var nu = s7SideProg('nutrition');
-var deReady = !!(DE && DE.lessons && DE.lessons.length);
+var deReady = true;
 var bundleReady = !!(DESIGN_LESSONS && R_LEVELS);
 var h = topbar();
 h += '<div class="shell">';
@@ -18238,7 +18236,7 @@ var hDataErr = !bundleReady && typeof HDATA_D_STATE !== 'undefined' && HDATA_D_S
 if(hDeErr || hDataErr) h += hDataErrPanel(hDeErr, hDataErr, true);
 h += '<div class="sec-title">كل الأقسام — بوابات متوازنة</div><div class="s7-home-grid">';
 h += s7HomeSecCard('book', 'القرآن', 'المصحف · التفسير · التسميع · الحفظ · التجويد', "H.nav('q:hub')");
-h += s7HomeSecCard('globe', 'الألمانية', 'Netzwerk neu A1–A2 · B1/B2 · FSP', "H.go('german')");
+h += s7HomeSecCard('globe', 'الألمانية', 'A1–B2 · ٩٦ درسًا · تدريب وامتحانات · ألعاب', "H.go('german')");
 h += s7HomeSecCard('globe', 'الإنجليزية', '٦ مستويات · ٧٢ درسًا · تدريب وامتحانات · ألعاب', "H.go('english')");
 h += s7HomeSecCard('flask', 'البحث العلمي', '٨ مستويات · ٥ أوراق · أدوات · خطة ١٢ أسبوع', "H.go('research')");
 h += s7HomeSecCard('palette', 'التصميم', '٨ دروس + مختبر ألوان ومقياس خطوط', "H.go('design')");
@@ -18251,9 +18249,9 @@ h += s7HomeSecCard('settings', 'الإعدادات', 'المظهر · القرا
 h += '</div>';
 h += '<div class="sec-title">واصل فيه</div>';
 
-var deSub = !deReady ? '…' : (de.next ? ('التالي: ' + de.next.title + ' (' + de.next.level + ') · ' + s7Num(de.done) + '/' + s7Num(de.total) + ' درساً') : (s7Num(de.done) + '/' + s7Num(de.total) + ' درساً'));
-var deAct = de.next ? ("H.deGoLesson('" + de.next.id + "')") : "H.go('german')";
-h += s7HomeContCard('globe', 'الألمانية', deSub, deReady ? s7Pct(de.done, de.total) : 0, deAct);
+var deSub = de.done ? (s7Num(de.done) + '/' + s7Num(de.total) + ' درساً') : 'ابدأ أول درس';
+var deAct = "H.go('german')";
+h += s7HomeContCard('globe', 'الألمانية', deSub, s7Pct(de.done, de.total), deAct);
 var rsSub = !bundleReady ? '…' : ('مستويات ' + s7Num(rs.lvDone) + '/' + s7Num(rs.lvTotal) + ' · أوراق ' + s7Num(rs.papers) + '/' + s7Num(rs.papersTotal) + ' · خطة ' + s7Num(rs.plan) + '/' + s7Num(rs.planTotal) + (rs.next ? ' · التالي: ' + rs.next.title : ''));
 h += s7HomeContCard('flask', 'البحث العلمي', rsSub, bundleReady ? Math.round(s7Pct(rs.lvDone, rs.lvTotal) * 0.6 + s7Pct(rs.plan, rs.planTotal) * 0.4) : 0, "H.go('research')");
 var sideSub = !bundleReady ? '…' : ('التصميم ' + s7Num(dg.passed) + '/' + s7Num(dg.total) + ' · العروض ' + s7Num(dk.passed) + '/' + s7Num(dk.total) + ' · التغذية ' + s7Num(nu.passed) + '/' + s7Num(nu.total) + ' دروس مجتازة');
@@ -18271,7 +18269,7 @@ return h;
 }
 function s7SectionsHtml(){
 var de = s7GermanProg(), rs = s7ResearchProg(), tj = s7ManhajProg();
-var deReady = !!(DE && DE.lessons && DE.lessons.length);
+var deReady = true;
 var bundleReady = !!(DESIGN_LESSONS && R_LEVELS);
 var secDeErr = !deReady && typeof HDATA_DE_STATE !== 'undefined' && HDATA_DE_STATE === 'err';
 var secDataErr = !bundleReady && typeof HDATA_D_STATE !== 'undefined' && HDATA_D_STATE === 'err';
@@ -18283,7 +18281,7 @@ h += '<div class="s7-home-grid">';
 h += s7HomeSecCard('book', 'القرآن', 'مركز القرآن · ٩ أبواب · مصحف وتسميع وتجويد وتفسير', "H.nav('q:hub')");
 h += s7HomeSecCard('layers', 'المنهج والتجويد', 'تحفة · الجزرية · أصول حفص · الشاطبية · مخارج · خطة', "H.nav('q:manhaj')");
 h += s7HomeSecCard('chart', 'تقدّمي', 'وردك من القرآن والصفحات والعلامات', "H.nav('q:progress')");
-h += s7HomeSecCard('globe', 'الألمانية', 'Netzwerk neu A1/A2 · B1/B2 · FSP — ' + (deReady ? s7Num(de.done) + '/' + s7Num(de.total) : '…'), "H.go('german')");
+h += s7HomeSecCard('globe', 'الألمانية', 'A1–B2 · دروس · تدريب وامتحانات · ألعاب — ' + s7Num(de.done) + '/' + s7Num(de.total), "H.go('german')");
 h += s7HomeSecCard('globe', 'الإنجليزية', '٦ مستويات · ٧٢ درسًا · تدريب وامتحانات · ألعاب', "H.go('english')");
 h += s7HomeSecCard('flask', 'البحث العلمي', '٨ مستويات · ٥ أوراق · أدوات · خطة ١٢ أسبوع — ' + (bundleReady ? s7Num(rs.lvDone) + '/' + s7Num(rs.lvTotal) : '…'), "H.go('research')");
 h += s7HomeSecCard('palette', 'التصميم', '٨ دروس · مختبر ألوان · مقياس خطوط', "H.go('design')");
@@ -18300,7 +18298,7 @@ return h;
      ============================================================ */
 function s7SettingsProgressHtml(){
 var de = s7GermanProg(), rs = s7ResearchProg(), dg = s7SideProg('design'), dk = s7SideProg('deck'), nu = s7SideProg('nutrition');
-var deReady = !!(DE && DE.lessons && DE.lessons.length);
+var deReady = true;
 var dataReady = !!(DESIGN_LESSONS && R_LEVELS);
 var deErr = !deReady && HDATA_DE_STATE === 'err';
 var dataErr = !dataReady && HDATA_D_STATE === 'err';
@@ -18315,7 +18313,7 @@ retry = '<div class="panel" role="alert" style="display:flex;align-items:center;
 '<button class="btn sm primary" onclick="H.reloadData()">إعادة المحاولة</button></div>';
 }
 return '<div class="set-group"><div class="set-sep">تقدّم الأقسام</div><div class="s7-sec-prog">' +
-tile('الألمانية', !deReady ? dots : (s7Num(de.done) + '/' + s7Num(de.total) + ' درساً · ' + s7Num(de.mastered) + ' متقن'), "H.go('german')") +
+tile('الألمانية', s7Num(de.done) + '/' + s7Num(de.total) + ' درساً · ' + s7Num(de.mastered) + ' بثلاث نجوم', "H.go('german')") +
 tile('البحث العلمي', !dataReady ? dots : (s7Num(rs.lvDone) + '/' + s7Num(rs.lvTotal) + ' مستوى · ' + s7Num(rs.papers) + '/' + s7Num(rs.papersTotal) + ' أوراق'), "H.go('research')") +
 tile('التصميم', !dataReady ? dots : (s7Num(dg.passed) + '/' + s7Num(dg.total) + ' دروس'), "H.go('design')") +
 tile('العروض', !dataReady ? dots : (s7Num(dk.passed) + '/' + s7Num(dk.total) + ' دروس'), "H.go('deck')") +
@@ -20586,6 +20584,23 @@ function v934TasksHtml(){ return v934ScreenHtml('htasks', 'مهامي اليوم
 function v934AdhkarHtml(){ return v934ScreenHtml('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
 function v934EnglishHtml(){ return v934ScreenHtml('heng', 'الإنجليزية A1–C1', 'الدروس · التدريب والامتحانات · الألعاب', '/english-trainer.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
 function v934AuditHtml(){ return v934ScreenHtml('haudit', 'تدقيق التجويد', 'مدقّق أحكام التجويد — تحقّق من تطبيق الأحكام', '/tajweed-audit.html', "H.setMstage('tuhfat')", 'رجوع إلى باب التجويد والمتون'); }
+/* German: one page with two parts, lessons and practice (german.html), plus the games page. It replaces the old in-app German screens.
+   When the app redraws, the frame opens again where the learner was. deWant holds a lesson asked for by voice. */
+var deWant = '';
+function deFrameSrc(){
+var want = deWant; deWant = '';
+if(want) return '/german.html#' + want;
+try{ var l = document.getElementById('hgermanFrame').contentWindow.location; if(/^\/german(-games)?\.html$/.test(l.pathname)) return l.pathname + l.hash; }catch(e){}
+return '/german.html';
+}
+function v161GermanHtml(){ return v934ScreenHtml('hgerman', 'الألمانية A1–B2', 'الدروس · التدريب والامتحانات · الألعاب', deFrameSrc(), "H.go('home')", 'رجوع إلى الرئيسية'); }
+renderGerman = v161GermanHtml;
+H.deGoLesson = function(id){
+var m = /^(a1|a2|b1|b2)_(\d{1,2})$/.exec(String(id || '')), n = m ? Number(m[2]) : 0;
+if(n >= 1 && n <= 24) deWant = 'lesson/' + m[1] + '-' + (n < 10 ? '0' : '') + n;
+state.view = 'german'; state.chromeless = false; state.menuOpen = false;
+render(); window.scrollTo(0, 0);
+};
 
 
 /* ============================================================
