@@ -91,7 +91,16 @@ html.desk-on .shell:has(>.hello-row)>*{grid-column:2}
 html.desk-on .shell:has(>.hello-row)>:is(.hello-row,[role="alert"],.muted){grid-column:1/-1}
 html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.s7-home-grid){grid-column:1}
 html.desk-on .shell:has(>.hello-row)>.s7-home-grid{grid-column:1;grid-row-end:span 7}
-/* Today's tasks come before what is in progress */
+/* What desktop.js adds stands in for the app's own list of sections and its "carry on" rows */
+html.desk-on .shell:has(>.desk-today)>:is(.sec-title:not(.desk-today):has(+.desk-today),.s7-cont:not(.desk-today),.sec-title:not(.desk-today):has(+.s7-cont)),
+html.desk-on .s7-home-grid:has(>.desk-today)>:not(.desk-today){display:none !important}
+html.desk-on .shell:has(>.desk-today)>.s7-home-grid{grid-row-end:span 10}
+html.desk-on .desk-next{text-align:start}
+html.desk-on .desk-today .ico svg{width:22px;height:22px}
+html.desk-on .desk-more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 24px}
+html.desk-on .desk-more button{min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+html.desk-on .desk-more button:hover{text-decoration:underline;text-underline-offset:6px}
+/* Today's tasks come before the review */
 html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.panel){grid-row-start:var(--desk-row,2);margin-top:0}
 html.desk-on .shell:has(>.hello-row)>.panel:not([role="alert"]){grid-row-start:calc(var(--desk-row,2) + 1)}
 html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.s7-cont){grid-row-start:calc(var(--desk-row,2) + 2);margin-top:calc(var(--desk-gap)*1.6)}
@@ -133,6 +142,9 @@ html.desk-on[data-desk="b"] .s7-hcard .ico{display:none}
 html.desk-on[data-desk="b"] .s7-hcard h3{font-size:var(--desk-title);font-weight:700;line-height:1.35}
 html.desk-on[data-desk="b"] .s7-hcard p{font-size:14px}
 html.desk-on[data-desk="b"] .s7-hcard:hover h3{color:var(--accent)}
+html.desk-on[data-desk="b"] .desk-next .desk-bar{margin-top:auto;color:var(--accent)}
+html.desk-on:is([data-desk="a"],[data-desk="b"]) #app .desk-next{border-bottom:0}
+html.desk-on[data-desk="b"] .desk-next p{margin-bottom:12px}
 html.desk-on[data-desk="b"] .s7-hcard:first-child{grid-column:1/-1;justify-content:flex-end;min-height:190px;padding:16px 26px 20px;border:0;background:var(--text);color:var(--bg)}
 html.desk-on[data-desk="b"] .s7-hcard:first-child h3{color:inherit;font-size:var(--desk-num);line-height:1.2}
 html.desk-on[data-desk="b"] .s7-hcard:first-child p{color:inherit;font-size:16px}
@@ -277,7 +289,16 @@ html.desk-on[data-desk="c"] .shell>.s7-home-grid>.s7-hcard:first-child h3{font-s
 html.desk-on[data-desk="c"] :is(.shell>.s7-home-grid>.s7-hcard:first-child,.qhub-main)::after{content:"";position:absolute;inset-inline-end:34px;bottom:-8px;width:74px;height:112px;border-radius:37px 37px 0 0;background:var(--desk-lamp);
   box-shadow:0 0 0 10px color-mix(in oklab,var(--desk-loud),#fff 20%);transition:translate .3s}
 html.desk-on[data-desk="c"] :is(.s7-hcard:first-child,.qhub-main):hover::after{translate:0 -6px}
-html.desk-on[data-desk="c"] .desk-bar{margin-inline-end:120px;border-radius:9px;overflow:hidden}
+html.desk-on[data-desk="c"] .desk-bar{border-radius:9px;overflow:hidden}
+html.desk-on[data-desk="c"] .desk-now .desk-bar{margin-inline-end:120px}
+html.desk-on[data-desk="c"] #app .s7-home-grid:has(>.desk-now){grid-template-columns:1fr 1fr}
+html.desk-on[data-desk="c"] #app .desk-now{grid-column:1/-1}
+html.desk-on[data-desk="c"] .desk-next .desk-bar{color:var(--desk-mark)}
+@media (max-width:1279px){html.desk-on[data-desk="b"] #app .desk-now h3{font-size:42px}}
+html.desk-on[data-desk="c"] .shell:has(>.desk-today)>.s7-home-grid{grid-row-end:span 10}
+html.desk-on[data-desk="c"] .shell:has(>.desk-today)>:is(.sec-title:has(+.s7-cont),.s7-cont){grid-column:5/-1}
+html.desk-on[data-desk="c"] .shell:has(>.desk-today)>.panel:not([role="alert"]){align-self:start}
+html.desk-on[data-desk="c"] .shell>.s7-cont.desk-today{align-self:start;margin-bottom:10px;padding:12px 16px}
 /* Quran hub: the mushaf is a tall portal */
 html.desk-on[data-desk="c"] .qhub-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 html.desk-on[data-desk="c"] .qhub-door{min-height:196px;padding:18px;border:0;border-radius:var(--radius);background:var(--panel)}

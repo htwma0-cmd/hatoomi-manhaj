@@ -7,8 +7,9 @@
      (u9_desk, stored as hatoomi.u9_desk) and writes it to <html data-desk>.
    - From 1024px, once the app is unlocked, puts <html class="desk-on"> and shows a side menu.
      Below 1024px both are gone and the app is exactly the phone app.
-   - Adds one thing to the app's screens: a "carry on reading" card at the head of the home
-     page. Everything else stands beside #app and calls the app's own H.go and H.nav.
+   - Changes one screen of the app, the home page: what to do today takes the place of the list
+     of sections, which the menu already has. Everything else stands beside #app and calls the
+     app's own H.go and H.nav.
 
    From outside: HDesk.theme() reads the theme, HDesk.set('a') changes and saves it.
    ============================================================ */
@@ -130,8 +131,8 @@
     /* The lock screen has no bottom bar, so it gets no menu either */
     var on = wide.matches && !!document.querySelector('#app .bottomnav');
     root.classList.toggle('desk-on', on); side.hidden = !on;
-    if (!on) { var old = document.querySelector('.desk-now'); if (old) old.remove(); return; }
-    carryOn();
+    if (!on) { document.querySelectorAll('.desk-today').forEach(function (x) { x.remove(); }); return; }
+    today();
     var now = place();
     side.querySelectorAll('[data-place]').forEach(function (b) {
       if (now === 'deskprev') now = 'settings'; /* the preview of a desktop sample, opened from the settings */
@@ -139,16 +140,77 @@
       if (me) b.setAttribute('aria-current', b.dataset.place === now ? 'page' : 'true'); else b.removeAttribute('aria-current');
     });
   }
-  /* Home opens with what to do now: the page the reading stopped at. The app's next render
-     drops this card with the rest of the page, and sync() puts it back */
-  function carryOn() {
-    var grid = document.querySelector('#app .shell > .hello-row ~ .s7-home-grid'); if (!grid || grid.querySelector('.desk-now')) return;
-    var page = Math.min(604, Math.max(1, parseInt(read('hatoomi.page', 1), 10) || 1)), ar = function (n) { return n.toLocaleString('ar-EG'); };
-    var b = document.createElement('button'); b.type = 'button'; b.className = 's7-hcard desk-now';
-    b.innerHTML = '<span class="ico">' + svg('book') + '</span><h3>' + (page > 1 ? 'نكمل من صفحة ' + ar(page) : 'نبدأ القراءة') + '</h3><p>المصحف · ' + ar(page) + ' من ' + ar(604) + '</p>' +
-      '<span class="desk-bar" aria-hidden="true"><i style="width:' + (page / 6.04).toFixed(1) + '%"></i></span>';
-    b.addEventListener('click', function () { open(nav('mushaf')); });
-    grid.insertBefore(b, grid.firstChild);
+  /* ---------- Home: today ----------
+     The app writes its home as text on every render, so what is added here goes with the old page
+     and sync() adds it again. The app's own list of sections and its "carry on" rows stay in the
+     page, hidden by desktop.css, and come back as they were below 1024px. */
+  function num(n) { return n.toLocaleString('ar-EG'); }
+  function count(n) { return n === 1 ? 'بطاقة واحدة' : n === 2 ? 'بطاقتان' : num(n) + (n % 100 > 2 && n % 100 < 11 ? ' بطاقات' : ' بطاقة'); }
+  function dayText() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  function dayNumber() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); }
+  function values(o) { return o && typeof o === 'object' ? Object.keys(o).map(function (k) { return o[k]; }) : []; }
+  /* Cards already studied once and due by today. Each engine keeps its own record; this only reads them */
+  function due() {
+    var day = dayText(), dn = dayNumber(), now = Date.now(), srs = read('hatoomi.srs', {}) || {};
+    var inPage = function (key) { return values((read(key, null) || {}).cards).filter(function (c) { return c && typeof c.due === 'number' && c.due <= dn; }).length; };
+    var inApp = function (deck) { return Object.keys(srs).filter(function (id) { return id.indexOf(deck + ':') === 0 && srs[id] && srs[id].due && srs[id].due <= now; }).length; };
+    var hifz = ((read('hatoomi.hifz', null) || {}).halaqat || []).filter(function (h) { return h && h.memorized && h.due && h.due <= day; }).length;
+    var own = values((read('hatoomi.cardsEngine.v1', null) || {}).cards).filter(function (c) { return c && c.last > 0 && typeof c.due === 'string' && c.due <= day; }).length;
+    return [
+      ['مراجعة الحفظ', hifz, "H.nav('q:hifz')", 'book', hifz === 1 ? 'حلقة واحدة' : hifz === 2 ? 'حلقتان' : num(hifz) + (hifz < 11 ? ' حلقات' : ' حلقة')],
+      ['بطاقات التجويد', inApp('tj'), "H.nav('q:manhaj');H.srsOpen('tj')", 'cards'],
+      ['بطاقاتي', own, "H.go('cards')", 'cards'],
+      ['بطاقات دروس الألمانية', inApp('de'), "H.go('german');H.srsOpen('de')", 'cards'],
+      ['كلمات مدرّب الألمانية', inPage('hatoomi-german-trainer.v1'), "H.go('german');H.deView('trainer')", 'cards'],
+      ['كلمات B1/B2', inPage('hatoomi-german-b1b2.v1'), "H.go('german');H.deView('b1b2')", 'cards'],
+      ['كلمات الإنجليزية', inPage('hatoomi-english-trainer.v1') + inPage('hatoomi-english-exam.v1'), "H.go('english');H.v130EngTab('trainer')", 'cards']
+    ].filter(function (r) { return r[1] > 0; });
+  }
+  /* The next English lesson, by the course's own rule: the first unfinished one from the chosen level up */
+  var LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'ex'], course = {};
+  function english(done) {
+    var s = read('hatoomi-english-trainer.v1', null), units = s && s.units || {}, cards = s && s.cards || {}, from = Math.max(0, LEVELS.indexOf(s && s.level));
+    if (!s || !(Object.keys(units).length || Object.keys(cards).length)) return done('ابدأ الكورس من مستوى A1', 0);
+    (function level(i) {
+      if (i >= LEVELS.length) return done('أكملت دروس الكورس', 100);
+      var L = LEVELS[i], use = function (data) {
+        course[L] = data;
+        for (var k = 0; k < data.length; k++) {
+          var u = units[data[k].id] || {};
+          if (!(u.g && u.l && u.r && u.s && u.p && u.q >= 75 && data[k].words.every(function (w) { return cards[w[0]]; }))) return done('التالي: ' + data[k].ar + ' (' + (L === 'ex' ? 'IELTS/TOEFL' : L.toUpperCase()) + ') · الدرس ' + num(k + 1) + ' من ' + num(data.length), k / data.length * 100);
+        }
+        level(i + 1);
+      };
+      if (course[L]) return use(course[L]);
+      fetch('/english-data-' + L + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { use(j.units); }).catch(function () { done('كمّل من مكانك في الكورس', 0); });
+    })(from);
+  }
+  function el(html) { var t = document.createElement('template'); t.innerHTML = html; return t.content.firstChild; }
+  function bar(p) { return '<span class="desk-bar" aria-hidden="true"><i style="width:' + Math.min(100, Math.max(0, p)).toFixed(1) + '%"></i></span>'; }
+  function card(cls, act, ico, name, text, p) { return el('<button type="button" class="s7-hcard desk-today ' + cls + '" onclick="' + esc(act) + '"><span class="ico">' + ico + '</span><h3>' + esc(name) + '</h3><p>' + esc(text) + '</p>' + bar(p) + '</button>'); }
+  function row(act, ico, name, text) { return el('<button type="button" class="s7-cont desk-today" onclick="' + esc(act) + '"><span class="ico">' + svg(ico) + '</span><span class="txt"><b>' + esc(name) + '</b><span class="sub">' + esc(text) + '</span></span></button>'); }
+  function title(text) { return el('<h2 class="sec-title desk-today">' + text + '</h2>'); }
+  function today() {
+    var home = document.querySelector('#app .shell'), grid = home && home.querySelector(':scope > .hello-row ~ .s7-home-grid'); if (!grid || home.querySelector('.desk-today')) return;
+    var conts = home.querySelectorAll(':scope > .s7-cont'), H = window.H; if (!conts.length) return;
+    var page = Math.min(604, Math.max(1, parseInt(read('hatoomi.page', 1), 10) || 1)), put = document.createDocumentFragment();
+    put.appendChild(card('desk-now', "H.nav('q:mushaf')", svg('book'), page > 1 ? 'نكمل من صفحة ' + num(page) : 'نبدأ القراءة', 'المصحف · ' + num(page) + ' من ' + num(604), page / 6.04));
+    /* Next lessons: the app has worked them out for its own rows */
+    [].forEach.call(conts, function (c, i) {
+      var b = c.querySelector('b'), sub = c.querySelector('.sub'), fill = c.querySelector('.pbar [style*="width"]'), ico = c.querySelector('.ico');
+      put.appendChild(card('desk-next', c.getAttribute('onclick'), ico ? ico.innerHTML : '', b ? b.textContent : '', sub ? sub.textContent : '', fill ? parseFloat(fill.style.width) || 0 : 0));
+      if (i || !H || !H.v130EngTab) return;
+      var en = card('desk-next', "H.go('english')", ico ? ico.innerHTML : '', 'الإنجليزية', '…', 0); put.appendChild(en);
+      english(function (text, p) { en.querySelector('p').textContent = text; en.querySelector('.desk-bar i').style.width = p.toFixed(1) + '%'; });
+    });
+    var more = el('<div class="desk-more desk-today"><button type="button" onclick="H.go(\'sections\')">كل الأقسام</button>' + (H && H.v130EngTab ? '<button type="button" onclick="H.go(\'secretary\')">السكرتير</button>' : '') + '</div>'); put.appendChild(more);
+    home.insertBefore(title('نكمل من هنا'), grid); grid.insertBefore(put, grid.firstChild);
+    /* Due cards stand where the app's "carry on" rows were */
+    var list = due(), at = conts[0].previousElementSibling, side = document.createDocumentFragment();
+    side.appendChild(title('مراجعة اليوم'));
+    list.forEach(function (r) { side.appendChild(row(r[2], r[3], r[0], r[4] || count(r[1]))); });
+    if (!list.length) side.appendChild(row("H.go('cards')", 'check', 'لا مراجعة مستحقة اليوم', 'افتح البطاقات لمراجعة إضافية'));
+    home.insertBefore(side, at);
   }
   function start() {
     var app = document.getElementById('app'); if (!app) return;
