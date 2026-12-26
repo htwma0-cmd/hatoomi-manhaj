@@ -1,10 +1,14 @@
 package app.htwma0.hatoomi;
 
 import android.Manifest;
+import android.app.AppOpsManager;
 import android.app.DownloadManager;
+import android.app.usage.UsageStats;
+import android.app.usage.UsageStatsManager;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -13,6 +17,7 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -43,7 +48,16 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 public class MainActivity extends BridgeActivity {
 
@@ -277,6 +291,211 @@ public class MainActivity extends BridgeActivity {
                     destroySpeech();
                 }
             });
+        }
+
+        /* ---- Usage Access: إذن «استخدام التطبيقات» وقراءة إحصاءات الاستخدام ---- */
+
+        @JavascriptInterface
+        public boolean usageAccessGranted() {
+            return checkUsageAccess();
+        }
+
+        @JavascriptInterface
+        public void openUsageAccessSettings() {
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    openUsageSettingsScreen();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public String usageStatsJson(int days) {
+            return buildUsageStatsJson(days);
+        }
+    }
+
+    /* ================= Usage Access (إحصاءات استخدام التطبيقات) ================= */
+    private boolean checkUsageAccess() {
+        try {
+            AppOpsManager aom = (AppOpsManager) getSystemService(Context.APP_OPS_SERVICE);
+            if (aom == null) return false;
+            int mode;
+            if (Build.VERSION.SDK_INT >= 29) {
+                mode = aom.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,
+                        android.os.Process.myUid(), getPackageName());
+            } else {
+                mode = aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,
+                        android.os.Process.myUid(), getPackageName());
+            }
+            if (mode == AppOpsManager.MODE_DEFAULT) {
+                return checkCallingOrSelfPermission("android.permission.PACKAGE_USAGE_STATS")
+                        == PackageManager.PERMISSION_GRANTED;
+            }
+            return mode == AppOpsManager.MODE_ALLOWED;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void openUsageSettingsScreen() {
+        try {
+            Intent direct = new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+            direct.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            direct.setData(Uri.parse("package:" + getPackageName()));
+            try {
+                startActivity(direct);
+                return;
+            } catch (Exception e1) {
+                Intent general = new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+                general.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(general);
+            }
+        } catch (Exception e) {
+            toast("ما قدرنا نفتح إعدادات استخدام التطبيقات");
+        }
+    }
+
+    private String appLabel(PackageManager pm, String pkg, Map<String, String> cache) {
+        if (cache.containsKey(pkg)) return cache.get(pkg);
+        String label = pkg;
+        try {
+            ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+            CharSequence cs = pm.getApplicationLabel(ai);
+            if (cs != null && cs.length() > 0) label = cs.toString();
+        } catch (Exception ignored) {}
+        cache.put(pkg, label);
+        return label;
+    }
+
+    private String buildUsageStatsJson(int days) {
+        try {
+            JSONObject root = new JSONObject();
+            root.put("generatedAt", System.currentTimeMillis());
+            if (!checkUsageAccess()) {
+                root.put("granted", false);
+                root.put("days", new JSONArray());
+                root.put("apps", new JSONArray());
+                return root.toString();
+            }
+            root.put("granted", true);
+
+            int n = Math.max(1, Math.min(31, days));
+            UsageStatsManager usm = (UsageStatsManager) getSystemService(Context.USAGE_STATS_SERVICE);
+            PackageManager pm = getPackageManager();
+            Map<String, String> labels = new HashMap<String, String>();
+            Map<String, Long> aggMs = new HashMap<String, Long>();
+            long now = System.currentTimeMillis();
+            SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+
+            JSONArray daysArr = new JSONArray();
+            Calendar cal = Calendar.getInstance();
+            cal.set(Calendar.HOUR_OF_DAY, 0);
+            cal.set(Calendar.MINUTE, 0);
+            cal.set(Calendar.SECOND, 0);
+            cal.set(Calendar.MILLISECOND, 0);
+            cal.add(Calendar.DAY_OF_YEAR, -(n - 1));
+
+            for (int d = 0; d < n; d++) {
+                long from = cal.getTimeInMillis();
+                Calendar next = (Calendar) cal.clone();
+                next.add(Calendar.DAY_OF_YEAR, 1);
+                long to = Math.min(next.getTimeInMillis(), now);
+
+                Map<String, Long> per = new HashMap<String, Long>();
+                if (usm != null && to > from) {
+                    try {
+                        List<UsageStats> list = usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, from, to);
+                        if (list != null) {
+                            for (int i = 0; i < list.size(); i++) {
+                                UsageStats st = list.get(i);
+                                if (st == null || st.getPackageName() == null) continue;
+                                long t = st.getTotalTimeInForeground();
+                                if (t <= 0) continue;
+                                String pk = st.getPackageName();
+                                Long old = per.get(pk);
+                                // Bucket واحد لكل حزمة في اليوم: نأخذ الأكبر لا المجموع حتى لا يتكرر العدّ
+                                if (old == null || t > old.longValue()) per.put(pk, t);
+                            }
+                        }
+                    } catch (Exception ignored) {}
+                }
+
+                final Map<String, Long> perSort = per;
+                List<String> keys = new ArrayList<String>(per.keySet());
+                Collections.sort(keys, new Comparator<String>() {
+                    @Override public int compare(String a, String b) {
+                        long va = perSort.get(a) == null ? 0 : perSort.get(a).longValue();
+                        long vb = perSort.get(b) == null ? 0 : perSort.get(b).longValue();
+                        return va == vb ? a.compareTo(b) : (vb > va ? 1 : -1);
+                    }
+                });
+
+                long total = 0L;
+                for (int i = 0; i < keys.size(); i++) {
+                    Long v = per.get(keys.get(i));
+                    if (v != null) total += v.longValue();
+                }
+                JSONArray appsArr = new JSONArray();
+                for (int i = 0; i < keys.size() && i < 30; i++) {
+                    String pk = keys.get(i);
+                    long ms = per.get(pk) == null ? 0 : per.get(pk).longValue();
+                    JSONObject o = new JSONObject();
+                    o.put("pkg", pk);
+                    o.put("name", appLabel(pm, pk, labels));
+                    o.put("ms", ms);
+                    appsArr.put(o);
+                    Long prev = aggMs.get(pk);
+                    aggMs.put(pk, (prev == null ? 0L : prev.longValue()) + ms);
+                }
+
+                JSONObject dayObj = new JSONObject();
+                dayObj.put("date", fmt.format(new Date(from)));
+                dayObj.put("from", from);
+                dayObj.put("to", to);
+                dayObj.put("totalMs", total);
+                dayObj.put("apps", appsArr);
+                daysArr.put(dayObj);
+
+                cal.add(Calendar.DAY_OF_YEAR, 1);
+            }
+
+            List<String> allKeys = new ArrayList<String>(aggMs.keySet());
+            final Map<String, Long> aggSort = aggMs;
+            Collections.sort(allKeys, new Comparator<String>() {
+                @Override public int compare(String a, String b) {
+                    long va = aggSort.get(a) == null ? 0 : aggSort.get(a).longValue();
+                    long vb = aggSort.get(b) == null ? 0 : aggSort.get(b).longValue();
+                    return va == vb ? a.compareTo(b) : (vb > va ? 1 : -1);
+                }
+            });
+            JSONArray allApps = new JSONArray();
+            long grand = 0L;
+            for (int i = 0; i < allKeys.size() && i < 40; i++) {
+                String pk = allKeys.get(i);
+                long ms = aggMs.get(pk) == null ? 0 : aggMs.get(pk).longValue();
+                grand += ms;
+                JSONObject o = new JSONObject();
+                o.put("pkg", pk);
+                o.put("name", appLabel(pm, pk, labels));
+                o.put("ms", ms);
+                allApps.put(o);
+            }
+            root.put("days", daysArr);
+            root.put("apps", allApps);
+            root.put("totalMs", grand);
+            return root.toString();
+        } catch (Exception e) {
+            try {
+                JSONObject root = new JSONObject();
+                root.put("granted", checkUsageAccess());
+                root.put("days", new JSONArray());
+                root.put("apps", new JSONArray());
+                root.put("error", String.valueOf(e.getMessage()));
+                return root.toString();
+            } catch (Exception e2) {
+                return "{\"granted\":false,\"days\":[],\"apps\":[]}";
+            }
         }
     }
 
