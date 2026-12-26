@@ -1,4 +1,4 @@
-name: Patch capacitor zoom fix (1.6.1)
+name: Patch capacitor zoom (1.6.2)
 
 on:
   workflow_dispatch:
@@ -11,137 +11,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Apply zoom-lock patch to capacitor sources
+      - uses: actions/checkout@v4
+      - name: Apply zoom lock
+        run: python3 capacitor/tools/patch_zoom.py
+      - name: Verify and commit
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import json
-
-          # 1) MainActivity.java — إغلاق كل مسارات الزووم في WebView + احترام <meta viewport> + textZoom 100
-          p = 'capacitor/native/MainActivity.java'
-          s = open(p, encoding='utf-8').read()
-          if 'setSupportZoom(false)' in s:
-              print('java already patched')
-          else:
-              old = (
-                  '        s.setAllowFileAccess(false);\n'
-                  '        s.setAllowContentAccess(false);\n'
-                  '        web.setBackgroundColor(0xFF07130F);\n'
-              )
-              assert s.count(old) == 1, 'java anchor not found'
-              block = [
-                  '        /* 1.6.1 — بدون زووم داخل التطبيق: Capacitor يترك supportZoom=true افتراضياً ولا يفعّل',
-                  '           useWideViewPort (فيُتجاهل <meta viewport>)، فكان النقر/القرص يكبّر الصفحة في الـAPK فقط.',
-                  '           نُغلق كل مسارات الزووم ونفعّل احترام الميتا ونثبّت تكبير الخط على 100%. */',
-                  '        s.setSupportZoom(false);',
-                  '        s.setBuiltInZoomControls(false);',
-                  '        s.setDisplayZoomControls(false);',
-                  '        s.setUseWideViewPort(true);',
-                  '        s.setLoadWithOverviewMode(false);',
-                  '        s.setTextZoom(100);',
-              ]
-              new = (
-                  '        s.setAllowFileAccess(false);\n'
-                  '        s.setAllowContentAccess(false);\n'
-                  + '\n'.join(block) + '\n'
-                  '        web.setBackgroundColor(0xFF07130F);\n'
-              )
-              open(p, 'w', encoding='utf-8').write(s.replace(old, new, 1))
-              print('java patched')
-
-          # 2) hatnative_bridge.js — قفل viewport داخل التطبيق فقط (maximum-scale=1 + user-scalable=no)
-          p = 'capacitor/native/hatnative_bridge.js'
-          s = open(p, encoding='utf-8').read()
-          if 'lockNativeZoom' in s:
-              print('js already patched')
-          else:
-              old = (
-                  'var HN = window.HatNative;\n'
-                  "try{ if(!HN || typeof HN.isNative !== 'function' || !HN.isNative()) return; }catch(e){ return; }\n"
-              )
-              assert s.count(old) == 1, 'js anchor not found'
-              block = [
-                  '',
-                  '/* 1.6.1 — قفل الزووم داخل التطبيق فقط (نقر مزدوج/قرص): يضيف maximum-scale=1 وuser-scalable=no',
-                  '   إلى <meta viewport> فور عمل الجسر. في المتصفح لا يعمل هذا الكود فيبقى التكبير اليدوي متاحاً.',
-                  '   يُنفّذ قبل فحص __hatNativeBridge حتى يشتغل مع أي صفحة منشورة (حتى القديمة) عند حقن الجسر. */',
-                  'function lockNativeZoom(){',
-                  '  try{',
-                  "    var m = document.querySelector('meta[name=\"viewport\"]');",
-                  '    if(!m){',
-                  "      m = document.createElement('meta');",
-                  "      m.setAttribute('name','viewport');",
-                  '      (document.head || document.documentElement).appendChild(m);',
-                  '    }',
-                  "    var c = m.getAttribute('content') || 'width=device-width,initial-scale=1';",
-                  "    if(!/user-scalable\\s*=/i.test(c)) c += ',user-scalable=no';",
-                  "    if(!/maximum-scale\\s*=/i.test(c)) c += ',maximum-scale=1';",
-                  "    if(!/minimum-scale\\s*=/i.test(c)) c += ',minimum-scale=1';",
-                  "    if(m.getAttribute('content') !== c) m.setAttribute('content', c);",
-                  '  }catch(e){}',
-                  '}',
-                  'lockNativeZoom();',
-                  'try{',
-                  '  if(document.head && window.MutationObserver){',
-                  '    var mo = new MutationObserver(function(){ lockNativeZoom(); });',
-                  '    var vm = document.querySelector(\'meta[name="viewport"]\');',
-                  '    if(vm) mo.observe(vm, { attributes:true, attributeFilter:[\'content\'] });',
-                  '  }',
-                  '}catch(e){}',
-                  '',
-              ]
-              new = old + '\n'.join(block)
-              open(p, 'w', encoding='utf-8').write(s.replace(old, new, 1))
-              print('js patched')
-
-          # 3) capacitor.config.json — توضيح zoomEnabled=false
-          p = 'capacitor/capacitor.config.json'
-          cfg = json.load(open(p, encoding='utf-8'))
-          cfg.setdefault('android', {})['zoomEnabled'] = False
-          open(p, 'w', encoding='utf-8').write(json.dumps(cfg, ensure_ascii=False, indent=2) + '\n')
-
-          # 4) README — سطر توب�يق للقفل
-          p = 'capacitor/README.md'
-          r = open(p, encoding='utf-8').read()
-          if 'قفل الزووم في الـAPK' not in r:
-              anchor = '- `tools/patch_android.py`'
-              assert r.count(anchor) == 1, 'readme anchor not found'
-              bullet = (
-                  '- **١.ن.١ — قفل الزووم في الـAPKs:** `MainActivity.java` يضبط `setSupportZoom(false)` · '
-                  '`setBuiltInZoomControls(false)` · `setDisplayZoomControls(false)` · `setUseWideViewPort(true)` · '
-                  '`setTextZoom(100)` (Capacitor يترس `supportZoom=true` ولا يفعّل',
-                  '`useWideViewPort` فيُأتجاهل داخل التفيل فقط)؛ و`hatnative_bridge.js` يضيف '
-                  '`maximum-scale=1,user-scalable=no` لميتا viewport داخل التطبيق فقط. الموقع في المتصفح يبقى كما هو.\n'
-              )
-              r = r.replace(anchor, bullet + anchor, 1)
-              open(p, 'w', encoding='utf-8').write(r)
-              print('readme patched')
-          PY
-
-      - name: Verify patched sources
-        run: |
-          set -euo pipefail
-          node --check capacitor/native/hatnative_bridge.js
           grep -q "s.setSupportZoom(false);" capacitor/native/MainActivity.java
           grep -q "s.setUseWideViewPort(true);" capacitor/native/MainActivity.java
           grep -q "s.setTextZoom(100);" capacitor/native/MainActivity.java
-          grep -q "lockNativeZoom" capacitor/native/hatnative_bridge.js
-          grep -q '"zoomEnabled": false' capacitor/capacitor.config.json
           python3 -c "import json;json.load(open('capacitor/capacitor.config.json'))"
-          echo "patch verify ok"
-
-      - name: Commit to main
-        run: |
-          set -euo pipefail
           git config user.name "htwma0-cmd"
           git config user.email "htwma0@gmail.com"
-          git add capacitor/native/MainActivity.java capacitor/native/hatnative_bridge.js capacitor/capacitor.config.json capacitor/README.md
-          if git diff --cached --quiet; then
-            echo "no changes to commit"
-          else
-            git commit -m "capacitor 1.6.1: قفل زووم WebView داخل الـAPK (setSupportZoom/useWideViewPort/viewport lock)"
-            git push
-          fi
+          git add capacitor/native/MainActivity.java capacitor/capacitor.config.json capacitor/tools/patch_zoom.py
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "capacitor: قفل زووم WebView (setSupportZoom/useWideViewPort/textZoom)"; git push; fi
