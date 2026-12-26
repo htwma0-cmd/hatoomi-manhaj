@@ -12,8 +12,8 @@ from PIL import Image, ImageDraw
 
 ANDROID = sys.argv[1]
 ICON = sys.argv[2]
-VERSION_NAME = sys.argv[3] if len(sys.argv) > 3 else "0.9.24"
-VERSION_CODE = sys.argv[4] if len(sys.argv) > 4 else "924"
+VERSION_NAME = sys.argv[3] if len(sys.argv) > 3 else "1.6.0"
+VERSION_CODE = sys.argv[4] if len(sys.argv) > 4 else "1600"
 
 APP = os.path.join(ANDROID, "app")
 SRC = os.path.join(APP, "src", "main")
@@ -140,6 +140,14 @@ if "RECORD_AUDIO" not in man:
 # الكشف عن خدمة التعرّف الصوتي في أندرويد 11+ (SpeechRecognizer الأصلي)
 if "android.permission.VIBRATE" not in man:
     man = man.replace("</manifest>", '\n    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>', 1)
+
+# Usage Access: إذن إحصاءات استخدام التطبيقات (يُمنح يدوياً من إعدادات النظام)
+if "PACKAGE_USAGE_STATS" not in man:
+    man = man.replace("</manifest>", '\n    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />\n</manifest>', 1)
+
+# الإنترنت مضمون في مانيفست Capacitor، ونؤكده هنا احتياطياً
+if "android.permission.INTERNET" not in man:
+    man = man.replace("</manifest>", '\n    <uses-permission android:name="android.permission.INTERNET" />\n</manifest>', 1)
 
 if "android.speech.RecognitionService" not in man:
     QUERIES = ('\n    <queries>\n'
