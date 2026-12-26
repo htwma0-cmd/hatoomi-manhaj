@@ -1,0 +1,68 @@
+diff --git a/index.html b/index.html
+index 1895437..af31063 100644
+--- a/index.html
++++ b/index.html
+@@ -252,6 +252,63 @@ html.light,:root:where([data-theme="light"]){
+ :root[data-accent="violet"]{--accent:#5b4b9a;--accent2:#473a7a;--nav-on:rgba(91,75,154,.11);--gold:#8a6415;--gold2:#7d5a1a;--on-accent:#ffffff}
+ 
+ /* ---------- 6. Paper ---------- */
++/* الحركة وأثر الضغط وخطوات المخارج: رجعت من v1.3.3 لأن تنظيفًا حذفها والكود ما زال يستعملها */
++@keyframes mvInFwd{from{opacity:0;transform:translate3d(-20px,0,0)}to{opacity:1;transform:none}}
++@keyframes mvInBack{from{opacity:0;transform:translate3d(20px,0,0)}to{opacity:1;transform:none}}
++@keyframes mvFade{from{opacity:0}to{opacity:1}}
++@keyframes mvFadeOut{to{opacity:0}}
++@keyframes mvRise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
++@keyframes mvPop{0%{transform:scale(.88)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
++@keyframes mvShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-6px)}38%{transform:translateX(6px)}58%{transform:translateX(-3px)}78%{transform:translateX(3px)}}
++@keyframes mvRip{from{transform:scale(.2);opacity:.20}to{transform:scale(1);opacity:0}}
++@keyframes mvSheetOut{to{transform:translate3d(0,106%,0)}}
++@keyframes mvTurnNext{from{opacity:.25;transform:translate3d(-38px,0,0) rotateY(-16deg) scale(.97)}to{opacity:1;transform:none}}
++@keyframes mvTurnPrev{from{opacity:.25;transform:translate3d(38px,0,0) rotateY(16deg) scale(.97)}to{opacity:1;transform:none}}
++@keyframes mvBreath{50%{opacity:.78}}
++@keyframes mvTabIn{from{transform:scaleX(.25);opacity:0}to{transform:scaleX(1);opacity:1}}
++@keyframes mvStepIn{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
++@keyframes mvPulseDot{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.4);opacity:1}}
++.mv-view{min-height:100%}
++.mv-view.mv-fwd{animation:mvInFwd var(--dur) var(--ease-out) both}
++.mv-view.mv-back{animation:mvInBack var(--dur) var(--ease-out) both}
++.mv-view.mv-fade{animation:mvFade var(--dur) var(--ease-out) both}
++.mv-rise{animation:mvRise var(--dur) var(--ease-out) both;animation-delay:calc(var(--mv-i,0) * var(--stagger))}
++.mv-rp{position:relative;overflow:hidden}
++.mv-rip{position:absolute;border-radius:50%;background:currentColor;pointer-events:none;opacity:0;will-change:transform,opacity;animation:mvRip var(--dur-slow) var(--ease-out) forwards}
++.sheet-bg.mv-closing{pointer-events:none;animation:mvFadeOut var(--dur) var(--ease-in) both}
++.sheet-bg.mv-closing .sheet{animation:mvSheetOut var(--dur) var(--ease-in) both}
++.mkx-tab{position:relative}
++.mkx-tab.on::after{content:"";position:absolute;left:26%;right:26%;bottom:2px;height:2px;border-radius:2px;background:currentColor;opacity:.75;transform-origin:center;animation:mvTabIn var(--dur) var(--ease-out) both}
++.reader .stage{perspective:1500px}
++.v9-ring{animation:mvBreath 4.2s var(--ease) infinite}
++.mkx-qopt.ok{animation:mvPop var(--dur) var(--spring-soft) both}
++.mkx-qopt.bad{animation:mvShake var(--dur) var(--ease-out) both}
++.mkx-qfb.ok{animation:mvPop var(--dur) var(--spring-soft) both}
++.mkx-qfb.bad{animation:mvShake var(--dur) var(--ease-out) both}
++.de-opt.ok{animation:mvPop var(--dur) var(--spring-soft) both}
++.de-opt.bad{animation:mvShake var(--dur) var(--ease-out) both}
++.mkx.playing .mk3d-labels{opacity:0}
++.mkx.playing .mka-tags{opacity:0}
++.mkx-viewseg.mv-v3{grid-template-columns:repeat(3,1fr)}
++.mkx-steps{display:grid;gap:var(--sp-2h);animation:mvStepIn var(--dur) var(--ease-out) both}
++.mkx-steps-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
++.mkx-steps-head b{font-size:15px}
++.mkx-steps-head span{color:var(--muted);font-size:13px}
++.mkx-stepchips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
++.mkx-stepchip{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;border-radius:var(--r-md);border:1px solid var(--line2);background:var(--panel-solid);color:var(--text);font-size:13px;font-weight:600}
++.mkx-stepchip i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--panel2);color:var(--muted);font-style:normal;font-size:12px}
++.mkx-stepchip.on{border-color:var(--mc,#2ec495);background:color-mix(in srgb,var(--mc,#2ec495) 14%,var(--panel-solid))}
++.mkx-stepchip.on i{background:var(--mc,#2ec495);color:#04150e}
++.mkx-stepbody{padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--panel-solid);line-height:1.85}
++.mkx-stepbody b{display:block;margin-bottom:4px;color:var(--accent)}
++.mkx-stepbody p{margin:0;color:var(--text)}
++.mkx-stepnav{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:var(--sp-2)}
++.mkx-stepnav .mkx-btn{width:100%;min-height:44px;border-radius:13px;font-size:13px}
++@media (prefers-reduced-motion: reduce){
++.mv-view,.mv-rise,.mv-rip,.mkx-steps,.v9-ring{animation:none !important}
++}
++html.reduce-motion .mv-view,html.reduce-motion .mv-rise,html.reduce-motion .mv-rip,html.reduce-motion .mkx-steps,html.reduce-motion .v9-ring{animation:none !important}
++html.reduce-motion body *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+ :root[data-paper="paper"]{
+   --bg:#f7f3ea; --bg2:#eee6d6; --panel:#fffdf8; --panel-solid:#fffdf8; --panel2:#f4eddd;
+   --line:rgba(70,55,30,.10); --line2:rgba(70,55,30,.20); --gold-line:rgba(150,110,30,.28);
