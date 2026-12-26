@@ -11,6 +11,9 @@
      of sections, which the menu already has. Everything else stands beside #app and calls the
      app's own H.go and H.nav.
 
+   - Gives the pages that open in a frame (cards, tasks, German, English, adhkar, secretary) the colours, corners
+     and font of the app around them. Their own files stay as they are.
+
    From outside: HDesk.theme() reads the theme, HDesk.set('a') changes and saves it.
    ============================================================ */
 (function () {
@@ -59,7 +62,6 @@
   var FIND13 = [
     ['الإنجليزية', 'الأقسام', 'كورس انجليزي انقليزي english a1 a2 b1 b2 c1 ielts toefl ايلتس توفل', function (H) { H.go('english'); H.v130EngTab('trainer'); }],
     ['ألعاب الإنجليزية', 'الإنجليزية', 'لعبة انجليزي english games', function (H) { H.go('english'); H.v130EngTab('games'); }],
-    ['الألمانية B1/B2', 'الألمانية', 'الماني german deutsch', function (H) { H.go('german'); H.deView('b1b2'); }],
     ['السكرتير', 'الأقسام', 'سكرتيرك مواعيد تخطيط عادات ملاحظات تقارير secretary', go('secretary')],
     ['المزامنة', 'الإعدادات', 'اقتران ربط جهاز كود sync', set('sync')],
     ['الأذكار', 'الأقسام', 'اذكار مسبحة صباح مساء', go('adhkar')],
@@ -132,7 +134,7 @@
     if (!side) return;
     /* The lock screen has no bottom bar, so it gets no menu either */
     var on = wide.matches && !!document.querySelector('#app .bottomnav');
-    root.classList.toggle('desk-on', on); side.hidden = !on;
+    root.classList.toggle('desk-on', on); side.hidden = !on; frames();
     if (!on) { document.querySelectorAll('.desk-today').forEach(function (x) { x.remove(); }); return; }
     today();
     var now = place();
@@ -156,15 +158,15 @@
     var day = dayText(), dn = dayNumber(), now = Date.now(), srs = read('hatoomi.srs', {}) || {};
     var inPage = function (key) { return values((read(key, null) || {}).cards).filter(function (c) { return c && typeof c.due === 'number' && c.due <= dn; }).length; };
     var inApp = function (deck) { return Object.keys(srs).filter(function (id) { return id.indexOf(deck + ':') === 0 && srs[id] && srs[id].due && srs[id].due <= now; }).length; };
+    /* One record for all of German. Before the page is first opened its cards are still in the two older records */
+    var german = function () { return read('hatoomi-german.v1', null) ? inPage('hatoomi-german.v1') : inPage('hatoomi-german-trainer.v1') + inPage('hatoomi-german-b1b2.v1'); };
     var hifz = ((read('hatoomi.hifz', null) || {}).halaqat || []).filter(function (h) { return h && h.memorized && h.due && h.due <= day; }).length;
     var own = values((read('hatoomi.cardsEngine.v1', null) || {}).cards).filter(function (c) { return c && c.last > 0 && typeof c.due === 'string' && c.due <= day; }).length;
     return [
       ['مراجعة الحفظ', hifz, "H.nav('q:hifz')", 'book', hifz === 1 ? 'حلقة واحدة' : hifz === 2 ? 'حلقتان' : num(hifz) + (hifz < 11 ? ' حلقات' : ' حلقة')],
       ['بطاقات التجويد', inApp('tj'), "H.nav('q:manhaj');H.srsOpen('tj')", 'cards'],
       ['بطاقاتي', own, "H.go('cards')", 'cards'],
-      ['بطاقات دروس الألمانية', inApp('de'), "H.go('german');H.srsOpen('de')", 'cards'],
-      ['كلمات مدرّب الألمانية', inPage('hatoomi-german-trainer.v1'), "H.go('german');H.deView('trainer')", 'cards'],
-      ['كلمات B1/B2', inPage('hatoomi-german-b1b2.v1'), "H.go('german');H.deView('b1b2')", 'cards'],
+      ['بطاقات الألمانية', german(), "H.go('german')", 'cards'],
       ['كلمات الإنجليزية', inPage('hatoomi-english-trainer.v1') + inPage('hatoomi-english-exam.v1'), "H.go('english');H.v130EngTab('trainer')", 'cards']
     ].filter(function (r) { return r[1] > 0; });
   }
@@ -220,11 +222,69 @@
     if (!list.length) side.appendChild(row("H.go('cards')", 'check', 'لا مراجعة مستحقة اليوم', 'افتح البطاقات لمراجعة إضافية'));
     home.insertBefore(side, at);
   }
+  /* ---------- Pages in a frame ----------
+     Each keeps its colours in variables on :root. While the menu is up those are set to what the app
+     shows now, whatever the design, accent, paper, day or night. Otherwise they are taken off again.
+     The secretary has a theme and an accent of its own, and German a day and night button: one chosen there stays */
+  var FRAMED = /\/(cards-engine|daily-tasks|english-(trainer|exam|games)|german(-games)?|adhkar|secretary)\.html$/, NASKH = null;
+  function soft(v, n) { return 'color-mix(in srgb,' + v + ' ' + n + '%,' + this.panel + ')'; }
+  function palette(own) {
+    var s = getComputedStyle(root), g = function (n) { return s.getPropertyValue(n).trim(); };
+    var night = !root.classList.contains('light'), paper = root.dataset.paper; if (paper) night = paper === 'night';
+    var solid = g('--panel-solid'), panel = /^rgba/.test(g('--panel')) ? solid : g('--panel'), mix = soft.bind({ panel: solid });
+    var a = g('--accent'), gold = g('--gold'), bad = g('--danger'), ok = g('--ok'), easy = night ? '#8cc0f0' : '#1c5d99';
+    var v = {
+      '--bg': g('--bg'), '--bg2': g('--bg2'), '--panel': panel, '--panel2': g('--panel2'), '--panel-2': g('--panel2'), '--text': g('--text'), '--muted': g('--muted'),
+      '--line': g('--line'), '--line2': g('--line2'), '--line-strong': g('--line-strong'),
+      '--gold': gold, '--gold-soft': mix(gold, 14), '--gold-tint': mix(gold, 14), '--hard': gold, '--hard-tint': mix(gold, 14), '--easy': easy, '--easy-tint': mix(easy, 14),
+      '--danger': bad, '--danger-soft': mix(bad, 12), '--danger-tint': mix(bad, 12), '--bad': bad, '--bad-soft': mix(bad, 12), '--ok': ok, '--ok-soft': mix(ok, 8),
+      '--r-sm': g('--r-sm'), '--r-md': g('--r-md'), '--r-lg': g('--r-lg'), '--r-pill': g('--r-pill'), '--r1': g('--r-sm'), '--r2': g('--r-lg'), '--font': g('--font-ui')
+    };
+    if (!own) { v['--accent'] = a; v['--accent2'] = v['--accent-dark'] = night ? a : g('--accent2'); v['--on-accent'] = g('--on-accent'); v['--accent-soft'] = v['--tint'] = mix(a, 12); v['--hero'] = v['--on-hero-btn'] = v['--accent-dark']; v['--on-hero'] = v['--hero-btn'] = v['--on-accent']; }
+    /* der, die, das: the German page's own day and night colours */
+    v['--der'] = night ? '#8db8ff' : '#1f55a5'; v['--die'] = night ? '#ff9db4' : '#b02a4c'; v['--das'] = night ? '#e6c069' : '#7a5600';
+    /* In the cards "good" wears the accent. Where that is red it would look like "again", so it is green everywhere */
+    var good = '.rates .r4{background:' + mix(ok, 8) + ';color:' + ok + '}.stats .ok b{color:' + ok + '}';
+    return { vars: v, scheme: night ? 'dark' : 'light', ink: good + (theme() === 'b' && !own ? '.btn.primary,.primary,.btn.pri{background:' + g('--primary') + ';border-color:' + g('--primary') + ';color:' + g('--on-primary') + '}' : '') };
+  }
+  /* The serif of design B is a font rule of the app's own style sheets, and a frame has to be given it */
+  function naskh() {
+    if (NASKH !== null) return NASKH; NASKH = '';
+    [].forEach.call(document.styleSheets, function (s) { try { [].forEach.call(s.cssRules, function (r) { if (r.type === 5 && /Hatoomi Naskh/.test(r.cssText)) NASKH += r.cssText; }); } catch (e) { /* a sheet from another site */ } });
+    return NASKH;
+  }
+  function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function dress(f) {
+    var doc; try { doc = f.contentDocument; if (!doc || !FRAMED.test(f.contentWindow.location.pathname)) return; } catch (e) { return; }
+    var r = doc.documentElement, st = doc.getElementById('desk-look'); if (!r || !doc.head) return;
+    /* The German pages always name a theme, so there only a stored one counts as chosen */
+    var chosen = /german/.test(doc.location.pathname) ? !!raw('hatoomi-german.theme') : r.dataset.theme === 'light' || r.dataset.theme === 'dark', on = root.classList.contains('desk-on') && !chosen;
+    (f.deskVars || []).forEach(function (n) { r.style.removeProperty(n); }); f.deskVars = null; r.style.removeProperty('color-scheme');
+    if (!on) { if (st) st.remove(); return; }
+    var p = palette(r.dataset.accent && r.dataset.accent !== 'emerald'); f.deskVars = Object.keys(p.vars).filter(function (n) { return p.vars[n]; });
+    f.deskVars.forEach(function (n) { r.style.setProperty(n, p.vars[n]); }); r.style.colorScheme = p.scheme;
+    if (!st) { st = doc.createElement('style'); st.id = 'desk-look'; doc.head.appendChild(st); }
+    if (st.textContent !== naskh() + p.ink) st.textContent = naskh() + p.ink;
+    if (f.deskDoc !== doc) { f.deskDoc = doc; new MutationObserver(function () { dress(f); }).observe(r, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] }); }
+  }
+  /* Dress a page as soon as it has a head, so that it is not first seen in its own colours */
+  function follow(f) {
+    var old = f.deskDoc, n = 0;
+    (function look() { var doc; try { doc = f.contentDocument; } catch (e) { return; } if (doc && doc !== old && doc.body && FRAMED.test(doc.location.pathname)) { dress(f); return; } if (f.isConnected && n++ < 300) requestAnimationFrame(look); })();
+  }
+  function frames() {
+    document.querySelectorAll('#app iframe').forEach(function (f) {
+      if (!f.deskSeen) { f.deskSeen = true; f.addEventListener('load', function () { dress(f); try { f.contentWindow.addEventListener('pagehide', function () { setTimeout(function () { follow(f); }, 0); }); } catch (e) { /* not ours */ } }); follow(f); }
+      dress(f);
+    });
+  }
   function start() {
     var app = document.getElementById('app'); if (!app) return;
     build(); sync();
     /* Every render of the app replaces the children of #app. This runs before the next paint */
     new MutationObserver(sync).observe(app, { childList: true });
+    /* Day, night, accent, paper and design are attributes of <html>, and some change without a render */
+    new MutationObserver(frames).observe(root, { attributes: true, attributeFilter: ['class', 'data-desk', 'data-accent', 'data-paper'] });
     if (wide.addEventListener) wide.addEventListener('change', sync); else wide.addListener(sync);
     /* A slow computer can report the change above late, so the window's own events are heard too */
     window.addEventListener('resize', function () { if (wide.matches !== root.classList.contains('desk-on')) sync(); });
