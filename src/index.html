@@ -11839,6 +11839,7 @@ else if(state.view === 'research') body = renderResearch();
 else if(state.view === 'cards') body = v934CardsHtml();
 else if(state.view === 'tasks') body = v934TasksHtml();
 else if(state.view === 'adhkar') body = v934AdhkarHtml();
+else if(state.view === 'english') body = v934EnglishHtml();
 else body = renderSoon(state.view);
 const reader = state.view === 'quran' && state.qtab === 'mushaf' && (state.qmode === 'page' || state.qmode === 'text');
 const _pkey = [state.view, state.qtab, state.qmode, state.mstage, state.mchap, state.mjchap, state.uiSec, state.utab, state.uchap, state.rs && state.rs.sheet ? 1 : 0].join('|');
@@ -11847,7 +11848,7 @@ const labv = state.view === 'design' && typeof SECSTATE !== 'undefined' && SECST
 document.body.classList.toggle('dlab', labv);
 const trainv = state.view === 'german' && typeof DEUI !== 'undefined' && DEUI && DEUI.view === 'trainer';
 document.body.classList.toggle('dtrain', trainv);
-const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || (state.view === 'quran' && state.qtab === 'manhaj' && state.mstage === 'audit');
+const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || state.view === 'english' || (state.view === 'quran' && state.qtab === 'manhaj' && state.mstage === 'audit');
 document.body.classList.toggle('hscr-on', hscrv);
 app.innerHTML = mvWrap(body, reader) + navHtml() + overlayHtml();
 document.body.classList.toggle('reader', reader);
@@ -17020,7 +17021,7 @@ return ret;
 (function(){
 'use strict';
 var ROUTE_KEY = 'lastRoute';
-var VIEWS = ['home', 'quran', 'sections', 'settings', 'german', 'research', 'design', 'deck', 'nutrition', 'cards', 'tasks', 'adhkar'];
+var VIEWS = ['home', 'quran', 'sections', 'settings', 'german', 'research', 'design', 'deck', 'nutrition', 'cards', 'tasks', 'adhkar', 'english'];
 var UI_SECS = ['appearance', 'reading', 'audio', 'notify', 'privacy', 'data', 'storage', 'rules', 'about'];
 function uGet(k, d){ return store.get('u9_' + k, d); }
 function uSet(k, v){ store.set('u9_' + k, v); }
@@ -18238,6 +18239,7 @@ if(hDeErr || hDataErr) h += hDataErrPanel(hDeErr, hDataErr, true);
 h += '<div class="sec-title">كل الأقسام — بوابات متوازنة</div><div class="s7-home-grid">';
 h += s7HomeSecCard('book', 'القرآن', 'المصحف · التفسير · التسميع · الحفظ · التجويد', "H.nav('q:hub')");
 h += s7HomeSecCard('globe', 'الألمانية', 'Netzwerk neu A1–A2 · B1/B2 · FSP', "H.go('german')");
+h += s7HomeSecCard('globe', 'الإنجليزية', '٦ مستويات · ٧٢ درسًا · تدريب وامتحانات · ألعاب', "H.go('english')");
 h += s7HomeSecCard('flask', 'البحث العلمي', '٨ مستويات · ٥ أوراق · أدوات · خطة ١٢ أسبوع', "H.go('research')");
 h += s7HomeSecCard('palette', 'التصميم', '٨ دروس + مختبر ألوان ومقياس خطوط', "H.go('design')");
 h += s7HomeSecCard('deck', 'العروض', '٤ دروس + مولّد مخطط العرض', "H.go('deck')");
@@ -18282,6 +18284,7 @@ h += s7HomeSecCard('book', 'القرآن', 'مركز القرآن · ٩ أبوا
 h += s7HomeSecCard('layers', 'المنهج والتجويد', 'تحفة · الجزرية · أصول حفص · الشاطبية · مخارج · خطة', "H.nav('q:manhaj')");
 h += s7HomeSecCard('chart', 'تقدّمي', 'وردك من القرآن والصفحات والعلامات', "H.nav('q:progress')");
 h += s7HomeSecCard('globe', 'الألمانية', 'Netzwerk neu A1/A2 · B1/B2 · FSP — ' + (deReady ? s7Num(de.done) + '/' + s7Num(de.total) : '…'), "H.go('german')");
+h += s7HomeSecCard('globe', 'الإنجليزية', '٦ مستويات · ٧٢ درسًا · تدريب وامتحانات · ألعاب', "H.go('english')");
 h += s7HomeSecCard('flask', 'البحث العلمي', '٨ مستويات · ٥ أوراق · أدوات · خطة ١٢ أسبوع — ' + (bundleReady ? s7Num(rs.lvDone) + '/' + s7Num(rs.lvTotal) : '…'), "H.go('research')");
 h += s7HomeSecCard('palette', 'التصميم', '٨ دروس · مختبر ألوان · مقياس خطوط', "H.go('design')");
 h += s7HomeSecCard('deck', 'العروض', '٤ دروس · مولّد مخطط', "H.go('deck')");
@@ -20581,6 +20584,7 @@ return '<div class="hscr" id="' + id + '">' +
 function v934CardsHtml(){ return v934ScreenHtml('hcards', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', '/cards-engine.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
 function v934TasksHtml(){ return v934ScreenHtml('htasks', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
 function v934AdhkarHtml(){ return v934ScreenHtml('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
+function v934EnglishHtml(){ return v934ScreenHtml('heng', 'الإنجليزية A1–C1', 'الدروس · التدريب والامتحانات · الألعاب', '/english-trainer.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
 function v934AuditHtml(){ return v934ScreenHtml('haudit', 'تدقيق التجويد', 'مدقّق أحكام التجويد — تحقّق من تطبيق الأحكام', '/tajweed-audit.html', "H.setMstage('tuhfat')", 'رجوع إلى باب التجويد والمتون'); }
 
 

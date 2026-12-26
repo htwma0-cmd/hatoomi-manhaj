@@ -258,3 +258,8 @@ self.addEventListener('message', e => {
   if (d.type === 'SKIP_WAITING') self.skipWaiting();
   if (d.type === 'CLEAR_PAGES') caches.delete(PAGES);
 });
+
+// English: three linked pages and their data, kept for offline use like the other framed pages
+for (const p of ['/english-trainer.html', '/english-exam.html', '/english-games.html', '/english-practice.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-exam-awl.json', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json']) {
+  SHELL.push(p); FRAME_PAGES[p] = 'الإنجليزية';
+}
