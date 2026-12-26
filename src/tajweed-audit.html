@@ -128,7 +128,7 @@ dialog .big{font-family:var(--font-quran);font-size:30px;line-height:2;text-alig
     <h2 id="h-limits">ما الذي تكشفه الأداة وما الذي لا تكشفه</h2>
     <h3>تكشف</h3>
     <ul class="plain">
-      <li>المد الذي كُتب أقل من مقداره: المتصل والمنفصل ٤ أو ٥، واللازم ٦، والطبيعي ٢، والعارض واللين ٢ أو ٤ أو ٦.</li>
+      <li>المد الذي كُتب أقل من مقداره: المتصل ٤ أو ٥، والمنفصل ٢ أو ٤ أو ٥، واللازم ٦، والطبيعي ٢، والعارض واللين ٢ أو ٤ أو ٦.</li>
       <li>الغنة المنسية في النون والميم المشددتين والإخفاء والإقلاب والإدغام بغنة وأحكام الميم الساكنة.</li>
       <li>الإدغام الخطأ: نوع غير صحيح، أو مكان الإظهار، أو داخل كلمة واحدة مثل الدنيا وقنوان.</li>
       <li>الكلمة المكتوبة في القائمة بهمزة مختلفة، مثل «مومن» بدل «مؤمن» أو «شيا» بدل «شيئا»: لا يُقبل السطر، ويظهر السبب.</li>
@@ -138,7 +138,7 @@ dialog .big{font-family:var(--font-quran);font-size:30px;line-height:2;text-alig
       <li>أي شيء في الصوت: طول المد الفعلي، والمخارج، والصفات، والتفخيم والترقيق، والقلقلة.</li>
       <li>صحة نص الآية أو تشكيلها. الخطأ في التشكيل يعطي حكمًا خطأ.</li>
       <li>الكلمات بلا تشكيل كافٍ: تظهر «لم يُحكم عليها» ولا تدخل في النسبة.</li>
-      <li>أوجه الروايات الأخرى، وقصر المنفصل، والوقف الاختياري وسط الآية إلا إذا بدأت بعده سطرًا جديدًا.</li>
+      <li>أوجه الروايات الأخرى، والوقف الاختياري وسط الآية إلا إذا بدأت بعده سطرًا جديدًا.</li>
       <li>بعض الكلمات الخاصة في الرسم قد تحتاج مراجعة معلّم، خصوصًا في النص الإملائي غير العثماني.</li>
     </ul>
   </section>
@@ -197,7 +197,7 @@ const TajweedAudit = (() => {
     idgham_shafawi:  {name:'إدغام شفوي', fam:'meem', nasal:true, must:true, idgham:true},
     izhar_shafawi:   {name:'إظهار شفوي', fam:'meem'},
     madd_muttasil:   {name:'مد متصل', fam:'madd', must:true, allowed:[4,5]},
-    madd_munfasil:   {name:'مد منفصل', fam:'madd', must:true, allowed:[4,5]},
+    madd_munfasil:   {name:'مد منفصل', fam:'madd', must:true, allowed:[2,4,5]},
     madd_lazim:      {name:'مد لازم', fam:'madd', must:true, allowed:[6]},
     madd_natural:    {name:'مد طبيعي', fam:'madd', allowed:[2]},
     madd_aarid:      {name:'مد عارض', fam:'madd', allowed:[2,4,6]},
@@ -728,7 +728,7 @@ const TajweedAudit = (() => {
     });
 
     // Pass C: required rules nobody mentioned.
-    exp.filter(e => !e.used && e.must).forEach(e => {
+    exp.filter(e => !e.used && e.must && e.type !== 'madd_munfasil').forEach(e => { // unmentioned = 2 counts, which is accepted for a separated madd
       const r = RULES[e.type];
       if (r.fam === 'madd') flag('short_madd', e, null, e.why + (e.allowed[0] > 2 ? ' لم تذكره، فعُدّ حركتين فقط.' : ' لم تذكره في القائمة.'));
       else if (r.nasal) flag('missing_ghunna', e, null, `${e.why} لم تذكره، فالغنة ناقصة.`);
@@ -760,7 +760,7 @@ const TajweedAudit = (() => {
   /* One line per word, listing its required rules. */
   function modelList(text, strict) {
     return toArabicDigits(audit(text, '', {strict}).words.filter(w => w.judged && w.expected.some(e => e.must))
-      .map(w => `${w.n} ${wordName(w.text)} | ` + w.expected.filter(e => e.must).map(e => RULES[e.type].name + (e.allowed ? ' ' + e.allowed[0] : '')).join(' + ')).join('\n'));
+      .map(w => `${w.n} ${wordName(w.text)} | ` + w.expected.filter(e => e.must).map(e => RULES[e.type].name + (e.allowed ? ' ' + (e.type === 'madd_munfasil' ? 4 : e.allowed[0]) : '')).join(' + ')).join('\n'));
   }
   return {RULES, KINDS, analyze, audit, parseClaims, sameWord, sameSpelling, modelList, wordName, claimText, expText, toArabicDigits};
 })();
@@ -780,7 +780,7 @@ const ar = TajweedAudit.toArabicDigits;
 /* Samples: short, well-known verses. Every rule list holds deliberate mistakes. */
 const SAMPLES = [
   {name:'سورة الإخلاص (رسم إملائي)', text:'قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ', rules:'7 لم | إظهار شفوي\n12 يكن | إدغام بغنة\n14 كفوا | إظهار حلقي'},
-  {name:'سورة الكوثر (رسم عثماني)', text:'إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَٱنْحَرْ\nإِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ', rules:'1 إنا | غنة + مد منفصل 2\n6 وانحر | إظهار حلقي\n8 شانئك | مد طبيعي 2'},
+  {name:'سورة الكوثر (رسم عثماني)', text:'إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَٱنْحَرْ\nإِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ', rules:'1 إنا | غنة + مد منفصل 6\n6 وانحر | إظهار حلقي\n8 شانئك | مد طبيعي 2'},
   {name:'سورة النصر (رسم عثماني)', text:'إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ\nوَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا\nفَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا', rules:'2 جاء | مد متصل | 2\n7 الناس | غنة'},
   {name:'سورة الفلق (رسم إملائي)', text:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِنْ شَرِّ مَا خَلَقَ\nوَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ', rules:'5 من | إخفاء\n9 ومن | إظهار\n11 غاسق | إدغام\n14 ومن | إخفاء حقيقي\n16 النفاثات | غنة\n19 ومن | إخفاء حقيقي'},
   {name:'آخر الفاتحة (رسم عثماني)', text:'صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ', rules:'3 أنعمت | إظهار حلقي\n9 الضالين | مد لازم 4 + مد عارض 4'}

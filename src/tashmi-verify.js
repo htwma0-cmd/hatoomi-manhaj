@@ -76,8 +76,8 @@ const stripMarks = s => [...s].filter(c => !MARK.test(c) && c !== TATWEEL && !SM
 const plain = s => stripMarks(s).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه').replace(/[^\u0621-\u064A]/g, '');
 
 /* ---------- Tajweed rules ----------
-   range: accepted harakat. A separated madd of 2 is an error here (4 or 5 only),
-   the same decision as in tajweed-audit.html. */
+   range: accepted harakat. A separated madd is 2, 4 or 5 (the user's decision of 2026-12-26),
+   the same as in tajweed-audit.html. */
 const RULES = {
   ghunna:           {name:'غنة', nasal:true, must:true},
   ikhfa:            {name:'إخفاء حقيقي', nasal:true, must:true},
@@ -90,7 +90,7 @@ const RULES = {
   idgham_shafawi:   {name:'إدغام شفوي', nasal:true, must:true, merge:true},
   izhar_shafawi:    {name:'إظهار شفوي', merge:false},
   madd_muttasil:    {name:'مد متصل', must:true, range:[4, 5]},
-  madd_munfasil:    {name:'مد منفصل', must:true, range:[4, 5]},
+  madd_munfasil:    {name:'مد منفصل', must:true, range:[2, 5]},
   madd_lazim:       {name:'مد لازم', must:true, range:[6, 6]},
   madd_natural:     {name:'مد طبيعي', range:[2, 2]},
   madd_aarid:       {name:'مد عارض للسكون', range:[2, 6]},
@@ -572,7 +572,7 @@ function repeatedWords(forms, i, run) {
 }
 
 /* ---------- 7. Judging one rule from a measured value ---------- */
-const spell = ([a, b]) => a === b ? (a === 2 ? 'حركتان' : `${digits(a)} حركات`) : `من ${digits(a)} إلى ${digits(b)} حركات`;
+const spell = ([a, b]) => a === 2 && b === 5 ? '٢ أو ٤ أو ٥ حركات' : a === b ? (a === 2 ? 'حركتان' : `${digits(a)} حركات`) : `من ${digits(a)} إلى ${digits(b)} حركات`;
 const NOT_MEASURED = {
   madd: 'لا يمكن الحكم: طول المد لا يظهر في النص المكتوب، ويحتاج قياسًا من الصوت.',
   ghunna: 'لا يمكن الحكم: الغنة لا تظهر في النص المكتوب، وتحتاج قياسًا من الصوت.',

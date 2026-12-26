@@ -55,13 +55,14 @@ test('6. extra word, and a repeated word that costs nothing', () => {
   assert.equal(again.accuracy, 100);
 });
 
-test('7. madd too short: a separated madd of 2 is an error, 4 is right', () => {
+test('7. madd too short: a separated madd of 2 or 4 is right, 1 is an error', () => {
   const m = id(KAWTHAR_1, 'madd_munfasil');
-  const bad = verify(KAWTHAR_1, 'إنا أعطيناك الكوثر', {measured: {[m]: 2}});
+  const bad = verify(KAWTHAR_1, 'إنا أعطيناك الكوثر', {measured: {[m]: 1}});
   assert.deepEqual(bad.violations.map(v => [v.word, v.error]), [[1, 'madd_short']]);
   assert.match(bad.violations[0].reason, /المد قصير/);
   assert.equal(bad.accuracy, 100);                          // rules never change the letter score
-  assert.equal(verify(KAWTHAR_1, 'إنا أعطيناك الكوثر', {measured: {[m]: 4}}).counts.rulesOk, 1);
+  for (const v of [2, 4, 5]) assert.equal(verify(KAWTHAR_1, 'إنا أعطيناك الكوثر', {measured: {[m]: v}}).counts.rulesOk, 1);
+  assert.deepEqual(verify(KAWTHAR_1, 'إنا أعطيناك الكوثر', {measured: {[m]: 7}}).violations.map(v => v.error), ['madd_long']);
 });
 
 test('8. missing ghunna', () => {
