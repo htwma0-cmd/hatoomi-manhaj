@@ -11838,6 +11838,7 @@ else if(state.view === 'german') body = renderGerman();
 else if(state.view === 'research') body = renderResearch();
 else if(state.view === 'cards') body = v934CardsHtml();
 else if(state.view === 'tasks') body = v934TasksHtml();
+else if(state.view === 'adhkar') body = v934AdhkarHtml();
 else body = renderSoon(state.view);
 const reader = state.view === 'quran' && state.qtab === 'mushaf' && (state.qmode === 'page' || state.qmode === 'text');
 const _pkey = [state.view, state.qtab, state.qmode, state.mstage, state.mchap, state.mjchap, state.uiSec, state.utab, state.uchap, state.rs && state.rs.sheet ? 1 : 0].join('|');
@@ -11846,7 +11847,7 @@ const labv = state.view === 'design' && typeof SECSTATE !== 'undefined' && SECST
 document.body.classList.toggle('dlab', labv);
 const trainv = state.view === 'german' && typeof DEUI !== 'undefined' && DEUI && DEUI.view === 'trainer';
 document.body.classList.toggle('dtrain', trainv);
-const hscrv = state.view === 'cards' || state.view === 'tasks' || (state.view === 'quran' && state.qtab === 'manhaj' && state.mstage === 'audit');
+const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || (state.view === 'quran' && state.qtab === 'manhaj' && state.mstage === 'audit');
 document.body.classList.toggle('hscr-on', hscrv);
 app.innerHTML = mvWrap(body, reader) + navHtml() + overlayHtml();
 document.body.classList.toggle('reader', reader);
@@ -17019,7 +17020,7 @@ return ret;
 (function(){
 'use strict';
 var ROUTE_KEY = 'lastRoute';
-var VIEWS = ['home', 'quran', 'sections', 'settings', 'german', 'research', 'design', 'deck', 'nutrition', 'cards', 'tasks'];
+var VIEWS = ['home', 'quran', 'sections', 'settings', 'german', 'research', 'design', 'deck', 'nutrition', 'cards', 'tasks', 'adhkar'];
 var UI_SECS = ['appearance', 'reading', 'audio', 'notify', 'privacy', 'data', 'storage', 'rules', 'about'];
 function uGet(k, d){ return store.get('u9_' + k, d); }
 function uSet(k, v){ store.set('u9_' + k, v); }
@@ -18243,6 +18244,7 @@ h += s7HomeSecCard('deck', 'العروض', '٤ دروس + مولّد مخطط ا
 h += s7HomeSecCard('leaf', 'التغذية', '٤ دروس + حاسبة الاحتياج', "H.go('nutrition')");
 h += s7HomeSecCard('bookmark', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', "H.go('cards')");
 h += s7HomeSecCard('check', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', "H.go('tasks')");
+h += s7HomeSecCard('check', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', "H.go('adhkar')");
 h += s7HomeSecCard('settings', 'الإعدادات', 'المظهر · القراءة · الصوت · الخصوصية', "H.go('settings')");
 h += '</div>';
 h += '<div class="sec-title">واصل فيه</div>';
@@ -20578,6 +20580,7 @@ return '<div class="hscr" id="' + id + '">' +
 }
 function v934CardsHtml(){ return v934ScreenHtml('hcards', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', '/cards-engine.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
 function v934TasksHtml(){ return v934ScreenHtml('htasks', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
+function v934AdhkarHtml(){ return v934ScreenHtml('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
 function v934AuditHtml(){ return v934ScreenHtml('haudit', 'تدقيق التجويد', 'مدقّق أحكام التجويد — تحقّق من تطبيق الأحكام', '/tajweed-audit.html', "H.setMstage('tuhfat')", 'رجوع إلى باب التجويد والمتون'); }
 
 

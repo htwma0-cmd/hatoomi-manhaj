@@ -1,8 +1,8 @@
 // v0.9-38: نسخة ٠.٩-٣٨ — يخدم /api/tajweed-content و/tajweed-content.json أوفلاين من كاش الـshell (شبكة أولاً ثم الـshell)
 const SHELL_VER = 'hatoomi-shell-v1.0.0';
 const APP_VER = 'v1.0.0';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tashmi-verify.js', '/tajweed-content.json'];
-const FRAME_PAGES = { '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد' };
+const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tashmi-verify.js', '/tajweed-content.json', '/adhkar.html', '/adhkar.json'];
+const FRAME_PAGES = { '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد', '/adhkar.html': 'الأذكار', '/adhkar.json': 'الأذكار' };
 const PAGES = 'hatoomi-pages-v1';
 const API = 'hatoomi-api-v1';
 const STATIC = 'hatoomi-static-v1';
