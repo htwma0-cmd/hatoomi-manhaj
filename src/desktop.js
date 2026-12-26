@@ -7,8 +7,8 @@
      (u9_desk, stored as hatoomi.u9_desk) and writes it to <html data-desk>.
    - From 1024px, once the app is unlocked, puts <html class="desk-on"> and shows a side menu.
      Below 1024px both are gone and the app is exactly the phone app.
-   - Never changes a screen of the app. The menu stands beside #app and calls the app's
-     own H.go and H.nav.
+   - Adds one thing to the app's screens: a "carry on reading" card at the head of the home
+     page. Everything else stands beside #app and calls the app's own H.go and H.nav.
 
    From outside: HDesk.theme() reads the theme, HDesk.set('a') changes and saves it.
    ============================================================ */
@@ -48,7 +48,7 @@
     ['الختمات', 'القرآن', 'خطة ختمة', nav('khatma')], ['تقدّمي', 'القرآن', 'احصائيات علامات', nav('progress')],
     ['البحث في الآيات', 'القرآن', 'اية سورة', function (H) { H.qSearchOpen(); }], ['الآية الملوّنة', 'القرآن', 'الوان تجويد', function (H) { H.openColoredMushaf(); }],
     ['كل الأقسام', '', '', go('sections')], ['الألمانية', 'الأقسام', 'الماني german deutsch a1 a2 b1 b2 fsp', go('german')], ['البحث العلمي', 'الأقسام', 'pubmed اوراق احصاء', go('research')],
-    ['التصميم', 'الأقسام', 'الوان خطوط مختبر', go('design')], ['العروض', 'الأقسام', 'بوربوينت شرائح', go('deck')], ['التغذية', 'الأقسام', 'وجبات سعرات', go('nutrition')],
+    ['التصميم', 'الأقسام', 'الوان خطوط مختبر', go('design')],
     ['البطاقات', 'الأقسام', 'مراجعة كلمات', go('cards')], ['مهامي اليومية', 'الأقسام', 'مهام تقويم', go('tasks')],
     ['الإعدادات', '', '', go('settings')], ['المظهر', 'الإعدادات', 'ليلي فاتح داكن لون خط تخطيط الكمبيوتر', set('appearance')], ['القراءة', 'الإعدادات', 'خط تجويد', set('reading')],
     ['الصوت', 'الإعدادات', 'قارئ سرعة تكرار', set('audio')], ['الإشعارات', 'الإعدادات', 'تنبيه تذكير', set('notify')], ['الخصوصية والقفل', 'الإعدادات', 'رمز سري بصمة', set('privacy')],
@@ -116,7 +116,7 @@
     if (i >= 0 && i < all.length) { e.preventDefault(); all[i].focus(); }
   }
   window.addEventListener('keydown', function (e) {
-    if (!root.classList.contains('desk-on') || side.hidden || e.shiftKey || document.querySelector('.sheet-bg,dialog[open]')) return;
+    if (!root.classList.contains('desk-on') || side.hidden || e.shiftKey || document.querySelector('.sheet-bg,dialog[open],[aria-modal="true"]')) return;
     if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK') { e.preventDefault(); box.focus(); box.select(); return; }
     var n = e.altKey && !e.ctrlKey && !e.metaKey && /^Digit([1-6])$/.exec(e.code);
     if (n) { e.preventDefault(); open(MENU[n[1] - 1][3]); }
@@ -130,13 +130,25 @@
     /* The lock screen has no bottom bar, so it gets no menu either */
     var on = wide.matches && !!document.querySelector('#app .bottomnav');
     root.classList.toggle('desk-on', on); side.hidden = !on;
-    if (!on) return;
+    if (!on) { var old = document.querySelector('.desk-now'); if (old) old.remove(); return; }
+    carryOn();
     var now = place();
     side.querySelectorAll('[data-place]').forEach(function (b) {
       if (now === 'deskprev') now = 'settings'; /* the preview of a desktop sample, opened from the settings */
-      var me = b.dataset.place === now || (b.dataset.place === 'sections' && ['german', 'english', 'research', 'deck', 'nutrition', 'secretary'].indexOf(now) >= 0);
+      var me = b.dataset.place === now || (b.dataset.place === 'sections' && ['german', 'english', 'research', 'secretary'].indexOf(now) >= 0);
       if (me) b.setAttribute('aria-current', b.dataset.place === now ? 'page' : 'true'); else b.removeAttribute('aria-current');
     });
+  }
+  /* Home opens with what to do now: the page the reading stopped at. The app's next render
+     drops this card with the rest of the page, and sync() puts it back */
+  function carryOn() {
+    var grid = document.querySelector('#app .shell > .hello-row ~ .s7-home-grid'); if (!grid || grid.querySelector('.desk-now')) return;
+    var page = Math.min(604, Math.max(1, parseInt(read('hatoomi.page', 1), 10) || 1)), ar = function (n) { return n.toLocaleString('ar-EG'); };
+    var b = document.createElement('button'); b.type = 'button'; b.className = 's7-hcard desk-now';
+    b.innerHTML = '<span class="ico">' + svg('book') + '</span><h3>' + (page > 1 ? 'نكمل من صفحة ' + ar(page) : 'نبدأ القراءة') + '</h3><p>المصحف · ' + ar(page) + ' من ' + ar(604) + '</p>' +
+      '<span class="desk-bar" aria-hidden="true"><i style="width:' + (page / 6.04).toFixed(1) + '%"></i></span>';
+    b.addEventListener('click', function () { open(nav('mushaf')); });
+    grid.insertBefore(b, grid.firstChild);
   }
   function start() {
     var app = document.getElementById('app'); if (!app) return;

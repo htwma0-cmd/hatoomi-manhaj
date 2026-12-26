@@ -91,12 +91,17 @@ html.desk-on .shell:has(>.hello-row)>*{grid-column:2}
 html.desk-on .shell:has(>.hello-row)>:is(.hello-row,[role="alert"],.muted){grid-column:1/-1}
 html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.s7-home-grid){grid-column:1}
 html.desk-on .shell:has(>.hello-row)>.s7-home-grid{grid-column:1;grid-row-end:span 7}
-html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.s7-cont){grid-row-start:var(--desk-row,2)}
+/* Today's tasks come before what is in progress */
+html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.panel){grid-row-start:var(--desk-row,2);margin-top:0}
+html.desk-on .shell:has(>.hello-row)>.panel:not([role="alert"]){grid-row-start:calc(var(--desk-row,2) + 1)}
+html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.s7-cont){grid-row-start:calc(var(--desk-row,2) + 2);margin-top:calc(var(--desk-gap)*1.6)}
+html.desk-on .desk-now{border:0;text-align:start}
+html.desk-on .desk-bar{display:block;align-self:stretch;height:4px;margin-top:12px;background:color-mix(in srgb,currentColor 28%,transparent)}
+html.desk-on .desk-bar i{display:block;height:100%;background:currentColor}
 html.desk-on .shell:has(>[role="alert"]){--desk-row:3}
 html.desk-on .shell:has(>.hello-row)>.panel:not([role="alert"]){align-self:start}
 html.desk-on .shell:has(>.hello-row)>.muted{margin-top:40px !important}
 html.desk-on .sec-title{margin:0 0 12px;color:var(--text);letter-spacing:0}
-html.desk-on .s7-cont~.sec-title{margin-top:calc(var(--desk-gap)*1.6)}
 html.desk-on .shell>[role="alert"]{margin-bottom:var(--desk-gap) !important}
 
 /* ---------- 3. B: editorial ---------- */
@@ -183,6 +188,10 @@ html.desk-on[data-desk="a"] .shell:has(>.hello-row)>:is(.sec-title:has(+.panel),
 html.desk-on[data-desk="a"] .shell:has(>.hello-row)>.sec-title:has(+.panel){grid-row-start:var(--desk-row,2);margin-top:0}
 html.desk-on[data-desk="a"] .shell:has(>.hello-row)>.panel:not([role="alert"]){grid-row:calc(var(--desk-row,2) + 1)/span 4;padding:0;border:0;background:none}
 html.desk-on[data-desk="a"] .shell:has(>.hello-row)>.panel .list-item{margin:0;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+html.desk-on[data-desk="a"] .shell:has(>.hello-row)>.sec-title:has(+.s7-cont){grid-row-start:var(--desk-row,2);margin-top:0}
+html.desk-on[data-desk="a"] #app .desk-now{margin-bottom:12px;padding:18px 20px 20px;border:0;border-radius:var(--radius);background:var(--panel2)}
+html.desk-on[data-desk="a"] #app .desk-now h3{font-size:22px}
+html.desk-on[data-desk="a"] .desk-bar{grid-column:1/-1;height:2px;color:var(--accent)}
 html.desk-on[data-desk="a"] .s7-home-grid{grid-template-columns:1fr;gap:0}
 html.desk-on[data-desk="a"] .shell:not(:has(>.hello-row))>.s7-home-grid{grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,88px)}
 html.desk-on[data-desk="a"] :is(.s7-hcard,.qhub-door:not(.qhub-main)){display:grid;grid-template-columns:22px 1fr;align-content:center;gap:0 16px;min-height:76px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
@@ -268,6 +277,7 @@ html.desk-on[data-desk="c"] .shell>.s7-home-grid>.s7-hcard:first-child h3{font-s
 html.desk-on[data-desk="c"] :is(.shell>.s7-home-grid>.s7-hcard:first-child,.qhub-main)::after{content:"";position:absolute;inset-inline-end:34px;bottom:-8px;width:74px;height:112px;border-radius:37px 37px 0 0;background:var(--desk-lamp);
   box-shadow:0 0 0 10px color-mix(in oklab,var(--desk-loud),#fff 20%);transition:translate .3s}
 html.desk-on[data-desk="c"] :is(.s7-hcard:first-child,.qhub-main):hover::after{translate:0 -6px}
+html.desk-on[data-desk="c"] .desk-bar{margin-inline-end:120px;border-radius:9px;overflow:hidden}
 /* Quran hub: the mushaf is a tall portal */
 html.desk-on[data-desk="c"] .qhub-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 html.desk-on[data-desk="c"] .qhub-door{min-height:196px;padding:18px;border:0;border-radius:var(--radius);background:var(--panel)}

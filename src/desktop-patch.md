@@ -1,52 +1,33 @@
-# باتش تخطيط الكمبيوتر
+# تركيب تخطيط الكمبيوتر على v1.5.1
 
-أرقام السطور على نسخة `src/` في فرع `main` يوم 2026-12-26 (بعد الالتزام e23cb12). ابدأ من تحت لفوق حتى لا تتغير الأرقام. لو تغيّر الملف، ابحث عن النص المكتوب بين القوسين.
+الرقعة: `src/patches/optional-v1.5.1-desktop.patch` (‏`index.html` و`sw.js`). بتحل محل `optional-v1.3.3-desktop.patch`.
 
-## index.html (3 إضافات)
+## الترتيب مهم
 
-**1. قبل السطر 11329** (`v9SetRow('تقليل الحركة'`): خيار التخطيط في الإعدادات، ويظهر على الشاشة العريضة فقط.
+1. **الأول**: السيرفر يقدّم 5 ملفات من `src/` على العناوين دي: `/tokens.css` و`/components.css` و`/components.js` و`/desktop.css` و`/desktop.js`. افتح كل عنوان واتأكد إنه بيرجع 200.
+2. **بعدها**: في فولدر فيه `index.html` و`sw.js` بتوع v1.5.1: `git apply --check` وبعدها `git apply`.
+3. ارفع `APP_VERSION` في `index.html` و`SHELL_VER` و`APP_VER` في `sw.js` زي أي إصدار.
 
-```js
-(window.HDesk && matchMedia('(min-width:1024px)').matches ? v9SetRow('تخطيط الكمبيوتر', 'شكل القائمة والصفحات على الشاشة العريضة', v9Seg([['b','تحريري'],['a','هادئ'],['c','بطاقات']], HDesk.theme(), 'H.uiKey(\'desk\',\'__V__\')')) : '') +
-```
+لو الخطوة 2 نزلت قبل 1، التحديث **مش هيتثبّت** عند المستخدم: من v1.5.0 الـ`sw.js` بيرفض التثبيت لو أي ملف في `SHELL` ناقص.
 
-**2. قبل السطر 2073** (`</head>`):
+## الرقعة بتغيّر إيه
 
-```html
-<link rel="stylesheet" href="/desktop.css"><script src="/desktop.js"></script><script src="/components.js" defer></script>
-```
+| الملف | المكان | التغيير |
+|---|---|---|
+| `index.html` | قبل `<style id="ds-tokens">` | ربط `tokens.css` و`components.css` |
+| `index.html` | قبل `</head>` | ربط `desktop.css` و`desktop.js` و`components.js` |
+| `index.html` | سطر «تخطيط سطح المكتب» في الإعدادات | وصف A وB وC |
+| `index.html` | `uiKey` | الزرار المختار في التخطيط يتلوّن على طول |
+| `sw.js` | `SHELL` | إضافة الملفات الخمسة |
+| `sw.js` | قبل جزء `/tashmi-verify.js` | شبكة أولًا ثم النسخة المحفوظة |
 
-**3. قبل السطر 18** (`<style id="ds-tokens">`):
+## البصمات (SHA-256)
 
-```html
-<link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/components.css">
-```
+| الملف | قبل (v1.5.1) | بعد |
+|---|---|---|
+| `index.html` | `3025C608741C8711AAF1602C9B6F99488F53B6ED68577091BD095FA7332B3D6D` | `CC8EC13C228FE5E13C27A2A5F9862544D4516ACBC228F86EA9068B9F4C228937` |
+| `sw.js` | `26358033FCA094D9A132FCF46D1073848E7632E6C0021AA572F53EBA7799FCF8` | `3CB4B8C765385B9E88604E92378347AB71DC12815F1A4ADB444B4730325FF6D7` |
 
-## sw.js (إضافتان، للعمل بدون إنترنت)
+## ما اتجربش
 
-**1. بعد السطر 154** (نهاية جزء `/tashmi-verify.js`):
-
-```js
-  if (url.origin === self.location.origin && ['/tokens.css', '/components.css', '/components.js', '/desktop.css', '/desktop.js'].includes(url.pathname)) {
-    e.respondWith((async () => {
-      const c = await caches.open(SHELL_VER);
-      try { const r = await fetchT(req, 8000); if (r && r.ok) { c.put(url.pathname, r.clone()).catch(() => {}); return r; } } catch (err) {}
-      return (await c.match(url.pathname)) || Response.error();
-    })());
-    return;
-  }
-```
-
-**2. في السطر 4**، بعد `'/tashmi-verify.js',`:
-
-```js
-'/tokens.css', '/components.css', '/components.js', '/desktop.css', '/desktop.js',
-```
-
-## السيرفر
-
-لازم يقدّم الملفات الخمسة من نفس العناوين: `/tokens.css`، `/components.css`، `/components.js`، `/desktop.css`، `/desktop.js`.
-
-## ما الذي جُرّب
-
-باتش `index.html` جُرّب على نسخة من التطبيق في Edge. باتش `sw.js` فُحصت كتابته فقط (`node --check`) ولم يُجرَّب بدون إنترنت.
+بيانات السيرفر الحقيقية، والعمل من غير إنترنت بـ`sw.js` بتاع 1.5.1، وSafari وFirefox. التجربة كلها على Edge.
