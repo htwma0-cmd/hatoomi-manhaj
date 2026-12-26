@@ -32,7 +32,7 @@ html.desk-on .bottomnav{display:none !important}
 .desk-item{display:flex;align-items:center;gap:12px;width:100%;min-height:48px}
 .desk-item span{flex:1;min-width:0}
 .desk-item small{display:block;color:var(--muted);font-size:var(--fs-sm)}
-.desk-side kbd{flex:none;direction:ltr;unicode-bidi:isolate;color:var(--muted);font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5px}
+.desk-side kbd{flex:none;direction:ltr;unicode-bidi:isolate;color:var(--muted);font-family:"Segoe UI",system-ui,sans-serif;font-size:12px}
 .desk-find{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;color:var(--muted)}
 .desk-side .desk-find input{flex:1;min-width:0;height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--text);font:inherit;outline:0;box-shadow:none}
 .desk-find input::placeholder{color:var(--muted);opacity:1}
@@ -66,6 +66,40 @@ html.desk-on :is(.r10-scroller,.v94-scroller){max-width:var(--desk-text);margin-
 /* ---------- 2. Pages ---------- */
 html.desk-on .shell{max-width:calc(var(--desk-text) + 2*var(--desk-pad));padding:8px var(--desk-pad) 72px}
 html.desk-on body.has-player .shell{padding-bottom:140px}
+/* Tafsir: the text in a wide column, the choice of verse beside it */
+html.desk-on .shell:is(.taf-shell,:has(>.hz-hero)){max-width:calc(var(--desk-content) + 2*var(--desk-pad))}
+html.desk-on .taf-shell{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 calc(var(--desk-gap)*1.5);align-items:start}
+html.desk-on .taf-shell>.qhead{grid-column:1/-1}
+html.desk-on .taf-shell>.taf-card{grid-area:2/1;margin:0;padding:28px clamp(24px,4vw,56px)}
+html.desk-on .taf-shell>.taf-pickrow-wrap{grid-area:2/2;position:sticky;top:16px;margin:0}
+html.desk-on .taf-pickrow{display:grid;grid-template-columns:1fr auto}
+html.desk-on .taf-pickrow .taf-sel{grid-column:1/-1}
+html.desk-on .taf-pickrow .taf-ayinput{width:100%;min-width:0}
+html.desk-on .taf-shell .tselrow{display:block}
+html.desk-on .taf-shell .tselrow .sel{width:100%;margin-top:4px}
+html.desk-on .taf-navbtns .btn{flex:1}
+html.desk-on .taf-ay{padding:8px 0 24px;font-size:30px}
+html.desk-on .taf-text{max-width:38em;margin-inline:auto;font-size:19px;text-align:start}
+/* Memorising: today across the top, the rest in two columns that keep the app's own order */
+html.desk-on .shell:has(>.hz-hero){columns:2;column-gap:calc(var(--desk-gap)*2)}
+html.desk-on .shell:has(>.hz-hero)>:is(.qhead,.hz-hero,.hz-banner){column-span:all}
+html.desk-on .shell:has(>.hz-hero)>*{break-inside:avoid}
+html.desk-on .shell:has(>.hz-hero)>.sec-title{break-after:avoid;margin-top:0}
+html.desk-on .shell:has(>.hz-hero)>.hz-target{margin-top:0}
+html.desk-on .r10-twfloat .r10-twb.main:not(.on){background:var(--primary);color:var(--on-primary)}
+/* Reciting: the page and its bars keep clear of the menu. With room, what was heard and the buttons stand beside the page */
+html.desk-on body.tsh-reader:not(.chromeless) :is(.tsh-hud,#twDoneBox:not(:empty)){left:calc(var(--desk-side) + 8px)}
+@media (min-width:1180px){
+  html.desk-on body.tsh-reader:not(.chromeless) .tsh-reader .stage{left:304px}
+  html.desk-on body.tsh-reader:not(.chromeless) :is(.tsh-hud,#twDoneBox:not(:empty),.r10-twfloat){left:calc(var(--desk-side) + 24px);right:auto;width:272px;margin:0;box-shadow:none}
+  html.desk-on body.tsh-reader:not(.chromeless) .r10-twfloat{bottom:20px;flex-wrap:wrap}
+  html.desk-on body.tsh-reader:not(.chromeless) .r10-twfloat .r10-twb{flex:1}
+  html.desk-on body.tsh-reader:not(.chromeless) .r10-twfloat .main{flex:1 0 100%}
+  html.desk-on body.tsh-reader:not(.chromeless) .tsh-reader .page-pill{translate:152px 0}
+  html.desk-on body.tsh-reader:not(.chromeless) .tsh-hud{bottom:150px}
+  html.desk-on body.tsh-reader:not(.chromeless) .tsh-hud .tw-heard{white-space:normal}
+  html.desk-on body.tsh-reader:not(.chromeless) #twDoneBox:not(:empty){bottom:250px;max-height:calc(100dvh - 330px)}
+}
 html.desk-on .shell:is(:has(>.s7-home-grid),:has(>.qhub-grid),:has(>.v9-set-list)){max-width:calc(var(--desk-content) + 2*var(--desk-pad))}
 /* The app forces one green on every chosen segment, so this has to be forced too */
 html.desk-on .segbtn.on.on,html.desk-on :is(.tab,.mgt-tab).on{background:var(--primary) !important;color:var(--on-primary) !important;box-shadow:none !important}
@@ -91,7 +125,16 @@ html.desk-on .shell:has(>.hello-row)>*{grid-column:2}
 html.desk-on .shell:has(>.hello-row)>:is(.hello-row,[role="alert"],.muted){grid-column:1/-1}
 html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.s7-home-grid){grid-column:1}
 html.desk-on .shell:has(>.hello-row)>.s7-home-grid{grid-column:1;grid-row-end:span 7}
-/* Today's tasks come before what is in progress */
+/* What desktop.js adds stands in for the app's own list of sections and its "carry on" rows */
+html.desk-on .shell:has(>.desk-today)>:is(.sec-title:not(.desk-today):has(+.desk-today),.s7-cont:not(.desk-today),.sec-title:not(.desk-today):has(+.s7-cont)),
+html.desk-on .s7-home-grid:has(>.desk-today)>:not(.desk-today){display:none !important}
+html.desk-on .shell:has(>.desk-today)>.s7-home-grid{grid-row-end:span 10}
+html.desk-on .desk-next{text-align:start}
+html.desk-on .desk-today .ico svg{width:22px;height:22px}
+html.desk-on .desk-more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 24px}
+html.desk-on .desk-more button{min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+html.desk-on .desk-more button:hover{text-decoration:underline;text-underline-offset:6px}
+/* Today's tasks come before the review */
 html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.panel){grid-row-start:var(--desk-row,2);margin-top:0}
 html.desk-on .shell:has(>.hello-row)>.panel:not([role="alert"]){grid-row-start:calc(var(--desk-row,2) + 1)}
 html.desk-on .shell:has(>.hello-row)>.sec-title:has(+.s7-cont){grid-row-start:calc(var(--desk-row,2) + 2);margin-top:calc(var(--desk-gap)*1.6)}
@@ -133,6 +176,9 @@ html.desk-on[data-desk="b"] .s7-hcard .ico{display:none}
 html.desk-on[data-desk="b"] .s7-hcard h3{font-size:var(--desk-title);font-weight:700;line-height:1.35}
 html.desk-on[data-desk="b"] .s7-hcard p{font-size:14px}
 html.desk-on[data-desk="b"] .s7-hcard:hover h3{color:var(--accent)}
+html.desk-on[data-desk="b"] .desk-next .desk-bar{margin-top:auto;color:var(--accent)}
+html.desk-on:is([data-desk="a"],[data-desk="b"]) #app .desk-next{border-bottom:0}
+html.desk-on[data-desk="b"] .desk-next p{margin-bottom:12px}
 html.desk-on[data-desk="b"] .s7-hcard:first-child{grid-column:1/-1;justify-content:flex-end;min-height:190px;padding:16px 26px 20px;border:0;background:var(--text);color:var(--bg)}
 html.desk-on[data-desk="b"] .s7-hcard:first-child h3{color:inherit;font-size:var(--desk-num);line-height:1.2}
 html.desk-on[data-desk="b"] .s7-hcard:first-child p{color:inherit;font-size:16px}
@@ -151,7 +197,7 @@ html.desk-on[data-desk="b"] .rec-row{margin-top:14px}
 html.desk-on[data-desk="b"] .qhub-grid{counter-reset:door;grid-template-columns:repeat(4,1fr);gap:1px;border-block:1px solid var(--line);background:var(--line)}
 html.desk-on[data-desk="b"] .qhub-door{counter-increment:door;gap:0;min-height:176px;padding:12px 18px 16px;border:0;background:var(--bg)}
 html.desk-on[data-desk="b"] .qhub-ico{display:none}
-html.desk-on[data-desk="b"] .qhub-door::before{content:counter(door,arabic-indic);content:counter(door,arabic-indic)/"";color:var(--accent);font-size:44px;font-weight:700;line-height:1.1}
+html.desk-on[data-desk="b"] .qhub-door::before{content:counter(door,arabic-indic)/"";color:var(--accent);font-size:44px;font-weight:700;line-height:1.1}
 html.desk-on[data-desk="b"] .qhub-t{margin-top:auto;font-size:21px}
 html.desk-on[data-desk="b"] .qhub-s{font-size:14px}
 html.desk-on[data-desk="b"] .qhub-door:hover{background:var(--panel2)}
@@ -195,7 +241,8 @@ html.desk-on[data-desk="a"] .desk-bar{grid-column:1/-1;height:2px;color:var(--ac
 html.desk-on[data-desk="a"] .s7-home-grid{grid-template-columns:1fr;gap:0}
 html.desk-on[data-desk="a"] .shell:not(:has(>.hello-row))>.s7-home-grid{grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,88px)}
 html.desk-on[data-desk="a"] :is(.s7-hcard,.qhub-door:not(.qhub-main)){display:grid;grid-template-columns:22px 1fr;align-content:center;gap:0 16px;min-height:76px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
-html.desk-on[data-desk="a"] :is(.s7-hcard .ico,.qhub-door:not(.qhub-main) .qhub-ico){grid-row:1/3;align-self:center;width:22px;height:22px;background:none}
+html.desk-on[data-desk="a"] .s7-hcard .ico{grid-row:1/3;align-self:center;width:22px;height:22px;background:none}
+html.desk-on[data-desk="a"] .qhub-door:not(.qhub-main) .qhub-ico{grid-row:1/3;align-self:center;width:22px;height:22px;background:none}
 html.desk-on[data-desk="a"] :is(.s7-hcard h3,.qhub-t){font-family:inherit;font-size:16px;font-weight:600;line-height:1.5}
 html.desk-on[data-desk="a"] :is(.s7-hcard p,.qhub-s){font-size:13px}
 html.desk-on[data-desk="a"] :is(.s7-hcard:hover h3,.qhub-door:hover .qhub-t,.s7-cont:hover b,.v9-set-item:hover b){color:var(--accent)}
@@ -277,7 +324,16 @@ html.desk-on[data-desk="c"] .shell>.s7-home-grid>.s7-hcard:first-child h3{font-s
 html.desk-on[data-desk="c"] :is(.shell>.s7-home-grid>.s7-hcard:first-child,.qhub-main)::after{content:"";position:absolute;inset-inline-end:34px;bottom:-8px;width:74px;height:112px;border-radius:37px 37px 0 0;background:var(--desk-lamp);
   box-shadow:0 0 0 10px color-mix(in oklab,var(--desk-loud),#fff 20%);transition:translate .3s}
 html.desk-on[data-desk="c"] :is(.s7-hcard:first-child,.qhub-main):hover::after{translate:0 -6px}
-html.desk-on[data-desk="c"] .desk-bar{margin-inline-end:120px;border-radius:9px;overflow:hidden}
+html.desk-on[data-desk="c"] .desk-bar{border-radius:9px;overflow:hidden}
+html.desk-on[data-desk="c"] .desk-now .desk-bar{margin-inline-end:120px}
+html.desk-on[data-desk="c"] #app .s7-home-grid:has(>.desk-now){grid-template-columns:1fr 1fr}
+html.desk-on[data-desk="c"] #app .desk-now{grid-column:1/-1}
+html.desk-on[data-desk="c"] .desk-next .desk-bar{color:var(--desk-mark)}
+@media (max-width:1279px){html.desk-on[data-desk="b"] #app .desk-now h3{font-size:42px}}
+html.desk-on[data-desk="c"] .shell:has(>.desk-today)>.s7-home-grid{grid-row-end:span 10}
+html.desk-on[data-desk="c"] .shell:has(>.desk-today)>:is(.sec-title:has(+.s7-cont),.s7-cont){grid-column:5/-1}
+html.desk-on[data-desk="c"] .shell:has(>.desk-today)>.panel:not([role="alert"]){align-self:start}
+html.desk-on[data-desk="c"] .shell>.s7-cont.desk-today{align-self:start;margin-bottom:10px;padding:12px 16px}
 /* Quran hub: the mushaf is a tall portal */
 html.desk-on[data-desk="c"] .qhub-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 html.desk-on[data-desk="c"] .qhub-door{min-height:196px;padding:18px;border:0;border-radius:var(--radius);background:var(--panel)}
