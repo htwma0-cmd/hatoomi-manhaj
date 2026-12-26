@@ -1,0 +1,25 @@
+diff --git a/index.html b/index.html
+index 8d49d22..9694430 100644
+--- a/index.html
++++ b/index.html
+@@ -21275,14 +21275,18 @@ var cs = function(a){ return a.map(syCanon); }, cb = cs(ba), cl = cs(l), cr = cs
+ var uniq = function(a){ return new Set(a).size === a.length; };
+ var sub = function(a, z){ var s = new Set(z); return a.every(function(x){ return s.has(x); }); };
+ var objs = l.concat(r).every(syObj);
++/* قائمة أرقام أيام (مثل 20813، أيام النشاط): تُجمع دائمًا وتبقى مرتبة. الأرقام الصغيرة قد تكون إجابات مرتبة بالموضع. */
++var isDays = function(a){ return a.every(function(x, i){ return Number.isInteger(x) && x >= 10000 && x < 100000 && (!i || x > a[i - 1]); }); };
++var days = l.length + r.length > 0 && isDays(ba) && isDays(l) && isDays(r);
+ /* top: قيمة مفتاح كامل، وكلها في التطبيق قوائم (محفوظات، علامات، دروس منجزة) */
+-var isList = uniq(cb) && uniq(cl) && uniq(cr) && (objs || top || (Array.isArray(b)
++var isList = uniq(cb) && uniq(cl) && uniq(cr) && (objs || top || days || (Array.isArray(b)
+ ? (sub(cb, cl) || sub(cl, cb)) && (sub(cb, cr) || sub(cr, cb))
+ : l.concat(r).every(function(x){ return typeof x === 'string'; })));
+ if(!isList) return pick;
+ var sb = new Set(cb), sl = new Set(cl), sr = new Set(cr);
+-return l.filter(function(x, i){ return sr.has(cl[i]) || !sb.has(cl[i]); })
++var all = l.filter(function(x, i){ return sr.has(cl[i]) || !sb.has(cl[i]); })
+ .concat(r.filter(function(x, i){ return !sl.has(cr[i]) && !sb.has(cr[i]); }));
++return days ? all.sort(function(x, y){ return x - y; }) : all;
+ }
+ function syParse(s){ if(typeof s !== 'string') return undefined; try{ return JSON.parse(s); }catch(e){ return s; } }
+ /* دمج الحالة كلها { ls: نصوص localStorage، idb: { قاعدة: { مخزن: { id: سجل } } } } */
