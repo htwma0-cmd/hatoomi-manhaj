@@ -1,0 +1,30 @@
+diff --git a/index.html b/index.html
+index 2effc24..c56dd89 100644
+--- a/index.html
++++ b/index.html
+@@ -14441,6 +14441,12 @@ const h = /\u0640([\u064B-\u0653\u06D6-\u06ED]*)\u0654/g;
+ const g = s.replace(/و\u0670/g, 'ا').replace(/[ىي]\u0670/g, 'ا').replace(/\u0670/g, 'ا').replace(/ء/g, 'أ').replace(h, 'أ');
+ return [s0, s, f, f.replace(h, 'ئ'), g].map(q109NormImla).concat(q109NormImla(g).replace(/اا+/g, 'ا')).filter(function(x, i, l){ return l.indexOf(x) === i; }).join(' | ');
+ }
++/* كلمات يختلف رسمها في المصحف عن الإملاء العادي اختلافًا لا تغطيه القواعد: الكلمة ثم مواضعها */
++function q109PlainWords(){
++const o = {};
++'يحيي 2:73 22:6 30:50 36:78 42:9 57:17|ويبسط 2:245|تحيي 2:260|وأحيي 3:49|أفإن 3:144 21:34|واللاتي 4:15 4:34|واللذان 4:16|اللاتي 4:23 4:127 12:50 24:60 33:50|واسألوا 4:32 60:10|رأى 6:76 6:77 6:78 11:70 12:24 12:28 16:85 16:86 20:10 33:22|بسطة 7:69|وملئه 7:103 10:75 11:97 23:46 28:32 43:46|سأريكم 7:145 21:37|واسألهم 7:163|يبدأ 10:4 10:34 27:64 30:11 30:27|وملئهم 10:83|فاسأل 10:94 17:101 23:113 25:59|رؤياك 12:5|وجاءوا 12:16|لدى 12:25|آبائي 12:38|رؤياي 12:43 12:100|للرؤيا 12:43|فاسأله 12:50|واسأل 12:82 43:45|تفتأ 12:85|تيأسوا 12:87|ييأس 12:87 13:31|نبأ 14:9 38:21 38:67 64:5|شركائي 16:27 18:52 28:62 28:74 41:47|فاسألوا 16:43 21:7|يتفيأ 16:48|الأقصى 17:1|الرؤيا 17:60 37:105 48:27|ونأى 17:83 41:51|لشيء 18:23|ورأى 18:53|لاتخذت 18:77|ورائي 19:5|ورئيا 19:74|أتوكأ 20:18|هذان 20:63|يا 20:94|ابن 20:94|أم 20:94|تظمأ 20:119|فاسألوهم 21:63|الملأ 23:24 27:29 27:32 27:38|تترى 23:44|ويدرأ 24:8|وعتوا 25:21|يعبأ 25:77|تراءى 26:61|الأيكة 26:176 38:13|آتاني 27:36|أإله 27:60 27:61 27:62 27:63 27:64|أقصى 28:20 36:20|ويحيي 30:19|لمحيي 30:50 41:39|اللائي 33:4 58:2|وتؤوي 33:51|فاسألوهن 33:53|سعوا 34:5|نحيي 36:12|وجيء 39:69 89:23|اللذين 41:29|ينشأ 43:18|بأيد 51:47|واللائي 65:4|طغى 69:11|تؤويه 70:13|دعائي 71:6|وأن 72:16|ينبأ 75:13'.split('|').forEach(function(x){ const p = x.split(' '), w = q109NormImla(p[0]); p.slice(1).forEach(function(k){ o[k] = (o[k] || '') + ' | ' + w; }); });
++return o;
++}
+ function q109ApplyLook(){
+ try{
+ const d = document.documentElement;
+@@ -14564,10 +14570,10 @@ await c2.put(new Request(DATA.u.offlineQuran()), new Response(JSON.stringify(j),
+ }catch(e){}
+ }
+ if(!j || j.code !== 200 || !j.data || !j.data.surahs) throw new Error('no-text');
+-const arr = [];
++const arr = [], plain = q109PlainWords();
+ j.data.surahs.forEach(function(su){
+ (su.ayahs || []).forEach(function(ay){
+-arr.push({ g: ay.number, s: su.number, a: ay.numberInSurah, page: ay.page || 1, text: qNoBasmala(ay.text, su.number, ay.numberInSurah), nt: q109SearchForms(qNoBasmala(ay.text, su.number, ay.numberInSurah)) });
++arr.push({ g: ay.number, s: su.number, a: ay.numberInSurah, page: ay.page || 1, text: qNoBasmala(ay.text, su.number, ay.numberInSurah), nt: q109SearchForms(qNoBasmala(ay.text, su.number, ay.numberInSurah)) + (plain[su.number + ':' + ay.numberInSurah] || '') });
+ });
+ });
+ if(!arr.length) throw new Error('empty-text');
