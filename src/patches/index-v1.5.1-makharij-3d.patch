@@ -1,0 +1,29 @@
+diff --git a/index.html b/index.html
+index 1895437..2b69f66 100644
+--- a/index.html
++++ b/index.html
+@@ -5044,6 +5044,7 @@ return h;
+ function mkxTransportHtml(showNav){
+ const is3d = !!(MKX.view3d && MK3D.supported());
+ let h = '<div class="mkx-trans">' +
++(showNav !== false && MKX.cat === 'letters' ? '<div class="mkx-ctl-row main"><button class="mkx-btn prim" onclick="H.setMstage(\'mk3live\')">▶ المجسّم المتحرك مع صوت القارئ</button></div>' : '') +
+ '<div class="mkx-prog" aria-hidden="true"><span id="mkxProg"></span></div>' +
+ '<div class="mkx-ctl">' +
+ '<div class="mkx-ctl-row main">' +
+@@ -12109,7 +12110,7 @@ const labv = state.view === 'design' && typeof SECSTATE !== 'undefined' && SECST
+ document.body.classList.toggle('dlab', labv);
+ const trainv = state.view === 'german' && typeof DEUI !== 'undefined' && DEUI && (DEUI.view === 'trainer' || DEUI.view === 'b1b2');
+ document.body.classList.toggle('dtrain', trainv);
+-const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'secretary' || state.view === 'english' || state.view === 'deskprev' || (state.view === 'quran' && state.qtab === 'manhaj' && state.mstage === 'audit');
++const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'secretary' || state.view === 'english' || state.view === 'deskprev' || (state.view === 'quran' && state.qtab === 'manhaj' && (state.mstage === 'audit' || state.mstage === 'mk3live'));
+ document.body.classList.toggle('hscr-on', hscrv);
+ app.innerHTML = mvWrap(body, reader) + navHtml() + overlayHtml();
+ document.body.classList.toggle('reader', reader);
+@@ -15741,6 +15742,7 @@ return null;
+ var prevMhRender094 = renderManhajTab;
+ renderManhajTab = function(){
+ if(state.mstage === 'audit') return v934AuditHtml();
++if(state.mstage === 'mk3live') return v934ScreenHtml('hmk3', 'مجسّم المخارج المتحرك', 'الحركة على صوت القارئ', '/makharij-3d.html?l=' + encodeURIComponent((MK_LETTERS[MKX.letter] || MK_LETTERS[0]).ch), "H.setMstage('makharij')", 'رجوع إلى المخارج');
+ var h = prevMhRender094.apply(this, arguments);
+ h = h.replace('>التخطيط</button>', '>الخطة</button>');
+ h = h.replace('>المخارج</button>', '>المخارج 3D</button>');
