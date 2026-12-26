@@ -73,3 +73,15 @@ kbd{font:12px/1.4 var(--font);color:var(--muted);direction:ltr;unicode-bidi:isol
 .fnum{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:end}.fnum .f{display:contents}.fnum .f>span{grid-column:1/-1}
 #obar .rf{display:flex;align-items:center;gap:6px}#obar .sec .full{width:auto}
 .fxd{margin:auto 12px 12px auto;width:min(340px,calc(100vw - 24px))}.fxd::backdrop{background:none}
+
+/* معمل التخطيط */
+.gd{fill:none;stroke:var(--guide,#00a5c8);stroke-width:1}
+.rul{position:absolute;z-index:3;background:var(--panel);color:var(--muted);outline:0 solid var(--accent)}#rH{top:0;left:0;cursor:ns-resize;border-bottom:1px solid var(--line)}#rV{top:0;left:0;cursor:ew-resize;border-right:1px solid var(--line)}.rul[hidden]{display:none}
+.thr{fill:none;stroke:var(--accent);stroke-width:1.5}.thb{fill:var(--accent)}.ovr{fill:#fff;stroke:#c62828;stroke-width:1.5}.ovx{stroke:#c62828;stroke-width:2;fill:none}.hint2{stroke:var(--accent);fill:none}.kh.on{fill:var(--accent)}
+.pth{flex:none;border:1px solid var(--line-strong);border-radius:2px;margin:3px 0 3px 3px}.lay.mst{box-shadow:inset 3px 0 var(--gold,#d9b665)}
+.marks{align-items:center}.marks input[type=color]{width:var(--tap);height:var(--tap);padding:2px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel)}.marks select{flex:1 1 110px;width:auto}
+#dStory{width:min(820px,calc(100vw - 24px))}#dStory textarea{width:100%;margin:8px 0;min-height:min(46dvh,380px);line-height:1.9}#dStory .in{margin-top:6px}
+#dPlay{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#1b2024;overflow:hidden}#dPlay[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center}
+.pview{position:relative;width:min(100vw,calc((100dvh - 56px)*var(--ar)))}.pview img{width:100%;height:100%;display:block;background:#fff}.phot{position:absolute;inset:0}.phot button{position:absolute;border:0;background:none;cursor:pointer;padding:0}.phot button:hover{outline:2px solid rgba(217,182,101,.7)}
+.pbar{display:flex;gap:10px;align-items:center;min-height:56px;color:#fff}.pbar .ib{color:#fff}.pbar .btn{background:none;color:#fff;border-color:#6b757c}.pnum{font-variant-numeric:tabular-nums;min-width:60px;text-align:center}
+@media(prefers-reduced-motion:no-preference){.fade{animation:pf .28s}.slide{animation:ps .3s}.zoom{animation:pz .3s}}@keyframes pf{from{opacity:0}}@keyframes ps{from{transform:translateX(-100%)}}@keyframes pz{from{transform:scale(.85);opacity:0}}

@@ -184,10 +184,18 @@ summary::before{content:"+";width:20px;font-size:var(--fs-lg)}details[open]>summ
 .hd{display:flex;align-items:center;justify-content:space-between}.hd h2{margin:0}
 @media(min-width:900px){#panel .btn{white-space:normal}}
 </style>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="design-lab-pro.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></symbol>
+<symbol id="i-path" viewBox="0 0 24 24"><path d="M12 3l6 9-3 7H9l-3-7zM12 3v9M9 22h6"/><circle cx="12" cy="13" r="1.4"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></symbol>
+<symbol id="i-color" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M8 4H5v16h3M20 12h-9M14 8l-4 4 4 4"/></symbol>
+<symbol id="i-size" viewBox="0 0 24 24"><path d="M4 12v8h8v-8zM12 12l8-8M14 4h6v6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></symbol>
 <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></symbol>
 <symbol id="i-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="7"/></symbol>
 <symbol id="i-line" viewBox="0 0 24 24"><path d="M5 19L19 5"/></symbol>
@@ -296,10 +304,15 @@ summary::before{content:"+";width:20px;font-size:var(--fs-lg)}details[open]>summ
 </dialog>
 <dialog id="dAsk" aria-labelledby="askT"><h2 id="askT"></h2><p id="askB"></p><div class="row"><button class="btn bad" id="askY"></button><button class="btn" id="askN">إلغاء</button></div></dialog>
 
+<script src="design-lab-pro.js"></script>
+<script src="design-lab-layout-pro.js"></script>
 <script>
 (()=>{
 'use strict';
 /* === helpers === */
+/* design-lab-layout-pro.js replaces these; alone, the lab works without them */
+let hkReal=()=>project.pages, hkDrawn=b=>b.nodes, hkText=n=>n.text, hkSig=()=>0, hkShape=()=>null, hkPaint=(n, own, f)=>f, hkGrad=()=>'', hkEnds=()=>null, hkBlend=()=>null, hkPage=()=>'', hkRoot=()=>'';
+const proOf=v=>v&&v.pro&&typeof v.pro==='object'&&!Array.isArray(v.pro)?{pro:clone(v.pro)}:{};
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
 const $$=q=>[...document.querySelectorAll(q)];
@@ -368,7 +381,7 @@ const newStyles=()=>({
 });
 function newProject(key='a4'){
  const n=new Date().toISOString(), p=newPage(key);
- return{format:'hatlayout', version:1, id:uid('d'), name:'مستند بلا اسم', createdAt:n, updatedAt:n, unit:PRESETS[key].unit, facing:false, rtl:true, bleed:r3(3*MM), active:p.id, pages:[p], comps:[], styles:newStyles(), assets:[], history:[]};
+ return{format:'hatlayout', version:1, id:uid('d'), name:'مستند بلا اسم', createdAt:n, updatedAt:n, unit:PRESETS[key].unit, facing:false, rtl:true, bleed:r3(3*MM), active:p.id, pages:[p], comps:[], pro:{}, styles:newStyles(), assets:[], history:[]};
 }
 /* one node; fixed key order keeps files identical after save and open */
 function mk(kind, name, x, y, w, h, o={}){
@@ -413,24 +426,25 @@ function normProject(raw){
    Object.assign(o, {compId:n.compId, varId:typeof n.varId==='string'?n.varId:null});o.over={};
    for(const[k, v]of Object.entries(obj(n.over)).slice(0, 200)){const q={};if(v&&typeof v.text==='string')q.text=str(v.text, '', 20000);if(v&&HEX.test(v.fill))q.fill=v.fill;if(v&&typeof v.hidden==='boolean')q.hidden=v.hidden;if(v&&aIds.has(v.asset))q.asset=v.asset;if(k!=='__proto__'&&Object.keys(q).length)o.over[k.slice(0, 80)]=q;}
   }
-  return[o];
+  Object.assign(o, proOf(n));return[o];
  }
- const page=ids=>(p, i)=>{const g=obj(p.grid);return{id:ids(p.id, 'p'), name:str(p.name, 'صفحة '+(i+1), 60), preset:Object.hasOwn(PRESETS, p.preset)?p.preset:'', w:num(p.w, 390, 16, 12000), h:num(p.h, 844, 16, 12000), bg:col(p.bg, '#ffffff'), margin:four(p.margin, 0), safe:four(p.safe, 0), grid:{cols:Math.round(num(g.cols, 0, 0, 24)), gut:num(g.gut, 16, 0, 1000), rows:Math.round(num(g.rows, 0, 0, 24)), rgut:num(g.rgut, 16, 0, 1000), base:num(g.base, 8, 0, 500), off:num(g.off, 0, 0, 1000)}, nodes:arr(p.nodes).flatMap(n=>node(n, 0, ids))};};
+ const page=ids=>(p, i)=>{const g=obj(p.grid);return{id:ids(p.id, 'p'), name:str(p.name, 'صفحة '+(i+1), 60), preset:Object.hasOwn(PRESETS, p.preset)?p.preset:'', w:num(p.w, 390, 16, 12000), h:num(p.h, 844, 16, 12000), bg:col(p.bg, '#ffffff'), margin:four(p.margin, 0), safe:four(p.safe, 0), grid:{cols:Math.round(num(g.cols, 0, 0, 24)), gut:num(g.gut, 16, 0, 1000), rows:Math.round(num(g.rows, 0, 0, 24)), rgut:num(g.rgut, 16, 0, 1000), base:num(g.base, 8, 0, 500), off:num(g.off, 0, 0, 1000)}, ...proOf(p), nodes:arr(p.nodes).flatMap(n=>node(n, 0, ids))};};
  const comp=ids=>c=>({id:ids(c.id, 'k'), comp:true, name:str(c.name, 'مكوّن', 60), nodes:c.nodes.flatMap(n=>n&&n.kind==='frame'?node(n, 0, ids):[])});
  /* component ids come first, so instances keep pointing at them */
  const C=comps.map(comp(id)).filter(c=>c.nodes.length), P=arr(raw.pages).filter(p=>p&&typeof p==='object').slice(0, MAX_PAGES).map(page(id));
  if(!P.length)throw new Error('ليس ملف مستند hatlayout صالحاً');
- const now=new Date().toISOString(), out={format:'hatlayout', version:1, id:str(raw.id, uid('d'), 40), name:str(raw.name, 'مستند بلا اسم', 80), createdAt:str(raw.createdAt, now, 40), updatedAt:str(raw.updatedAt, now, 40), unit:one(raw.unit, ['px', 'mm'], 'px'), facing:!!raw.facing, rtl:raw.rtl!==false, bleed:num(raw.bleed, 0, 0, 200), active:raw.active, pages:P, comps:C, styles, assets, history:[]};
+ const now=new Date().toISOString(), out={format:'hatlayout', version:1, id:str(raw.id, uid('d'), 40), name:str(raw.name, 'مستند بلا اسم', 80), createdAt:str(raw.createdAt, now, 40), updatedAt:str(raw.updatedAt, now, 40), unit:one(raw.unit, ['px', 'mm'], 'px'), facing:!!raw.facing, rtl:raw.rtl!==false, bleed:num(raw.bleed, 0, 0, 200), active:raw.active, pages:P, comps:C, pro:{}, ...proOf(raw), styles, assets, history:[]};
  /* an instance whose component is gone, or a component inside itself, is removed */
  const okC=new Map(C.map(c=>[c.id, c])), reach=(cid, goal, seen=new Set())=>{if(cid===goal)return true;if(seen.has(cid))return false;seen.add(cid);let hit=false;each((okC.get(cid)||{nodes:[]}).nodes, n=>{if(n.kind==='inst'&&reach(n.compId, goal, seen))hit=true;});return hit;};
  const sweep=(L, home)=>L.filter(n=>{if(n.kids)n.kids=sweep(n.kids, home);const ok=n.kind!=='inst'||(okC.has(n.compId)&&!(home&&reach(n.compId, home)));if(!ok)dropped++;return ok;});
  for(const c of C)c.nodes=sweep(c.nodes, c.id);for(const p of P)p.nodes=sweep(p.nodes);
  if(![...P, ...C].some(b=>b.id===out.active))out.active=P[0].id;
  for(const h of arr(raw.history).slice(0, MAX_SNAPS)){try{const q=normProject({...raw, ...obj(h&&h.data), format:'hatlayout', version:1, history:[], assets:raw.assets}).project;out.history.push({id:uid('s'), name:str(h.name, 'لقطة', 40), at:str(h.at, now, 40), data:core(q)});}catch(e){ /* a broken snapshot is skipped */ }}
- return{project:out, dropped};
+  /* pictures that nothing uses any more leave the file */
+ const text=JSON.stringify([P, C, out.history]);out.assets=assets.filter(a=>text.includes(a.id));return{project:out, dropped};
 }
 /* the part of a document that undo and snapshots cover */
-const CORE=['unit', 'facing', 'rtl', 'bleed', 'active', 'pages', 'comps', 'styles'];
+const CORE=['unit', 'facing', 'rtl', 'bleed', 'active', 'pages', 'comps', 'pro', 'styles'];
 const core=p=>clone(Object.fromEntries(CORE.map(k=>[k, p[k]])));
 
 /* === state === */
@@ -442,7 +456,7 @@ let last=null;
 function state(){
  for(const a of project.assets)bank.set(a.id, a);
  const keep=(k, L)=>L.map((b, i)=>{const s=JSON.stringify(b), old=last&&last[k].find(q=>q===s);return old||s;});
- const{unit, facing, rtl, bleed, styles}=project, meta=JSON.stringify({unit, facing, rtl, bleed, styles});
+ const{unit, facing, rtl, bleed, pro, styles}=project, meta=JSON.stringify({unit, facing, rtl, bleed, pro, styles});
  return{active:board.id, meta:last&&last.meta===meta?last.meta:meta, pages:keep('pages', project.pages), comps:keep('comps', project.comps), assets:project.assets.map(a=>a.id).join()};
 }
 const same=(a, b)=>a.meta===b.meta&&a.assets===b.assets&&['pages', 'comps'].every(k=>a[k].length===b[k].length&&a[k].every((s, i)=>s===b[k][i]));
@@ -486,13 +500,13 @@ function unlink(n, k){
    First page stands alone. An Arabic book opens to the right: page 2 on the right, page 3 on the left. */
 const isRight=i=>project.rtl?i%2===1:i%2===0;
 function spreadAt(i){
- const P=project.pages;if(!project.facing||i===0)return[P[i]];
+ const P=hkReal();if(!project.facing||i===0||i>=P.length)return[project.pages[i]];
  const a=i%2?i:i-1, L=[P[a], P[a+1]].filter(Boolean);return project.rtl?L.reverse():L;
 }
 const place=L=>{let x=0;return L.map(b=>{const s={b, ox:x};x+=b.w||0;return s;});};
 /* boards on screen now, left to right, each with its horizontal offset */
 const shown=()=>board.comp?[{b:board, ox:0}]:place(spreadAt(project.pages.indexOf(board)));
-const spreads=()=>{const out=[];project.pages.forEach((p, i)=>{const L=spreadAt(i);if(!out.some(s=>s[0].b===L[0]))out.push(place(L));});return out;};
+const spreads=()=>{const out=[];hkReal().forEach((p, i)=>{const L=spreadAt(i);if(!out.some(s=>s[0].b===L[0]))out.push(place(L));});return out;};
 /* [top, right, bottom, left]; on facing pages "right" means the outer edge and "left" the inner one */
 function edges(p, v){return project.facing&&!p.comp&&!isRight(project.pages.indexOf(p))?[v[0], v[3], v[2], v[1]]:v;}
 
@@ -523,7 +537,7 @@ function wrap(text, t, width){
  }
  if(lineMemo.size>3000)lineMemo.clear();lineMemo.set(key, out);return out;
 }
-const linesOf=n=>wrap(n.text, typeOfText(n), n.sw==='hug'?null:n.w);
+const linesOf=n=>wrap(hkText(n), typeOfText(n), n.sw==='hug'?null:n.w);
 /* where each line sits: x = left edge, base = baseline, ws = extra space between words when justified */
 function setLines(n){
  const t=typeOfText(n), lh=t.size*t.lh;
@@ -540,7 +554,7 @@ function size(n, W=null, H=null, depth=0){
  if(n.kind==='inst'){const r=expand(n, depth);size(r, W??(n.sw==='fixed'?n.w:null), H??(n.sh==='fixed'?n.h:null), depth+1);n.w=r.w;n.h=r.h;return;}
  if(W!==null)n.w=r3(W);if(H!==null)n.h=r3(H);
  if(n.kind==='text'){
-  const t=typeOfText(n);if(W===null&&n.sw==='hug')n.w=r3(Math.max(t.size*.3, ...linesOf(n).map(l=>l.w)));if(H===null&&n.sh!=='fixed')n.h=r3((W!==null&&n.sw==='hug'?wrap(n.text, t, null):linesOf(n)).length*t.size*t.lh);
+  const t=typeOfText(n);if(W===null&&n.sw==='hug')n.w=r3(Math.max(t.size*.3, ...linesOf(n).map(l=>l.w)));if(H===null&&n.sh!=='fixed')n.h=r3((W!==null&&n.sw==='hug'?wrap(hkText(n), t, null):linesOf(n)).length*t.size*t.lh);
  }else if(n.kind==='frame'){if(n.dir==='none')for(const k of n.kids)size(k, null, null, depth+1);else flow(n, W, H, depth);}
  return n.w-w0;
 }
@@ -585,6 +599,11 @@ const compOf=n=>project.comps.find(c=>c.id===n.compId), variantOf=n=>{const c=co
 const exp=new Map(); /* instance id -> its drawn copy */
 /* overrides are kept by layer name, so they survive a change of variant */
 function keyed(root){const seen={}, out=[];each([root], n=>{const c=seen[n.name]=(seen[n.name]||0)+1;out.push([c>1?n.name+'#'+c:n.name, n]);});return out;}
+/* a new layer name inside a component moves the changes that instances made to that layer */
+function rename(n, name){
+ const root=board.comp&&board.nodes.find(v=>v===n||ancestors(n.id).includes(v.id)), was=root&&keyed(root).map(k=>k[0]);n.name=name;if(!root)return;
+ const now=keyed(root).map(k=>k[0]), to=new Map(was.map((k, i)=>[k, now[i]]));for(const b of allBoards())each(b.nodes, q=>{if(q.kind==='inst'&&q.compId===board.id&&variantOf(q)===root)q.over=Object.fromEntries(Object.entries(q.over).map(([k, v])=>[to.get(k)||k, v]));});
+}
 function expand(inst, depth){
  const v=depth<20?variantOf(inst):null, r=v?clone(v):mk('frame', '', 0, 0, inst.w, inst.h);
  for(const[k, n]of keyed(r)){
@@ -656,31 +675,31 @@ function lineEl(l, t, at, parent){
  e.textContent=l.s;return e;
 }
 function drawOwn(n, own, D){
- own.textContent='';const ref=k=>D.pre+k+'-'+n.id, f=fxOf(n), fill=colorOf(n, 'fill'), w=n.w, h=n.h, box={width:w, height:h, rx:r3(roundOf(n))||null};
+ own.textContent='';const ref=k=>D.pre+k+'-'+n.id, f=fxOf(n), w=n.w, h=n.h, box={width:w, height:h, rx:r3(roundOf(n))||null}, sh=hkShape(n), bx=(a, p)=>sh?svg('path', {d:sh, 'fill-rule':'evenodd', 'clip-rule':'evenodd', ...a}, p):svg('rect', {...box, ...a}, p), fill=hkPaint(n, own, colorOf(n, 'fill'), ref('g'));
  if(f&&(f.a&&(f.blur||f.x||f.y))){const p=f.blur*1.5+Math.hypot(f.x, f.y)+strokeW(n)+(n.kind==='text'?typeOfText(n).size:0)+2, F=svg('filter', {id:ref('s'), filterUnits:'userSpaceOnUse', x:r3(-p), y:r3(-p), width:r3(w+2*p), height:r3(h+2*p), 'color-interpolation-filters':'sRGB'}, own);const d=ap(inv([...matOf({...n, x:0, y:0}).slice(0, 4), 0, 0]), f.x, f.y);svg('feDropShadow', {dx:r3(d[0]), dy:r3(d[1]), stdDeviation:r3(f.blur/2), 'flood-color':f.color, 'flood-opacity':f.a}, F);}
  if(f&&f.layer){const p=f.layer*3+2, F=svg('filter', {id:ref('b'), filterUnits:'userSpaceOnUse', x:r3(-p), y:r3(-p), width:r3(w+2*p), height:r3(h+2*p), 'color-interpolation-filters':'sRGB'}, own);svg('feGaussianBlur', {stdDeviation:r3(f.layer/2)}, F);}
- if((n.kind==='frame'&&n.clip)||n.kind==='image')svg('rect', box, svg('clipPath', {id:ref('c')}, own));
+ if((n.kind==='frame'&&n.clip)||n.kind==='image')bx({}, svg('clipPath', {id:ref('c')}, own));
  const g=svg('g', {filter:f&&own.querySelector(`[id="${ref('s')}"]`)?`url(#${ref('s')})`:null}, own);
- if(n.kind==='rect'||n.kind==='frame'){const st=strokeOf(n), bare=fill==='none'&&st.stroke==='none';if(!bare)svg('rect', {...box, fill, ...st}, g);if(D.live&&fill==='none')svg('rect', {...box, fill:'transparent', class:bare&&n.kind==='frame'?'bare':null}, g);}
+ if(n.kind==='rect'||n.kind==='frame'){const st=strokeOf(n), bare=fill==='none'&&st.stroke==='none';if(!bare)bx({fill, ...st}, g);if(D.live&&fill==='none')bx({fill:'transparent', class:bare&&n.kind==='frame'?'bare':null}, g);}
  else if(n.kind==='ellipse'){svg('ellipse', {cx:r3(w/2), cy:r3(h/2), rx:r3(w/2), ry:r3(h/2), fill:fill==='none'&&D.live?'transparent':fill, ...strokeOf(n)}, g);}
- else if(n.kind==='line'){const q={x1:0, y1:n.flip?h:0, x2:w, y2:n.flip?0:h};svg('line', {...q, ...strokeOf(n)}, g);if(D.live)svg('line', {...q, stroke:'transparent', 'stroke-width':26, 'vector-effect':'non-scaling-stroke'}, g);}
- else if(n.kind==='image'){const a=asset(n.assetId);if(a){const b=fitBox(n, a);svg('image', {...Object.fromEntries(Object.entries(b).map(([k, v])=>[{x:'x', y:'y', w:'width', h:'height'}[k], r3(v)])), preserveAspectRatio:'none', href:D.live?blobUrl(a):a.dataUrl}, svg('g', {'clip-path':`url(#${ref('c')})`}, g));}if(strokeOf(n).stroke!=='none'||D.live)svg('rect', {...box, fill:'transparent', ...strokeOf(n)}, g);}
+ else if(n.kind==='line'){const q={x1:0, y1:n.flip?h:0, x2:w, y2:n.flip?0:h};svg('line', {...q, ...strokeOf(n)}, g);const e=hkEnds(n);if(e)svg('path', {d:e, fill:strokeOf(n).stroke}, g);if(D.live)svg('line', {...q, stroke:'transparent', 'stroke-width':26, 'vector-effect':'non-scaling-stroke'}, g);}
+ else if(n.kind==='image'){const a=asset(n.assetId);if(a){const b=fitBox(n, a);svg('image', {...Object.fromEntries(Object.entries(b).map(([k, v])=>[{x:'x', y:'y', w:'width', h:'height'}[k], r3(v)])), preserveAspectRatio:'none', href:D.live?blobUrl(a):a.dataUrl}, svg('g', {'clip-path':`url(#${ref('c')})`}, g));}if(strokeOf(n).stroke!=='none'||D.live)bx({fill:'transparent', ...strokeOf(n)}, g);}
  else if(n.kind==='text'){
   const t=typeOfText(n), at={fill, ...strokeOf(n)};
-  for(const l of setLines(n))if(l.s.trim()){const p=D.outl&&D.outl.get(lineKey(l, t));if(p)svg('path', {d:subsToD(p), transform:`translate(${r3(l.x)} ${r3(l.base)})`, 'fill-rule':'evenodd', ...at}, g);else lineEl(l, t, at, g);}
+  for(const l of setLines(n)){const u=l.t||t, q=l.f?{...at, fill:l.f}:at;if(l.q){svg('rect', {x:l.q[0], y:l.q[1], width:l.q[2], height:l.q[3], fill:q.fill}, g);continue;}if(!l.s.trim())continue;const p=D.outl&&D.outl.get(lineKey(l, u));if(p)svg('path', {d:subsToD(p), transform:`translate(${r3(l.x)} ${r3(l.base)})`, 'fill-rule':'evenodd', ...q}, g);else lineEl(l, u, q, g);}
   if(D.live)svg('rect', {width:w, height:h, fill:'transparent'}, g);
  }
 }
 function drawNode(n, D){
  let c=D.cache.get(n.id);if(!c){const g=svg('g', {'data-id':D.live?n.id:null});D.cache.set(n.id, c={g, own:svg('g', {}, g), box:null, sig:''});}D.seen.add(n.id);
  const f=fxOf(n), {x, y, kids, over, name, locked, hidden, opacity, ...own}=n;void[x, y, over, name];
- const sig=n.kind==='inst'?'-':JSON.stringify([own, f, colorOf(n, 'fill'), strokeOf(n), n.textId?typeOfText(n):0, n.kind==='image'&&D.live&&!!asset(n.assetId)]);
+ const sig=n.kind==='inst'?'-':JSON.stringify([own, f, colorOf(n, 'fill'), strokeOf(n), n.textId?typeOfText(n):0, n.kind==='image'&&D.live&&!!asset(n.assetId), hkSig(n)]);
  if(c.sig!==sig){c.sig=sig;if(n.kind!=='inst')drawOwn(n, c.own, D);}
- const M=matOf(n);setA(c.g, {transform:n.rot?`matrix(${M.map(v=>+v.toFixed(5)).join(' ')})`:`translate(${n.x} ${n.y})`, opacity:opacity===1?null:opacity, display:hidden?'none':null, filter:f&&f.layer?`url(#${D.pre}b-${n.id})`:null, 'pointer-events':D.live&&locked?'none':null});
+ const M=matOf(n);setA(c.g, {transform:n.rot?`matrix(${M.map(v=>+v.toFixed(5)).join(' ')})`:`translate(${n.x} ${n.y})`, opacity:opacity===1?null:opacity, display:hidden?'none':null, filter:f&&f.layer?`url(#${D.pre}b-${n.id})`:null, 'pointer-events':D.live&&locked?'none':null, style:hkBlend(n)});
  const K=kids||(n.kind==='inst'?kidsOf(n):null);if(!K)return c.g;
  if(!c.box)c.box=svg('g', {}, c.g);setA(c.box, {'clip-path':n.kind==='frame'&&n.clip?`url(#${D.pre}c-${n.id})`:null});syncKids(c.box, K, D);
  /* the border of a frame stays above what is inside it */
- const st=n.kind==='frame'&&K.length?strokeOf(n):null;if(st&&st.stroke!=='none'){if(!c.top)c.top=svg('rect', {fill:'none', 'pointer-events':'none'}, c.g);setA(c.top, {width:n.w, height:n.h, rx:r3(roundOf(n))||null, ...st});}else if(c.top){c.top.remove();c.top=null;}return c.g;
+ const st=n.kind==='frame'&&K.length?strokeOf(n):null;if(st&&st.stroke!=='none'){if(c.top)c.top.remove();const sh=hkShape(n);c.top=svg(sh?'path':'rect', {fill:'none', 'pointer-events':'none', d:sh, width:n.w, height:n.h, rx:r3(roundOf(n))||null, ...st}, c.g);}else if(c.top){c.top.remove();c.top=null;}return c.g;
 }
 /* the place is looked up after drawing, because drawing a frame can pull the next element into it */
 function syncKids(box, L, D){let last=null;const next=()=>last?last.nextElementSibling:box.firstElementChild;for(const n of L){if(!D.live&&n.hidden)continue;const g=drawNode(n, D), cur=next();if(g!==cur)box.insertBefore(g, cur);last=g;}while(next())next().remove();}
@@ -688,7 +707,7 @@ const screenD=newD({live:true});
 function renderNodes(){
  const S=shown(), bgs=$('bgs'), box=$('boards');screenD.seen.clear();
  while(box.childElementCount>S.length){box.lastChild.remove();bgs.lastChild.remove();}while(box.childElementCount<S.length){svg('g', {}, box);svg('rect', {class:'paper'}, bgs);}
- S.forEach(({b, ox}, i)=>{setA(bgs.children[i], {x:ox, width:b.w, height:b.h, fill:b.bg==='none'?'#ffffff':b.bg, 'data-b':b.id});setA(box.children[i], {transform:ox?`translate(${ox} 0)`:null});syncKids(box.children[i], b.nodes, screenD);});
+ S.forEach(({b, ox}, i)=>{setA(bgs.children[i], {x:ox, width:b.w, height:b.h, fill:b.bg==='none'?'#ffffff':b.bg, 'data-b':b.id});setA(box.children[i], {transform:ox?`translate(${ox} 0)`:null});syncKids(box.children[i], hkDrawn(b), screenD);});
  for(const[id, c]of screenD.cache)if(!screenD.seen.has(id)){c.g.remove();screenD.cache.delete(id);}
 }
 
@@ -699,10 +718,10 @@ const sheetOfSpread=L=>({S:L, x:0, w:L.reduce((v, s)=>v+s.b.w, 0), h:Math.max(..
 /* background reaches into the bleed; the neighbour's own paper covers its side of the spine */
 function papers(sheet, bleed){const S=sheet.S.filter(s=>s.b.bg!=='none');return[...(bleed?S.map(({b, ox})=>({x:ox-bleed, y:-bleed, w:b.w+2*bleed, h:b.h+2*bleed, c:b.bg})):[]), ...S.map(({b, ox})=>({x:ox, y:0, w:b.w, h:b.h, c:b.bg}))];}
 async function sheetSVG(sheet, {scale=1, clear=false, outlines=false, bleed=0}={}){
- const W=sheet.w+2*bleed, H=sheet.h+2*bleed, D=newD({outl:outlines?await outlineAll(sheet.S.flatMap(s=>s.b.nodes)):null});
+ const W=sheet.w+2*bleed, H=sheet.h+2*bleed, D=newD({outl:outlines?await outlineAll(sheet.S.flatMap(s=>hkDrawn(s.b))):null});
  const s=svg('svg', {xmlns:NS, width:r3(W*scale), height:r3(H*scale), viewBox:[sheet.x-bleed, -bleed, W, H].map(r3).join(' ')});svg('title', {}, s).textContent=project.name+' - '+sheet.name;
- const css=outlines?'':fontCss(fontsIn(sheet.S.flatMap(q=>q.b.nodes)));if(css)svg('style', {}, s).textContent=css;if(!clear)for(const p of papers(sheet, bleed))svg('rect', {x:r3(p.x), y:r3(p.y), width:r3(p.w), height:r3(p.h), fill:p.c}, s);
- for(const{b, ox}of sheet.S)syncKids(svg('g', {transform:ox?`translate(${ox} 0)`:null}, s), b.nodes, D);
+ const css=outlines?'':fontCss(fontsIn(sheet.S.flatMap(q=>hkDrawn(q.b))));if(css)svg('style', {}, s).textContent=css;if(!clear)for(const p of papers(sheet, bleed))svg('rect', {x:r3(p.x), y:r3(p.y), width:r3(p.w), height:r3(p.h), fill:p.c}, s);
+ for(const{b, ox}of sheet.S)syncKids(svg('g', {transform:ox?`translate(${ox} 0)`:null}, s), hkDrawn(b), D);
  return new XMLSerializer().serializeToString(s);
 }
 /* one node alone, cut to its own box plus the room its shadow needs */
@@ -878,7 +897,7 @@ function wrapSel(auto){
  const rest=list.filter(n=>!L.includes(n));rest.splice(i, 0, f);list.splice(0, list.length, ...rest);sel=[f.id];commit();
 }
 function setAuto(f, on, dir){
- if(on&&f.dir==='none'&&f.kids.length){const o=orderOf(f.kids.filter(k=>!k.hidden).length?f.kids:[], f.rev), B=boxPts(f.kids.flatMap(n=>[[n.x, n.y], [n.x+n.w, n.y+n.h]])), q=v=>clamp(scale4(v), 0, 400);f.kids=o.S;f.gap=o.gap;f.pad=[q(B.y), q(f.w-B.x-B.w), q(f.h-B.y-B.h), q(B.x)];f.dir=dir||o.dir;}
+ if(on&&f.dir==='none'&&f.kids.length){const o=orderOf(f.kids, f.rev), B=boxPts(f.kids.flatMap(n=>[[n.x, n.y], [n.x+n.w, n.y+n.h]])), q=v=>clamp(scale4(v), 0, 400);f.kids=o.S;f.gap=o.gap;f.pad=[q(B.y), q(f.w-B.x-B.w), q(f.h-B.y-B.h), q(B.x)];f.dir=dir||o.dir;}
  else f.dir=on?dir||'col':'none';if(!on){for(const k of f.kids)for(const s of['sw', 'sh'])if(k[s]==='fill')k[s]='fixed';for(const s of['sw', 'sh'])if(f[s]==='hug')f[s]='fixed';}commit();
 }
 function unwrap(){
@@ -1131,7 +1150,7 @@ const first=()=>T_SEL.first(), kindIs=(...k)=>{const n=first();return!!n&&k.incl
  const S=section('pPage', 'الصفحة', ()=>!board.comp), side=i=>()=>[['أعلى'], ['يمين', 'خارجي'], ['أسفل'], ['يسار', 'داخلي']][i][project.facing&&i%2?1:0];
  sel1(S, T_PAGE, 'المقاس', ()=>[...Object.entries(PRESETS).map(([k, p])=>[k, p.name]), ['', 'مقاس مخصص']], p=>p.preset, (p, v)=>{if(v)setPreset(p, v);else p.preset='';}, {full:true});
  num(S, T_PAGE, 'العرض', p=>p.w, (p, v)=>{p.w=v;p.preset='';}, {min:16, max:12000, after:fit});num(S, T_PAGE, 'الارتفاع', p=>p.h, (p, v)=>{p.h=v;p.preset='';}, {min:16, max:12000, after:fit});
- buttons(S, [btn('اقلب الاتجاه', ()=>{[board.w, board.h]=[board.h, board.w];commit();fit();}), btn('طبّق الإعداد على كل الصفحات', ()=>{for(const p of project.pages)if(p!==board)for(const k of['preset', 'w', 'h', 'margin', 'safe', 'grid'])p[k]=clone(board[k]);commit();toast('طُبّق المقاس والهوامش والشبكة على كل الصفحات.');})]);
+ buttons(S, [btn('اقلب الاتجاه', ()=>{[board.w, board.h]=[board.h, board.w];board.preset='';commit();fit();}), btn('طبّق الإعداد على كل الصفحات', ()=>{for(const p of project.pages)if(p!==board)for(const k of['preset', 'w', 'h', 'margin', 'safe', 'grid'])p[k]=clone(board[k]);commit();toast('طُبّق المقاس والهوامش والشبكة على كل الصفحات.');})]);
  color(S, T_PAGE, 'خلفية الصفحة', p=>[p.bg], (p, v)=>{p.bg=v;}, {none:true});
  const M=section('pPage', 'الهوامش', ()=>!board.comp);for(let i=0;i<4;i++)num(M, T_PAGE, side(i), p=>p.margin[i], (p, v)=>{p.margin[i]=v;});
  const A=section('pPage', 'المنطقة الآمنة', ()=>!board.comp);for(let i=0;i<4;i++)num(A, T_PAGE, ()=>'آمن '+side(i)(), p=>p.safe[i], (p, v)=>{p.safe[i]=v;});
@@ -1146,7 +1165,7 @@ const first=()=>T_SEL.first(), kindIs=(...k)=>{const n=first();return!!n&&k.incl
 }
 /* --- selection --- */
 {
- const N=section('pFields', '', ()=>sel.length===1), nm=named(el('input', {className:'in', maxLength:60, autocomplete:'off'}), 'الاسم');nm.onchange=()=>{const n=first();if(n){n.name=nm.value.trim()||n.name;commit();}};field(N, 'الاسم', nm, ()=>{const n=first();if(n)put(nm, n.name);}, {full:true});
+ const N=section('pFields', '', ()=>sel.length===1), nm=named(el('input', {className:'in', maxLength:60, autocomplete:'off'}), 'الاسم');nm.onchange=()=>{const n=first();if(n){rename(n, nm.value.trim()||n.name);commit();}};field(N, 'الاسم', nm, ()=>{const n=first();if(n)put(nm, n.name);}, {full:true});
  const C=section('pFields', 'المكوّن', ()=>kindIs('inst'));sel1(C, T_SEL, 'النسخة', n=>{const c=compOf(n);return c?c.nodes.map(v=>[v.id, v.name]):[];}, n=>(variantOf(n)||{}).id, (n, v)=>{n.varId=v;}, {full:true, can:n=>n.kind==='inst'});
  buttons(C, [btn('عدّل الأصل', ()=>{const n=first();if(n)showBoard(n.compId);}), btn('افصل عن المكوّن', detach), btn('أزل التعديلات', ()=>{for(const n of editable())if(n.kind==='inst')n.over={};commit();})]);C.g.append(el('div', {id:'overBox', className:'full'}));
  const X=section('pFields', 'النص', ()=>kindIs('text')), is=k=>n=>n.kind===k, tset=k=>(n, v)=>{if(n.kind!=='text')return;if(n.textId)unlink(n, 'textId');n[k]=v;}, tget=k=>n=>typeOfText(n)[k], O={can:is('text')};
@@ -1271,13 +1290,13 @@ function flat(b){const out=[];const go=(L, P, a, top, clips)=>{for(const n of L)
 function hits(q, x, y){const{n, I}=q, p=ap(I, x, y);if(p[0]<0||p[1]<0||p[0]>n.w||p[1]>n.h||q.clips.some(c=>!hits({...c, clips:[]}, x, y)))return false;return n.kind!=='ellipse'||((p[0]/n.w-.5)**2+(p[1]/n.h-.5)**2)<=.25;}
 function audit(){
  const out=[], print=project.unit==='mm', mm=v=>Math.round(v/MM*10)/10;
- project.pages.forEach((b, pi)=>{
+ hkReal().forEach((b, pi)=>{
   const F=flat(b), add=(q, lv, t, s)=>out.push({page:b.id, id:q.top||q.id, lv, b:t, s:(project.pages.length>1?b.name+' · ':'')+s}), inner=project.facing&&pi?(isRight(pi)?'l':'r'):'';
   F.forEach((q, i)=>{
    const{n, M}=q, box=boxPts(cornersOf(M, n)), name='«'+(n.kind==='text'?n.text.trim().split('\n')[0]:n.name).slice(0, 28)+'»';
    if(n.kind==='text'&&n.text.trim()){
     const t=typeOfText(n), min=print?7/.75:12, ink=colorOf(n, 'fill');if(t.size<min-.01)add(q, 'warn', print?'نص صغير: '+show2(t.size*.75)+' نقطة':'نص صغير: '+show2(t.size)+'px', name+(print?' أقل من 7 نقاط، وقد لا يُقرأ مطبوعاً.':' أقل من 12px. كبّره ليُقرأ على الهاتف.'));
-    if(n.sh==='fixed'&&linesOf(n).length*t.size*t.lh>n.h+1)add(q, 'bad', 'نص أطول من إطاره', name+' يخرج عن صندوقه. كبّر الارتفاع أو اجعله حسب المحتوى.');
+    if(n.sh==='fixed'&&!hkSig(n)&&linesOf(n).length*t.size*t.lh>n.h+1)add(q, 'bad', 'نص أطول من إطاره', name+' يخرج عن صندوقه. كبّر الارتفاع أو اجعله حسب المحتوى.');
     if(ink!=='none'&&q.a>0){
      let worst=99, photo=false;for(const u of[.1, .5, .9])for(const v of[.25, .5, .75]){const[x, y]=ap(M, u*n.w, v*n.h);if(q.clips.some(c=>!hits({...c, clips:[]}, x, y)))continue;let bg=b.bg==='none'?[255, 255, 255]:rgb(b.bg), unk=false;for(const o of F.slice(0, i)){if(['text', 'line', 'inst'].includes(o.n.kind)||!hits(o, x, y))continue;if(o.n.kind==='image'){if(o.a)unk=true;continue;}const c=colorOf(o.n, 'fill');if(c!=='none'){bg=blend(rgb(c), bg, o.a);if(o.a===1)unk=false;}}if(unk)photo=true;else worst=Math.min(worst, contrast(blend(rgb(ink), bg, q.a), bg));}
      if(worst<4.5)add(q, 'bad', 'تباين ضعيف: '+(Math.floor(worst*100)/100).toFixed(2)+':1', name+' يحتاج 4.5:1 على الأقل.');if(photo)add(q, 'warn', 'نص فوق صورة', name+' راجع وضوحه بعينك، فالتباين فوق الصور لا يُحسب آلياً.');
@@ -1454,7 +1473,7 @@ async function traceLine(l, t){
 }
 const walk=(L, fn)=>{for(const n of L)if(!n.hidden){fn(n);walk(kidsOf(n), fn);}};
 async function outlineAll(nodes, tick){
- const jobs=new Map(), out=new Map();walk(nodes, n=>{if(n.kind==='text'){const t=typeOfText(n);for(const l of setLines(n))if(l.s.trim())jobs.set(lineKey(l, t), [l, t]);}});
+ const jobs=new Map(), out=new Map();walk(nodes, n=>{if(n.kind==='text'){const t=typeOfText(n);for(const l of setLines(n))if(!l.q&&l.s.trim())jobs.set(lineKey(l, l.t||t), [l, l.t||t]);}});
  let i=0;for(const[k, [l, t]]of jobs){out.set(k, await traceLine(l, t));if(tick&&++i%12===0)tick(i, jobs.size);}return out;
 }
 
@@ -1489,9 +1508,9 @@ function pdfSubs(subs){
 function jpegParts(b){let i=2;while(i<b.length-9){if(b[i]!==255){i++;continue;}const m=b[i+1];if(m>=0xC0&&m<=0xCF&&![0xC4, 0xC8, 0xCC].includes(m))return b[i+9];i+=m===255?1:2+(b[i+2]<<8|b[i+3]);}return 0;}
 /* opts: {bleed, marks} in px; sheets as made by sheetOf */
 async function makePDF(sheets, {bleed=0, marks=false}={}, tick=()=>{}){
- const pdf=new PDF(), root=pdf.id(), tree=pdf.id(), res=pdf.id(), info=pdf.id(), pages=[], X=new Map(), GS=new Map(), pics=new Map(), K=.75;let names=0;
- const outl=await outlineAll(sheets.flatMap(s=>s.S.flatMap(q=>q.b.nodes)), (i, n)=>tick('نحوّل النص إلى مسارات: '+Math.round(i/n*100)+'%'));
- const alpha=a=>{const k=pn(a);if(!GS.has(k))GS.set(k, 'G'+GS.size);return'/'+GS.get(k)+' gs\n';}, addX=id=>{const k='X'+names++;X.set(k, id);return k;};
+ const pdf=new PDF(), root=pdf.id(), tree=pdf.id(), res=pdf.id(), info=pdf.id(), pages=[], X=new Map(), GS=new Map(), SH=new Map(), pid=sheets.map(()=>pdf.id()), bxOf=n=>hkShape(n, 1)||pdfBox(0, 0, n.w, n.h, roundOf(n)), pics=new Map(), K=.75;let names=0;
+ const outl=await outlineAll(sheets.flatMap(s=>s.S.flatMap(q=>hkDrawn(q.b))), (i, n)=>tick('نحوّل النص إلى مسارات: '+Math.round(i/n*100)+'%'));
+ const alpha=(a, bm)=>{const k=pn(a)+(bm?'/BM/'+bm:'');if(!GS.has(k))GS.set(k, 'G'+GS.size);return'/'+GS.get(k)+' gs\n';}, addX=id=>{const k='X'+names++;X.set(k, id);return k;};
  /* canvas to picture + transparency mask */
  async function picture(c, opaque){
   const{width:w, height:h}=c, d=c.getContext('2d').getImageData(0, 0, w, h).data, n=w*h, C=new Uint8Array(n*3), A=new Uint8Array(n);let seen=false;
@@ -1516,22 +1535,22 @@ async function makePDF(sheets, {bleed=0, marks=false}={}, tick=()=>{}){
   return effect(n, p, v=>{const g=svg('g', {}, v), c={...n, kids:[], fx:f, fxId:null};drawOwn(c, g, newD({outl}));const F=g.querySelector('feDropShadow');if(!F)return;const q=F.parentNode, a=k=>F.getAttribute(k);q.textContent='';svg('feGaussianBlur', {in:'SourceAlpha', stdDeviation:a('stdDeviation')}, q);svg('feOffset', {dx:a('dx'), dy:a('dy'), result:'o'}, q);svg('feFlood', {'flood-color':f.color, 'flood-opacity':f.a}, q);svg('feComposite', {in2:'o', operator:'in'}, q);});
  }
  async function own(n){
-  const f=fxOf(n), fill=colorOf(n, 'fill'), st=strokeOf(n), F=fill!=='none', S=st.stroke!=='none', sw=strokeW(n), dash=u=>st['stroke-dasharray']?`[${st['stroke-dasharray'].split(' ').map(v=>pn(v*u)).join(' ')}] 0 d `:'', op=F&&S?'B':F?'f':S?'S':'n';let o='';
+  const f=fxOf(n), fill=colorOf(n, 'fill'), st=strokeOf(n), F=fill!=='none', S=st.stroke!=='none', sw=strokeW(n), dash=u=>st['stroke-dasharray']?`[${st['stroke-dasharray'].split(' ').map(v=>pn(v*u)).join(' ')}] 0 d `:'', op=F&&S?'B':F?'f':S?'S':'n', gr=F?hkGrad(n, pdf, SH):'', st8=hkShape(n)&&F?'*':'', paint=P=>gr?`q ${P}W${st8} n ${gr}Q\n`+(S?P+'S\n':''):P+op+st8+'\n';let o='';
   if(n.kind==='inst')return'';if(f&&f.a&&(f.blur||f.x||f.y)&&(F||S||n.kind==='image'))o+=await shadowOf(n, f);
   if(F)o+=pc(fill)+' rg\n';if(S)o+=pc(st.stroke)+` RG ${pn(sw)} w ${st['stroke-linecap']?'1 J ':''}${dash(1)}\n`;
-  if(n.kind==='rect'||n.kind==='frame'){if(F||S)o+=pdfBox(0, 0, n.w, n.h, roundOf(n))+op+'\n';}
-  else if(n.kind==='ellipse'){const a=n.w/2, b=n.h/2, x=a*KAP, y=b*KAP, p=(...v)=>v.map(pn).join(' ');o+=`${p(a, 0)} m ${p(a+x, 0, n.w, b-y, n.w, b)} c ${p(n.w, b+y, a+x, n.h, a, n.h)} c ${p(a-x, n.h, 0, b+y, 0, b)} c ${p(0, b-y, a-x, 0, a, 0)} c h ${op}\n`;}
-  else if(n.kind==='line'){if(S)o+=`0 ${pn(n.flip?n.h:0)} m ${pn(n.w)} ${pn(n.flip?0:n.h)} l S\n`;}
-  else if(n.kind==='image'){const a=asset(n.assetId);if(a)o+='q '+pdfBox(0, 0, n.w, n.h, roundOf(n))+'W n\n'+show(await assetX(a), fitBox(n, a))+'Q\n';if(S)o+=pdfBox(0, 0, n.w, n.h, roundOf(n))+'S\n';}
-  else if(n.kind==='text'&&(F||S)){const t=typeOfText(n);for(const l of setLines(n)){const p=outl.get(lineKey(l, t));if(p&&p.length)o+=`q .01 0 0 .01 ${pn(l.x)} ${pn(l.base)} cm ${S?pn(sw*100)+' w '+dash(100):''}\n${pdfSubs(p)}${F&&S?'B*':F?'f*':'S'} Q\n`;}}
+  if(n.kind==='rect'||n.kind==='frame'){if(F||S)o+=paint(bxOf(n));}
+  else if(n.kind==='ellipse'){const a=n.w/2, b=n.h/2, x=a*KAP, y=b*KAP, p=(...v)=>v.map(pn).join(' ');o+=paint(`${p(a, 0)} m ${p(a+x, 0, n.w, b-y, n.w, b)} c ${p(n.w, b+y, a+x, n.h, a, n.h)} c ${p(a-x, n.h, 0, b+y, 0, b)} c ${p(0, b-y, a-x, 0, a, 0)} c h\n`);}
+  else if(n.kind==='line'){if(S)o+=`0 ${pn(n.flip?n.h:0)} m ${pn(n.w)} ${pn(n.flip?0:n.h)} l S\n`+(hkEnds(n)?pc(st.stroke)+' rg\n'+hkEnds(n, 1)+'f\n':'');}
+  else if(n.kind==='image'){const a=asset(n.assetId);if(a)o+='q '+bxOf(n)+'W n\n'+show(await assetX(a), fitBox(n, a))+'Q\n';if(S)o+=bxOf(n)+'S\n';}
+  else if(n.kind==='text'&&(F||S)){const t=typeOfText(n);for(const l of setLines(n)){const c=l.f&&F?pc(l.f)+' rg ':'';if(l.q){o+=`q ${c}${pdfBox(...l.q, 0)}f Q\n`;continue;}const p=outl.get(lineKey(l, l.t||t)), P=p&&p.length?pdfSubs(p):'';if(P)o+=`q ${c}.01 0 0 .01 ${pn(l.x)} ${pn(l.base)} cm ${S?pn(sw*100)+' w '+dash(100):''}\n`+(gr&&!l.f?`${P}W* n 100 0 0 100 ${pn(-l.x*100)} ${pn(-l.base*100)} cm ${gr}Q\n`:`${P}${F&&S?'B*':F?'f*':'S'} Q\n`);}}
   return o;
  }
  async function node(n){
   if(n.hidden||n.opacity===0)return'';const f=fxOf(n);let o;
   if(f&&f.layer)o=await effect(n, f.layer*3+2+(f.a?f.blur*1.5+Math.hypot(f.x, f.y):0), v=>{const c={...n, x:0, y:0, rot:0, opacity:1};if(n.kind==='inst')exp.set(c.id, exp.get(n.id));v.append(drawNode(c, newD({outl})));});
-  else{o=await own(n);const kids=kidsOf(n);if(kids.length){let k='';for(const q of kids)k+=await node(q);if(k)o+=n.kind==='frame'&&n.clip?'q '+pdfBox(0, 0, n.w, n.h, roundOf(n))+'W n\n'+k+'Q\n':k;const st=strokeOf(n);if(n.kind==='frame'&&st.stroke!=='none'){const d=st['stroke-dasharray'];o+=`q ${pc(st.stroke)} RG ${pn(strokeW(n))} w ${st['stroke-linecap']?'1 J ':''}${d?`[${d}] 0 d `:''}\n${pdfBox(0, 0, n.w, n.h, roundOf(n))}S Q\n`;}}}
+  else{o=await own(n);const kids=kidsOf(n);if(kids.length){let k='';for(const q of kids)k+=await node(q);if(k)o+=n.kind==='frame'&&n.clip?'q '+bxOf(n)+'W n\n'+k+'Q\n':k;const st=strokeOf(n);if(n.kind==='frame'&&st.stroke!=='none'){const d=st['stroke-dasharray'];o+=`q ${pc(st.stroke)} RG ${pn(strokeW(n))} w ${st['stroke-linecap']?'1 J ':''}${d?`[${d}] 0 d `:''}\n${bxOf(n)}S Q\n`;}}}
   if(!o)return'';
-  if(n.opacity<1){const p=2e4, k=addX(await pdf.stream(pdf.id(), `/Type/XObject/Subtype/Form/BBox[${-p} ${-p} ${p} ${p}]/Group<</S/Transparency/CS/DeviceRGB>>/Resources ${res} 0 R`, o));o=alpha(n.opacity)+`/${k} Do\n`;}
+  const bm=hkBlend(n, 1);if(n.opacity<1||bm){const p=2e4, k=addX(await pdf.stream(pdf.id(), `/Type/XObject/Subtype/Form/BBox[${-p} ${-p} ${p} ${p}]/Group<</S/Transparency/CS/DeviceRGB>>/Resources ${res} 0 R`, o));o=alpha(n.opacity, bm)+`/${k} Do\n`;}
   return`q ${matOf(n).map(v=>+v.toFixed(5)).join(' ')} cm\n${o}Q\n`;
  }
  /* crop marks start 3 mm outside the cut (or outside the bleed) and are 5 mm long */
@@ -1539,27 +1558,27 @@ async function makePDF(sheets, {bleed=0, marks=false}={}, tick=()=>{}){
  for(const[i, sh]of sheets.entries()){
   tick('نكتب الصفحة '+(i+1)+' من '+sheets.length);const W=sh.w+2*room, H=sh.h+2*room;let c=`q ${K} 0 0 ${-K} ${pn((room-sh.x)*K)} ${pn((sh.h+room)*K)} cm\n`;
   c+='q '+pdfBox(sh.x-bleed, -bleed, sh.w+2*bleed, sh.h+2*bleed)+'W n\n';for(const p of papers(sh, bleed))c+=pc(p.c)+' rg '+pdfBox(p.x, p.y, p.w, p.h)+'f\n';
-  for(const{b, ox}of sh.S){c+=`q 1 0 0 1 ${pn(ox)} 0 cm\n`;for(const n of b.nodes)c+=await node(n);c+='Q\n';}c+='Q\n';
+  for(const{b, ox}of sh.S){c+=`q 1 0 0 1 ${pn(ox)} 0 cm\n`;for(const n of hkDrawn(b))c+=await node(n);c+='Q\n';}c+='Q\n';
   if(marks){
    const a=off, z=off+5*MM, L=sh.x, R=sh.x+sh.w, B=sh.h, seg=(...p)=>`${pn(p[0])} ${pn(p[1])} m ${pn(p[2])} ${pn(p[3])} l S\n`, cuts=sh.S.length>1&&sh.w>sh.S[0].b.w?[sh.S[0].b.w]:[];
    c+=`/CS0 CS 1 SCN ${pn(.25/K)} w\n`;for(const x of[L, R])c+=seg(x, -a, x, -z)+seg(x, B+a, x, B+z);for(const y of[0, B])c+=seg(L-a, y, L-z, y)+seg(R+a, y, R+z, y);
    if(cuts.length)c+='[3 3] 0 d '+cuts.map(x=>seg(x, -a, x, -z)+seg(x, B+a, x, B+z)).join('')+'[] 0 d\n'; /* fold */
   }
   c+='Q\n';const body=await pdf.stream(pdf.id(), '', c), box=d=>`[${[room-d, room-d, W-room+d, H-room+d].map(v=>pn(v*K)).join(' ')}]`;
-  pages.push(pdf.obj(pdf.id(), `<</Type/Page/Parent ${tree} 0 R/MediaBox${box(room)}/CropBox${box(room)}/BleedBox${box(bleed)}/TrimBox${box(0)}/Resources ${res} 0 R/Group<</S/Transparency/CS/DeviceRGB>>/Contents ${body} 0 R>>`));
+  pages.push(pdf.obj(pid[i], `<</Type/Page${hkPage(sh, sheets, pid, room)}/Parent ${tree} 0 R/MediaBox${box(room)}/CropBox${box(room)}/BleedBox${box(bleed)}/TrimBox${box(0)}/Resources ${res} 0 R/Group<</S/Transparency/CS/DeviceRGB>>/Contents ${body} 0 R>>`));
  }
  const dict=(m, f)=>'<<'+[...m].map(f).join('')+'>>', t=new Date(), two=v=>String(v).padStart(2, '0');
- pdf.obj(res, `<</ProcSet[/PDF/ImageC/ImageB]/XObject${dict(X, ([k, v])=>`/${k} ${v} 0 R`)}/ExtGState${dict(GS, ([a, k])=>`/${k}<</ca ${a}/CA ${a}>>`)}/ColorSpace<</CS0[/Separation/All/DeviceCMYK<</FunctionType 2/Domain[0 1]/C0[0 0 0 0]/C1[1 1 1 1]/N 1>>]>>>>`);
+ pdf.obj(res, `<</ProcSet[/PDF/ImageC/ImageB]/XObject${dict(X, ([k, v])=>`/${k} ${v} 0 R`)}/ExtGState${dict(GS, ([a, k])=>`/${k}<</ca ${a.split('/')[0]}/CA ${a}>>`)}/Shading${dict(SH, ([k, v])=>`/${k} ${v} 0 R`)}/ColorSpace<</CS0[/Separation/All/DeviceCMYK<</FunctionType 2/Domain[0 1]/C0[0 0 0 0]/C1[1 1 1 1]/N 1>>]>>>>`);
  pdf.obj(tree, `<</Type/Pages/Count ${pages.length}/Kids[${pages.map(p=>p+' 0 R').join(' ')}]>>`);
  const single=sheets.every(s=>s.w===(s.S.find(q=>q.ox===s.x)||s.S[0]).b.w);
- pdf.obj(root, `<</Type/Catalog/Pages ${tree} 0 R/Lang(ar)/ViewerPreferences<</Direction/${project.rtl?'R2L':'L2R'}/DisplayDocTitle true>>${project.facing&&single&&sheets.length>1?'/PageLayout/TwoPageRight':''}>>`);
+ pdf.obj(root, `<</Type/Catalog/Pages ${tree} 0 R/Lang(ar)/ViewerPreferences<</Direction/${project.rtl?'R2L':'L2R'}/DisplayDocTitle true>>${hkRoot(pdf, pid, sheets)}${project.facing&&single&&sheets.length>1?'/PageLayout/TwoPageRight':''}>>`);
  pdf.obj(info, `<</Title${hex16(project.name)}/Producer(Hatoomi Layout Lab)/CreationDate(D:${t.getUTCFullYear()}${two(t.getUTCMonth()+1)}${two(t.getUTCDate())}${two(t.getUTCHours())}${two(t.getUTCMinutes())}${two(t.getUTCSeconds())}Z)>>`);
  return pdf.end(root, info);
 }
 
 /* === files and export === */
 const menu=$('dMenu'), safeName=s=>safe(s), notBlank=()=>project.pages.length>1||project.comps.length>0||project.pages[0].nodes.length>0;
-const pages=()=>project.pages.map(p=>sheetOf(p));
+const pages=()=>hkReal().map(p=>sheetOf(p));
 /* sheets for the chosen scope */
 function sheetsFor(v){if(v==='sel')return picked().filter(n=>!n.hidden).map(n=>nodeSheet(n.id));if(v==='all')return pages();if(v==='spreads')return spreads().map(sheetOfSpread);return[sheetOf(board.comp?project.pages[0]:board)];}
 const bleedOf=v=>$('xBleed').checked&&v!=='sel'?project.bleed:0;
@@ -1614,6 +1633,7 @@ new ResizeObserver(()=>{
 }).observe($('stageWrap'));
 relayout();last=state();$('pname').value=project.name;openTab(innerWidth>=900?'props':null);render();
 /* small API for tests and for the hub later */
+if(window.HatPro)HatPro.boot('layout',{$,FIELDS,FONTS,get G(){return G},HEX,ID,KIND_AR,MAX_PAGES,MM,PRESETS,SECS,TABS,T_DOC,T_PAGE,T_SEL,get addImages(){return addImages},get addNodes(){return addNodes},get addPage(){return addPage},set addPage(v){addPage=v},get align(){return align},get alignSel(){return alignSel},set alignSel(v){alignSel=v},allBoards,ap,get askFont(){return askFont},asset,at,get audit(){return audit},set audit(v){audit=v},blend,get board(){return board},set board(v){board=v},boardAt,boxAll,boxPts,btn,get button(){return button},get buttons(){return buttons},get chainOf(){return chainOf},get check(){return check},get chooseFrom(){return chooseFrom},clamp,get clip(){return clip},clone,get color(){return color},colorOf,get commit(){return commit},set commit(v){commit=v},contrast,get copyPage(){return copyPage},get copySel(){return copySel},set copySel(v){copySel=v},cornersOf,count,get detach(){return detach},get distribute(){return distribute},get download(){return download},get dropPage(){return dropPage},set dropPage(v){dropPage=v},get duplicate(){return duplicate},get each(){return each},get edges(){return edges},get editText(){return editText},editable,el,get enter(){return enter},set enter(v){enter=v},exp,get field(){return field},fit,get fitBox(){return fitBox},set fitBox(v){fitBox=v},get fitBoxIn(){return fitBoxIn},get flat(){return flat},get flush(){return flush},get fontList(){return fontList},free,get freePage(){return freePage},get fresh(){return fresh},set fresh(v){fresh=v},fxOf,hex16,get hints(){return hints},set hints(v){hints=v},get hkBlend(){return hkBlend},set hkBlend(v){hkBlend=v},get hkDrawn(){return hkDrawn},set hkDrawn(v){hkDrawn=v},get hkEnds(){return hkEnds},set hkEnds(v){hkEnds=v},get hkGrad(){return hkGrad},set hkGrad(v){hkGrad=v},get hkPage(){return hkPage},set hkPage(v){hkPage=v},get hkPaint(){return hkPaint},set hkPaint(v){hkPaint=v},get hkReal(){return hkReal},set hkReal(v){hkReal=v},get hkRoot(){return hkRoot},set hkRoot(v){hkRoot=v},get hkShape(){return hkShape},set hkShape(v){hkShape=v},get hkSig(){return hkSig},set hkSig(v){hkSig=v},get hkText(){return hkText},set hkText(v){hkText=v},get idx(){return idx},inv,isAuto,isRight,isRtl,isVariant,get last(){return last},set last(v){last=v},get layBoard(){return layBoard},get live(){return live},set live(v){live=v},lockedAt,get make(){return make},set make(v){make=v},get makeComp(){return makeComp},get makePDF(){return makePDF},get matOf(){return matOf},get mk(){return mk},get moveTo(){return moveTo},set moveTo(v){moveTo=v},get moveWorld(){return moveWorld},mul,get nameFor(){return nameFor},named,newD,get nodeSheet(){return nodeSheet},get normProject(){return normProject},set normProject(v){normProject=v},get num(){return num},get numField(){return numField},get openTab(){return openTab},set openTab(v){openTab=v},optionsOf,pages,get pasteClip(){return pasteClip},pc,picked,place,pn,pos,prefs,get project(){return project},ptr,get put(){return put},r3,get relayout(){return relayout},set relayout(v){relayout=v},get remove(){return remove},set remove(v){remove=v},get removeSel(){return removeSel},get render(){return render},set render(v){render=v},get renderCtx(){return renderCtx},set renderCtx(v){renderCtx=v},get renderDeco(){return renderDeco},set renderDeco(v){renderDeco=v},get renderOverlay(){return renderOverlay},set renderOverlay(v){renderOverlay=v},get renderView(){return renderView},set renderView(v){renderView=v},get restore(){return restore},set restore(v){restore=v},get reveal(){return reveal},rgb,roundOf,safeName,scr,screenD,get section(){return section},get sel(){return sel},set sel(v){sel=v},get sel1(){return sel1},get setAuto(){return setAuto},set setAuto(v){setAuto=v},get setLines(){return setLines},set setLines(v){setLines=v},get setPref(){return setPref},get setPreset(){return setPreset},get setTool(){return setTool},set setTool(v){setTool=v},sheetOf,get sheetPNG(){return sheetPNG},get sheetSVG(){return sheetSVG},get showBoard(){return showBoard},shown,get size(){return size},set size(v){size=v},get space(){return space},set space(v){space=v},get stageSize(){return stageSize},get state(){return state},get strokeOf(){return strokeOf},strokeW,styleOf,get svg(){return svg},get syncFields(){return syncFields},get syncKids(){return syncKids},get syncMenu(){return syncMenu},get tab(){return tab},get targets(){return targets},set targets(v){targets=v},get toBaseline(){return toBaseline},toNum,toUrl,get toast(){return toast},get tool(){return tool},set tool(v){tool=v},typeK,typeOfText,typingIn,uid,get unlink(){return unlink},get unwrap(){return unwrap},get useProject(){return useProject},set useProject(v){useProject=v},view,get widthOf(){return widthOf},world,worldBox,get wrapSel(){return wrapSel},get zip(){return zip},get zoomAt(){return zoomAt}});
 window.HatLayoutLab={
  get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get view(){return{...view};}, get selection(){return[...sel];}, get boards(){return shown().map(s=>[s.b.id, s.ox]);}, box:id=>idx.has(id)?worldBox(id):null, inside:id=>exp.has(id)?clone(exp.get(id)):null, ready:loadFonts().then(loadSaved).then(takeInbox),
  importText, audit, undo, redo, showBoard, saveNow, select(ids){sel=[...ids];tool='select';render();}, sheetSVG:(i, o)=>sheetSVG(pages()[i], o), sheetPNG:(i, o)=>sheetPNG(pages()[i], o), makePDF:(o={})=>makePDF(o.spreads?spreads().map(sheetOfSpread):pages(), o), addImages, setPref, addFont
