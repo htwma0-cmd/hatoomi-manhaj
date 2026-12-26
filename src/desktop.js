@@ -202,7 +202,7 @@
     var inPage = function (key) { return values((read(key, null) || {}).cards).filter(function (c) { return c && typeof c.due === 'number' && c.due <= dn; }).length; };
     var inApp = function (deck) { return Object.keys(srs).filter(function (id) { return id.indexOf(deck + ':') === 0 && srs[id] && srs[id].due && srs[id].due <= now; }).length; };
     /* One record for all of German. Before the page is first opened its cards are still in the two older records */
-    var german = function () { return read('hatoomi-german.v1', null) ? inPage('hatoomi-german.v1') : inPage('hatoomi-german-trainer.v1') + inPage('hatoomi-german-b1b2.v1'); };
+    var german = function () { var k = read('hatoomi.german.v1', null) ? 'hatoomi.german.v1' : (read('hatoomi-german.v1', null) ? 'hatoomi-german.v1' : ''); return k ? inPage(k) : inPage('hatoomi-german-trainer.v1') + inPage('hatoomi-german-b1b2.v1'); };
     var hifz = ((read('hatoomi.hifz', null) || {}).halaqat || []).filter(function (h) { return h && h.memorized && h.due && h.due <= day; }).length;
     var own = values((read('hatoomi.cardsEngine.v1', null) || {}).cards).filter(function (c) { return c && c.last > 0 && typeof c.due === 'string' && c.due <= day; }).length;
     return [

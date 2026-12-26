@@ -492,3 +492,13 @@ html.desk.desk-phone .desk-doors button[onclick*="'settings'"]{display:none}
 /* Large letters reach below their line, so the explanation starts lower */
 html.desk[data-desk="b"] .v9-hello .sub{margin-top:8px}
 html.desk.desk-phone[data-desk="b"] .v9-hello .sub{margin-top:4px}
+/* The recitation dock (v1.6.5) holds the state, the words and the buttons in the page's own flow, so the bars inside it need no offsets.
+   With room it stands beside the page instead of under it. */
+html.desk-on body.tsh-reader:not(.chromeless) #tshDock :is(.tsh-hud,#twDoneBox,.r10-twfloat,.tw-errbox){position:relative;left:auto;right:auto;bottom:auto;width:auto;max-width:none;margin:0}
+html.desk-on body.tsh-reader:not(.chromeless) .tsh-reader .stage{left:auto}
+@media (min-width:1180px){
+  html.desk-on body.tsh-reader:not(.chromeless) #tshDock{position:absolute;left:24px;bottom:20px;width:320px;max-height:calc(100dvh - 90px);overflow:auto;padding:0;gap:10px}
+  html.desk-on body.tsh-reader:not(.chromeless) .tsh-reader .stage{margin-left:360px}
+  html.desk-on body.tsh-reader:not(.chromeless) .tsh-reader .page-pill{translate:180px 0}
+  html.desk-on body.tsh-reader:not(.chromeless) #tshDock .tw-strip{max-height:34dvh}
+}
