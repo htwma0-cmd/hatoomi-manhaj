@@ -1,0 +1,14 @@
+diff --git a/src/index.html b/src/index.html
+index ee014ec..a5845a0 100644
+--- a/src/index.html
++++ b/src/index.html
+@@ -11633,8 +11633,7 @@ let h = '<div class="set-head"><button class="set-back" onclick="H.uiBack()" ari
+ if(sec === 'appearance'){
+ h += '<div class="set-group">' +
+ v9SetRow('المظهر', 'فاتح ورقي، داكن، أو تلقائي حسب النظام', v9Seg([['light','فاتح'],['dark','داكن'],['auto','تلقائي']], uiGet('theme','auto'), 'H.uiKey(\'theme\',\'__V__\')')) +
+-v9SetRow('تخطيط سطح المكتب', 'شكل شاشة الكمبيوتر: A هادئ · B تحريري (الافتراضي) · C بطاقات', v9Seg([['a','A'],['b','B'],['c','C']], uiGet('desk', 'b'), 'H.uiKey(\'desk\',\'__V__\')')) +
+-'<div class="set-row"><div class="grow"><b>معاينة تخطيط سطح المكتب</b><span>افتح العيّنة المختارة في شاشة كاملة</span></div><button class="btn sm" onclick="H.v130DeskPreview()">معاينة</button></div>' +
++v9SetRow('شكل التطبيق', 'للجوال والكمبيوتر، في كل الأقسام', v9Seg([['b','تحريري'],['a','هادئ'],['c','بطاقات']], uiGet('desk', 'b'), 'H.uiKey(\'desk\',\'__V__\')')) +
+ '<div class="set-row"><div class="grow"><b>لون التمييز</b><span>اللون الأساسي للأزرار والتفاصيل</span></div><div class="swatches">' +
+ [['emerald','#0f6b53','زمردي'],['gold','#a9781f','ذهبي'],['blue','#1c5d99','أزرق'],['violet','#5b4b9a','بنفسجي']].map(function(c){
+ return '<button class="swatch' + (uiGet('accent','emerald') === c[0] ? ' on' : '') + '" style="--c:' + c[1] + '" aria-label="' + c[2] + '" onclick="H.uiKey(\'accent\',\'' + c[0] + '\')"></button>';

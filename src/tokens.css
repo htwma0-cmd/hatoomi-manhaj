@@ -4,8 +4,8 @@
    1. Base          sizes, fonts, motion, layers, and the first colours
    2. Night         html without .light (the live app's switch)
    3. Day           html.light, or data-theme="light" on a standalone page
-   4. Desktop       from 1024px: B is the default, data-desk="a" or "c" picks another,
-                    data-desk="none" keeps the phone look
+   4. Designs       phone and desktop: B is the default, data-desk="a" or "c" picks another,
+                    data-desk="none" keeps the first look. The phone has its own measures at the end
    5. Accents       data-accent="gold | blue | violet"
    6. Paper         data-paper="paper | beige | night"
    7. Quran font    data-qfont="naskh | scheherazade"
@@ -109,10 +109,10 @@ html.light,:root:where([data-theme="light"]){
   color-scheme:light;
 }
 
-/* ---------- 4. Desktop ----------
+/* ---------- 4. Designs ----------
    The colours, type and corners of the three desktop samples, under the app's own names.
    --desk-* are the measures of the frame, read by desktop.css */
-@media (min-width:1024px){
+@media all{
   :root{
     --desk-side:232px;                         /* menu column */
     --desk-pad:clamp(24px,2.8vw,52px);         /* air beside the content */
@@ -226,6 +226,13 @@ html.light,:root:where([data-theme="light"]){
   :root:root:is([data-paper="paper"],[data-paper="beige"]):not([data-desk="none"]){--danger:#a03018;--on-danger:#ffffff}
   :root:root[data-paper="beige"]:not([data-desk="none"]){--gold:#7d5a1a;--gold2:#64450d}
   :root:root[data-paper="night"]:not([data-desk="none"]){--danger:#ff8a7a;--on-danger:#2a0503}
+}
+
+/* Measures on a phone */
+@media (max-width:1023px){
+  :root:root:root:not([data-desk="none"]){--desk-side:0px;--desk-pad:16px;--desk-gap:12px;--desk-hero:27px;--desk-title:21px;--desk-nav:17px;--desk-num:32px}
+  :root:root:root:not([data-desk="a"],[data-desk="c"],[data-desk="none"]){--desk-rule:4px;--desk-hero:44px;
+    --font-ui:"Hatoomi Naskh","Noto Naskh Arabic","Amiri","Geeza Pro",serif} /* Noto Naskh reads better than Amiri at phone sizes */
 }
 
 /* ---------- 5. Accents ---------- */
