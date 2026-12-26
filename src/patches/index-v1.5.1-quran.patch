@@ -1,0 +1,242 @@
+diff --git a/index.html b/index.html
+index 1895437..320f2dc 100644
+--- a/index.html
++++ b/index.html
+@@ -3090,7 +3090,7 @@ let CHAPTERS = null;
+ fetch(DATA.u.manhaj()).then(r=>r.json()).then(j=>{ if(j && (j.t || j.tuhfat_al_atfal)){ MANHAJ = j; if(state.view==='quran' && state.qtab==='manhaj') render(); } }).catch(()=>{});
+ fetch(DATA.u.chapters()).then(r=>r.json()).then(j=>{
+ if(j && j.chapters && j.chapters.length){
+-CHAPTERS = j.chapters.map(c=>({n:c.id, name:c.name_arabic, start:c.pages[0], end:c.pages[1], verses:c.verses_count, place:c.revelation_place}));
++CHAPTERS = j.chapters.map(c=>({n:c.id, name:SURAHS[c.id-1] || c.name_arabic, start:c.pages[0], end:c.pages[1], verses:c.verses_count, place:c.revelation_place}));
+ updatePagePill();
+ if(state.view==='quran' && (state.qtab==='mushaf' || state.qtab==='progress')) render();
+ }
+@@ -3175,6 +3175,16 @@ rs: null, rcalc: null, rcalcLast: '', rtool: 'calc',
+ imrad: store.get('r_imrad', {})
+ };
+ /* ---------- data ---------- */
++/* نص المصدر يضم البسملة لأول آية من السورة؛ تُفصل هنا (ما عدا الفاتحة، والتوبة لا بسملة لها) */
++function qNoBasmala(t, s, a){
++t = String(t || '').replace(/^\uFEFF/, '');
++if(+a !== 1 || +s === 1 || +s === 9) return t;
++const m = t.match(/^\s*(\S+\s+\S+\s+\S+\s+\S+)\s+(?=\S)/); if(!m) return t;
++const opens = m[1].match(/\[[A-Za-z]+(?::\d+)?\[/g) || [], closes = m[1].match(/\]/g) || [];
++const p = m[1].replace(/\[[A-Za-z]+(?::\d+)?\[/g, '').replace(/ٱ/g, 'ا').replace(/[^\u0621-\u063A\u0641-\u064A\s]/g, '').replace(/\s+/g, ' ');
++return p === 'بسم الله الرحمن الرحيم' && opens.length === closes.length ? t.slice(m[0].length) : t;
++}
++function qBasmalaHtml(s, a, cls){ return +a === 1 && +s !== 1 && +s !== 9 ? '<div class="' + (cls || 'tbasmala') + '">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : ''; }
+ async function fetchPageText(n){
+ if(state.data[n]) return state.data[n];
+ const r = await DATA.get(DATA.u.page(n), 12000);
+@@ -3182,7 +3192,7 @@ if(!r.ok) throw new Error('تعذّر تحميل نص الصفحة');
+ const j = await r.json();
+ if(j.code !== 200 || !j.data) throw new Error('تعذّر تحميل نص الصفحة');
+ const d = j.data;
+-(d.ayahs||[]).forEach(a=>{ a.text = String(a.text||'').replace(/^\uFEFF/,''); });
++(d.ayahs||[]).forEach(a=>{ a.text = qNoBasmala(a.text, a.surah && a.surah.number, a.numberInSurah); });
+ state.data[n] = d;
+ return d;
+ }
+@@ -3318,7 +3328,7 @@ inner += '<span class="tend">'+toArabicNum(v.ayah)+'</span></span> ';
+ let lastSurah = 0;
+ state.curPage.ayahs.forEach(a=>{
+ if(a.surah.number !== lastSurah){
+-if(a.numberInSurah === 1) inner += '<div class="tsurah">'+esc(chapterName(a.surah.number))+'</div>';
++if(a.numberInSurah === 1) inner += '<div class="tsurah">'+esc(chapterName(a.surah.number))+'</div>' + qBasmalaHtml(a.surah.number, 1);
+ lastSurah = a.surah.number;
+ }
+ const key = a.surah.number + ':' + a.numberInSurah;
+@@ -3466,7 +3476,7 @@ return;
+ let out = ''; let lastS = 0;
+ (d.ayahs || []).forEach(a=>{
+ const sn = a.surah && a.surah.number ? a.surah.number : 0;
+-if(sn && sn !== lastS){ lastS = sn; out += '<div class="fs">' + esc(chapterName(sn)) + '</div>'; }
++if(sn && sn !== lastS){ lastS = sn; out += '<div class="fs">' + esc(chapterName(sn)) + '</div>' + qBasmalaHtml(sn, a.numberInSurah, 'fa'); }
+ out += '<div class="fa">' + esc(String(a.text || '').replace(/^\uFEFF/, '')) + ' <span class="fb">﴿' + toArabicNum(a.numberInSurah) + '﴾</span></div>';
+ });
+ el.innerHTML = out || '<div class="fb">لا يوجد نص لهذه الصفحة</div>';
+@@ -9171,6 +9181,8 @@ refs.push({ raw: raw, norm: nm, ayah: a.number, surah: (a.surah && a.surah.numbe
+ if(!started) refStart = refs.length;
+ return { refs: refs, refStart: refStart };
+ }
++/* حلقة الحفظ: التسميع يقف عند آخر آية فيها */
++function tshInRange(T){ return !!T.rangeTo && T.startAyah >= T.rangeFrom && T.startAyah <= T.rangeTo; }
+ function tshEnsureRefs(){
+ const T = tshS();
+ const page = state.curPage;
+@@ -9184,6 +9196,7 @@ T.refs = b.refs; T.refStart = b.refStart; T.refPage = page.number; T.refStartAya
+ T.st = []; T.errs = []; T.cursorAi = null;
+ T.lockN = 0; T.spUsed = 0;
+ T.activeRefs = T.refs.slice(T.refStart);
++if(tshInRange(T)) T.activeRefs = T.activeRefs.filter(r=>r.ayah <= T.rangeTo);
+ }
+ return true;
+ }
+@@ -10594,7 +10607,7 @@ if(blocks.length) h = '<div class="manhaj-extra">' + blocks.join('') + '</div>';
+ return h;
+ }
+ const QURAN_IX = {"juzPages": [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582], "hizbPages": [1, 11, 22, 32, 42, 51, 62, 72, 82, 92, 102, 112, 121, 132, 142, 151, 162, 173, 182, 192, 201, 212, 222, 231, 242, 252, 262, 272, 282, 292, 302, 312, 322, 332, 342, 352, 362, 371, 382, 392, 402, 413, 422, 431, 442, 451, 462, 472, 482, 491, 502, 513, 522, 531, 542, 553, 562, 572, 582, 591], "quarterPages": [1, 5, 7, 9, 11, 14, 17, 19, 22, 24, 27, 29, 32, 34, 37, 39, 42, 44, 46, 49, 51, 54, 56, 59, 62, 64, 67, 69, 72, 74, 77, 79, 82, 84, 87, 89, 92, 94, 97, 100, 102, 104, 106, 109, 112, 114, 117, 119, 121, 124, 126, 129, 132, 134, 137, 140, 142, 144, 146, 148, 151, 154, 156, 158, 162, 164, 167, 170, 173, 175, 177, 179, 182, 184, 187, 189, 192, 194, 196, 199, 201, 204, 206, 209, 212, 214, 217, 219, 222, 224, 226, 228, 231, 233, 236, 238, 242, 244, 247, 249, 252, 254, 256, 259, 262, 264, 267, 270, 272, 275, 277, 280, 282, 284, 287, 289, 292, 295, 297, 299, 302, 304, 306, 309, 312, 315, 317, 319, 322, 324, 326, 329, 332, 334, 336, 339, 342, 344, 347, 350, 352, 354, 356, 359, 362, 364, 367, 369, 371, 374, 377, 379, 382, 384, 386, 389, 392, 394, 396, 399, 402, 404, 407, 410, 413, 415, 418, 420, 422, 425, 426, 429, 431, 433, 436, 439, 442, 444, 446, 449, 451, 454, 456, 459, 462, 464, 467, 469, 472, 474, 477, 479, 482, 484, 486, 488, 491, 493, 496, 499, 502, 505, 507, 510, 513, 515, 517, 519, 522, 524, 526, 529, 531, 534, 536, 539, 542, 544, 547, 550, 553, 554, 558, 560, 562, 564, 566, 569, 572, 575, 577, 579, 582, 585, 587, 589, 591, 594, 596, 599]};
+-const V4_JUZ_NAMES = ['الم','سيقول السفهاء','تلك الرسل','لن تنالوا البر','والمحصنات','لا يحب الله الجهر','وإذا سمعوا','ولو أننا نزلنا','قال الملأ','واعلموا','يعتذرون','ومما رزقناهم','وما أبرئ نفسي','ربما','سبحان الذي','قال ألم','اقترب للناس','قد أفلح المؤمنون','وقال الذين لا يرجون','أمن خلق','اتل ما أوحي','ومن يقنت','وما لي لا أعبد','فمن أظلم','إليه يرد','حم','قال فما خطبكم','قد أفلح من تزكى','تبارك الذي','عمّ يتساءلون'];
++const V4_JUZ_NAMES = ['الم','سيقول السفهاء','تلك الرسل','لن تنالوا البر','والمحصنات','لا يحب الله الجهر','وإذا سمعوا','ولو أننا نزلنا','قال الملأ','واعلموا','يعتذرون','ومما رزقناهم','وما أبرئ نفسي','ربما','سبحان الذي','قال ألم','اقترب للناس','قد أفلح المؤمنون','وقال الذين لا يرجون','أمن خلق','اتل ما أوحي','ومن يقنت','وما لي لا أعبد','فمن أظلم','إليه يرد','حم','قال فما خطبكم','قد سمع الله','تبارك الذي','عمّ يتساءلون'];
+ const TAFSIRS = [['ar.muyassar','الميسّر'],['ar.jalalayn','الجلالين'],['ar.qurtubi','القرطبي'],['ar.baghawi','البغوي'],['ar.waseet','الوسيط'],['ar.miqbas','تنوير المقباس'],['ar.ibnkathir','ابن كثير'],['ar.saddi','السعدي'],['ar.tabari','الطبري']];
+ state.repeatMode = store.get('repeat', 1);
+ state.autoNext = store.get('autonext', true) !== false;
+@@ -10647,6 +10660,7 @@ if(state.tjPages[n]) return Promise.resolve(state.tjPages[n]);
+ if(state.tjPagesLoading[n]) return state.tjPagesLoading[n];
+ const p = DATA.get(DATA.u.page(n, true), 15000).then(r => r.json()).then(j => {
+ if(!j || j.code !== 200 || !j.data || !j.data.ayahs) throw new Error('bad');
++j.data.ayahs.forEach(a => { a.text = qNoBasmala(a.text, a.surah && a.surah.number, a.numberInSurah); });
+ state.tjPages[n] = j.data; delete state.tjPagesLoading[n]; return j.data;
+ }).catch(e => { delete state.tjPagesLoading[n]; throw e; });
+ state.tjPagesLoading[n] = p; return p;
+@@ -10656,7 +10670,7 @@ const page = state.page;
+ let inner = '';
+ if(state.tajweed){
+ const tjData = (state.tjPages || {})[page];
+-if(!tjData && state.tjPagesErr && state.tjPagesErr[page]){ inner = '<div class="s7-note" style="margin:10px 4px">تعذّر جلب تلوين التجويد لهذه الصفحة الآن — هذا نصّ الصفحة العادي. <button class="btn sm" onclick="if(state.tjPagesErr)delete state.tjPagesErr[state.page];render()">أعد المحاولة</button></div>' + (state.curPage && state.curPage.number === page && state.curPage.ayahs ? state.curPage.ayahs.map(a => '<span class="tv" data-k="' + a.surah.number + ':' + a.numberInSurah + '">' + esc(a.text) + '</span> ').join('') : ''); }
++if(!tjData && state.tjPagesErr && state.tjPagesErr[page]){ inner = '<div class="s7-note" style="margin:10px 4px">تعذّر جلب تلوين التجويد لهذه الصفحة الآن — هذا نصّ الصفحة العادي. <button class="btn sm" onclick="if(state.tjPagesErr)delete state.tjPagesErr[state.page];render()">أعد المحاولة</button></div>' + (state.curPage && state.curPage.number === page && state.curPage.ayahs ? state.curPage.ayahs.map(a => qBasmalaHtml(a.surah.number, a.numberInSurah) + '<span class="tv" data-k="' + a.surah.number + ':' + a.numberInSurah + '">' + esc(a.text) + '</span> ').join('') : ''); }
+ else if(tjData){
+ let lastS = 0;
+ (tjData.ayahs || []).forEach(a => {
+@@ -10687,7 +10701,7 @@ inner += '<span class="tend">' + toArabicNum(v.ayah) + '</span></span> ';
+ } else if(state.curPage && state.curPage.number === page && state.curPage.ayahs){
+ let lastSurah = 0;
+ state.curPage.ayahs.forEach(a => {
+-if(a.surah.number !== lastSurah){ if(a.numberInSurah === 1) inner += '<div class="tsurah">' + esc(chapterName(a.surah.number)) + '</div>'; lastSurah = a.surah.number; }
++if(a.surah.number !== lastSurah){ if(a.numberInSurah === 1) inner += '<div class="tsurah">' + esc(chapterName(a.surah.number)) + '</div>' + qBasmalaHtml(a.surah.number, 1); lastSurah = a.surah.number; }
+ const key = a.surah.number + ':' + a.numberInSurah; const ws = splitArabicWords(a.text);
+ inner += '<span class="tv" data-g="' + a.number + '" data-k="' + key + '">';
+ ws.forEach((t, i) => { inner += '<span class="tw" data-v="' + key + '" data-w="' + (i + 1) + '">' + esc(t) + '</span> '; });
+@@ -13988,7 +14002,7 @@ function hzTitle(type, items){
+ if(type === 'page' && items.length) return 'صفحة ' + toArabicNum(items[0].p || state.page);
+ var f = items[0], l = items[items.length - 1];
+ if(type === 'ayah' || items.length === 1) return 'آية ' + chapterName(f.s) + ' ' + toArabicNum(f.a);
+-return toArabicNum(items.length) + ' آيات ' + chapterName(f.s) + ' ' + toArabicNum(f.a) + '–' + toArabicNum(l.a);
++return toArabicNum(items.length) + ' آيات ' + chapterName(f.s) + ' ' + toArabicNum(f.a) + (f.s === l.s ? '–' : ' – ' + chapterName(l.s) + ' ') + toArabicNum(l.a);
+ }
+ function hzLogDay(d){
+ var k = hzKey();
+@@ -14034,7 +14048,7 @@ acts = '<button class="btn sm primary" onclick="H.hzGrade(\'' + h.id + '\',\'goo
+ }
+ acts += '<button class="minibtn" onclick="H.hzDel(\'' + h.id + '\')" aria-label="حذف الحلقة">✕</button>';
+ return '<div class="' + cls + '" data-hz="' + h.id + '">' +
+-'<div class="top"><div class="ttl">' + esc(h.title) + '</div>' + badge + '</div>' +
++'<div class="top"><div class="ttl">' + esc(h.items && h.items.length && h.items[0].s !== h.items[h.items.length - 1].s && !/^صفحة/.test(h.title) ? hzTitle('ayah5', h.items) : h.title) + '</div>' + badge + '</div>' +
+ '<div class="meta">' + esc(meta) + '</div>' +
+ '<div class="hz-acts">' + acts + '</div>' +
+ '</div>';
+@@ -14164,10 +14178,12 @@ state.view = 'quran'; state.qtab = 'tashmi';
+ var T = tshS();
+ T.wordMode = true; store.set('tsh_wordmode', true);
+ T.startAyah = h.items && h.items.length ? h.items[0].n : null;
++T.rangeFrom = T.startAyah; T.rangeTo = h.items && h.items.length && !/^صفحة/.test(h.title) ? h.items[h.items.length - 1].n : null;
+ T.refPage = null; T.wPage = null; T.on = false;
+ twStopAudio(); twStopRec();
+ render(); window.scrollTo(0, 0);
+ };
++H.tshWholePage = function(){ var T = tshS(); T.rangeTo = null; T.refPage = null; T.wPage = null; T.on = false; twStopAudio(); twStopRec(); render(); };
+ H.hzGoDue = function(){
+ var d = hzD(); var due = hzDueList(d);
+ if(due.length) H.hzOpen(due[0].id);
+@@ -14203,6 +14219,7 @@ var T = tshS();
+ state.sheet = null; state.pageSheet = false; state.menuOpen = false;
+ state.view = 'quran'; state.qtab = 'tashmi';
+ if(ayahNum) T.startAyah = ayahNum;
++T.rangeTo = null;
+ T.wordMode = true; store.set('tsh_wordmode', true);
+ T.refPage = null; T.wPage = null; T.on = false;
+ try{ twStopAudio(); twStopRec(); }catch(e){}
+@@ -14415,6 +14432,15 @@ return String(s == null ? '' : s)
+ .replace(/[^\u0621-\u064A\s]/g, ' ')
+ .replace(/\s+/g, ' ').trim();
+ }
++/* صور البحث للآية: كما في المصحف، ثم الألف الخنجرية ألفًا (الصلاة، العالمين)، ثم الهمزة على السطر ياءً أو ألفًا (شيئا، سأل) */
++function q109SearchForms(t){
++/* كلمات رسمها في المصحف ينقص حرفًا: الليل، اللاتي، إسرائيل، يستهزئون، جاءوا */
++const s0 = String(t || ''), s = s0.replace(/ل\u0651?\u064E\u0651?(?=يْل)/g, 'لل').replace(/ٱلَّ(?=\u0670)/g, 'ٱلل').replace(/ءِي/g, 'ئي').replace(/\u0650ء(?=[\u064B-\u0652]*و)/g, 'ئ').replace(/ءُو(?=[\u06D6-\u06ED]*(\s|$))/g, 'ءوا');
++const f = s.replace(/و\u0670/g, 'ا').replace(/ى\u0670/g, 'ى').replace(/\u0670/g, 'ا').replace(/\u06E5/g, 'و').replace(/[\u06E6\u06E7]/g, 'ي').replace(/\u06E8/g, 'ن');
++const h = /\u0640([\u064B-\u0653\u06D6-\u06ED]*)\u0654/g;
++const g = s.replace(/و\u0670/g, 'ا').replace(/[ىي]\u0670/g, 'ا').replace(/\u0670/g, 'ا').replace(/ء/g, 'أ').replace(h, 'أ');
++return [s0, s, f, f.replace(h, 'ئ'), g].map(q109NormImla).concat(q109NormImla(g).replace(/اا+/g, 'ا')).filter(function(x, i, l){ return l.indexOf(x) === i; }).join(' | ');
++}
+ function q109ApplyLook(){
+ try{
+ const d = document.documentElement;
+@@ -14541,7 +14567,7 @@ if(!j || j.code !== 200 || !j.data || !j.data.surahs) throw new Error('no-text')
+ const arr = [];
+ j.data.surahs.forEach(function(su){
+ (su.ayahs || []).forEach(function(ay){
+-arr.push({ g: ay.number, s: su.number, a: ay.numberInSurah, page: ay.page || 1, text: String(ay.text || '').replace(/^\uFEFF/, ''), nt: q109NormImla(ay.text) });
++arr.push({ g: ay.number, s: su.number, a: ay.numberInSurah, page: ay.page || 1, text: qNoBasmala(ay.text, su.number, ay.numberInSurah), nt: q109SearchForms(qNoBasmala(ay.text, su.number, ay.numberInSurah)) });
+ });
+ });
+ if(!arr.length) throw new Error('empty-text');
+@@ -14601,7 +14627,7 @@ if(!state.aotd || state.aotd.d !== key){
+ state.aotd = { d: key, g: g, s: sa.s, a: sa.a, text: '', page: q109PageOfGlobal(g) };
+ DATA.get(DATA.u.ayah(sa.s, sa.a), 12000).then(function(r){ return r.json(); }).then(function(j){
+ if(j && j.code === 200 && j.data && j.data.text){
+-state.aotd = { d: key, g: g, s: sa.s, a: sa.a, text: String(j.data.text).replace(/^\uFEFF/, ''), page: j.data.page || q109PageOfGlobal(g) };
++state.aotd = { d: key, g: g, s: sa.s, a: sa.a, text: qNoBasmala(j.data.text, sa.s, sa.a), page: j.data.page || q109PageOfGlobal(g) };
+ store.set('aotd', state.aotd);
+ try{ if(state.view === 'home' && state.unlocked) render(); }catch(e){}
+ }
+@@ -15064,7 +15090,7 @@ render();
+ };
+ if(text){ go(text); return; }
+ DATA.get(DATA.u.ayah(s, a), 10000).then(function(r){ return r.json(); }).then(function(j){
+-if(j && j.data && j.data.text) go(j.data.text); else H.toast('تعذّر جلب نص الآية');
++if(j && j.data && j.data.text) go(qNoBasmala(j.data.text, s, a)); else H.toast('تعذّر جلب نص الآية');
+ }).catch(function(){ H.toast('تعذّر جلب نص الآية'); });
+ },
+ qShareClose(){ state.qShare = null; render(); },
+@@ -16503,7 +16529,7 @@ render();
+ if(state.tv !== tv) return null;
+ return DATA.get(DATA.u.ayah(tv.s, tv.a), 12000).then(function(r){ return r.json(); }).then(function(j){
+ if(state.tv !== tv) return;
+-var t = j && j.data && j.data.text ? String(j.data.text) : '';
++var t = j && j.data && j.data.text ? qNoBasmala(j.data.text, tv.s, tv.a) : '';
+ if(!t) throw new Error('no-ayah');
+ if(j.data && j.data.page && j.data.page >= 1 && j.data.page <= 604) tv.page = j.data.page;
+ tv.raw = '';
+@@ -19048,6 +19074,14 @@ try{ r10TwErrMsg(); }catch(e){}
+ twPaint();
+ }
+ function r10TwNorm(s){ return v4TshNorm(s).replace(/\s+/g, ''); }
++/* البسملة قبل أول آية: تُقبل إن قيلت ولا تُطلب. عدد الكلمات التي تُتجاوز، أو -1 إن لم تكتمل بعد */
++function r10TwBasmala(ref, toks, k){
++if(!ref || ref.nInSurah !== 1 || ref.wi !== 0 || ref.surah === 1 || ref.surah === 9) return 0;
++var B = ['بسم', 'الله', 'الرحمن', 'الرحيم'], n = 0;
++while(n < 4 && k + n < toks.length && r10TwNorm(toks[k + n]) === r10TwNorm(B[n])) n++;
++if(n === 4) return 4;
++return n && k + n >= toks.length ? -1 : 0;
++}
+ function r10TwProcess(toksFin, toksInt){
+ var T = twS(); var active = twActive();
+ if(T.wDone || T.wErrAt >= 0) return;
+@@ -19065,6 +19099,9 @@ if(idx >= active.length) break;
+ var nm = r10TwNorm(all[k]);
+ if(!nm) continue;
+ var ref = active[idx];
++var bs = r10TwBasmala(ref, all, k);
++if(bs < 0) break;
++if(bs){ k += bs - 1; continue; }
+ if(tvEqWord(ref, all[k])){
+ T.wHeardIdx[idx] = all[k];
+ if(T.wSt[idx] !== 1){ T.wSt[idx] = 1; changed = true; }
+@@ -19345,6 +19382,7 @@ return h;
+ }
+ tshEnsureRefs();
+ var active = twActive();
++if(tshInRange(T)) h += '<div class="tsh-listenhint">تسميع آيات الحلقة فقط' + (page.ayahs[page.ayahs.length - 1].number < T.rangeTo ? '، وباقيها في الصفحة التالية' : '') + '. <button class="btn sm" onclick="H.tshWholePage()">سمّع لآخر الصفحة</button></div>';
+ if(T.wPage !== state.page || T.wStartAyah !== (T.startAyah || null) || !T.wSt || T.wSt.length !== active.length || !T.wHeardIdx) twInit();
+ if(!active.length){
+ h += '<div class="tsh-loading"><div class="muted">ما في كلمات في هذه الصفحة</div></div></div></div>';
+@@ -19527,7 +19565,7 @@ if(np === state.page) return;
+ state.page = np; store.set('page', np); markRead(np);
+ state.curPage = null; state.tashmiFetching = false; state.tashmiLoadErr = false;
+ var view = T.view;
+-state.tashmi = Object.assign(tshDefaults(), { view: view, startAyah: null, wordMode: true });
++state.tashmi = Object.assign(tshDefaults(), { view: view, startAyah: null, wordMode: true, rangeFrom: T.rangeFrom, rangeTo: T.rangeTo });
+ render();
+ try{ window.scrollTo(0, 0); }catch(e){}
+ }
