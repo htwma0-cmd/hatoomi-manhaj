@@ -4,12 +4,31 @@
      بدل WebAuthn (مفتاح ECDSA محلي ومحفوظ على الجهاز + تحقق بصمة أصلي قبل التوقيع).
    - التعرّف الصوتي: يستبدل window.SpeechRecognition / webkitSpeechRecognition بنسخة
      تعمل على SpeechRecognizer الأصلي (نفس شكل أحداث Web Speech: onstart/onresult/onerror/onend).
+   - Usage Access: HatNativeBridge.usageAccessGranted() / openUsageAccessSettings() / usageStats(days).
    الواجهة الأصلية المطلوبة (window.HatNative) موثّقة في HATNATIVE-API.md. */
 (function(){
 'use strict';
-if(window.__hatNativeBridge) return;
 var HN = window.HatNative;
 try{ if(!HN || typeof HN.isNative !== 'function' || !HN.isNative()) return; }catch(e){ return; }
+
+/* Usage Access: يضيف/يحدّث واجهة الاستخدام على HatNativeBridge حتى لو نسخة أقدم من الجسر محقونة في الصفحة */
+function attachUsageApi(){
+  try{
+    var B = window.HatNativeBridge;
+    if(!B) return;
+    B.usageAccessGranted = function(){ try{ return (typeof HN.usageAccessGranted === 'function') ? !!HN.usageAccessGranted() : false; }catch(e){ return false; } };
+    B.openUsageAccessSettings = function(){ try{ if(typeof HN.openUsageAccessSettings === 'function') HN.openUsageAccessSettings(); }catch(e){} };
+    B.usageStats = function(days){
+      try{
+        if(typeof HN.usageStatsJson !== 'function') return { granted:false, days:[], apps:[] };
+        var raw = HN.usageStatsJson(days || 1);
+        if(!raw) return { granted:false, days:[], apps:[] };
+        return JSON.parse(raw);
+      }catch(e){ return { granted:false, days:[], apps:[] }; }
+    };
+  }catch(e){}
+}
+if(window.__hatNativeBridge){ attachUsageApi(); return; }
 window.__hatNativeBridge = true;
 
 var seq = 0, pending = {};
@@ -291,10 +310,11 @@ NativeSR.prototype.abort = function(){
 })();
 
 window.HatNativeBridge = {
-  version: '1.0',
+  version: '1.1',
   isNative: true,
   biometricAvailable: bioAvail,
   biometricPrompt: bioPrompt,
   speechAvailable: function(){ try{ return !!HN.speechAvailable(); }catch(e){ return false; } }
 };
+attachUsageApi();
 })();
