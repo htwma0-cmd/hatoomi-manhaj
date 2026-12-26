@@ -1,0 +1,56 @@
+diff --git a/index.html b/index.html
+index 1895437..cc3812c 100644
+--- a/index.html
++++ b/index.html
+@@ -21481,21 +21481,8 @@ HatDlg.confirm({ title:'رابط مزامنة وصل', text:'وصلك رابط 
+ /* ============================================================
+    حتومي ١.٥.١ — تنظيف ١.٥.١: إزالة مفاتيح يتيمة من البيانات · تعريف --txt و--zc · تنقية أدوات الفحص
+    ============================================================ */
+-var ENGUI = { tab: 'trainer' };
+ function v130EnglishHtml(){
+-var tab = ENGUI.tab === 'games' ? 'games' : 'trainer';
+-var src = tab === 'games' ? '/english-games.html' : '/english-trainer.html';
+-var h = '<div class="hscr" id="heng">';
+-h += '<div class="hscr-bar">';
+-h += '<button class="hscr-back" onclick="H.go(\'home\')" aria-label="رجوع إلى الرئيسية">' + icon('back') + '<span>رجوع</span></button>';
+-h += '<div class="hscr-ttl"><b>الإنجليزية A1–C1</b><span>' + (tab === 'games' ? 'الألعاب — ٦ ألعاب على مفردات الكورس' : 'الكورس الكامل — ٦ مستويات · ٧٢ وحدة · ١١٥٢ كلمة') + '</span></div>';
+-h += '</div>';
+-h += '<div class="tabs" style="flex:none;padding:8px 12px 0">' +
+-'<button class="tab' + (tab === 'trainer' ? ' on' : '') + '" onclick="H.v130EngTab(\'trainer\')">الكورس</button>' +
+-'<button class="tab' + (tab === 'games' ? ' on' : '') + '" onclick="H.v130EngTab(\'games\')">الألعاب</button></div>';
+-h += '<iframe class="hscr-frame" id="hengFrame" src="' + src + '" title="الإنجليزية" loading="eager"></iframe>';
+-h += '</div>';
+-return h;
++return v934ScreenHtml('heng', 'الإنجليزية A1–C1', 'الدروس · التدريب والامتحانات · الألعاب', '/english-trainer.html', "H.go('home')", 'رجوع إلى الرئيسية');
+ }
+ function de26B1b2Html(){
+ return '<div class="dtrain" id="dtrain">' +
+@@ -21511,7 +21498,6 @@ var d = String(store.get('u9_desk', 'b')).toLowerCase();
+ if(d !== 'a' && d !== 'c') d = 'b';
+ return v934ScreenHtml('hdesk', 'تخطيط سطح المكتب · ' + d.toUpperCase(), 'معاينة العيّنة ' + d.toUpperCase() + ' — التخطيط المختار لسطح المكتب', '/desktop-sample-' + d + '.html', 'H.v130DeskBack()', 'رجوع إلى الإعدادات');
+ }
+-H.v130EngTab = function(t){ ENGUI.tab = t === 'games' ? 'games' : 'trainer'; render(); window.scrollTo(0,0); };
+ H.v130DeskPreview = function(){ state.view = 'deskprev'; render(); window.scrollTo(0,0); };
+ H.v130DeskBack = function(){ state.view = 'settings'; state.uiSec = 'appearance'; render(); window.scrollTo(0,0); };
+ 
+diff --git a/sw.js b/sw.js
+index 25b114c..312df32 100644
+--- a/sw.js
++++ b/sw.js
+@@ -218,7 +218,7 @@ self.addEventListener('fetch', e => {
+   }
+ 
+   // v1.3.0: بيانات الإنجليزية والألمانية B1/B2 (JSON) — شبكة أولاً ثم نسخة الـshell (يشتغل أوفلاين)
+-  if (url.origin === self.location.origin && /^\/(english-data-(a1|a2|b1|b2|c1|ex)|german-b[12]-(words|grammar|practice))\.json$/.test(url.pathname)) {
++  if (url.origin === self.location.origin && /^\/(english-data-(a1|a2|b1|b2|c1|ex)|english-exam-(ielts|toefl|awl)|english-practice|german-b[12]-(words|grammar|practice))\.json$/.test(url.pathname)) {
+     const pth = url.pathname;
+     e.respondWith((async () => {
+       let hit = null;
+@@ -322,3 +322,7 @@ self.addEventListener('message', e => {
+   if (d.type === 'SKIP_WAITING') self.skipWaiting();
+   if (d.type === 'CLEAR_PAGES') caches.delete(PAGES);
+ });
++
++// English: the practice and exams page and its data. Kept here, away from the lists above, so that it fits beside the other patches.
++SHELL.push('/english-exam.html', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-exam-awl.json', '/english-practice.json');
++FRAME_PAGES['/english-exam.html'] = 'تدريب الإنجليزية وامتحاناتها';
