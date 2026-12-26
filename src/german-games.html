@@ -394,7 +394,7 @@ function pickVoice() {
 const noVoice = () => voiceState === 'none';
 const hush = () => { playId++; if (synth && (synth.speaking || synth.pending)) synth.cancel(); };
 // Speaks the parts one after the other. each(i) runs before part i, end(ok) once at the end; a newer call stops this one.
-function speakAll(parts, { slow, each, end } = {}) {
+function speakAll(parts, { slow, pitch, each, end } = {}) {
   if (noVoice()) { end?.(false); return; }
   hush(); const id = playId; let i = 0;
   const next = () => {
@@ -402,7 +402,7 @@ function speakAll(parts, { slow, each, end } = {}) {
     if (i >= parts.length) { end?.(true); return; }
     const u = utter = new SpeechSynthesisUtterance(parts[i]);      // kept in a variable: Chrome can drop it mid-speech otherwise
     u.lang = 'de-DE'; if (voice) u.voice = voice;
-    u.rate = slow ? 0.6 : 0.95;
+    u.rate = slow ? 0.6 : 0.95; if (pitch) u.pitch = pitch[i];
     u.onend = () => { if (id === playId) { i++; next(); } };
     u.onerror = e => { if (id !== playId) return; if (e.error !== 'interrupted' && e.error !== 'canceled') soundFailed(); end?.(false); };
     each?.(i); synth.speak(u);
@@ -1029,7 +1029,7 @@ function homeScreen() {
     h('section', { cls:'panel stack' }, unitHead(d), road(d.stations, now)),
     h('h2', {}, 'كل الموضوعات'),
     h('ul', { cls:'decks' }, db().decks.map(u => h('li', {}, btn(`${u.ar}، أكملت ${unitDone(u)} من ${u.stations.length} محطات`, () => go('unit/' + u.id), 'deck', h('span', { cls:'row' }, h('span', { cls:'grow' }, h('strong', {}, u.ar), h('br'), h('span', { cls:'muted small' }, de(u.de))), unitDone(u) === u.stations.length && h('span', { cls:'done' }, 'مكتمل')), bar(unitDone(u), u.stations.length, 'المحطات المكتملة'), h('span', { cls:'small muted num' }, `أكملت ${unitDone(u)} من ${u.stations.length}`))))),
-    h('div', { cls:'links' }, h('a', { cls:'linkbtn', href:state.level === 'a1' ? 'german-trainer.html' : 'german-b1b2.html' }, state.level === 'a1' ? 'دروس الكلمات والمراجعة المتباعدة' : 'القواعد والقراءة والاختبار لهذا المستوى'))
+    h('div', { cls:'links' }, h('a', { cls:'linkbtn', href:'german.html' }, 'العودة إلى الدروس والتدريب'))
   ] };
 }
 const unitHead = d => h('div', {}, h('h2', {}, d.ar), h('p', { cls:'muted small' }, de(d.de)), h('p', { cls:'small muted num' }, `أكملت ${unitDone(d)} من ${d.stations.length}`));
