@@ -502,3 +502,12 @@ html.desk-on body.tsh-reader:not(.chromeless) .tsh-reader .stage{left:auto}
   html.desk-on body.tsh-reader:not(.chromeless) .tsh-reader .page-pill{translate:180px 0}
   html.desk-on body.tsh-reader:not(.chromeless) #tshDock .tw-strip{max-height:34dvh}
 }
+/* The plan of a khatma: a name over each field, and the ready plans in one row */
+html.desk .shell .sec-title[hidden]{display:none}
+html.desk .desk-field{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px}
+html.desk .kh-form .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html.desk .kh-form .btns .primary{grid-column:1/-1}
+html.desk.desk-phone .kh-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.desk.desk-phone .desk-field:first-child{grid-column:1/-1}
+/* The count of finished lessons stands clear of the lessons */
+html.desk .shell>.s7-bar,html.desk .shell>.progress{margin-bottom:12px}
