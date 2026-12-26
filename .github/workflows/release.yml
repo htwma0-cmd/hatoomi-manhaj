@@ -1,0 +1,19 @@
+name: Publish release assets
+on:
+  push:
+    tags: ['v1.6.2']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sha256sum -c --quiet SHA256SUMS
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.6.2 --draft --verify-tag --title 'v1.6.2' --notes-file NOTES.md
+          gh release upload v1.6.2 assets/*
+          test "$(gh release view v1.6.2 --json assets --jq '.assets | length')" = "$(ls assets | wc -l)"
+          gh release edit v1.6.2 --draft=false --latest

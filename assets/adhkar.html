@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<!-- Hatoomi adhkar: reader with a tasbeeh ring, saved counters and reminders. Standalone, no libraries.
+     Texts, counts and sources come from adhkar.json next to this file. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الأذكار | حتومي</title>
+<meta name="description" content="أذكار صحيحة بمصادرها، مع عداد تسبيح محفوظ وتذكيرات.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b53'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+/* ===== Design tokens: same names and values as design-lab.html ===== */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f7f4ed,#07130f);
+  --panel:light-dark(#ffffff,#10201a);
+  --panel-2:light-dark(#f1ecdf,#182e26);
+  --line:light-dark(#d9d2c0,#26403580);
+  --line-strong:light-dark(#8b8a78,#5f8073);
+  --text:light-dark(#15241e,#e9f1ec);
+  --muted:light-dark(#566860,#9bb3a9);
+  --accent:light-dark(#0f6b53,#31c79a);
+  --on-accent:light-dark(#ffffff,#04140e);
+  --accent-soft:light-dark(#dcebe4,#17392e);
+  --gold:light-dark(#8a6415,#d9b665);
+  --gold-soft:light-dark(#f5ecd6,#2b2714);
+  --danger:light-dark(#b03a20,#ff8a7a);
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
+  --tap:44px; --navh:62px; --shell:960px; --ring:216px;
+  --safe:env(safe-area-inset-bottom,0px);
+  --r-sm:8px; --r-md:12px; --r-lg:18px;
+  --sh-2:0 14px 40px light-dark(rgba(25,45,35,.2),rgba(0,0,0,.6));
+  --font:'IBM Plex Sans Arabic','Segoe UI',system-ui,Tahoma,sans-serif;
+  --font-text:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;
+  --fs-xs:12px; --fs-sm:13px; --fs-md:15px; --fs-lg:17px; --fs-xl:22px; --fs-num:54px;
+  --fs-text:26px;
+}
+[data-theme=light]{color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+
+/* ===== Base ===== */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-md)/1.65 var(--font);
+  padding-bottom:calc(var(--navh) + var(--safe) + var(--sp-6));-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1{font-size:var(--fs-xl);line-height:1.35}
+h1:focus{outline:0}
+h2{font-size:var(--fs-lg);line-height:1.4}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.shell{max-width:var(--shell);margin:0 auto;padding:var(--sp-4) var(--sp-4)}
+.stack{display:flex;flex-direction:column;gap:var(--sp-4)}
+.row{display:flex;align-items:center;gap:var(--sp-2)}
+.grow{flex:1;min-width:0}
+.wrap{flex-wrap:wrap}
+.wrap>.grow{min-width:120px}
+.muted{color:var(--muted)}
+.small{font-size:var(--fs-sm)}
+
+/* ===== Controls ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-width:var(--tap);min-height:var(--tap);
+  padding:0 var(--sp-4);border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--panel);font-weight:600}
+a.btn{color:inherit;text-decoration:none}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.icon{padding:0;border-color:transparent;background:transparent}
+.btn.bad{color:var(--danger)}
+.btn:disabled{opacity:.4;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.chip{min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-3);border:1px solid var(--line-strong);border-radius:var(--tap);background:var(--panel);font-weight:600}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.in{width:100%;min-width:0;min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel);font-size:16px}
+.field{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.field>span{font-size:var(--fs-sm);color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-4)}
+.switch{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--tap);width:100%;padding:0;border:0;background:none;text-align:start}
+.switch i{position:relative;width:50px;height:30px;flex:none;border-radius:30px;border:2px solid var(--line-strong);background:var(--panel-2)}
+.switch i::after{content:"";position:absolute;inset-block:3px;inset-inline-start:3px;width:20px;border-radius:50%;background:var(--line-strong);transition:transform .16s}
+.switch[aria-checked=true] i{background:var(--accent);border-color:var(--accent)}
+.switch[aria-checked=true] i::after{background:var(--on-accent);transform:translateX(-20px)}
+
+/* ===== Lists ===== */
+.list{display:grid;gap:var(--sp-2)}
+.item{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:64px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);text-align:start}
+.item b{display:block;font-weight:600;line-height:1.5}
+.item .small{display:block}
+.dot{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;
+  background:radial-gradient(closest-side,var(--panel) 80%,transparent 82%),conic-gradient(var(--accent) var(--p),var(--panel-2) 0)}
+.dot.done{background:var(--accent);color:var(--on-accent)}
+.bar{height:8px;border-radius:8px;background:var(--panel-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+
+/* ===== Reader ===== */
+.reader{display:grid;gap:var(--sp-4)}
+.text{font-family:var(--font-text);font-size:calc(var(--fs-text) * var(--zoom,1));line-height:2.05;white-space:pre-line;overflow-wrap:anywhere;text-align:center}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-1);margin-top:var(--sp-3)}
+.steps span{min-width:34px;padding:2px 8px;border-radius:20px;background:var(--panel-2);font-size:var(--fs-sm);text-align:center;font-variant-numeric:tabular-nums}
+.steps .on{outline:2px solid var(--accent)}
+.steps .done{background:var(--accent);color:var(--on-accent)}
+.count{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3)}
+.ring{position:relative;width:var(--ring);height:var(--ring);padding:0;border:0;border-radius:50%;background:var(--panel);box-shadow:var(--sh-2);user-select:none;-webkit-user-select:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .t{stroke:var(--panel-2)}
+.ring .v{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .16s}
+.ring .zero{opacity:0}
+.ring span{position:relative;display:block}
+.ring .n{font-size:var(--fs-num);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.ring .of{color:var(--muted);font-size:var(--fs-sm)}
+.ring:active{transform:scale(.975)}
+.ring.done .n{color:var(--accent)}
+.meta{display:grid;gap:var(--sp-2)}
+.meta dt{font-size:var(--fs-sm);color:var(--muted)}
+.meta dd{margin:0}
+.differ{background:var(--gold-soft);border-radius:var(--r-md);padding:var(--sp-3)}
+.differ b{color:var(--gold)}
+@media(min-width:900px){
+  .reader{grid-template-columns:minmax(0,1fr) 280px;align-items:start}
+  .reader .count{grid-column:2;grid-row:1/4;position:sticky;top:var(--sp-4)}
+  .list.wide{grid-template-columns:1fr 1fr}
+}
+
+/* ===== Reminder banner, toast, bottom bar ===== */
+#banner{position:fixed;z-index:6;inset-block-start:var(--sp-2);inset-inline:var(--sp-2);max-width:560px;margin:0 auto;box-shadow:var(--sh-2);border-color:var(--accent)}
+#banner .row{flex-wrap:wrap;margin-top:var(--sp-2)}
+#toast{position:fixed;z-index:7;bottom:calc(var(--navh) + var(--safe) + var(--sp-3));left:50%;transform:translateX(-50%);max-width:calc(100% - var(--sp-6));padding:var(--sp-2) var(--sp-4);
+  border-radius:var(--r-md);background:var(--text);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .18s}
+#toast.on{opacity:1}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding-bottom:var(--safe)}
+nav div{display:flex;max-width:var(--shell);margin:0 auto}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:var(--navh);font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-decoration:none}
+nav a[aria-current=page]{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.ring:active{transform:none}}
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-1.6v13.8c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.4C17 4 14 4.400 12 6Zm0 0v13.800"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.500 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15ZM10 21h4"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m14.500 6-6 6 6 6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 5 11l4 4M5 11h9a5 5 0 0 1 0 10h-2"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+</svg>
+<main class="shell" id="app"></main>
+<div id="banner" class="card" role="alertdialog" aria-labelledby="banText" hidden>
+  <b id="banText"></b>
+  <div class="row"><button class="btn main" data-act="ban-go">ابدأ</button><button class="btn" data-act="ban-later">بعد 10 دقائق</button><button class="btn" data-act="ban-close">إغلاق</button></div>
+</div>
+<div id="toast" role="status"></div>
+<nav aria-label="أقسام الصفحة"><div>
+  <a href="#/list" data-tab="list"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>الأذكار</a>
+  <a href="#/free" data-tab="free"><svg class="i" aria-hidden="true"><use href="#i-ring"/></svg>المسبحة</a>
+  <a href="#/set" data-tab="set"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>التذكيرات</a>
+</div></nav>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const pad = n => String(n).padStart(2, '0');
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fmtTime = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${pad(m)} ${h < 12 ? 'ص' : 'م'}`; };
+
+/* ================= Saved state =================
+   counts: today's progress, keyed "section/item"; it starts again every day.
+   free: the open-ended counter, which never resets on its own. */
+const KEY = 'hatoomi.adhkar';
+const PHRASES = ['سُبْحَانَ اللَّهِ', 'الْحَمْدُ لِلَّهِ', 'اللَّهُ أَكْبَرُ', 'لَا إِلَهَ إِلَّا اللَّهُ', 'أَسْتَغْفِرُ اللَّهَ', 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ'];
+const fresh = () => ({
+  day: dayKey(), counts: {}, today: 0, total: 0,
+  free: {phrase: PHRASES[0], target: 33, by: {}, own: []},
+  opt: {vibrate: true, auto: true, zoom: 1, theme: ''},
+  reminders: [
+    {id: 'r1', section: 'morning', time: '06:00', on: false, last: ''},
+    {id: 'r2', section: 'evening', time: '17:00', on: false, last: ''},
+    {id: 'r3', section: 'sleep', time: '22:30', on: false, last: ''}
+  ]
+});
+let saveOk = true;
+function load() {
+  const base = fresh();
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (!s || typeof s !== 'object') return base;
+    return {...base, ...s, free: {...base.free, ...s.free}, opt: {...base.opt, ...s.opt}, reminders: Array.isArray(s.reminders) ? s.reminders : base.reminders};
+  } catch (e) { return base; }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); saveOk = true; }
+  catch (e) { if (saveOk) toast('تعذّر الحفظ على هذا الجهاز'); saveOk = false; }
+}
+let S = load();
+/* A new day clears the day's progress. Returns true when it did. */
+function rollDay() {
+  if (S.day === dayKey()) return false;
+  S.day = dayKey(); S.counts = {}; S.today = 0; save(); return true;
+}
+
+/* ================= Data ================= */
+let D = null;
+const DATA = 'adhkar.json';
+const valid = d => d && Array.isArray(d.items) && Array.isArray(d.categories) && d.items.every(i => i.id && Array.isArray(i.sections) && Array.isArray(i.steps) && i.steps.length && i.steps.every(s => s.count > 0) && i.source);
+async function loadData() {
+  try {
+    const r = await fetch(DATA);
+    if (!r.ok) throw Error(r.status);
+    const copy = r.clone(), d = await r.json();
+    if (!valid(d)) throw Error('format');
+    if ('caches' in window) caches.open('hatoomi-adhkar').then(c => c.put(DATA, copy)).catch(() => {});
+    return d;
+  } catch (e) { // offline: the last copy that worked
+    try { const c = await (await caches.open('hatoomi-adhkar')).match(DATA); const d = c && await c.json(); return valid(d) ? d : null; }
+    catch (x) { return null; }
+  }
+}
+const sections = () => D.categories.flatMap(c => c.sections.map(s => ({...s, cat: c.id})));
+const sectionOf = id => sections().find(s => s.id === id);
+const itemsOf = sec => D.items.filter(i => i.sections.includes(sec));
+
+/* ================= Counting ================= */
+const keyOf = (sec, it) => sec + '/' + it.id;
+const stepsOf = (it, c) => (c.a && it.alternatives && it.alternatives[c.a - 1] || it).steps;
+const get = (sec, it) => S.counts[keyOf(sec, it)] || {a: 0, s: 0, n: 0};
+const isDone = (sec, it) => { const c = get(sec, it); return c.s >= stepsOf(it, c).length; };
+function progress(sec, it) {
+  const c = get(sec, it), st = stepsOf(it, c), all = st.reduce((a, s) => a + s.count, 0);
+  return {all, now: st.slice(0, c.s).reduce((a, s) => a + s.count, 0) + c.n};
+}
+function bump(n) { S.today = Math.max(0, S.today + n); S.total = Math.max(0, S.total + n); }
+/* One press. Returns 'step' or 'done' when it closed something. */
+function press(sec, it) {
+  const c = {...get(sec, it)}, st = stepsOf(it, c);
+  if (c.s >= st.length) return '';
+  let r = 'tap';
+  c.n++; bump(1);
+  if (c.n >= st[c.s].count) { c.s++; c.n = 0; r = c.s >= st.length ? 'done' : 'step'; }
+  S.counts[keyOf(sec, it)] = c; save(); return r;
+}
+function unpress(sec, it) {
+  const c = {...get(sec, it)}, st = stepsOf(it, c);
+  if (c.n > 0) c.n--; else if (c.s > 0) { c.s--; c.n = st[c.s].count - 1; } else return;
+  bump(-1); S.counts[keyOf(sec, it)] = c; save();
+}
+/* Browsers refuse vibration, with a console error, before the first touch */
+const buzz = p => { if (S.opt.vibrate && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(p); };
+
+/* ================= Views ================= */
+const route = () => { const p = location.hash.replace(/^#\/?/, '').split('/'); return {tab: p[0] || 'list', a: p[1], b: p[2]}; };
+const nowSection = () => { const h = new Date().getHours(); return h >= 3 && h < 14 ? 'morning' : h < 22 && h >= 14 ? 'evening' : 'sleep'; };
+const RING = (id, label) => `<button class="ring" id="${id}" data-act="${id}" aria-label="${label}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="53"/><circle class="v" cx="60" cy="60" r="53" pathLength="100"/></svg><span class="n"></span><span class="of"></span></button>`;
+const head = (t, extra = '') => `<div class="row"><h1 class="grow" tabindex="-1">${esc(t)}</h1>${extra}</div>`;
+let timer = 0;
+
+function viewList(sec) {
+  const s = sectionOf(sec) || sectionOf(nowSection()) || sections()[0], cat = D.categories.find(c => c.id === s.cat);
+  const list = itemsOf(s.id), done = list.filter(i => isDone(s.id, i)).length;
+  const next = list.findIndex(i => !isDone(s.id, i));
+  return `<div class="stack">${head('الأذكار', `<button class="btn icon" data-act="theme" aria-label="تبديل الوضع الليلي">${ico('theme')}</button>`)}
+  <div class="chips" role="group" aria-label="الأقسام">${D.categories.map(c => `<button class="chip" data-act="go" data-to="#/list/${esc(c.sections.some(x => x.id === nowSection()) ? nowSection() : c.sections[0].id)}" aria-pressed="${c.id === cat.id}">${esc(c.title)}</button>`).join('')}</div>
+  ${cat.sections.length > 1 ? `<div class="chips" role="group" aria-label="الوقت">${cat.sections.map(x => `<button class="chip" data-act="go" data-to="#/list/${esc(x.id)}" aria-pressed="${x.id === s.id}">${esc(x.title)}</button>`).join('')}</div>` : ''}
+  <section class="card stack" aria-label="تقدمك">
+    <div class="row"><h2 class="grow">${esc(s.title)}</h2><span class="muted">${done} من ${list.length}</span></div>
+    <div class="bar" role="progressbar" aria-label="ما أنجزته" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="${done}"><i style="width:${done / list.length * 100}%"></i></div>
+    <div class="row">${next < 0 ? '<span class="grow">أتممتها، تقبّل الله.</span>' : `<button class="btn main grow" data-act="go" data-to="#/read/${esc(s.id)}/${next}">${done || list.some(i => progress(s.id, i).now) ? 'أكمل' : 'ابدأ'}</button>`}
+    ${list.some(i => progress(s.id, i).now) ? '<button class="btn" data-act="reset-sec" data-sec="' + esc(s.id) + '">من جديد</button>' : ''}</div>
+  </section>
+  <ul class="list wide">${list.map((i, n) => {
+    const p = progress(s.id, i), d = isDone(s.id, i);
+    return `<li><button class="item" data-act="go" data-to="#/read/${esc(s.id)}/${n}"><span class="dot${d ? ' done' : ''}" style="--p:${p.now / p.all * 100}%">${d ? ico('check') + '<span class="sr">تم</span>' : p.all + '×'}</span><span class="grow"><b>${esc(i.title)}</b><span class="small muted">${esc([i.when, i.source.takhrij].filter(Boolean).join('. '))}</span></span></button></li>`;
+  }).join('')}</ul></div>`;
+}
+
+function viewRead(sec, n) {
+  const list = itemsOf(sec), it = list[n], c = get(sec, it), src = it.source;
+  const graders = src.refs.flatMap(r => (r.graders || []).map(g => `${g.by}: ${g.grade} (${r.book} ${r.number})`));
+  return `<div class="stack"><div class="row"><a class="btn icon" href="#/list/${esc(sec)}" aria-label="رجوع إلى القائمة">${ico('prev')}</a>
+    <div class="grow"><h1 tabindex="-1">${esc(it.title)}</h1><span class="small muted">${esc(sectionOf(sec).title)}، ${n + 1} من ${list.length}${it.when ? '. ' + esc(it.when) : ''}</span></div></div>
+  <div class="reader">
+    <section class="card" aria-label="نص الذكر"><div class="text" id="text"></div><div class="steps" id="steps"></div></section>
+    <div class="count">${RING('ring', 'عدّ')}
+      <div class="row"><button class="btn icon" data-act="nav" data-n="${n - 1}" aria-label="الذكر السابق"${n ? '' : ' disabled'}>${ico('prev')}</button>
+      <button class="btn" data-act="undo">${ico('undo')}تراجع</button><button class="btn" data-act="reset">صفّر</button>
+      <button class="btn icon" data-act="nav" data-n="${n + 1}" aria-label="الذكر التالي"${n < list.length - 1 ? '' : ' disabled'}>${ico('next')}</button></div></div>
+    ${it.alternatives ? `<section class="card stack"><h2>صيغ أخرى ثابتة</h2><div class="chips" role="group" aria-label="اختر الصيغة">${[{label: 'الأساسية', source: src.takhrij}, ...it.alternatives].map((a, k) => `<button class="chip" data-act="alt" data-k="${k}" aria-pressed="${k === (c.a || 0)}">${esc(a.label)}</button>`).join('')}</div><p class="small muted">${esc(c.a ? it.alternatives[c.a - 1].source : src.takhrij)}</p></section>` : ''}
+    <section class="card stack" aria-label="المصدر">
+      ${it.virtue ? `<div><h2>ما ورد فيه</h2><p>${esc(it.virtue)}</p></div>` : ''}
+      ${it.differ ? `<p class="differ"><b>فيه خلاف: </b>${esc(it.differ)}</p>` : ''}
+      ${it.note ? `<p>${esc(it.note)}</p>` : ''}
+      ${it.countStated === false ? '<p class="muted small">لم يذكر الحديث عددًا، فالعدد هنا مرة واحدة.</p>' : ''}
+      <dl class="meta"><div><dt>التخريج</dt><dd>${esc(src.takhrij)}</dd></div><div><dt>الراوي</dt><dd>${esc(src.narrator)}</dd></div><div><dt>الدرجة</dt><dd>${esc(src.grade)}</dd></div>
+      ${it.quran ? `<div><dt>من القرآن</dt><dd>${esc(it.quran)}</dd></div>` : ''}</dl>
+      ${graders.length ? `<details><summary style="min-height:var(--tap);display:list-item;padding-block:10px;cursor:pointer">أحكام العلماء بالتفصيل</summary><ul class="small">${graders.map(g => `<li>${esc(g)}</li>`).join('')}</ul></details>` : ''}
+    </section>
+  </div></div>`;
+}
+/* Repaints only what a press changes */
+function setRing(el, n, of, done, label) {
+  el.classList.toggle('done', done);
+  el.querySelector('.n').textContent = done ? '✓' : n;
+  el.querySelector('.of').textContent = done ? 'تم' : of ? 'من ' + of : 'بلا حد';
+  const f = done ? 1 : of ? n / of : 0, v = el.querySelector('.v');
+  v.style.strokeDashoffset = 100 - f * 100; v.classList.toggle('zero', !f);
+  el.setAttribute('aria-label', label);
+}
+function paintRead() {
+  const {a: sec, b} = route(), it = itemsOf(sec)[+b], c = get(sec, it), st = stepsOf(it, c), done = c.s >= st.length, cur = st[Math.min(c.s, st.length - 1)];
+  $('text').textContent = cur.text;
+  $('steps').hidden = st.length < 2;
+  $('steps').innerHTML = st.map((s, k) => `<span class="${k < c.s ? 'done' : k === c.s ? 'on' : ''}">${k < c.s ? '✓' : s.count + '×'}</span>`).join('');
+  setRing($('ring'), c.n, cur.count, done, done ? 'تم هذا الذكر' : `عدّ، ${c.n} من ${cur.count}`);
+}
+
+const freeCount = () => S.free.by[S.free.phrase] || {n: 0, rounds: 0, total: 0};
+function viewFree() {
+  const f = S.free;
+  return `<div class="stack">${head('المسبحة')}
+  <div class="reader"><section class="card stack"><p class="text">${esc(f.phrase)}</p>
+    <div class="chips" role="group" aria-label="الذكر">${[...PHRASES, ...f.own].map((p, k) => `<button class="chip" data-act="phrase" data-k="${k}" aria-pressed="${p === f.phrase}">${esc(p.replace(/[\u064B-\u0652]/g, ''))}</button>`).join('')}</div>
+    <form class="row" data-form="own"><input class="in" name="own" maxlength="120" aria-label="أضف ذكرًا من عندك" placeholder="أضف ذكرًا من عندك"><button class="btn">أضف</button></form>
+    ${f.own.includes(f.phrase) ? '<button class="btn bad" data-act="own-del">احذف هذا الذكر</button>' : ''}</section>
+  <div class="count">${RING('fring', 'سبّح')}<p id="fstat" class="muted"></p>
+    <div class="row"><button class="btn" data-act="fundo">${ico('undo')}تراجع</button><button class="btn" data-act="freset">صفّر</button></div></div>
+  <section class="card stack"><h2>الهدف</h2><div class="chips" role="group" aria-label="الهدف">${[33, 34, 100, 0].map(t => `<button class="chip" data-act="target" data-t="${t}" aria-pressed="${t === f.target}">${t || 'بلا حد'}</button>`).join('')}</div>
+    <form class="row" data-form="target"><input class="in" name="t" type="number" inputmode="numeric" min="1" max="100000" aria-label="هدف آخر" placeholder="هدف آخر"><button class="btn">اختر</button></form>
+    <p class="muted small" id="ftot"></p></section></div></div>`;
+}
+function paintFree() {
+  const c = freeCount(), t = S.free.target;
+  setRing($('fring'), c.n, t, false, t ? `سبّح، ${c.n} من ${t}` : `سبّح، ${c.n}`);
+  $('fstat').textContent = `الدورات: ${c.rounds}، المجموع: ${c.total}`;
+  $('ftot').textContent = `عدد اليوم في الصفحة كلها: ${S.today}، ومنذ البداية: ${S.total}.`;
+}
+function pressFree(d) {
+  const t = S.free.target, c = {...freeCount()};
+  if (d > 0) {
+    if (t && c.n >= t) c.n = 0; // the full ring stays on screen until the next press
+    c.n++; c.total++; if (t && c.n === t) { c.rounds++; buzz([60, 60, 60]); toast('اكتملت الدورة'); } else buzz(12);
+  } else {
+    if (!c.n || !c.total) return;
+    if (t && c.n === t && c.rounds) c.rounds--;
+    c.n--; c.total--;
+  }
+  S.free.by[S.free.phrase] = c; bump(d); save(); paintFree();
+}
+
+function viewSet() {
+  const perm = 'Notification' in window ? Notification.permission : 'none', o = S.opt;
+  const sw = (act, on, label, extra = '') => `<button class="switch" role="switch" aria-checked="${!!on}" data-act="${act}" ${extra}><i aria-hidden="true"></i><span class="grow">${label}</span></button>`;
+  return `<div class="stack">${head('التذكيرات')}
+  <section class="card stack"><p>التذكير يظهر ما دامت هذه الصفحة مفتوحة. ولو فاتك وهي مغلقة، يظهر عند فتحها في نفس اليوم خلال 6 ساعات. لتذكير يعمل والصفحة مغلقة، أضف المواعيد إلى تقويم جهازك.</p>
+    ${perm === 'default' ? '<button class="btn main" data-act="perm">اسمح بالإشعارات</button>' : `<p class="small muted">${{granted: 'الإشعارات مسموحة.', denied: 'الإشعارات ممنوعة من إعدادات المتصفح، فسيظهر التذكير داخل الصفحة فقط.', none: 'هذا المتصفح لا يدعم الإشعارات، فسيظهر التذكير داخل الصفحة فقط.'}[perm]}</p>`}
+    <button class="btn" data-act="ics"${S.reminders.some(r => r.on) ? '' : ' disabled'}>أضف المفعّل منها إلى التقويم</button></section>
+  <ul class="list">${S.reminders.map(r => { const t = (sectionOf(r.section) || {title: ''}).title; return `<li class="card"><div class="row wrap"><div class="grow">${sw('rem', r.on, `<b>${esc(t)}</b>`, `data-id="${esc(r.id)}" aria-label="تذكير ${esc(t)}"`)}</div>
+    <input class="in" style="width:130px" type="time" value="${esc(r.time)}" data-time="${esc(r.id)}" aria-label="وقت تذكير ${esc(t)}"><button class="btn icon bad" data-act="rem-del" data-id="${esc(r.id)}" aria-label="احذف تذكير ${esc(t)}">✕</button></div></li>`; }).join('') || '<li class="muted">لا توجد تذكيرات.</li>'}</ul>
+  <form class="card stack" data-form="rem"><h2>تذكير جديد</h2><div class="row wrap"><label class="field grow"><span>القسم</span><select class="in" name="section">${sections().map(s => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('')}</select></label>
+    <label class="field"><span>الوقت</span><input class="in" name="time" type="time" value="13:00" required></label></div><button class="btn main">أضف</button></form>
+  <section class="card stack"><h2>القراءة والعد</h2>${sw('opt', o.vibrate, 'اهتزاز مع العد', 'data-k="vibrate"')}${sw('opt', o.auto, 'انتقل للذكر التالي عند التمام', 'data-k="auto"')}
+    <div class="row"><span class="grow">حجم النص</span><button class="btn" data-act="zoom" data-d="-1" aria-label="صغّر النص"${o.zoom <= .8 ? ' disabled' : ''}>أ−</button><output class="small">${Math.round(o.zoom * 100)}%</output><button class="btn" data-act="zoom" data-d="1" aria-label="كبّر النص"${o.zoom >= 1.8 ? ' disabled' : ''}>أ+</button></div>
+    <p class="text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p></section>
+  <section class="card stack"><h2>عن المصادر</h2><p>${esc(D.policy)}</p>
+    <h2>أذكار مشهورة لم نضعها</h2><ul class="stack">${(D.excluded || []).map(x => `<li><b>${esc(x.title)}</b><br><span class="small muted">${esc(x.why)}. ${esc(x.source)}</span></li>`).join('')}</ul></section></div>`;
+}
+
+function viewMissing() {
+  return `<div class="stack">${head('الأذكار')}<section class="card stack"><p>لم يُحمَّل ملف الأذكار. تأكد من الاتصال ثم أعد المحاولة.</p><button class="btn main" data-act="retry">أعد المحاولة</button>
+  <label class="field"><span>أو اختر الملف adhkar.json من جهازك</span><input class="in" style="padding-block:8px" type="file" accept=".json,application/json" id="pick"></label></section></div>`;
+}
+
+function render(focus) {
+  clearTimeout(timer);
+  let r = route();
+  document.documentElement.style.setProperty('--zoom', S.opt.zoom);
+  if (D && r.tab === 'read' && !(sectionOf(r.a) && itemsOf(r.a)[+r.b])) { location.replace('#/list'); return; }
+  $('app').innerHTML = !D ? viewMissing() : r.tab === 'read' ? viewRead(r.a, +r.b) : r.tab === 'free' ? viewFree() : r.tab === 'set' ? viewSet() : viewList(r.a);
+  if (D && r.tab === 'read') paintRead();
+  if (D && r.tab === 'free') paintFree();
+  document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', false));
+  const tab = ['free', 'set'].includes(r.tab) ? r.tab : 'list';
+  document.querySelector(`nav [data-tab=${tab}]`).setAttribute('aria-current', 'page');
+  if (focus) { scrollTo(0, 0); const h = document.querySelector('h1'); if (h) h.focus({preventScroll: true}); }
+}
+/* Re-render in place and keep the focus on the control that was used */
+function refresh() {
+  const e = document.activeElement, d = e && e.dataset || {};
+  const sel = d.act && `[data-act="${d.act}"]` + ['k', 'id', 't', 'd', 'to'].filter(k => d[k] !== undefined).map(k => `[data-${k}="${CSS.escape(d[k])}"]`).join('');
+  render();
+  const n = sel && document.querySelector(sel); if (n) n.focus({preventScroll: true});
+}
+let toastT = 0;
+function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 2200); }
+
+/* ================= Reminders ================= */
+const LATE = 6 * 3600e3;
+let ban = null;
+const dueAt = r => { const [h, m] = r.time.split(':').map(Number), d = new Date(); d.setHours(h, m, 0, 0); return d.getTime(); };
+const passed = t => dueAt({time: t}) <= Date.now();
+async function notify(title, tag) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const o = {body: 'اضغط للبدء', tag, lang: 'ar', dir: 'rtl'};
+  try { // Android shows notifications only through a service worker
+    const g = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    if (g && g.active) return await g.showNotification(title, o);
+  } catch (e) { /* fall through to a page notification */ }
+  try { const n = new Notification(title, o); n.onclick = () => { focus(); n.close(); }; } catch (e) { /* the banner is enough */ }
+}
+function tick() {
+  if (rollDay() && D) refresh();
+  if (!D || ban) return;
+  const now = Date.now(), day = dayKey();
+  const r = S.reminders.find(x => x.on && sectionOf(x.section) && (x.snooze ? x.snooze <= now : x.last !== day && dueAt(x) <= now && now - dueAt(x) < LATE));
+  if (!r) return;
+  ban = r.id;
+  const text = 'حان وقت: ' + sectionOf(r.section).title;
+  $('banText').textContent = text; $('banner').hidden = false;
+  buzz([80, 60, 80]); notify(text, 'adhkar-' + r.id);
+}
+function closeBan(snooze) {
+  const r = S.reminders.find(x => x.id === ban);
+  if (r) { r.last = dayKey(); if (snooze) r.snooze = Date.now() + 600e3; else delete r.snooze; save(); }
+  ban = null; $('banner').hidden = true; return r;
+}
+/* Calendar file: one daily event with an alarm for each active reminder */
+function icsText() {
+  const d = dayKey().replace(/-/g, ''), stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+  const fold = l => { const e = new TextEncoder(); let out = '', n = 0; for (const c of l) { const b = e.encode(c).length; if (n + b > 73) { out += '\r\n '; n = 1; } out += c; n += b; } return out; };
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hatoomi//adhkar//AR'];
+  for (const r of S.reminders.filter(x => x.on)) {
+    const t = 'أذكار: ' + sectionOf(r.section).title;
+    L.push('BEGIN:VEVENT', `UID:adhkar-${r.id}@hatoomi`, 'DTSTAMP:' + stamp, `DTSTART:${d}T${r.time.replace(':', '')}00`, 'DURATION:PT10M', 'RRULE:FREQ=DAILY', 'SUMMARY:' + t, 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0M', 'DESCRIPTION:' + t, 'END:VALARM', 'END:VEVENT');
+  }
+  return [...L, 'END:VCALENDAR', ''].map(fold).join('\r\n');
+}
+
+/* ================= Actions ================= */
+const cur = () => { const r = route(); return [r.a, itemsOf(r.a)[+r.b], +r.b]; };
+function move(n) { const {a} = route(); location.replace(`#/read/${a}/${n}`); }
+const A = {
+  go: d => { location.hash = d.to; },
+  theme: () => { const dark = getComputedStyle(document.documentElement).colorScheme === 'dark' || (!S.opt.theme && matchMedia('(prefers-color-scheme:dark)').matches); S.opt.theme = dark ? 'light' : 'dark'; save(); applyTheme(); },
+  ring: () => {
+    if (rollDay()) toast('بدأ يوم جديد، فبدأ العد من جديد');
+    clearTimeout(timer);
+    const [sec, it, n] = cur(), r = press(sec, it), list = itemsOf(sec);
+    paintRead();
+    if (r === 'tap') return buzz(12);
+    if (r === 'step') { buzz([40, 40, 40]); return toast('انتقل إلى التالي'); }
+    if (r === 'done') {
+      buzz([70, 50, 70]);
+      if (list.every(i => isDone(sec, i))) { toast('أتممت القسم، تقبّل الله'); timer = setTimeout(() => { location.hash = '#/list/' + sec; }, 1200); return; }
+      toast('تم');
+    }
+    if (S.opt.auto || !r) { // the next one that is still open, going round to the start
+      const k = list.findIndex((i, x) => x > n && !isDone(sec, i)), to = k < 0 ? list.findIndex(i => !isDone(sec, i)) : k;
+      if (to >= 0) timer = setTimeout(() => move(to), r ? 650 : 0);
+    }
+  },
+  undo: () => { clearTimeout(timer); unpress(...cur()); paintRead(); },
+  reset: () => { clearTimeout(timer); const [sec, it] = cur(), c = get(sec, it); S.counts[keyOf(sec, it)] = {a: c.a, s: 0, n: 0}; save(); paintRead(); },
+  nav: d => move(+d.n),
+  alt: d => { const [sec, it] = cur(); S.counts[keyOf(sec, it)] = {a: +d.k, s: 0, n: 0}; save(); refresh(); },
+  'reset-sec': d => { itemsOf(d.sec).forEach(i => { const c = S.counts[keyOf(d.sec, i)]; if (c) S.counts[keyOf(d.sec, i)] = {a: c.a, s: 0, n: 0}; }); save(); render(true); },
+  fring: () => { rollDay(); pressFree(1); },
+  fundo: () => pressFree(-1),
+  freset: () => { S.free.by[S.free.phrase] = {n: 0, rounds: 0, total: 0}; save(); paintFree(); },
+  phrase: d => { S.free.phrase = [...PHRASES, ...S.free.own][+d.k]; save(); refresh(); },
+  'own-del': () => { const p = S.free.phrase; S.free.own = S.free.own.filter(x => x !== p); delete S.free.by[p]; S.free.phrase = PHRASES[0]; save(); render(true); },
+  target: d => { setTarget(+d.t); },
+  opt: d => { S.opt[d.k] = !S.opt[d.k]; save(); refresh(); },
+  zoom: d => { S.opt.zoom = Math.min(1.8, Math.max(.8, Math.round((S.opt.zoom + d.d * .1) * 10) / 10)); save(); refresh(); },
+  perm: async () => { try { await Notification.requestPermission(); } catch (e) { toast('تعذّر طلب الإذن'); } refresh(); },
+  rem: d => { const r = S.reminders.find(x => x.id === d.id); r.on = !r.on; delete r.snooze; r.last = r.on && passed(r.time) ? dayKey() : ''; save(); refresh(); },
+  'rem-del': d => { S.reminders = S.reminders.filter(x => x.id !== d.id); save(); render(true); },
+  ics: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([icsText()], {type: 'text/calendar'})); a.download = 'adhkar.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); },
+  retry: start,
+  'ban-go': () => { const r = closeBan(); if (r) location.hash = '#/list/' + r.section; },
+  'ban-later': () => closeBan(true),
+  'ban-close': () => closeBan()
+};
+function setTarget(t) { S.free.target = t; const c = {...freeCount(), n: 0}; S.free.by[S.free.phrase] = c; save(); refresh(); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) A[b.dataset.act](b.dataset); });
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target), k = e.target.dataset.form;
+  if (k === 'own') { const t = f.get('own').trim(); if (!t) return; if (![...PHRASES, ...S.free.own].includes(t)) S.free.own.push(t); S.free.phrase = t; save(); render(true); }
+  if (k === 'target') { const t = Math.floor(+f.get('t')); if (t >= 1 && t <= 100000) setTarget(t); }
+  if (k === 'rem') { const time = f.get('time'); S.reminders.push({id: 'r' + Date.now().toString(36), section: f.get('section'), time, on: true, last: passed(time) ? dayKey() : ''}); save(); render(); toast('أُضيف التذكير'); }
+});
+document.addEventListener('change', async e => {
+  const id = e.target.dataset.time;
+  if (id) { const r = S.reminders.find(x => x.id === id); if (!/^\d\d:\d\d$/.test(e.target.value)) { e.target.value = r.time; return; } r.time = e.target.value; delete r.snooze; r.last = passed(r.time) ? dayKey() : ''; save(); toast('التذكير الساعة ' + fmtTime(r.time)); }
+  if (e.target.id === 'pick' && e.target.files[0]) { try { const d = JSON.parse(await e.target.files[0].text()); if (!valid(d)) throw 0; D = d; render(true); } catch (x) { toast('هذا ليس ملف الأذكار'); } }
+});
+document.addEventListener('keydown', e => { // left is forward in Arabic
+  if (route().tab !== 'read' || !D || /INPUT|SELECT/.test(e.target.tagName) || e.ctrlKey || e.altKey || e.metaKey) return;
+  const b = e.key === 'ArrowLeft' ? 'next' : e.key === 'ArrowRight' ? 'prev' : '';
+  if (b) { const [sec, , n] = cur(), to = n + (b === 'next' ? 1 : -1); if (itemsOf(sec)[to]) move(to); }
+});
+addEventListener('hashchange', () => render(true));
+addEventListener('storage', e => { if (e.key === KEY) { S = load(); applyTheme(); refresh(); } }); // another tab changed it
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+function applyTheme() {
+  let t = S.opt.theme; if (!t) try { t = localStorage.getItem('hatoomi.designlab.theme') || ''; } catch (e) { /* storage blocked */ }
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+}
+async function start() { D = await loadData(); render(); tick(); }
+applyTheme(); rollDay(); start(); setInterval(tick, 15000);
+</script>
+</body>
+</html>

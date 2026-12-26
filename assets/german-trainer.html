@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>مدرّب الألمانية A1–A2</title>
+<link rel="icon" href="data:,">
+<style>
+/* ===== Design tokens (the only :root block) ===== */
+:root{
+  --bg:#f7f4ed; --panel:#ffffff; --panel2:#f1ecdf; --line:#d9d2c1; --line-strong:#8b9189;
+  --text:#15241e; --muted:#53655c; --accent:#0f6b53; --accent-dark:#0b5340; --accent-soft:#e0eee8; --on-accent:#ffffff;
+  --gold:#7d5a1a; --gold-soft:#f6ecd6;
+  --ok:#17663a; --ok-soft:#e2f2e6; --bad:#a3301a; --bad-soft:#fbe8e3;
+  --der:#1f55a5; --die:#b02a4c; --das:#7a5600;          /* article colours, always shown with the article itself */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --r1:10px; --r2:16px; --tap:48px;
+  --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
+  --font:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;
+  --shell:720px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-m)/1.65 var(--font);padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.in-session{padding-bottom:var(--s5)}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1{font-size:1.5rem;line-height:1.35} h2{font-size:1.125rem;line-height:1.4}
+h1:focus{outline:none}
+[lang=de]{unicode-bidi:isolate}
+main{max-width:var(--shell);margin:0 auto;padding:var(--s4);display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr)}
+.muted{color:var(--muted)} .small{font-size:var(--fs-s)}
+.row{display:flex;align-items:center;gap:var(--s2)} .grow{flex:1;min-width:0}
+.stack{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Controls */
+button,input,.filebtn{font:inherit;color:inherit}
+button{min-height:var(--tap);min-width:var(--tap);border-radius:var(--r1);border:1px solid var(--line-strong);background:var(--panel);padding:var(--s2) var(--s4);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{cursor:default}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.primary:hover{background:var(--accent-dark)}
+.wide{width:100%}
+.icon{padding:0;display:inline-grid;place-items:center;flex:none}
+.ghost{border-color:transparent;background:transparent}
+svg{display:block}
+.with-icon{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2)}
+
+/* Panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.today{background:var(--accent-dark);color:var(--on-accent);border:0}
+.today .primary{background:var(--on-accent);color:var(--accent-dark)}
+.today .big{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
+.notice{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r1);padding:var(--s3)}
+
+/* Deck list */
+.decks{list-style:none;display:grid;gap:var(--s2);grid-template-columns:minmax(0,1fr)}
+.deck{width:100%;text-align:start;display:grid;gap:var(--s2);padding:var(--s3) var(--s4);border-color:var(--line);border-radius:var(--r2)}
+.deck:hover{border-color:var(--accent)}
+.deck strong{font-size:1.0625rem}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.due{background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:0 var(--s3);font-size:var(--fs-s);white-space:nowrap}
+
+/* Exercise picker */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.types button{text-align:start;display:grid;align-content:space-between;min-height:76px;border-color:var(--line)}
+.types strong{font-weight:600}
+
+/* Word rows */
+.words{list-style:none}
+.words li{display:flex;gap:var(--s3);align-items:center;padding:var(--s2) 0;border-top:1px solid var(--line)}
+.words li:first-child{border-top:0}
+.der{color:var(--der)} .die{color:var(--die)} .das{color:var(--das)}
+.art{font-weight:700}
+summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::before{content:"";width:8px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-end:var(--s3)}
+details[open]>summary::before{transform:rotate(-135deg)}
+
+/* Session */
+.top{display:flex;align-items:center;gap:var(--s3)} .top .bar{margin-top:var(--s1)}
+.prompt{font-size:var(--fs-l);line-height:1.6}
+.sentence{font-size:var(--fs-l);line-height:2;text-align:left}
+.word{font-size:var(--fs-xl);font-weight:700;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.audio{display:grid;grid-template-columns:2fr 1fr;gap:var(--s2)}
+.answer{width:100%;min-height:56px;border:2px solid var(--line-strong);border-radius:var(--r1);background:var(--panel);padding:var(--s2) var(--s4);font-size:var(--fs-l);text-align:left}
+.answer.good{border-color:var(--ok);background:var(--ok-soft)} .answer.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.umlauts{display:flex;flex-wrap:wrap;gap:var(--s1);justify-content:center}
+.umlauts button{padding:0;min-width:44px;font-size:var(--fs-l)}
+.gap{display:inline-block;min-width:4em;border-bottom:2px solid var(--accent);text-align:center;line-height:1.4}
+.options{display:grid;gap:var(--s2)}
+.options button{text-align:start;font-size:1.0625rem}
+button.good,button.good:disabled{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:600}
+button.wrong,button.wrong:disabled{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:600}
+button.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.tray{display:flex;flex-wrap:wrap;gap:var(--s2);align-content:flex-start;min-height:120px;padding:var(--s3);border-radius:var(--r1);border:2px dashed var(--line-strong);background:var(--panel)}
+.tray.bank{border:0;background:var(--panel2);min-height:72px}
+.tray.good{border:2px solid var(--ok)} .tray.wrong{border:2px solid var(--bad)}
+.chip{font-size:1.0625rem;padding:var(--s2) var(--s3)}
+.tray .chip{touch-action:none;user-select:none;-webkit-user-select:none}
+.chip.drag{position:relative;z-index:5;border-color:var(--accent);box-shadow:0 6px 16px rgb(18 48 36 / .25)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.pairs>div{display:grid;gap:var(--s2);grid-auto-rows:1fr}
+.pairs button{padding:var(--s2);min-height:60px;overflow-wrap:anywhere;hyphens:auto}
+.fb{border-radius:var(--r2);padding:var(--s4);display:grid;gap:var(--s2);border:1px solid}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)} .fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb h2{color:var(--ok)} .fb.no h2{color:var(--bad)}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.grades button{padding:var(--s2) var(--s1);display:grid;gap:0;justify-items:center;min-height:60px}
+.score{font-size:3rem;font-weight:700;line-height:1.1;color:var(--accent)}
+
+/* Progress table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse} th,td{padding:var(--s2);text-align:start;border-top:1px solid var(--line);white-space:nowrap}
+thead th{border-top:0;font-size:var(--fs-s);color:var(--muted)} tbody th{white-space:normal;font-weight:600}
+
+/* Bottom navigation */
+nav{position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom,0px));z-index:10}
+nav>div{max-width:var(--shell);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+nav button{border-color:transparent;background:transparent;padding:var(--s2)}
+nav button[aria-current]{background:var(--accent-soft);color:var(--accent-dark);font-weight:600}
+[hidden]{display:none!important}
+@media (min-width:640px){.decks{grid-template-columns:repeat(2,minmax(0,1fr))}.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){button{transition:background-color .15s,border-color .15s}.fb{animation:rise .18s ease-out}@keyframes rise{from{transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" aria-label="التنقل الرئيسي"></nav>
+<input id="file" type="file" accept="application/json,.json" aria-label="اختيار ملف التقدّم للاستيراد" hidden>
+
+<script>
+'use strict';
+/* ------------------------------------------------------------------
+   DATA
+   Word line:   word | article | plural | Arabic | example | example in Arabic
+     article:   der / die / das, "v" = verb, "a" = adjective
+     plural:    "=" plural-only noun, "-" normally no plural
+                verbs: "er form · Perfekt", adjectives: "comparative · superlative"
+     [ ]        marks the form that is blanked in the fill-in exercise
+   Order line:  sentence // other accepted order | Arabic | reason
+   Error line:  sentence with {wrong>right} or {wrong>right/also right} | Arabic | reason
+   ------------------------------------------------------------------ */
+const RAW = [
+{ id:'familie', ar:'العائلة والناس', de:'Familie und Menschen', words:`
+Mutter|die|Mütter|أم|Meine [Mutter] kocht gern.|أمي تحب الطبخ.
+Vater|der|Väter|أب|Mein [Vater] arbeitet in Berlin.|أبي يعمل في برلين.
+Eltern|die|=|الوالدان|Meine [Eltern] wohnen in Kairo.|والداي يسكنان في القاهرة.
+Bruder|der|Brüder|أخ|Ich habe zwei [Brüder].|لديّ أخوان.
+Schwester|die|Schwestern|أخت|Ihre [Schwester] heißt Mona.|أختها اسمها منى.
+Geschwister|die|=|الإخوة والأخوات|Hast du [Geschwister]?|هل لديك إخوة؟
+Sohn|der|Söhne|ابن|Unser [Sohn] ist fünf Jahre alt.|ابننا عمره خمس سنوات.
+Tochter|die|Töchter|ابنة|Sie hat eine [Tochter].|لديها ابنة.
+Kind|das|Kinder|طفل|Die [Kinder] spielen im Garten.|الأطفال يلعبون في الحديقة.
+Baby|das|Babys|رضيع|Das [Baby] schläft.|الرضيع نائم.
+Großvater|der|Großväter|جدّ|Mein [Großvater] ist achtzig.|جدي عمره ثمانون.
+Großmutter|die|Großmütter|جدّة|Meine [Großmutter] erzählt gern Geschichten.|جدتي تحب حكاية القصص.
+Enkel|der|Enkel|حفيد|Der [Enkel] besucht seine Oma.|الحفيد يزور جدته.
+Onkel|der|Onkel|عمّ / خال|Mein [Onkel] hat ein Restaurant.|عمي لديه مطعم.
+Tante|die|Tanten|عمّة / خالة|Meine [Tante] lebt in Wien.|خالتي تعيش في فيينا.
+Cousin|der|Cousins|ابن العم أو الخال|Mein [Cousin] studiert Medizin.|ابن عمي يدرس الطب.
+Cousine|die|Cousinen|ابنة العم أو الخال|Meine [Cousine] ist sehr nett.|ابنة خالي لطيفة جدًا.
+Mann|der|Männer|رجل / زوج|Der [Mann] liest die Zeitung.|الرجل يقرأ الجريدة.
+Frau|die|Frauen|امرأة / زوجة|Die [Frau] trinkt einen Kaffee.|المرأة تشرب قهوة.
+Junge|der|Jungen|ولد|Der [Junge] spielt Fußball.|الولد يلعب كرة القدم.
+Mädchen|das|Mädchen|بنت|Das [Mädchen] malt ein Bild.|البنت ترسم صورة.
+Freund|der|Freunde|صديق|Mein bester [Freund] heißt Ali.|أفضل أصدقائي اسمه علي.
+Freundin|die|Freundinnen|صديقة|Ich gehe mit meiner [Freundin] ins Kino.|أذهب مع صديقتي إلى السينما.
+Nachbar|der|Nachbarn|جار|Unsere [Nachbarn] sind freundlich.|جيراننا ودودون.
+Mensch|der|Menschen|إنسان|Auf dem Platz sind viele [Menschen].|في الميدان بشر كثيرون.
+Leute|die|=|ناس|Hier wohnen viele junge [Leute].|يسكن هنا كثير من الشباب.
+Name|der|Namen|اسم|Mein [Name] ist Sara.|اسمي سارة.
+Familie|die|Familien|عائلة|Meine [Familie] ist groß.|عائلتي كبيرة.
+Hochzeit|die|Hochzeiten|زفاف|Die [Hochzeit] ist im Mai.|الزفاف في مايو.
+Gast|der|Gäste|ضيف|Heute Abend kommen [Gäste].|يأتي ضيوف هذا المساء.`,
+order:`
+Mein Bruder hat zwei Kinder.|لأخي طفلان.|الفعل المصرَّف يأتي في الموضع الثاني بعد الفاعل.
+Wie heißt deine Schwester?|ما اسم أختك؟|بعد أداة الاستفهام يأتي الفعل مباشرة ثم الفاعل.
+Meine Eltern kommen aus Ägypten.|والداي من مصر.|الترتيب: الفاعل، ثم الفعل، ثم المصدر مع aus.
+Am Sonntag besuchen wir unsere Großeltern.|يوم الأحد نزور جدّينا.|إذا بدأت الجملة بالزمن يبقى الفعل ثانيًا ويأتي الفاعل بعده.
+Ich möchte meine Freundin einladen.|أريد أن أدعو صديقتي.|مع möchte يذهب الفعل الثاني إلى آخر الجملة.`,
+errors:`
+{Der>Die} Frau heißt Maria.|المرأة اسمها ماريا.|كلمة Frau مؤنثة، فأداتها die.
+Meine Eltern {wohnt>wohnen} in Kairo.|والداي يسكنان في القاهرة.|كلمة Eltern جمع، فينتهي الفعل بـ en.
+Ich habe zwei {Bruder>Brüder}.|لديّ أخوان.|بعد العدد zwei نستعمل الجمع: Brüder.
+Das ist {meine>mein} Vater.|هذا أبي.|كلمة Vater مذكرة، فنقول mein بلا e.
+Das Mädchen {heißen>heißt} Lina.|البنت اسمها لينا.|الفاعل مفرد (sie/es)، فينتهي الفعل بـ t.` },
+
+{ id:'wohnen', ar:'البيت والأثاث', de:'Haus und Möbel', words:`
+Haus|das|Häuser|بيت|Das [Haus] hat einen Garten.|البيت له حديقة.
+Wohnung|die|Wohnungen|شقة|Die [Wohnung] ist zu klein.|الشقة صغيرة أكثر من اللازم.
+Zimmer|das|Zimmer|غرفة|Die Wohnung hat drei [Zimmer].|الشقة فيها ثلاث غرف.
+Küche|die|Küchen|مطبخ|Wir essen in der [Küche].|نأكل في المطبخ.
+Bad|das|Bäder|حمّام|Das [Bad] ist im ersten Stock.|الحمّام في الطابق الأول.
+Schlafzimmer|das|Schlafzimmer|غرفة نوم|Im [Schlafzimmer] steht ein Bett.|في غرفة النوم سرير.
+Wohnzimmer|das|Wohnzimmer|غرفة معيشة|Wir sehen im [Wohnzimmer] fern.|نشاهد التلفاز في غرفة المعيشة.
+Flur|der|Flure|ممرّ|Die Schuhe stehen im [Flur].|الأحذية في الممر.
+Balkon|der|Balkone|شرفة|Ich frühstücke auf dem [Balkon].|أفطر في الشرفة.
+Garten|der|Gärten|حديقة|Im [Garten] wachsen Blumen.|تنمو الأزهار في الحديقة.
+Keller|der|Keller|قبو|Das Fahrrad ist im [Keller].|الدراجة في القبو.
+Tür|die|Türen|باب|Bitte mach die [Tür] zu!|من فضلك أغلق الباب!
+Fenster|das|Fenster|نافذة|Das [Fenster] ist offen.|النافذة مفتوحة.
+Wand|die|Wände|جدار|Das Bild hängt an der [Wand].|الصورة معلقة على الجدار.
+Treppe|die|Treppen|درج / سلّم|Die [Treppe] ist sehr steil.|الدرج شديد الانحدار.
+Tisch|der|Tische|طاولة|Das Buch liegt auf dem [Tisch].|الكتاب على الطاولة.
+Stuhl|der|Stühle|كرسي|Wir brauchen vier [Stühle].|نحتاج أربعة كراسي.
+Bett|das|Betten|سرير|Das Kind liegt im [Bett].|الطفل في السرير.
+Schrank|der|Schränke|خزانة|Die Hemden hängen im [Schrank].|القمصان معلقة في الخزانة.
+Sofa|das|Sofas|أريكة|Die Katze schläft auf dem [Sofa].|القطة نائمة على الأريكة.
+Regal|das|Regale|رفّ|Die Bücher stehen im [Regal].|الكتب على الرف.
+Lampe|die|Lampen|مصباح|Die [Lampe] ist kaputt.|المصباح معطّل.
+Teppich|der|Teppiche|سجادة|Der [Teppich] ist rot und blau.|السجادة حمراء وزرقاء.
+Spiegel|der|Spiegel|مرآة|Der [Spiegel] hängt im Bad.|المرآة معلقة في الحمّام.
+Herd|der|Herde|موقد|Der Topf steht auf dem [Herd].|القدر على الموقد.
+Kühlschrank|der|Kühlschränke|ثلاجة|Die Milch ist im [Kühlschrank].|الحليب في الثلاجة.
+Waschmaschine|die|Waschmaschinen|غسّالة|Die [Waschmaschine] ist neu.|الغسالة جديدة.
+Dusche|die|Duschen|دُش|Die [Dusche] ist frei.|الدش غير مشغول.
+Schlüssel|der|Schlüssel|مفتاح|Ich finde meinen [Schlüssel] nicht.|لا أجد مفتاحي.
+Miete|die|Mieten|إيجار|Die [Miete] ist sehr hoch.|الإيجار مرتفع جدًا.`,
+order:`
+Die Lampe hängt über dem Tisch.|المصباح معلّق فوق الطاولة.|الفعل ثانيًا، ثم المكان مع حرف الجر.
+Wir suchen eine neue Wohnung.|نبحث عن شقة جديدة.|الصفة تقع بين الأداة والاسم: eine neue Wohnung.
+Ich muss heute die Küche putzen. // Ich muss die Küche heute putzen.|يجب أن أنظف المطبخ اليوم.|مع muss يذهب المصدر putzen إلى آخر الجملة.
+Wo ist der Schlüssel?|أين المفتاح؟|بعد أداة الاستفهام Wo يأتي الفعل ثم الفاعل.
+Er räumt jeden Samstag sein Zimmer auf. // Er räumt sein Zimmer jeden Samstag auf.|يرتب غرفته كل سبت.|الفعل aufräumen منفصل، فيذهب auf إلى آخر الجملة.`,
+errors:`
+Das Buch liegt auf {der>dem} Tisch.|الكتاب على الطاولة.|مكان ثابت (wo?) = Dativ، فتصير der مع المذكر dem.
+Ich stelle die Lampe auf {dem>den} Tisch.|أضع المصباح على الطاولة.|حركة نحو مكان (wohin?) = Akkusativ: den Tisch.
+Wir haben {ein>eine} Küche und zwei Zimmer.|لدينا مطبخ وغرفتان.|كلمة Küche مؤنثة، فنقول eine.
+Im Wohnzimmer {stehst>steht} ein Sofa.|في غرفة المعيشة أريكة.|الفاعل ein Sofa مفرد غائب، فينتهي الفعل بـ t.
+Die Wohnung hat drei {Zimmern>Zimmer}.|الشقة فيها ثلاث غرف.|جمع Zimmer مثل المفرد، ولا تضاف n إلا في Dativ.` },
+
+{ id:'essen', ar:'الأكل والشرب', de:'Essen und Trinken', words:`
+Brot|das|Brote|خبز|Ich kaufe ein [Brot].|أشتري رغيف خبز.
+Brötchen|das|Brötchen|خبزة صغيرة|Zum Frühstück esse ich zwei [Brötchen].|آكل في الفطور خبزتين صغيرتين.
+Butter|die|-|زبدة|Die [Butter] ist im Kühlschrank.|الزبدة في الثلاجة.
+Käse|der|Käse|جبن|Der [Käse] kommt aus Holland.|الجبن من هولندا.
+Ei|das|Eier|بيضة|Ich esse jeden Morgen ein [Ei].|آكل بيضة كل صباح.
+Milch|die|-|حليب|Das Kind trinkt [Milch].|الطفل يشرب الحليب.
+Wasser|das|-|ماء|Ich trinke viel [Wasser].|أشرب ماءً كثيرًا.
+Kaffee|der|Kaffees|قهوة|Ich trinke den [Kaffee] ohne Zucker.|أشرب القهوة بلا سكر.
+Tee|der|Tees|شاي|Möchten Sie einen [Tee]?|هل تريد شايًا؟
+Saft|der|Säfte|عصير|Der [Saft] ist frisch.|العصير طازج.
+Zucker|der|-|سكّر|Ich nehme keinen [Zucker].|لا آخذ سكرًا.
+Salz|das|-|ملح|Die Suppe braucht mehr [Salz].|الحساء يحتاج ملحًا أكثر.
+Reis|der|-|أرز|Heute gibt es [Reis] mit Huhn.|اليوم لدينا أرز مع دجاج.
+Nudel|die|Nudeln|معكرونة|Die Kinder essen gern [Nudeln].|الأطفال يحبون المعكرونة.
+Kartoffel|die|Kartoffeln|حبة بطاطس|Ich koche die [Kartoffeln].|أسلق البطاطس.
+Gemüse|das|-|خضار|Iss mehr [Gemüse]!|كُل خضارًا أكثر!
+Obst|das|-|فاكهة|Wir kaufen [Obst] auf dem Markt.|نشتري الفاكهة من السوق.
+Apfel|der|Äpfel|تفاحة|Ein Kilo [Äpfel], bitte!|كيلو تفاح من فضلك!
+Banane|die|Bananen|موزة|Die [Banane] ist noch grün.|الموزة ما زالت خضراء.
+Orange|die|Orangen|برتقالة|Der Saft ist aus frischen [Orangen].|العصير من برتقال طازج.
+Tomate|die|Tomaten|حبة طماطم|Ich schneide die [Tomaten] für den Salat.|أقطّع الطماطم للسلطة.
+Zwiebel|die|Zwiebeln|بصلة|Die [Zwiebel] ist scharf.|البصلة حارّة.
+Salat|der|Salate|سلطة|Als Vorspeise nehme ich einen [Salat].|آخذ سلطة كمقبّلات.
+Suppe|die|Suppen|حساء|Die [Suppe] ist zu heiß.|الحساء ساخن أكثر من اللازم.
+Fleisch|das|-|لحم|Er isst kein [Fleisch].|هو لا يأكل اللحم.
+Fisch|der|Fische|سمك|Freitags essen wir [Fisch].|نأكل السمك أيام الجمعة.
+Huhn|das|Hühner|دجاجة|Das [Huhn] legt ein Ei.|الدجاجة تضع بيضة.
+Kuchen|der|Kuchen|كعكة|Der [Kuchen] schmeckt süß.|الكعكة طعمها حلو.
+Frühstück|das|Frühstücke|فطور|Das [Frühstück] ist um acht Uhr.|الفطور الساعة الثامنة.
+Rechnung|die|Rechnungen|فاتورة|Die [Rechnung], bitte!|الفاتورة من فضلك!`,
+order:`
+Ich trinke gern schwarzen Tee. // Ich trinke schwarzen Tee gern.|أحب شرب الشاي الأسود.|الفعل ثانيًا بعد الفاعل، والصفة schwarzen قبل الاسم Tee.
+Möchten Sie noch etwas trinken?|هل تريد أن تشرب شيئًا آخر؟|سؤال نعم/لا يبدأ بالفعل، والمصدر trinken في آخره.
+Wir haben gestern Fisch gegessen. // Wir haben Fisch gestern gegessen.|أكلنا أمس سمكًا.|في الماضي Perfekt يذهب gegessen إلى آخر الجملة.
+Zum Frühstück esse ich zwei Eier.|آكل في الفطور بيضتين.|بدأت الجملة بـ Zum Frühstück، فيأتي الفعل ثم الفاعل ich.
+Ich nehme die Suppe und einen Salat. // Ich nehme einen Salat und die Suppe.|آخذ الحساء وسلطة.|الفعل في الموضع الثاني، ثم المفعولان يربطهما und.`,
+errors:`
+Ich esse {eine>einen} Apfel.|آكل تفاحة.|كلمة Apfel مذكرة، وفي Akkusativ تصير الأداة einen.
+Er {esst>isst} gern Fisch.|هو يحب أكل السمك.|الفعل essen يتغير مع er: يصبح isst.
+Ich möchte {ein>eine} Suppe, bitte.|أريد حساءً من فضلك.|كلمة Suppe مؤنثة، فنقول eine.
+Ich trinke {nicht>keinen} Kaffee.|لا أشرب القهوة.|الاسم بلا أداة يُنفى بـ kein، ومع المذكر المنصوب keinen.
+Das Gemüse {sind>ist} frisch.|الخضار طازجة.|كلمة Gemüse مفردة في الألمانية، فالفعل ist.` },
+
+{ id:'stadt', ar:'المدينة والمواصلات', de:'Stadt und Verkehr', words:`
+Stadt|die|Städte|مدينة|Berlin ist eine große [Stadt].|برلين مدينة كبيرة.
+Dorf|das|Dörfer|قرية|Meine Großeltern wohnen in einem [Dorf].|جدّاي يسكنان في قرية.
+Straße|die|Straßen|شارع|Die [Straße] ist sehr laut.|الشارع صاخب جدًا.
+Platz|der|Plätze|ميدان / مكان|Der [Platz] liegt im Zentrum.|الميدان في وسط المدينة.
+Bahnhof|der|Bahnhöfe|محطة قطار|Der Zug steht im [Bahnhof].|القطار واقف في المحطة.
+Flughafen|der|Flughäfen|مطار|Wie komme ich zum [Flughafen]?|كيف أصل إلى المطار؟
+Haltestelle|die|Haltestellen|موقف حافلات|Die [Haltestelle] ist gleich hier.|الموقف هنا قريب.
+Zug|der|Züge|قطار|Der [Zug] hat zehn Minuten Verspätung.|القطار متأخر عشر دقائق.
+Bus|der|Busse|حافلة|Ich fahre mit dem [Bus] zur Arbeit.|أذهب إلى العمل بالحافلة.
+U-Bahn|die|U-Bahnen|مترو|Die [U-Bahn] fährt alle fünf Minuten.|المترو يأتي كل خمس دقائق.
+Straßenbahn|die|Straßenbahnen|ترام|Die [Straßenbahn] hält vor dem Rathaus.|الترام يقف أمام البلدية.
+Auto|das|Autos|سيارة|Das [Auto] steht vor dem Haus.|السيارة أمام البيت.
+Fahrrad|das|Fahrräder|دراجة|Sie fährt mit dem [Fahrrad] zur Schule.|تذهب إلى المدرسة بالدراجة.
+Flugzeug|das|Flugzeuge|طائرة|Das [Flugzeug] landet um neun Uhr.|الطائرة تهبط الساعة التاسعة.
+Schiff|das|Schiffe|سفينة|Das [Schiff] fährt nach Hamburg.|السفينة متجهة إلى هامبورغ.
+Fahrkarte|die|Fahrkarten|تذكرة|Ich brauche eine [Fahrkarte] nach Köln.|أحتاج تذكرة إلى كولونيا.
+Ampel|die|Ampeln|إشارة مرور|Die [Ampel] ist rot.|الإشارة حمراء.
+Brücke|die|Brücken|جسر|Die [Brücke] führt über den Rhein.|الجسر يمر فوق نهر الراين.
+Kreuzung|die|Kreuzungen|تقاطع|An der [Kreuzung] gehen Sie links.|عند التقاطع اتجه يسارًا.
+Weg|der|Wege|طريق|Der [Weg] zum See ist lang.|الطريق إلى البحيرة طويل.
+Apotheke|die|Apotheken|صيدلية|Die [Apotheke] ist neben der Post.|الصيدلية بجانب البريد.
+Post|die|-|بريد|Ich gehe zur [Post].|أذهب إلى البريد.
+Bank|die|Banken|بنك|Die [Bank] öffnet um neun Uhr.|البنك يفتح الساعة التاسعة.
+Kirche|die|Kirchen|كنيسة|Die [Kirche] ist sehr alt.|الكنيسة قديمة جدًا.
+Moschee|die|Moscheen|مسجد|Die [Moschee] ist in der Nähe.|المسجد قريب من هنا.
+Park|der|Parks|حديقة عامة|Im [Park] spielen viele Kinder.|يلعب أطفال كثيرون في الحديقة العامة.
+Museum|das|Museen|متحف|Das [Museum] ist montags geschlossen.|المتحف مغلق أيام الاثنين.
+Kino|das|Kinos|سينما|Heute gehen wir ins [Kino].|اليوم نذهب إلى السينما.
+Rathaus|das|Rathäuser|مبنى البلدية|Das [Rathaus] liegt am Marktplatz.|مبنى البلدية عند ميدان السوق.
+Reise|die|Reisen|رحلة / سفر|Die [Reise] dauert drei Stunden.|الرحلة تستغرق ثلاث ساعات.`,
+order:`
+Wie komme ich zum Bahnhof?|كيف أصل إلى محطة القطار؟|بعد Wie يأتي الفعل ثم الفاعل ich.
+Der Zug fährt um acht Uhr ab.|القطار يغادر الساعة الثامنة.|الفعل abfahren منفصل، فيذهب ab إلى آخر الجملة.
+Gehen Sie immer geradeaus!|امشِ إلى الأمام دائمًا!|الأمر الرسمي يبدأ بالفعل ثم Sie.
+Ich fahre morgen mit dem Zug nach Köln. // Ich fahre mit dem Zug morgen nach Köln.|أسافر غدًا بالقطار إلى كولونيا.|الترتيب المعتاد: الزمن، ثم الوسيلة، ثم المكان.
+Man kann hier nicht parken. // Man kann nicht hier parken.|لا يمكن الوقوف بالسيارة هنا.|مع kann يذهب المصدر parken إلى آخر الجملة.`,
+errors:`
+Ich fahre mit {den>dem} Bus.|أركب الحافلة.|بعد mit يأتي Dativ دائمًا: mit dem Bus.
+Wir gehen {in>ins} Kino.|نذهب إلى السينما.|حركة نحو مكان محايد: in + das = ins.
+Der Zug {fahrt>fährt} um acht ab.|القطار يغادر الساعة الثامنة.|مع er/sie/es تصير a في fahren حرف ä.
+Ich {habe>bin} nach Berlin gefahren.|سافرتُ إلى برلين.|أفعال الانتقال مثل fahren تأخذ sein في Perfekt.
+Wie komme ich {zur>zum} Bahnhof?|كيف أصل إلى المحطة؟|كلمة Bahnhof مذكرة: zu + dem = zum.` },
+
+{ id:'zeit', ar:'الوقت والتقويم', de:'Zeit und Kalender', words:`
+Zeit|die|Zeiten|وقت|Ich habe heute keine [Zeit].|ليس لديّ وقت اليوم.
+Uhr|die|Uhren|ساعة (الآلة)|Die [Uhr] geht falsch.|الساعة غير مضبوطة.
+Stunde|die|Stunden|ساعة (60 دقيقة)|Der Kurs dauert eine [Stunde].|الدرس يستغرق ساعة.
+Minute|die|Minuten|دقيقة|Der Bus kommt in fünf [Minuten].|الحافلة تأتي بعد خمس دقائق.
+Sekunde|die|Sekunden|ثانية|Eine Minute hat sechzig [Sekunden].|الدقيقة فيها ستون ثانية.
+Tag|der|Tage|يوم|Eine Woche hat sieben [Tage].|الأسبوع سبعة أيام.
+Woche|die|Wochen|أسبوع|Nächste [Woche] habe ich frei.|الأسبوع القادم عندي إجازة.
+Wochenende|das|Wochenenden|عطلة نهاية الأسبوع|Am [Wochenende] schlafe ich lange.|أنام طويلًا في عطلة نهاية الأسبوع.
+Monat|der|Monate|شهر|Der [Monat] Februar ist kurz.|شهر فبراير قصير.
+Jahr|das|Jahre|سنة|Das [Jahr] hat zwölf Monate.|السنة اثنا عشر شهرًا.
+Morgen|der|Morgen|صباح|Guten [Morgen]!|صباح الخير!
+Vormittag|der|Vormittage|قبل الظهر|Am [Vormittag] habe ich Deutschkurs.|قبل الظهر عندي درس ألماني.
+Mittag|der|Mittage|ظهر|Am [Mittag] essen wir zusammen.|نأكل معًا وقت الظهر.
+Nachmittag|der|Nachmittage|بعد الظهر|Am [Nachmittag] trinken wir Kaffee.|نشرب القهوة بعد الظهر.
+Abend|der|Abende|مساء|Am [Abend] sehe ich fern.|أشاهد التلفاز في المساء.
+Nacht|die|Nächte|ليل|In der [Nacht] ist es ruhig.|الليل هادئ.
+Montag|der|Montage|الاثنين|Der Kurs beginnt am [Montag].|الدورة تبدأ يوم الاثنين.
+Dienstag|der|Dienstage|الثلاثاء|Am [Dienstag] gehe ich zum Arzt.|يوم الثلاثاء أذهب إلى الطبيب.
+Mittwoch|der|Mittwoche|الأربعاء|Am [Mittwoch] ist der Markt offen.|السوق مفتوح يوم الأربعاء.
+Donnerstag|der|Donnerstage|الخميس|Am [Donnerstag] arbeite ich bis acht.|يوم الخميس أعمل حتى الثامنة.
+Freitag|der|Freitage|الجمعة|Am [Freitag] gehen wir in die Moschee.|يوم الجمعة نذهب إلى المسجد.
+Samstag|der|Samstage|السبت|Am [Samstag] kaufen wir ein.|يوم السبت نتسوق.
+Sonntag|der|Sonntage|الأحد|Am [Sonntag] sind die Geschäfte geschlossen.|المتاجر مغلقة يوم الأحد.
+Frühling|der|Frühlinge|الربيع|Im [Frühling] blühen die Blumen.|تتفتح الأزهار في الربيع.
+Sommer|der|Sommer|الصيف|Im [Sommer] ist es heiß.|الجو حار في الصيف.
+Herbst|der|Herbste|الخريف|Im [Herbst] fallen die Blätter.|تتساقط الأوراق في الخريف.
+Winter|der|Winter|الشتاء|Im [Winter] schneit es oft.|يتساقط الثلج كثيرًا في الشتاء.
+Geburtstag|der|Geburtstage|عيد ميلاد|Wann hast du [Geburtstag]?|متى عيد ميلادك؟
+Termin|der|Termine|موعد|Ich habe einen [Termin] beim Zahnarzt.|عندي موعد عند طبيب الأسنان.
+Kalender|der|Kalender|تقويم|Der Termin steht im [Kalender].|الموعد مكتوب في التقويم.`,
+order:`
+Am Montag beginnt der Deutschkurs.|يوم الاثنين تبدأ دورة الألمانية.|بدأت الجملة بالزمن، فيأتي الفعل ثم الفاعل.
+Um wie viel Uhr beginnt der Film?|في أي ساعة يبدأ الفيلم؟|عبارة السؤال كلها موضع واحد، وبعدها الفعل ثم الفاعل.
+Ich stehe jeden Tag früh auf.|أستيقظ مبكرًا كل يوم.|الفعل aufstehen منفصل، فيذهب auf إلى آخر الجملة.
+Im Sommer fahren wir ans Meer.|في الصيف نسافر إلى البحر.|بدأت الجملة بـ Im Sommer، فيأتي الفعل قبل wir.
+Er hat nächste Woche einen Termin. // Er hat einen Termin nächste Woche.|عنده موعد الأسبوع القادم.|الفعل hat في الموضع الثاني بعد الفاعل.`,
+errors:`
+Der Kurs beginnt {um>am} Montag.|الدورة تبدأ يوم الاثنين.|مع أيام الأسبوع نستعمل am، ومع الساعة um.
+Der Film beginnt {am>um} acht Uhr.|الفيلم يبدأ الساعة الثامنة.|مع الساعة نستعمل um.
+{Am>Im} Sommer ist es heiß.|الجو حار في الصيف.|مع الفصول والشهور نستعمل im.
+Eine Woche hat sieben {Tag>Tage}.|الأسبوع سبعة أيام.|بعد العدد sieben نستعمل الجمع: Tage.
+Am {Wochenend>Wochenende} schlafe ich lange.|أنام طويلًا في عطلة نهاية الأسبوع.|الكلمة تنتهي بـ e مثل Ende: das Wochenende.` },
+
+{ id:'koerper', ar:'الجسم والصحة', de:'Körper und Gesundheit', words:`
+Kopf|der|Köpfe|رأس|Mein [Kopf] tut weh.|رأسي يؤلمني.
+Auge|das|Augen|عين|Sie hat blaue [Augen].|عيناها زرقاوان.
+Ohr|das|Ohren|أذن|Mein linkes [Ohr] tut weh.|أذني اليسرى تؤلمني.
+Nase|die|Nasen|أنف|Meine [Nase] läuft.|أنفي يسيل.
+Mund|der|Münder|فم|Bitte öffnen Sie den [Mund]!|افتح فمك من فضلك!
+Zahn|der|Zähne|سنّ|Ich putze mir die [Zähne].|أنظف أسناني.
+Haar|das|Haare|شعر|Meine Schwester hat lange [Haare].|أختي شعرها طويل.
+Gesicht|das|Gesichter|وجه|Wasch dir das [Gesicht]!|اغسل وجهك!
+Hals|der|Hälse|رقبة / حلق|Mir tut der [Hals] weh.|حلقي يؤلمني.
+Arm|der|Arme|ذراع|Er hat sich den [Arm] gebrochen.|كسر ذراعه.
+Hand|die|Hände|يد|Wasch dir bitte die [Hände]!|اغسل يديك من فضلك!
+Finger|der|Finger|إصبع|Eine Hand hat fünf [Finger].|في اليد خمسة أصابع.
+Bein|das|Beine|ساق|Mein [Bein] tut weh.|ساقي تؤلمني.
+Fuß|der|Füße|قدم|Meine [Füße] sind kalt.|قدماي باردتان.
+Knie|das|Knie|ركبة|Sein [Knie] tut beim Laufen weh.|ركبته تؤلمه عند الجري.
+Rücken|der|Rücken|ظهر|Ich habe Schmerzen im [Rücken].|عندي آلام في الظهر.
+Bauch|der|Bäuche|بطن|Der [Bauch] tut mir weh.|بطني يؤلمني.
+Herz|das|Herzen|قلب|Das [Herz] schlägt schnell.|القلب ينبض بسرعة.
+Blut|das|-|دم|Die Ärztin nimmt [Blut] ab.|الطبيبة تسحب عينة دم.
+Körper|der|Körper|جسم|Sport ist gut für den [Körper].|الرياضة مفيدة للجسم.
+Arzt|der|Ärzte|طبيب|Der [Arzt] untersucht den Patienten.|الطبيب يفحص المريض.
+Ärztin|die|Ärztinnen|طبيبة|Die [Ärztin] hat heute Sprechstunde.|الطبيبة تستقبل المرضى اليوم.
+Krankenhaus|das|Krankenhäuser|مستشفى|Er liegt im [Krankenhaus].|هو في المستشفى.
+Krankheit|die|Krankheiten|مرض|Grippe ist eine [Krankheit].|الإنفلونزا مرض.
+Fieber|das|-|حمّى|Das Kind hat hohes [Fieber].|الطفل عنده حمّى شديدة.
+Husten|der|-|سعال|Ich habe [Husten] und Schnupfen.|عندي سعال وزكام.
+Schmerz|der|Schmerzen|ألم|Ich habe starke [Schmerzen].|عندي آلام شديدة.
+Tablette|die|Tabletten|قرص دواء|Nehmen Sie morgens eine [Tablette]!|خذ قرصًا في الصباح!
+Medikament|das|Medikamente|دواء|Das [Medikament] gibt es in der Apotheke.|الدواء موجود في الصيدلية.
+Rezept|das|Rezepte|وصفة طبية|Die Ärztin schreibt ein [Rezept].|الطبيبة تكتب وصفة.`,
+order:`
+Mein Kopf tut heute weh.|رأسي يؤلمني اليوم.|الفعل wehtun منفصل، فيذهب weh إلى آخر الجملة.
+Seit wann haben Sie Fieber?|منذ متى عندك حمّى؟|عبارة Seit wann موضع واحد، وبعدها الفعل ثم Sie.
+Sie müssen viel Wasser trinken.|يجب أن تشرب ماءً كثيرًا.|مع müssen يذهب المصدر trinken إلى آخر الجملة.
+Ich bin zum Arzt gegangen.|ذهبتُ إلى الطبيب.|في Perfekt يذهب gegangen إلى آخر الجملة.
+Nehmen Sie die Tabletten nach dem Essen! // Nehmen Sie nach dem Essen die Tabletten!|خذ الأقراص بعد الأكل!|الأمر الرسمي يبدأ بالفعل ثم Sie.`,
+errors:`
+Mein Kopf {tun>tut} weh.|رأسي يؤلمني.|الفاعل مفرد غائب، فالفعل tut.
+{Mein>Meine} Nase läuft.|أنفي يسيل.|كلمة Nase مؤنثة، فنقول meine.
+Ich putze {mich>mir} die Zähne.|أنظف أسناني.|المفعول die Zähne موجود، فيصير الضمير Dativ: mir.
+Der Arzt {helft>hilft} dem Patienten.|الطبيب يساعد المريض.|في helfen تتحول e إلى i مع er: hilft.
+Meine {Fuße>Füße} sind kalt.|قدماي باردتان.|جمع Fuß يأخذ أوملاوت: Füße.` },
+
+{ id:'schule', ar:'الدراسة واللغة', de:'Schule und Sprache', words:`
+Schule|die|Schulen|مدرسة|Die [Schule] beginnt um acht Uhr.|المدرسة تبدأ الساعة الثامنة.
+Universität|die|Universitäten|جامعة|Er studiert an der [Universität].|هو يدرس في الجامعة.
+Kurs|der|Kurse|دورة|Der [Kurs] dauert drei Monate.|الدورة مدتها ثلاثة أشهر.
+Klasse|die|Klassen|صفّ|In meiner [Klasse] sind zwanzig Schüler.|في صفي عشرون تلميذًا.
+Lehrer|der|Lehrer|معلّم|Der [Lehrer] erklärt die Grammatik.|المعلم يشرح القواعد.
+Lehrerin|die|Lehrerinnen|معلّمة|Unsere [Lehrerin] kommt aus Österreich.|معلمتنا من النمسا.
+Schüler|der|Schüler|تلميذ|Die [Schüler] machen eine Pause.|التلاميذ في استراحة.
+Student|der|Studenten|طالب جامعي|Der [Student] lernt in der Bibliothek.|الطالب يذاكر في المكتبة.
+Buch|das|Bücher|كتاب|Das [Buch] ist interessant.|الكتاب ممتع.
+Heft|das|Hefte|دفتر|Schreiben Sie das ins [Heft]!|اكتب هذا في الدفتر!
+Stift|der|Stifte|قلم|Hast du einen [Stift] für mich?|هل عندك قلم لي؟
+Bleistift|der|Bleistifte|قلم رصاص|Ich schreibe mit dem [Bleistift].|أكتب بقلم الرصاص.
+Papier|das|Papiere|ورق|Der Drucker braucht [Papier].|الطابعة تحتاج ورقًا.
+Tasche|die|Taschen|حقيبة|Die Bücher sind in der [Tasche].|الكتب في الحقيبة.
+Tafel|die|Tafeln|سبّورة|Der Lehrer schreibt an die [Tafel].|المعلم يكتب على السبورة.
+Wort|das|Wörter|كلمة|Wie schreibt man das [Wort]?|كيف تُكتب هذه الكلمة؟
+Satz|der|Sätze|جملة|Lesen Sie den [Satz] laut!|اقرأ الجملة بصوت عالٍ!
+Text|der|Texte|نصّ|Der [Text] ist zu schwer.|النص صعب أكثر من اللازم.
+Buchstabe|der|Buchstaben|حرف|Das Wort hat fünf [Buchstaben].|الكلمة فيها خمسة أحرف.
+Zahl|die|Zahlen|عدد|Sieben ist eine [Zahl].|سبعة عدد.
+Sprache|die|Sprachen|لغة|Sie spricht drei [Sprachen].|هي تتكلم ثلاث لغات.
+Frage|die|Fragen|سؤال|Ich habe eine [Frage].|عندي سؤال.
+Antwort|die|Antworten|إجابة|Die [Antwort] ist richtig.|الإجابة صحيحة.
+Aufgabe|die|Aufgaben|مهمة / تمرين|Die [Aufgabe] ist leicht.|التمرين سهل.
+Hausaufgabe|die|Hausaufgaben|واجب منزلي|Hast du die [Hausaufgaben] gemacht?|هل حللت الواجبات؟
+Prüfung|die|Prüfungen|امتحان|Die [Prüfung] ist am Freitag.|الامتحان يوم الجمعة.
+Fehler|der|Fehler|خطأ|Im Text sind zwei [Fehler].|في النص خطآن.
+Note|die|Noten|درجة (علامة)|Sie hat eine gute [Note] bekommen.|حصلت على درجة جيدة.
+Pause|die|Pausen|استراحة|Wir machen zehn Minuten [Pause].|نأخذ استراحة عشر دقائق.
+Wörterbuch|das|Wörterbücher|قاموس|Das [Wörterbuch] liegt auf dem Tisch.|القاموس على الطاولة.`,
+order:`
+Können Sie das bitte wiederholen? // Können Sie bitte das wiederholen?|هل يمكنك إعادة ذلك من فضلك؟|السؤال يبدأ بالفعل، والمصدر wiederholen في آخره.
+Ich lerne seit einem Jahr Deutsch. // Ich lerne Deutsch seit einem Jahr.|أتعلم الألمانية منذ سنة.|الفعل lerne في الموضع الثاني، وعبارة seit einem Jahr لا تنفصل.
+Der Lehrer hat die Grammatik erklärt.|شرح المعلم القواعد.|في Perfekt يذهب erklärt إلى آخر الجملة.
+Ich verstehe dieses Wort nicht.|لا أفهم هذه الكلمة.|كلمة nicht تأتي بعد المفعول المحدد في آخر الجملة.
+Ich lerne Deutsch, weil ich in Wien arbeite.|أتعلم الألمانية لأنني أعمل في فيينا.|بعد weil يذهب الفعل المصرَّف إلى آخر الجملة.`,
+errors:`
+{Das>Die} Prüfung ist am Freitag.|الامتحان يوم الجمعة.|الأسماء المنتهية بـ ung مؤنثة: die Prüfung.
+Er {sprecht>spricht} drei Sprachen.|هو يتكلم ثلاث لغات.|في sprechen تتحول e إلى i مع er: spricht.
+Ich habe {ein>eine} Frage.|عندي سؤال.|كلمة Frage مؤنثة، فنقول eine.
+Auf dem Tisch liegen zwei {Buch>Bücher}.|على الطاولة كتابان.|بعد zwei نستعمل الجمع: Bücher.
+Ich lerne Deutsch, {denn>weil/da} ich in Wien arbeite.|أتعلم الألمانية لأنني أعمل في فيينا.|الفعل في الآخر يعني weil، أما denn فلا تغيّر ترتيب الجملة.` },
+
+{ id:'arbeit', ar:'العمل والمهن', de:'Arbeit und Berufe', words:`
+Arbeit|die|Arbeiten|عمل|Die [Arbeit] macht mir Spaß.|أستمتع بالعمل.
+Beruf|der|Berufe|مهنة|Was sind Sie von [Beruf]?|ما مهنتك؟
+Firma|die|Firmen|شركة|Die [Firma] hat hundert Mitarbeiter.|الشركة فيها مئة موظف.
+Büro|das|Büros|مكتب|Sie arbeitet in einem [Büro].|هي تعمل في مكتب.
+Chef|der|Chefs|مدير|Der [Chef] ist heute nicht da.|المدير غير موجود اليوم.
+Kollege|der|Kollegen|زميل|Mein [Kollege] hilft mir oft.|زميلي يساعدني كثيرًا.
+Kollegin|die|Kolleginnen|زميلة|Meine [Kollegin] heißt Julia.|زميلتي اسمها يوليا.
+Kunde|der|Kunden|زبون|Der [Kunde] möchte bezahlen.|الزبون يريد أن يدفع.
+Ingenieur|der|Ingenieure|مهندس|Der [Ingenieur] plant eine Brücke.|المهندس يخطط لجسر.
+Verkäufer|der|Verkäufer|بائع|Der [Verkäufer] ist sehr freundlich.|البائع ودود جدًا.
+Verkäuferin|die|Verkäuferinnen|بائعة|Die [Verkäuferin] zeigt mir eine Jacke.|البائعة تريني سترة.
+Koch|der|Köche|طبّاخ|Der [Koch] arbeitet im Restaurant.|الطباخ يعمل في المطعم.
+Kellner|der|Kellner|نادل|Der [Kellner] bringt die Speisekarte.|النادل يحضر قائمة الطعام.
+Fahrer|der|Fahrer|سائق|Der [Fahrer] wartet vor dem Hotel.|السائق ينتظر أمام الفندق.
+Bäcker|der|Bäcker|خبّاز|Der [Bäcker] steht früh auf.|الخباز يستيقظ مبكرًا.
+Friseur|der|Friseure|حلّاق|Ich gehe morgen zum [Friseur].|أذهب غدًا إلى الحلاق.
+Polizist|der|Polizisten|شرطي|Der [Polizist] regelt den Verkehr.|الشرطي ينظم المرور.
+Mechaniker|der|Mechaniker|ميكانيكي|Der [Mechaniker] repariert das Auto.|الميكانيكي يصلح السيارة.
+Krankenpfleger|der|Krankenpfleger|ممرّض|Der [Krankenpfleger] arbeitet nachts.|الممرض يعمل ليلًا.
+Rechtsanwalt|der|Rechtsanwälte|محامٍ|Der [Rechtsanwalt] liest den Vertrag.|المحامي يقرأ العقد.
+Geld|das|-|نقود|Ich habe kein [Geld] dabei.|ليس معي نقود.
+Gehalt|das|Gehälter|راتب|Das [Gehalt] kommt am Monatsende.|الراتب يأتي في آخر الشهر.
+Vertrag|der|Verträge|عقد|Bitte unterschreiben Sie den [Vertrag]!|وقّع العقد من فضلك!
+Bewerbung|die|Bewerbungen|طلب توظيف|Ich schreibe eine [Bewerbung].|أكتب طلب توظيف.
+Lebenslauf|der|Lebensläufe|سيرة ذاتية|Bitte schicken Sie uns Ihren [Lebenslauf]!|أرسل لنا سيرتك الذاتية من فضلك!
+Besprechung|die|Besprechungen|اجتماع|Die [Besprechung] beginnt um zehn.|الاجتماع يبدأ الساعة العاشرة.
+Computer|der|Computer|حاسوب|Mein [Computer] ist langsam.|حاسوبي بطيء.
+Drucker|der|Drucker|طابعة|Der [Drucker] ist kaputt.|الطابعة معطلة.
+E-Mail|die|E-Mails|بريد إلكتروني|Ich schreibe eine [E-Mail].|أكتب بريدًا إلكترونيًا.
+Urlaub|der|Urlaube|إجازة|Im August habe ich [Urlaub].|عندي إجازة في أغسطس.`,
+order:`
+Was sind Sie von Beruf?|ما مهنتك؟|بعد Was يأتي الفعل ثم Sie، وعبارة von Beruf في الآخر.
+Er arbeitet als Koch in einem Hotel. // Er arbeitet in einem Hotel als Koch.|يعمل طباخًا في فندق.|الفعل arbeitet في الموضع الثاني بعد الفاعل.
+Ich habe mich um die Stelle beworben.|تقدمتُ للوظيفة.|الضمير mich بعد الفعل المساعد، و beworben في آخر الجملة.
+Der Chef sagt, dass die Besprechung um zehn beginnt. // Der Chef sagt, dass um zehn die Besprechung beginnt.|المدير يقول إن الاجتماع يبدأ في العاشرة.|بعد dass يذهب الفعل المصرَّف إلى آخر الجملة.
+Meine Kollegin ruft den Kunden an.|زميلتي تتصل بالزبون.|الفعل anrufen منفصل، فيذهب an إلى آخر الجملة.`,
+errors:`
+Sie arbeitet {im>in/bei} einer Bank.|هي تعمل في بنك.|كلمة im تعني in dem، ولا تجتمع مع أداة ثانية مثل einer.
+Ich {arbeit>arbeite} als Koch.|أعمل طباخًا.|مع ich ينتهي الفعل بـ e: arbeite.
+Er {hast>hat} eine neue Stelle.|لديه وظيفة جديدة.|مع er نقول hat، أما hast فمع du.
+Ich schreibe {einen>eine} Bewerbung.|أكتب طلب توظيف.|كلمة Bewerbung مؤنثة (ung)، فنقول eine.
+Der Chef {rufen>ruft} den Kunden an.|المدير يتصل بالزبون.|الفاعل der Chef مفرد، فينتهي الفعل بـ t.` },
+
+{ id:'einkaufen', ar:'الملابس والتسوق', de:'Kleidung und Einkaufen', words:`
+Hemd|das|Hemden|قميص|Er trägt ein weißes [Hemd].|يرتدي قميصًا أبيض.
+Bluse|die|Blusen|بلوزة|Die [Bluse] passt gut zum Rock.|البلوزة تناسب التنورة.
+Hose|die|Hosen|بنطال|Die [Hose] ist zu lang.|البنطال طويل أكثر من اللازم.
+Rock|der|Röcke|تنورة|Der [Rock] kostet dreißig Euro.|التنورة بثلاثين يورو.
+Kleid|das|Kleider|فستان|Das [Kleid] ist wunderschön.|الفستان رائع.
+Jacke|die|Jacken|سترة|Zieh die [Jacke] an, es ist kalt!|البس السترة، الجو بارد!
+Mantel|der|Mäntel|معطف|Im Winter trage ich einen [Mantel].|أرتدي معطفًا في الشتاء.
+Pullover|der|Pullover|كنزة صوف|Der [Pullover] ist warm.|الكنزة دافئة.
+T-Shirt|das|T-Shirts|تيشيرت|Das [T-Shirt] ist aus Baumwolle.|التيشيرت من القطن.
+Schuh|der|Schuhe|حذاء|Die [Schuhe] sind mir zu klein.|الحذاء صغير عليّ.
+Stiefel|der|Stiefel|حذاء طويل (بوت)|Im Schnee trage ich [Stiefel].|ألبس البوت في الثلج.
+Socke|die|Socken|جورب|Wo ist meine zweite [Socke]?|أين جوربي الثاني؟
+Hut|der|Hüte|قبّعة|Der [Hut] steht dir gut.|القبعة تليق بك.
+Mütze|die|Mützen|طاقية|Die [Mütze] ist aus Wolle.|الطاقية من الصوف.
+Schal|der|Schals|وشاح|Der [Schal] ist weich.|الوشاح ناعم.
+Handschuh|der|Handschuhe|قفّاز|Meine [Handschuhe] sind nass.|قفازاي مبللان.
+Gürtel|der|Gürtel|حزام|Der [Gürtel] ist aus Leder.|الحزام من الجلد.
+Brille|die|Brillen|نظّارة|Ohne [Brille] sehe ich nichts.|لا أرى شيئًا بلا نظارة.
+Größe|die|Größen|مقاس|Haben Sie das in [Größe] M?|هل عندكم هذا بمقاس M؟
+Farbe|die|Farben|لون|Welche [Farbe] gefällt dir?|أي لون يعجبك؟
+Preis|der|Preise|سعر|Der [Preis] ist zu hoch.|السعر مرتفع أكثر من اللازم.
+Geschäft|das|Geschäfte|متجر|Das [Geschäft] schließt um acht Uhr.|المتجر يغلق الساعة الثامنة.
+Supermarkt|der|Supermärkte|سوبرماركت|Der [Supermarkt] ist um die Ecke.|السوبرماركت قريب جدًا.
+Markt|der|Märkte|سوق|Auf dem [Markt] kaufe ich Gemüse.|أشتري الخضار من السوق.
+Kasse|die|Kassen|صندوق الدفع|Bitte zahlen Sie an der [Kasse]!|ادفع عند الصندوق من فضلك!
+Angebot|das|Angebote|عرض|Die Äpfel sind heute im [Angebot].|التفاح عليه عرض اليوم.
+Tüte|die|Tüten|كيس|Brauchen Sie eine [Tüte]?|هل تحتاج كيسًا؟
+Geschenk|das|Geschenke|هدية|Ich suche ein [Geschenk] für meine Mutter.|أبحث عن هدية لأمي.
+Karte|die|Karten|بطاقة|Kann ich mit [Karte] zahlen?|هل يمكنني الدفع بالبطاقة؟
+Umkleidekabine|die|Umkleidekabinen|غرفة القياس|Die [Umkleidekabine] ist dort hinten.|غرفة القياس هناك في الخلف.`,
+order:`
+Wie viel kostet diese Jacke?|كم سعر هذه السترة؟|عبارة Wie viel موضع واحد، وبعدها الفعل kostet.
+Kann ich das Hemd anprobieren?|هل يمكنني تجربة القميص؟|السؤال يبدأ بـ Kann، والمصدر anprobieren في آخره.
+Die rote Hose gefällt mir sehr.|البنطال الأحمر يعجبني كثيرًا.|الصفة بين الأداة والاسم، والفعل ثانيًا ثم mir.
+Ich ziehe heute meinen neuen Mantel an. // Ich ziehe meinen neuen Mantel heute an.|ألبس اليوم معطفي الجديد.|الفعل anziehen منفصل، فيذهب an إلى آخر الجملة.
+Haben Sie das Kleid auch in Blau? // Haben Sie auch das Kleid in Blau? // Haben Sie das Kleid in Blau auch?|هل عندكم الفستان باللون الأزرق أيضًا؟|سؤال نعم/لا يبدأ بالفعل ثم الفاعل Sie.`,
+errors:`
+Ich kaufe {der>den} Mantel.|أشتري المعطف.|المفعول المذكر في Akkusativ يأخذ den.
+Die Schuhe {ist>sind} zu teuer.|الحذاء غالٍ أكثر من اللازم.|كلمة Schuhe جمع، فالفعل sind.
+{Dieser>Dieses} Kleid gefällt mir.|هذا الفستان يعجبني.|كلمة Kleid محايدة (das)، فنقول dieses.
+Die Jacke gefällt {mich>mir}.|السترة تعجبني.|الفعل gefallen يأخذ Dativ: mir.
+Sie trägt {einen>eine} rote Hose.|ترتدي بنطالًا أحمر.|كلمة Hose مؤنثة، فنقول eine.` },
+
+{ id:'natur', ar:'الطبيعة والطقس والحيوان', de:'Natur, Wetter und Tiere', words:`
+Wetter|das|-|طقس|Das [Wetter] ist heute schön.|الطقس جميل اليوم.
+Sonne|die|Sonnen|شمس|Die [Sonne] scheint.|الشمس مشرقة.
+Regen|der|-|مطر|Bei [Regen] bleibe ich zu Hause.|أبقى في البيت عند المطر.
+Schnee|der|-|ثلج|Im Januar liegt hier viel [Schnee].|في يناير يكون هنا ثلج كثير.
+Wind|der|Winde|ريح|Der [Wind] ist stark.|الريح قوية.
+Wolke|die|Wolken|سحابة|Am Himmel sind graue [Wolken].|في السماء سحب رمادية.
+Gewitter|das|Gewitter|عاصفة رعدية|Heute Abend gibt es ein [Gewitter].|هذا المساء عاصفة رعدية.
+Himmel|der|Himmel|سماء|Der [Himmel] ist blau.|السماء زرقاء.
+Mond|der|Monde|قمر|Der [Mond] scheint hell.|القمر ساطع.
+Stern|der|Sterne|نجمة|Nachts sieht man die [Sterne].|تُرى النجوم في الليل.
+Luft|die|-|هواء|Die [Luft] ist hier sauber.|الهواء هنا نظيف.
+Meer|das|Meere|بحر|Wir machen Urlaub am [Meer].|نقضي الإجازة على البحر.
+See|der|Seen|بحيرة|Der [See] ist tief.|البحيرة عميقة.
+Fluss|der|Flüsse|نهر|Der Nil ist ein langer [Fluss].|النيل نهر طويل.
+Berg|der|Berge|جبل|Der [Berg] ist 2000 Meter hoch.|الجبل ارتفاعه 2000 متر.
+Wald|der|Wälder|غابة|Wir gehen im [Wald] spazieren.|نتمشى في الغابة.
+Baum|der|Bäume|شجرة|Der [Baum] ist sehr alt.|الشجرة قديمة جدًا.
+Blume|die|Blumen|زهرة|Ich schenke ihr [Blumen].|أهديها أزهارًا.
+Blatt|das|Blätter|ورقة شجر|Im Herbst sind die [Blätter] bunt.|الأوراق ملونة في الخريف.
+Gras|das|Gräser|عشب|Die Kuh frisst [Gras].|البقرة تأكل العشب.
+Insel|die|Inseln|جزيرة|Die [Insel] liegt in der Nordsee.|الجزيرة في بحر الشمال.
+Strand|der|Strände|شاطئ|Die Kinder spielen am [Strand].|الأطفال يلعبون على الشاطئ.
+Tier|das|Tiere|حيوان|Im Zoo sieht man viele [Tiere].|تُرى حيوانات كثيرة في حديقة الحيوان.
+Hund|der|Hunde|كلب|Der [Hund] bellt laut.|الكلب ينبح بصوت عالٍ.
+Katze|die|Katzen|قطة|Die [Katze] trinkt Wasser.|القطة تشرب الماء.
+Vogel|der|Vögel|طائر|Die [Vögel] singen am Morgen.|الطيور تغرد في الصباح.
+Pferd|das|Pferde|حصان|Das [Pferd] läuft schnell.|الحصان يجري بسرعة.
+Kuh|die|Kühe|بقرة|Die [Kühe] stehen auf der Wiese.|الأبقار في المرعى.
+Schaf|das|Schafe|خروف|Das [Schaf] ist weiß.|الخروف أبيض.
+Maus|die|Mäuse|فأر|Die Katze fängt eine [Maus].|القطة تصطاد فأرًا.`,
+order:`
+Im Winter schneit es in den Bergen.|في الشتاء يتساقط الثلج في الجبال.|بدأت الجملة بالزمن، فيأتي الفعل ثم الفاعل es.
+Morgen scheint wieder die Sonne. // Morgen scheint die Sonne wieder.|غدًا تشرق الشمس من جديد.|بعد Morgen يأتي الفعل مباشرة في الموضع الثاني.
+Wir sind im Wald spazieren gegangen.|تمشينا في الغابة.|في Perfekt تذهب spazieren gegangen إلى آخر الجملة.
+Wenn es regnet, bleiben wir zu Hause.|عندما تمطر نبقى في البيت.|بعد wenn الفعل في الآخر، ثم تبدأ الجملة الرئيسية بالفعل.
+Der Hund spielt gern im Garten. // Der Hund spielt im Garten gern.|الكلب يحب اللعب في الحديقة.|الفعل في الموضع الثاني، وعبارة المكان im Garten لا تنفصل.`,
+errors:`
+Die Sonne {scheinen>scheint}.|الشمس مشرقة.|الفاعل مفرد غائب، فينتهي الفعل بـ t.
+Im Garten stehen drei {Baume>Bäume}.|في الحديقة ثلاث أشجار.|جمع Baum يأخذ أوملاوت: Bäume.
+{Der>Das} Wetter ist schön.|الطقس جميل.|كلمة Wetter محايدة: das Wetter.
+Wir {haben>sind} im Wald spazieren gegangen.|تمشينا في الغابة.|الفعل gehen يأخذ sein في Perfekt.
+Ich schenke ihr {ein>eine} Blume.|أهديها زهرة.|كلمة Blume مؤنثة، فنقول eine.` },
+
+{ id:'verben', ar:'أفعال أساسية', de:'Wichtige Verben', words:`
+sein|v|ist · ist gewesen|يكون|Ich [bin] müde.|أنا متعب.
+haben|v|hat · hat gehabt|يملك|Wir [haben] zwei Kinder.|لدينا طفلان.
+werden|v|wird · ist geworden|يصبح|Er [wird] Arzt.|سيصبح طبيبًا.
+gehen|v|geht · ist gegangen|يذهب|Ich [gehe] nach Hause.|أذهب إلى البيت.
+kommen|v|kommt · ist gekommen|يأتي|Woher [kommst] du?|من أين أنت؟
+fahren|v|fährt · ist gefahren|يسافر / يقود|Er [fährt] nach München.|يسافر إلى ميونخ.
+laufen|v|läuft · ist gelaufen|يجري / يمشي|Sie [läuft] jeden Morgen im Park.|تجري كل صباح في الحديقة.
+essen|v|isst · hat gegessen|يأكل|Was [isst] du gern?|ماذا تحب أن تأكل؟
+trinken|v|trinkt · hat getrunken|يشرب|Ich [trinke] gern Tee.|أحب شرب الشاي.
+schlafen|v|schläft · hat geschlafen|ينام|Das Kind [schläft] schon.|الطفل نائم بالفعل.
+aufstehen|v|steht auf · ist aufgestanden|ينهض من النوم|Ich [stehe] um sieben Uhr auf.|أنهض الساعة السابعة.
+lesen|v|liest · hat gelesen|يقرأ|Sie [liest] ein Buch.|هي تقرأ كتابًا.
+schreiben|v|schreibt · hat geschrieben|يكتب|Ich [schreibe] einen Brief.|أكتب رسالة.
+sprechen|v|spricht · hat gesprochen|يتكلم|Er [spricht] gut Deutsch.|يتكلم الألمانية جيدًا.
+hören|v|hört · hat gehört|يسمع|Wir [hören] gern Musik.|نحب سماع الموسيقى.
+sehen|v|sieht · hat gesehen|يرى|Ich [sehe] den Berg.|أرى الجبل.
+lernen|v|lernt · hat gelernt|يتعلّم|Wir [lernen] Deutsch.|نتعلم الألمانية.
+arbeiten|v|arbeitet · hat gearbeitet|يعمل|Sie [arbeitet] in einer Bank.|هي تعمل في بنك.
+wohnen|v|wohnt · hat gewohnt|يسكن|Wo [wohnst] du?|أين تسكن؟
+kaufen|v|kauft · hat gekauft|يشتري|Ich [kaufe] Obst.|أشتري فاكهة.
+verkaufen|v|verkauft · hat verkauft|يبيع|Er [verkauft] sein Auto.|هو يبيع سيارته.
+kochen|v|kocht · hat gekocht|يطبخ|Mein Vater [kocht] heute.|أبي يطبخ اليوم.
+öffnen|v|öffnet · hat geöffnet|يفتح|Kannst du bitte das Fenster [öffnen]?|هل يمكنك فتح النافذة من فضلك؟
+schließen|v|schließt · hat geschlossen|يغلق|Bitte [schließen] Sie die Tür!|أغلق الباب من فضلك!
+helfen|v|hilft · hat geholfen|يساعد|Kannst du mir [helfen]?|هل يمكنك مساعدتي؟
+geben|v|gibt · hat gegeben|يعطي|Er [gibt] mir das Buch.|يعطيني الكتاب.
+nehmen|v|nimmt · hat genommen|يأخذ|Sie [nimmt] den Bus.|هي تأخذ الحافلة.
+finden|v|findet · hat gefunden|يجد|Ich [finde] meine Brille nicht.|لا أجد نظارتي.
+verstehen|v|versteht · hat verstanden|يفهم|Ich [verstehe] die Frage nicht.|لا أفهم السؤال.
+müssen|v|muss · hat gemusst|يجب عليه|Ich [muss] heute arbeiten.|يجب أن أعمل اليوم.`,
+order:`
+Er hat den ganzen Tag gearbeitet.|عمل طوال اليوم.|في Perfekt يذهب gearbeitet إلى آخر الجملة.
+Ich kann dir morgen helfen.|أستطيع مساعدتك غدًا.|الضمير dir يأتي عادة قبل الزمن، والمصدر helfen في الآخر.
+Gibst du mir bitte das Salz? // Gibst du mir das Salz bitte? // Gibst du bitte mir das Salz?|هل تعطيني الملح من فضلك؟|السؤال يبدأ بالفعل ثم الفاعل du ثم الضمير mir.
+Sie ist gestern nach Hause gekommen.|عادت إلى البيت أمس.|الزمن قبل المكان، و gekommen في آخر الجملة.
+Ich versuche, jeden Tag Deutsch zu sprechen. // Ich versuche, Deutsch jeden Tag zu sprechen.|أحاول أن أتكلم الألمانية كل يوم.|بعد versuche يأتي zu مع المصدر في آخر الجملة.`,
+errors:`
+Du {muss>musst} heute arbeiten.|يجب أن تعمل اليوم.|مع du ينتهي الفعل بـ st: musst.
+Ich kann gut {schwimme>schwimmen}.|أجيد السباحة.|بعد kann يأتي الفعل في المصدر: schwimmen.
+Wir haben Pizza {geesst>gegessen}.|أكلنا بيتزا.|الفعل essen شاذ: اسم المفعول gegessen.
+{Nimmst>Nehmen} Sie den Bus, Herr Müller?|هل تأخذ الحافلة يا سيد مولر؟|مع Sie الرسمية ينتهي الفعل بـ en: nehmen.
+Er hat gestern {gearbeit>gearbeitet}.|عمل أمس.|اسم المفعول من arbeiten ينتهي بـ et: gearbeitet.` },
+
+{ id:'adjektive', ar:'صفات أساسية', de:'Wichtige Adjektive', words:`
+groß|a|größer · am größten|كبير|Das Haus ist sehr [groß].|البيت كبير جدًا.
+klein|a|kleiner · am kleinsten|صغير|Das Zimmer ist [klein].|الغرفة صغيرة.
+alt|a|älter · am ältesten|قديم / كبير السن|Die Kirche ist sehr [alt].|الكنيسة قديمة جدًا.
+neu|a|neuer · am neuesten|جديد|Mein Handy ist [neu].|هاتفي جديد.
+jung|a|jünger · am jüngsten|شابّ|Der Lehrer ist noch [jung].|المعلم ما زال شابًا.
+gut|a|besser · am besten|جيد|Das Essen ist [gut].|الطعام جيد.
+schlecht|a|schlechter · am schlechtesten|سيئ|Das Wetter ist heute [schlecht].|الطقس سيئ اليوم.
+schön|a|schöner · am schönsten|جميل|Der Garten ist [schön].|الحديقة جميلة.
+hässlich|a|hässlicher · am hässlichsten|قبيح|Ich finde das Bild [hässlich].|أرى الصورة قبيحة.
+lang|a|länger · am längsten|طويل|Der Weg ist [lang].|الطريق طويل.
+kurz|a|kürzer · am kürzesten|قصير|Ihre Haare sind [kurz].|شعرها قصير.
+hoch|a|höher · am höchsten|عالٍ / مرتفع|Der Turm ist [hoch].|البرج عالٍ.
+schnell|a|schneller · am schnellsten|سريع|Der Zug ist sehr [schnell].|القطار سريع جدًا.
+langsam|a|langsamer · am langsamsten|بطيء|Bitte sprechen Sie [langsam]!|تكلم ببطء من فضلك!
+teuer|a|teurer · am teuersten|غالٍ|Die Uhr ist zu [teuer].|الساعة غالية أكثر من اللازم.
+billig|a|billiger · am billigsten|رخيص|Die Schuhe waren [billig].|كان الحذاء رخيصًا.
+warm|a|wärmer · am wärmsten|دافئ|Im Zimmer ist es [warm].|الغرفة دافئة.
+kalt|a|kälter · am kältesten|بارد|Im Winter ist es [kalt].|الجو بارد في الشتاء.
+heiß|a|heißer · am heißesten|حارّ / ساخن|Der Tee ist noch [heiß].|الشاي ما زال ساخنًا.
+müde|a|müder · am müdesten|متعب / نعسان|Nach der Arbeit bin ich [müde].|أكون متعبًا بعد العمل.
+krank|a|kränker · am kränksten|مريض|Er ist [krank] und bleibt im Bett.|هو مريض ويبقى في السرير.
+gesund|a|gesünder · am gesündesten|صحّي / سليم|Gemüse ist [gesund].|الخضار صحية.
+glücklich|a|glücklicher · am glücklichsten|سعيد|Das Kind ist [glücklich].|الطفل سعيد.
+traurig|a|trauriger · am traurigsten|حزين|Warum bist du [traurig]?|لماذا أنت حزين؟
+leicht|a|leichter · am leichtesten|سهل / خفيف|Die Aufgabe ist [leicht].|التمرين سهل.
+schwer|a|schwerer · am schwersten|صعب / ثقيل|Der Koffer ist sehr [schwer].|الحقيبة ثقيلة جدًا.
+voll|a|voller · am vollsten|ممتلئ|Der Bus ist [voll].|الحافلة ممتلئة.
+leer|a|leerer · am leersten|فارغ|Die Flasche ist [leer].|الزجاجة فارغة.
+sauber|a|sauberer · am saubersten|نظيف|Die Küche ist [sauber].|المطبخ نظيف.
+früh|a|früher · am frühesten|مبكّر|Ich stehe [früh] auf.|أستيقظ مبكرًا.`,
+order:`
+Mein Auto ist schneller als der Bus.|سيارتي أسرع من الحافلة.|في المقارنة: صيغة er ثم als ثم الطرف الثاني.
+Das ist der höchste Berg in Deutschland. // Das ist in Deutschland der höchste Berg.|هذا أعلى جبل في ألمانيا.|صفة التفضيل تقع بين الأداة والاسم: der höchste Berg.
+Der Tee ist noch zu heiß.|الشاي ما زال ساخنًا أكثر من اللازم.|كلمة zu تأتي مباشرة قبل الصفة.
+Heute ist es sehr kalt.|الجو بارد جدًا اليوم.|بعد Heute يأتي الفعل ثم الفاعل es.
+Dieses Handy ist nicht so teuer wie deins.|هذا الهاتف ليس غاليًا مثل هاتفك.|المساواة تُبنى هكذا: so + الصفة + wie.`,
+errors:`
+Mein Bruder ist {alter>älter} als ich.|أخي أكبر مني.|المقارنة من alt تأخذ أوملاوت: älter.
+Berlin ist größer {wie>als} Hamburg.|برلين أكبر من هامبورغ.|بعد صيغة المقارنة نستعمل als لا wie.
+Das ist ein {gut>guter} Film.|هذا فيلم جيد.|الصفة قبل اسم مذكر بعد ein تأخذ er: guter.
+Er ist so groß {als>wie} sein Vater.|طوله مثل طول أبيه.|مع so للمساواة نستعمل wie.
+Heute ist es {kalter>kälter} als gestern.|الجو اليوم أبرد من أمس.|المقارنة من kalt تأخذ أوملاوت: kälter.` }
+];
+</script>
+
+<script>
+'use strict';
+/* ===== 1. Parse the data into objects ===== */
+const lines = s => s.trim().split('\n').map(l => l.trim().split('|'));
+const DECKS = RAW.map(d => {
+  const deck = { id:d.id, ar:d.ar, de:d.de };
+  deck.words = lines(d.words).map(([w, art, pl, ar, ex, exAr]) => {
+    const m = ex.match(/^(.*)\[(.+)\](.*)$/);
+    return { id:d.id + ':' + w, deck, w, ar, exAr, pl,
+      kind: art === 'v' ? 'verb' : art === 'a' ? 'adj' : 'noun',
+      art: /^[va]$/.test(art) ? '' : art,
+      form:m[2], pre:m[1], post:m[3], ex:m[1] + m[2] + m[3] };
+  });
+  deck.order = lines(d.order).map(([s, ar, why]) => {
+    const all = s.split(' // '), end = all[0].slice(-1);
+    return { deck, ar, why, end, full:all[0], ok:all.map(x => x.slice(0, -1)), tokens:all[0].slice(0, -1).split(' ') };
+  });
+  deck.errors = lines(d.errors).map(([s, ar, why]) => {
+    const [, pre, bad, good, post] = s.match(/^(.*?)\{(.+?)>(.+?)\}(.*)$/), ok = good.split('/');
+    return { deck, ar, why, bad, ok, at: pre.trim() ? pre.trim().split(' ').length : 0,
+      tokens:(pre + bad + post).split(' '), full:pre + ok[0] + post };
+  });
+  return deck;
+});
+const WORDS = DECKS.flatMap(d => d.words);
+const WORD = new Map(WORDS.map(w => [w.id, w]));
+const KIND = { noun:'اسم', verb:'فعل (المصدر)', adj:'صفة' };
+const TYPES = {
+  dict:  'إملاء', listen:'اسمع واختر', order:'رتّب الجملة',
+  match: 'وصّل الأزواج', fill:'أكمل الفراغ', err:'صحّح الخطأ'
+};
+
+/* ===== 2. Local storage: { v, cards:{id:card}, stats:{deck:{type:[right,total]}} } ===== */
+const KEY = 'hatoomi-german-trainer.v1';
+const DAY = 864e5;
+// Day number in the user's own time zone
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / DAY); };
+const blank = () => ({ v:1, cards:{}, stats:{} });
+const int = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
+
+// Accept only known ids and sane numbers; used for both saved and imported data
+function clean(raw) {
+  const out = blank(); let skipped = 0;
+  if (!raw || typeof raw !== 'object' || raw.v !== 1 || !raw.cards || typeof raw.cards !== 'object') return null;
+  for (const [id, c] of Object.entries(raw.cards)) {
+    if (WORD.has(id) && c && Number.isFinite(c.ef) && c.ef >= 1.3 && c.ef <= 10 && int(c.reps, 1e4) && int(c.ivl, 36500) && int(c.due, 1e6) && int(c.last, 1e6))
+      out.cards[id] = { ef:c.ef, reps:c.reps, ivl:c.ivl, due:c.due, last:c.last };
+    else skipped++;
+  }
+  for (const d of DECKS) for (const t of Object.keys(TYPES)) {
+    const s = raw.stats && raw.stats[d.id] && raw.stats[d.id][t];
+    if (Array.isArray(s) && int(s[0], 1e7) && int(s[1], 1e7) && s[0] <= s[1]) (out.stats[d.id] ||= {})[t] = [s[0], s[1]];
+  }
+  return { state:out, skipped };
+}
+let storageOk = true;
+let state = (() => { try { return clean(JSON.parse(localStorage.getItem(KEY)))?.state || blank(); } catch { return blank(); } })();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch { storageOk = false; } }
+
+/* ===== 3. SM-2 ===== */
+// q: 1 again, 3 hard, 4 good, 5 easy. A lapse restarts the word but keeps its ease factor (as in the original SM-2).
+function sm2(card, q, day) {
+  const c = card ? { ...card } : { ef:2.5, reps:0, ivl:0, due:day, last:day };
+  if (q < 3) { c.reps = 0; c.ivl = 0; }
+  else {
+    c.ef = Math.max(1.3, c.ef + 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+    c.ivl = c.reps === 0 ? 1 : c.reps === 1 ? 6 : Math.min(36500, Math.round(c.ivl * c.ef));
+    c.reps++;
+  }
+  c.due = day + c.ivl; c.last = day;
+  return c;
+}
+const card = w => state.cards[w.id];
+const isDue = w => { const c = card(w); return !!c && c.due <= today(); };
+const isNew = w => !card(w);
+const learned = w => (card(w)?.reps || 0) > 0;
+const strength = w => learned(w) ? Math.min(1, card(w).ivl / 21) : 0;   // 21 days or more = mastered
+// Exercises feed SM-2: a mistake makes the word due today, a right answer counts when the word is new or due
+function practise(w, ok) {
+  if (!ok) state.cards[w.id] = sm2(card(w), 1, today());
+  else if (isNew(w) || isDue(w)) state.cards[w.id] = sm2(card(w), 4, today());
+}
+function record(deck, type, ok) {
+  const s = ((state.stats[deck.id] ||= {})[type] ||= [0, 0]);
+  s[1]++; if (ok) s[0]++;
+}
+const summary = ws => ({
+  total:ws.length, learned:ws.filter(learned).length, mastered:ws.filter(w => strength(w) === 1).length,
+  due:ws.filter(isDue).length, fresh:ws.filter(isNew).length,
+  pct:Math.round(100 * ws.reduce((a, w) => a + strength(w), 0) / ws.length)
+});
+
+/* ===== 4. DOM helpers ===== */
+const $ = id => document.getElementById(id);
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'on') for (const [e, f] of Object.entries(v)) el.addEventListener(e, f);
+    else if (k === 'cls') el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(Infinity).filter(x => x != null && x !== false));
+  return el;
+}
+const de = (text, cls) => h('span', { lang:'de', dir:'ltr', cls }, text);
+// Arabic text with German fragments: isolate each German run so the direction stays right
+const rich = s => s.split(/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß/ -]*[A-Za-zÄÖÜäöüß]|[A-Za-zÄÖÜäöüß])/).map((p, i) => i % 2 ? de(p) : p);
+const btn = (label, fn, cls, ...kids) => h('button', { type:'button', 'aria-label':label, cls, on:{ click:fn } }, kids.length ? kids : label);
+function svg(path) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  for (const [k, v] of Object.entries({ viewBox:'0 0 24 24', width:24, height:24, fill:'none', stroke:'currentColor', 'stroke-width':2, 'stroke-linecap':'round', 'stroke-linejoin':'round', 'aria-hidden':'true' })) s.setAttribute(k, v);
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', path); s.append(p);
+  return s;
+}
+const ICON = { sound:'M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12', back:'M9 5l7 7-7 7', close:'M6 6l12 12M18 6L6 18' };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Article and word share one left-to-right span, otherwise the article lands on the wrong side in RTL
+const headword = w => h('span', { lang:'de', dir:'ltr' }, w.art && h('span', { cls:'art ' + w.art }, w.art + ' '), w.w);
+const pluralText = w => w.kind === 'noun'
+  ? (w.pl === '=' ? ['يُستعمل في الجمع فقط'] : w.pl === '-' ? ['بلا جمع عادةً'] : ['الجمع: ', de('die ' + w.pl)])
+  : [de(w.pl)];
+
+/* ===== 5. Speech (de-DE) ===== */
+// voiceState: 'ok' = German voice found; 'none' = no speech engine, or voices but no German one;
+// 'unknown' = empty voice list. We still try then, because some phones speak without listing their voices.
+const synth = window.speechSynthesis;
+let voice = null, voiceState = 'unknown', waited = false, utter = null;
+function pickVoice() {
+  const list = synth ? synth.getVoices() : [], tag = x => x.lang.replace('_', '-').toLowerCase();
+  const german = list.filter(x => /^de(-|$)/.test(tag(x)));
+  voice = german.find(x => tag(x) === 'de-de' && x.localService) || german.find(x => tag(x) === 'de-de') || german[0] || null;
+  voiceState = voice ? 'ok' : !synth || list.length ? 'none' : 'unknown';
+}
+const noVoice = () => voiceState === 'none';
+function speak(text, slow) {
+  if (noVoice()) return;
+  if (synth.speaking || synth.pending) synth.cancel();
+  utter = new SpeechSynthesisUtterance(text);        // kept in a variable: Chrome can drop it mid-speech otherwise
+  utter.lang = 'de-DE'; if (voice) utter.voice = voice;
+  utter.rate = slow ? 0.55 : 0.95;
+  utter.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') soundFailed(); };
+  synth.speak(utter);
+}
+function soundFailed() {
+  if (!$('sound-err')) $('app').prepend(h('p', { id:'sound-err', cls:'notice', role:'alert' }, 'تعذّر تشغيل الصوت. اضغط «استمع» مرة أخرى، أو استعمل زر التلميح.'));
+}
+function refreshVoice() {
+  const before = voiceState; pickVoice();
+  if (voiceState !== before && !session) render();
+}
+pickVoice();
+synth?.addEventListener?.('voiceschanged', refreshVoice);
+// The list can arrive late. If it is still empty after 3 seconds, say so without redrawing the page.
+setTimeout(() => { waited = true; refreshVoice(); $('voice-note')?.replaceWith(voiceNotice()); }, 3000);
+const spoken = w => (w.art ? w.art + ' ' : '') + w.w;
+const audioRow = text => h('div', { cls:'audio' },
+  btn('استمع بالسرعة العادية', () => speak(text), 'with-icon', svg(ICON.sound), 'استمع'),
+  btn('استمع ببطء', () => speak(text, true), '', 'ببطء'));
+const soundBtn = (text, name) => btn('استمع إلى ' + name, () => speak(text), 'icon ghost', svg(ICON.sound));
+function voiceNotice() {
+  const text = noVoice() ? 'لا يوجد صوت ألماني على هذا الجهاز، لذلك يظهر معنى الكلمة أو نصها بدل الصوت. لتشغيل النطق أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام في جهازك.'
+    : voiceState === 'unknown' && waited ? 'لم نجد قائمة أصوات على هذا الجهاز. إن لم تسمع شيئًا فاستعمل زر التلميح في التمارين، أو أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام.' : '';
+  return h('p', { id:'voice-note', cls:'notice', role:'status', hidden:!text }, text);
+}
+
+/* ===== 6. Reasons for typing mistakes ===== */
+const fold = s => s.toLowerCase().replace(/ä|ae/g, 'a').replace(/ö|oe/g, 'o').replace(/ü|ue/g, 'u').replace(/ß/g, 'ss');
+const norm = s => s.normalize('NFC').trim().replace(/\s+/g, ' ').replace(/[.!?,]+$/, '');
+function distance(a, b) {
+  let row = Array.from({ length:b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+// One line that explains why `got` is not `want` (want = the exact form of word w)
+function whyTyped(got, want, w) {
+  if (!got) return `لم تكتب إجابة. المطلوب: ${want}.`;
+  if (got.toLowerCase() === want.toLowerCase())
+    return w.kind === 'noun' ? `كل اسم في الألمانية يبدأ بحرف كبير: ${want}.` : `الأفعال والصفات تُكتب بحرف صغير: ${want}.`;
+  if (want !== w.w && got.toLowerCase() === w.w.toLowerCase()) {
+    if (w.kind === 'noun') return `هذه صيغة المفرد، والجملة تحتاج الجمع: ${want}.`;
+    return `هذا هو المصدر، والفعل هنا يتبع الفاعل: ${want}.`;
+  }
+  if (fold(got) === fold(want)) {
+    const c = [...want].find((x, i) => /[äöüßÄÖÜ]/.test(x) && got[i] !== x);
+    if (c) return /ß/i.test(c) ? `تُكتب هنا ß وليس s أو ss: ${want}.` : `الحرف ${c} يحتاج نقطتين (أوملاوت): ${want}.`;
+    return /[äöüßÄÖÜ]/.test(got) ? `لا يوجد أوملاوت أو ß في هذا الموضع: ${want}.` : `انتبه للحروف الخاصة: ${want}.`;
+  }
+  if (w.kind === 'noun' && want === w.w && got.toLowerCase() === w.pl.toLowerCase()) return `هذه صيغة الجمع، والمطلوب المفرد: ${want}.`;
+  const other = WORDS.find(x => x.w.toLowerCase() === got.toLowerCase());
+  if (other) return `${other.w} تعني «${other.ar}»، والمطلوب ${want} أي «${w.ar}».`;
+  if (distance(got.toLowerCase(), want.toLowerCase()) <= 2) {
+    let i = 0; while (i < want.length && got[i]?.toLowerCase() === want[i].toLowerCase()) i++;
+    return i >= want.length ? `كتبت حروفًا زائدة في آخر الكلمة: ${want}.` : `قريب جدًا، الخطأ عند الحرف رقم ${i + 1} وهو ${want[i]} في ${want}.`;
+  }
+  return `الكلمة المطلوبة ${want} وتعني «${w.ar}».`;
+}
+
+/* ===== 7. Sessions ===== */
+// session = { deck (null = all decks), type, qs, i, right, total, missed, title }
+let session = null;
+const LEN = { dict:10, listen:10, fill:10, match:4, order:5, err:5 };
+
+// Words that are due come first, then weak or new ones, with some randomness
+const rank = ws => ws.map(w => [w, (isDue(w) ? 0 : 1 + strength(w)) + Math.random()]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+const hasSpecial = w => /[äöüß]/i.test(w.form);
+
+function build(type, deck, n = LEN[type]) {
+  const pool = deck ? deck.words : WORDS, src = deck ? [deck] : DECKS;
+  if (!deck && (type === 'order' || type === 'err')) n = Math.max(n, n === LEN[type] ? 10 : n);
+  if (type === 'order') return shuffle(src.flatMap(d => d.order)).slice(0, n).map(s => ({ type, s }));
+  if (type === 'err') return shuffle(src.flatMap(d => d.errors)).slice(0, n).map(s => ({ type, s }));
+  const ranked = rank(pool);
+  if (type === 'match') {
+    const qs = [];
+    for (let i = 0; i < n; i++) {
+      const ws = [];
+      for (const w of ranked) if (ws.length < 5 && !w.used && !ws.some(x => x.ar === w.ar || x.w === w.w)) ws.push(w);
+      ws.forEach(w => ranked.splice(ranked.indexOf(w), 1));
+      qs.push({ type, ws });
+    }
+    return qs;
+  }
+  if (type === 'fill') {     // at least half of the gaps need an umlaut or ß when the deck has enough
+    const special = ranked.filter(hasSpecial).slice(0, Math.ceil(n / 2));
+    const rest = ranked.filter(w => !special.includes(w)).slice(0, n - special.length);
+    return shuffle([...special, ...rest]).map(w => ({ type, w }));
+  }
+  return ranked.slice(0, n).map((w, i) => {
+    if (type === 'dict') return { type, w };
+    const others = shuffle(w.deck.words.filter(x => x !== w && x.kind === w.kind)).slice(0, 3);
+    return { type, w, german:i % 2 === 1, opts:shuffle([w, ...others]) };
+  });
+}
+function start(type, deck) {
+  const qs = type === 'mix'
+    ? shuffle([...build('dict', deck, 3), ...build('listen', deck, 3), ...build('fill', deck, 2), ...build('match', deck, 1), ...build('order', deck, 2), ...build('err', deck, 2)])
+    : build(type, deck);
+  run({ kind:'ex', deck, type, qs, title:type === 'mix' ? 'جلسة منوّعة' : TYPES[type] });
+}
+function run(s) {
+  session = Object.assign({ i:0, right:0, total:0, missed:[] }, s);
+  if (location.hash === '#run') render(); else location.hash = 'run';
+}
+function startReview(deck) {
+  const pool = deck ? deck.words : WORDS;
+  const qs = [...shuffle(pool.filter(isDue)), ...pool.filter(isNew).slice(0, 10)];
+  if (qs.length) run({ kind:'review', deck, qs, title:'مراجعة ' + (deck ? deck.ar : 'اليوم'), seen:0 });
+}
+const leave = () => go(session?.deck ? 'deck/' + session.deck.id : '');
+const go = hash => { if (location.hash.replace('#', '') === hash) render(); else location.hash = hash; };
+
+/* ----- Shared parts of an exercise ----- */
+function topBar(done, all) {
+  return h('div', { cls:'top' },
+    btn('إنهاء الجلسة والعودة', leave, 'icon', svg(ICON.close)),
+    h('div', { cls:'grow' },
+      h('h1', { tabindex:-1, style:'font-size:1rem' }, session.title),
+      h('div', { cls:'bar', role:'progressbar', 'aria-label':'تقدّم الجلسة', 'aria-valuemin':0, 'aria-valuemax':all, 'aria-valuenow':done }, h('i', { style:`width:${100 * done / all}%` }))),
+    h('span', { cls:'num muted small' }, `${Math.min(done + 1, all)} من ${all}`));
+}
+// Show the correction. o = { ok, answer, yours, why, say, tr }
+function feedback(box, q, o) {
+  save();
+  if (!o.ok) session.missed.push({ q, answer:o.answer, why:o.why });
+  const last = session.i === session.qs.length - 1;
+  const next = btn(last ? 'عرض النتيجة' : 'السؤال التالي', () => { session.i++; render(); }, 'primary wide');
+  box.replaceChildren(h('section', { cls:'fb ' + (o.ok ? 'ok' : 'no'), role:'status' },
+    h('h2', {}, o.ok ? 'صحيح' : 'غير صحيح'),
+    h('div', { cls:'row' }, h('p', { cls:'grow prompt' }, o.answer), o.say && !noVoice() && soundBtn(o.say, 'الإجابة')),
+    !o.ok && o.yours && h('p', {}, 'إجابتك: ', de(o.yours)),
+    !o.ok && h('p', { cls:'why' }, h('strong', {}, 'السبب: '), rich(o.why)),
+    o.tr && h('p', { cls:'muted small' }, o.tr)), next);
+  next.focus({ preventScroll:true });
+  box.scrollIntoView({ block:'nearest' });
+}
+function tally(deck, type, ok) { session.total++; if (ok) session.right++; record(deck, type, ok); }
+
+// Text field with the German letters that Arabic and English keyboards lack
+function typeBox(label, onSubmit, value = '') {
+  const input = h('input', { cls:'answer', lang:'de', dir:'ltr', type:'text', 'aria-label':label, autocomplete:'off', autocapitalize:'off', autocorrect:'off', spellcheck:'false', enterkeyhint:'done' });
+  input.value = value;
+  const keys = h('div', { cls:'umlauts', dir:'ltr', role:'group', 'aria-label':'حروف ألمانية خاصة' }, [...'äöüßÄÖÜ'].map(c => {
+    const b = btn('إدراج الحرف ' + c, () => { input.setRangeText(c, input.selectionStart, input.selectionEnd, 'end'); input.focus(); }, '', de(c));
+    b.addEventListener('pointerdown', e => e.preventDefault());    // keep the caret and the phone keyboard
+    return b;
+  }));
+  const check = btn('تحقّق من الإجابة', () => submit(), 'primary wide', 'تحقّق');
+  const el = h('div', { cls:'stack' }, input, keys, check);
+  let done = false;
+  function submit() {
+    if (done) return; done = true;
+    el.dispatchEvent(new Event('answered'));
+    input.readOnly = true; keys.hidden = check.hidden = true;
+    input.classList.add(onSubmit(norm(input.value)) ? 'good' : 'wrong');
+  }
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submit(); } });
+  return { input, el };
+}
+
+/* ----- The six exercises. Each returns { body:[nodes], focus?, say? } ----- */
+const EX = {
+  // Dictation: type the word you hear
+  dict(q, box) {
+    const w = q.w;
+    const hint = h('p', { cls:'muted', hidden:!noVoice() }, 'المعنى: ' + w.ar);
+    const t = typeBox('اكتب الكلمة التي سمعتها', got => {
+      const m = w.kind === 'noun' && got.match(/^(der|die|das) (.+)$/i);     // the article is optional, but must be right
+      const badArt = m && m[1].toLowerCase() !== w.art, bare = m ? m[2] : got;
+      const ok = bare === w.w && !badArt;
+      practise(w, ok); tally(w.deck, 'dict', ok);
+      feedback(box, q, { ok, answer:[headword(w), ' = ' + w.ar], yours:got, say:spoken(w), tr:[de(w.ex), h('br'), w.exAr],
+        why:bare === w.w && badArt ? `الأداة الصحيحة هي ${w.art}: ${w.art} ${w.w}.` : whyTyped(bare, w.w, w) });
+      return ok;
+    });
+    t.el.addEventListener('answered', () => { show.hidden = true; });
+    const show = btn('تلميح: أظهر المعنى', () => { hint.hidden = false; show.hidden = true; t.input.focus(); }, 'ghost');
+    show.hidden = noVoice();
+    return { say:w.w, focus:t.input, body:[
+      h('p', { cls:'prompt' }, noVoice() ? 'اكتب الكلمة الألمانية' : 'اكتب الكلمة التي تسمعها', h('span', { cls:'muted small' }, ` (${KIND[w.kind]})`)),
+      !noVoice() && audioRow(w.w), hint, t.el, show] };
+  },
+  // Listening choice: pick the meaning, or the spelling
+  listen(q, box) {
+    const w = q.w, silent = noVoice(), german = q.german && !silent;
+    const buttons = q.opts.map(o => btn(german ? o.w : o.ar, () => {
+      const ok = o === w;
+      show.hidden = true;
+      buttons.forEach((b, i) => { b.disabled = true; if (q.opts[i] === w) b.classList.add('good'); else if (q.opts[i] === o) b.classList.add('wrong'); });
+      practise(w, ok); tally(w.deck, 'listen', ok);
+      feedback(box, q, { ok, answer:[headword(w), ' = ' + w.ar], yours:ok ? '' : o.w, say:spoken(w), tr:[de(w.ex), h('br'), w.exAr],
+        why:`الكلمة ${w.w} تعني «${w.ar}»، أما ${o.w} فتعني «${o.ar}».` });
+    }, '', german ? de(o.w) : o.ar));
+    // Way out when nothing is heard: the meaning if the options are German, otherwise the written word
+    const hint = h('p', { cls:'prompt', hidden:true }, german ? 'المعنى: ' + w.ar : ['الكلمة: ', de(w.w)]);
+    const show = btn('لا أسمع الصوت، أظهر تلميحًا', () => { hint.hidden = false; show.hidden = true; }, 'ghost');
+    show.hidden = silent;
+    return { say:w.w, body:[
+      h('p', { cls:'prompt' }, silent ? 'ما معنى هذه الكلمة؟' : german ? 'أي كلمة سمعت؟' : 'ما معنى الكلمة التي تسمعها؟'),
+      silent ? h('p', { cls:'word' }, de(w.w)) : audioRow(w.w), hint, h('div', { cls:'options' }, buttons), show] };
+  },
+  // Fill in the gap
+  fill(q, box) {
+    const w = q.w, gap = h('span', { cls:'gap' }, '\u00a0');
+    const t = typeBox('اكتب الكلمة الناقصة', got => {
+      const ok = got === w.form;
+      gap.textContent = w.form;
+      practise(w, ok); tally(w.deck, 'fill', ok);
+      feedback(box, q, { ok, answer:de(w.ex), yours:got, why:whyTyped(got, w.form, w), say:w.ex, tr:[headword(w), ' = ' + w.ar] });
+      return ok;
+    });
+    const f = w.form;
+    return { focus:t.input, body:[
+      h('p', { cls:'prompt' }, 'أكمل الفراغ بالصيغة المناسبة'),
+      h('div', { cls:'panel stack' }, h('p', { cls:'sentence', lang:'de', dir:'ltr' }, w.pre, gap, w.post), h('p', { cls:'muted' }, w.exAr)),
+      h('p', {}, `الكلمة: «${w.ar}»، تبدأ بحرف `, de(f[0]), ` وعدد خاناتها ${f.length}`), t.el] };
+  },
+  // Matching pairs
+  match(q, box) {
+    const left = shuffle(q.ws), right = shuffle(q.ws), note = h('p', { role:'status' });
+    const missed = new Set(); let pick = null, done = 0;
+    const col = (ws, side) => ws.map(w => {
+      const b = btn(side === 'de' ? w.w : w.ar, () => tap(w, side, b), '', side === 'de' ? de(w.w) : w.ar);
+      b.setAttribute('aria-pressed', 'false'); return b;
+    });
+    const L = col(left, 'de'), R = col(right, 'ar');
+    const mark = (b, on) => { b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); };
+    function tap(w, side, b) {
+      [...L, ...R].forEach(x => x.classList.remove('wrong'));
+      if (!pick || pick.side === side) { if (pick) mark(pick.b, false); if (pick?.b === b) { pick = null; return; } pick = { w, side, b }; mark(b, true); if (side === 'de') speak(w.w); return; }
+      const g = side === 'de' ? w : pick.w, a = side === 'de' ? pick.w : w, other = pick.b;
+      mark(other, false); pick = null;
+      if (g === a) {
+        [b, other].forEach(x => { x.disabled = true; x.classList.add('good'); });
+        note.replaceChildren('صحيح: ', de(spoken(g)), ' = ' + g.ar); done++;
+        if (done === q.ws.length) finish();
+      } else {
+        [b, other].forEach(x => x.classList.add('wrong')); missed.add(g);
+        note.replaceChildren(h('strong', {}, 'غير صحيح. '), ...rich(`${g.w} تعني «${g.ar}»، أما «${a.ar}» فهي ${a.w}.`));
+      }
+    }
+    function finish() {
+      for (const w of q.ws) { practise(w, !missed.has(w)); tally(w.deck, 'match', !missed.has(w)); }
+      const m = [...missed]; note.hidden = true;
+      feedback(box, q, { ok:!m.length, answer:m.length ? `أخطأت في ${m.length} من ${q.ws.length}` : `وصّلت ${q.ws.length} أزواج بلا خطأ`,
+        why:m.map(w => `${spoken(w)} = ${w.ar}`).join('، ') + '.' });
+    }
+    return { body:[h('p', { cls:'prompt' }, 'اضغط كلمة ثم اضغط معناها'), h('div', { cls:'pairs' }, h('div', { dir:'ltr' }, L), h('div', {}, R)), note] };
+  },
+  // Sentence ordering: tap to move a word, or drag it to a position
+  order(q, box) {
+    const s = q.s; let bank = shuffle(s.tokens.map((_, i) => i)), line = [], locked = false;
+    while (s.tokens.length > 2 && s.ok.includes(bank.map(i => s.tokens[i]).join(' '))) bank = shuffle(bank);
+    const A = h('div', { cls:'tray', dir:'ltr', role:'group', 'aria-label':'جملتك' }), B = h('div', { cls:'tray bank', dir:'ltr', role:'group', 'aria-label':'الكلمات المتاحة' });
+    const check = btn('تحقّق من ترتيب الجملة', submit, 'primary wide', 'تحقّق');
+    const move = (k, to) => { bank = bank.filter(x => x !== k); line = line.filter(x => x !== k); if (to < 0) bank.push(k); else line.splice(to, 0, k); draw(k); };
+    function chip(k) {
+      const inLine = line.includes(k), word = s.tokens[k];
+      const c = btn(inLine ? `${word}، إعادة إلى الكلمات المتاحة` : `${word}، إضافة إلى الجملة`, () => { if (!moved && !locked) move(k, inLine ? -1 : line.length); moved = false; }, 'chip', de(word));
+      c.dataset.k = k;
+      let from = null, moved = false;
+      c.addEventListener('pointerdown', e => { if (locked || e.button) return; from = [e.clientX, e.clientY]; moved = false; c.setPointerCapture(e.pointerId); });
+      c.addEventListener('pointermove', e => {
+        if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1];
+        if (!moved && Math.hypot(dx, dy) < 8) return;
+        moved = true; c.classList.add('drag'); c.style.transform = `translate(${dx}px,${dy}px)`;
+      });
+      c.addEventListener('pointerup', e => {
+        if (!from) return; from = null; if (!moved) return;
+        const r = A.getBoundingClientRect(), x = e.clientX, y = e.clientY;
+        if (y < r.top - 16 || y > r.bottom + 16) return move(k, -1);
+        // Position = number of other words that sit before the drop point (left to right, row by row)
+        move(k, [...A.children].filter(o => o !== c && 'k' in o.dataset).filter(o => { const b = o.getBoundingClientRect(); return b.bottom < y || (b.top <= y && b.left + b.width / 2 < x); }).length);
+      });
+      c.addEventListener('pointercancel', () => { from = null; moved = false; c.classList.remove('drag'); c.style.transform = ''; });
+      return c;
+    }
+    function draw(focusKey) {
+      A.replaceChildren(...line.map(chip), line.length ? h('span', { cls:'prompt', 'aria-hidden':'true' }, s.end) : h('span', { cls:'muted', dir:'rtl' }, 'اضغط الكلمات بالترتيب أو اسحبها إلى هنا'));
+      B.replaceChildren(...bank.map(chip));
+      check.disabled = bank.length > 0; check.style.opacity = bank.length ? .5 : 1;
+      if (focusKey != null) document.querySelector(`[data-k="${focusKey}"]`)?.focus({ preventScroll:true });
+    }
+    function submit() {
+      if (locked || bank.length) return; locked = true;
+      const got = line.map(i => s.tokens[i]).join(' '), ok = s.ok.includes(got);
+      A.classList.add(ok ? 'good' : 'wrong'); A.querySelectorAll('button').forEach(b => b.disabled = true); B.hidden = check.hidden = true;
+      tally(s.deck, 'order', ok);
+      feedback(box, q, { ok, answer:de(ok ? got + s.end : s.full), yours:got + s.end, why:s.why, say:s.full });
+    }
+    draw();
+    return { body:[h('p', { cls:'prompt' }, 'رتّب الكلمات: ', h('strong', {}, s.ar)), A, B, check] };
+  },
+  // Error correction: find the wrong word, then write it correctly
+  err(q, box) {
+    const s = q.s, slot = h('div'), strip = t => t.replace(/[.,!?]+$/, '');
+    const chips = s.tokens.map((t, i) => btn('اختيار الكلمة ' + strip(t), () => {
+      chips.forEach((c, j) => { c.classList.toggle('sel', i === j); c.setAttribute('aria-pressed', String(i === j)); });
+      const box2 = typeBox('اكتب الكلمة بعد التصحيح', got => {
+        const right = i === s.at, same = x => got === x || (s.at === 0 && got.toLowerCase() === x.toLowerCase());
+        const ok = right && s.ok.some(same);
+        chips.forEach((c, j) => { c.disabled = true; c.classList.remove('sel'); if (j === s.at) c.classList.add(ok ? 'good' : 'wrong'); });
+        tally(s.deck, 'err', ok);
+        feedback(box, q, { ok, answer:de(s.full), yours:got || '—', say:s.full, tr:s.ar, why:right ? s.why : `الخطأ ليس في ${strip(t)} بل في ${s.bad}. ${s.why}` });
+        return ok;
+      }, strip(t));
+      slot.replaceChildren(box2.el); box2.input.focus(); box2.input.select();
+    }, 'chip', de(t)));
+    chips.forEach(c => c.setAttribute('aria-pressed', 'false'));
+    return { body:[h('p', { cls:'prompt' }, 'في الجملة كلمة واحدة خطأ. اضغطها ثم اكتبها صحيحة.'), h('p', { cls:'muted' }, 'المعنى المقصود: ' + s.ar),
+      h('div', { cls:'tray', dir:'ltr', style:'border-style:solid;min-height:0' }, chips), slot] };
+  }
+};
+
+/* ===== 8. Screens ===== */
+function exerciseScreen() {
+  const q = session.qs[session.i];
+  if (!q) return resultScreen();
+  const box = h('div', { cls:'stack' }), ui = EX[q.type](q, box);
+  return { nodes:[topBar(session.i, session.qs.length), h('div', { cls:'stack' }, ui.body), box], focus:ui.focus, say:ui.say };
+}
+function resultScreen() {
+  const s = session, pct = s.total ? Math.round(100 * s.right / s.total) : 0;
+  return { nodes:[
+    h('section', { cls:'panel stack', style:'text-align:center' }, h('h1', { tabindex:-1 }, 'انتهت الجلسة'),
+      h('p', { cls:'score num' }, pct + '%'), h('p', {}, `الإجابات الصحيحة: ${s.right} من ${s.total}`),
+      s.missed.length > 0 && btn(`أعد أسئلة الأخطاء (${s.missed.length})`, () => run({ kind:'ex', deck:s.deck, type:s.type, title:'إعادة الأخطاء', qs:shuffle(s.missed.map(m => m.q)) }), 'primary wide'),
+      btn('جلسة جديدة من النوع نفسه', () => start(s.type, s.deck), s.missed.length ? 'wide' : 'primary wide', 'جلسة جديدة'),
+      btn('العودة', leave, 'wide')),
+    s.missed.length > 0 && h('section', { cls:'panel' }, h('h2', {}, 'أخطاؤك في هذه الجلسة'),
+      h('ul', { cls:'words' }, s.missed.map(m => h('li', {}, h('div', {}, h('p', {}, typeof m.answer === 'string' ? m.answer : [m.answer].flat(3).filter(Boolean).map(n => n.cloneNode ? n.cloneNode(true) : n)), h('p', { cls:'small muted' }, rich(m.why)))))))
+  ] };
+}
+const days = n => n === 0 ? 'اليوم' : n === 1 ? 'غدًا' : n === 2 ? 'بعد يومين' : n <= 10 ? `${n} أيام` : `${n} يومًا`;
+function reviewScreen() {
+  const s = session, w = s.qs[0], all = s.seen + s.qs.length;
+  if (!w) return { nodes:[h('section', { cls:'panel stack', style:'text-align:center' }, h('h1', { tabindex:-1 }, 'انتهت المراجعة'),
+    h('p', {}, `عدد البطاقات التي قيّمتها: ${s.seen}. يظهر موعد كل كلمة القادم تلقائيًا في صفحة مجموعتها.`), btn('العودة', leave, 'primary wide'))] };
+  const back = h('div', { cls:'stack', hidden:true }), show = btn('إظهار الإجابة', reveal, 'primary wide');
+  function reveal() {
+    if (!back.hidden) return;
+    show.hidden = true; back.hidden = false; back.querySelector('.grades button:nth-child(3)').focus({ preventScroll:true }); back.scrollIntoView({ block:'nearest' });
+  }
+  const rate = (q, name) => { const n = sm2(card(w), q, today()); return btn(`${name}، المراجعة القادمة ${days(n.ivl)}`, () => {
+    state.cards[w.id] = n; save(); s.seen++; s.qs.shift(); if (q < 3) s.qs.splice(Math.min(5, s.qs.length), 0, w);   // failed cards come back in this session
+    render();
+  }, '', h('strong', {}, name), h('span', { cls:'small muted' }, days(n.ivl))); };
+  back.append(
+    h('p', { cls:'word' }, headword(w)), h('p', { style:'text-align:center' }, h('strong', {}, w.ar), h('br'), h('span', { cls:'muted' }, pluralText(w))),
+    h('div', { cls:'row' }, h('p', { cls:'grow' }, de(w.ex), h('br'), h('span', { cls:'muted' }, w.exAr)), !noVoice() && soundBtn(w.ex, 'الجملة')),
+    h('div', { cls:'grades', role:'group', 'aria-label':'كيف كان تذكّرك؟' }, rate(1, 'نسيت'), rate(3, 'صعب'), rate(4, 'جيد'), rate(5, 'سهل')));
+  return { say:w.w, focus:show, nodes:[topBar(s.seen, all),
+    h('section', { cls:'panel stack' }, h('p', { cls:'word' }, de(w.w)),
+      h('p', { cls:'muted', style:'text-align:center' }, w.kind === 'noun' ? 'ما المعنى؟ وما الأداة: der أم die أم das؟' : 'ما المعنى؟'), !noVoice() && audioRow(w.w)),
+    show, back] };
+}
+const masteryBar = s => h('div', { cls:'bar', role:'progressbar', 'aria-label':'نسبة الإتقان', 'aria-valuemin':0, 'aria-valuemax':100, 'aria-valuenow':s.pct }, h('i', { style:`width:${s.pct}%` }));
+const storageNotice = () => !storageOk && h('p', { cls:'notice', role:'alert' }, 'تعذّر الحفظ على هذا الجهاز. صدّر تقدّمك إلى ملف قبل إغلاق الصفحة.');
+
+function homeScreen() {
+  const s = summary(WORDS);
+  return { nodes:[
+    h('header', {}, h('h1', { tabindex:-1 }, 'مدرّب الألمانية'), h('p', { cls:'muted' }, `المستوى A1–A2، ${s.total} كلمة في ${DECKS.length} مجموعة`)),
+    storageNotice(), voiceNotice(),
+    h('section', { cls:'panel today stack' },
+      s.due ? h('div', {}, h('p', { cls:'big num' }, s.due), h('p', {}, 'عدد الكلمات التي حان موعد مراجعتها')) : h('div', {}, h('h2', {}, 'لا مراجعات مستحقة الآن'), h('p', {}, s.fresh ? 'ابدأ بعشر كلمات جديدة، أو اختر مجموعة وتمرّن.' : 'كل الكلمات بدأت. تمرّن على أي مجموعة.')),
+      (s.due || s.fresh) > 0 && btn('ابدأ مراجعة اليوم', () => startReview(null), 'primary wide'),
+    ),
+    btn('جلسة منوّعة من كل المجموعات', () => start('mix', null), 'wide'),
+    h('h2', {}, 'المجموعات'),
+    h('ul', { cls:'decks' }, DECKS.map(d => { const x = summary(d.words); return h('li', {}, btn(`${d.ar}، تعلّمت ${x.learned} من ${x.total}، الإتقان ${x.pct} بالمئة`, () => go('deck/' + d.id), 'deck',
+      h('span', { cls:'row' }, h('span', { cls:'grow' }, h('strong', {}, d.ar), h('br'), h('span', { cls:'muted small' }, de(d.de))), x.due > 0 && h('span', { cls:'due num' }, `${x.due} للمراجعة`)),
+      masteryBar(x), h('span', { cls:'small muted num' }, `تعلّمت ${x.learned} من ${x.total}، والإتقان ${x.pct}%`))); }))
+  ] };
+}
+function deckScreen(d) {
+  const s = summary(d.words), st = state.stats[d.id] || {}, n = s.due + Math.min(10, s.fresh);
+  return { nodes:[
+    h('header', { cls:'top' }, btn('العودة إلى المجموعات', () => go(''), 'icon', svg(ICON.back)), h('div', {}, h('h1', { tabindex:-1 }, d.ar), h('p', { cls:'muted' }, de(d.de)))),
+    storageNotice(), voiceNotice(),
+    h('section', { cls:'panel stack' }, masteryBar(s), h('p', { cls:'num' }, `الإتقان ${s.pct}%. تعلّمت ${s.learned} من ${s.total}، وأتقنت ${s.mastered}.`),
+      h('p', { cls:'small muted' }, 'تُحسب الكلمة متقنة عندما تتباعد مراجعاتها إلى 21 يومًا أو أكثر.'),
+      n ? btn([s.due && `راجع المستحقة (${s.due})`, s.fresh && `ابدأ كلمات جديدة (${Math.min(10, s.fresh)})`].filter(Boolean).join(' و'), () => startReview(d), 'primary wide') : h('p', {}, 'لا مراجعات مستحقة في هذه المجموعة اليوم.')),
+    h('h2', {}, 'التمارين'),
+    h('div', { cls:'types' }, Object.entries(TYPES).map(([t, name]) => { const r = st[t], a = r ? `دقتك ${Math.round(100 * r[0] / r[1])}%` : 'لم تبدأ بعد';
+      return btn(`${name}، ${a}`, () => start(t, d), '', h('strong', {}, name), h('span', { cls:'small muted num' }, a)); })),
+    btn('جلسة منوّعة من هذه المجموعة', () => start('mix', d), 'wide'),
+    h('details', { cls:'panel' }, h('summary', { 'aria-label':`كلمات المجموعة، ${s.total} كلمة` }, `كلمات المجموعة (${s.total})`), h('ul', { cls:'words' }, d.words.map(w => h('li', {},
+      h('div', { cls:'grow' }, h('p', {}, h('strong', {}, headword(w)), ' = ' + w.ar), h('p', { cls:'small muted' }, pluralText(w)), h('p', { cls:'small' }, de(w.ex)), h('p', { cls:'small muted' }, w.exAr),
+        card(w) && h('p', { cls:'small muted num' }, isDue(w) ? 'مستحقة للمراجعة الآن' : 'المراجعة القادمة: ' + (card(w).due - today() > 2 ? 'بعد ' : '') + days(card(w).due - today()))),
+      !noVoice() && soundBtn(spoken(w), w.w)))))
+  ] };
+}
+let importMsg = null;     // node shown on the progress screen after an import or export
+function progressScreen() {
+  const s = summary(WORDS), sum = Object.values(state.stats).flatMap(Object.values).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
+  const cell = r => r ? Math.round(100 * r[0] / r[1]) + '%' : '–';
+  const msg = importMsg; importMsg = null;
+  return { nodes:[
+    h('h1', { tabindex:-1 }, 'التقدّم'), storageNotice(),
+    h('section', { cls:'panel stack' }, masteryBar(s), h('p', { cls:'num' }, `الإتقان العام ${s.pct}%. تعلّمت ${s.learned} من ${s.total}، وأتقنت ${s.mastered}.`),
+      h('p', { cls:'num' }, sum[1] ? `عدد إجاباتك في التمارين ${sum[1]}، ودقتك ${Math.round(100 * sum[0] / sum[1])}%.` : 'لم تحل أي تمرين بعد. اختر مجموعة وابدأ.')),
+    h('section', { cls:'panel stack' }, h('h2', {}, 'نسخة من تقدّمك'), h('p', { cls:'muted' }, 'التقدّم محفوظ على هذا الجهاز فقط. صدّره إلى ملف JSON لتنقله أو تحتفظ به.'),
+      h('div', { cls:'audio', style:'grid-template-columns:1fr 1fr' }, btn('تصدير التقدّم إلى ملف JSON', exportJson, 'primary', 'تصدير'), btn('استيراد التقدّم من ملف JSON', () => $('file').click(), '', 'استيراد')),
+      h('div', { id:'import-msg', role:'status' }, msg)),
+    h('section', { cls:'panel' }, h('h2', {}, 'دقتك في كل مجموعة'), h('div', { cls:'scroll', tabindex:0, role:'region', 'aria-label':'جدول الدقة، يمكن تمريره أفقيًا' }, h('table', {},
+      h('thead', {}, h('tr', {}, ['المجموعة', 'الإتقان', ...Object.values(TYPES)].map(x => h('th', { scope:'col' }, x)))),
+      h('tbody', {}, DECKS.map(d => h('tr', {}, h('th', { scope:'row' }, d.ar), h('td', { cls:'num' }, summary(d.words).pct + '%'), Object.keys(TYPES).map(t => h('td', { cls:'num' }, cell(state.stats[d.id]?.[t])))))))))
+  ] };
+}
+
+/* ===== 9. Export and import ===== */
+function exportJson() {
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ app:'german-trainer', exported:new Date().toISOString(), ...state }, null, 1)], { type:'application/json' }));
+  const d = new Date(), name = `german-trainer-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+  const a = h('a', { href:url, download:name }); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1e4);
+}
+// Keep the most recent record of each word, and the larger count per exercise so nothing is counted twice
+function merge(a, b) {
+  const out = structuredClone(a);
+  for (const [id, c] of Object.entries(b.cards)) { const o = out.cards[id]; if (!o || c.last > o.last || (c.last === o.last && c.reps > o.reps)) out.cards[id] = c; }
+  for (const [d, ts] of Object.entries(b.stats)) for (const [t, r] of Object.entries(ts)) { const o = (out.stats[d] ||= {})[t]; if (!o || r[1] > o[1]) out.stats[d][t] = r; }
+  return out;
+}
+$('file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let r = null; try { r = clean(JSON.parse(await f.text())); } catch { /* not JSON: reported below */ }
+  const box = $('import-msg'); if (!box) return;
+  if (!r) { box.replaceChildren(h('p', { cls:'notice' }, 'هذا الملف ليس نسخة تقدّم صالحة. اختر ملف JSON صدّرته من هذه الصفحة. لم يتغيّر شيء.')); return; }
+  const apply = next => { state = next; save(); importMsg = h('p', {}, 'تم الاستيراد.'); render(); };
+  box.replaceChildren(h('div', { cls:'notice stack' },
+    h('p', {}, `عدد الكلمات المسجّلة في الملف: ${Object.keys(r.state.cards).length}.` + (r.skipped ? ` سجلات غير معروفة لن تُستورد: ${r.skipped}.` : '')),
+    btn('ادمجه مع تقدّمي', () => apply(merge(state, r.state)), 'primary'),
+    btn('استبدل تقدّمي به', () => apply(r.state)),
+    btn('إلغاء الاستيراد', () => box.replaceChildren(), 'ghost', 'إلغاء')));
+});
+
+/* ===== 10. Routing and rendering ===== */
+function render() {
+  const hash = location.hash.slice(1), deck = DECKS.find(d => 'deck/' + d.id === hash);
+  if (synth) synth.cancel();
+  if (hash !== 'run') session = null;
+  const view = session ? (session.kind === 'review' ? reviewScreen() : exerciseScreen()) : deck ? deckScreen(deck) : hash === 'progress' ? progressScreen() : homeScreen();
+  $('app').replaceChildren(...view.nodes.filter(Boolean));
+  document.body.classList.toggle('in-session', !!session);
+  $('nav').hidden = !!session;
+  const tab = (name, to, on) => { const b = btn(name, () => go(to)); if (on) b.setAttribute('aria-current', 'page'); return b; };
+  $('nav').replaceChildren(h('div', {}, tab('المجموعات', '', hash !== 'progress'), btn('المراجعة', () => summary(WORDS).due + summary(WORDS).fresh ? startReview(null) : go('')), tab('التقدّم', 'progress', hash === 'progress')));
+  scrollTo(0, 0);
+  (view.focus || $('app').querySelector('h1'))?.focus({ preventScroll:true });
+  if (view.say) speak(view.say);
+}
+addEventListener('hashchange', render);
+// Another tab changed the progress: reload it so that this tab does not overwrite it
+addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { const r = clean(JSON.parse(e.newValue)); if (r) { state = r.state; if (!session) render(); } } catch { /* ignore */ } } });
+render();
+</script>
+</body>
+</html>

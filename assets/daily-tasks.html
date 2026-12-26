@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>مهامي اليومية — حتومي</title>
+<style>
+/* ===== Design tokens (names follow the main app) ===== */
+:root{
+  --bg:#f7f4ed; --bg2:#efe9dc; --panel:#ffffff; --panel2:#f4efe4;
+  --line:rgba(18,48,36,.10); --line2:rgba(18,48,36,.22);
+  --text:#15241e; --muted:#55675e;
+  --accent:#0f6b53; --accent2:#0b5340; --on-accent:#ffffff; --accent-soft:#e2eee8;
+  --gold:#7d5a1a; --gold-soft:#f5ecd6;
+  --danger:#a63419; --danger-soft:#f9e6e0;
+  --scrim:rgba(12,28,21,.5);
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px;
+  --r-sm:12px; --r-md:16px; --r-pill:99px;
+  --tap:46px; --navh:66px; --shell:740px;
+  --safe:env(safe-area-inset-bottom,0px);
+  --font:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --fs-sm:13px; --fs-md:15px; --fs-in:16px; --fs-lg:18px; --fs-xl:23px;
+  --shadow:0 12px 34px rgba(25,45,35,.16);
+}
+
+/* ===== Base ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-md)/1.65 var(--font);
+  padding-bottom:calc(var(--navh) + var(--safe) + var(--sp-6))}
+h1,h2,h3,p{margin:0}
+h1{font-size:var(--fs-xl);line-height:1.35}
+h2{font-size:var(--fs-lg);line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell{max-width:var(--shell);margin:0 auto;padding:var(--sp-4) var(--sp-3)}
+.muted{color:var(--muted)}
+.small{font-size:var(--fs-sm)}
+.row{display:flex;align-items:center;gap:var(--sp-2)}
+.grow{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:var(--sp-3)}
+
+/* ===== Controls ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);min-width:var(--tap);
+  padding:var(--sp-2) var(--sp-4);border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--panel);font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent2)}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn.icon{padding:0;width:var(--tap)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.wide{width:100%}
+.field{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.field>span{font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
+.input{width:100%;min-height:var(--tap);padding:var(--sp-2) var(--sp-3);border:1px solid var(--line2);border-radius:var(--r-sm);
+  background:var(--panel);font-size:var(--fs-in)}
+textarea.input{resize:vertical;min-height:92px}
+.err{color:var(--danger);font-weight:600;font-size:var(--fs-sm)}
+
+/* ===== Filters ===== */
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;flex:1 0 auto;align-items:center;justify-content:center;gap:4px;min-height:var(--tap);min-width:var(--tap);padding:0 7px;border:1px solid var(--line2);
+  border-radius:var(--r-pill);background:var(--panel);font-weight:600;font-size:var(--fs-sm)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* ===== Task and note lists ===== */
+.list{display:flex;flex-direction:column;gap:var(--sp-2);list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:flex-start;gap:var(--sp-1);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-1)}
+.check{display:grid;place-items:center;width:var(--tap);height:var(--tap);flex:none;border:0;background:none;padding:0}
+.check i{display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--muted);border-radius:9px;color:transparent}
+.check i svg{width:18px;height:18px;stroke-width:3}
+.check[aria-checked=true] i{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.open{flex:1;min-width:0;min-height:var(--tap);padding:9px var(--sp-1);border:0;background:none;text-align:start;overflow-wrap:anywhere}
+.open b{display:block;text-align:right;font-weight:600;line-height:1.55}
+.open .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:var(--fs-sm);white-space:pre-line}
+.done .open b{text-decoration:line-through;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:2px var(--sp-3);margin-top:2px;font-size:var(--fs-sm);color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:4px}
+.meta svg{width:15px;height:15px}
+.meta .late{color:var(--danger);font-weight:600}
+.note .open{white-space:pre-line;padding:var(--sp-2) var(--sp-3)}
+.empty{padding:var(--sp-6) var(--sp-4);text-align:center;border:1px dashed var(--line2);border-radius:var(--r-md);color:var(--muted)}
+
+/* ===== Calendar: cells stay at least 44px wide down to 320px ===== */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal .dow{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:var(--sp-1) 0}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:44px;min-height:52px;padding:0;
+  border:1px solid transparent;border-radius:var(--r-sm);background:var(--panel);font-weight:600}
+.day.today{border-color:var(--accent);color:var(--accent)}
+.day .n{font-size:11px;line-height:16px;min-width:18px;padding:0 5px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent2)}
+.day .n.late{background:var(--danger-soft);color:var(--danger)}
+.day .n.none{visibility:hidden}
+.day[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+@media (max-width:345px){.cal{gap:0;margin-inline:calc(var(--sp-3) * -1)}}
+
+/* ===== Notices, cards ===== */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4)}
+.notice{background:var(--gold-soft);color:var(--gold);border-radius:var(--r-sm);padding:var(--sp-3);font-size:var(--fs-sm)}
+
+/* ===== Bottom navigation ===== */
+.nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--panel);border-top:1px solid var(--line2);padding-bottom:var(--safe)}
+.nav div{display:flex;max-width:var(--shell);margin:0 auto}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--navh);border:0;background:none;
+  font-size:12.5px;font-weight:600;color:var(--muted)}
+.nav button[aria-current=page]{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+
+/* ===== Dialogs (bottom sheets on phones) ===== */
+dialog{width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;padding:var(--sp-4) var(--sp-4) calc(var(--sp-4) + var(--safe));border:0;
+  border-radius:var(--r-md) var(--r-md) 0 0;background:var(--bg);color:var(--text);box-shadow:var(--shadow);overflow:auto}
+dialog::backdrop{background:var(--scrim)}
+@media (min-width:620px){dialog{margin:auto;border-radius:var(--r-md)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.file{display:flex;align-items:center;gap:var(--sp-1);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:2px}
+.file .open b{font-size:14px}
+#previewImg{display:block;max-width:100%;max-height:60dvh;margin:0 auto;border-radius:var(--r-sm)}
+
+/* ===== Toast ===== */
+#toast{position:fixed;inset:auto var(--sp-3) calc(var(--navh) + var(--safe) + var(--sp-3));z-index:9;max-width:480px;margin:0 auto;padding:var(--sp-3) var(--sp-4);
+  border-radius:var(--r-sm);background:var(--text);color:var(--bg);text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+
+<main class="shell">
+  <div id="fatal" class="notice" role="alert" hidden></div>
+
+  <!-- Tasks -->
+  <section id="v-tasks" class="stack" aria-labelledby="h-tasks">
+    <div class="row">
+      <div class="grow"><h1 id="h-tasks">مهامي اليومية</h1><p id="todayLabel" class="muted"></p></div>
+      <button class="btn primary" data-act="new-task" aria-label="إضافة مهمة جديدة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>مهمة</button>
+    </div>
+    <input id="q" class="input" type="search" placeholder="ابحث في المهام والمرفقات" aria-label="البحث في المهام" autocomplete="off">
+    <div id="chips" class="chips" role="group" aria-label="تصفية المهام"></div>
+    <ul id="taskList" class="list" aria-label="قائمة المهام"></ul>
+  </section>
+
+  <!-- Calendar -->
+  <section id="v-cal" class="stack" aria-labelledby="calTitle" hidden>
+    <div class="row">
+      <button class="btn icon" data-act="month" data-step="-1" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <h1 id="calTitle" class="grow" style="text-align:center" aria-live="polite"></h1>
+      <button class="btn icon" data-act="month" data-step="1" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="btn" data-act="cal-today" aria-label="الرجوع إلى اليوم">اليوم</button>
+    </div>
+    <div id="cal" class="cal"></div>
+    <div class="row">
+      <h2 id="dayTitle" class="grow"></h2>
+      <button class="btn primary" data-act="new-on-day" aria-label="إضافة مهمة في اليوم المختار">أضف مهمة</button>
+    </div>
+    <ul id="dayList" class="list" aria-label="مهام اليوم المختار"></ul>
+  </section>
+
+  <!-- Notes -->
+  <section id="v-notes" class="stack" aria-labelledby="h-notes" hidden>
+    <h1 id="h-notes">ملاحظات سريعة</h1>
+    <textarea id="noteNew" class="input" maxlength="5000" placeholder="اكتب ملاحظتك هنا" aria-label="نص ملاحظة جديدة"></textarea>
+    <button class="btn primary" data-act="add-note" aria-label="حفظ الملاحظة">احفظ الملاحظة</button>
+    <input id="nq" class="input" type="search" placeholder="ابحث في الملاحظات" aria-label="البحث في الملاحظات" autocomplete="off">
+    <ul id="noteList" class="list" aria-label="قائمة الملاحظات"></ul>
+  </section>
+
+  <!-- Data and reminder settings -->
+  <section id="v-data" class="stack" aria-labelledby="h-data" hidden>
+    <h1 id="h-data">التذكير والبيانات</h1>
+    <div class="card stack">
+      <h2>التذكيرات</h2>
+      <p>التذكير يشتغل والصفحة مفتوحة فقط. لو كانت مقفولة، يظهر لك التذكير الفائت أول ما تفتحها.</p>
+      <p id="permState" class="muted" aria-live="polite"></p>
+      <button id="permBtn" class="btn" data-act="ask-perm" aria-label="تفعيل إشعارات الجهاز">فعّل إشعارات الجهاز</button>
+    </div>
+    <div class="card stack">
+      <h2>نسخة احتياطية</h2>
+      <p>كل شيء محفوظ في هذا المتصفح على جهازك فقط. مسح بيانات المتصفح يحذفه، فاحتفظ بنسخة من وقت لآخر.</p>
+      <p id="stats" class="muted"></p>
+      <button class="btn primary" data-act="export" aria-label="تصدير كل البيانات إلى ملف JSON">صدّر ملف JSON</button>
+      <button class="btn" data-act="pick-import" aria-label="استيراد بيانات من ملف JSON">استورد ملف JSON</button>
+      <input id="importFile" type="file" accept=".json,application/json" aria-label="ملف الاستيراد" hidden>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="أقسام الصفحة"><div>
+  <button data-act="view" data-view="tasks" aria-label="المهام"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.4 2.4 4.6-5"/></svg>المهام</button>
+  <button data-act="view" data-view="cal" aria-label="التقويم"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>التقويم</button>
+  <button data-act="view" data-view="notes" aria-label="الملاحظات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v12l-6 6H5z"/><path d="M13 21v-6h6M9 8h6M9 12h3"/></svg>الملاحظات</button>
+  <button data-act="view" data-view="data" aria-label="التذكير والبيانات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>البيانات</button>
+</div></nav>
+
+<!-- Add / edit task -->
+<dialog id="taskDlg" aria-labelledby="taskDlgTitle">
+  <form id="taskForm" class="stack" novalidate>
+    <h2 id="taskDlgTitle"></h2>
+    <label class="field"><span>المهمة</span><input id="fTitle" class="input" maxlength="200" aria-label="عنوان المهمة" autocomplete="off"></label>
+    <div class="two">
+      <label class="field"><span>التاريخ</span><input id="fDate" class="input" type="date" aria-label="تاريخ المهمة"></label>
+      <label class="field"><span>الوقت</span><input id="fTime" class="input" type="time" aria-label="وقت المهمة"></label>
+    </div>
+    <label class="field"><span>التذكير</span><select id="fRemind" class="input" aria-label="موعد التذكير">
+      <option value="">بدون تذكير</option><option value="0">في وقت المهمة</option><option value="5">قبلها بـ ٥ دقائق</option>
+      <option value="15">قبلها بـ ١٥ دقيقة</option><option value="60">قبلها بساعة</option><option value="1440">قبلها بيوم</option></select></label>
+    <label class="field"><span>تفاصيل</span><textarea id="fDetails" class="input" maxlength="5000" aria-label="تفاصيل المهمة"></textarea></label>
+    <div class="field"><span>المرفقات</span>
+      <div id="fFiles" class="stack" style="gap:var(--sp-2)"></div>
+      <button type="button" class="btn" data-act="pick-files" aria-label="إضافة مرفقات للمهمة">أرفق ملفات</button>
+      <input id="fPick" type="file" multiple aria-label="اختيار المرفقات" hidden>
+    </div>
+    <p id="fErr" class="err" role="alert" hidden></p>
+    <div class="row">
+      <button type="submit" class="btn primary grow" aria-label="حفظ المهمة">احفظ</button>
+      <button type="button" class="btn" data-act="close" aria-label="إلغاء وإغلاق">إلغاء</button>
+      <button type="button" id="fDelete" class="btn danger" data-act="delete-task" aria-label="حذف المهمة">احذف</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Edit note -->
+<dialog id="noteDlg" aria-labelledby="noteDlgTitle"><div class="stack">
+  <h2 id="noteDlgTitle">تعديل الملاحظة</h2>
+  <textarea id="noteEdit" class="input" style="min-height:200px" maxlength="5000" aria-label="نص الملاحظة"></textarea>
+  <div class="row">
+    <button class="btn primary grow" data-act="save-note" aria-label="حفظ تعديل الملاحظة">احفظ</button>
+    <button class="btn" data-act="close" aria-label="إلغاء وإغلاق">إلغاء</button>
+    <button class="btn danger" data-act="delete-note" aria-label="حذف الملاحظة">احذف</button>
+  </div>
+</div></dialog>
+
+<!-- Image attachment preview -->
+<dialog id="previewDlg" aria-labelledby="previewName"><div class="stack">
+  <h2 id="previewName" style="overflow-wrap:anywhere"></h2>
+  <img id="previewImg" alt="">
+  <div class="row">
+    <button class="btn primary grow" data-act="preview-save" aria-label="تنزيل الصورة">نزّل الصورة</button>
+    <button class="btn" data-act="close" aria-label="إغلاق المعاينة">إغلاق</button>
+  </div>
+</div></dialog>
+
+<!-- Import: merge or replace -->
+<dialog id="importDlg" aria-labelledby="importTitle"><div class="stack">
+  <h2 id="importTitle">استيراد البيانات</h2>
+  <p id="importInfo"></p>
+  <button class="btn primary" data-act="import-merge" aria-label="دمج الملف مع بياناتي">ادمج مع بياناتي</button>
+  <p class="small muted">المهمة أو الملاحظة الموجودة في الاثنين تأخذ نسخة الملف.</p>
+  <button class="btn danger" data-act="import-replace" aria-label="حذف بياناتي الحالية واستبدالها بالملف">احذف بياناتي واستبدلها بالملف</button>
+  <button class="btn" data-act="close" aria-label="إلغاء الاستيراد">إلغاء</button>
+</div></dialog>
+
+<!-- Generic confirmation -->
+<dialog id="askDlg" aria-labelledby="askText"><div class="stack">
+  <h2 id="askText"></h2>
+  <div class="row">
+    <button id="askYes" class="btn danger grow" aria-label="نعم، احذف">نعم، احذف</button>
+    <button id="askNo" class="btn grow" aria-label="لا، ارجع">لا، ارجع</button>
+  </div>
+</div></dialog>
+
+<!-- In-page reminder alert -->
+<dialog id="alertDlg" aria-labelledby="alertTitle"><div class="stack">
+  <h2 id="alertTitle"></h2>
+  <div id="alertList" class="stack"></div>
+  <button class="btn" data-act="ack-all" aria-label="إغلاق كل التذكيرات">إغلاق الكل</button>
+</div></dialog>
+
+<div id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+/* ================= Helpers ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+const num = n => Number(n).toLocaleString('ar-EG');
+const MAX_FILE = 20 * 1024 * 1024; // per attachment
+const REMIND_VALUES = ['', '0', '5', '15', '60', '1440'];
+
+const ICON = {
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>',
+  clip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7l-8.400 8.400a1.700 1.700 0 0 1-2.400-2.400L14.500 7"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+
+/* Dates are plain local "YYYY-MM-DD" strings. Never use toISOString() for them: it shifts to UTC. */
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ymd(new Date());
+function localDate(date, time) {
+  const [y, m, d] = date.split('-').map(Number);
+  const [hh, mm] = (time || '00:00').split(':').map(Number);
+  return new Date(y, m - 1, d, hh, mm);
+}
+const fmtDay = (date, opt) => localDate(date).toLocaleDateString('ar-EG-u-ca-gregory', opt || {weekday:'long', day:'numeric', month:'long'});
+const fmtTime = time => localDate('2000-01-01', time).toLocaleTimeString('ar-EG', {hour:'numeric', minute:'2-digit'});
+function fmtSize(b) {
+  if (b < 1024) return num(b) + ' بايت';
+  return b < 1048576 ? num(Math.round(b / 1024)) + ' ك.ب' : num(Math.round(b / 104857.6) / 10) + ' م.ب';
+}
+/* Counted noun: 1 and 2 use their own words, 3-10 the plural, 11+ the singular. */
+function count(n, one, two, few, many) {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  return num(n) + ' ' + (n % 100 >= 3 && n % 100 <= 10 ? few : many);
+}
+const nTasks = n => count(n, 'مهمة واحدة', 'مهمتان', 'مهام', 'مهمة');
+const nNotes = n => count(n, 'ملاحظة واحدة', 'ملاحظتان', 'ملاحظات', 'ملاحظة');
+const nFiles = n => count(n, 'مرفق واحد', 'مرفقان', 'مرفقات', 'مرفقاً');
+
+/* Arabic-tolerant search: ignore diacritics, tatweel and hamza/ya/ta-marbuta spelling variants. */
+const norm = s => String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+
+/* An open modal dialog covers the rest of the page, so the message moves into the top one,
+   and back to the body when that dialog closes. */
+let toastTimer;
+const openDialogs = []; // in opening order
+document.querySelectorAll('dialog').forEach(d => {
+  const show = d.showModal.bind(d);
+  d.showModal = () => { show(); openDialogs.push(d); };
+  d.addEventListener('close', () => {
+    openDialogs.splice(openDialogs.indexOf(d), 1);
+    if (d.contains($('toast'))) document.body.append($('toast'));
+  });
+});
+function toast(msg) {
+  (openDialogs.filter(d => d.open).pop() || document.body).append($('toast'));
+  $('toast').textContent = msg; $('toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3500);
+}
+
+/* ================= IndexedDB =================
+   tasks: {id,title,details,date,time,remind,done,doneAt,createdAt,ackKey,snoozeUntil}
+   notes: {id,text,updatedAt}
+   files: {id,taskId,name,type,size,blob}                                              */
+let db;
+function openDb() {
+  return new Promise((ok, bad) => {
+    const r = indexedDB.open('hatoomi-daily-tasks', 1);
+    r.onupgradeneeded = () => ['tasks', 'notes', 'files'].forEach(s => r.result.createObjectStore(s, {keyPath: 'id'}));
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => bad(r.error);
+  });
+}
+/* Runs fn(storeGetter) in one transaction and resolves only when it has committed. */
+function write(stores, fn) {
+  return new Promise((ok, bad) => {
+    const t = db.transaction(stores, 'readwrite');
+    t.oncomplete = () => ok();
+    t.onabort = t.onerror = () => bad(t.error);
+    fn(s => t.objectStore(s));
+  });
+}
+const readAll = store => new Promise((ok, bad) => {
+  const r = db.transaction(store).objectStore(store).getAll();
+  r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error);
+});
+
+const S = {tasks: [], notes: [], files: [], view: 'tasks', filter: 'today', day: today(), month: today().slice(0, 7)};
+async function load() {
+  [S.tasks, S.notes, S.files] = await Promise.all(['tasks', 'notes', 'files'].map(readAll));
+}
+async function refresh() { await load(); render(); }
+/* Wraps every write so a full disk or a blocked database is reported, never swallowed. */
+async function save(stores, fn, okMsg) {
+  try { await write(stores, fn); await refresh(); if (okMsg) toast(okMsg); return true; }
+  catch (e) {
+    toast(e && e.name === 'QuotaExceededError' ? 'لم يُحفظ: مساحة التخزين ممتلئة' : 'لم يُحفظ: تعذّر الوصول إلى التخزين');
+    return false;
+  }
+}
+const taskById = id => S.tasks.find(t => t.id === id);
+const filesOf = id => S.files.filter(f => f.taskId === id);
+
+/* ================= Task logic ================= */
+function isLate(t) {
+  if (t.done || !t.date) return false;
+  return t.time ? localDate(t.date, t.time) < new Date() : t.date < today();
+}
+/* Current week, Saturday to Friday. */
+function weekRange() {
+  const n = new Date(), start = new Date(n.getFullYear(), n.getMonth(), n.getDate() - (n.getDay() + 1) % 7);
+  return [ymd(start), ymd(new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6))];
+}
+const FILTERS = {
+  today: ['اليوم', t => t.date === today()],
+  week: ['الأسبوع', t => { const [a, b] = weekRange(); return t.date >= a && t.date <= b; }],
+  late: ['متأخرة', isLate],
+  done: ['تمّت', t => t.done],
+  all: ['الكل', () => true]
+};
+const EMPTY = {
+  today: 'لا توجد مهام لليوم.', week: 'لا توجد مهام هذا الأسبوع.', late: 'لا توجد مهام متأخرة.',
+  done: 'لم تُنجز أي مهمة بعد.', all: 'لا توجد مهام بعد. اضغط «مهمة» لإضافة أول واحدة.'
+};
+/* Open first, then by date and time; undated and untimed go last. */
+const sortKey = t => (t.done ? '1' : '0') + (t.date || '9999-99-99') + (t.time || '99:99');
+const sorted = list => [...list].sort((a, b) => sortKey(a) < sortKey(b) ? -1 : sortKey(a) > sortKey(b) ? 1 : a.createdAt - b.createdAt);
+
+/* ================= Rendering ================= */
+function taskHtml(t, where, showDate) {
+  const files = filesOf(t.id).length, late = isLate(t), meta = [];
+  const when = [showDate && t.date ? (t.date === today() ? 'اليوم' : fmtDay(t.date, {weekday:'short', day:'numeric', month:'short'})) : '', t.time ? fmtTime(t.time) : ''].filter(Boolean).join('، ');
+  if (when || late) meta.push(`<span class="${late ? 'late' : ''}">${ICON.clock}${late ? 'متأخرة' + (when ? ': ' : '') : ''}${when}</span>`);
+  if (t.remind !== '' && !t.done) meta.push(`<span>${ICON.bell}تذكير</span>`);
+  if (files) meta.push(`<span>${ICON.clip}${nFiles(files)}</span>`);
+  return `<li class="item${t.done ? ' done' : ''}">
+    <button class="check" role="checkbox" aria-checked="${t.done}" data-act="toggle" data-id="${esc(t.id)}" data-key="c-${where}-${esc(t.id)}" aria-label="إنجاز: ${esc(t.title)}"><i>${ICON.check}</i></button>
+    <button class="open" data-act="edit-task" data-id="${esc(t.id)}" data-key="o-${where}-${esc(t.id)}" aria-label="فتح المهمة: ${esc(t.title)}${late ? '، متأخرة' : ''}">
+      <b dir="auto">${esc(t.title)}</b>${t.details ? `<span class="desc">${esc(t.details)}</span>` : ''}${meta.length ? `<span class="meta">${meta.join('')}</span>` : ''}</button></li>`;
+}
+const emptyHtml = msg => `<li class="empty">${esc(msg)}</li>`;
+
+function renderTasks() {
+  $('todayLabel').textContent = fmtDay(today());
+  $('chips').innerHTML = Object.entries(FILTERS).map(([k, [label, fn]]) => {
+    const n = S.tasks.filter(fn).length;
+    return `<button class="chip" data-act="filter" data-f="${k}" data-key="f-${k}" aria-pressed="${S.filter === k}" aria-label="${label}، ${num(n)}">${label} <span>${num(n)}</span></button>`;
+  }).join('');
+  const q = norm($('q').value);
+  const list = sorted(S.tasks.filter(FILTERS[S.filter][1]).filter(t => !q ||
+    norm(t.title + ' ' + t.details + ' ' + filesOf(t.id).map(f => f.name).join(' ')).includes(q)));
+  $('taskList').innerHTML = list.map(t => taskHtml(t, 'l', S.filter !== 'today')).join('') ||
+    emptyHtml(q ? 'لا توجد نتيجة في «' + FILTERS[S.filter][0] + '». جرّب «الكل» أو كلمة أخرى.' : EMPTY[S.filter]);
+}
+
+function renderCal() {
+  const [y, m] = S.month.split('-').map(Number), first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
+  $('calTitle').textContent = first.toLocaleDateString('ar-EG-u-ca-gregory', {month:'long', year:'numeric'});
+  let h = ['سبت', 'أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'].map(d => `<div class="dow" aria-hidden="true">${d}</div>`).join('');
+  h += '<div></div>'.repeat((first.getDay() + 1) % 7); // blanks before day 1, week starts Saturday
+  for (let d = 1; d <= days; d++) {
+    const date = S.month + '-' + pad(d), list = S.tasks.filter(t => t.date === date && !t.done), late = list.some(isLate);
+    h += `<button class="day${date === today() ? ' today' : ''}" data-act="day" data-date="${date}" data-key="d-${date}" aria-pressed="${date === S.day}" ${date === today() ? 'aria-current="date"' : ''}
+      aria-label="${fmtDay(date)}، ${list.length ? nTasks(list.length) + (late ? '، فيها متأخر' : '') : 'بلا مهام مفتوحة'}">${num(d)}<span class="n${late ? ' late' : ''}${list.length ? '' : ' none'}">${num(list.length)}</span></button>`;
+  }
+  $('cal').innerHTML = h;
+  $('dayTitle').textContent = fmtDay(S.day);
+  $('dayList').innerHTML = sorted(S.tasks.filter(t => t.date === S.day)).map(t => taskHtml(t, 'k', false)).join('') || emptyHtml('لا توجد مهام في هذا اليوم.');
+}
+
+function renderNotes() {
+  const q = norm($('nq').value);
+  const list = S.notes.filter(n => norm(n.text).includes(q)).sort((a, b) => b.updatedAt - a.updatedAt);
+  $('noteList').innerHTML = list.map(n => `<li class="item note"><button class="open" data-act="edit-note" data-id="${esc(n.id)}" data-key="n-${esc(n.id)}"
+    aria-label="فتح الملاحظة: ${esc(n.text.slice(0, 60))}"><span dir="auto">${esc(n.text)}</span><span class="meta">${new Date(n.updatedAt).toLocaleDateString('ar-EG-u-ca-gregory', {day:'numeric', month:'long', year:'numeric'})}</span></button></li>`).join('') ||
+    emptyHtml(q ? 'لا توجد ملاحظة بهذه الكلمة.' : 'لا توجد ملاحظات بعد.');
+}
+
+function renderData() {
+  const size = S.files.reduce((a, f) => a + f.size, 0);
+  $('stats').textContent = [S.tasks.length ? nTasks(S.tasks.length) : 'بلا مهام', S.notes.length ? nNotes(S.notes.length) : 'بلا ملاحظات',
+    S.files.length ? nFiles(S.files.length) + ' (' + fmtSize(size) + ')' : 'بلا مرفقات'].join('، ');
+  const p = 'Notification' in window ? Notification.permission : 'none';
+  $('permState').textContent = {
+    granted: 'إشعارات الجهاز مفعّلة. بعض متصفحات الهاتف لا تعرضها، فيظهر التذكير داخل الصفحة.',
+    denied: 'إشعارات الجهاز مرفوضة من إعدادات المتصفح. التذكير سيظهر داخل الصفحة.',
+    none: 'هذا المتصفح لا يدعم إشعارات الجهاز. التذكير سيظهر داخل الصفحة.',
+    default: 'التذكير يظهر داخل الصفحة. فعّل الإشعارات ليظهر أيضاً وأنت في تبويب آخر.'
+  }[p];
+  $('permBtn').hidden = p !== 'default';
+}
+
+function render() {
+  const key = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : '';
+  for (const v of ['tasks', 'cal', 'notes', 'data']) $('v-' + v).hidden = v !== S.view;
+  document.querySelectorAll('.nav button').forEach(b => b.dataset.view === S.view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  ({tasks: renderTasks, cal: renderCal, notes: renderNotes, data: renderData})[S.view]();
+  // innerHTML replaces nodes, so give keyboard focus back to the same control
+  if (key) { const el = document.querySelector(`[data-key="${CSS.escape(key)}"]`); if (el) el.focus({preventScroll: true}); }
+}
+
+/* ================= Task form ================= */
+let form = null; // {id, files:[{id?,name,type,size,blob}], removed:[ids]} — attachments are staged until save
+function openTask(id, date) {
+  const t = id ? taskById(id) : null;
+  if (id && !t) return;
+  form = {id: id || null, files: id ? [...filesOf(id)] : [], removed: []};
+  $('taskDlgTitle').textContent = t ? 'تعديل المهمة' : 'مهمة جديدة';
+  $('fTitle').value = t ? t.title : ''; $('fDetails').value = t ? t.details : '';
+  $('fDate').value = t ? t.date : (date || today()); $('fTime').value = t ? t.time : '';
+  $('fRemind').value = t ? t.remind : '';
+  $('fDelete').hidden = !t; formError('');
+  renderFormFiles();
+  $('taskDlg').showModal(); $('taskDlg').scrollTop = 0;
+  if (!t) $('fTitle').focus();
+}
+function formError(msg, el) { $('fErr').textContent = msg; $('fErr').hidden = !msg; if (el) el.focus(); }
+function renderFormFiles() {
+  $('fFiles').innerHTML = form.files.map((f, i) => `<div class="file"><button type="button" class="open" data-act="open-file" data-i="${i}" aria-label="فتح المرفق ${esc(f.name)}"><b dir="auto">${esc(f.name)}</b><span class="small muted">${fmtSize(f.size)}</span></button>
+    <button type="button" class="btn icon ghost" data-act="drop-file" data-i="${i}" aria-label="إزالة المرفق ${esc(f.name)}">${ICON.x}</button></div>`).join('');
+}
+async function addFiles(list) {
+  const target = form, errors = [];
+  for (const f of list) {
+    if (f.size > MAX_FILE) { errors.push('«' + f.name + '» أكبر من ٢٠ م.ب'); continue; }
+    try { // Copy the bytes now: a picked file can later move or disappear
+      const blob = new Blob([await f.arrayBuffer()], {type: f.type});
+      target.files.push({name: f.name, type: f.type, size: f.size, blob});
+    } catch (e) { errors.push('تعذّرت قراءة «' + f.name + '»'); }
+  }
+  if (form !== target) return; // dialog was closed meanwhile
+  formError(errors.join('، ')); renderFormFiles();
+}
+async function submitTask(ev) {
+  ev.preventDefault();
+  const title = $('fTitle').value.trim(), date = $('fDate').value, time = $('fTime').value, remind = $('fRemind').value;
+  if (!title) return formError('اكتب عنوان المهمة.', $('fTitle'));
+  if ($('fDate').validity.badInput || $('fTime').validity.badInput) return formError('التاريخ أو الوقت غير مكتمل.');
+  if (time && !date) return formError('اختر تاريخاً مع الوقت.', $('fDate'));
+  if (remind !== '' && !time) return formError('التذكير يحتاج تاريخاً ووقتاً.', $('fTime'));
+  // Overlay on the stored task, so a change made by a reminder while the form was open is kept
+  const old = form.id ? taskById(form.id) : null;
+  const t = {id: newId(), done: false, doneAt: 0, createdAt: Date.now(), ackKey: '', snoozeUntil: 0, ...old, title, details: $('fDetails').value.trim(), date, time, remind};
+  let msg = 'حُفظت المهمة';
+  if (!old || remindKey(old) !== remindKey(t)) {
+    t.snoozeUntil = 0; t.ackKey = '';
+    if (!t.done && isDue(t)) { t.ackKey = remindKey(t); msg = 'حُفظت المهمة، لكن وقت التذكير فات'; }
+  }
+  const {files, removed} = form;
+  const ok = await save(['tasks', 'files'], s => {
+    s('tasks').put(t);
+    removed.forEach(id => s('files').delete(id));
+    files.filter(f => !f.id).forEach(f => s('files').put({...f, id: newId(), taskId: t.id}));
+  }, msg);
+  if (ok) { $('taskDlg').close(); tick(); }
+}
+
+/* ================= Attachments ================= */
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+/* Images are shown in <img>, where nothing can execute. Everything else is only downloaded:
+   opening an attached HTML file in a tab would run it with access to this page's data. */
+let preview = null;
+function openFile(f) {
+  if (!/^image\//.test(f.type)) return download(f.blob, f.name);
+  preview = f; $('previewName').textContent = f.name; $('previewImg').alt = f.name;
+  $('previewImg').src = URL.createObjectURL(f.blob); $('previewDlg').showModal();
+}
+$('previewDlg').addEventListener('close', () => { URL.revokeObjectURL($('previewImg').src); $('previewImg').removeAttribute('src'); preview = null; });
+
+/* ================= Confirmation ================= */
+function ask(text) {
+  return new Promise(done => {
+    let yes = false;
+    $('askText').textContent = text;
+    $('askYes').onclick = () => { yes = true; $('askDlg').close(); };
+    $('askNo').onclick = () => $('askDlg').close();
+    $('askDlg').addEventListener('close', () => done(yes), {once: true});
+    $('askDlg').showModal(); $('askNo').focus();
+  });
+}
+
+/* ================= Reminders =================
+   A reminder stays "due" until the user dismisses it (ackKey), so one that was missed,
+   or that was on screen when the page closed, comes back on the next open.          */
+const remindKey = t => [t.date, t.time, t.remind].join('|');
+const remindAt = t => t.snoozeUntil || (t.remind !== '' && t.date && t.time ? localDate(t.date, t.time).getTime() - Number(t.remind) * 60000 : Infinity);
+const isDue = t => !t.done && remindAt(t) <= Date.now() && (t.snoozeUntil > 0 || t.ackKey !== remindKey(t));
+const acked = t => ({...t, ackKey: remindKey(t), snoozeUntil: 0});
+
+const announced = new Set(); // reminders already sounded in this visit
+let alertSig = '';
+function notify(t) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  try { // Chrome on Android throws here without a service worker; the in-page alert still shows
+    const n = new Notification('تذكير: ' + t.title, {body: fmtDay(t.date) + '، ' + fmtTime(t.time), tag: t.id, lang: 'ar', dir: 'rtl'});
+    n.onclick = () => { window.focus(); n.close(); };
+  } catch (e) { /* unsupported: in-page alert only */ }
+}
+function beep() {
+  // Browsers block sound before the first tap on the page
+  if (!navigator.userActivation || !navigator.userActivation.hasBeenActive) return;
+  try {
+    const ctx = new AudioContext(), o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 740; g.gain.setValueAtTime(.12, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .7);
+    o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .7); o.onended = () => ctx.close();
+  } catch (e) { /* no audio device */ }
+}
+function checkReminders() {
+  const due = S.tasks.filter(isDue).sort((a, b) => remindAt(a) - remindAt(b));
+  let fresh = false;
+  for (const t of due) {
+    const k = t.id + remindAt(t);
+    if (!announced.has(k)) { announced.add(k); fresh = true; notify(t); }
+  }
+  if (fresh) beep();
+  const sig = due.map(t => t.id + remindAt(t) + t.title).join();
+  if (sig === alertSig) return;
+  alertSig = sig;
+  if (!due.length) { if ($('alertDlg').open) $('alertDlg').close(); return; }
+  $('alertTitle').textContent = due.length === 1 ? 'تذكير بمهمة' : 'تذكيرات: ' + nTasks(due.length);
+  $('alertList').innerHTML = due.map(t => {
+    const missed = Date.now() - remindAt(t) > 120000;
+    return `<div class="card stack"><div><b dir="auto" style="overflow-wrap:anywhere">${esc(t.title)}</b><p class="small muted">${missed ? 'تذكير فائت. ' : ''}موعدها ${fmtDay(t.date)}، ${fmtTime(t.time)}</p></div>
+    <div class="row"><button class="btn primary grow" data-act="alert-done" data-id="${esc(t.id)}" aria-label="تمّت: ${esc(t.title)}">تمّت</button>
+    <button class="btn" data-act="alert-snooze" data-id="${esc(t.id)}" aria-label="تأجيل عشر دقائق: ${esc(t.title)}">بعد ١٠ دقائق</button>
+    <button class="btn icon" data-act="alert-ack" data-id="${esc(t.id)}" aria-label="إغلاق تذكير: ${esc(t.title)}">${ICON.x}</button></div></div>`;
+  }).join('');
+  if (!$('alertDlg').open) $('alertDlg').showModal();
+}
+async function updateTask(id, fn) {
+  const t = taskById(id); if (!t) return;
+  await save(['tasks'], s => s('tasks').put(fn(t)));
+  checkReminders();
+}
+async function ackAll() {
+  const due = S.tasks.filter(isDue);
+  await save(['tasks'], s => due.forEach(t => s('tasks').put(acked(t))));
+  checkReminders();
+}
+$('alertDlg').addEventListener('cancel', e => { e.preventDefault(); ackAll(); });
+
+/* Every 10s: fire reminders, and redraw only if the day or an overdue state changed. */
+let timeSig = '';
+function tick() {
+  checkReminders();
+  const sig = today() + S.tasks.filter(isLate).map(t => t.id).join();
+  if (sig !== timeSig) { timeSig = sig; render(); }
+}
+
+/* ================= Export / import ================= */
+const APP_TAG = 'hatoomi-daily-tasks';
+const toBase64 = blob => new Promise((ok, bad) => {
+  const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = () => bad(r.error); r.readAsDataURL(blob);
+});
+function fromBase64(s, type) {
+  const bin = atob(s), a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return new Blob([a], {type});
+}
+async function buildExport() {
+  const files = [];
+  for (const f of S.files) files.push({id: f.id, taskId: f.taskId, name: f.name, type: f.type, size: f.size, data: f.size ? await toBase64(f.blob) : ''});
+  return JSON.stringify({app: APP_TAG, version: 1, exportedAt: new Date().toISOString(), tasks: S.tasks, notes: S.notes, files});
+}
+/* Rebuilds each record from known fields only; anything malformed is skipped and counted. */
+function parseImport(text) {
+  let j; try { j = JSON.parse(text); } catch (e) { throw new Error('الملف ليس JSON صالحاً.'); }
+  if (!j || j.app !== APP_TAG || !Array.isArray(j.tasks)) throw new Error('هذا الملف ليس نسخة من مهام حتومي.');
+  if (j.version !== 1) throw new Error('إصدار الملف غير مدعوم.');
+  const okId = v => typeof v === 'string' && /^[\w-]{1,64}$/.test(v);
+  const okTime = v => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+  const okDate = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && ymd(localDate(v)) === v;
+  const stamp = v => Number.isFinite(v) && v > 0 && v < 8.64e15 ? v : Date.now();
+  const text1 = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
+  const out = {tasks: [], notes: [], files: [], skipped: 0}, ids = new Set();
+  for (const r of j.tasks) {
+    const title = r && text1(r.title, 200).trim();
+    if (!title || !okId(r.id) || ids.has(r.id) || (r.date && !okDate(r.date)) || (r.time && (!okTime(r.time) || !r.date))) { out.skipped++; continue; }
+    ids.add(r.id);
+    let t = {id: r.id, title, details: text1(r.details, 5000), date: r.date || '', time: r.time || '',
+      remind: r.time && REMIND_VALUES.includes(r.remind) ? r.remind : '', done: r.done === true, doneAt: r.done === true ? stamp(r.doneAt) : 0,
+      createdAt: stamp(r.createdAt), ackKey: '', snoozeUntil: 0};
+    if (remindAt(t) <= Date.now()) t = acked(t); // do not fire a pile of old reminders after an import
+    out.tasks.push(t);
+  }
+  const noteIds = new Set();
+  for (const r of Array.isArray(j.notes) ? j.notes : []) {
+    const text = r && text1(r.text, 5000).trim();
+    if (!text || !okId(r.id) || noteIds.has(r.id)) { out.skipped++; continue; }
+    noteIds.add(r.id);
+    out.notes.push({id: r.id, text, updatedAt: stamp(r.updatedAt)});
+  }
+  for (const r of Array.isArray(j.files) ? j.files : []) {
+    try {
+      if (!r || !ids.has(r.taskId) || typeof r.data !== 'string' || !text1(r.name, 255)) throw 0;
+      const type = /^[\w.+-]+\/[\w.+-]+$/.test(r.type) ? r.type : '';
+      const blob = fromBase64(r.data, type);
+      if (blob.size > MAX_FILE) throw 0;
+      out.files.push({id: newId(), taskId: r.taskId, name: text1(r.name, 255), type, size: blob.size, blob}); // fresh id: never overwrites another file
+    } catch (e) { out.skipped++; }
+  }
+  return out;
+}
+let pending = null;
+async function readImport(file) {
+  try {
+    pending = parseImport(await file.text());
+    $('importInfo').textContent = 'في الملف: ' + [pending.tasks.length ? nTasks(pending.tasks.length) : 'بلا مهام', pending.notes.length ? nNotes(pending.notes.length) : 'بلا ملاحظات',
+      pending.files.length ? nFiles(pending.files.length) : 'بلا مرفقات'].join('، ') + '.' + (pending.skipped ? ' سيتم تجاهل ' + num(pending.skipped) + ' من العناصر لأنها تالفة.' : '');
+    $('importDlg').showModal();
+  } catch (e) { toast(e.message || 'تعذّرت قراءة الملف.'); }
+}
+async function applyImport(replace) {
+  const p = pending; if (!p) return;
+  if (replace && !(await ask('سيتم حذف كل مهامك وملاحظاتك ومرفقاتك الحالية نهائياً. نكمل؟'))) return;
+  const incoming = new Set(p.tasks.map(t => t.id));
+  const ok = await save(['tasks', 'notes', 'files'], s => {
+    if (replace) ['tasks', 'notes', 'files'].forEach(n => s(n).clear());
+    else S.files.filter(f => incoming.has(f.taskId)).forEach(f => s('files').delete(f.id));
+    p.tasks.forEach(t => s('tasks').put(t)); p.notes.forEach(n => s('notes').put(n)); p.files.forEach(f => s('files').put(f));
+  }, 'تم الاستيراد');
+  if (ok) { pending = null; $('importDlg').close(); tick(); }
+}
+
+/* ================= Actions ================= */
+let noteId = null;
+const ACT = {
+  view: b => { S.view = b.dataset.view; render(); scrollTo(0, 0); },
+  filter: b => { S.filter = b.dataset.f; render(); },
+  'new-task': () => openTask(null, S.filter === 'all' ? '' : today()),
+  'new-on-day': () => openTask(null, S.day),
+  'edit-task': b => openTask(b.dataset.id),
+  toggle: b => updateTask(b.dataset.id, t => {
+    const n = {...t, done: !t.done, doneAt: t.done ? 0 : Date.now()};
+    return remindAt(n) <= Date.now() ? acked(n) : n; // an elapsed reminder must not fire again on reopening
+  }),
+  'delete-task': async () => {
+    const id = form.id;
+    if (!(await ask('حذف المهمة ومرفقاتها نهائياً؟'))) return;
+    if (await save(['tasks', 'files'], s => { s('tasks').delete(id); filesOf(id).forEach(f => s('files').delete(f.id)); }, 'حُذفت المهمة')) { $('taskDlg').close(); checkReminders(); }
+  },
+  'pick-files': () => $('fPick').click(),
+  'open-file': b => openFile(form.files[b.dataset.i]),
+  'drop-file': b => { const [f] = form.files.splice(b.dataset.i, 1); if (f.id) form.removed.push(f.id); renderFormFiles(); },
+  'preview-save': () => preview && download(preview.blob, preview.name),
+  close: b => b.closest('dialog').close(),
+  month: b => { const [y, m] = S.month.split('-').map(Number); S.month = ymd(new Date(y, m - 1 + Number(b.dataset.step), 1)).slice(0, 7); render(); },
+  'cal-today': () => { S.day = today(); S.month = S.day.slice(0, 7); render(); },
+  day: b => { S.day = b.dataset.date; render(); },
+  'add-note': async () => {
+    const text = $('noteNew').value.trim();
+    if (!text) { toast('اكتب الملاحظة أولاً'); return $('noteNew').focus(); }
+    if (await save(['notes'], s => s('notes').put({id: newId(), text, updatedAt: Date.now()}), 'حُفظت الملاحظة')) $('noteNew').value = '';
+  },
+  'edit-note': b => { const n = S.notes.find(x => x.id === b.dataset.id); if (!n) return; noteId = n.id; $('noteEdit').value = n.text; $('noteDlg').showModal(); },
+  'save-note': async () => {
+    const text = $('noteEdit').value.trim();
+    if (!text) return toast('الملاحظة فارغة. احذفها إن لم تعد تحتاجها.');
+    if (await save(['notes'], s => s('notes').put({id: noteId, text, updatedAt: Date.now()}), 'حُفظت الملاحظة')) $('noteDlg').close();
+  },
+  'delete-note': async () => {
+    if (await ask('حذف الملاحظة نهائياً؟') && await save(['notes'], s => s('notes').delete(noteId), 'حُذفت الملاحظة')) $('noteDlg').close();
+  },
+  'ask-perm': async () => { try { await Notification.requestPermission(); } catch (e) { toast('تعذّر طلب الإذن'); } renderData(); },
+  export: async () => {
+    try { download(new Blob([await buildExport()], {type: 'application/json'}), 'hatoomi-tasks-' + today() + '.json'); toast('تم تجهيز ملف النسخة'); }
+    catch (e) { toast('تعذّر التصدير'); }
+  },
+  'pick-import': () => $('importFile').click(),
+  'import-merge': () => applyImport(false),
+  'import-replace': () => applyImport(true),
+  'alert-done': b => updateTask(b.dataset.id, t => acked({...t, done: true, doneAt: Date.now()})),
+  'alert-snooze': b => updateTask(b.dataset.id, t => ({...t, snoozeUntil: Date.now() + 600000})),
+  'alert-ack': b => updateTask(b.dataset.id, acked),
+  'ack-all': ackAll
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b && db) ACT[b.dataset.act](b);
+});
+$('q').addEventListener('input', () => db && renderTasks());
+$('nq').addEventListener('input', () => db && renderNotes());
+$('taskForm').addEventListener('submit', submitTask);
+$('taskDlg').addEventListener('close', () => { form = null; });
+$('fPick').addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; });
+$('importFile').addEventListener('change', e => { if (e.target.files[0]) readImport(e.target.files[0]); e.target.value = ''; });
+
+/* ================= Start ================= */
+(async () => {
+  try { db = await openDb(); await load(); }
+  catch (e) {
+    db = null;
+    $('fatal').textContent = 'تعذّر فتح التخزين المحلي، فلن تُحفظ أي مهام. جرّب الخروج من وضع التصفح الخفي.';
+    $('fatal').hidden = false; return;
+  }
+  render(); tick();
+  setInterval(tick, 10000);
+  // Coming back to the tab: pick up changes from another tab, then check reminders at once
+  document.addEventListener('visibilitychange', async () => { if (!document.hidden) { await refresh(); tick(); } });
+})();
+</script>
+</body>
+</html>

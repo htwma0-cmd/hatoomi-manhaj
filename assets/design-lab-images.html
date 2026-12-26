@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>محرر الصور — حتومي</title>
+<meta name="description" content="مختبر التصميم ④: طبقات وأوضاع دمج وأقنعة ومنحنيات ومستويات ومرشحات وإزالة خلفية وقص، وتصدير JPEG وPNG وWebP، دون اتصال.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b53'/%3E%3Cpath d='M6 24l7-9 5 6 3-4 5 7zM21 11h.01' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E">
+<style>
+/* رموز التصميم: كل الألوان والمسافات والزوايا والظلال والأحجام هنا فقط */
+:root{
+  color-scheme:light dark;
+  /* ألوان: light-dark(فاتح, داكن) */
+  --bg:light-dark(#f7f4ed,#07130f);
+  --panel:light-dark(#ffffff,#10201a);
+  --panel-2:light-dark(#f1ecdf,#182e26);
+  --stage:light-dark(#e3ddcd,#040b09);
+  --line:light-dark(#d9d2c0,#26403580);
+  --line-strong:light-dark(#8b8a78,#5f8073);
+  --text:light-dark(#15241e,#e9f1ec);
+  --muted:light-dark(#566860,#9bb3a9);
+  --accent:light-dark(#0f6b53,#31c79a);
+  --on-accent:light-dark(#ffffff,#04140e);
+  --accent-soft:light-dark(#dcebe4,#17392e);
+  --gold:light-dark(#8a6415,#d9b665);
+  --danger:light-dark(#b03a20,#ff8a7a);
+  --handle:#ffffff;
+  --select:light-dark(#0f6b53,#31c79a);
+  --guide:light-dark(#c2185b,#ff7eb0);
+  --base:light-dark(#2a6fb0,#79b8ff);
+  --scrim:rgba(4,14,10,.55);
+  /* مسافات */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
+  --tap:44px; --rul:0px;
+  /* زوايا */
+  --r-sm:8px; --r-md:12px; --r-lg:18px;
+  /* ظلال */
+  --sh-1:0 1px 3px light-dark(rgba(25,45,35,.16),rgba(0,0,0,.5));
+  --sh-2:0 14px 40px light-dark(rgba(25,45,35,.2),rgba(0,0,0,.6));
+  /* خطوط */
+  --font:'IBM Plex Sans Arabic','Segoe UI',system-ui,Tahoma,sans-serif;
+  --mono:ui-monospace,Consolas,monospace;
+  --fs-xs:12px; --fs-sm:13px; --fs-md:14px; --fs-lg:16px; --fs-xl:19px;
+}
+[data-theme=light]{color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--text);font:var(--fs-md)/1.6 var(--font);-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* الهيكل */
+#app{height:100vh;height:100dvh;display:grid;grid-template:"top" auto "stage" minmax(0,1fr) "panel" auto "tools" auto / minmax(0,1fr)}
+#top{grid-area:top;display:flex;align-items:center;gap:var(--sp-1);padding:var(--sp-1) var(--sp-2);padding-top:max(var(--sp-1),env(safe-area-inset-top));background:var(--panel);border-bottom:1px solid var(--line)}
+#stageWrap{grid-area:stage;position:relative;overflow:hidden;background:var(--stage)}
+#panel{grid-area:panel;background:var(--panel);border-top:1px solid var(--line);min-width:0;display:flex;flex-direction:column}
+#tools{grid-area:tools;display:flex;justify-content:space-around;gap:var(--sp-1);padding:var(--sp-1) var(--sp-2);padding-bottom:max(var(--sp-1),env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+
+/* أزرار */
+.ib,.btn{min-width:var(--tap);min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);border:1px solid transparent;border-radius:var(--r-md);background:transparent;cursor:pointer;touch-action:manipulation}
+.ib{padding:0;flex:none}
+.btn{padding:0 var(--sp-3);background:var(--panel-2);white-space:nowrap}
+.btn.main{background:var(--accent);color:var(--on-accent)}
+.btn.bad{color:var(--danger)}
+@media(hover:hover){.ib:hover:not(:disabled),.btn:hover:not(:disabled){border-color:var(--line-strong)}}
+.ib:active:not(:disabled),.btn:active:not(:disabled){transform:translateY(1px)}
+.ib[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+button:disabled{opacity:.38;cursor:not-allowed}
+
+#pname{flex:1;min-width:0;height:var(--tap);border:1px solid transparent;border-radius:var(--r-sm);background:transparent;padding:0 var(--sp-2);font-size:var(--fs-lg);font-weight:600;text-overflow:ellipsis}
+#pname:hover{border-color:var(--line)}
+#save{font-size:var(--fs-xs);color:var(--muted);white-space:nowrap}
+#save.err{color:var(--danger)}
+
+/* اللوحة */
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;display:block}
+#stage:focus{outline:none}
+#stage:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#stage[data-tool=select]{cursor:default}
+#stage[data-tool]:not([data-tool=select]){cursor:crosshair}
+#stage.grab{cursor:grabbing!important}
+#board{filter:drop-shadow(0 2px 8px rgba(0,0,0,.18))}
+.sel{fill:none;stroke:var(--select);stroke-width:1.5}
+.kh{fill:var(--handle);stroke:var(--select);stroke-width:1.5;pointer-events:none}
+.ghost{fill:none;stroke:var(--select);stroke-width:1.5;stroke-dasharray:5 4}
+.marq{fill:var(--select);fill-opacity:.12;stroke:var(--select)}
+.hint{stroke:var(--guide);stroke-width:1.25}
+.tipb{fill:var(--text)}
+.tip{fill:var(--bg);font:600 var(--fs-xs)/1 var(--font)}
+.float{position:absolute;display:flex;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1)}
+#zoom{top:calc(var(--rul) + var(--sp-2));left:calc(var(--rul) + var(--sp-2));direction:ltr}
+#zlabel{min-width:52px;display:grid;place-items:center;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+#ctx{bottom:var(--sp-2);left:50%;transform:translateX(-50%);max-width:calc(100% - var(--sp-4));overflow-x:auto;scrollbar-width:none;padding:var(--sp-1);gap:var(--sp-1)}
+#toast{top:calc(var(--rul) + 64px);left:50%;transform:translateX(-50%);max-width:calc(100% - var(--sp-6));padding:var(--sp-2) var(--sp-4);background:var(--text);color:var(--bg);border:0;box-shadow:var(--sh-2);pointer-events:none;opacity:0;transition:opacity .18s}
+#toast.on{opacity:1}
+
+/* الألواح */
+#tabs{display:grid;grid-template-columns:repeat(6,1fr);padding:0 var(--sp-1)}
+#tabs button{position:relative;padding:0;min-width:var(--tap);min-height:var(--tap);border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--sp-1)}
+#tabs button[aria-expanded=true]{color:var(--text);border-color:var(--accent);font-weight:600}
+.badge{position:absolute;top:0;inset-inline-end:0;min-width:20px;padding:0 5px;border-radius:10px;background:var(--danger);color:light-dark(#fff,#2a0a05);font-size:var(--fs-xs);line-height:20px;font-weight:700}
+.body{height:40vh;height:40dvh;overflow-y:auto;padding:var(--sp-3) var(--sp-3) var(--sp-5);overscroll-behavior:contain;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2) var(--sp-3)}
+.full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:2px;min-width:0}
+.f>span,.lab{font-size:var(--fs-sm);color:var(--muted)}
+.in{width:100%;min-width:0;min-height:var(--tap);border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel);padding:0 var(--sp-2);font-size:var(--fs-lg)}
+textarea.in{padding:var(--sp-2);min-height:76px;resize:vertical;line-height:1.5}
+.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.in:disabled{opacity:.45}
+.color{display:flex;gap:var(--sp-1);direction:ltr}
+.color input[type=color]{width:var(--tap);height:var(--tap);padding:3px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel);flex:none;cursor:pointer}
+.color .in{font-family:var(--mono);font-size:var(--fs-md)}
+input[type=range]{width:100%;height:var(--tap);accent-color:var(--accent);margin:0;cursor:pointer}
+.rl{display:flex;justify-content:space-between;font-size:var(--fs-sm);color:var(--muted)}
+.rl output{font-variant-numeric:tabular-nums;direction:ltr}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.sec{margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--line)}
+h2{font-size:var(--fs-md);margin:0 0 var(--sp-2);font-weight:700}
+.chk{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--accent);margin:0;flex:none}
+.note{color:var(--muted);font-size:var(--fs-sm);margin:0;max-width:60ch}
+ul{list-style:none;margin:0;padding:0}
+.lay{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.lay .nm{flex:1;min-width:0;min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2);border:0;background:none;text-align:start;cursor:pointer;padding:0 var(--sp-1);border-radius:var(--r-sm)}
+.lay .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lay .nm .i{width:18px;height:18px;color:var(--muted)}
+.lay.on{background:var(--accent-soft)}
+.lay>.in{flex:1;width:auto;border-color:transparent;background:transparent;font-size:var(--fs-md);font-weight:600;text-overflow:ellipsis}
+.lay>.in:hover{border-color:var(--line-strong)}
+.lay .nm small{margin-inline-start:auto;flex:none;color:var(--muted);font-size:var(--fs-xs)}
+.lay.off .nm span{opacity:.5;text-decoration:line-through}
+.lay .ib .i{width:19px;height:19px}
+.lay .ib.act{color:var(--gold)}
+.iss{width:100%;min-height:var(--tap);display:block;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:var(--sp-2);cursor:pointer}
+.iss b{display:block}.iss.bad b{color:var(--danger)}.iss.warn b{color:var(--gold)}
+.iss small{font-size:var(--fs-sm);color:var(--muted)}
+.snap{display:flex;gap:var(--sp-1);align-items:center;border-bottom:1px solid var(--line);padding:var(--sp-1) 0}
+.snap div{flex:1;min-width:0}.snap small{color:var(--muted);font-size:var(--fs-xs);display:block}
+
+/* نوافذ */
+dialog{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);color:var(--text);padding:var(--sp-4);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:var(--sh-2)}
+dialog::backdrop{background:var(--scrim)}
+dialog h2{font-size:var(--fs-xl);margin-bottom:var(--sp-3)}
+
+@media(min-width:900px){
+  #app{grid-template:"top top top" auto "tools stage panel" minmax(0,1fr) / auto minmax(0,1fr) 350px}
+  #tools{flex-direction:column;justify-content:flex-start;border-top:0;border-inline-end:1px solid var(--line);padding:var(--sp-2) var(--sp-1)}
+  #panel{border-top:0;border-inline-start:1px solid var(--line);min-height:0}
+  .body{flex:1;height:auto;min-height:0}
+}
+@media(max-width:480px){#save{display:none}#save.err{display:block}}
+@media(max-height:520px) and (max-width:899px){.body{height:45dvh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* مشترك بين المعامل الجديدة */
+.hd{display:flex;align-items:center;justify-content:space-between}.hd h2{margin:0}
+.duo{display:flex;gap:var(--sp-1)}.duo .in{flex:1;min-width:0}
+.body>div>.sec:first-child,.body>.sec:first-child{margin-top:0;padding-top:0;border:0}
+.lay input[type=color]{width:var(--tap);height:var(--tap);padding:3px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel);flex:none;cursor:pointer}
+#dMenu .btn{justify-content:center}
+.curve{width:100%;max-width:300px;display:block;margin:0 auto;touch-action:none;background:var(--panel-2);border-radius:var(--r-md)}
+.cg{fill:none;stroke:var(--line-strong);stroke-width:.75}.cc{fill:none;stroke:var(--accent);stroke-width:2.5}.cl{stroke:var(--gold);stroke-width:1.5}.ch{fill:var(--gold);stroke:var(--panel);stroke-width:2;cursor:grab}
+.bar{height:8px;border-radius:4px;background:var(--panel-2);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent)}
+@media(min-width:900px){#panel .btn{white-space:normal}}
+
+/* إضافات محرر الصور */
+#stageWrap{touch-action:none;user-select:none;-webkit-user-select:none}
+#screen{position:absolute;inset:0;width:100%;height:100%;display:block}
+#over{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:default}
+#over[data-tool=area]{cursor:crosshair}#over[data-tool=mask],#over[data-tool=brush],#over[data-tool=stamp]{cursor:crosshair}#over[data-hand]{cursor:grab}#over[data-pick]{cursor:cell}
+.dim{fill:rgba(4,14,10,.6)}.cropf{fill:none;stroke:#fff;stroke-width:2}.third{fill:none;stroke:#fff;stroke-opacity:.5}
+.ring{fill:none;stroke:#fff;stroke-width:1.2}.ring2{fill:none;stroke:#000;stroke-width:3;stroke-opacity:.5}.src1{stroke:var(--gold);stroke-width:2.5;fill:none}
+#zlabel{border:0;background:none;min-width:58px;min-height:44px;cursor:pointer}
+#hello{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);text-align:center;padding:var(--sp-5);background:var(--stage);z-index:1}
+#noGL{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:var(--panel);padding:var(--sp-5);z-index:6}
+#hist{width:100%;height:90px;background:var(--panel-2);border-radius:var(--r-sm)}
+.curve{max-width:290px}.k-r{stroke:var(--danger)}.k-b{stroke:var(--base)}.ch.on{fill:var(--accent)}#cvIn .row{margin-top:8px;justify-content:center}
+.st{border-bottom:1px solid var(--line)}.st.on{background:var(--accent-soft);padding:var(--sp-1) var(--sp-2) var(--sp-2);border-radius:var(--r-sm)}.st .lay{border:0}.st>.in{margin-top:var(--sp-1)}
+fieldset{border:0;margin:0;padding:0;min-width:0}.first>.sec:not([hidden]){margin-top:0;padding-top:0;border:0}.first>.sec:not([hidden])~.sec:not([hidden]){margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--line)}
+#ctx{z-index:3}#ctx .btn{flex:none}
+@media(max-width:899px){.body{height:38dvh}}
+#tabs{grid-template-columns:repeat(7,1fr);font-size:13px}#xH{align-self:center;white-space:nowrap;direction:ltr;font-size:13px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 010 10h-3"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 6l5 5-5 5M20 11H10a5 5 0 000 10h3"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18M4 6h5M4 12h5M4 18h5M15 5h5v14h-5z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+<symbol id="i-marquee" viewBox="0 0 24 24"><path d="M4 8V4h4M11 4h3M17 4h3v4M20 11v3M20 17v3h-4M13 20h-3M7 20H4v-4M4 13v-2"/></symbol>
+<symbol id="i-mask" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="5" fill="currentColor" fill-opacity=".45"/></symbol>
+<symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 4l6 6-8.500 8.500a3 3 0 0 1-4.200 0L4 21l1-5.500a3 3 0 0 1 .5-3zM11 7l6 6"/></symbol>
+<symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9 14V9.500a4 4 0 1 1 6 0V14M5 14h14v4H5zM5 21h14"/></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M7 2v15h15M2 7h15v15"/></symbol>
+<symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></symbol>
+<symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></symbol>
+<symbol id="i-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="7"/></symbol>
+<symbol id="i-line" viewBox="0 0 24 24"><path d="M5 19L19 5"/></symbol>
+<symbol id="i-path" viewBox="0 0 24 24"><path d="M12 3l6 9-3 7H9l-3-7zM12 3v9M9 22h6"/><circle cx="12" cy="13" r="1.4"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 18l5-5 3 3 4-5 5 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 9c2 3 5 5 9 5s7-2 9-5M5 14l-1.500 2M12 14.500V17M19 14l1.500 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 017.500-2"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4H6a2 2 0 00-2 2v10h1"/></symbol>
+<symbol id="i-row" viewBox="0 0 24 24"><rect x="3" y="6" width="5" height="12" rx="1"/><rect x="10" y="6" width="5" height="12" rx="1"/><path d="M19 6v12"/></symbol>
+<symbol id="i-col" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="5" rx="1"/><rect x="5" y="10" width="14" height="5" rx="1"/><path d="M5 19h14"/></symbol>
+<symbol id="i-sub" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M14 15h3M7 11h2M12 11h5"/></symbol>
+<symbol id="i-color" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M12 5l7 7-7 7-7-7z"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M8 4H5v16h3M20 12h-9M14 8l-4 4 4 4"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M16 4h3v16h-3M4 12h9M10 8l4 4-4 4"/></symbol>
+<symbol id="i-snap" viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/></symbol>
+<symbol id="i-turn" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></symbol>
+<symbol id="i-size" viewBox="0 0 24 24"><path d="M4 12v8h8v-8zM12 12l8-8M14 4h6v6"/></symbol>
+</svg>
+
+<div id="app">
+  <header id="top">
+    <h1 class="sr">مختبر التصميم: محرر الصور</h1>
+    <input id="pname" aria-label="اسم المشروع" maxlength="80" autocomplete="off">
+    <span id="save" role="status"></span>
+    <button class="ib" id="bUndo" aria-label="تراجع" title="تراجع (Ctrl+Z)"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button>
+    <button class="ib" id="bRedo" aria-label="إعادة" title="إعادة (Ctrl+Y)"><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg></button>
+    <button class="ib" id="bTheme" aria-label="تبديل الوضع الفاتح والداكن" title="فاتح / داكن"><svg class="i" aria-hidden="true"><use href="#i-theme"/></svg></button>
+    <button class="ib" id="bBefore" aria-pressed="false" aria-label="قبل التعديلات وبعدها" title="قبل وبعد (\)"><svg class="i" aria-hidden="true"><use href="#i-split"/></svg></button>
+    <button class="ib" id="bMenu" aria-label="ملف وتصدير" title="ملف وتصدير" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </header>
+
+  <main id="stageWrap">
+    <canvas id="screen" role="img" aria-label="الصورة"></canvas><svg id="over" direction="ltr" aria-hidden="true"></svg>
+    <div id="hello"><p>ابدأ بصورة من جهازك، أو اسحبها إلى هنا.</p><button class="btn main" id="hOpen">افتح صورة</button></div>
+    <div id="zoom" class="float" role="group" aria-label="التكبير"><button class="ib" id="zOut" aria-label="تصغير العرض"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><button id="zlabel" title="الحجم الحقيقي أو عرض الكل"></button><button class="ib" id="zIn" aria-label="تكبير العرض"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+    <div id="ctx" class="float" role="group" aria-label="خيارات الأداة" hidden></div><div id="toast" class="float" role="status" aria-live="polite"></div><p id="noGL" hidden>هذا المتصفح لا يدعم WebGL 2. افتح الصفحة في إصدار حديث من كروم أو إيدج أو سفاري.</p>
+  </main>
+
+  <section id="panel" aria-label="الألواح">
+    <div id="tabs">
+      <button data-tab="layers" aria-controls="t-layers">طبقات</button><button data-tab="props" aria-controls="t-props">خصائص</button><button data-tab="fx" aria-controls="t-fx">ألوان</button><button data-tab="fil" aria-controls="t-fil">مرشحات</button><button data-tab="tool" aria-controls="t-tool">الأداة</button><button data-tab="ready" aria-controls="t-ready">جاهز</button><button data-tab="project" aria-controls="t-project">مشروع</button>
+    </div>
+    <div class="body" id="t-layers" hidden><label class="chk"><input type="checkbox" id="multi"> حدّد أكثر من طبقة</label><p class="note" id="laEmpty">لا طبقات بعد. افتح صورة لتبدأ.</p><ul id="laList" aria-label="الطبقات، الأعلى أولاً"></ul><div class="row" id="laMany" style="margin-top:8px"><button class="btn" id="laDup">كرّر المحدد</button><button class="btn bad" id="laDel">احذف المحدد</button></div><p class="note" id="laCount" style="margin-top:8px"></p></div>
+    <div class="body" id="t-props" hidden><p class="note" id="pNone">حدّد طبقة لترى خصائصها.</p><p class="note" id="pLock">الطبقة مقفلة. افتح القفل من لوح الطبقات.</p><fieldset id="pFields" class="first"></fieldset></div>
+    <div class="body" id="t-fx" hidden><p class="note" id="fNone">حدّد طبقة لتعدّل ألوانها، أو أضف طبقة تعديل من زر الإضافة لتعدّل كل ما تحتها.</p><p class="note" id="fLock">الطبقة مقفلة. افتح القفل من لوح الطبقات.</p><fieldset id="fFields" class="first"></fieldset></div>
+    <div class="body" id="t-fil" hidden><p class="note" id="xNone">حدّد طبقة لتضيف إليها مرشحات أو تزيل خلفيتها.</p><p class="note" id="xLock">الطبقة مقفلة. افتح القفل من لوح الطبقات.</p><fieldset id="xFields" class="first"></fieldset></div>
+    <div class="body" id="t-tool" hidden><div id="oFields" class="first"></div><div hidden><label class="chk full"><input type="checkbox" id="cropOut"> اسمح للإطار بالخروج من الصورة</label></div></div>
+    <div class="body" id="t-ready" hidden><h2>مظاهر جاهزة</h2><p class="note" id="rdNote" style="margin-bottom:8px"></p><div class="row" id="lkBtns" role="group" aria-label="مظاهر جاهزة"></div><div class="sec"><h2>أعمال سريعة</h2><div class="row" id="jbBtns" role="group" aria-label="أعمال سريعة"></div></div></div>
+    <div class="body" id="t-project" hidden><div id="pjFields" class="first"></div>
+      <div class="sec"><h2>لقطات</h2><form id="snapForm" class="row" style="flex-wrap:nowrap"><input class="in" id="snapName" aria-label="اسم اللقطة" placeholder="اسم اللقطة" maxlength="40" autocomplete="off"><button class="btn main" style="flex:none">احفظ لقطة</button></form><ul id="snapList" style="margin-top:8px"></ul><p class="note" id="snapNote" style="margin-top:8px"></p></div>
+    </div>
+  </section>
+
+  <nav id="tools" aria-label="الأدوات">
+    <button class="ib" id="bAdd" aria-label="إضافة صورة أو طبقة" title="إضافة" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="ib" id="bMove" aria-label="تحريك" title="تحريك (V)"><svg class="i" aria-hidden="true"><use href="#i-move"/></svg></button><button class="ib" id="bArea" aria-label="تحديد منطقة" title="تحديد (M)"><svg class="i" aria-hidden="true"><use href="#i-marquee"/></svg></button><button class="ib" id="bMask" aria-label="فرشاة القناع" title="فرشاة القناع (Q)"><svg class="i" aria-hidden="true"><use href="#i-mask"/></svg></button><button class="ib" id="bBrush" aria-label="فرشاة الرسم" title="فرشاة (B)"><svg class="i" aria-hidden="true"><use href="#i-brush"/></svg></button><button class="ib" id="bStamp" aria-label="ختم النسخ" title="ختم النسخ (S)"><svg class="i" aria-hidden="true"><use href="#i-stamp"/></svg></button><button class="ib" id="bCrop" aria-label="قص وتعديل الميل" title="قص (C)"><svg class="i" aria-hidden="true"><use href="#i-crop"/></svg></button>
+  </nav>
+</div>
+
+<input type="file" id="fileAny" accept="image/*" multiple hidden aria-label="صور"><input type="file" id="fileFont" accept=".ttf,.otf,.woff,.woff2" hidden aria-label="ملف خط"><input type="file" id="fileJson" accept=".json,application/json" hidden aria-label="ملف مشروع">
+
+<dialog id="dAdd" aria-labelledby="dAddT"><h2 id="dAddT">إضافة</h2><h2>طبقة</h2><div class="row" id="adNew" role="group" aria-label="طبقة"></div><div class="sec"><h2>تعديل لكل ما تحته</h2><div class="row" id="adAdj" role="group" aria-label="طبقة تعديل"></div></div><div class="sec"><button class="btn" id="adX">إغلاق</button></div></dialog>
+<dialog id="dMenu" aria-labelledby="dMenuT">
+  <h2 id="dMenuT">تصدير وملفات</h2>
+  <div class="grid">
+    <label class="f"><span>الصيغة</span><select class="in" id="xType"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label><label class="f"><span>العرض بالنقاط</span><span class="duo"><input class="in num" id="xW" inputmode="numeric" autocomplete="off"><output id="xH"></output></span></label>
+    <div class="row full" id="xKs" role="group" aria-label="مقاسات جاهزة"></div>
+    <div class="f full" id="xQB"><div class="rl"><label for="xQ">الجودة</label><output id="xQL"></output></div><input type="range" id="xQ" aria-label="الجودة" min="10" max="100" value="90"></div>
+    <button class="btn main" id="mSaveP">صدّر الصورة</button><button class="btn" id="mCheck">احسب الحجم</button><p class="note full" id="xSay" role="status"></p><p class="note full" id="xBusy" hidden>نجهّز الصورة…</p>
+    <button class="btn full" id="mCopy">انسخ الصورة إلى الحافظة</button><label class="f"><span>معمل آخر</span><select class="in" id="xLab"></select></label><div class="f"><span>&nbsp;</span><button class="btn" id="mSend">أرسلها إليه</button></div>
+    <button class="btn" id="mSave">حفظ ملف المشروع</button><button class="btn" id="mOpen">فتح ملف مشروع</button>
+    <label class="f full"><span>مقاس الصورة الجديدة</span><select class="in" id="nPreset"></select></label><button class="btn bad" id="mNew">صورة جديدة</button><button class="btn" id="mClose">إغلاق</button>
+  </div>
+</dialog>
+<dialog id="dAsk" aria-labelledby="askT"><h2 id="askT"></h2><p id="askB"></p><div class="row"><button class="btn bad" id="askY"></button><button class="btn" id="askN">إلغاء</button></div></dialog>
+
+<script>
+(()=>{
+'use strict';
+const LAB='images';
+/* === helpers === */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const $$=q=>[...document.querySelectorAll(q)];
+const clamp=(v, a, b)=>Math.min(b, Math.max(a, v));
+const r3=v=>{const n=Math.round(v*1000)/1000;return n===0?0:n;};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=p=>p+Math.random().toString(36).slice(2, 10);
+const HEX=/^#[0-9a-f]{6}$/i, ID=/^[\w-]{1,40}$/;
+const el=(tag, props, ...kids)=>{const e=Object.assign(document.createElement(tag), props);e.append(...kids);return e;};
+/* null removes the attribute */
+function setA(e, o){for(const k in o){const v=o[k];if(v===null||v===undefined){if(e.hasAttribute(k))e.removeAttribute(k);}else if(e.getAttribute(k)!==String(v))e.setAttribute(k, v);}}
+function svg(tag, attrs, parent){const e=document.createElementNS(NS, tag);setA(e, attrs);if(parent)parent.appendChild(e);return e;}
+function icon(name){const s=svg('svg', {class:'i', 'aria-hidden':'true'});svg('use', {href:'#i-'+name}, s);return s;}
+function rotPt(x, y, cx, cy, deg){
+ const a=deg*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+ return[cx+(x-cx)*c-(y-cy)*s, cy+(x-cx)*s+(y-cy)*c];
+}
+/* count(3, one, two, few): correct Arabic plural */
+const count=(n, one, two, few)=>n===1?one:n===2?two:n+' '+(n%100>2&&n%100<11?few:one);
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'), 3600);}
+function ask(title, body, yes){
+ return new Promise(res=>{
+  const d=$('dAsk');$('askT').textContent=title;$('askB').textContent=body;$('askY').textContent=yes;
+  let ok=false;
+  $('askY').onclick=()=>{ok=true;d.close();};
+  $('askN').onclick=()=>d.close();
+  d.onclose=()=>res(ok);
+  d.showModal();$('askN').focus();
+ });
+}
+
+/* === form pieces === */
+/* accepts Arabic digits and decimal separators */
+const toNum=s=>parseFloat(s.replace(/[\u0660-\u0669]/g, d=>d.charCodeAt(0)-0x660).replace(/[\u066B,\u060C]/g, '.'));
+const show2=v=>Math.round(v*100)/100;
+function put(e, v){if(e.type==='checkbox'){e.checked=!!v;return;}if((document.activeElement!==e||['SELECT'].includes(e.tagName)||e.type==='color')&&e.value!==String(v))e.value=v;}
+const named=(e, name)=>{e.setAttribute('aria-label', name);return e;};
+function numEl(name){
+ const f=named(el('input', {className:'in num', type:'text', inputMode:'decimal', autocomplete:'off'}), name);
+ f.addEventListener('keydown', e=>{const d={ArrowUp:1, ArrowDown:-1}[e.key], v=toNum(f.value);if(!d||!isFinite(v))return;e.preventDefault();f.value=r3(v+d*(e.shiftKey?10:1));f.dispatchEvent(new Event('change'));});return f;
+}
+const optionsOf=(s, L)=>{const k=JSON.stringify(L);if(s._k!==k){s._k=k;s.textContent='';for(const[v, t]of L)s.append(el('option', {value:v, textContent:t}));}};
+function button(cls, label, ic, fn, key, dis){const b=named(el('button', {type:'button', className:cls, title:label, onclick:fn, disabled:!!dis}, icon(ic)), label);if(key)b.dataset.f=key;return b;}
+const btn=(t, fn, cls='')=>el('button', {type:'button', className:'btn '+cls, textContent:t, onclick:fn});
+/* a list rebuilt only when its content changes; focus stays in place */
+function fill(ul, sig, build){
+ sig=JSON.stringify(sig);if(ul._sig===sig)return;ul._sig=sig;const f=ul.contains(document.activeElement)&&document.activeElement.dataset.f;ul.textContent='';build(ul);
+ if(f){let b=ul.querySelector(`[data-f="${CSS.escape(f)}"]`);if(!b||b.disabled)b=ul.querySelector(`[data-f="${CSS.escape(f.slice(0, -1))}n"]`);if(b)b.focus();}
+}
+function hexIn(t){let v=t.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{3}$/i.test(v))v='#'+[...v.slice(1)].map(x=>x+x).join('');if(HEX.test(v))return v.toLowerCase();toast('اكتب اللون بصيغة ‎#rrggbb');return null;}
+
+/* === fields: each reads and writes the things in T = {list(), first()} === */
+const FIELDS=[], SECS=[];
+function section(box, title, when=()=>true){const s=el('div', {className:'sec'});if(title)s.append(el('h2', {textContent:title}));const g=el('div', {className:'grid'});s.append(g);$(box).append(s);const S={el:s, g, when};SECS.push(S);return S;}
+function field(S, label, input, sync, o={}){const f=o.check?el('label', {className:'chk'+(o.full?' full':'')}, input, ' '+label):el(o.group?'div':'label', {className:'f'+(o.full?' full':'')}, el('span', {textContent:label}), input);S.g.append(f);FIELDS.push({S, f, sync, ...o});return f;}
+const good=(T, o)=>{const n=T.first();return n&&(!o.can||o.can(n))?n:null;}, each1=(T, o, fn)=>{for(const n of T.list())if(!o.can||o.can(n))fn(n);};
+/* o: k = shown value per stored value, min, max (stored), key = also shows a keyframe button */
+function num(S, T, label, get, set, o={}){
+ const e=numEl(label), k=o.k||1;
+ e.onchange=()=>{const v=toNum(e.value);if(e.value.trim()!==''&&isFinite(v)){const x=clamp(v/k, o.min??0, o.max??1e6);each1(T, o, n=>set(n, r3(x)));commit();}const q=good(T, o);if(q)e.value=show2(get(q)*k);};
+ return field(S, label, o.extra?el('div', {className:'duo'}, e, o.extra):e, ()=>{const n=good(T, o);if(n){put(e, show2(get(n)*k));if(o.extra)o.extraSync(n);}}, {...o, T, group:!!o.extra});
+}
+function slide(S, T, label, get, set, o={}){
+ const k=o.k||1, out=el('output', {}), e=named(el('input', {type:'range', min:(o.min??0)*k, max:(o.max??1)*k, step:o.step||1}), label), f=el('div', {className:'f '+(o.half?'':'full')}, el('div', {className:'rl'}, label, out), e);S.g.append(f);
+ const say=v=>{out.textContent=show2(v*k)+(o.unit||'');};e.oninput=()=>{const v=e.value/k;each1(T, o, n=>set(n, r3(v)));say(v);live();};e.onchange=()=>commit();e.ondblclick=()=>{if(o.def!==undefined){each1(T, o, n=>set(n, o.def));commit();}};
+ FIELDS.push({S, f, T, ...o, sync:()=>{const n=good(T, o);if(n){const v=get(n);if(+e.value!==v*k)e.value=v*k;say(v);}}});return f;
+}
+function pickOf(S, T, label, opts, get, set, o={}){const e=named(el('select', {className:'in'}), label);e.onchange=()=>{const v=e.value;each1(T, o, n=>set(n, v));commit();};return field(S, label, e, ()=>{const n=good(T, o);if(n){optionsOf(e, typeof opts==='function'?opts(n):opts);put(e, get(n)??'');}}, {...o, T});}
+function check(S, T, label, get, set, o={}){const e=el('input', {type:'checkbox'});e.onchange=()=>{each1(T, o, n=>set(n, e.checked));commit();};return field(S, label, e, ()=>{const n=good(T, o);if(n)put(e, get(n));}, {full:true, ...o, check:true, T});}
+function color(S, T, label, get, set, o={}){
+ const c=named(el('input', {type:'color'}), 'لون '+label), t=named(el('input', {className:'in', maxLength:7, spellcheck:false, autocomplete:'off'}), 'رمز لون '+label), box=el('div', {className:'color'}, c, t);let n=null, keep='#0f6b53';c.setAttribute('list', 'swatches');const all=v=>each1(T, o, q=>set(q, v));
+ c.oninput=()=>{all(c.value);live();};c.onchange=()=>commit();t.onchange=()=>{const v=hexIn(t);if(v){all(v);commit();}const q=good(T, o);if(q)t.value=get(q)==='none'?'':get(q);};
+ if(o.none){n=named(btn('بلا', ()=>{const q=good(T, o), v=q&&get(q);if(v!=='none')keep=v;all(v==='none'?keep:'none');commit();}), 'بلا لون: '+label);box.append(n);}
+ return field(S, label, box, ()=>{const q=good(T, o);if(!q)return;const v=get(q);if(v!=='none')put(c, v);put(t, v==='none'?'':v);if(n)n.setAttribute('aria-pressed', v==='none');}, {full:true, ...o, group:true, T});
+}
+function area(S, T, label, get, set, o={}){const e=named(el('textarea', {className:'in', dir:'auto'}), label);e.oninput=()=>{const n=good(T, o);if(n){set(n, e.value.replace(/[\x00-\x08\x0b-\x1f]/g, ''));live();}};e.onchange=e.onblur=()=>flush();return field(S, label, e, ()=>{const n=good(T, o);if(n)put(e, get(n));}, {full:true, ...o, T});}
+function buttons(S, L, o={}){const r=el('div', {className:'row full', role:'group'});if(o.label)named(r, o.label);r.append(...L);S.g.append(r);FIELDS.push({S, f:r, sync:o.sync||(()=>{}), ...o});return r;}
+function syncFields(){for(const s of SECS)s.el.hidden=!s.when();for(const f of FIELDS){if(f.S.el.hidden)continue;const n=f.T&&f.T.first(), ok=(!f.T||n)&&(!f.can||!f.T||f.can(n));f.f.hidden=!ok;if(ok)f.sync();}}
+
+/* === tabs === */
+let tab=null;const TABS={};
+function openTab(t){tab=t;$$('#tabs button').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-expanded', on);$('t-'+b.dataset.tab).hidden=!on;});document.documentElement.dataset.panel=t?'on':'off';if(t)TABS[t]();}
+$$('#tabs button').forEach(b=>{b.onclick=()=>openTab(tab===b.dataset.tab&&innerWidth<900?null:b.dataset.tab);});
+function nameInput(v, label, set, key){const e=named(el('input', {className:'in', value:v, maxLength:60, autocomplete:'off'}), label);if(key)e.dataset.f=key;e.onchange=()=>{set(e.value.trim()||v);commit();};return e;}
+const typingIn=e=>e.tagName==='TEXTAREA'||e.tagName==='SELECT'||(e.tagName==='INPUT'&&!['range', 'color', 'checkbox', 'file'].includes(e.type));
+
+/* === saving. The page defines LAB, project, core(p), applyCore(c), render(), normProject(raw), useProject(p) === */
+const KEY='hatoomi.designlab.'+LAB, WHERE=KEY+'.where', THEME='hatoomi.designlab.theme', PING='hatoomi.designlab.ping', MAX_UNDO=50, MAX_SNAPS=5;
+let saveT=0, dirty=false, saveChain=Promise.resolve();
+const serialize=()=>JSON.stringify({...project, fonts:usedFonts()});
+function idb(mode, fn){
+ return new Promise((res, rej)=>{
+  const q=indexedDB.open('hatoomi-designlab', 1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onerror=()=>rej(q.error);
+  q.onsuccess=()=>{const db=q.result, tx=db.transaction('kv', mode), rq=fn(tx.objectStore('kv'));tx.oncomplete=()=>{db.close();res(rq.result);};tx.onerror=tx.onabort=()=>{db.close();rej(tx.error);};};
+ });
+}
+function status(t, err){const e=$('save');e.textContent=t;e.classList.toggle('err', !!err);}
+function queueSave(){dirty=true;status('يحفظ…');clearTimeout(saveT);saveT=setTimeout(saveNow, 400);}
+function saveNow(){
+ clearTimeout(saveT);if(!dirty)return saveChain;dirty=false;project.updatedAt=new Date().toISOString();const s=serialize();
+ try{localStorage.setItem(KEY, s);localStorage.removeItem(WHERE);status('محفوظ');}
+ catch(e){saveChain=saveChain.catch(()=>{}).then(()=>idb('readwrite', st=>st.put(s, LAB))).then(()=>{try{localStorage.removeItem(KEY);localStorage.setItem(WHERE, 'idb');}catch(x){ /* storage blocked */ }status('محفوظ');}).catch(()=>{status('لم يُحفظ', true);toast('تعذر الحفظ التلقائي. احفظ ملف المشروع من القائمة.');});}
+ return saveChain;
+}
+async function loadSaved(){
+ let s=null;try{s=localStorage.getItem(WHERE)==='idb'?await idb('readonly', st=>st.get(LAB)):localStorage.getItem(KEY);}catch(e){status('الحفظ غير متاح', true);return;}if(!s)return;
+ try{await useProject(normProject(JSON.parse(s)));status('محفوظ');}catch(e){try{localStorage.setItem(KEY+'.broken', s);}catch(x){ /* no space */ }toast('تعذرت قراءة المشروع المحفوظ، فبدأنا مشروعاً جديداً.');}
+}
+
+/* === undo: 50 steps, unchanged states are not stored === */
+let last='', undoS=[], redoS=[];
+const snap=()=>JSON.stringify(core(project));
+function commit(){const s=snap();if(s!==last){undoS.push(last);if(undoS.length>MAX_UNDO)undoS.shift();redoS=[];last=s;queueSave();}render();}
+function flush(){if(snap()!==last)commit();}
+function go(from, to){flush();if(!from.length)return;to.push(last);last=from.pop();applyCore(JSON.parse(last));render();queueSave();}
+const undo=()=>go(undoS, redoS), redo=()=>go(redoS, undoS);
+function resetHistory(){undoS=[];redoS=[];last=snap();}
+/* snapshots of the whole project, kept inside its file */
+function renderSnaps(){
+ const H=project.history, full=H.length>=MAX_SNAPS;$('snapNote').textContent=full?'وصلت إلى 5 لقطات. احذف واحدة لتحفظ غيرها.':H.length+' من 5 لقطات. اللقطة تحفظ المشروع كما هو الآن.';$('snapForm').lastElementChild.disabled=full;
+ fill($('snapList'), H.map(h=>h.id), ul=>{for(const h of H)ul.append(el('li', {className:'snap'}, el('div', {}, h.name, el('small', {textContent:new Date(h.at).toLocaleString('ar-EG-u-nu-latn', {dateStyle:'medium', timeStyle:'short'})})), named(btn('استرجع', ()=>{flush();applyCore(clone(h.data));commit();toast('رجعت اللقطة «'+h.name+'». يمكنك التراجع.');}), 'استرجاع '+h.name), button('ib', 'حذف لقطة '+h.name, 'trash', ()=>{project.history=H.filter(x=>x!==h);queueSave();renderSnaps();}, h.id)));});
+}
+function wireSnaps(){$('snapForm').onsubmit=e=>{e.preventDefault();if(project.history.length>=MAX_SNAPS)return;flush();project.history.push({id:uid('s'), name:$('snapName').value.trim()||'لقطة '+(project.history.length+1), at:new Date().toISOString(), data:clone(core(project))});$('snapName').value='';queueSave();renderSnaps();};}
+
+/* === fonts: built in + files the user adds, shared by all labs === */
+const FONTS={ui:"'IBM Plex Sans Arabic','Segoe UI',system-ui,Tahoma,sans-serif", sans:'Tahoma,Arial,sans-serif', arial:'Arial,Helvetica,sans-serif', serif:"Amiri,'Traditional Arabic','Times New Roman',serif", mono:"Consolas,'Courier New',monospace"};
+const FONT_AR={ui:'واجهة', sans:'تاهوما', arial:'أريال', serif:'نسخ', mono:'ثابت العرض'}, faces=new Map(), FONT_FILE=/\.(ttf|otf|woff2?)$/i, lost=new Set();
+const crc=d=>{let c=-1;for(const b of d)c=CRC[(c^b)&255]^(c>>>8);return~c>>>0;};
+const toUrl=(b, type)=>new Promise((res, rej)=>{const r=new FileReader();r.onload=()=>res(r.result.replace(/^data:[^;,]*/, 'data:'+type));r.onerror=()=>rej(r.error);r.readAsDataURL(new Blob([b]));});
+async function useFont(f){const face=new FontFace('hat-'+f.key, `url(${f.url})`, f.vary?{weight:'100 900'}:{});await face.load();document.fonts.add(face);faces.set(f.key, f);FONTS[f.key]=`'hat-${f.key}',${FONTS.ui}`;FONT_AR[f.key]=f.name;}
+async function loadFonts(){try{for(const f of await idb('readonly', s=>s.get('fonts'))||[])if(!faces.has(f.key))await useFont(f).catch(()=>{});}catch(e){ /* storage blocked */ }}
+/* the key comes from the file itself, so the same font matches on another device */
+async function addFont(file){
+ if(!FONT_FILE.test(file.name))throw new Error('اختر ملف خط: TTF أو OTF أو WOFF.');if(file.size>12e6)throw new Error('ملف الخط أكبر من 12 ميجابايت.');
+ const b=new Uint8Array(await file.arrayBuffer()), ext=file.name.match(FONT_FILE)[1].toLowerCase(), head=new TextDecoder('latin1').decode(b.subarray(0, 800)), f={key:'u-'+crc(b).toString(16).padStart(8, '0'), name:file.name.replace(FONT_FILE, '').slice(0, 60), vary:head.includes('fvar')||/variable|\bvf\b|wght/i.test(file.name), url:await toUrl(b, 'font/'+ext)};
+ try{await useFont(f);}catch(e){throw new Error('ملف الخط تالف أو غير مدعوم.');}
+ try{const L=(await idb('readonly', s=>s.get('fonts'))||[]).filter(x=>x.key!==f.key);L.push(f);await idb('readwrite', s=>s.put(L, 'fonts'));}catch(e){toast('الخط يعمل الآن، لكن تعذر حفظه للمرة القادمة.');}
+ return f.key;
+}
+function fontKey(key, L){if(Object.hasOwn(FONTS, key))return key;const f=(Array.isArray(L)?L:[]).find(x=>x&&x.key===key&&/^u-[0-9a-f]{8}$/.test(key));if(!f)return'ui';FONTS[key]=FONTS.ui;FONT_AR[key]=String(f.name).slice(0, 60)+' (غير مضاف)';lost.add(String(f.name).slice(0, 60));return key;}
+const fontList=()=>[...Object.entries(FONT_AR), ['+', 'أضف خطاً من جهازك…']];
+/* every font key inside the project; the page's texts keep it in "font" */
+function usedFonts(){const s=new Set();JSON.stringify(project, (k, v)=>{if(k==='font'&&typeof v==='string'&&v.startsWith('u-'))s.add(v);return v;});return[...s].map(key=>({key, name:(FONT_AR[key]||key).replace(' (غير مضاف)', '')}));}
+let fontInto=null;const askFont=fn=>{fontInto=fn;$('fileFont').click();};
+$('fileFont').onchange=async e=>{const L=[...e.target.files];e.target.value='';for(const f of L){try{const k=await addFont(f);if(fontInto){fontInto(k);fontInto=null;}commit();toast('أُضيف خط «'+FONT_AR[k]+'». تجده في كل معامل التصميم.');}catch(x){toast(x.message);}}};
+/* font field for a set of texts */
+const fontField=(S, T, o)=>pickOf(S, T, 'الخط', fontList, n=>n.font, (n, v)=>{if(v==='+'){if(n===T.first())askFont(k=>{for(const q of T.list())if(!o.can||o.can(q))q.font=k;});}else n.font=v;}, o);
+
+/* === things sent from the library page: receive(item) is defined by the page === */
+async function takeInbox(){let L;const k='inbox:'+LAB;try{L=await idb('readonly', s=>s.get(k));if(!L||!L.length)return;await idb('readwrite', s=>s.delete(k));}catch(e){return;}await loadFonts();for(const x of L){try{await receive(x);}catch(e){toast('تعذرت إضافة «'+x.name+'».');}}}
+
+/* a palette from the library becomes the ready colours of every colour field */
+const SWATCH='hatoomi.designlab.swatches', swatches=el('datalist', {id:'swatches'});document.body.append(swatches);
+function setSwatches(L){L=L.filter(c=>c&&HEX.test(c.value)).slice(0, 40);swatches.replaceChildren(...L.map(c=>el('option', {value:c.value, label:String(c.name||c.value).slice(0, 40)})));try{localStorage.setItem(SWATCH, JSON.stringify(L));}catch(e){ /* storage blocked */ }}
+try{setSwatches(JSON.parse(localStorage.getItem(SWATCH))||[]);}catch(e){ /* none saved */ }
+const itemFile=async x=>x.kind==='svg'?new File([x.text], safe(x.name)+'.svg', {type:'image/svg+xml'}):(b=>new File([b], safe(x.name)+'.'+(b.type.split('/')[1]||'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg'), {type:b.type}))(await(await fetch(x.dataUrl)).blob());
+
+/* === theme and page events === */
+function startPage(){
+ const dark=matchMedia('(prefers-color-scheme: dark)'), d=document.documentElement;try{const t=localStorage.getItem(THEME);if(t==='dark'||t==='light')d.dataset.theme=t;}catch(e){ /* storage blocked */ }
+ $('bTheme').onclick=()=>{const cur=d.dataset.theme||(dark.matches?'dark':'light');d.dataset.theme=cur==='dark'?'light':'dark';try{localStorage.setItem(THEME, d.dataset.theme);}catch(e){ /* storage blocked */ }seenCss.clear();render();};
+ const all=()=>{flush();saveNow();};addEventListener('pagehide', all);document.addEventListener('visibilitychange', ()=>{if(document.hidden)all();});
+ addEventListener('storage', e=>{if(e.key===KEY&&e.newValue)toast('المشروع مفتوح في نافذة أخرى. أغلق إحداهما حتى لا يضيع عملك.');if(e.key===PING)takeInbox();});addEventListener('focus', ()=>takeInbox());
+ $('bUndo').onclick=undo;$('bRedo').onclick=redo;$('pname').onchange=e=>{project.name=e.target.value.trim()||'مشروع بلا اسم';e.target.value=project.name;queueSave();};wireSnaps();
+}
+/* a design token as a canvas can use it: colours come out resolved for the theme of the moment */
+const probe0=el('i', {hidden:true}), seenCss=new Map();document.body.append(probe0);let cssAt=0;
+function css(v){const now=performance.now();if(now-cssAt>250){seenCss.clear();cssAt=now;}let r=seenCss.get(v);if(r===undefined){r=getComputedStyle(document.documentElement).getPropertyValue(v).trim();if(/^(light-dark|#|rgb)/.test(r)){probe0.style.color=`var(${v})`;r=getComputedStyle(probe0).color;}seenCss.set(v, r);}return r;}
+/* checks for a file of any lab */
+const V={arr:v=>Array.isArray(v)?v:[], obj:v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{}, num:(v, d, a=-1e6, b=1e6)=>typeof v==='number'&&isFinite(v)?clamp(v, a, b):d, str:(v, d, n=60)=>typeof v==='string'?v.replace(/[\x00-\x08\x0b-\x1f]/g, '').slice(0, n):d, col:(v, d)=>v==='none'||HEX.test(v)?v:d, one:(v, L, d)=>L.includes(v)?v:d, ids(){const used=new Set();return(v, p)=>{const k=typeof v==='string'&&ID.test(v)&&!used.has(v)?v:uid(p);used.add(k);return k;};}};
+
+/* ZIP without compression, UTF-8 names */
+const CRC=Uint32Array.from({length:256}, (_, n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n;});
+function zip(files){
+ const d=new Date(), time=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1, day=(d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate(), out=[], dir=[];let at=0;
+ /* each field [value, bytes] */
+ const pack=F=>{const b=new Uint8Array(F.reduce((n, f)=>n+f[1], 0));let i=0;for(const[v, n]of F)for(let k=0;k<n;k++)b[i++]=Math.floor(v/256**k)&255;return b;};
+ for(const{name, data}of files){
+  const n=new TextEncoder().encode(name);let c=-1;for(const b of data)c=CRC[(c^b)&255]^(c>>>8);c=~c>>>0;
+  const info=[[20, 2], [0x800, 2], [0, 2], [time, 2], [day, 2], [c, 4], [data.length, 4], [data.length, 4], [n.length, 2], [0, 2]], h=pack([[0x04034b50, 4], ...info]);
+  out.push(h, n, data);dir.push(pack([[0x02014b50, 4], [20, 2], ...info, [0, 2], [0, 2], [0, 2], [0, 4], [at, 4]]), n);at+=h.length+n.length+data.length;
+ }
+ const size=dir.reduce((n, b)=>n+b.length, 0);return new Blob([...out, ...dir, pack([[0x06054b50, 4], [0, 4], [files.length, 2], [files.length, 2], [size, 4], [at, 4], [0, 2]])], {type:'application/zip'});
+}
+const safe=s=>s.replace(/[\\/:*?"<>|\x00-\x1f]/g, '-').replace(/[. ]+$/, '').trim()||'design';
+function download(data, name, type){
+ const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data], {type})), a=el('a', {href:u, download:name});
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u), 10000);
+}
+
+/* === model. Lengths are picture dots. A layer is a box w × h around its middle x, y, then size sx, sy and a turn === */
+const RAD=Math.PI/180, PRESETS={photo:['صورة 1920 × 1280', 1920, 1280], square:['مربع 1080 × 1080', 1080, 1080], post:['رأسي 1080 × 1350', 1080, 1350], story:['قصة 1080 × 1920', 1080, 1920], a4:['A4 للطباعة 2480 × 3508', 2480, 3508], cover:['غلاف 2560 × 1440', 2560, 1440]};
+const KIND_AR={image:'صورة', paint:'رسم', fill:'لون', adjust:'تعديل'}, KIND_IC={image:'image', paint:'brush', fill:'rect', adjust:'col'};
+const BLENDS=[['normal', 'عادي'], ['multiply', 'ضرب (يغمّق)'], ['screen', 'شاشة (يفتّح)'], ['overlay', 'تراكب'], ['soft', 'ضوء ناعم'], ['hard', 'ضوء قوي'], ['darken', 'الأغمق'], ['lighten', 'الأفتح'], ['dodge', 'تفتيح اللون'], ['burn', 'حرق اللون'], ['add', 'جمع'], ['sub', 'طرح'], ['diff', 'فرق'], ['excl', 'استبعاد'], ['hue', 'الصبغة'], ['satur', 'التشبع'], ['color', 'اللون'], ['lumi', 'الإضاءة']];
+/* every change of colour or shape: [least, most, start] */
+const FX={exp:[-5, 5, 0], br:[-1, 1, 0], con:[-1, 1, 0], hi:[-1, 1, 0], shd:[-1, 1, 0], temp:[-1, 1, 0], tint:[-1, 1, 0], hue:[-180, 180, 0], sat:[-1, 1, 0], vib:[-1, 1, 0], sh:[0, 4, 0], shr:[.3, 50, 1.2], blur:[0, 300, 0], grain:[0, 1, 0], gsz:[.5, 20, 1.5], vig:[-1, 1, 0], vigs:[0, 1, .5], vigf:[.05, 1, .6], post:[0, 32, 0], thr:[0, 1, 0], pix:[0, 400, 0], ktol:[0, 1, .18], ksoft:[.005, 1, .12], kspill:[0, 1, .7], ef:[0, 60, 0], ee:[0, 30, 0]};
+const FXB=['bw', 'inv', 'duo', 'key'], FXC={d1:'#102a43', d2:'#ffe9b8', kcol:'#00b140'}, CH={m:'الكل', r:'أحمر', g:'أخضر', b:'أزرق'}, LEV=[0, 1, 1, 0, 1], LINE=[[0, 0], [1, 1]];
+const mkFx=o=>({...Object.fromEntries(Object.entries(FX).map(([k, d])=>[k, d[2]])), ...Object.fromEntries(FXB.map(k=>[k, false])), ...FXC, lev:Object.fromEntries(Object.keys(CH).map(c=>[c, [...LEV]])), cur:Object.fromEntries(Object.keys(CH).map(c=>[c, clone(LINE)])), ...o});
+const FX0=mkFx(), DS={ds:false, dsx:12, dsy:18, dsb:20, dsc:'#000000', dso:.45};
+const mkLayer=(kind, name, o={})=>({id:uid('l'), kind, name, hidden:false, locked:false, op:1, blend:'normal', clip:false, x:project.w/2, y:project.h/2, sx:1, sy:1, rot:0, w:project.w, h:project.h, mask:null, moff:false, mf:0, fx:mkFx(), ...(kind==='adjust'?{}:DS), ...(kind==='image'||kind==='paint'?{asset:null}:{}), ...(kind==='fill'?{c1:'#0f6b53', c2:'#d9b665', grad:'none', ga:90}:{}), ...o});
+/* the project's pictures live in A. "assets" is read only when the project is written out */
+function holdAssets(p){Object.defineProperty(p, 'assets', {enumerable:true, configurable:true, get:()=>{const S=idsIn(core(p), p.history);return[...A.values()].filter(a=>S.has(a.id)).map(a=>({id:a.id, name:a.name, dataUrl:urlOf(a)}));}});return p;}
+function newProject(key='photo'){const n=new Date().toISOString(), [, w, h]=PRESETS[key];return holdAssets({format:'hatimage', version:1, id:uid('d'), name:'صورة بلا اسم', createdAt:n, updatedAt:n, w, h, bg:'#ffffff', items:[], history:[]});}
+const CORE=['w', 'h', 'bg', 'items'], core=p=>Object.fromEntries(CORE.map(k=>[k, p[k]])), BIG=8192;
+function idsIn(...L){const S=new Set();JSON.stringify(L, (k, v)=>{if((k==='asset'||k==='mask')&&v)S.add(v);return v;});return S;}
+
+/* === pictures: {id, name, w, h, src: something drawable or null, url, blob}. Never changed after they are made, so undo only keeps ids === */
+const A=new Map();let made=0;
+function urlOf(a){if(!a.url){let c=a.src;if(!c.toDataURL){c=el('canvas', {width:a.w, height:a.h});c.getContext('2d').drawImage(a.src, 0, 0);}a.url=c.toDataURL('image/png');}return a.url;}
+/* a drawn picture is packed in the background, so old steps do not fill the memory */
+function pack(a){a.src.toBlob(b=>{if(!b)return;const r=new FileReader();r.onload=()=>{a.url=r.result;tidy();};r.readAsDataURL(b);});}
+function holdCanvas(c, name){const a={id:uid('a'), name, w:c.width, h:c.height, src:c, url:null, blob:null, made:++made};A.set(a.id, a);pack(a);return a;}
+async function openAsset(a){if(a.src||a.opening)return a.opening;a.opening=(async()=>{try{a.src=await createImageBitmap(await(await fetch(a.url)).blob());a.w=a.src.width;a.h=a.src.height;}catch(e){a.bad=true;}a.opening=null;touch();})();return a.opening;}
+/* lets go of what no step needs, and of open copies the picture does not show now */
+function tidy(){const now=idsIn(project.items), all=idsIn(project.history);for(const a of[...undoS, ...redoS, last])for(const m of a.matchAll(/"(?:asset|mask)":"([\w-]+)"/g))all.add(m[1]);for(const a of[...A.values()]){if(now.has(a.id)||a.keep)continue;dropTex(a.id);if(!all.has(a.id)){if(made-(a.made||0)>3)A.delete(a.id);}else if(a.src&&a.url){if(a.src.close)a.src.close();a.src=null;}}}
+const useAll=()=>Promise.all([...idsIn(project.items)].map(id=>A.get(id)).filter(a=>a&&!a.src&&!a.bad).map(openAsset));
+async function addPicture(file){
+ const type=file.type||'image/svg+xml', svg1=type==='image/svg+xml';let url, src;if(svg1){const i=new Image();i.src=await toUrl(await file.arrayBuffer(), type);await i.decode();const w=i.naturalWidth||1000, h=i.naturalHeight||1000, k=Math.min(4, 2000/Math.max(w, h)), c=el('canvas', {width:Math.round(w*Math.max(1, k)), height:Math.round(h*Math.max(1, k))});c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);src=c;}
+ else{src=await createImageBitmap(file);const k=Math.min(1, BIG/Math.max(src.width, src.height));if(k<1||!/^image\/(png|jpeg|webp)$/.test(type)){const c=el('canvas', {width:Math.round(src.width*k), height:Math.round(src.height*k)}), x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src, 0, 0, c.width, c.height);url=type==='image/jpeg'?c.toDataURL('image/jpeg', .95):null;src=c;if(k<1)toast('الصورة أكبر من 8192 نقطة، فصغّرناها إليه.');}else url=await toUrl(await file.arrayBuffer(), type);}
+ const a={id:uid('a'), name:file.name.slice(0, 120), w:src.width, h:src.height, src, url, blob:null, made:++made};A.set(a.id, a);return a;
+}
+
+function okFx(r){
+ const{num:n, obj}=V, f=mkFx();r=obj(r);for(const k in FX)f[k]=n(r[k], f[k], FX[k][0], FX[k][1]);f.post=Math.round(f.post);for(const k of FXB)f[k]=!!r[k];for(const k in FXC)if(HEX.test(r[k]))f[k]=r[k];
+ for(const c in CH){const l=V.arr(obj(r.lev)[c]), q=V.arr(obj(r.cur)[c]).filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)).slice(0, 16).map(p=>p.map(v=>clamp(v, 0, 1))).sort((a, b)=>a[0]-b[0]).filter((p, i, L)=>!i||p[0]-L[i-1][0]>.003);if(l.length===5)f.lev[c]=l.map((v, i)=>n(v, LEV[i], i===1?.1:0, i===1?10:1));if(q.length>1)f.cur[c]=q;}return f;
+}
+function normProject(raw){
+ if(!raw||raw.format!=='hatimage'||!Array.isArray(raw.items))throw new Error('ليس ملف مشروع صورة صالحاً');if(raw.version>1)throw new Error('الملف من إصدار أحدث من هذه الصفحة');const{arr, num:n, str, col, one, ids}=V;lost.clear();
+ const assets=arr(raw.assets).filter(a=>a&&ID.test(a.id)&&/^data:image\/(png|jpeg|webp)[;,]/.test(a.dataUrl)).map(a=>({id:a.id, name:str(a.name, 'صورة', 120), dataUrl:a.dataUrl})), S=new Set(assets.map(a=>a.id));
+ const core1=r=>{const id=ids(), w=Math.round(n(r.w, 1920, 1, BIG)), h=Math.round(n(r.h, 1280, 1, BIG));return{w, h, bg:col(r.bg, '#ffffff'), items:arr(r.items).slice(0, 300).filter(q=>q&&Object.hasOwn(KIND_AR, q.kind)&&(!['image', 'paint'].includes(q.kind)||S.has(q.asset))).map(q=>{
+  const l={id:id(q.id, 'l'), kind:q.kind, name:str(q.name, KIND_AR[q.kind]), hidden:!!q.hidden, locked:!!q.locked, op:n(q.op, 1, 0, 1), blend:one(q.blend, BLENDS.map(b=>b[0]), 'normal'), clip:!!q.clip, x:n(q.x, w/2), y:n(q.y, h/2), sx:n(q.sx, 1, -1e3, 1e3)||1, sy:n(q.sy, 1, -1e3, 1e3)||1, rot:n(q.rot, 0, -36e3, 36e3), w:n(q.w, w, 1, 1e5), h:n(q.h, h, 1, 1e5), mask:S.has(q.mask)?q.mask:null, moff:!!q.moff, mf:n(q.mf, 0, 0, 300), fx:okFx(q.fx)};
+  if(q.asset)l.asset=q.asset;if(q.kind!=='adjust')Object.assign(l, {ds:!!q.ds, dsx:n(q.dsx, 12, -2e3, 2e3), dsy:n(q.dsy, 18, -2e3, 2e3), dsb:n(q.dsb, 20, 0, 300), dsc:HEX.test(q.dsc)?q.dsc:'#000000', dso:n(q.dso, .45, 0, 1)});if(q.kind==='fill')Object.assign(l, {c1:HEX.test(q.c1)?q.c1:'#0f6b53', c2:HEX.test(q.c2)?q.c2:'#d9b665', grad:one(q.grad, ['none', 'line', 'round'], 'none'), ga:n(q.ga, 90, -360, 360)});return l;
+ })};};
+ const now=new Date().toISOString();return{format:'hatimage', version:1, id:str(raw.id, uid('d'), 40), name:str(raw.name, 'صورة بلا اسم', 80), createdAt:str(raw.createdAt, now, 40), updatedAt:str(raw.updatedAt, now, 40), ...core1(raw), assets, history:arr(raw.history).slice(0, MAX_SNAPS).filter(h=>h&&h.data&&Array.isArray(h.data.items)).map(h=>({id:uid('s'), name:str(h.name, 'لقطة', 40), at:str(h.at, now, 40), data:core1(h.data)}))};
+}
+
+/* === state === */
+let project=newProject(), sel=[], onMask=false;
+const itemOf=id=>project.items.find(q=>q.id===id), picked=()=>sel.length?itemOf(sel[sel.length-1]):null, pickedAll=()=>sel.map(itemOf).filter(Boolean), freeAll=()=>pickedAll().filter(q=>!q.locked);
+function fixSel(){sel=sel.filter(itemOf);const q=picked();if(!q||!q.mask)onMask=false;}
+function applyCore(c){Object.assign(project, c);fixSel();crop=null;useAll();}
+async function useProject(p){for(const id of A.keys())dropTex(id);A.clear();for(const a of p.assets)A.set(a.id, {id:a.id, name:a.name, w:1, h:1, src:null, url:a.dataUrl, blob:null, made:0});project=holdAssets(p);sel=[];onMask=false;crop=null;clearSel();resetHistory();$('pname').value=p.name;await useAll();render();fit();}
+
+/* === places: 3 × 2 numbers like a canvas has === */
+const mulA=(m, n)=>[m[0]*n[0]+m[2]*n[1], m[1]*n[0]+m[3]*n[1], m[0]*n[2]+m[2]*n[3], m[1]*n[2]+m[3]*n[3], m[0]*n[4]+m[2]*n[5]+m[4], m[1]*n[4]+m[3]*n[5]+m[5]], invA=m=>{const d=m[0]*m[3]-m[1]*m[2]||1e-9;return[m[3]/d, -m[1]/d, -m[2]/d, m[0]/d, (m[2]*m[5]-m[3]*m[4])/d, (m[1]*m[4]-m[0]*m[5])/d];}, ptA=(m, x, y)=>[m[0]*x+m[2]*y+m[4], m[1]*x+m[3]*y+m[5]];
+/* from the layer's own box (0 to 1) to the picture */
+function boxM(q){const c=Math.cos(q.rot*RAD), s=Math.sin(q.rot*RAD), a=q.w*q.sx, b=q.h*q.sy;return[c*a, s*a, -s*b, c*b, q.x-(c*a-s*b)/2, q.y-(s*a+c*b)/2];}
+const cornersOf=q=>{const m=boxM(q);return[[0, 0], [1, 0], [1, 1], [0, 1]].map(p=>ptA(m, ...p));};
+const everywhere=q=>q.kind==='adjust'||q.kind==='fill';
+
+/* === commands === */
+const locked=()=>toast('الطبقة مقفلة. افتح القفل من لوح الطبقات.'), none=()=>toast('حدّد طبقة أولاً.');
+function uniq(name){const S=new Set(project.items.map(q=>q.name));if(!S.has(name))return name;let i=2;while(S.has(name+' '+i))i++;return name+' '+i;}
+/* new layers go right above the chosen one */
+function insert(q, clipOk){q.name=uniq(q.name);const p=picked(), i=p?project.items.indexOf(p)+1:project.items.length;if(!clipOk){let j=i;while(project.items[j]&&project.items[j].clip)j++;project.items.splice(j, 0, q);}else project.items.splice(i, 0, q);sel=[q.id];onMask=false;return q;}
+function addAdjust(fx={}, name='تعديل'){flush();const q=mkLayer('adjust', name);Object.assign(q.fx, clone(fx));if(hasSel())q.mask=maskFromSel(q).id;insert(q);commit();return q;}
+function addFill(o={}){flush();const q=mkLayer('fill', o.grad?'تدرّج':'لون', o);if(hasSel())q.mask=maskFromSel(q).id;insert(q);commit();return q;}
+function addPaint(){const k=Math.min(1, 4096/Math.max(project.w, project.h), Math.sqrt(12e6/(project.w*project.h))), c=el('canvas', {width:Math.max(1, Math.round(project.w*k)), height:Math.max(1, Math.round(project.h*k))}), q=mkLayer('paint', 'رسم');q.asset=holdCanvas(c, 'رسم').id;return insert(q);}
+function remove(){const L=freeAll();if(!L.length)return sel.length?locked():none();const i=project.items.indexOf(L[0]);project.items=project.items.filter(q=>!L.includes(q));sel=project.items.length?[project.items[clamp(i-1, 0, project.items.length-1)].id]:[];fixSel();commit();}
+function duplicate(){const L=project.items.filter(q=>sel.includes(q.id));if(!L.length)return none();flush();const out=[];for(const q of L){const n=clone(q);n.id=uid('l');n.name=uniq(q.name);project.items.splice(project.items.indexOf(q)+1, 0, n);out.push(n.id);}sel=out;commit();}
+function raise(d){const q=picked();if(!q)return none();const L=project.items, i=L.indexOf(q), j=i+d;if(j<0||j>=L.length)return;L.splice(i, 1);L.splice(j, 0, q);commit();}
+function flipLayer(axis){const L=freeAll().filter(q=>!everywhere(q));if(!L.length)return none();for(const q of L){if(axis==='x'){q.sx=-q.sx;q.rot=-q.rot;}else{q.sy=-q.sy;q.rot=-q.rot;}}commit();}
+function fitLayer(cover){const L=freeAll().filter(q=>!everywhere(q));if(!L.length)return none();for(const q of L){const r=Math.abs(Math.round(q.rot/90))%2, w=r?q.h:q.w, h=r?q.w:q.h, k=Math[cover?'max':'min'](project.w/w, project.h/h);q.rot=Math.round(q.rot/90)*90;q.sx=Math.sign(q.sx)*r5(k);q.sy=Math.sign(q.sy)*r5(k);q.x=project.w/2;q.y=project.h/2;}commit();}
+const r5=v=>Math.round(v*1e5)/1e5;
+/* the whole picture through a move: n = new size, fn gives a new middle, turn = degrees added, mir = mirrored */
+function reshape(w, h, fn, turn=0, k=1, mir=''){for(const q of project.items){[q.x, q.y]=fn(q.x, q.y).map(r3);if(mir){q.rot=-q.rot;if(mir==='x')q.sx=-q.sx;else q.sy=-q.sy;}q.rot=r3(q.rot+turn);if(k!==1){q.sx=r5(q.sx*k);q.sy=r5(q.sy*k);q.mf=r3(q.mf*k);for(const p of['dsx', 'dsy', 'dsb'])if(p in q)q[p]=r3(q[p]*k);for(const p of['blur', 'shr', 'gsz', 'pix', 'ef', 'ee'])if(q.fx[p]!==FX0[p]||p==='shr'||p==='gsz')q.fx[p]=r3(clamp(q.fx[p]*k, FX[p][0], FX[p][1]));}}project.w=Math.round(w);project.h=Math.round(h);clearSel();commit();fit();}
+const quarter=()=>{const h=project.h;reshape(project.h, project.w, (x, y)=>[h-y, x], 90);}, mirror=a=>{const{w, h}=project;reshape(w, h, (x, y)=>a==='x'?[w-x, y]:[x, h-y], 0, 1, a);};
+function resizeAll(w){const k=w/project.w, h=Math.max(1, Math.round(project.h*k));if(h>BIG)return toast('الارتفاع الناتج أكبر من '+BIG+' نقطة.');flush();reshape(w, h, (x, y)=>[x*k, y*k], 0, k);}
+function canvasSize(w, h){const a=(w-project.w)/2, b=(h-project.h)/2;reshape(w, h, (x, y)=>[x+a, y+b]);}
+/* the cut frame: middle, size and turn */
+function applyCrop(){if(!crop)return;const c=crop, w=Math.max(1, Math.round(c.w)), h=Math.max(1, Math.round(c.h));crop=null;reshape(w, h, (x, y)=>{const[a, b]=rotPt(x, y, c.x, c.y, -c.a);return[a-c.x+w/2, b-c.y+h/2];}, -c.a);setTool('move');toast('قُصت الصورة إلى '+w+' × '+h+'. ما خارج الإطار محفوظ، ويعود بالتراجع.');}
+/* joins everything seen into one picture layer */
+async function mergeAll(){if(!project.items.some(q=>!q.hidden))return none();flush();await useAll();const c=pictureOf(1, {bg:false}), a=holdCanvas(c, 'مدمج'), q=mkLayer('image', 'مدمج', {asset:a.id});project.items=[...project.items.filter(z=>z.hidden), q];sel=[q.id];fixSel();commit();}
+
+/* === drawing with WebGL 2. Only a window of the picture is worked out, as large as the screen shows it, so big photos stay quick.
+   The same steps, piece by piece, make the exported picture. Inside, colours are multiplied by their opacity === */
+const cv=$('screen'), gl=cv.getContext('webgl2', {alpha:true, antialias:false, premultipliedAlpha:true});let GPU=null;
+const VS=`#version 300 es
+void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0,1);}`, TOP=`#version 300 es
+precision highp float;precision highp int;uniform vec3 R;out vec4 o;
+vec4 un(vec4 c){return c.a>0.?vec4(c.rgb/c.a,c.a):vec4(0);}float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
+#define DOC (gl_FragCoord.xy/R.z+R.xy)
+`;
+const FS={
+ /* a picture through its place; hq = bicubic */
+ src:`uniform sampler2D t;uniform mat3 M;uniform float lod,pix;uniform int hq;
+vec4 W(float f){return vec4(((-.5*f+1.)*f-.5)*f,(1.5*f-2.5)*f*f+1.,((-1.5*f+2.)*f+.5)*f,(.5*f-.5)*f*f);}
+vec4 cub(vec2 u,int L){ivec2 z=textureSize(t,L);vec2 p=u*vec2(z)-.5,b=floor(p),f=p-b;vec4 x=W(f.x),y=W(f.y),s=vec4(0);for(int j=0;j<4;j++){vec4 r=vec4(0);for(int i=0;i<4;i++)r+=x[i]*texelFetch(t,clamp(ivec2(b)+ivec2(i-1,j-1),ivec2(0),z-1),L);s+=y[j]*r;}s.a=clamp(s.a,0.,1.);s.rgb=clamp(s.rgb,vec3(0),vec3(s.a));return s;}
+void main(){vec2 d=DOC;if(pix>0.)d=(floor(d/pix)+.5)*pix;vec2 u=(M*vec3(d,1)).xy;o=hq==1&&pix<=0.?cub(clamp(u,0.,1.),int(lod+.4)):textureLod(t,u,lod);}`,
+ fill:`uniform mat3 M;uniform vec3 a,b;uniform int g;uniform vec2 v;uniform float asp;void main(){vec2 u=(M*vec3(DOC,1)).xy-.5;float t=g==0?0.:g==1?clamp(dot(u*vec2(asp,1),v)/(abs(v.x)*asp+abs(v.y))+.5,0.,1.):clamp(length(u*vec2(asp,1))/length(vec2(asp,1))*2.,0.,1.);o=vec4(mix(a,b,t),1);}`,
+ copy:`uniform sampler2D t;uniform vec2 z;uniform float s,pix;void main(){vec2 p=gl_FragCoord.xy*s;if(pix>0.)p=((floor(DOC/pix)+.5)*pix-R.xy)*R.z;o=texture(t,p/z);}`,
+ /* the colour of the background becomes clear; what it threw on the edges is taken away */
+ key:`uniform sampler2D t;uniform vec3 kc,q;vec3 yc(vec3 c){float y=lum(c);return vec3(y,(c.b-y)*.565,(c.r-y)*.713);}void main(){vec4 c=un(texelFetch(t,ivec2(gl_FragCoord.xy),0));vec3 a=yc(c.rgb),b=yc(kc);float n=length(b.yz),w=n<.06?1.:.12,d=length((a-b)*vec3(w,1.6,1.6)),m=smoothstep(q.x,q.x+q.y,d);if(n>=.06){vec2 e=b.yz/n;float s=max(0.,dot(a.yz,e)-.35*abs(dot(a.yz,vec2(-e.y,e.x))));a.yz-=e*s*q.z;if(s*q.z>0.){float r=a.x+a.z/.713,u=a.x+a.y/.565;c.rgb=clamp(vec3(r,(a.x-.299*r-.114*u)/.587,u),0.,1.);}}o=vec4(c.rgb,1)*c.a*m;}`,
+ edge:`uniform sampler2D t,b;uniform vec2 z;uniform float s,c,w;void main(){vec4 q=texelFetch(t,ivec2(gl_FragCoord.xy),0);float a=texture(b,gl_FragCoord.xy*s/z).a;o=q*smoothstep(c-w,c+w,a);}`,
+ down:`uniform sampler2D t;uniform vec2 z;uniform vec4 bx;void main(){vec2 p=clamp(gl_FragCoord.xy*2.,bx.xy,bx.zw);o=texture(t,p/z);}`,
+ blur:`uniform sampler2D t;uniform vec2 z,dir;uniform vec4 bx;uniform float sg;vec4 T(vec2 p){return texture(t,clamp(p,bx.xy,bx.zw)/z);}void main(){vec2 p=gl_FragCoord.xy;vec4 s=T(p);float n=1.;for(int i=1;i<27;i+=2){float a=float(i),b=a+1.,x=exp(-a*a/(2.*sg*sg)),y=exp(-b*b/(2.*sg*sg)),w=x+y;if(w<1e-4)break;float f=(a*x+b*y)/w;s+=(T(p+dir*f)+T(p-dir*f))*w;n+=2.*w;}o=s/n;}`,
+ tone:`uniform sampler2D t,b,lut;uniform vec2 z,dz;uniform float s;uniform vec4 f1,f2,f3,f4,vg;uniform ivec4 on;uniform vec3 d1,d2;uniform float thr;
+float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
+void main(){vec4 q=un(texelFetch(t,ivec2(gl_FragCoord.xy),0));vec3 c=q.rgb;if(q.a<=0.){o=vec4(0);return;}
+if(f3.x>0.){vec4 k=un(texture(b,gl_FragCoord.xy*s/z));c+=f3.x*(c-k.rgb);c=clamp(c,0.,1.);}
+if(f1.x!=0.||f2.x!=0.||f2.y!=0.){vec3 l=pow(max(c,0.),vec3(2.2))*exp2(f1.x);vec3 g=vec3(1.+.45*f2.x+.2*f2.y,1.-.35*f2.y,1.-.45*f2.x+.2*f2.y);g/=lum(g);c=pow(l*g,vec3(1./2.2));}
+float L=lum(c);if(f1.w!=0.||f4.w!=0.){float x=clamp(L,0.,1.),y=x+f4.w*2.4*x*(1.-x)*(1.-x)*(1.-x)+f1.w*2.4*x*x*x*(1.-x);c*=y/max(x,1e-3);}
+if(f1.y!=0.)c=pow(max(c,0.),vec3(exp2(-f1.y*1.5)));if(f1.z!=0.)c=(c-.5)*(f1.z>0.?1./(1.-f1.z*.8):1.+f1.z)+.5;
+if(on.x==1){c=clamp(c,0.,1.)*(1023./1024.)+.5/1024.;c=vec3(texture(lut,vec2(c.r,.5)).r,texture(lut,vec2(c.g,.5)).g,texture(lut,vec2(c.b,.5)).b);}
+if(f4.z!=0.){float a=f4.z,k=cos(a),n=sin(a);vec3 e=vec3(.57735);c=c*k+cross(e,c)*n+e*dot(e,c)*(1.-k);}
+if(f2.z!=0.||f2.w!=0.){L=lum(c);float m=max(c.r,max(c.g,c.b)),n=min(c.r,min(c.g,c.b)),v=f2.w*(1.-clamp((m-n)/max(m,1e-3),0.,1.));c=mix(vec3(L),c,max(0.,1.+(f2.z>0.?f2.z*1.5:f2.z)+v));}
+c=clamp(c,0.,1.);if(on.y==1)c=vec3(lum(c));if(on.w==1)c=mix(d1,d2,lum(c));if(on.z==1)c=1.-c;if(f3.w>1.)c=floor(c*(f3.w-.001))/(f3.w-1.);if(thr>0.)c=vec3(step(thr,lum(c)));
+vec2 d=DOC;if(vg.x!=0.){float r=length((d/dz-.5)*2.)/1.4142,v=smoothstep(vg.y,vg.y+vg.z,r)*abs(vg.x);c=mix(c,vec3(vg.x>0.?1.:0.),v);}
+if(f3.y>0.){vec2 p=d/f3.z;float n=(ns(p)+ns(p*1.7+31.)+ns(p*2.3+77.))/3.-.5;L=lum(c);c+=n*f3.y*1.3*(1.-.6*abs(2.*L-1.));}
+o=vec4(clamp(c,0.,1.)*q.a,q.a);}`,
+ mask:`uniform sampler2D t;uniform mat3 M;uniform int live;void main(){vec2 u=(M*vec3(DOC,1)).xy;o=vec4(live==1?textureLod(t,u,0.).r:texture(t,u).r);}`,
+ drop:`uniform sampler2D t;uniform vec2 z,of;uniform float s;uniform vec4 c;void main(){float a=texture(t,(gl_FragCoord.xy-of)*s/z).a*c.a;o=vec4(c.rgb*a,a);}`,
+ comp:`uniform sampler2D b,t,m;uniform int mode,atop,adj,hasM,box;uniform float op,ms;uniform mat3 M;uniform vec2 bp,z;
+float sl(float b,float s){return s<=.5?b-(1.-2.*s)*b*(1.-b):b+(2.*s-1.)*((b<=.25?((16.*b-12.)*b+4.)*b:sqrt(b))-b);}
+vec3 cl(vec3 c){float l=lum(c),n=min(c.r,min(c.g,c.b)),x=max(c.r,max(c.g,c.b));if(n<0.)c=l+(c-l)*l/(l-n);if(x>1.)c=l+(c-l)*(1.-l)/(x-l);return c;}
+vec3 sL(vec3 c,float l){return cl(c+l-lum(c));}float sa(vec3 c){return max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));}vec3 sS(vec3 c,float s){float n=min(c.r,min(c.g,c.b)),x=max(c.r,max(c.g,c.b));return x>n?(c-n)*s/(x-n):vec3(0);}
+vec3 B(vec3 b,vec3 s){switch(mode){case 1:return b*s;case 2:return b+s-b*s;case 3:return mix(2.*b*s,1.-2.*(1.-b)*(1.-s),step(.5,b));case 4:return vec3(sl(b.r,s.r),sl(b.g,s.g),sl(b.b,s.b));case 5:return mix(2.*b*s,1.-2.*(1.-b)*(1.-s),step(.5,s));case 6:return min(b,s);case 7:return max(b,s);case 8:return mix(min(vec3(1),b/max(1.-s,1e-4)),vec3(0),step(b,vec3(0)));case 9:return mix(1.-min(vec3(1),(1.-b)/max(s,1e-4)),vec3(1),step(vec3(1),b));case 10:return min(b+s,1.);case 11:return max(b-s,0.);case 12:return abs(b-s);case 13:return b+s-2.*b*s;case 14:return sL(sS(s,sa(b)),lum(b));case 15:return sL(sS(b,sa(s)),lum(b));case 16:return sL(s,lum(b));case 17:return sL(b,lum(s));}return s;}
+void main(){ivec2 i=ivec2(gl_FragCoord.xy);vec4 q=texelFetch(b,i,0),s=un(texelFetch(t,i,0));vec3 cb=un(q).rgb;float a=(adj==1?1.:s.a)*op;if(hasM==1)a*=texture(m,gl_FragCoord.xy*ms/z).r;if(box==1){vec2 u=(M*vec3(DOC,1)).xy,e=(.5-abs(u-.5))*bp+.5;a*=clamp(min(e.x,e.y),0.,1.);}
+if(atop==1)o=vec4(q.rgb*(1.-a)+a*q.a*B(cb,s.rgb),q.a);else o=vec4(s.rgb*a*(1.-q.a)+q.rgb*(1.-a)+a*q.a*B(cb,s.rgb),a+q.a*(1.-a));}`,
+ /* plain colours for reading back */
+ out:`uniform sampler2D t;uniform vec2 of;void main(){vec4 c=un(texelFetch(t,ivec2(gl_FragCoord.xy+of),0));o=clamp(c,0.,1.);}`,
+ show:`uniform sampler2D t,sl,m;uniform vec2 dz,of,ss;uniform float H,dp;uniform int sn,red;uniform mat3 M;uniform vec4 bg;void main(){vec2 p=vec2(gl_FragCoord.x,H-gl_FragCoord.y),d=(p+of)/R.z+R.xy;vec2 e=min(d,dz-d)*R.z;if(min(e.x,e.y)<0.){o=vec4(0);return;}vec4 c=texelFetch(t,ivec2(p+of),0);vec2 k=floor(p/(8.*dp));c+=(1.-c.a)*vec4(vec3(mod(k.x+k.y,2.)<.5?.8:.95),1);
+if(red==1){float v=textureLod(m,(M*vec3(d,1)).xy,0.).r;c.rgb=mix(c.rgb,vec3(.9,.1,.15),(1.-v)*.55);}
+if(sn==1){vec2 x=vec2(dp/R.z,0);float a=texture(sl,d/dz).a,q=step(.5,a);if(q!=step(.5,texture(sl,(d+x)/dz).a)||q!=step(.5,texture(sl,(d-x)/dz).a)||q!=step(.5,texture(sl,(d+x.yx)/dz).a)||q!=step(.5,texture(sl,(d-x.yx)/dz).a))c.rgb=vec3(mod(p.x+p.y,10.*dp)<5.*dp?0.:1.);}
+o=vec4(clamp(c.rgb,0.,1.),1);}`
+};
+function startGPU(){
+ const f=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');gl.getExtension('OES_texture_float_linear');GPU={fmt:f?gl.RGBA16F:gl.RGBA8, P:{}, pool:[], tex:new Map(), W:0, H:0, vao:gl.createVertexArray(), most:gl.getParameter(gl.MAX_TEXTURE_SIZE)};
+ for(const n in FS){const p=gl.createProgram();for(const[t, s]of[[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, TOP+FS[n]]]){const h=gl.createShader(t);gl.shaderSource(h, s);gl.compileShader(h);if(!gl.getShaderParameter(h, gl.COMPILE_STATUS)&&!gl.isContextLost())throw new Error(n+': '+gl.getShaderInfoLog(h));gl.attachShader(p, h);}gl.linkProgram(p);const u={}, k=gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS)||0;for(let i=0;i<k;i++){const a=gl.getActiveUniform(p, i);u[a.name]=[gl.getUniformLocation(p, a.name), a.type];}GPU.P[n]={p, u};}
+ GPU.lut=newTex(1024, 1, gl.RGBA16F);GPU.sel=null;
+}
+function newTex(w, h, fmt, mips=1){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D, t);gl.texStorage2D(gl.TEXTURE_2D, mips, fmt, w, h);for(const[k, v]of[[gl.TEXTURE_MIN_FILTER, mips>1?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D, k, v);return t;}
+if(gl){startGPU();cv.addEventListener('webglcontextlost', e=>{e.preventDefault();GPU=null;toast('توقف كرت الشاشة لحظة. ستعود الصورة وحدها.');});cv.addEventListener('webglcontextrestored', ()=>{startGPU();touch();});}else $('noGL').hidden=false;
+/* sheets of the window's size, used again and again */
+function room(W, H){if(GPU.W===W&&GPU.H===H)return;for(const s of GPU.pool){gl.deleteTexture(s.t);gl.deleteFramebuffer(s.f);}GPU.pool=[];GPU.W=W;GPU.H=H;}
+function sheet(){let s=GPU.pool.find(q=>!q.busy);if(!s){const t=newTex(GPU.W, GPU.H, GPU.fmt), f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER, f);gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);s={t, f};GPU.pool.push(s);}s.busy=true;return s;}
+const free=(...L)=>{for(const s of L)if(s)s.busy=false;};
+let Rg=null;
+/* one step: fills a sheet (or the canvas when to is null) */
+function pass(name, U, to, w=GPU.W, h=GPU.H){
+ const{p, u}=GPU.P[name];gl.useProgram(p);gl.bindFramebuffer(gl.FRAMEBUFFER, to?to.f:null);gl.viewport(0, 0, w, h);let n=0;U={R:[Rg.x, Rg.y, Rg.k], ...U};for(const k in u){const[l, ty]=u[k];let v=U[k];if(ty===gl.SAMPLER_2D){gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D, v?v.t||v:null);gl.uniform1i(l, n++);continue;}if(v===undefined)v=0;switch(ty){case gl.FLOAT:gl.uniform1f(l, v);break;case gl.INT:gl.uniform1i(l, v);break;case gl.FLOAT_VEC2:gl.uniform2fv(l, v||[0, 0]);break;case gl.FLOAT_VEC3:gl.uniform3fv(l, v||[0, 0, 0]);break;case gl.FLOAT_VEC4:gl.uniform4fv(l, v||[0, 0, 0, 0]);break;case gl.INT_VEC4:gl.uniform4iv(l, v);break;case gl.FLOAT_MAT3:gl.uniformMatrix3fv(l, false, v||[1, 0, 0, 0, 1, 0, 0, 0, 1]);}}gl.bindVertexArray(GPU.vao);gl.disable(gl.BLEND);gl.drawArrays(gl.TRIANGLES, 0, 3);return to;
+}
+const m3=m=>[m[0], m[1], 0, m[2], m[3], 0, m[4], m[5], 1], rgb=h=>[1, 3, 5].map(i=>parseInt(h.slice(i, i+2), 16)/255);
+function dropTex(id){const t=GPU&&GPU.tex.get(id);if(t){gl.deleteTexture(t.t);GPU.tex.delete(id);}}
+/* a picture on the card. While a brush works on it the small copies wait */
+function texOf(id){if(!id)return null;let t=GPU.tex.get(id);if(t)return t;const a=A.get(id);if(!a||a.bad)return null;if(!a.src){openAsset(a);return null;}t={t:newTex(a.w, a.h, gl.RGBA8, 1+Math.floor(Math.log2(Math.max(a.w, a.h)))), w:a.w, h:a.h};gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, a.src);gl.generateMipmap(gl.TEXTURE_2D);GPU.tex.set(id, t);return t;}
+
+/* blurred copy: sigma in window dots. Wide ones are done on a smaller sheet. Gives {t, s}: read at place × s */
+function blurOf(src, sg, bounds, keep){
+ let f=1, a=src, own=false;const lim=()=>{const b=bounds||[0, 0, GPU.W, GPU.H];return[Math.max(0, b[0])/f+.5, Math.max(0, b[1])/f+.5, Math.max(1, Math.min(GPU.W, b[2])/f-.5), Math.max(1, Math.min(GPU.H, b[3])/f-.5)];}, z=[GPU.W, GPU.H];
+ while(sg/f>7&&f<64){const n=sheet(), bx=lim();f*=2;pass('down', {t:a, z, bx}, n, Math.ceil(GPU.W/f), Math.ceil(GPU.H/f));if(own)free(a);a=n;own=true;}
+ const w=Math.ceil(GPU.W/f), h=Math.ceil(GPU.H/f), bx=lim(), x=sheet(), y=sheet();pass('blur', {t:a, z, bx, sg:sg/f, dir:[1, 0]}, x, w, h);if(own)free(a);pass('blur', {t:x, z, bx, sg:sg/f, dir:[0, 1]}, y, w, h);free(x);if(!keep)free(src);return{t:y, s:1/f};
+}
+const wide=b=>{if(b.s===1)return b.t;const n=sheet();pass('copy', {t:b.t, z:[GPU.W, GPU.H], s:b.s}, n);free(b.t);return n;};
+
+/* === levels and curves become one table === */
+function curveAt(P){const n=P.length, d=[], m=[];for(let i=0;i<n-1;i++)d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));m.push(d[0]);for(let i=1;i<n-1;i++)m.push(d[i-1]*d[i]<=0?0:3*(P[i+1][0]-P[i-1][0])/((2*P[i+1][0]-P[i][0]-P[i-1][0])/d[i-1]+(P[i+1][0]+P[i][0]-2*P[i-1][0])/d[i]));m.push(d[n-2]);return x=>{if(x<=P[0][0])return P[0][1];if(x>=P[n-1][0])return P[n-1][1];let i=0;while(P[i+1][0]<x)i++;const h=P[i+1][0]-P[i][0], t=(x-P[i][0])/h, a=t*t, b=a*t;return clamp((2*b-3*a+1)*P[i][1]+(b-2*a+t)*h*m[i]+(3*a-2*b)*P[i+1][1]+(b-a)*h*m[i+1], 0, 1);};}
+const levAt=([lo, g, hi, a, b])=>x=>a+(b-a)*Math.pow(clamp((x-lo)/Math.max(.002, hi-lo), 0, 1), 1/g), same=(a, b)=>JSON.stringify(a)===JSON.stringify(b), luts=new Map(), hasLut=f=>!same(f.lev, FX0.lev)||!same(f.cur, FX0.cur);
+function lutOf(f){const k=JSON.stringify([f.lev, f.cur]);let d=luts.get(k);if(!d){d=new Float32Array(4096);const M=levAt(f.lev.m), N=curveAt(f.cur.m);['r', 'g', 'b'].forEach((c, j)=>{const L=levAt(f.lev[c]), Q=curveAt(f.cur[c]);for(let i=0;i<1024;i++)d[i*4+j]=Q(L(N(M(i/1023))));});if(luts.size>40)luts.clear();luts.set(k, d);}gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D, GPU.lut);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 1024, 1, gl.RGBA, gl.FLOAT, d);return GPU.lut;}
+const TONE=['exp', 'br', 'con', 'hi', 'shd', 'temp', 'tint', 'hue', 'sat', 'vib', 'sh', 'grain', 'vig', 'post', 'thr'], needTone=f=>TONE.some(k=>f[k]!==0)||f.bw||f.inv||f.duo||hasLut(f);
+
+/* === one layer, before its mask === */
+const docBox=()=>[-Rg.x*Rg.k, -Rg.y*Rg.k, (project.w-Rg.x)*Rg.k, (project.h-Rg.y)*Rg.k];
+function raw(q, base, o){
+ const s=sheet(), f=q.fx, pix=f.pix>=1&&!o.raw?f.pix:0;if(q.kind==='adjust')return pass('copy', {t:base, z:[GPU.W, GPU.H], s:1, pix}, s);const M=invA(boxM(q));if(q.kind==='fill'){const a=q.ga*RAD, asp=q.w/q.h;return pass('fill', {M:m3(M), a:rgb(q.c1), b:rgb(q.c2), g:{none:0, line:1, round:2}[q.grad], v:[Math.cos(a), Math.sin(a)], asp}, s);}
+ const t=texOf(q.asset);if(!t){free(s);return null;}const per=Math.sqrt(Math.abs((t.w/(q.w*q.sx))*(t.h/(q.h*q.sy)))), lod=Math.max(0, Math.log2(per*(pix||1/Rg.k)));return pass('src', {t, M:m3(M), lod:t.live?0:lod, pix, hq:o.hq&&!t.live?1:0}, s);
+}
+function dressed(q, base, o){
+ let s=raw(q, base, o);if(!s||o.raw)return s;const f=q.fx, k=Rg.k, z=[GPU.W, GPU.H], adj=q.kind==='adjust', bounds=adj?docBox():null;
+ if(!adj&&f.key){const n=sheet();pass('key', {t:s, kc:rgb(f.kcol), q:[f.ktol, f.ksoft, f.kspill]}, n);free(s);s=n;}if(!adj&&(f.ef>0||f.ee>0)){const sg=Math.max(.6, (f.ef*.5+f.ee*.6)*k), b=blurOf(s, sg, null, true), c=.5+.5*Math.tanh(1.2*f.ee*k/(sg*1.414))*.9, n=sheet();pass('edge', {t:s, b:b.t, z, s:b.s, c:f.ef>0?Math.max(c, .55):c, w:Math.max(.05, Math.min(f.ef>0?.45:.14, .995-(f.ef>0?Math.max(c, .55):c)))}, n);free(s, b.t);s=n;}
+ if(f.blur*k>.3)s=wide(blurOf(s, f.blur*k, bounds));
+ if(needTone(f)){const b=f.sh>0?blurOf(s, Math.max(.35, f.shr*k), bounds, true):null, n=sheet();pass('tone', {t:s, b:b&&b.t, lut:hasLut(f)?lutOf(f):GPU.lut, z, s:b?b.s:1, dz:[project.w, project.h], f1:[f.exp, f.br, f.con, f.hi], f2:[f.temp, f.tint, f.sat, f.vib], f3:[f.sh, f.grain, Math.max(f.gsz, .01), f.post], f4:[0, 0, f.hue*RAD, f.shd], vg:[f.vig, f.vigs, f.vigf, 0], on:[hasLut(f)?1:0, f.bw?1:0, f.inv?1:0, f.duo?1:0], d1:rgb(f.d1), d2:rgb(f.d2), thr:f.thr}, n);free(s);if(b)free(b.t);s=n;}return s;
+}
+/* puts s over base. o: op, mode, atop, adj, q = the layer whose mask and edges count */
+function lay(base, s, {op=1, mode='normal', atop, adj, q}){
+ const n=sheet(), U={b:base, t:s, op, mode:BLENDS.findIndex(b=>b[0]===mode), atop:atop?1:0, adj:adj?1:0, z:[GPU.W, GPU.H], ms:1};let m=null;if(q){const M=m3(invA(boxM(q))), t=q.moff?null:texOf(q.mask);if(t){m=pass('mask', {t, M, live:t.live?1:0}, sheet());if(q.mf*Rg.k>.3){const b=blurOf(m, q.mf*Rg.k);m=b.t;U.ms=b.s;}U.m=m;U.hasM=1;}if(!everywhere(q)){U.box=1;U.M=M;U.bp=[Math.abs(q.w*q.sx)*Rg.k, Math.abs(q.h*q.sy)*Rg.k];}}pass('comp', U, n);free(base, s, m);return n;
+}
+const clear=s=>{gl.bindFramebuffer(gl.FRAMEBUFFER, s.f);gl.clearColor(0, 0, 0, 0);gl.clear(gl.COLOR_BUFFER_BIT);return s;};
+/* everything in the window. o: hq, bg, upTo = id of a layer whose untouched input is wanted, under = only what is below and in it */
+function compose(rg, o={}){
+ Rg=rg;room(rg.W, rg.H);let base=clear(sheet());if(o.bg!==false&&project.bg!=='none'){gl.clearColor(...rgb(project.bg), 1);gl.clear(gl.COLOR_BUFFER_BIT);}const L=project.items;
+ for(let i=0;i<L.length;i++){
+  const q=L[i];if(o.upTo===q.id){const s=raw(q, base, {raw:true, hq:false});free(base);return s?(q.kind==='adjust'?s:lay(clear(sheet()), s, {q:{...q, mask:null}})):clear(sheet());}let j=i+1;const kids=[];if(q.kind!=='adjust')while(L[j]&&L[j].clip){if(!L[j].hidden)kids.push(L[j]);j++;}
+  if(!q.hidden&&q.op>0){let s=dressed(q, base, o);if(s){if(q.kind==='adjust')base=lay(base, s, {op:q.op, mode:q.blend, atop:true, adj:true, q});else if(kids.length||q.ds){let g=lay(clear(sheet()), s, {q});if(o.upTo&&kids.some(z=>z.id===o.upTo&&z.kind==='adjust')){free(base);return g;}for(const c of kids){s=dressed(c, g, o);if(s)g=lay(g, s, {op:c.op, mode:c.blend, atop:true, adj:c.kind==='adjust', q:c});}if(q.ds){const b=blurOf(g, Math.max(.4, q.dsb*rg.k), null, true), n=sheet();pass('drop', {t:b.t, z:[GPU.W, GPU.H], s:b.s, of:[q.dsx*rg.k, q.dsy*rg.k], c:[...rgb(q.dsc), q.dso*q.op]}, n);free(b.t);base=lay(base, n, {});}base=lay(base, g, {op:q.op, mode:q.blend});}else base=lay(base, s, {op:q.op, mode:q.blend, q});}}if(o.under===q.id)break;if(!(o.upTo&&L.slice(i+1, j).some(z=>z.id===o.upTo)))i=j-1;
+ }return base;
+}
+/* how far a blur reaches, so a window needs that much more around it */
+const reach=k=>{let m=0;for(const q of project.items)if(!q.hidden){const f=q.fx;m=Math.max(m, f.blur*3, f.sh>0?f.shr*3:0, f.pix, (f.ef+f.ee)*2, q.mask?q.mf*3:0, q.ds?q.dsb*3+Math.max(Math.abs(q.dsx), Math.abs(q.dsy)):0);}return Math.ceil(Math.min(m*k, 700))+2;};
+/* a piece as plain dots: RGBA, top row first */
+function dots(x, y, W, H, k, o={}){const m=o.m??reach(k), s=compose({x:x-m/k, y:y-m/k, k, W:W+2*m, H:H+2*m}, o), t=newTex(W, H, gl.RGBA8), f={f:gl.createFramebuffer()};gl.bindFramebuffer(gl.FRAMEBUFFER, f.f);gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);pass('out', {t:s, of:[m, m]}, f, W, H);free(s);const d=new Uint8ClampedArray(W*H*4);gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, d);gl.deleteTexture(t);gl.deleteFramebuffer(f.f);return d;}
+/* the whole picture on a plain canvas at size k, made of pieces */
+function pictureOf(k=1, o={}){if(!GPU)throw new Error('كرت الشاشة غير متاح الآن.');const W=Math.max(1, Math.round(project.w*k)), H=Math.max(1, Math.round(project.h*k)), c=el('canvas', {width:W, height:H}), x=c.getContext('2d', {willReadFrequently:true}), kk=W/project.w, P=1536;for(let b=0;b<H;b+=P)for(let a=0;a<W;a+=P){const w=Math.min(P, W-a), h=Math.min(P, H-b);x.putImageData(new ImageData(dots(a/kk, b/kk, w, h, kk, {hq:true, ...o}), w, h), a, b);if(o.tick)o.tick((b*W+a*h)/(W*H));}return c;}
+
+/* === the chosen area: a white sheet whose opacity says how much each dot is chosen. It is a tool, not part of the project === */
+let area1=null, areaTick=0, areaTex=null;const sheetK=()=>Math.min(1, 2048/Math.max(project.w, project.h)), hasSel=()=>!!area1, newCanvas=(w, h)=>el('canvas', {width:Math.max(1, Math.round(w)), height:Math.max(1, Math.round(h))}), ctxOf=c=>c.getContext('2d', {willReadFrequently:true});
+function clearSel(){area1=null;areaTick++;}
+/* mode: new, add, sub, both */
+function chooseArea(c, mode='new'){if(mode==='new'||!area1){if(mode==='sub'||mode==='both')return;area1=c;}else{const n=newCanvas(c.width, c.height), x=ctxOf(n);x.drawImage(area1, 0, 0);x.globalCompositeOperation={add:'source-over', sub:'destination-out', both:'destination-in'}[mode];x.drawImage(c, 0, 0);area1=n;}const d=ctxOf(area1).getImageData(0, 0, area1.width, area1.height).data;let any=false;for(let i=3;i<d.length;i+=4)if(d[i]>127){any=true;break;}if(!any){area1=null;toast('لم يُحدد شيء.');}areaTick++;render();}
+function shapeArea(fn){const k=sheetK(), c=newCanvas(project.w*k, project.h*k), x=ctxOf(c);x.setTransform(c.width/project.w, 0, 0, c.height/project.h, 0, 0);x.fillStyle='#fff';x.beginPath();fn(x);x.fill();return c;}
+const alphaOf=c=>{const d=ctxOf(c).getImageData(0, 0, c.width, c.height).data, a=new Float32Array(c.width*c.height);for(let i=0;i<a.length;i++)a[i]=d[i*4+3]/255;return a;}, fromAlpha=(a, w, h)=>{const c=newCanvas(w, h), m=new ImageData(w, h);for(let i=0;i<a.length;i++){m.data[i*4]=m.data[i*4+1]=m.data[i*4+2]=255;m.data[i*4+3]=Math.round(clamp(a[i], 0, 1)*255);}ctxOf(c).putImageData(m, 0, 0);return c;}, fromGray=(a, w, h)=>{const c=newCanvas(w, h), m=new ImageData(w, h);for(let i=0;i<a.length;i++){m.data[i*4]=m.data[i*4+1]=m.data[i*4+2]=Math.round(clamp(a[i], 0, 1)*255);m.data[i*4+3]=255;}ctxOf(c).putImageData(m, 0, 0);return c;};
+/* mean of a square around each dot */
+function boxA(a, w, h, r){r=Math.max(1, Math.round(r));const t=new Float32Array(a.length), o=new Float32Array(a.length);for(let y=0;y<h;y++){let s=0, n=0;const b=y*w;for(let x=0;x<Math.min(r, w);x++){s+=a[b+x];n++;}for(let x=0;x<w;x++){if(x+r<w){s+=a[b+x+r];n++;}if(x-r-1>=0){s-=a[b+x-r-1];n--;}t[b+x]=s/n;}}for(let x=0;x<w;x++){let s=0, n=0;for(let y=0;y<Math.min(r, h);y++){s+=t[y*w+x];n++;}for(let y=0;y<h;y++){if(y+r<h){s+=t[(y+r)*w+x];n++;}if(y-r-1>=0){s-=t[(y-r-1)*w+x];n--;}o[y*w+x]=s/n;}}return o;}
+const smoothA=(a, w, h, px)=>{const r=px/1.7;return r<.5?a:boxA(boxA(boxA(a, w, h, r), w, h, r), w, h, r);};
+function areaAll(){chooseArea(shapeArea(x=>x.rect(0, 0, project.w, project.h)));}
+function areaInvert(){if(!area1)return areaAll();const a=alphaOf(area1).map(v=>1-v);chooseArea(fromAlpha(a, area1.width, area1.height));}
+function areaSoft(px){if(!area1)return toast('حدّد منطقة أولاً.');chooseArea(fromAlpha(smoothA(alphaOf(area1), area1.width, area1.height, px*sheetK()), area1.width, area1.height));}
+/* px > 0 makes it wider */
+function areaGrow(px){if(!area1)return toast('حدّد منطقة أولاً.');const w=area1.width, h=area1.height, r=Math.max(1, Math.abs(px)*sheetK()), a=boxA(alphaOf(area1), w, h, r), t=px>0?.04:.96;chooseArea(fromAlpha(a.map(v=>clamp((v-t)*12+.5, 0, 1)), w, h));}
+/* dots like the one under the finger. d = RGBA; near = only those that touch it */
+function likeDots(d, w, h, seeds, tol, near, refs){
+ const T=tol*255, out=new Uint8Array(w*h), ok=i=>{i*=4;for(const r of refs)if(Math.max(Math.abs(d[i]-r[0]), Math.abs(d[i+1]-r[1]), Math.abs(d[i+2]-r[2]), Math.abs(d[i+3]-r[3]))<=T)return true;return false;};if(!near){for(let i=0;i<out.length;i++)out[i]=ok(i)?1:0;return out;}
+ const Q=new Int32Array(w*h+seeds.length);let a=0, b=0;for(const i of seeds)if(!out[i]&&ok(i)){out[i]=1;Q[b++]=i;}while(a<b){const i=Q[a++], x=i%w;if(x>0&&!out[i-1]&&ok(i-1)){out[i-1]=1;Q[b++]=i-1;}if(x<w-1&&!out[i+1]&&ok(i+1)){out[i+1]=1;Q[b++]=i+1;}if(i>=w&&!out[i-w]&&ok(i-w)){out[i-w]=1;Q[b++]=i-w;}if(i<w*(h-1)&&!out[i+w]&&ok(i+w)){out[i+w]=1;Q[b++]=i+w;}}return out;
+}
+const softEdge=(bits, w, h)=>boxA(Float32Array.from(bits), w, h, 1).map(v=>clamp((v-.5)*1.6+.5, 0, 1));
+function wand(x, y, mode){if(x<0||y<0||x>=project.w||y>=project.h)return;const k=sheetK(), w=Math.max(1, Math.round(project.w*k)), h=Math.max(1, Math.round(project.h*k)), d=dots(0, 0, w, h, w/project.w), i=clamp(Math.floor(y*h/project.h), 0, h-1)*w+clamp(Math.floor(x*w/project.w), 0, w-1);chooseArea(fromAlpha(softEdge(likeDots(d, w, h, [i], opt.tol, opt.near, [[...d.subarray(i*4, i*4+4)]]), w, h), w, h), mode);}
+
+/* === masks: white shows, black hides. A mask covers its layer's box and moves with it === */
+const maskSize=q=>{const k=Math.min(1, 2048/Math.max(q.w, q.h));return[Math.max(1, Math.round(q.w*k)), Math.max(1, Math.round(q.h*k))];};
+/* from the picture to the dots of a sheet W × H that covers the layer's box */
+const intoBox=(q, W, H)=>mulA([W, 0, 0, H, 0, 0], invA(boxM(q)));
+function areaInBox(q, W, H){const c=newCanvas(W, H), x=ctxOf(c);x.fillStyle='#000';x.fillRect(0, 0, W, H);x.setTransform(...intoBox(q, W, H));x.imageSmoothingQuality='high';x.drawImage(area1, 0, 0, project.w, project.h);return c;}
+function maskFromSel(q){return holdCanvas(areaInBox(q, ...maskSize(q)), 'قناع');}
+function plainMask(q, white=true){const c=newCanvas(...maskSize(q)), x=ctxOf(c);x.fillStyle=white?'#fff':'#000';x.fillRect(0, 0, c.width, c.height);return holdCanvas(c, 'قناع');}
+function addMask(){const L=freeAll();if(!L.length)return sel.length?locked():none();flush();for(const q of L){q.mask=(area1?maskFromSel(q):plainMask(q)).id;q.moff=false;}onMask=true;if(area1)clearSel();commit();}
+const grayOf=c=>{const d=ctxOf(c).getImageData(0, 0, c.width, c.height).data, a=new Float32Array(c.width*c.height);for(let i=0;i<a.length;i++)a[i]=d[i*4]/255;return a;};
+async function pixelsOf(id, W, H){const a=A.get(id);await openAsset(a);const c=newCanvas(W||a.w, H||a.h), x=ctxOf(c);x.imageSmoothingQuality='high';x.drawImage(a.src, 0, 0, c.width, c.height);return c;}
+async function invertMask(){const q=picked();if(!q||!q.mask)return;if(q.locked)return locked();flush();const c=await pixelsOf(q.mask);q.mask=holdCanvas(fromGray(grayOf(c).map(v=>1-v), c.width, c.height), 'قناع').id;commit();}
+async function areaFromMask(mode='new'){const q=picked();if(!q||!q.mask)return;const m=await pixelsOf(q.mask), k=sheetK(), c=newCanvas(project.w*k, project.h*k), x=ctxOf(c);x.setTransform(...mulA([c.width/project.w, 0, 0, c.height/project.h, 0, 0], mulA(boxM(q), [1/m.width, 0, 0, 1/m.height, 0, 0])));x.drawImage(fromAlpha(grayOf(m), m.width, m.height), 0, 0);chooseArea(c, mode);}
+/* the chosen area of a layer as a new layer */
+function areaToLayer(){const q=picked();if(!q)return none();if(!area1)return toast('حدّد منطقة أولاً.');flush();const n=clone(q);n.id=uid('l');n.mask=maskFromSel(n).id;n.moff=false;insert(n, true);clearSel();commit();}
+
+/* === taking a background away. Both make a mask, so nothing is lost === */
+const setMask=(q, a, w, h)=>{q.mask=holdCanvas(fromGray(a, w, h), 'قناع').id;q.moff=false;clearSel();commit();};
+const photo=()=>{const q=picked();if(!q||q.kind!=='image'){toast('حدّد طبقة صورة أولاً.');return null;}if(q.locked){locked();return null;}return q;}, fitIn=(a, m)=>{const k=Math.min(1, m/Math.max(a.w, a.h));return[Math.max(1, Math.round(a.w*k)), Math.max(1, Math.round(a.h*k))];};
+/* plain background: everything like the edges that touches them */
+async function dropPlain(tol){
+ const q=photo();if(!q)return;flush();await openAsset(A.get(q.asset));const[w, h]=fitIn(A.get(q.asset), 2048), d=ctxOf(await pixelsOf(q.asset, w, h)).getImageData(0, 0, w, h).data, S=[], bins=new Map();for(let x=0;x<w;x++)S.push(x, (h-1)*w+x);for(let y=0;y<h;y++)S.push(y*w, y*w+w-1);
+ for(const i of S){const k=(d[i*4]>>4)<<8|(d[i*4+1]>>4)<<4|d[i*4+2]>>4, b=bins.get(k)||[0, 0, 0, 0, 0];for(let c=0;c<4;c++)b[c]+=d[i*4+c];b[4]++;bins.set(k, b);}const refs=[...bins.values()].filter(b=>b[4]>S.length*.04).sort((a, b)=>b[4]-a[4]).slice(0, 8).map(b=>b.slice(0, 4).map(v=>v/b[4]));if(!refs.length)return toast('حواف الصورة كثيرة الألوان. جرّب «اعزل العنصر».');
+ const bits=likeDots(d, w, h, S, tol, true, refs), a=softEdge(bits, w, h).map(v=>1-v);if(a.every(v=>v<.5))return toast('الصورة كلها تشبه الحواف. قلّل السماح.');setMask(q, a, w, h);toast('أُزيلت الخلفية بقناع. عدّله بفرشاة القناع إن لزم.');
+}
+/* a thing in front of anything: learns the colours of both sides and guesses again a few times. With a chosen area, what is outside it is background */
+async function cutOut(){
+ const q=photo();if(!q)return;flush();toast('نبحث عن العنصر…');await new Promise(r=>setTimeout(r, 40));await openAsset(A.get(q.asset));const as=A.get(q.asset), [w, h]=fitIn(as, 384), N=w*h, d=ctxOf(await pixelsOf(q.asset, w, h)).getImageData(0, 0, w, h).data, out=new Uint8Array(N), had=!!area1;if(area1){const g=grayOf(areaInBox(q, w, h));for(let i=0;i<N;i++)out[i]=g[i]<.5?1:0;}else{const b=Math.max(2, Math.round(Math.min(w, h)*.03));for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(x<b||x>=w-b||y<b)out[y*w+x]=1;}
+ const bin=new Uint16Array(N);for(let i=0;i<N;i++)bin[i]=(d[i*4]>>4)<<8|(d[i*4+1]>>4)<<4|d[i*4+2]>>4;let p=Float32Array.from(out, v=>v?0:.6);
+ /* a colour also counts a little for its neighbours */ const hist=W=>{const H=new Float32Array(4096);let s=0;for(let i=0;i<N;i++){H[bin[i]]+=W[i];s+=W[i];}let o=H;for(const st of[1, 16, 256]){const n=new Float32Array(4096);for(let i=0;i<4096;i++){const c=(i/st|0)%16;n[i]=o[i]*.5+(c>0?o[i-st]:0)*.25+(c<15?o[i+st]:0)*.25;}o=n;}return o.map(v=>v/(s||1));};
+ /* a colour has to be clearly more common inside than on the edges */ const bias=.8;for(let r=0;r<8;r++){const B=hist(r===0?Float32Array.from(out):p.map((v, i)=>out[i]?1:v<.5?1-v:0)), F=hist(p.map(v=>v>.5?v:0)), L=new Float32Array(N);for(let i=0;i<N;i++)L[i]=clamp(Math.log((F[bin[i]]+2e-5)/(B[bin[i]]+2e-5))-bias, -4, 4);const S=boxA(boxA(L, w, h, 2), w, h, 2);p=S.map((v, i)=>out[i]?0:1/(1+Math.exp(-(v*.75+L[i]*.25)*2)));}
+ /* small loose pieces go, small holes close */ const parts=(want, keep)=>{const seen=new Uint8Array(N), all=[];for(let i=0;i<N;i++)if(!seen[i]&&(p[i]>.5)===want){const Q=[i];seen[i]=1;let edge=false;for(let a=0;a<Q.length;a++){const j=Q[a], x=j%w;if(x===0||x===w-1||j<w||j>=N-w)edge=true;for(const n of[x>0?j-1:-1, x<w-1?j+1:-1, j-w, j+w])if(n>=0&&n<N&&!seen[n]&&(p[n]>.5)===want){seen[n]=1;Q.push(n);}}all.push([Q, edge]);}const most=Math.max(0, ...all.map(a=>a[0].length));for(const[Q, e]of all)if(!keep(Q.length, most, e))for(const j of Q)p[j]=want?0:1;};parts(true, (n, m)=>n>m*.06);parts(false, (n, m, e)=>e||n>N*.004);
+ const got=p.reduce((n, v)=>n+(v>.5?1:0), 0);if(got<N*.003||got>N*.97)return toast(had?'لم نميّز العنصر عن خلفيته. ارسم القناع بالفرشاة.':'لم نميّز العنصر. حدّد حوله بالمستطيل ثم أعد المحاولة.');
+ /* the edge follows the photo itself at full mask size */ const[W, H]=fitIn(as, 2048), g=new Float32Array(N), R=4, E=4e-4;for(let i=0;i<N;i++)g[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;const bw=p.map(v=>v>.5?1:0), mg=boxA(g, w, h, R), mp=boxA(bw, w, h, R), gg=boxA(g.map(v=>v*v), w, h, R), gp=boxA(g.map((v, i)=>v*bw[i]), w, h, R), aa=new Float32Array(N), bb=new Float32Array(N);for(let i=0;i<N;i++){aa[i]=(gp[i]-mg[i]*mp[i])/(gg[i]-mg[i]*mg[i]+E);bb[i]=mp[i]-aa[i]*mg[i];}const a2=boxA(aa, w, h, R), b2=boxA(bb, w, h, R), D=ctxOf(await pixelsOf(q.asset, W, H)).getImageData(0, 0, W, H).data, o=new Float32Array(W*H);
+ for(let y=0;y<H;y++){const v=clamp((y+.5)*h/H-.5, 0, h-1), y0=Math.floor(v), y1=Math.min(h-1, y0+1), fy=v-y0;for(let x=0;x<W;x++){const u=clamp((x+.5)*w/W-.5, 0, w-1), x0=Math.floor(u), x1=Math.min(w-1, x0+1), fx=u-x0, bl=T=>(T[y0*w+x0]*(1-fx)+T[y0*w+x1]*fx)*(1-fy)+(T[y1*w+x0]*(1-fx)+T[y1*w+x1]*fx)*fy, i=y*W+x;o[i]=clamp((bl(a2)*(D[i*4]*.3+D[i*4+1]*.59+D[i*4+2]*.11)/255+bl(b2)-.5)*2.2+.5, 0, 1);}}
+ setMask(q, o, W, H);toast('عُزل العنصر بقناع. راجع حوافه، وصحّحها بفرشاة القناع.');
+}
+
+/* === brush: paints a mask, paints colour, or copies from another place === */
+const brush={size:80, hard:.5, op:1, color:'#d9482f', erase:false, hide:true}, opt={tol:.12, near:true, mode:'new', kind:'rect', soft:0};let ST=null, from1=null, stampD=null;
+const aligned=q=>q.kind==='paint'&&q.rot===0&&q.sx===1&&q.sy===1&&q.w===project.w&&q.h===project.h&&q.x===project.w/2&&q.y===project.h/2;
+function strokeStart(x, y, kind){
+ let q=picked();if(q&&q.locked){locked();return false;}flush();const was=snap();if(kind==='mask'){if(!q){none();return false;}if(!q.mask){q.mask=plainMask(q).id;onMask=true;}q.moff=false;}else if(!q||q.kind!=='paint'||q.hidden||(kind==='stamp'&&!aligned(q))){if(kind==='paint'&&brush.erase){toast('الممحاة تمسح من طبقة رسم. لإخفاء جزء من صورة استعمل القناع.');return false;}q=addPaint();}
+ if(kind==='stamp'){if(!from1){from1=[x, y];stampD=null;toast('حُدد المصدر. ارسم الآن حيث تريد النسخ.');renderOver();return false;}if(!stampD)stampD=[from1[0]-x, from1[1]-y];}
+ const key=kind==='mask'?'mask':'asset', old=A.get(q[key]);if(!old||!old.src){useAll();return false;}old.keep=true;const W=old.w, H=old.h, work=newCanvas(W, H), wx=work.getContext('2d');wx.drawImage(old.src, 0, 0);const a={id:uid('a'), name:old.name, w:W, h:H, src:work, url:null, blob:null, keep:true, made:++made};A.set(a.id, a);q[key]=a.id;const s=newCanvas(W, H);
+ ST={kind, q, key, old, a, wx, s, sx:s.getContext('2d'), M:intoBox(q, W, H), W, H, p:[x, y], left:0, was, snap:kind==='stamp'?pictureOf(W/project.w, {under:q.id, bg:false}):null};if(kind==='stamp'&&!ST.snap)return false;const t=texOf(a.id);if(t)t.live=true;stampAt(x, y, 1);showStroke();return true;
+}
+let box1=null;function stampAt(x, y, pr){const{sx, M, kind}=ST, r=Math.max(.5, brush.size/2*pr), h=clamp(brush.hard, 0, .99), col=kind==='mask'?(brush.hide?'0,0,0':'255,255,255'):kind==='paint'?rgb(brush.color).map(v=>Math.round(v*255)).join():'0,0,0', g=sx.createRadialGradient(0, 0, r*h, 0, 0, r);g.addColorStop(0, `rgba(${col},1)`);g.addColorStop(.5, `rgba(${col},.5)`);g.addColorStop(1, `rgba(${col},0)`);sx.setTransform(...mulA(M, [1, 0, 0, 1, x, y]));sx.fillStyle=g;sx.beginPath();sx.arc(0, 0, r, 0, 7);sx.fill();const[a, b]=ptA(M, x, y), e=Math.ceil(r*Math.max(Math.hypot(M[0], M[1]), Math.hypot(M[2], M[3])))+2;box1=box1?[Math.min(box1[0], a-e), Math.min(box1[1], b-e), Math.max(box1[2], a+e), Math.max(box1[3], b+e)]:[a-e, b-e, a+e, b+e];}
+function strokeTo(x, y, pr=1){const[a, b]=ST.p, d=Math.hypot(x-a, y-b), st=Math.max(.7, brush.size*pr*(brush.hard>.8?.06:.1));let t=st-ST.left;for(;t<=d;t+=st)stampAt(a+(x-a)*t/d, b+(y-b)*t/d, pr);ST.left=d-(t-st);ST.p=[x, y];showStroke();}
+/* only the touched part is mixed again and sent to the card */
+function showStroke(){
+ if(!box1)return;const{wx, s, W, H, old, kind}=ST, x=clamp(Math.floor(box1[0]), 0, W), y=clamp(Math.floor(box1[1]), 0, H), w=clamp(Math.ceil(box1[2]), 0, W)-x, h=clamp(Math.ceil(box1[3]), 0, H)-y;box1=null;if(w<1||h<1)return;wx.globalAlpha=1;wx.globalCompositeOperation='source-over';wx.clearRect(x, y, w, h);wx.drawImage(old.src, x, y, w, h, x, y, w, h);let ink=s, ix=x, iy=y;
+ if(kind==='stamp'){ink=newCanvas(w, h);const n=ink.getContext('2d');n.drawImage(ST.snap, -x-Math.round(stampD[0]*W/project.w), -y-Math.round(stampD[1]*H/project.h));n.globalCompositeOperation='destination-in';n.drawImage(s, -x, -y);ix=iy=0;}wx.globalAlpha=brush.op;if(kind==='paint'&&brush.erase)wx.globalCompositeOperation='destination-out';wx.drawImage(ink, ix, iy, w, h, x, y, w, h);
+ if(GPU){const t=texOf(ST.a.id);if(t){t.live=true;const c=newCanvas(w, h);c.getContext('2d').drawImage(ST.a.src, x, y, w, h, 0, 0, w, h);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D, t.t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, gl.RGBA, gl.UNSIGNED_BYTE, c);}}touch();
+}
+function strokeEnd(ok){if(!ST)return;const{a, was, old}=ST;ST=null;box1=null;a.keep=old.keep=false;if(!ok){applyCore(JSON.parse(was));render();return;}const t=GPU&&GPU.tex.get(a.id);if(t){t.live=false;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D, t.t);gl.generateMipmap(gl.TEXTURE_2D);}pack(a);commit();}
+
+/* === how many dots have each brightness, for levels and automatic contrast === */
+function countsOf(q){const k=Math.min(1, 256/Math.max(project.w, project.h)), w=Math.max(1, Math.round(project.w*k)), h=Math.max(1, Math.round(project.h*k)), d=dots(0, 0, w, h, w/project.w, {upTo:q.id, m:0}), H={m:new Float32Array(256), r:new Float32Array(256), g:new Float32Array(256), b:new Float32Array(256), n:0};for(let i=0;i<d.length;i+=4)if(d[i+3]>127){H.n++;H.r[d[i]]++;H.g[d[i+1]]++;H.b[d[i+2]]++;H.m[Math.round(d[i]*.299+d[i+1]*.587+d[i+2]*.114)]++;}return H;}
+function autoLevels(each){const L=freeAll();if(!L.length)return none();for(const q of L){const H=countsOf(q);if(!H.n)continue;const ends=c=>{let a=0, b=255, s=0;while(a<255&&(s+=H[c][a])<H.n*.004)a++;s=0;while(b>0&&(s+=H[c][b])<H.n*.004)b--;return b-a<8?[0, 1]:[a/255, b/255];};if(each)for(const c of['r', 'g', 'b']){const[a, b]=ends(c);q.fx.lev[c]=[r3(a), 1, r3(b), 0, 1];}else{const[a, b]=ends('m');q.fx.lev.m=[r3(a), 1, r3(b), 0, 1];}}commit();}
+
+/* === the window: view.x, view.y is the picture's dot in the middle, z = screen dots for one picture dot === */
+const over=$('over'), wrap=$('stageWrap'), view={x:960, y:640, z:.3};let tool='move', crop=null, fitted=true, before=false, showRed=true, D=null, picking=null;
+const box2=()=>{const r=wrap.getBoundingClientRect();return[Math.max(2, r.width), Math.max(2, r.height)];}, toPx=(x, y)=>{const[W, H]=box2();return[(x-view.x)*view.z+W/2, (y-view.y)*view.z+H/2];}, toDoc=(x, y)=>{const[W, H]=box2();return[(x-W/2)/view.z+view.x, (y-H/2)/view.z+view.y];};
+function fit(){const[W, H]=box2();view.z=Math.min((W-24)/project.w, (H-24)/project.h, 8);view.x=project.w/2;view.y=project.h/2;fitted=true;moved();}
+function zoomTo(z, px, py){const[W, H]=box2(), x=px??W/2, y=py??H/2, [a, b]=toDoc(x, y);view.z=clamp(z, .01, 40);view.x=a-(x-W/2)/view.z;view.y=b-(y-H/2)/view.z;keepNear();fitted=false;moved();}
+const keepNear=()=>{view.x=clamp(view.x, 0, project.w);view.y=clamp(view.y, 0, project.h);}, moved=()=>{$('zlabel').textContent=Math.round(view.z*100)+'%';renderOver();touch();};
+
+/* === drawing loop: quick while something moves, then once more in best quality === */
+let asked=0, busy=false, frameNo=0, calmT=0;function touch(calm){if(!calm){clearTimeout(calmT);calmT=setTimeout(()=>touch(true), 160);}if(!asked&&!busy)asked=requestAnimationFrame(()=>{asked=0;if(!busy)paint(calm);});}
+function paint(hq){
+ if(!GPU)return;const[W, H]=box2(), dp=Math.min(2, devicePixelRatio||1, Math.sqrt(5e6/(W*H))), w=Math.round(W*dp), h=Math.round(H*dp);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}const k=view.z*dp, m=Math.min(reach(k), 400), o={hq:!!hq};let s;const x=view.x-w/2/k-m/k, y=view.y-h/2/k-m/k, rg={x, y, k, W:w+2*m, H:h+2*m};
+ if(before){const keep=project.items;project.items=keep.filter(q=>q.kind!=='adjust').map(q=>({...q, fx:FX0}));s=compose(rg, o);project.items=keep;}else s=compose(rg, o);
+ if(area1&&areaTex!==areaTick){if(GPU.sel)gl.deleteTexture(GPU.sel);GPU.sel=newTex(area1.width, area1.height, gl.RGBA8);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, area1);areaTex=areaTick;}
+ const q=picked(), red=tool==='mask'&&showRed&&q&&q.mask?texOf(q.mask):null;pass('show', {t:s, sl:GPU.sel, m:red, dz:[project.w, project.h], of:[m, m], H:h, dp, sn:area1?1:0, red:red?1:0, M:red?m3(invA(boxM(q))):0}, null, w, h);free(s);frameNo++;
+}
+
+/* === frames and handles === */
+const HD=[[0, 0], [.5, 0], [1, 0], [1, .5], [1, 1], [.5, 1], [0, 1], [0, .5]];let H1=[];
+const line1=(P, cls)=>svg('path', {class:cls, d:'M'+P.map(p=>p.map(r3).join(' ')).join('L')+'Z'}, over);
+function cropPts(c=crop){return[[0, 0], [1, 0], [1, 1], [0, 1]].map(([a, b])=>rotPt(c.x+(a-.5)*c.w, c.y+(b-.5)*c.h, c.x, c.y, c.a));}
+function renderOver(){
+ over.textContent='';H1=[];const[W, H]=box2();setA(over, {viewBox:`0 0 ${W} ${H}`});over.dataset.tool=tool;const dot=(id, x, y, r=7)=>{svg('circle', {class:'kh', cx:r3(x), cy:r3(y), r}, over);H1.push({id, x, y});};
+ if(tool==='crop'&&crop){const P=cropPts().map(p=>toPx(...p));svg('path', {class:'dim', 'fill-rule':'evenodd', d:`M-9 -9H${W+9}V${H+9}H-9Z`+'M'+P.map(p=>p.map(r3).join(' ')).join('L')+'Z'}, over);line1(P, 'cropf');for(const t of[1/3, 2/3])for(const[a, b, c, d]of[[0, 1, 3, 2], [0, 3, 1, 2]]){const m=(p, q)=>[p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t];svg('path', {class:'third', d:'M'+m(P[a], P[b]).map(r3).join(' ')+'L'+m(P[c], P[d]).map(r3).join(' ')}, over);}HD.forEach(([a, b], i)=>{const p=rotPt(crop.x+(a-.5)*crop.w, crop.y+(b-.5)*crop.h, crop.x, crop.y, crop.a), q=toPx(...p);dot(i, ...q);});return;}
+ if(tool==='move'){for(const q of pickedAll())if(!everywhere(q)&&!q.hidden)line1(cornersOf(q).map(p=>toPx(...p)), 'sel');const q=picked();if(sel.length===1&&q&&!everywhere(q)&&!q.hidden&&!q.locked){const m=boxM(q);HD.forEach(([a, b], i)=>dot(i, ...toPx(...ptA(m, a, b))));const t=toPx(...ptA(m, .5, 0)), c=toPx(...ptA(m, .5, .5)), l=Math.hypot(t[0]-c[0], t[1]-c[1])||1, r=[t[0]+(t[0]-c[0])/l*32, t[1]+(t[1]-c[1])/l*32];svg('path', {class:'sel', d:`M${t.map(r3).join(' ')}L${r.map(r3).join(' ')}`}, over);dot('r', ...r);}if(D&&D.guides)for(const g of D.guides)svg('path', {class:'hint', d:g}, over);}
+ if(tool==='stamp'&&from1){const p=toPx(...(ST&&stampD?[ST.p[0]+stampD[0], ST.p[1]+stampD[1]]:from1));svg('path', {class:'src1', d:`M${p[0]-9} ${p[1]}H${p[0]+9}M${p[0]} ${p[1]-9}V${p[1]+9}`}, over);}
+ if(D&&D.mode==='area'&&D.pts.length>1){const P=D.pts.map(p=>toPx(...p));if(opt.kind==='lasso')line1(P, 'marq');else{const[a, b]=[P[0], P[P.length-1]], x=Math.min(a[0], b[0]), y=Math.min(a[1], b[1]), w=Math.abs(a[0]-b[0]), h=Math.abs(a[1]-b[1]);if(opt.kind==='rect')svg('rect', {class:'marq', x, y, width:w, height:h}, over);else svg('ellipse', {class:'marq', cx:x+w/2, cy:y+h/2, rx:w/2, ry:h/2}, over);}}
+ if(hover&&['mask', 'brush', 'stamp'].includes(tool)){const r=brush.size/2*view.z;for(const c of['ring2', 'ring'])svg('circle', {class:c, cx:hover[0], cy:hover[1], r}, over);}
+}
+let hover=null;
+
+/* === fingers and mouse === */
+const pts=new Map(), at2=e=>{const r=wrap.getBoundingClientRect();return[e.clientX-r.left, e.clientY-r.top];};let press=null, hand=false;
+/* top layer that has something at this place */
+function layerAt(x, y){const c=newCanvas(1, 1), g=ctxOf(c);for(let i=project.items.length-1;i>=0;i--){const q=project.items[i];if(q.hidden||everywhere(q))continue;const[u, v]=ptA(invA(boxM(q)), x, y);if(u<0||v<0||u>1||v>1)continue;const a=A.get(q.asset);if(!a||!a.src)return q;g.clearRect(0, 0, 1, 1);g.drawImage(a.src, clamp(Math.floor(u*a.w), 0, a.w-1), clamp(Math.floor(v*a.h), 0, a.h-1), 1, 1, 0, 0, 1, 1);if(g.getImageData(0, 0, 1, 1).data[3]>12)return q;}return null;}
+function colourAt(x, y){if(x<0||y<0||x>=project.w||y>=project.h)return null;const n=3, d=dots(Math.floor(x)-1, Math.floor(y)-1, n, n, 1);const s=[0, 0, 0];for(let i=0;i<n*n;i++)for(let c=0;c<3;c++)s[c]+=d[i*4+c]/(n*n);return'#'+s.map(v=>Math.round(v).toString(16).padStart(2, '0')).join('');}
+function pickColour(fn, msg){picking=fn;over.dataset.pick=1;toast(msg||'اضغط على اللون في الصورة.');}
+over.addEventListener('contextmenu', e=>e.preventDefault());
+over.addEventListener('pointerdown', e=>{
+ const p=at2(e);over.setPointerCapture(e.pointerId);pts.set(e.pointerId, p);if(busy)return;if(pts.size===2){if(ST)strokeEnd(false);if(D)undoDrag();press={two:true};return;}if(pts.size>2)return;const[x, y]=toDoc(...p);press={x:p[0], y:p[1], t:e.pointerType, shift:e.shiftKey, alt:e.altKey, moved:false};
+ if(picking){const c=colourAt(x, y), f=picking;picking=null;delete over.dataset.pick;press={two:true};if(c)f(c);return;}if(e.button===1||e.button===2||hand||tool==='hand'){press.pan=true;return;}
+ if(tool==='mask'||tool==='brush'||tool==='stamp'){if(tool==='stamp'&&e.altKey){from1=[x, y];stampD=null;renderOver();press.pan=false;press.done=true;return;}press.ink=strokeStart(x, y, tool==='brush'?'paint':tool);return;}
+ if(tool==='area'){if(opt.kind!=='wand')D={mode:'area', pts:[[x, y]], how:e.shiftKey?'add':e.altKey?'sub':opt.mode};return;}
+ const lim=e.pointerType==='mouse'?12:24;let h=null, d=lim;for(const q of H1){const n=Math.hypot(q.x-p[0], q.y-p[1]);if(n<d){d=n;h=q.id;}}
+ if(tool==='crop'&&crop){D={mode:'crop', h, at:[x, y], o:{...crop}};return;}if(tool!=='move')return;
+ if(h!==null){const q=picked();D={mode:h==='r'?'turn':'size', h, at:[x, y], q, o:clone(q)};return;}const q=layerAt(x, y), on=pickedAll().filter(z=>!everywhere(z)), over1=on.some(z=>{const[u, v]=ptA(invA(boxM(z)), x, y);return u>=0&&v>=0&&u<=1&&v<=1;});press.hit=q;if(over1||q){if(!over1){press.took=true;if(!e.shiftKey)sel=[];if(!sel.includes(q.id))sel.push(q.id);fixSel();render();}D={mode:'move', at:[x, y], L:freeAll().filter(z=>!everywhere(z)).map(z=>[z, z.x, z.y])};}
+});
+over.addEventListener('pointermove', e=>{
+ const p=at2(e), o=pts.get(e.pointerId);if(e.pointerType!=='touch'){hover=p;if(!o&&['mask', 'brush', 'stamp'].includes(tool))renderOver();}if(!o)return;
+ if(pts.size===2){const b=[...pts].find(([id])=>id!==e.pointerId)[1], l0=Math.hypot(o[0]-b[0], o[1]-b[1]), l1=Math.hypot(p[0]-b[0], p[1]-b[1]);pts.set(e.pointerId, p);view.x-=(p[0]-o[0])/2/view.z;view.y-=(p[1]-o[1])/2/view.z;if(l0>5&&l1>5)zoomTo(view.z*l1/l0, (p[0]+b[0])/2, (p[1]+b[1])/2);else moved();return;}
+ if(!press||press.two||press.done){pts.set(e.pointerId, p);return;}if(ST){pts.set(e.pointerId, p);const L=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const c of L.length?L:[e])strokeTo(...toDoc(...at2(c)), c.pointerType==='pen'?clamp(c.pressure*1.6, .15, 1.4):1);if(e.pointerType==='touch')hover=null;renderOver();return;}
+ if(!press.moved&&Math.hypot(p[0]-press.x, p[1]-press.y)<4)return;press.moved=true;const[x, y]=toDoc(...p);if(press.pan||(!D&&tool!=='area')){view.x-=(p[0]-o[0])/view.z;view.y-=(p[1]-o[1])/view.z;keepNear();fitted=false;pts.set(e.pointerId, p);moved();return;}pts.set(e.pointerId, p);if(!D)return;dragTo(x, y, e);
+});
+function dragTo(x, y, e){
+ const dx=x-D.at?.[0], dy=y-D.at?.[1];
+ if(D.mode==='area'){if(opt.kind==='lasso')D.pts.push([x, y]);else{let[a, b]=[x, y];const s=D.pts[0];if(e.ctrlKey){const m=Math.max(Math.abs(a-s[0]), Math.abs(b-s[1]));a=s[0]+Math.sign(a-s[0])*m;b=s[1]+Math.sign(b-s[1])*m;}D.pts=[s, [a, b]];}renderOver();return;}
+ if(D.mode==='move'){let a=dx, b=dy;D.guides=[];if(D.L.length&&!e.ctrlKey){const q=D.L[0][0], t=7/view.z, P=cornersOf({...q, x:D.L[0][1]+a, y:D.L[0][2]+b}), X=P.map(p=>p[0]), Y=P.map(p=>p[1]), snap1=(V, size, ax)=>{const lo=Math.min(...V), hi=Math.max(...V), S=[[0, lo], [size, hi], [size/2, (lo+hi)/2]].map(([g, v])=>[g-v, g]).filter(s=>Math.abs(s[0])<t).sort((p, r)=>Math.abs(p[0])-Math.abs(r[0]))[0];if(!S)return 0;const[W, H]=box2(), c=toPx(S[1], S[1])[ax];D.guides.push(ax?`M0 ${c}H${W}`:`M${c} 0V${H}`);return S[0];};a+=snap1(X, project.w, 0);b+=snap1(Y, project.h, 1);}if(e.shiftKey){if(Math.abs(a)>Math.abs(b))b=0;else a=0;}for(const[q, u, v]of D.L){q.x=r3(u+a);q.y=r3(v+b);}}
+ else if(D.mode==='turn'){const{q, o}=D, a0=Math.atan2(D.at[1]-o.y, D.at[0]-o.x), a=Math.atan2(y-o.y, x-o.x);let r=o.rot+(a-a0)/RAD;r=((r+180)%360+360)%360-180;q.rot=e.shiftKey?Math.round(r/15)*15:Math.abs(r-Math.round(r/45)*45)<1.5?Math.round(r/45)*45:r3(r);}
+ else if(D.mode==='size'){const{q, o, h}=D, [hx, hy]=HD[h], m=boxM(o), fix=e.altKey?[o.x, o.y]:ptA(m, 1-hx, 1-hy), k=e.altKey?2:1, [lx, ly]=rotPt(x-fix[0], y-fix[1], 0, 0, -o.rot);let sx=o.sx, sy=o.sy;const nx=hx===.5?null:lx*k/o.w*(hx?1:-1), ny=hy===.5?null:ly*k/o.h*(hy?1:-1);if(nx!==null&&ny!==null&&!e.shiftKey){const a=o.w*o.sx, b=o.h*o.sy, t=Math.max(.002, (nx*o.w*a+ny*o.h*b)/(a*a+b*b));sx=o.sx*t;sy=o.sy*t;}else{if(nx!==null)sx=nx;if(ny!==null)sy=ny;}const ok=v=>r5(Math.sign(v||1)*clamp(Math.abs(v), .002, 1e3));q.sx=ok(sx);q.sy=ok(sy);if(e.altKey)return live();const n=boxM({...q, x:0, y:0}), f=ptA(n, 1-hx, 1-hy);q.x=r3(fix[0]-f[0]);q.y=r3(fix[1]-f[1]);}
+ else if(D.mode==='crop'){const c=crop, o=D.o;if(D.h===null){c.x=o.x+dx;c.y=o.y+dy;}else{const[hx, hy]=HD[D.h], [lx, ly]=rotPt(dx, dy, 0, 0, -o.a);let w=hx===.5?o.w:Math.max(8, o.w+lx*(hx?1:-1)), h=hy===.5?o.h:Math.max(8, o.h+ly*(hy?1:-1));const r=ratio();if(r){if(hy===.5||(hx!==.5&&w/h>r))h=w/r;else w=h*r;}const[a, b]=rotPt((w-o.w)/2*(hx===.5?0:hx?1:-1), (h-o.h)/2*(hy===.5?0:hy?1:-1), 0, 0, o.a);Object.assign(c, {w, h, x:o.x+a, y:o.y+b});}keepCrop();renderOver();syncTool();return;}
+ live();
+}
+function undoDrag(){if(!D)return;const d=D;D=null;if(d.mode==='crop')crop=d.o;else if(d.mode!=='area')applyCore(JSON.parse(last));render();}
+function lift(e, ok){
+ if(!pts.delete(e.pointerId)||pts.size)return;const p=press;press=null;if(e.pointerType==='touch')hover=null;if(ST){strokeEnd(ok);renderOver();return;}const d=D;if(!ok)return undoDrag();D=null;const[x, y]=toDoc(...at2(e));
+ if(d&&d.mode==='area'){if(!p.moved){if(d.how==='new'){clearSel();render();}else renderOver();return;}const P=d.pts, s=P[0], q=P[P.length-1];let c=shapeArea(g=>{if(opt.kind==='rect')g.rect(Math.min(s[0], q[0]), Math.min(s[1], q[1]), Math.abs(q[0]-s[0]), Math.abs(q[1]-s[1]));else if(opt.kind==='ellipse')g.ellipse((s[0]+q[0])/2, (s[1]+q[1])/2, Math.abs(q[0]-s[0])/2, Math.abs(q[1]-s[1])/2, 0, 0, 7);else P.forEach((a, i)=>i?g.lineTo(...a):g.moveTo(...a));});if(opt.soft>0)c=fromAlpha(smoothA(alphaOf(c), c.width, c.height, opt.soft*sheetK()), c.width, c.height);chooseArea(c, d.how);return;}
+ if(tool==='area'&&p&&!p.two&&!p.moved&&opt.kind==='wand'){wand(x, y, p.shift?'add':p.alt?'sub':opt.mode);return;}
+ if(d&&d.mode!=='crop'){if(p.moved)commit();else if(d.mode==='move'&&!p.took){if(p.shift&&p.hit)sel=sel.filter(i=>i!==p.hit.id);else if(p.hit&&!p.shift)sel=[p.hit.id];fixSel();render();}else render();}else if(tool==='move'&&p&&!p.two&&!p.moved&&!p.pan&&!d){sel=[];fixSel();render();}renderOver();
+}
+over.addEventListener('pointerup', e=>lift(e, true));over.addEventListener('pointercancel', e=>lift(e, false));over.addEventListener('pointerleave', ()=>{if(hover){hover=null;renderOver();}});
+over.addEventListener('wheel', e=>{e.preventDefault();if(busy)return;const p=at2(e);if(e.shiftKey){view.x+=(e.deltaY||e.deltaX)/view.z;keepNear();fitted=false;moved();}else zoomTo(view.z*Math.exp(-clamp(e.deltaY, -200, 200)*.0018), ...p);}, {passive:false});
+
+/* === cutting === */
+const RATIOS=[['', 'حر'], ['same', 'نسبة الصورة'], ['1', '1:1'], ['1.7778', '16:9'], ['0.5625', '9:16'], ['1.3333', '4:3'], ['0.75', '3:4'], ['0.8', '4:5'], ['1.5', '3:2'], ['0.7071', 'A4']];let cropR='';const ratio=()=>cropR===''?0:cropR==='same'?project.w/project.h:+cropR;
+function startCrop(){crop={x:project.w/2, y:project.h/2, w:project.w, h:project.h, a:0};if(area1){const a=alphaOf(area1), w=area1.width;let x0=w, x1=0, y0=area1.height, y1=0;a.forEach((v, i)=>{if(v>.5){const x=i%w, y=i/w|0;x0=Math.min(x0, x);x1=Math.max(x1, x+1);y0=Math.min(y0, y);y1=Math.max(y1, y+1);}});const k=project.w/w;Object.assign(crop, {x:(x0+x1)/2*k, y:(y0+y1)/2*k, w:(x1-x0)*k, h:(y1-y0)*k});clearSel();}setRatio(cropR);}
+function setRatio(v){cropR=v;const r=ratio();if(crop&&r){if(crop.w/crop.h>r)crop.w=crop.h*r;else crop.h=crop.w/r;}keepCrop();}
+/* the frame stays inside the picture, also when it is turned */
+function keepCrop(){const c=crop;if(!c||$('cropOut').checked)return;const s=Math.abs(Math.sin(c.a*RAD)), q=Math.abs(Math.cos(c.a*RAD)), bw=c.w*q+c.h*s, bh=c.w*s+c.h*q, k=Math.min(1, project.w/bw, project.h/bh);c.w*=k;c.h*=k;c.x=clamp(c.x, bw*k/2, project.w-bw*k/2);c.y=clamp(c.y, bh*k/2, project.h-bh*k/2);}
+function setTool(t){if(tool===t&&t!=='move')t='move';if(ST)strokeEnd(false);picking=null;delete over.dataset.pick;tool=t;if(t==='crop')startCrop();else crop=null;if(t!=='stamp'){from1=null;stampD=null;}render();if(tab==='tool')TABS.tool();}
+function select(id, add){if(!id)sel=[];else if(add)sel=sel.includes(id)?sel.filter(q=>q!==id):[...sel, id];else sel=[id];fixSel();render();}
+
+/* === fields === */
+const C={list:()=>freeAll(), first:()=>picked()}, F1={list:()=>freeAll().map(q=>q.fx), first:()=>picked()&&picked().fx}, P0={list:()=>[project], first:()=>project}, B0={list:()=>[brush], first:()=>brush}, O0={list:()=>[opt], first:()=>opt}, every1=f=>()=>{const L=pickedAll();return L.length>0&&L.every(f);}, isPic=q=>!everywhere(q), notAdj=q=>q.kind!=='adjust';
+const fx=(S, k, l, o={})=>slide(S, F1, l, f=>f[k], (f, v)=>{f[k]=v;}, {min:FX[k][0], max:FX[k][1], def:FX[k][2], k:100, ...o});
+let chan='m', H0=null;
+{
+ const L=section('pFields', 'الدمج', ()=>sel.length>0);pickOf(L, C, 'وضع الدمج', BLENDS, q=>q.blend, (q, v)=>{q.blend=v;}, {full:true});slide(L, C, 'العتامة', q=>q.op, (q, v)=>{q.op=v;}, {k:100, unit:'%', def:1});check(L, C, 'مقصوصة على الطبقة التي تحتها', q=>q.clip, (q, v)=>{q.clip=v;});
+ const K=section('pFields', 'القناع', ()=>sel.length===1), has=q=>!!q.mask;buttons(K, [btn('أضف قناعاً', addMask)], {T:C, can:q=>!q.mask});slide(K, C, 'نعومة حافة القناع', q=>q.mf, (q, v)=>{q.mf=v;}, {max:100, step:.5, def:0, can:has});check(K, C, 'أوقف القناع مؤقتاً', q=>q.moff, (q, v)=>{q.moff=v;}, {can:has});buttons(K, [btn('عدّله بالفرشاة', ()=>{if(tool!=='mask')setTool('mask');}), btn('اعكسه', ()=>invertMask()), btn('حوّله إلى تحديد', ()=>areaFromMask()), btn('احذف القناع', ()=>{for(const q of freeAll())q.mask=null;commit();}, 'bad')], {T:C, can:has});
+ const M=section('pFields', 'المكان والحجم', every1(isPic)), pc=(l, a, b)=>num(M, C, l, q=>Math.abs(q[a]), (q, v)=>{q[a]=r5(Math.sign(q[a])*v);if(b)q[b]=r5(Math.sign(q[b])*v);}, {k:100, min:.002, max:1e3});num(M, C, 'يميناً X', q=>q.x, (q, v)=>{q.x=v;}, {min:-1e5, max:1e5});num(M, C, 'لأسفل Y', q=>q.y, (q, v)=>{q.y=v;}, {min:-1e5, max:1e5});pc('العرض %', 'sx');pc('الارتفاع %', 'sy');num(M, C, 'الدوران °', q=>q.rot, (q, v)=>{q.rot=v;}, {min:-36e3, max:36e3});buttons(M, [btn('املأ الإطار', ()=>fitLayer(true)), btn('داخل الإطار', ()=>fitLayer(false)), btn('مقاسها الأصلي', ()=>{for(const q of C.list()){q.sx=Math.sign(q.sx);q.sy=Math.sign(q.sy);}commit();}), btn('اقلب أفقياً', ()=>flipLayer('x')), btn('اقلب رأسياً', ()=>flipLayer('y'))]);
+ const G=section('pFields', 'اللون', every1(q=>q.kind==='fill'));pickOf(G, C, 'النوع', [['none', 'لون واحد'], ['line', 'تدرّج خطي'], ['round', 'تدرّج دائري']], q=>q.grad, (q, v)=>{q.grad=v;}, {full:true});color(G, C, 'التعبئة', q=>q.c1, (q, v)=>{q.c1=v;});color(G, C, 'النهاية', q=>q.c2, (q, v)=>{q.c2=v;}, {can:q=>q.grad!=='none'});num(G, C, 'زاوية التدرّج °', q=>q.ga, (q, v)=>{q.ga=v;}, {min:-360, max:360, can:q=>q.grad==='line'});
+ const W=section('pFields', 'ظل', every1(notAdj)), on=q=>q.ds;check(W, C, 'ظل خلف الطبقة', q=>q.ds, (q, v)=>{q.ds=v;});num(W, C, 'إزاحة يميناً', q=>q.dsx, (q, v)=>{q.dsx=v;}, {min:-2e3, max:2e3, can:on});num(W, C, 'إزاحة لأسفل', q=>q.dsy, (q, v)=>{q.dsy=v;}, {min:-2e3, max:2e3, can:on});slide(W, C, 'نعومة الظل', q=>q.dsb, (q, v)=>{q.dsb=v;}, {max:200, can:on});slide(W, C, 'عتامة الظل', q=>q.dso, (q, v)=>{q.dso=v;}, {k:100, unit:'%', can:on});color(W, C, 'الظل', q=>q.dsc, (q, v)=>{q.dsc=v;}, {can:on});
+ /* tone */ const T1=section('fFields', 'الضوء');fx(T1, 'exp', 'التعريض', {step:5});fx(T1, 'br', 'السطوع');fx(T1, 'con', 'التباين');fx(T1, 'hi', 'المناطق الفاتحة');fx(T1, 'shd', 'المناطق الداكنة');
+ const T2=section('fFields', 'اللون');fx(T2, 'temp', 'الحرارة');fx(T2, 'tint', 'أخضر أو أرجواني');buttons(T2, [btn('حدّد نقطة رمادية', ()=>pickColour(c=>{const[r, g, b]=rgb(c).map(v=>Math.pow(Math.max(v, .02), 2.2));for(const f of F1.list()){f.temp=0;f.tint=0;const e=q=>{const G2=[1+.45*q[0]+.2*q[1], 1-.35*q[1], 1-.45*q[0]+.2*q[1]].map((v, i)=>v*[r, g, b][i]), m=(G2[0]+G2[1]+G2[2])/3;return G2.reduce((n, v)=>n+(v/m-1)**2, 0);};let best=[0, 0], st=.5;while(st>.004){let was=best;for(const[a, z]of[[st, 0], [-st, 0], [0, st], [0, -st]]){const n=[clamp(was[0]+a, -1, 1), clamp(was[1]+z, -1, 1)];if(e(n)<e(best))best=n;}if(best===was)st/=2;}f.temp=r3(best[0]);f.tint=r3(best[1]);}commit();}, 'اضغط على شيء يجب أن يكون رمادياً أو أبيض.'))]);fx(T2, 'sat', 'التشبع');fx(T2, 'vib', 'الحيوية');fx(T2, 'hue', 'الصبغة', {k:1, unit:'°'});check(T2, F1, 'أبيض وأسود', f=>f.bw, (f, v)=>{f.bw=v;});
+ /* levels and curves share the channel */ const V1=section('fFields', 'المستويات'), cn={list:()=>[1], first:()=>1}, lv=(l, i, o)=>slide(V1, F1, l, f=>f.lev[chan][i], (f, v)=>{f.lev[chan][i]=v;if(i===0)f.lev[chan][0]=Math.min(v, f.lev[chan][2]-.01);if(i===2)f.lev[chan][2]=Math.max(v, f.lev[chan][0]+.01);}, {k:255, def:LEV[i], ...o}), chf=S=>{const e=named(el('select', {className:'in'}), 'القناة');optionsOf(e, Object.entries(CH));e.onchange=()=>{chan=e.value;TABS.fx();};field(S, 'القناة', e, ()=>{e.value=chan;}, {full:true, T:cn});};chf(V1);{const h=el('canvas', {id:'hist', className:'full'});h.setAttribute('role', 'img');named(h, 'توزيع درجات الإضاءة');V1.g.append(h);}lv('أغمق نقطة', 0);lv('الوسط', 1, {k:100, min:.1, max:4});lv('أفتح نقطة', 2);lv('أغمق ناتج', 3);lv('أفتح ناتج', 4);buttons(V1, [btn('تباين تلقائي', ()=>autoLevels(false)), btn('ألوان تلقائية', ()=>autoLevels(true)), btn('أعد المستويات', ()=>{for(const f of F1.list())f.lev=clone(FX0.lev);commit();})]);
+ const V2=section('fFields', 'المنحنيات');chf(V2);V2.g.append(el('div', {id:'cvIn', className:'full'}));
+ /* filters */ const X1=section('xFields', 'الحدة والتمويه');fx(X1, 'sh', 'زيادة الحدة', {step:5});fx(X1, 'shr', 'عرض الحدة (نقطة)', {k:1, step:.1, max:50});fx(X1, 'blur', 'تمويه (نقطة)', {k:1, step:.5, max:150});
+ const X2=section('xFields', 'مؤثرات');fx(X2, 'grain', 'حبيبات الفيلم');fx(X2, 'gsz', 'حجم الحبيبات', {k:1, step:.1, can:f=>f.grain>0});fx(X2, 'vig', 'تعتيم الأطراف أو تفتيحها');fx(X2, 'vigs', 'بداية التعتيم من الوسط', {can:f=>f.vig!==0});fx(X2, 'vigf', 'نعومة التعتيم', {can:f=>f.vig!==0});fx(X2, 'pix', 'مربعات كبيرة (نقطة)', {k:1, max:200});fx(X2, 'post', 'درجات لون قليلة', {k:1});fx(X2, 'thr', 'حد الأبيض والأسود');check(X2, F1, 'اعكس الألوان', f=>f.inv, (f, v)=>{f.inv=v;});check(X2, F1, 'لونان بدل الكل', f=>f.duo, (f, v)=>{f.duo=v;});color(X2, F1, 'الداكن', f=>f.d1, (f, v)=>{f.d1=v;}, {can:f=>f.duo});color(X2, F1, 'الفاتح', f=>f.d2, (f, v)=>{f.d2=v;}, {can:f=>f.duo});
+ const X3=section('xFields', 'إزالة الخلفية', every1(notAdj));buttons(X3, [btn('اعزل العنصر', ()=>cutOut(), 'main'), btn('خلفية سادة', ()=>dropPlain(opt.tol), 'main')], {T:C, can:q=>q.kind==='image'});slide(X3, O0, 'سماح الخلفية السادة', o=>o.tol, (o, v)=>{o.tol=v;}, {max:.6, k:100, unit:'%'});check(X3, F1, 'أزل لوناً محدداً (شاشة خضراء)', f=>f.key, (f, v)=>{f.key=v;});const key=f=>f.key;color(X3, F1, 'الخلفية المزالة', f=>f.kcol, (f, v)=>{f.kcol=v;}, {can:key});buttons(X3, [btn('خذ اللون من الصورة', ()=>{const L=F1.list(), was=L.map(f=>f.key);L.forEach(f=>{f.key=false;});touch();pickColour(c=>{L.forEach(f=>{f.kcol=c;f.key=true;});commit();}, 'اضغط على لون الخلفية.');void was;})], {T:F1, can:key});fx(X3, 'ktol', 'السماح', {can:key});fx(X3, 'ksoft', 'التدرّج عند الحافة', {can:key});fx(X3, 'kspill', 'تنظيف انعكاس اللون', {can:key});fx(X3, 'ef', 'نعومة الحواف (نقطة)', {k:1, step:.5});fx(X3, 'ee', 'تصغير الحواف (نقطة)', {k:1, step:.5});
+ buttons(section('xFields', '', ()=>sel.length>0), [btn('أعد كل التعديلات والمرشحات', ()=>{for(const q of freeAll())q.fx=mkFx();commit();}, 'bad'), btn('انسخ التعديلات', ()=>{const q=picked();if(q){clip=clone(q.fx);toast('نُسخت التعديلات.');render();}}), btn('الصقها', ()=>{if(!clip)return toast('انسخ تعديلات طبقة أولاً.');for(const q of freeAll())q.fx=clone(clip);commit();})]);
+ /* tool */ const is=(...t)=>()=>t.includes(tool), Z0=section('oFields', 'التحديد', is('area'));pickOf(Z0, O0, 'الشكل', [['rect', 'مستطيل'], ['ellipse', 'دائرة'], ['lasso', 'رسم حر'], ['wand', 'لون متشابه']], o=>o.kind, (o, v)=>{o.kind=v;});pickOf(Z0, O0, 'الطريقة', [['new', 'تحديد جديد'], ['add', 'إضافة'], ['sub', 'طرح'], ['both', 'المشترك']], o=>o.mode, (o, v)=>{o.mode=v;});slide(Z0, O0, 'السماح باختلاف اللون', o=>o.tol, (o, v)=>{o.tol=v;}, {max:.6, k:100, unit:'%', can:o=>o.kind==='wand'});check(Z0, O0, 'المتصل فقط', o=>o.near, (o, v)=>{o.near=v;}, {can:o=>o.kind==='wand'});slide(Z0, O0, 'نعومة الحافة (نقطة)', o=>o.soft, (o, v)=>{o.soft=v;}, {max:200, can:o=>o.kind!=='wand'});
+ buttons(Z0, [btn('الكل', areaAll), btn('اعكسه', areaInvert), btn('بلا تحديد', ()=>{clearSel();render();}), btn('وسّعه 4', ()=>areaGrow(4)), btn('ضيّقه 4', ()=>areaGrow(-4)), btn('نعّمه 8', ()=>areaSoft(8))], {label:'تغيير التحديد'});buttons(Z0, [btn('قناع للطبقة', ()=>addMask(), 'main'), btn('طبقة تعديل هنا', ()=>{addAdjust();clearSel();render();openTab('fx');}), btn('طبقة لون هنا', ()=>{addFill();clearSel();render();}), btn('انسخ الجزء إلى طبقة', areaToLayer), btn('قص الصورة عليه', ()=>setTool('crop'))], {label:'استعمال التحديد'});
+ const Z1=section('oFields', '', is('mask', 'brush', 'stamp')), pen=()=>tool==='brush', msk=()=>tool==='mask';pickOf(Z1, B0, 'فرشاة القناع', [['1', 'تُخفي'], ['0', 'تُظهر']], b=>b.hide?'1':'0', (b, v)=>{b.hide=v==='1';}, {full:true, can:msk});pickOf(Z1, B0, 'الفرشاة', [['0', 'ترسم'], ['1', 'تمسح']], b=>b.erase?'1':'0', (b, v)=>{b.erase=v==='1';}, {full:true, can:pen});color(Z1, B0, 'الفرشاة', b=>b.color, (b, v)=>{b.color=v;}, {can:()=>pen()&&!brush.erase});buttons(Z1, [btn('خذ لوناً من الصورة', ()=>pickColour(c=>{brush.color=c;render();}))], {T:B0, can:()=>pen()&&!brush.erase});slide(Z1, B0, 'الحجم (نقطة)', b=>b.size, (b, v)=>{b.size=v;}, {min:1, max:800});slide(Z1, B0, 'صلابة الحافة', b=>b.hard, (b, v)=>{b.hard=v;}, {k:100, unit:'%'});slide(Z1, B0, 'قوة الفرشاة', b=>b.op, (b, v)=>{b.op=v;}, {k:100, unit:'%', min:.01});buttons(Z1, [btn('حدّد مصدراً جديداً', ()=>{from1=null;stampD=null;toast('اضغط على المكان الذي تنسخ منه.');renderOver();})], {T:B0, can:()=>tool==='stamp'});
+ const Z2=section('oFields', 'القص والتعديل', is('crop'));const cr={list:()=>crop?[crop]:[], first:()=>crop};{const e=named(el('select', {className:'in'}), 'نسبة القص');optionsOf(e, RATIOS);e.onchange=()=>{setRatio(e.value);render();};field(Z2, 'نسبة القص', e, ()=>{e.value=cropR;}, {full:true, T:cr});}const live1=f=>(c, v)=>{f(c, v);keepCrop();renderOver();};slide(Z2, cr, 'تعديل الميل °', c=>c.a, live1((c, v)=>{c.a=v;}), {min:-45, max:45, step:.1, def:0});num(Z2, cr, 'عرض القص', c=>c.w, live1((c, v)=>{c.w=v;if(ratio())c.h=v/ratio();}), {min:1, max:BIG});num(Z2, cr, 'ارتفاع القص', c=>c.h, live1((c, v)=>{c.h=v;if(ratio())c.w=v*ratio();}), {min:1, max:BIG});Z2.g.append($('cropOut').parentNode);buttons(Z2, [btn('قص', applyCrop, 'main'), btn('إلغاء', ()=>setTool('move'))]);
+ section('oFields', '', is('move')).g.append(el('p', {className:'note full', textContent:'اسحب الطبقة لتحرّكها، والمقابض لتغيّر حجمها وتدوّرها. إصبعان للتكبير والتنقل. لكل أداة أخرى خيارات تظهر هنا.'}));
+ /* project */ const R=section('pjFields', 'مقاس الصورة');num(R, P0, 'العرض مع كل ما فيها', p=>p.w, (p, v)=>resizeAll(Math.round(v)), {min:1, max:BIG});num(R, P0, 'الارتفاع مع كل ما فيها', p=>p.h, (p, v)=>resizeAll(Math.round(v*p.w/p.h)), {min:1, max:BIG});num(R, P0, 'عرض الإطار فقط', p=>p.w, (p, v)=>canvasSize(Math.round(v), p.h), {min:1, max:BIG});num(R, P0, 'ارتفاع الإطار فقط', p=>p.h, (p, v)=>canvasSize(p.w, Math.round(v)), {min:1, max:BIG});buttons(R, [btn('أدر ربع دورة', quarter), btn('اقلب الصورة أفقياً', ()=>mirror('x')), btn('اقلب الصورة رأسياً', ()=>mirror('y')), btn('ادمج كل الطبقات', ()=>mergeAll())]);color(R, P0, 'الخلفية', p=>p.bg, (p, v)=>{p.bg=v;}, {none:true});
+}
+let clip=null;
+const topNote=p=>{const q=picked();$(p+'None').hidden=!!q;$(p+'Lock').hidden=!q||!q.locked;$(p+'Fields').hidden=!q;$(p+'Fields').disabled=!!q&&!freeAll().length;syncFields();};TABS.props=()=>topNote('p');TABS.fil=()=>topNote('x');TABS.fx=()=>{topNote('f');if(picked()){drawHist();curve.draw();}};TABS.tool=()=>syncTool();const syncTool=()=>{if(tab==='tool')syncFields();};TABS.ready=()=>{$('rdNote').textContent=picked()?'المظهر يُضاف طبقة تعديل فوق «'+picked().name+'».':'المظهر يُضاف طبقة تعديل فوق الكل.';};TABS.project=()=>{syncFields();renderSnaps();};
+
+/* === levels picture === */
+let histT=0, histKey='';function drawHist(){clearTimeout(histT);histT=setTimeout(()=>{const q=picked(), c=$('hist');if(!q||!GPU||tab!=='fx'||!c.clientWidth)return;const key=JSON.stringify([q.id, project.items.map(z=>z.id===q.id?[z.x, z.y, z.sx, z.sy, z.rot]:z)]);if(key!==histKey){H0=countsOf(q);histKey=key;}const w=c.clientWidth, h=90, dp=Math.min(2, devicePixelRatio||1);c.width=w*dp;c.height=h*dp;const x=c.getContext('2d');x.scale(dp, dp);const top=Math.max(1, ...[...H0[chan]].sort((a, b)=>b-a).slice(3, 4));x.fillStyle=css({m:'--muted', r:'--danger', g:'--accent', b:'--base'}[chan]);x.beginPath();x.moveTo(0, h);for(let i=0;i<256;i++)x.lineTo(i/255*w, h-Math.min(1, H0[chan][i]/top)*(h-6));x.lineTo(w, h);x.fill();x.fillStyle=css('--gold');const l=q.fx.lev[chan];for(const v of[l[0], l[0]+(l[2]-l[0])*Math.pow(.5, l[1]), l[2]])x.fillRect(clamp(v*w-1, 0, w-2), 0, 2, h);}, 60);}
+/* === curve editor: press to add a point, drag it, pull it out of the box to remove it === */
+const curve=(()=>{
+ const S=256, v=svg('svg', {viewBox:`-14 -14 ${S+28} ${S+28}`, class:'curve', tabindex:0, role:'application', direction:'ltr', 'aria-label':'منحنى الألوان. اضغط لإضافة نقطة. الأسهم تحرّك النقطة المحددة وDelete يحذفها'});$('cvIn').append(v);let at=0, dr=false;const P=()=>picked()&&picked().fx.cur[chan], all=L=>{for(const q of freeAll())q.fx.cur[chan]=clone(L);}, pos=e=>{const r=v.getBoundingClientRect(), k=(S+28)/r.width;return[((e.clientX-r.left)*k-14)/S, 1-((e.clientY-r.top)*k-14)/S];};
+ function draw(){const L=P();if(!L)return;at=clamp(at, 0, L.length-1);v.textContent='';for(const q of[0, .25, .5, .75, 1])svg('path', {class:'cg', d:`M${q*S} 0V${S}M0 ${q*S}H${S}`}, v);svg('path', {class:'cg', d:`M0 ${S}L${S} 0`}, v);const f=curveAt(L);let d='';for(let i=0;i<=64;i++)d+=(i?'L':'M')+i/64*S+' '+r3((1-f(i/64))*S);svg('path', {class:'cc k-'+chan, d}, v);L.forEach((p, i)=>svg('circle', {class:'ch'+(i===at?' on':''), cx:p[0]*S, cy:(1-p[1])*S, r:i===at?9:7}, v));}
+ v.addEventListener('pointerdown', e=>{const L=P();if(!L||!freeAll().length)return;v.setPointerCapture(e.pointerId);const[x, y]=pos(e);let b=-1, d=e.pointerType==='mouse'?.07:.1;L.forEach((p, i)=>{const n=Math.hypot(p[0]-x, p[1]-y);if(n<d){d=n;b=i;}});if(b<0){if(L.length>15)return;const N=clone(L), n=[r3(clamp(x, 0, 1)), r3(clamp(y, 0, 1))];b=N.findIndex(p=>p[0]>n[0]);if(b<0)b=N.length;if((b>0&&n[0]-N[b-1][0]<.01)||(N[b]&&N[b][0]-n[0]<.01))return;N.splice(b, 0, n);all(N);}at=b;dr=true;draw();live();});
+ const mv=(x, y)=>{const N=clone(P()), lo=at?N[at-1][0]+.01:0, hi=at<N.length-1?N[at+1][0]-.01:1;N[at]=[r3(clamp(x, lo, hi)), r3(clamp(y, 0, 1))];all(N);draw();live();};v.addEventListener('pointermove', e=>{if(dr)mv(...pos(e));});const end=e=>{if(!dr)return;dr=false;const[x, y]=pos(e);if((x<-.15||x>1.15||y<-.15||y>1.15)&&P().length>2&&at>0&&at<P().length-1)all(P().filter((_, i)=>i!==at));commit();};v.addEventListener('pointerup', end);v.addEventListener('pointercancel', end);
+ /* a finger does not move the focus by itself */ v.addEventListener('pointerup', ()=>v.focus({preventScroll:true}));
+ v.addEventListener('keydown', e=>{const L=P(), d={ArrowLeft:[-1, 0], ArrowRight:[1, 0], ArrowUp:[0, 1], ArrowDown:[0, -1]}[e.key];if(!L||!freeAll().length)return;if(d){const k=e.shiftKey?.05:.01;mv(L[at][0]+d[0]*k, L[at][1]+d[1]*k);commit();}else if(e.key==='Delete'&&at>0&&at<L.length-1){all(L.filter((_, i)=>i!==at));commit();}else if(e.key==='PageDown'||e.key==='PageUp'){at=clamp(at+(e.key==='PageDown'?1:-1), 0, L.length-1);draw();}else return;e.preventDefault();e.stopPropagation();});const r=el('div', {className:'row'}, btn('منحنى S', ()=>{all([[0, 0], [.25, .18], [.75, .83], [1, 1]]);commit();}), btn('باهت', ()=>{all([[0, .1], [.3, .32], [1, .93]]);commit();}), btn('أعد المنحنى', ()=>{all(clone(LINE));commit();}));$('cvIn').append(r);return{draw};
+})();
+
+/* === layers, top first === */
+TABS.layers=()=>{
+ fill($('laList'), [sel, onMask, project.items.map(q=>[q.id, q.name, q.kind, q.hidden, q.locked, q.clip, q.op, q.blend, !!q.mask, q.moff])], ul=>{for(const q of[...project.items].reverse()){const on=sel.includes(q.id), one=on&&sel.length===1, b=el('button', {type:'button', className:'nm', onclick:e=>select(q.id, $('multi').checked||e.shiftKey||e.ctrlKey)}, icon(KIND_IC[q.kind]), el('span', {textContent:(q.clip?'↳ ':'')+q.name}), el('small', {textContent:[q.mask?(q.moff?'قناع موقوف':'قناع'):'', q.blend!=='normal'?BLENDS.find(z=>z[0]===q.blend)[1].replace(/ \(.*/, ''):'', q.op<1?Math.round(q.op*100)+'%':''].filter(Boolean).join(' · ')})), li=el('li', {className:one?'st on':'st'});b.dataset.f=q.id+'n';b.setAttribute('aria-pressed', on);li.append(el('div', {className:'lay'+(on?' on':'')+(q.hidden?' off':'')}, b, button('ib', (q.hidden?'إظهار ':'إخفاء ')+q.name, q.hidden?'eyeoff':'eye', ()=>{const z=itemOf(q.id);z.hidden=!z.hidden;commit();}, q.id+'e'), button('ib'+(q.locked?' act':''), (q.locked?'فتح قفل ':'قفل ')+q.name, q.locked?'lock':'unlock', ()=>{const z=itemOf(q.id);z.locked=!z.locked;commit();}, q.id+'k')));if(one)li.append(nameInput(q.name, 'اسم الطبقة', v=>{itemOf(q.id).name=v;}, q.id+'m'), el('div', {className:'row', style:'margin-top:4px'}, button('ib', 'للأعلى', 'up', ()=>raise(1), q.id+'u', project.items.at(-1)===q), button('ib', 'للأسفل', 'down', ()=>raise(-1), q.id+'d', project.items[0]===q), button('ib', 'تكرار الطبقة', 'copy', duplicate, q.id+'c'), button('ib', q.mask?'تعديل القناع':'إضافة قناع', 'mask', ()=>{if(q.mask)setTool('mask');else addMask();}, q.id+'s'), button('ib', 'حذف الطبقة', 'trash', remove, q.id+'x', q.locked)));ul.append(li);}});
+ $('laEmpty').hidden=project.items.length>0;$('laCount').textContent=project.items.length?count(project.items.length, 'طبقة واحدة', 'طبقتان', 'طبقات'):'';$('laMany').hidden=sel.length<2;
+};
+$('multi').onchange=e=>{if(!e.target.checked&&sel.length>1)select(sel[0]);};$('laDel').onclick=remove;$('laDup').onclick=duplicate;
+
+/* === whole screen === */
+const CTX={area:()=>[...[['rect', 'مستطيل'], ['ellipse', 'دائرة'], ['lasso', 'حر'], ['wand', 'لون']].map(([k, n])=>{const b=btn(n, ()=>{opt.kind=k;render();});b.setAttribute('aria-pressed', opt.kind===k);return b;}), ...(area1?[btn('قناع', ()=>addMask(), 'main'), btn('بلا تحديد', ()=>{clearSel();render();})]:[])], mask:()=>[['إخفاء', true], ['إظهار', false]].map(([n, v])=>{const b=btn(n, ()=>{brush.hide=v;render();});b.setAttribute('aria-pressed', brush.hide===v);return b;}).concat(btn('تم', ()=>setTool('move'), 'main')), brush:()=>[['ارسم', false], ['امسح', true]].map(([n, v])=>{const b=btn(n, ()=>{brush.erase=v;render();});b.setAttribute('aria-pressed', brush.erase===v);return b;}).concat(btn('تم', ()=>setTool('move'), 'main')), stamp:()=>[btn('مصدر جديد', ()=>{from1=null;stampD=null;toast('اضغط على المكان الذي تنسخ منه.');renderOver();}), btn('تم', ()=>setTool('move'), 'main')], crop:()=>[btn('قص', applyCrop, 'main'), btn('إلغاء', ()=>setTool('move'))]};let ctxKey='';
+function syncCtx(){const k=JSON.stringify([tool, opt.kind, !!area1, brush.hide, brush.erase]);if(k===ctxKey)return;ctxKey=k;const b=$('ctx'), f=CTX[tool];b.hidden=!f;b.replaceChildren(...(f?f():[]));}
+const TOOLS={bMove:'move', bArea:'area', bMask:'mask', bBrush:'brush', bStamp:'stamp', bCrop:'crop'};
+function live(){renderOver();touch();queueSave();if(D&&tab==='props')syncFields();if(tab==='fx'&&!D)drawHist();}
+function render(){fixSel();renderOver();touch();syncCtx();for(const id in TOOLS)$(id).setAttribute('aria-pressed', tool===TOOLS[id]);$('bUndo').disabled=!undoS.length;$('bRedo').disabled=!redoS.length;$('hello').hidden=project.items.length>0;if(tab)TABS[tab]();tidyLater();}
+let tidyT=0;const tidyLater=()=>{clearTimeout(tidyT);tidyT=setTimeout(tidy, 1500);};
+
+/* === ready looks: each is one adjustment layer whose numbers stay open to change === */
+const cu=(...P)=>({...clone(FX0.cur), m:P}), LOOKS={
+ clear:['واضح ومشرق', {exp:.25, con:.15, shd:.3, hi:-.2, vib:.3, sh:.5, shr:1.2}], vivid:['ألوان قوية', {con:.25, vib:.6, sat:.12}], warm:['دافئ', {temp:.35, exp:.1, con:.1, vib:.15}], cool:['بارد', {temp:-.35, tint:-.05, con:.1}],
+ film:['فيلم قديم', {cur:cu([0, .09], [.28, .27], [.75, .8], [1, .94]), sat:-.2, temp:.15, grain:.3, gsz:1.6, vig:-.25}], fade:['باهت هادئ', {cur:cu([0, .14], [.4, .43], [1, .92]), sat:-.3}], cine:['سينمائي', {cur:{...cu([0, .02], [.25, .2], [.75, .8], [1, .98]), r:[[0, 0], [.3, .26], [.8, .86], [1, 1]], b:[[0, .07], [.4, .42], [1, .9]]}, con:.1, vig:-.3}],
+ bw:['أبيض وأسود', {bw:true, con:.2}], noir:['أسود درامي', {bw:true, cur:cu([0, 0], [.3, .15], [.7, .85], [1, 1]), con:.3, grain:.25, vig:-.5}], sepia:['بني عتيق', {bw:true, duo:true, d1:'#2b1a0e', d2:'#f6e3c0'}], brand:['أخضر وذهبي', {duo:true, d1:'#06281f', d2:'#ffe2a0', con:.15}], night:['ليل', {exp:-1.1, temp:-.5, sat:-.25, con:.15, vig:-.35}], soft:['ضباب ناعم', {cur:cu([0, .12], [.5, .58], [1, 1]), con:-.2, sat:-.1, vig:.25}], poster:['ملصق', {post:5, con:.3, sat:.3}]
+};
+for(const[k, [n]]of Object.entries(LOOKS))$('lkBtns').append(btn(n, ()=>useLook(k)));
+function useLook(k){const q=addAdjust(LOOKS[k][1], LOOKS[k][0]);toast('أُضيف «'+LOOKS[k][0]+'». غيّر قوته من عتامة الطبقة.');return q;}
+/* small jobs people do every day */
+const JOBS={passport:['خلفية بيضاء للمنتج', async()=>{const q=photo();if(!q)return;await cutOut();const p=picked();if(!p||!p.mask)return;project.bg='#ffffff';Object.assign(p, {ds:true, dsx:0, dsy:Math.round(project.h*.012), dsb:Math.round(project.h*.02), dso:.3});commit();}], focus:['موّه الخلفية', async()=>{const q=photo();if(!q)return;await cutOut();const p=picked();if(!p||!p.mask)return;const b=clone(p);b.id=uid('l');b.name=uniq('خلفية مموهة');b.mask=null;b.fx.blur=r3(Math.max(4, project.w*.008));project.items.splice(project.items.indexOf(p), 0, b);commit();}], pop:['العنصر ملون وما حوله رمادي', async()=>{const q=photo();if(!q)return;await cutOut();const p=picked();if(!p||!p.mask)return;const b=clone(p);b.id=uid('l');b.name=uniq('خلفية رمادية');b.mask=null;b.fx.bw=true;project.items.splice(project.items.indexOf(p), 0, b);commit();}], light:['بقعة ضوء', ()=>{const q=addAdjust({exp:-1, sat:-.1}, 'بقعة ضوء'), [w, h]=maskSize(q), a=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)a[y*w+x]=clamp((Math.hypot((x/w-.5)*2, (y/h-.5)*2)-.35)/.7, 0, 1);q.mask=holdCanvas(fromGray(a, w, h), 'قناع').id;commit();}]};
+for(const[n, f]of Object.values(JOBS))$('jbBtns').append(btn(n, ()=>f()));
+
+/* === adding and opening === */
+const dAdd=$('dAdd'), addBtn=(box, t, fn)=>$(box).append(btn(t, ()=>{dAdd.close();fn();}));$('bAdd').onclick=()=>dAdd.showModal();$('adX').onclick=()=>dAdd.close();addBtn('adNew', 'صورة من جهازك', ()=>$('fileAny').click());addBtn('adNew', 'ألصق صورة', async()=>{try{for(const c of await navigator.clipboard.read()){const t=c.types.find(z=>z.startsWith('image/'));if(t)return addFiles([new File([await c.getType(t)], 'صورة ملصقة.png', {type:t})]);}toast('لا صورة في الحافظة.');}catch(e){toast('المتصفح لم يسمح بقراءة الحافظة. استعمل Ctrl+V.');}});addBtn('adNew', 'طبقة رسم فارغة', ()=>{flush();addPaint();commit();if(tool!=='brush')setTool('brush');});addBtn('adNew', 'لون', ()=>addFill());addBtn('adNew', 'تدرّج', ()=>addFill({grad:'line'}));
+for(const[n, f]of[['تعديل فارغ', {}], ['تباين', {con:.25}], ['تشبع', {vib:.4}], ['أبيض وأسود', {bw:true}], ['منحنى', {cur:cu([0, 0], [.25, .18], [.75, .83], [1, 1])}], ['تمويه', {blur:12}], ['أطراف داكنة', {vig:-.5}]])addBtn('adAdj', n, ()=>{addAdjust(f, n==='تعديل فارغ'?'تعديل':n);openTab(f.blur||f.vig?'fil':'fx');});
+/* the first photo of an empty project sets its size */
+async function addFiles(files){
+ const bad=[];let n=0;for(const f of files){try{if(/\.json$/i.test(f.name)){await importText(await f.text());continue;}if(!f.type.startsWith('image/')&&!/\.svg$/i.test(f.name)){bad.push(f.name);continue;}const a=await addPicture(f);flush();const first=!project.items.length;if(first){project.w=a.w;project.h=a.h;clearSel();if(project.name==='صورة بلا اسم'){project.name=f.name.replace(/\.\w+$/, '').slice(0, 80)||project.name;$('pname').value=project.name;}}const k=Math.min(1, project.w/a.w, project.h/a.h), q=mkLayer('image', f.name.replace(/\.\w+$/, '').slice(0, 60)||'صورة', {asset:a.id, w:a.w, h:a.h, sx:r5(k), sy:r5(k)});insert(q);commit();if(first)fit();n++;}catch(e){bad.push(f.name);}}
+ if(bad.length)toast('لم تُفتح: '+bad.join('، ')+'. المقبول: صور PNG وJPEG وWebP وGIF وSVG.');else if(n>1)toast('أُضيفت '+count(n, '', 'صورتان', 'صور')+'.');return n;
+}
+$('fileAny').onchange=async e=>{const L=[...e.target.files];e.target.value='';if(L.length)await addFiles(L);};$('hOpen').onclick=()=>$('fileAny').click();addEventListener('paste', e=>{const L=[...(e.clipboardData?e.clipboardData.files:[])].filter(f=>f.type.startsWith('image/'));if(L.length){e.preventDefault();addFiles(L);}});
+
+/* === writing pictures out === */
+const menu=$('dMenu'), rest=()=>new Promise(r=>setTimeout(r));const TYPES={'image/jpeg':'jpg', 'image/png':'png', 'image/webp':'webp'};
+/* bg: JPEG cannot be see-through, so it gets a colour behind */
+async function exportPicture({type='image/png', q=.9, k=1}={}){flush();await useAll();let c=pictureOf(k);if(type==='image/jpeg'&&project.bg==='none'){const n=newCanvas(c.width, c.height), x=n.getContext('2d');x.fillStyle='#fff';x.fillRect(0, 0, n.width, n.height);x.drawImage(c, 0, 0);c=n;}const b=await new Promise(r=>c.toBlob(r, type, q));touch();if(!b)throw new Error('الصورة أكبر مما يسمح به المتصفح. اختر مقاساً أصغر.');if(b.type!==type)throw new Error('هذا المتصفح لا يكتب هذه الصيغة. اختر PNG أو JPEG.');return b;}
+const mb=n=>n<1e6?Math.max(1, Math.round(n/1024))+' ك.ب':show2(n/1048576)+' م.ب', wants=()=>({type:$('xType').value, q:$('xQ').value/100, k:toNum($('xW').value)/project.w||1});
+async function run(fn){$('xBusy').hidden=false;await rest();await rest();try{return await fn();}catch(e){toast(/[\u0600-\u06ff]/.test(e.message)?e.message:'تعذر التصدير. جرّب مقاساً أصغر.');return null;}finally{$('xBusy').hidden=true;}}
+const syncX=()=>{const w=clamp(Math.round(toNum($('xW').value)||project.w), 1, 16384);$('xW').value=w;$('xH').textContent='× '+Math.max(1, Math.round(w*project.h/project.w));$('xQL').textContent=$('xQ').value+'%';$('xQB').hidden=$('xType').value==='image/png';$('xSay').textContent='';};for(const id of['xType', 'xW'])$(id).onchange=syncX;$('xQ').oninput=syncX;for(const[t, k]of[['الأصلي', 1], ['النصف', .5], ['الضعف', 2]])$('xKs').append(btn(t, ()=>{$('xW').value=Math.round(project.w*k);syncX();}));
+$('mCheck').onclick=()=>run(async()=>{const b=await exportPicture(wants());$('xSay').textContent='حجم الملف: '+mb(b.size);});$('mSaveP').onclick=()=>run(async()=>{const o=wants(), b=await exportPicture(o);menu.close();download(b, safe(project.name)+'.'+TYPES[o.type]);toast('جُهزت الصورة: '+mb(b.size)+'.');});$('mCopy').onclick=()=>run(async()=>{const b=await exportPicture({k:wants().k});try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);menu.close();toast('نُسخت الصورة.');}catch(e){toast('المتصفح لم يسمح بالنسخ.');}});
+const LABS={video:'الفيديو', motion:'الموشن', '3d':'ثلاثي الأبعاد'};optionsOf($('xLab'), Object.entries(LABS));$('mSend').onclick=()=>run(async()=>{const lab=$('xLab').value, b=await exportPicture({k:Math.min(1, wants().k)}), k='inbox:'+lab;try{const L=await idb('readonly', s=>s.get(k))||[];L.push({kind:'image', name:project.name, dataUrl:await toUrl(await b.arrayBuffer(), b.type)});await idb('readwrite', s=>s.put(L, k));localStorage.setItem(PING, String(Date.now()));menu.close();toast('وصلت إلى معمل '+LABS[lab]+'. افتحه لتجدها.');}catch(e){toast('تعذر الإرسال. صدّر الصورة ثم أضفها هناك.');}});
+$('bMenu').onclick=()=>{flush();$('xW').value=project.w;syncX();const no=!project.items.length||!GPU;for(const id of['mSaveP', 'mCheck', 'mCopy', 'mSend'])$(id).disabled=no;menu.showModal();};$('mClose').onclick=()=>menu.close();
+$('mSave').onclick=()=>{menu.close();flush();download(serialize(), safe(project.name)+'.hatimage.json', 'application/json');toast('حُفظ المشروع بطبقاته وصوره.');};let changed=false;const notBlank=()=>changed||project.items.length>0;
+async function importText(s){let p;try{p=normProject(JSON.parse(s));}catch(e){toast(e instanceof SyntaxError?'الملف تالف أو ليس JSON.':e.message);return false;}if(notBlank()&&!await ask('فتح المشروع؟', 'سيحل الملف محل الصورة الحالية ولقطاتها. احفظ ملف المشروع الحالي أولاً إن كنت تحتاجه.', 'افتح واستبدل'))return false;await useProject(p);changed=true;queueSave();return true;}
+$('mOpen').onclick=()=>{menu.close();$('fileJson').click();};$('fileJson').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await importText(await f.text());};optionsOf($('nPreset'), Object.entries(PRESETS).map(([k, v])=>[k, v[0]]));$('mNew').onclick=async()=>{const k=$('nPreset').value;menu.close();if(notBlank()&&!await ask('صورة جديدة؟', 'ستُحذف الصورة الحالية ولقطاتها من هذا الجهاز.', 'احذف وابدأ'))return;const p=newProject(k);await useProject(Object.assign({}, p));changed=false;queueSave();};
+async function receive(x){if(x.kind==='palette'){setSwatches(x.colors);return toast('وصلت ألوان «'+x.name+'». تجدها داخل كل خانة لون.');}if(x.kind==='doc')return importText(x.json);await addFiles([await itemFile(x)]);}
+
+/* === buttons and keys === */
+for(const id in TOOLS)$(id).onclick=()=>setTool(TOOLS[id]);$('zIn').onclick=()=>zoomTo(view.z*1.4);$('zOut').onclick=()=>zoomTo(view.z/1.4);$('zlabel').onclick=()=>{if(fitted)zoomTo(1/Math.min(2, devicePixelRatio||1));else fit();};const eye1=v=>{if(before===v)return;before=v;$('bBefore').setAttribute('aria-pressed', v);touch();};$('bBefore').onclick=()=>{eye1(!before);toast(before?'هذا الأصل قبل التعديلات.':'هذه الصورة بعد التعديلات.');};
+function nudge(x, y){const L=freeAll().filter(q=>!everywhere(q));for(const q of L){q.x=r3(q.x+x);q.y=r3(q.y+y);}if(L.length)commit();}
+document.addEventListener('keydown', e=>{
+ if(document.querySelector('dialog[open]'))return;const m=e.ctrlKey||e.metaKey, code=e.code, n=e.shiftKey?10:1;if(typingIn(e.target)){if(e.key==='Escape')e.target.blur();return;}const size=k=>{brush.size=clamp(Math.round(brush.size*k+(k>1?1:-1)), 1, 800);renderOver();syncTool();};
+ const act=m?{KeyZ:e.shiftKey?redo:undo, KeyY:redo, KeyD:()=>{clearSel();render();}, KeyJ:()=>area1?areaToLayer():duplicate(), KeyA:areaAll, KeyI:e.shiftKey?areaInvert:()=>{for(const q of freeAll())q.fx.inv=!q.fx.inv;commit();}, KeyS:()=>{flush();saveNow();toast('حُفظ على هذا الجهاز.');}, KeyE:()=>mergeAll(), Digit0:fit, Digit1:()=>zoomTo(1/Math.min(2, devicePixelRatio||1)), Equal:()=>zoomTo(view.z*1.4), Minus:()=>zoomTo(view.z/1.4)}[code]:{KeyV:()=>setTool('move'), KeyM:()=>{opt.kind='rect';if(tool!=='area')setTool('area');else render();}, KeyL:()=>{opt.kind='lasso';if(tool!=='area')setTool('area');else render();}, KeyW:()=>{opt.kind='wand';if(tool!=='area')setTool('area');else render();}, KeyB:()=>setTool('brush'), KeyQ:()=>setTool('mask'), KeyS:()=>setTool('stamp'), KeyC:()=>setTool('crop'), KeyX:()=>{brush.hide=!brush.hide;render();}, BracketLeft:()=>size(1/1.15), BracketRight:()=>size(1.15), Backslash:()=>eye1(true), Space:()=>{hand=true;over.dataset.hand=1;}, ArrowLeft:()=>nudge(-n, 0), ArrowRight:()=>nudge(n, 0), ArrowUp:()=>nudge(0, -n), ArrowDown:()=>nudge(0, n), Delete:remove, Backspace:remove, Enter:()=>crop&&applyCrop(), Escape:()=>{if(ST)strokeEnd(false);else if(D)undoDrag();else if(picking){picking=null;delete over.dataset.pick;}else if(tool!=='move')setTool('move');else if(area1){clearSel();render();}else select(null);}}[code];
+ if(!act)return;const t=e.target;if(/^(Space|Enter|Arrow)/.test(code)&&(t.type==='range'||(/^(Space|Enter)$/.test(code)&&(t.tagName==='BUTTON'||t.type==='checkbox'))||t.closest('.curve')))return;e.preventDefault();act();
+});
+document.addEventListener('keyup', e=>{if(e.code==='Space'){hand=false;delete over.dataset.hand;}if(e.code==='Backslash')eye1(false);});
+addEventListener('dragover', e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault();});addEventListener('drop', e=>{if(e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();addFiles([...e.dataTransfer.files]);}});
+
+/* === start === */
+startPage();new ResizeObserver(()=>{if(fitted)fit();else moved();}).observe(wrap);last=snap();$('pname').value=project.name;openTab(innerWidth>=900?'layers':null);render();requestAnimationFrame(fit);
+window.HatImageLab={get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get selection(){return sel;}, get frames(){return frameNo;}, get tool(){return tool;}, get view(){return{...view};}, get crop(){return crop&&{...crop};}, get area(){return hasSel();}, get brush(){return{...brush};}, get held(){return[A.size, [...A.values()].filter(a=>a.src).length, GPU?GPU.tex.size:0];}, ready:loadFonts().then(loadSaved).then(takeInbox), importText, select:id=>{sel=[id].flat().filter(Boolean);render();}, undo, redo, saveNow, addFiles, exportPicture, useLook, addAdjust, setTool, dropPlain, cutOut, setBrush:o=>{Object.assign(brush, o);render();}, setOpt:o=>{Object.assign(opt, o);render();}, job:k=>JOBS[k][1](), toPx:(x, y)=>{const p=toPx(x, y), r=wrap.getBoundingClientRect();return[p[0]+r.left, p[1]+r.top];}, handle:id=>{const h=H1.find(q=>q.id===id), r=wrap.getBoundingClientRect();return h&&[h.x+r.left, h.y+r.top];}, picture:k=>pictureOf(k), dots:(x, y, w=1, h=1, k=1)=>[...dots(x, y, w, h, k, {hq:true})], areaAt:(x, y)=>area1?ctxOf(area1).getImageData(Math.floor(x*area1.width/project.w), Math.floor(y*area1.height/project.h), 1, 1).data[3]:0};
+})();
+</script>
+</body>
+</html>

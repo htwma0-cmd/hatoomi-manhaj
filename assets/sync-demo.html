@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجربة المزامنة — حتومي</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#f7f4ed; --panel:#ffffff; --line:rgba(18,48,36,.45); --text:#15241e; --muted:#55675e;
+  --accent:#0f6b53; --on-accent:#ffffff; --danger:#a63419; --tap:46px;
+  --font:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--font)}
+main{max-width:560px;margin:0 auto;padding:20px 16px;display:grid;gap:16px}
+h1,p{margin:0}
+h1{font-size:23px}
+[hidden]{display:none!important}
+label.field{display:grid;gap:4px;font-weight:600}
+input[type=text],textarea{width:100%;min-height:var(--tap);padding:10px 12px;font:inherit;font-weight:400;color:inherit;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:var(--tap);font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--accent);border-radius:12px;
+  background:var(--panel);color:var(--accent)}
+button.primary{background:var(--accent);color:var(--on-accent)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:center;gap:10px;min-height:var(--tap)}
+.check input{width:22px;height:22px;accent-color:var(--accent)}
+.muted{color:var(--muted);font-size:14px}
+.error{color:var(--danger);font-weight:600}
+pre{margin:0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:13px;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>تجربة المزامنة</h1>
+
+  <p id="fileNote" class="error" hidden>هذه الصفحة لا تعمل بالنقر المزدوج، لأن المتصفح يمنع تحميل ملف sync-client.js من القرص. شغّلها من خادم محلي على رابط يبدأ بـ http://localhost</p>
+
+  <div id="app" hidden style="display:grid;gap:16px">
+    <p class="muted">الخادم هنا وهمي، ويحفظ داخل هذا المتصفح فقط.</p>
+    <div>
+      <label class="field">رابط الربط
+        <input id="link" type="text" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="linkHint"></label>
+      <p id="linkHint" class="muted">الجزء الذي بعد علامة # فيه المفتاح السري، ولا يصل إلى الخادم. كل من معه الرابط يستطيع قراءة البيانات.</p>
+    </div>
+    <label class="field">بيانات هذا الجهاز
+      <textarea id="note">ورد اليوم: صفحة 12</textarea></label>
+    <div class="row">
+      <button id="push" class="primary" type="button">رفع</button>
+      <button id="pull" type="button">تنزيل</button>
+    </div>
+    <label class="check"><input id="offline" type="checkbox"> محاكاة انقطاع الاتصال</label>
+    <p id="message" role="status"></p>
+    <p id="status" class="muted"></p>
+    <details><summary>ما المحفوظ على الخادم؟</summary><pre id="server" dir="ltr"></pre></details>
+  </div>
+</main>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const SERVER_KEY = 'hatoomi.syncdemo.server';
+const readServer = () => JSON.parse(localStorage.getItem(SERVER_KEY) || '{}');
+
+// Fake server: answers /api/sync/<code> as the contract says, everything else is untouched.
+const NOTHING_SAVED = { version: 0, data: null };
+const realFetch = window.fetch.bind(window);
+window.fetch = async (url, options = {}) => {
+  const match = /^\/api\/sync\/([^/?]+)$/.exec(url);
+  if (!match) return realFetch(url, options);
+  if ($('offline').checked) throw new TypeError('demo: offline');
+  const db = readServer();
+  if (options.method === 'POST') {
+    db[match[1]] = JSON.parse(options.body);
+    localStorage.setItem(SERVER_KEY, JSON.stringify(db));
+    return Response.json({ ok: true });
+  }
+  return Response.json(db[match[1]] || NOTHING_SAVED);
+};
+
+function showStatus(client) {
+  const s = client.getStatus();
+  const last = s.lastSyncAt ? new Date(s.lastSyncAt).toLocaleString('ar-EG') : 'لم تتم بعد';
+  $('status').textContent = 'آخر مزامنة: ' + last +
+    (s.needsChoice ? ' · توجد نسخة أحدث على الخادم، اختر رفع أو تنزيل' : s.pending ? ' · توجد مزامنة في الانتظار' : '');
+  $('push').disabled = $('pull').disabled = s.busy;
+  $('server').textContent = (s.code || '') + '\n' + JSON.stringify(readServer()[s.code] || NOTHING_SAVED, null, 2);
+}
+
+function showMessage(text, isError) {
+  $('message').textContent = text;
+  $('message').className = isError ? 'error' : '';
+}
+
+async function start() {
+  const client = await import('./sync-client.js');
+  $('app').hidden = false;
+  let acting = false; // true while a button's own work runs
+  let wasPending = client.getStatus().pending;
+  window.addEventListener('hatoomi-sync', ({ detail }) => {
+    // The queue is sent in the background, so this event is the only report of it.
+    if (!acting && !detail.busy) {
+      if (detail.lastError) showMessage(detail.lastError.message, true);
+      else if (wasPending && !detail.pending) showMessage('أُرسلت المزامنة التي كانت في الانتظار.');
+    }
+    wasPending = detail.pending;
+    showStatus(client);
+  });
+
+  const run = async action => {
+    acting = true;
+    try {
+      if ($('link').value.trim() !== client.getLink()) {
+        await client.connect($('link').value);
+        $('link').value = client.getLink();
+      }
+      const done = await action();
+      if (done.action === 'pulled') $('note').value = done.state.note;
+      showMessage(done.message);
+    } catch (err) { showMessage(err.message, true); }
+    acting = false;
+  };
+  $('push').onclick = () => run(() => client.push({ note: $('note').value }));
+  $('pull').onclick = () => run(() => client.pull());
+  $('offline').onchange = () => { if (!$('offline').checked) window.dispatchEvent(new Event('online')); };
+
+  // A link from another device arrives after '#'. Take it out of the address bar, then wait
+  // for a button press: connecting to a stranger's link must be the person's own choice.
+  const takeLink = () => {
+    if (!location.hash.startsWith('#sync=')) return;
+    $('link').value = location.href;
+    history.replaceState(null, '', location.pathname + location.search);
+    showMessage('وصل رابط ربط. اضغط تنزيل لجلب بياناته إلى هذا الجهاز.');
+  };
+  $('link').value = client.getLink() || client.createCode().link;
+  showStatus(client);
+  takeLink();
+  window.addEventListener('hashchange', takeLink);
+}
+
+// From file:// the browser refuses to import sync-client.js, so explain instead of failing.
+if (!location.protocol.startsWith('http')) $('fileNote').hidden = false;
+else start();
+</script>
+</body>
+</html>
