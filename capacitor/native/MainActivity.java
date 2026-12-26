@@ -87,6 +87,13 @@ public class MainActivity extends BridgeActivity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        /* 1.6.2 — بدون زووم في WebView: إغلاق supportZoom/builtInZoom + احترام meta viewport + textZoom 100 */
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(false);
+        s.setTextZoom(100);
         web.setBackgroundColor(0xFF07130F);
 
         try {
