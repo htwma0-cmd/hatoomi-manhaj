@@ -1,6 +1,6 @@
 // v1.3.0: نسخة ١.٣.٠ — يضيف الإنجليزية A1–C1 والألمانية B1/B2 وعيّنات سطح المكتب والتصميم إلى الـshell (شبكة أولاً ثم الـshell)
-const SHELL_VER = 'hatoomi-shell-v1.6.2';
-const APP_VER = 'v1.6.2';
+const SHELL_VER = 'hatoomi-shell-v1.6.6';
+const APP_VER = 'v1.6.6';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/design-lab-layout.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tokens.css', '/components.css', '/components.js', '/desktop.css', '/desktop.js', '/adhkar.html', '/adhkar.json', '/makharij-3d.html', '/tashmi-verify.js', '/tajweed-content.json', '/reciter-path.json', '/secretary.html', '/secretary-logic.js', '/secretary-sw.js', '/sync-client.js', '/english-trainer.html', '/english-games.html', '/german-b1b2.html', '/desktop-sample-a.html', '/desktop-sample-b.html', '/desktop-sample-c.html', '/design-samples-a.html', '/design-samples-b.html', '/design-samples-c.html', '/sync-demo.html', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json', '/english-exam.html', '/english-exam-awl.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-practice.json', '/german-games.html', '/german-games.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-a1a2-words.json', '/german-extra.json', '/design-lab-video.html', '/design-lab-motion.html', '/design-lab-3d.html', '/design-lab-images.html'];
 const FRAME_PAGES = { '/secretary.html': 'السكرتير', '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد', '/design-lab-layout.html': 'التخطيط والنشر', '/english-trainer.html': 'كورس الإنجليزية', '/english-games.html': 'ألعاب الإنجليزية', '/german-b1b2.html': 'الألمانية B1/B2', '/desktop-sample-a.html': 'تخطيط سطح المكتب A', '/desktop-sample-b.html': 'تخطيط سطح المكتب B', '/desktop-sample-c.html': 'تخطيط سطح المكتب C', '/design-samples-a.html': 'عيّنة تصميم A', '/design-samples-b.html': 'عيّنة تصميم B', '/design-samples-c.html': 'عيّنة تصميم C', '/sync-demo.html': 'تجربة المزامنة', '/adhkar.html': 'الأذكار', '/adhkar.json': 'الأذكار', '/english-exam.html': 'امتحانات الإنجليزية', '/german-games.html': 'ألعاب الألمانية', '/design-lab-video.html': 'الفيديو', '/design-lab-motion.html': 'الموشن', '/design-lab-3d.html': 'ثلاثي الأبعاد', '/design-lab-images.html': 'محرر الصور', '/makharij-3d.html': 'المخارج 3D' };
 const PAGES = 'hatoomi-pages-v1';
@@ -87,14 +87,16 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   // v0.9-32: مختبر التصميم صفحة مستقلة داخل iframe — شبكة أولاً ثم كاش الـshell (ولا تروح لمعالج التنقل)
-  if (url.origin === self.location.origin && url.pathname === '/design-lab.html') {
+  // v1.6.3: يشمل مختبر الصور (design-lab-images.html) معه
+  if (url.origin === self.location.origin && (url.pathname === '/design-lab.html' || url.pathname === '/design-lab-images.html')) {
+    const pth = url.pathname;
     e.respondWith((async () => {
       let hit = null;
-      try { const c0 = await caches.open(SHELL_VER); hit = await c0.match('/design-lab.html'); } catch (err) {}
+      try { const c0 = await caches.open(SHELL_VER); hit = await c0.match(pth); } catch (err) {}
       try {
         const res = await fetchT(req, 8000);
         if (res && res.ok) {
-          try { const c1 = await caches.open(SHELL_VER); c1.put('/design-lab.html', res.clone()).catch(() => {}); } catch (err) {}
+          try { const c1 = await caches.open(SHELL_VER); c1.put(pth, res.clone()).catch(() => {}); } catch (err) {}
           return res;
         }
       } catch (err) {}

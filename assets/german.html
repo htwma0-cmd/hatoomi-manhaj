@@ -562,7 +562,7 @@ function sorter(items, { bank, line = [], end = '', column = false, names, empty
 }
 
 /* ===== 1. Names and saved state ===== */
-const KEY = 'hatoomi-german.v1';
+const KEY = 'hatoomi.german.v1', OLD_KEY = 'hatoomi-german.v1';
 const LEVELS = { a1:'A1', a2:'A2', b1:'B1', b2:'B2' };
 KIND.other = 'كلمة أو عبارة';
 // Every kind of question belongs to one skill; the measures on the progress page add them up
@@ -619,7 +619,7 @@ function firstState() {
   const a = stored('hatoomi-german-trainer.v1'), b = stored('hatoomi-german-b1b2.v1');
   return clean({ v:1, cards:{ ...Object.fromEntries(Object.entries(a?.cards || {}).map(([id, c]) => [id.replace(':', '.'), c])), ...b?.cards }, exams:b?.exams, drafts:b?.drafts })?.state || blank();
 }
-let storageOk = true, state = clean(stored(KEY))?.state || firstState();
+let storageOk = true, state = clean(stored(KEY) || stored(OLD_KEY))?.state || firstState();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch { storageOk = false; } }
 
 /* ===== 2. Level data ===== */
