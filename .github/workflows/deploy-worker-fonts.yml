@@ -1,0 +1,35 @@
+name: deploy-worker-fonts
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download worker v87
+        run: |
+          curl -fsSL -o worker.js "https://github.com/htwma0-cmd/hatoomi-manhaj/releases/download/v1.6.8/worker.v87.mjs"
+          node --check worker.js
+          wc -c worker.js
+      - name: Upload version
+        id: ver
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          cat > metadata.json <<'JSON'
+          {"main_module":"worker.js","compatibility_date":"2024-11-01","bindings":[{"type":"durable_object_namespace","name":"SYNC","class_name":"SyncStore","namespace_id":"2e501bb06801459393a68503e3ff5881"}]}
+          JSON
+          code=$(curl -sS -o ver.json -w "%{http_code}" -X POST "https://api.cloudflare.com/client/v4/accounts/916c04e4e5b8ebb67f7fff1c7120aea3/workers/scripts/hatoomi/versions" -H "Authorization: Bearer $CF_TOKEN" -F "metadata=@metadata.json;type=application/json" -F "worker.js=@worker.js;type=application/javascript+module")
+          echo "HTTP $code"; cat ver.json
+          test "$code" = "200"
+          jq -e '.success == true' ver.json > /dev/null
+          echo "version_id=$(jq -r '.result.id' ver.json)" >> "$GITHUB_OUTPUT"
+      - name: Deploy version to 100%
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VID: ${{ steps.ver.outputs.version_id }}
+        run: |
+          jq -n --arg v "$VID" '{strategy:"percentage",versions:[{version_id:$v,percentage:100}],annotations:{workers_message:"v1.6.8 fonts-local"},code_update_strategy:{mode:"immediate"}}' > dep-req.json
+          code=$(curl -sS -o dep.json -w "%{http_code}" -X POST "https://api.cloudflare.com/client/v4/accounts/916c04e4e5b8ebb67f7fff1c7120aea3/workers/scripts/hatoomi/deployments" -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data @dep-req.json)
+          echo "HTTP $code"; cat dep.json
+          test "$code" = "200"
+          jq -e '.success == true' dep.json > /dev/null
