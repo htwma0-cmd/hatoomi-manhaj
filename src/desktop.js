@@ -65,15 +65,21 @@
     ['الذاكرة والبيانات', 'الإعدادات', 'نسخة احتياطية تصدير استيراد مسح', set('data')], ['التخزين والأوفلاين', 'الإعدادات', 'تنزيل', set('storage')], ['القواعد', 'الإعدادات', 'شاشة البداية', set('rules')], ['عن التطبيق', 'الإعدادات', 'اصدار تحديث', set('about')]
   ];
   /* Screens that came with version 1.3. An older copy of the app has no page for them, so they stay out of its search */
+  /* The English pages share one screen of the app. Until v1.6.2 the app chose the page; now the frame is sent there */
+  function english3(page) {
+    var H = window.H; if (!H) return; H.go('english'); if (H.v130EngTab) { H.v130EngTab(page); return; }
+    var f = document.querySelector('#app iframe[src*="/english-"]'), to = '/english-' + page + '.html';
+    if (f && f.getAttribute('src') !== to) f.src = to;
+  }
   var FIND13 = [
-    ['الإنجليزية', 'الأقسام', 'كورس انجليزي انقليزي english a1 a2 b1 b2 c1 ielts toefl ايلتس توفل', function (H) { H.go('english'); H.v130EngTab('trainer'); }],
-    ['ألعاب الإنجليزية', 'الإنجليزية', 'لعبة انجليزي english games', function (H) { H.go('english'); H.v130EngTab('games'); }],
+    ['الإنجليزية', 'الأقسام', 'كورس انجليزي انقليزي english a1 a2 b1 b2 c1 ielts toefl ايلتس توفل', function () { english3('trainer'); }],
+    ['ألعاب الإنجليزية', 'الإنجليزية', 'لعبة انجليزي english games', function () { english3('games'); }],
     ['السكرتير', 'الأقسام', 'سكرتيرك مواعيد تخطيط عادات ملاحظات تقارير secretary', go('secretary')],
     ['المزامنة', 'الإعدادات', 'اقتران ربط جهاز كود sync', set('sync')],
     ['الأذكار', 'الأقسام', 'اذكار مسبحة صباح مساء', go('adhkar')],
-    ['امتحانات الإنجليزية', 'الإنجليزية', 'ielts toefl awl امتحان english', function (H) { H.go('english'); H.v130EngTab('exam'); }]
+    ['امتحانات الإنجليزية', 'الإنجليزية', 'ielts toefl awl امتحان english', function () { english3('exam'); }]
   ];
-  function places() { return window.H && window.H.v130EngTab ? FIND.concat(FIND13) : FIND; }
+  function places() { return window.H && window.H.v130DeskPreview ? FIND.concat(FIND13) : FIND; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   /* One spelling for every way of typing the same word */
   function plain(s) { return String(s).toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim(); }
@@ -177,7 +183,32 @@
     root.classList.toggle('desk', ready); root.classList.toggle('desk-on', on); root.classList.toggle('desk-phone', ready && !on);
     side.hidden = !on && !root.classList.contains('desk-open'); frames(); bars();
     if (!ready) return;
-    today(); mark();
+    today(); arrange(); mark();
+  }
+  /* ---------- The order inside the sections ----------
+     The app adds new tabs at the end of a row. Here each row starts with what is studied, then practice,
+     then plans and references. The buttons themselves are moved, so the keyboard follows the same order.
+     A button this list does not know stays, after the others. */
+  var ORDER = [
+    ['.mh-tabs', 'setMstage', ['tuhfat', 'jaz', 'usul', 'sha', 'ahkam', 'makharij', 'colors', 'cards', 'path', 'plan', 'audit', 'refs']],
+    ['.tabs', "secSub('design'", ['lessons', 'colors', 'type', 'lab', 'layout', 'images', 'video', 'motion', '3d']]
+  ];
+  function arrange() {
+    ORDER.forEach(function (o) {
+      document.querySelectorAll('#app ' + o[0]).forEach(function (row) {
+        var all = [].slice.call(row.children); if (!all.length || (all[0].getAttribute('onclick') || '').indexOf(o[1]) < 0) return;
+        var rank = function (b) { var id = /'([^']+)'\)$/.exec(b.getAttribute('onclick') || ''), i = id ? o[2].indexOf(id[1]) : -1; return i < 0 ? 99 : i; };
+        var want = all.slice().sort(function (a, b) { return rank(a) - rank(b) || all.indexOf(a) - all.indexOf(b); });
+        if (want.some(function (b, i) { return b !== all[i]; })) { var f = document.activeElement; want.forEach(function (b) { row.appendChild(b); }); if (f && row.contains(f)) f.focus({ preventScroll: true }); }
+      });
+    });
+    /* Synchronising belongs with the data and storage rows of the settings */
+    var item = function (id) { return [].slice.call(document.querySelectorAll('#app .v9-set-item')).filter(function (b) { return (b.getAttribute('onclick') || '').indexOf("'" + id + "'") > 0; })[0]; }, st = item('storage'), sy = item('sync');
+    if (st && sy && st.nextElementSibling !== sy) st.after(sy);
+    /* The plans page repeats its title, and its number fields show no name */
+    var t = document.querySelector('#app .qhub-title');
+    if (t) document.querySelectorAll('#app .shell .sec-title').forEach(function (s) { if (s.textContent.trim() === t.textContent.trim()) s.hidden = true; });
+    document.querySelectorAll('#app .kh-row>input').forEach(function (i) { var l = document.createElement('label'); l.className = 'desk-field'; l.textContent = i.getAttribute('aria-label'); i.before(l); l.appendChild(i); });
   }
   function mark() {
     if (['home', 'quran', 'sections', ''].indexOf(place()) < 0) document.querySelectorAll('#app .bottomnav .navbtn').forEach(function (b) { b.classList.toggle('on', /'sections'/.test(b.getAttribute('onclick'))); });
@@ -210,7 +241,7 @@
       ['بطاقات التجويد', inApp('tj'), "H.nav('q:manhaj');H.srsOpen('tj')", 'cards'],
       ['بطاقاتي', own, "H.go('cards')", 'cards'],
       ['بطاقات الألمانية', german(), "H.go('german')", 'cards'],
-      ['كلمات الإنجليزية', inPage('hatoomi-english-trainer.v1') + inPage('hatoomi-english-exam.v1'), "H.go('english');H.v130EngTab('trainer')", 'cards']
+      ['كلمات الإنجليزية', inPage('hatoomi-english-trainer.v1') + inPage('hatoomi-english-exam.v1'), "H.go('english')", 'cards']
     ].filter(function (r) { return r[1] > 0; });
   }
   /* The next English lesson, by the course's own rule: the first unfinished one from the chosen level up */
@@ -246,7 +277,7 @@
     [].forEach.call(conts, function (c, i) {
       var b = c.querySelector('b'), sub = c.querySelector('.sub'), fill = c.querySelector('.pbar [style*="width"]'), ico = c.querySelector('.ico');
       put.appendChild(card('desk-next', c.getAttribute('onclick'), ico ? ico.innerHTML : '', b ? b.textContent : '', sub ? sub.textContent : '', fill ? parseFloat(fill.style.width) || 0 : 0));
-      if (i || !H || !H.v130EngTab) return;
+      if (i || !H || !H.v130DeskPreview) return;
       var en = card('desk-next', "H.go('english')", ico ? ico.innerHTML : '', 'الإنجليزية', '…', 0); put.appendChild(en);
       english(function (text, p) { en.querySelector('p').textContent = text; en.querySelector('.desk-bar i').style.width = p.toFixed(1) + '%'; });
     });
