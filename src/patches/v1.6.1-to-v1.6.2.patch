@@ -1,0 +1,1739 @@
+diff --git a/index.html b/index.html
+index 98e68da..ee014ec 100644
+--- a/index.html
++++ b/index.html
+@@ -253,6 +253,63 @@ html.light,:root:where([data-theme="light"]){
+ :root[data-accent="violet"]{--accent:#5b4b9a;--accent2:#473a7a;--nav-on:rgba(91,75,154,.11);--gold:#8a6415;--gold2:#7d5a1a;--on-accent:#ffffff}
+ 
+ /* ---------- 6. Paper ---------- */
++/* الحركة وأثر الضغط وخطوات المخارج: رجعت من v1.3.3 لأن تنظيفًا حذفها والكود ما زال يستعملها */
++@keyframes mvInFwd{from{opacity:0;transform:translate3d(-20px,0,0)}to{opacity:1;transform:none}}
++@keyframes mvInBack{from{opacity:0;transform:translate3d(20px,0,0)}to{opacity:1;transform:none}}
++@keyframes mvFade{from{opacity:0}to{opacity:1}}
++@keyframes mvFadeOut{to{opacity:0}}
++@keyframes mvRise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
++@keyframes mvPop{0%{transform:scale(.88)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
++@keyframes mvShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-6px)}38%{transform:translateX(6px)}58%{transform:translateX(-3px)}78%{transform:translateX(3px)}}
++@keyframes mvRip{from{transform:scale(.2);opacity:.20}to{transform:scale(1);opacity:0}}
++@keyframes mvSheetOut{to{transform:translate3d(0,106%,0)}}
++@keyframes mvTurnNext{from{opacity:.25;transform:translate3d(-38px,0,0) rotateY(-16deg) scale(.97)}to{opacity:1;transform:none}}
++@keyframes mvTurnPrev{from{opacity:.25;transform:translate3d(38px,0,0) rotateY(16deg) scale(.97)}to{opacity:1;transform:none}}
++@keyframes mvBreath{50%{opacity:.78}}
++@keyframes mvTabIn{from{transform:scaleX(.25);opacity:0}to{transform:scaleX(1);opacity:1}}
++@keyframes mvStepIn{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
++@keyframes mvPulseDot{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.4);opacity:1}}
++.mv-view{min-height:100%}
++.mv-view.mv-fwd{animation:mvInFwd var(--dur) var(--ease-out) both}
++.mv-view.mv-back{animation:mvInBack var(--dur) var(--ease-out) both}
++.mv-view.mv-fade{animation:mvFade var(--dur) var(--ease-out) both}
++.mv-rise{animation:mvRise var(--dur) var(--ease-out) both;animation-delay:calc(var(--mv-i,0) * var(--stagger))}
++.mv-rp{position:relative;overflow:hidden}
++.mv-rip{position:absolute;border-radius:50%;background:currentColor;pointer-events:none;opacity:0;will-change:transform,opacity;animation:mvRip var(--dur-slow) var(--ease-out) forwards}
++.sheet-bg.mv-closing{pointer-events:none;animation:mvFadeOut var(--dur) var(--ease-in) both}
++.sheet-bg.mv-closing .sheet{animation:mvSheetOut var(--dur) var(--ease-in) both}
++.mkx-tab{position:relative}
++.mkx-tab.on::after{content:"";position:absolute;left:26%;right:26%;bottom:2px;height:2px;border-radius:2px;background:currentColor;opacity:.75;transform-origin:center;animation:mvTabIn var(--dur) var(--ease-out) both}
++.reader .stage{perspective:1500px}
++.v9-ring{animation:mvBreath 4.2s var(--ease) infinite}
++.mkx-qopt.ok{animation:mvPop var(--dur) var(--spring-soft) both}
++.mkx-qopt.bad{animation:mvShake var(--dur) var(--ease-out) both}
++.mkx-qfb.ok{animation:mvPop var(--dur) var(--spring-soft) both}
++.mkx-qfb.bad{animation:mvShake var(--dur) var(--ease-out) both}
++.de-opt.ok{animation:mvPop var(--dur) var(--spring-soft) both}
++.de-opt.bad{animation:mvShake var(--dur) var(--ease-out) both}
++.mkx.playing .mk3d-labels{opacity:0}
++.mkx.playing .mka-tags{opacity:0}
++.mkx-viewseg.mv-v3{grid-template-columns:repeat(3,1fr)}
++.mkx-steps{display:grid;gap:var(--sp-2h);animation:mvStepIn var(--dur) var(--ease-out) both}
++.mkx-steps-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
++.mkx-steps-head b{font-size:15px}
++.mkx-steps-head span{color:var(--muted);font-size:13px}
++.mkx-stepchips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
++.mkx-stepchip{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;border-radius:var(--r-md);border:1px solid var(--line2);background:var(--panel-solid);color:var(--text);font-size:13px;font-weight:600}
++.mkx-stepchip i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--panel2);color:var(--muted);font-style:normal;font-size:12px}
++.mkx-stepchip.on{border-color:var(--mc,#2ec495);background:color-mix(in srgb,var(--mc,#2ec495) 14%,var(--panel-solid))}
++.mkx-stepchip.on i{background:var(--mc,#2ec495);color:#04150e}
++.mkx-stepbody{padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--panel-solid);line-height:1.85}
++.mkx-stepbody b{display:block;margin-bottom:4px;color:var(--accent)}
++.mkx-stepbody p{margin:0;color:var(--text)}
++.mkx-stepnav{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:var(--sp-2)}
++.mkx-stepnav .mkx-btn{width:100%;min-height:44px;border-radius:13px;font-size:13px}
++@media (prefers-reduced-motion: reduce){
++.mv-view,.mv-rise,.mv-rip,.mkx-steps,.v9-ring{animation:none !important}
++}
++html.reduce-motion .mv-view,html.reduce-motion .mv-rise,html.reduce-motion .mv-rip,html.reduce-motion .mkx-steps,html.reduce-motion .v9-ring{animation:none !important}
++html.reduce-motion body *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+ :root[data-paper="paper"]{
+   --bg:#f7f3ea; --bg2:#eee6d6; --panel:#fffdf8; --panel-solid:#fffdf8; --panel2:#f4eddd;
+   --line:rgba(70,55,30,.10); --line2:rgba(70,55,30,.20); --gold-line:rgba(150,110,30,.28);
+@@ -2175,7 +2232,19 @@ button,a,summary,[onclick]{-webkit-tap-highlight-color:transparent}
+ button,.btn,.segbtn,.tab,.navbtn,.dockbtn,.rbub,.iconbtn,.xbtn{-webkit-user-select:none;user-select:none}
+ html{overscroll-behavior-x:none}
+ </style>
+-<link rel="stylesheet" href="/desktop.css"><script src="/desktop.js"></script><script src="/components.js" defer></script>
++<style>
++.qread{position:fixed;left:0;bottom:calc(74px + var(--safe));z-index:35;min-height:36px;padding:6px 10px 6px 8px;border:1px solid var(--line2);border-left:0;border-radius:0 12px 12px 0;background:var(--glass);color:var(--text);font:600 12px/1.2 inherit;font-family:inherit;opacity:.85;cursor:pointer}
++.qread.on{background:var(--accent);color:#fff;border-color:transparent;opacity:1}
++body.has-player .qread{bottom:calc(128px + var(--safe))}
++@media (max-height:740px){.qread,body.has-player .qread{bottom:auto;top:calc(56px + var(--safe-t,0px));min-height:28px;padding:3px 9px 3px 7px}}
++html.desk-on body:not(.chromeless) .qread{left:var(--desk-side)}
++html.desk-on .qread.on{color:var(--on-primary,#fff)}
++html:not(.light) .qread.on{color:#04150e}
++.qed-note{font-family:var(--font-ui,inherit);font-size:13px;line-height:1.7;text-align:center;margin:0 0 12px}
++html.light .v94-act.primary{color:#fff}
++.bottomnav .inner{grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
++.navbtn.on::before{top:2px;width:auto;height:auto}
++</style><link rel="stylesheet" href="/desktop.css"><script src="/desktop.js"></script><script src="/components.js" defer></script>
+ <style id="v161-tsh">
+ /* v1.6.1 — شاشة التسميع بنفس صفحة المصحف العادية: نفس الإطار والأبعاد وصورة الصفحة الحقيقية */
+ .tsh-reader{position:relative;height:100dvh;overflow:hidden}
+@@ -2831,7 +2900,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
+    store: المصدر الوحيد لكل مفاتيح localStorage (بادئة واحدة hatoomi.) + ترحيل من المفاتيح القديمة.
+    DATA : المصدر الوحيد لكل مسارات /api وروابط بيانات المصحف/المنهج/الألمانية/البحث العلمي.
+    ============================================================ */
+-const APP_VERSION = 'v1.6.1';
++const APP_VERSION = 'v1.6.2';
+ /* Classes drawn by the external components.js and desktop.js (used by the desktop shell and HUI) */
+ const EXT_UI_CLASSES = 'desk-bar desk-brand desk-count desk-end desk-find desk-item desk-menu desk-now desk-on desk-side desk-skip ui-body ui-btn ui-btns ui-card ui-cards ui-chev ui-chip ui-chips ui-control ui-dialog ui-empty ui-error ui-field ui-grow ui-hint ui-ico ui-list ui-panel ui-press ui-row ui-scroll ui-slider ui-sr ui-switch ui-tab ui-tabs ui-text ui-title ui-toast ui-toasts ui-track ui-value';
+ function tshModeSegHtml(){ return ''; }
+@@ -3082,8 +3151,8 @@ h:{n:'همزة الوصل (رمادي — لا تُنطق في الوصل)', c:'
+ s:{n:'ساكن لا يُنطق (رمادي)', c:'#9aa0a6', g:1, d:'حرف ساكن لا يُنطق.'},
+ l:{n:'لام شمسية (رمادي — لا تُنطق)', c:'#9aa0a6', g:1, d:'لام «ال» لا تُنطق وتُدغم في الحرف بعدها.'},
+ n:{n:'مد طبيعي', c:'#537FFF', d:'حرف مد بلا همز ولا سكون — حركتان.'},
+-p:{n:'مد جائز', c:'#4050FF', d:'منفصل أو عارض للسكون — يجوز فيه حركتان أو أربع أو ست.'},
+-o:{n:'مد واجب', c:'#2144C1', d:'مد متصل — أربع أو خمس حركات.'},
++p:{n:'مد جائز', c:'#4050FF', d:'العارض للسكون عند الوقف — يجوز فيه حركتان أو أربع أو ست.'},
++o:{n:'مد واجب', c:'#2144C1', d:'المتصل (واجب): أربع أو خمس حركات. ومعه المنفصل (جائز) بنفس اللون: حركتان أو أربع أو خمس.'},
+ m:{n:'مد لازم', c:'#000EBC', d:'بعد حرف المد سكون أصلي — ست حركات.'},
+ q:{n:'قلقلة', c:'#DD0008', d:'حروف «قطب جد» عند سكونها.'},
+ c:{n:'إخفاء شفوي', c:'#D500B7', d:'الميم الساكنة قبل الباء.'},
+@@ -3123,7 +3192,7 @@ let CHAPTERS = null;
+ fetch(DATA.u.manhaj()).then(r=>r.json()).then(j=>{ if(j && (j.t || j.tuhfat_al_atfal)){ MANHAJ = j; if(state.view==='quran' && state.qtab==='manhaj') render(); } }).catch(()=>{});
+ fetch(DATA.u.chapters()).then(r=>r.json()).then(j=>{
+ if(j && j.chapters && j.chapters.length){
+-CHAPTERS = j.chapters.map(c=>({n:c.id, name:c.name_arabic, start:c.pages[0], end:c.pages[1], verses:c.verses_count, place:c.revelation_place}));
++CHAPTERS = j.chapters.map(c=>({n:c.id, name:SURAHS[c.id-1] || c.name_arabic, start:c.pages[0], end:c.pages[1], verses:c.verses_count, place:c.revelation_place}));
+ updatePagePill();
+ if(state.view==='quran' && (state.qtab==='mushaf' || state.qtab==='progress')) render();
+ }
+@@ -3208,6 +3277,16 @@ rs: null, rcalc: null, rcalcLast: '', rtool: 'calc',
+ imrad: store.get('r_imrad', {})
+ };
+ /* ---------- data ---------- */
++/* نص المصدر يضم البسملة لأول آية من السورة؛ تُفصل هنا (ما عدا الفاتحة، والتوبة لا بسملة لها) */
++function qNoBasmala(t, s, a){
++t = String(t || '').replace(/^\uFEFF/, '');
++if(+a !== 1 || +s === 1 || +s === 9) return t;
++const m = t.match(/^\s*(\S+\s+\S+\s+\S+\s+\S+)\s+(?=\S)/); if(!m) return t;
++const opens = m[1].match(/\[[A-Za-z]+(?::\d+)?\[/g) || [], closes = m[1].match(/\]/g) || [];
++const p = m[1].replace(/\[[A-Za-z]+(?::\d+)?\[/g, '').replace(/ٱ/g, 'ا').replace(/[^\u0621-\u063A\u0641-\u064A\s]/g, '').replace(/\s+/g, ' ');
++return p === 'بسم الله الرحمن الرحيم' && opens.length === closes.length ? t.slice(m[0].length) : t;
++}
++function qBasmalaHtml(s, a, cls){ return +a === 1 && +s !== 1 && +s !== 9 ? '<div class="' + (cls || 'tbasmala') + '">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>' : ''; }
+ async function fetchPageText(n){
+ if(state.data[n]) return state.data[n];
+ const r = await DATA.get(DATA.u.page(n), 12000);
+@@ -3215,7 +3294,7 @@ if(!r.ok) throw new Error('تعذّر تحميل نص الصفحة');
+ const j = await r.json();
+ if(j.code !== 200 || !j.data) throw new Error('تعذّر تحميل نص الصفحة');
+ const d = j.data;
+-(d.ayahs||[]).forEach(a=>{ a.text = String(a.text||'').replace(/^\uFEFF/,''); });
++(d.ayahs||[]).forEach(a=>{ a.text = qNoBasmala(a.text, a.surah && a.surah.number, a.numberInSurah); });
+ state.data[n] = d;
+ return d;
+ }
+@@ -3233,7 +3312,7 @@ function chaptersForPage(p){
+ if(!CHAPTERS) return '';
+ return CHAPTERS.filter(c=>c.start<=p && p<=c.end).map(c=>c.name).join(' · ');
+ }
+-function variant(){ const ed = store.get('mushafEd', 'hafs'); if(ed && ed !== 'hafs') return 'ed:' + ed; return state.tajweed ? 'tajweed' : 'plain'; }
++function variant(){ const ed = store.get('mushafEd', 'hafs'); if(state.tjTemp) return 'tajweed'; if(ed && ed !== 'hafs' && !(state.view === 'quran' && state.qtab === 'tashmi')) return 'ed:' + ed; return state.tajweed ? 'tajweed' : 'plain'; }
+ function themeKey(){ return state.light ? 'light' : 'dark'; }
+ function fmtAyahs(d){
+ const out = [];
+@@ -3310,7 +3389,7 @@ h += '<div class="list-item"><input aria-label="تمّت المهمة" type="che
+ });
+ h += '<div class="rec-row"><input aria-label="مهمة جديدة" type="text" id="newtask" placeholder="مهمة جديدة…" onkeydown="if(event.key===\'Enter\')H.addTask()"><button class="btn primary" onclick="H.addTask()">أضف</button></div>';
+ h += '</div>';
+-h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ١.٦.١ — القرآن والمنهج والألمانية والبحث العلمي والتصميم</div>';
++h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ١.٦.٢ — القرآن والمنهج والألمانية والبحث العلمي والتصميم</div>';
+ h += '</div>';
+ return h;
+ }
+@@ -3351,7 +3430,7 @@ inner += '<span class="tend">'+toArabicNum(v.ayah)+'</span></span> ';
+ let lastSurah = 0;
+ state.curPage.ayahs.forEach(a=>{
+ if(a.surah.number !== lastSurah){
+-if(a.numberInSurah === 1) inner += '<div class="tsurah">'+esc(chapterName(a.surah.number))+'</div>';
++if(a.numberInSurah === 1) inner += '<div class="tsurah">'+esc(chapterName(a.surah.number))+'</div>' + qBasmalaHtml(a.surah.number, 1);
+ lastSurah = a.surah.number;
+ }
+ const key = a.surah.number + ':' + a.numberInSurah;
+@@ -3499,7 +3578,7 @@ return;
+ let out = ''; let lastS = 0;
+ (d.ayahs || []).forEach(a=>{
+ const sn = a.surah && a.surah.number ? a.surah.number : 0;
+-if(sn && sn !== lastS){ lastS = sn; out += '<div class="fs">' + esc(chapterName(sn)) + '</div>'; }
++if(sn && sn !== lastS){ lastS = sn; out += '<div class="fs">' + esc(chapterName(sn)) + '</div>' + qBasmalaHtml(sn, a.numberInSurah, 'fa'); }
+ out += '<div class="fa">' + esc(String(a.text || '').replace(/^\uFEFF/, '')) + ' <span class="fb">﴿' + toArabicNum(a.numberInSurah) + '﴾</span></div>';
+ });
+ el.innerHTML = out || '<div class="fb">لا يوجد نص لهذه الصفحة</div>';
+@@ -4496,8 +4575,8 @@ subs:[
+ {t:'طرف اللسان مع لثة الثنايا العليا', l:['ن'], x:68, y:154, note:'طرف اللسان مع لثة الثنايا العليا.', how:'النون.'},
+ {t:'طرف اللسان مع لثة الثنايا العليا (بينهما)', l:['ر'], x:62, y:161, note:'طرف اللسان أدخل قليلًا من مخرج النون.', how:'الراء.'},
+ {t:'طرف اللسان مع أصول الثنايا العليا', l:['ط','د','ت'], x:70, y:167, note:'طرف اللسان مع أصول (جذور) الثنايا العليا.', how:'الطاء والدال والتاء.'},
+-{t:'طرف اللسان مع أطراف الثنايا العليا', l:['ص','س','ز'], x:62, y:151, note:'طرف اللسان مع أطراف الثنايا العليا وما يقابلها من اللثة.', how:'الصاد والسين والزاي.'},
+-{t:'طرف اللسان مع أطراف الثنايا السفلى', l:['ظ','ذ','ث'], x:58, y:182, note:'طرف اللسان مع أطراف الثنايا السفلى.', how:'الظاء والذال والثاء.'}
++{t:'طرف اللسان مع ما فوق الثنايا السفلى', l:['ص','س','ز'], x:62, y:151, note:'طرف اللسان فوق الثنايا السفلى، مع فرجة صغيرة بينه وبين الثنايا.', how:'الصاد والسين والزاي.'},
++{t:'طرف اللسان مع أطراف الثنايا العليا', l:['ظ','ذ','ث'], x:58, y:182, note:'طرف اللسان مع أطراف الثنايا العليا.', how:'الظاء والذال والثاء.'}
+ ]},
+ {id:'lips', n:'الشفتان', c:'#ec4899', tag:'مخرجان',
+ d:'مخرجان: بطن الشفة السفلى مع أطراف الثنايا العليا، والشفتان معًا.',
+@@ -4563,7 +4642,7 @@ why:'همز بعد حرف المد في كلمة واحدة.',
+ ex:'جَاءَ · السَّمَاءِ · سُوءَ', big:'جَاءَ',
+ facts:[['السبب','همز بعد المد في كلمة واحدة'],['المقدار','٤ أو ٥ حركات'],['الحكم','واجب متصل']]},
+ {id:'munfasil', n:'المد المنفصل', c:'#8b7bff', beats:4, alt:[2,5], badge:'٢ أو ٤ أو ٥ حركات',
+-def:'أن يأتي حرف المد في آخر كلمة والهمز في أول الكلمة التالية، فيجوز مده حركتين أو أربعًا أو خمسًا.',
++def:'أن يأتي حرف المد في آخر كلمة والهمز في أول الكلمة التالية، فيُمدّ جوازًا حركتين أو أربعًا أو خمسًا.',
+ why:'همز بعد حرف المد في كلمة أخرى.',
+ ex:'بِمَا أُنْزِلَ · إِنِّي أَنَا · قَالُوا آمَنَّا', big:'بِمَا أُنْزِلَ',
+ facts:[['السبب','همز في الكلمة التالية'],['المقدار','٢ أو ٤ أو ٥ حركات'],['الحكم','جائز منفصل']]},
+@@ -4777,7 +4856,7 @@ lam:   { b: [220, 232], d: [166, 216], l: [118, 208], t: [106, 198] },
+ nun:   { b: [220, 234], d: [168, 218], l: [118, 212], t: [104, 201] },
+ ra:    { b: [220, 234], d: [168, 219], l: [118, 214], t: [105, 205] },
+ ta:    { b: [220, 235], d: [168, 222], l: [114, 218], t: [96, 205] },
+-sin:   { b: [220, 235], d: [166, 223], l: [110, 220], t: [91, 209] },
++sin:   { b: [220, 235], d: [166, 223], l: [110, 220], t: [98, 214] },
+ tha:   { b: [220, 236], d: [164, 226], l: [104, 224], t: [77, 216] },
+ fa:    { b: [222, 236], d: [170, 224], l: [128, 223], t: [104, 228] },
+ ba:    { b: [222, 236], d: [170, 224], l: [128, 223], t: [104, 228] },
+@@ -4835,12 +4914,12 @@ ex: 'رَبِّ الْعَالَمِينَ' },
+ how: 'طرف اللسان مع أصول (جذور) الثنايا العليا، ومنه الطاء والدال والتاء.',
+ move: 'يلتصق طرف اللسان بأصل الثنايا فينحبس الهواء ثم يخرج دفعةً واحدة: الطاء متفخّمة شديدة، والدال مجهورة، والتاء مهموسة.',
+ ex: 'طَلَعَ · دَلَفَ · تَابَ' },
+-{ id: 'sin', z: 'tongue', n: 'طرف اللسان مع أطراف الثنايا العليا', sn: 'الصفير (ص س ز)', l: ['ص', 'س', 'ز'], pose: 'sin', lips: [0, 0, 0, 0, 0], vel: 0, gl: 'voiced', sq: 0, air: 'oral', mode: 'stream', spot: [93, 205],
+-how: 'طرف اللسان مع أطراف الثنايا العليا وما يقابلها من اللثة، ومنه الصاد والسين والزاي.',
+-move: 'يقترب طرف اللسان من أطراف الثنايا فيضيق المجرى فيمرّ الهواء صفيرًا رقيقًا: الصاد متفخّمة، والسين مهموسة، والزاي مجهورة.',
++{ id: 'sin', z: 'tongue', n: 'طرف اللسان مع ما فوق الثنايا السفلى', sn: 'الصفير (ص س ز)', l: ['ص', 'س', 'ز'], pose: 'sin', lips: [0, 0, 0, 0, 0], vel: 0, gl: 'voiced', sq: 0, air: 'oral', mode: 'stream', spot: [95, 215],
++how: 'طرف اللسان فوق الثنايا السفلى، مع فرجة صغيرة بينه وبين الثنايا، ومنه الصاد والسين والزاي.',
++move: 'يقترب طرف اللسان من أعلى الثنايا السفلى فيضيق المجرى فيمرّ الهواء صفيرًا رقيقًا: الصاد متفخّمة، والسين مهموسة، والزاي مجهورة.',
+ ex: 'صِرَاطَ · سَبِيلٍ · زَلْزَلَةَ' },
+-{ id: 'tha', z: 'tongue', n: 'طرف اللسان مع أطراف الثنايا السفلى', sn: 'الثنايا السفلى (ظ ذ ث)', l: ['ظ', 'ذ', 'ث'], pose: 'tha', lips: [0, 0, 0, 0, 0], vel: 0, gl: 'voiced', sq: 0, air: 'oral', mode: 'stream', spot: [82, 211],
+-how: 'طرف اللسان مع أطراف الثنايا السفلى ويُرى طرفه بين الثنايا، ومنه الظاء والذال والثاء.',
++{ id: 'tha', z: 'tongue', n: 'طرف اللسان مع أطراف الثنايا العليا', sn: 'الثنايا العليا (ظ ذ ث)', l: ['ظ', 'ذ', 'ث'], pose: 'tha', lips: [0, 0, 0, 0, 0], vel: 0, gl: 'voiced', sq: 0, air: 'oral', mode: 'stream', spot: [82, 211],
++how: 'طرف اللسان مع أطراف الثنايا العليا ويُرى طرفه بين الثنايا، ومنه الظاء والذال والثاء.',
+ move: 'يخرج طرف اللسان قليلًا بين الثنايا العليا والسفلى فيمرّ الهواء: الظاء متفخّمة، والذال مجهورة، والثاء مهموسة.',
+ ex: 'ظَلَمَ · ذَلِكَ · ثَوَابٌ' },
+ { id: 'fa', z: 'lips', n: 'بطن الشفة السفلى مع أطراف الثنايا العليا', sn: 'الشفة مع الثنايا (ف)', l: ['ف'], pose: 'fa', lips: [0, 0, 3, -9, 0], vel: 0, gl: 'open', sq: 0, air: 'oral', mode: 'stream', spot: [90, 205],
+@@ -4858,7 +4937,7 @@ ex: 'إِنَّ · ثُمَّ' }
+ ];
+ const MK_SUB_BY_ID = {}; MK_SUBS.forEach(function(s){ MK_SUB_BY_ID[s.id] = s; });
+ /* موضع المخرج في الشكل (للمقارنة والاختبار) */
+-const MK_SUB_SPOT = { jawf: [160, 212], aqsa: [262, 314], wasatH: [262, 252], adnaH: [260, 204], qaf: [224, 185], kaf: [214, 185], jim: [168, 184], dad: [172, 190], lam: [106, 192], nun: [104, 194], ra: [105, 197], ta: [97, 200], sin: [93, 205], tha: [82, 211], fa: [90, 205], ba: [77, 208], khayshum: [150, 148] };
++const MK_SUB_SPOT = { jawf: [160, 212], aqsa: [262, 314], wasatH: [262, 252], adnaH: [260, 204], qaf: [224, 185], kaf: [214, 185], jim: [168, 184], dad: [172, 190], lam: [106, 192], nun: [104, 194], ra: [105, 197], ta: [97, 200], sin: [95, 215], tha: [82, 211], fa: [90, 205], ba: [77, 208], khayshum: [150, 148] };
+ /* الحروف الهجائية الثمانية والعشرون: لكل حرف مخرجه وصفته وطريقة جريان صوته */
+ const MK_LETTERS = [
+ { ch: 'أ', name: 'الهمزة', sub: 'aqsa', mode: 'burst', voiced: false, gl: 'snap', sif: 'الجهر · الشدة', note: 'همزةٌ من أقصى الحلق: تنطبق الحبال الصوتية انطباقًا شديدًا ثم تنفتح فجأةً فيخرج الصوت دفعةً واحدة.' },
+@@ -4871,17 +4950,17 @@ const MK_LETTERS = [
+ { ch: 'د', name: 'الدال', sub: 'ta', mode: 'burst', voiced: true, sif: 'الجهر · الشدة', note: 'طرف اللسان على أصول الثنايا العليا، انحباسٌ تام ثم انفراج مجهور دفعةً واحدة.' },
+ { ch: 'ذ', name: 'الذال', sub: 'tha', mode: 'stream', voiced: true, sif: 'الجهر · الرخاوة', note: 'طرف اللسان بين الثنايا يمرّ منه الهواء مجهورًا رقيقًا.' },
+ { ch: 'ر', name: 'الراء', sub: 'ra', mode: 'trill', voiced: true, sif: 'الجهر · التكرير · الترقيق', note: 'يرتعد طرف اللسان عند لثة الثنايا رعشةً خفيفة واحدة أو اثنتين، بلا إفراط في التكرير.' },
+-{ ch: 'ز', name: 'الزاي', sub: 'sin', mode: 'stream', voiced: true, sif: 'الجهر · الإصمات', note: 'طرف اللسان قرب أطراف الثنايا مع صفيرٍ مجهور.' },
+-{ ch: 'س', name: 'السين', sub: 'sin', mode: 'stream', voiced: false, sif: 'الهمس · الصفير', note: 'طرف اللسان قرب أطراف الثنايا العليا، فيمرّ الهواء صفيرًا مهموسًا رقيقًا.' },
++{ ch: 'ز', name: 'الزاي', sub: 'sin', mode: 'stream', voiced: true, sif: 'الجهر · الإصمات', note: 'طرف اللسان فوق الثنايا السفلى مع صفيرٍ مجهور.' },
++{ ch: 'س', name: 'السين', sub: 'sin', mode: 'stream', voiced: false, sif: 'الهمس · الصفير', note: 'طرف اللسان فوق الثنايا السفلى، فيمرّ الهواء صفيرًا مهموسًا رقيقًا.' },
+ { ch: 'ش', name: 'الشين', sub: 'jim', mode: 'stream', voiced: false, sif: 'الهمس · التفشّي', note: 'يرتفع وسط اللسان إلى وسط الحنك، وينتشر الهواء مهموسًا واسعًا في الفم.' },
+-{ ch: 'ص', name: 'الصاد', sub: 'sin', mode: 'stream', voiced: false, sif: 'الهمس · الصفير · الاستعلاء', note: 'طرف اللسان قرب أطراف الثنايا مع تفخيمٍ وإطباق؛ صفيرٌ مفخّم.' },
++{ ch: 'ص', name: 'الصاد', sub: 'sin', mode: 'stream', voiced: false, sif: 'الهمس · الصفير · الاستعلاء', note: 'طرف اللسان فوق الثنايا السفلى مع تفخيمٍ وإطباق؛ صفيرٌ مفخّم.' },
+ { ch: 'ض', name: 'الضاد', sub: 'dad', mode: 'stream', voiced: true, sif: 'الجهر · الاستطالة · الاستعلاء', note: 'ترتفع حافة اللسان فتلامس الأضراس العليا، ويمتدّ الصوت من الحافة ممتدًّا متفخّمًا.' },
+-{ ch: 'ط', name: 'الطاء', sub: 'ta', mode: 'burst', voiced: false, sif: 'الهمس · الشدة · الاستعلاء', note: 'طرف اللسان على أصول الثنايا مع تفخيمٍ وإطباق، انحباسٌ شديد ثم انفراج دفعةً واحدة.' },
++{ ch: 'ط', name: 'الطاء', sub: 'ta', mode: 'burst', voiced: true, sif: 'الجهر · الشدة · الاستعلاء', note: 'طرف اللسان على أصول الثنايا مع تفخيمٍ وإطباق، انحباسٌ شديد ثم انفراج دفعةً واحدة.' },
+ { ch: 'ظ', name: 'الظاء', sub: 'tha', mode: 'stream', voiced: true, sif: 'الجهر · الرخاوة · الاستعلاء', note: 'طرف اللسان بين الثنايا، مع تفخيمٍ وإطباق؛ مجهورٌ رخو.' },
+ { ch: 'ع', name: 'العين', sub: 'wasatH', mode: 'stream', voiced: true, sif: 'الجهر · التوسط', note: 'ينقبض وسط الحلق تقاربًا لطيفًا فيمرّ الصوت مجهورًا من مجرى ضيّق.' },
+ { ch: 'غ', name: 'الغين', sub: 'adnaH', mode: 'stream', voiced: true, sif: 'الجهر · الرخاوة · الاستعلاء', note: 'ينقبض أدنى الحلق قرب اللهاة مجهورًا مع تفخيمٍ يسير.' },
+ { ch: 'ف', name: 'الفاء', sub: 'fa', mode: 'stream', voiced: false, sif: 'الهمس · الرخاوة', note: 'ترتفع الشفة السفلى إلى أطراف الثنايا العليا فيمرّ الهواء منها همسًا.' },
+-{ ch: 'ق', name: 'القاف', sub: 'qaf', mode: 'burst', voiced: true, sif: 'الجهر · الشدة · الاستعلاء · الإطباق', note: 'أقصى اللسان يلامس الحنك اللحمي فينحبس الهواء انحباسًا شديدًا ثم ينفرج مجهورًا متفخّمًا.' },
++{ ch: 'ق', name: 'القاف', sub: 'qaf', mode: 'burst', voiced: true, sif: 'الجهر · الشدة · الاستعلاء', note: 'أقصى اللسان يلامس الحنك اللحمي فينحبس الهواء انحباسًا شديدًا ثم ينفرج مجهورًا متفخّمًا.' },
+ { ch: 'ك', name: 'الكاف', sub: 'kaf', mode: 'burst', voiced: false, sif: 'الهمس · الشدة', note: 'أقصى اللسان أسفلَ من القاف يلامس الحنك العظمي، انحباسٌ ثم انفراج مهموس مرقّق.' },
+ { ch: 'ل', name: 'اللام', sub: 'lam', mode: 'smooth', voiced: true, sif: 'الجهر · التوسط · الانحراف', note: 'طرف اللسان على لثة الثنايا العليا، ويمرّ الصوت من جانبي اللسان مجهورًا سائلًا.' },
+ { ch: 'م', name: 'الميم', sub: 'ba', mode: 'nasal', voiced: true, sif: 'الجهر · التوسط · الغنّة', note: 'تنطبق الشفتان ويخرج الصوت من الخيشوم غنّةً بمقدار حركتين.' },
+@@ -5084,6 +5163,7 @@ return h;
+ function mkxTransportHtml(showNav){
+ const is3d = !!(MKX.view3d && MK3D.supported());
+ let h = '<div class="mkx-trans">' +
++(showNav !== false && MKX.cat === 'letters' ? '<div class="mkx-ctl-row main"><button class="mkx-btn prim" onclick="H.setMstage(\'mk3live\')">▶ المجسّم المتحرك مع صوت القارئ</button></div>' : '') +
+ '<div class="mkx-prog" aria-hidden="true"><span id="mkxProg"></span></div>' +
+ '<div class="mkx-ctl">' +
+ '<div class="mkx-ctl-row main">' +
+@@ -5379,7 +5459,7 @@ lam:    { tip: 88, body: 12, side: 0, close: 0,    lipUp: 0,   purse: 0,    spre
+ nun:    { tip: 84, body: 10, side: 0, close: 0,    lipUp: 0,   purse: 0,    spread: 0, open: 0.46, jaw: 0 },
+ ra:     { tip: 86, body: 10, side: 0, close: 0,    lipUp: 0,   purse: 0,    spread: 0, open: 0.46, jaw: 0 },
+ ta:     { tip: 90, body: 8,  side: 0, close: 0,    lipUp: 0,   purse: 0,    spread: 0, open: 0.44, jaw: 0 },
+-sin:    { tip: 78, body: 8,  side: 0, close: 0,    lipUp: 0,   purse: 0,    spread: 0, open: 0.48, jaw: 0 },
++sin:    { tip: 6, body: 8,  side: 0, close: 0,    lipUp: 0,   purse: 0,    spread: 0, open: 0.48, jaw: 0 },
+ tha:    { tip: 104, body: 14, side: 0, close: 0,    lipUp: 0,   purse: 0,    spread: 0, open: 0.52, jaw: 0 },
+ fa:     { tip: 0, body: 0,  side: 0,  close: 0,    fa: 1, waw: 0, lipUp: 16, purse: 0, spread: 0, open: 0.30, jaw: 0 },
+ ba:     { tip: 0, body: 0,  side: 0,  close: 1,    lipUp: 0,   purse: 0,    spread: 0, open: 0,    jaw: 0 },
+@@ -5390,7 +5470,7 @@ ghun:   { tip: 0, body: 0,  side: 0,  close: 1,    lipUp: 0,   purse: 0,    spre
+ var FSPOT = {
+ jawf: [512, 520], aqsa: [512, 562], wasatH: [512, 538], adnaH: [512, 510],
+ qaf: [512, 562], kaf: [512, 578], jim: [512, 608], dad: [604, 632],
+-lam: [512, 470], nun: [512, 476], ra: [512, 484], ta: [512, 492], sin: [512, 478], tha: [512, 500],
++lam: [512, 470], nun: [512, 476], ra: [512, 484], ta: [512, 492], sin: [512, 684], tha: [512, 500],
+ fa: [512, 480], ba: [512, 588], waw: [512, 588], mim: [512, 588], ghun: [512, 118], rest: [512, 520]
+ };
+ var SIDE = { key: 'side', W: VW, H: VH, vx: VX0, vy: VY0, k: 1, grid: null, LBL: LBL };
+@@ -6759,7 +6839,7 @@ h += '<div class="panel">';
+ h += '<div class="progress" style="height:10px;margin-bottom:14px"><span style="width:'+Math.max(0,pct)+'%"></span></div>';
+ h += '<div class="statgrid">' +
+ '<div class="stat"><b>'+toArabicNum(state.page)+'</b><span>آخر صفحة</span></div>' +
+-'<div class="stat"><b>'+toArabicNum(read)+'</b><span>صفحة زرتها</span></div>' +
++'<div class="stat"><b>'+toArabicNum(read)+'</b><span>صفحة قرأتها</span></div>' +
+ '<div class="stat"><b>'+toArabicNum(pct)+'٪</b><span>من المصحف</span></div>' +
+ '</div>';
+ h += '<div class="muted" style="margin-top:12px">'+esc(ch ? 'آخر موضع: '+ch : 'تابع من صفحة '+toArabicNum(state.page))+'</div>';
+@@ -6803,7 +6883,7 @@ h += '<div class="panel">' +
+ '<div class="list-item"><div class="grow">الصفحات المحفوظة للأوفلاين<span class="muted" style="display:block">'+toArabicNum(state.offline.length)+' صفحة محفوظة على الجهاز</span></div><button class="btn sm ghost" onclick="H.clearOffline()">حذف</button></div>' +
+ '<div class="list-item"><div class="grow">تنزيل صفحات<span class="muted" style="display:block">'+(state.dl.busy && !state.dl.all ? ('جاري التنزيل '+toArabicNum(state.dl.done)+'/'+toArabicNum(state.dl.total)) : ('نزّل ١٠ صفحات من صفحة '+toArabicNum(state.page)))+'</span></div><button class="btn sm" onclick="H.downloadRange(10)">تنزيل</button></div>' +
+ '</div>';
+-h += '<div class="muted" style="text-align:center;margin-top:22px;font-size:13px">حتومي · نسخة ١.٦.١ — القرآن والمنهج والألمانية والبحث العلمي<br>الخط: مصحف المدينة (KFGQPC) · التلاوة: ٢٠ قارئًا · التفسير: ٢٩ تفسيرًا/ترجمة (٩ كتب + ٢٠ من Quran.com)</div>';
++h += '<div class="muted" style="text-align:center;margin-top:22px;font-size:13px">حتومي · نسخة ١.٦.٢ — القرآن والمنهج والألمانية والبحث العلمي<br>الخط: مصحف المدينة (KFGQPC) · التلاوة: ٢٠ قارئًا · التفسير: ٢٩ تفسيرًا/ترجمة (٩ كتب + ٢٠ من Quran.com)</div>';
+ h += '</div>';
+ return h;
+ }
+@@ -7001,7 +7081,7 @@ h += '</div>';
+ }
+ h += '</div>';
+ });
+-h += '<div class="muted" style="text-align:center;margin-top:18px;font-size:13px">حتومي · نسخة ١.٦.١ — الألمانية (Netzwerk neu A1/A2)</div>';
++h += '<div class="muted" style="text-align:center;margin-top:18px;font-size:13px">حتومي · نسخة ١.٦.٢ — الألمانية (Netzwerk neu A1/A2)</div>';
+ return h;
+ }
+ function deLessonHtml(L){
+@@ -7567,7 +7647,7 @@ state.tajweed = !state.tajweed; store.set('tajweed', state.tajweed);
+ render();
+ },
+ openColoredMushaf(){
+-state.tajweed = true; store.set('tajweed', true);
++state.tajweed = true; state.tjTemp = true;
+ state.view='quran'; state.qtab='mushaf'; state.qmode='page'; state.chromeless=false;
+ render(); window.scrollTo(0,0);
+ },
+@@ -9214,6 +9294,8 @@ refs.push({ raw: raw, norm: nm, ayah: a.number, surah: (a.surah && a.surah.numbe
+ if(!started) refStart = refs.length;
+ return { refs: refs, refStart: refStart };
+ }
++/* حلقة الحفظ: التسميع يقف عند آخر آية فيها */
++function tshInRange(T){ return !!T.rangeTo && T.startAyah >= T.rangeFrom && T.startAyah <= T.rangeTo; }
+ function tshEnsureRefs(){
+ const T = tshS();
+ const page = state.curPage;
+@@ -9227,6 +9309,7 @@ T.refs = b.refs; T.refStart = b.refStart; T.refPage = page.number; T.refStartAya
+ T.st = []; T.errs = []; T.cursorAi = null;
+ T.lockN = 0; T.spUsed = 0;
+ T.activeRefs = T.refs.slice(T.refStart);
++if(tshInRange(T)) T.activeRefs = T.activeRefs.filter(r=>r.ayah <= T.rangeTo);
+ }
+ return true;
+ }
+@@ -10099,8 +10182,8 @@ try{
+ if(!state.unlocked) return;
+ const v = state.view;
+ const need = (kind === 'de')
+-? (v === 'german' || v === 'home' || v === 'sections' || v === 'settings' || v === 'srs')
+-: (v === 'research' || v === 'design' || v === 'german' || v === 'home' || v === 'sections' || v === 'settings' || v === 'srs' || (v === 'quran' && state.qtab === 'manhaj'));
++? (v === 'home' || v === 'sections' || v === 'settings' || v === 'srs')
++: (v === 'research' || v === 'design' || v === 'home' || v === 'sections' || v === 'settings' || v === 'srs' || (v === 'quran' && state.qtab === 'manhaj'));
+ if(!need) return;
+ const y = (typeof window !== 'undefined' && window.scrollY) || 0;
+ render();
+@@ -10231,6 +10314,8 @@ if(jsn(cur) !== jsn(s)) history.replaceState({__ht: 1, d: (history.state.d || 0)
+ }catch(e){}
+ }
+ window.__htPatch = patchCurrent;
++/* رابط الاقتران يُقرأ هنا لأن السطور التالية تمسح ما بعد «#» من العنوان */
++window.__syHash = String(location.hash || '');
+ try{
+ if(history.state && history.state.__ht && history.state.s){
+ state._hdepth = history.state.d || 0;
+@@ -10319,7 +10404,7 @@ const TJ_STORIES = {
+ 't:lam-al-fil': {t:'قصة تعليمية: الشمس والقمر', b:'كان معلّم يعلّم تلاميذه لام «ال» بلعبة الشمس والقمر: الشمسية لا تُنطق وتدغم، والقمرية تُنطق ظاهرة. ومن يومها صار الأطفال يضحكون إذا نطق أحدهم لام «الشمس» ظاهرة. الدرس: العلامة العملية: ثقّل الحرف بعد «ال» فإن لم تستطع فالأصل الإظهار.'},
+ 't:mithlayn': {t:'قصة تعليمية: حرفان يتلاقيان', b:'في حلقة تلاوة قرأ طالب «فَلَا تُزَكُّوا» فوقف عند التاء قليلًا ففسد الإدغام، فأخذ بيده الشيخ يدرّبه على إدغام المتماثلين في كلمة. الدرس: إذا التقى حرفان متشابهان فحقّ الأول أن يدخل في الثاني، صغيرًا كان ذلك أو كبيرًا.'},
+ 't:aqsam-almadd': {t:'قصة تعليمية: شريط المد', b:'صوّر معلّم المدّ كالشريط الممدود: إن لم يكن بعده همز ولا سكون بقي حركتين فقط، وإن جاء سبب زاد بقدر السبب. فصار الطالب يعدّ الحركات على أصابعه ثم يقرأ. الدرس: المد الأصلي أصل الباب، والفرعي مقيّد بسببين: الهمز والسكون.'},
+-'t:ahkam-almadd': {t:'قصة تعليمية: المنفصل والمتصل', b:'وقف طالب حائرًا بين «بِمَآ أُنزِلَ» و«جَآءَ»: الأول منفصل والثاني متصل. فشرح له الشيخ أن الهمز إن كان في الكلمة نفسها فالمد واجب، وإن كان في الكلمة التالية فالمد جائز أربع أو خمس حركات على الشاطبية. الدرس: موضع الهمزة هو الفاصل.'},
++'t:ahkam-almadd': {t:'قصة تعليمية: المنفصل والمتصل', b:'وقف طالب حائرًا بين «بِمَآ أُنزِلَ» و«جَآءَ»: الأول منفصل والثاني متصل. فشرح له الشيخ أن الهمز إن كان في الكلمة نفسها فالمد واجب، وإن كان في الكلمة التالية فالمد جائز: حركتان أو أربع أو خمس. الدرس: موضع الهمزة هو الفاصل.'},
+ 't:aqsam-lazim': {t:'قصة تعليمية: ستّ حركات بلا نقصان', b:'قرأ طالب «الٓمٓ» ثلاث حركات فأنكر عليه معلّمه، وقال: اللازم لا يُنقص عن ستّ حركات لأنّ السكون فيه أصليّ. كرّر الطالب مع المسطرة الصوتية حتى ضبط المقدار. الدرس: في اللازم تتساوى الكلمي والحرفي في مقدار الستّ حركات.'},
+ 't:khatima': {t:'قصة الختام', b:'ختم الجمزوري تحفته بحمد الله والصلاة على نبيّه، وأشار إلى عدد أبياتها وتاريخ نظمها بحساب الجمل كما جرت عادة الناظمين. وترك للطلاب وصية: احفظوا المتن ثم افهموا شرحه ثم طبّقوه في التلاوة.'},
+ 'j:1': {t:'قصة المقدمة', b:'افتتح ابن الجزري مقدمته بحمد الله والصلاة، ثم بيّن أن على قارئ القرآن أن يعلم قبل القراءة خمسة أمور: تصحيح المخارج والصفات، ومراعاة الوقف والابتداء، ومعرفة رسم المصحف. وهي خارطة طريق لكل من أراد أن يقرأ على بصيرة.'},
+@@ -10332,7 +10417,7 @@ const TJ_STORIES = {
+ 'j:8': {t:'قصة تعليمية: لماذا يدغم؟', b:'شرح معلّم الإدغام بأنه إدخال حرف في حرف، وهو مظهر من مظاهر التسهيل على اللسان. أما الإدغام الكبير فمحله في القراءات وكتبها، وطالب حفص يُعنى بالإدغام الصغير. الدرس: اعرف نوع الإدغام أولًا ثم طبّقه.'},
+ 'j:9': {t:'قصة الضاد والظاء', b:'كان طالب يقرأ «الضالين» بالظاء فاختلّ صوت الضاد، فدرّبه معلّمه على إلصاق حافة اللسان بالأضراس. ثم حفظ معه قائمة كلمات الظاء ليميّزها. الدرس: الضاد من حافة اللسان والظاء من طرفه مع الثنايا.'},
+ 'j:10': {t:'قصة تعليمية: غنّة مشتركة', b:'قرأ طالب «إِنَّ» و«ثُمَّ» بلا غنّة، ثم قرأ «مِنۡ وَلِيٍّ» فأظهر النون. صحّح له معلّمه: المشددتان فيهما غنّة حركتين، والنون الساكنة عند الواو والفاء تُظهر. الدرس: اجمع أحكام النون والميم في جدول واحد تراجع به.'},
+-'j:11': {t:'قصة تعليمية: مقادير المد', b:'وضع معلّم لوحة للمدود: المتصل أربع أو خمس، والمنفصل كذلك على الشاطبية، والعارض للسكون يجوز فيه ٢ و٤ و٦، واللازم ستّ. ورسم للطالب مقياسًا صوتيًا يعدّ عليه. الدرس: التزم وجهًا واحدًا في القراءة ولا تخلط المقادير.'},
++'j:11': {t:'قصة تعليمية: مقادير المد', b:'وضع معلّم لوحة للمدود: المتصل أربع أو خمس، والمنفصل حركتان أو أربع أو خمس، والعارض للسكون يجوز فيه ٢ و٤ و٦، واللازم ستّ. ورسم للطالب مقياسًا صوتيًا يعدّ عليه. الدرس: التزم وجهًا واحدًا في القراءة ولا تخلط المقادير.'},
+ 'j:12': {t:'قصة الوقف والابتداء', b:'قرأ طالب «لَا تَقۡرَبُواْ ٱلصَّلَوٰةَ» ووقف خبرها فأفسد المعنى، فبيّن له معلّمه أن الوقف القبيح يغيّر المراد، وأن الوقف التام يحسن الوقوف عليه والابتداء بما بعده. الدرس: الوقف من تمام الفهم قبل أن يكون من تمام الصوت.'},
+ 'j:13': {t:'قصة تعليمية: الرسم العثماني', b:'سأل طالب عن رسم «أَن لَّا» و«أَلَّا» في المصحف، فشرح له معلّمه أن رسم المصحف سنة متبعة، فمنه ما يُقرأ بالإدغام ومنه ما يُظهر. الدرس: اتبع رسم المصحف ولا تقس عليه بقياس النحو.'},
+ 'j:14': {t:'قصة هاءات التأنيث', b:'كان طالب يقف على «رَحۡمَتَ» بالتاء في مواضع، فذكّره معلّمه: ما رسم بالتاء وقف عليه بالتاء، وما رسم بالهاء وقف عليه بالهاء، إلا مواضع مخصوصة لحفص. الدرس: العلامة هي رسم الكلمة في المصحف لا لفظها وحدها.'},
+@@ -10650,7 +10735,7 @@ if(blocks.length) h = '<div class="manhaj-extra">' + blocks.join('') + '</div>';
+ return h;
+ }
+ const QURAN_IX = {"juzPages": [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582], "hizbPages": [1, 11, 22, 32, 42, 51, 62, 72, 82, 92, 102, 112, 121, 132, 142, 151, 162, 173, 182, 192, 201, 212, 222, 231, 242, 252, 262, 272, 282, 292, 302, 312, 322, 332, 342, 352, 362, 371, 382, 392, 402, 413, 422, 431, 442, 451, 462, 472, 482, 491, 502, 513, 522, 531, 542, 553, 562, 572, 582, 591], "quarterPages": [1, 5, 7, 9, 11, 14, 17, 19, 22, 24, 27, 29, 32, 34, 37, 39, 42, 44, 46, 49, 51, 54, 56, 59, 62, 64, 67, 69, 72, 74, 77, 79, 82, 84, 87, 89, 92, 94, 97, 100, 102, 104, 106, 109, 112, 114, 117, 119, 121, 124, 126, 129, 132, 134, 137, 140, 142, 144, 146, 148, 151, 154, 156, 158, 162, 164, 167, 170, 173, 175, 177, 179, 182, 184, 187, 189, 192, 194, 196, 199, 201, 204, 206, 209, 212, 214, 217, 219, 222, 224, 226, 228, 231, 233, 236, 238, 242, 244, 247, 249, 252, 254, 256, 259, 262, 264, 267, 270, 272, 275, 277, 280, 282, 284, 287, 289, 292, 295, 297, 299, 302, 304, 306, 309, 312, 315, 317, 319, 322, 324, 326, 329, 332, 334, 336, 339, 342, 344, 347, 350, 352, 354, 356, 359, 362, 364, 367, 369, 371, 374, 377, 379, 382, 384, 386, 389, 392, 394, 396, 399, 402, 404, 407, 410, 413, 415, 418, 420, 422, 425, 426, 429, 431, 433, 436, 439, 442, 444, 446, 449, 451, 454, 456, 459, 462, 464, 467, 469, 472, 474, 477, 479, 482, 484, 486, 488, 491, 493, 496, 499, 502, 505, 507, 510, 513, 515, 517, 519, 522, 524, 526, 529, 531, 534, 536, 539, 542, 544, 547, 550, 553, 554, 558, 560, 562, 564, 566, 569, 572, 575, 577, 579, 582, 585, 587, 589, 591, 594, 596, 599]};
+-const V4_JUZ_NAMES = ['الم','سيقول السفهاء','تلك الرسل','لن تنالوا البر','والمحصنات','لا يحب الله الجهر','وإذا سمعوا','ولو أننا نزلنا','قال الملأ','واعلموا','يعتذرون','ومما رزقناهم','وما أبرئ نفسي','ربما','سبحان الذي','قال ألم','اقترب للناس','قد أفلح المؤمنون','وقال الذين لا يرجون','أمن خلق','اتل ما أوحي','ومن يقنت','وما لي لا أعبد','فمن أظلم','إليه يرد','حم','قال فما خطبكم','قد أفلح من تزكى','تبارك الذي','عمّ يتساءلون'];
++const V4_JUZ_NAMES = ['الم','سيقول السفهاء','تلك الرسل','لن تنالوا البر','والمحصنات','لا يحب الله الجهر','وإذا سمعوا','ولو أننا نزلنا','قال الملأ','واعلموا','يعتذرون','ومما رزقناهم','وما أبرئ نفسي','ربما','سبحان الذي','قال ألم','اقترب للناس','قد أفلح المؤمنون','وقال الذين لا يرجون','أمن خلق','اتل ما أوحي','ومن يقنت','وما لي لا أعبد','فمن أظلم','إليه يرد','حم','قال فما خطبكم','قد سمع الله','تبارك الذي','عمّ يتساءلون'];
+ const TAFSIRS = [['ar.muyassar','الميسّر'],['ar.jalalayn','الجلالين'],['ar.qurtubi','القرطبي'],['ar.baghawi','البغوي'],['ar.waseet','الوسيط'],['ar.miqbas','تنوير المقباس'],['ar.ibnkathir','ابن كثير'],['ar.saddi','السعدي'],['ar.tabari','الطبري']];
+ state.repeatMode = store.get('repeat', 1);
+ state.autoNext = store.get('autonext', true) !== false;
+@@ -10703,6 +10788,7 @@ if(state.tjPages[n]) return Promise.resolve(state.tjPages[n]);
+ if(state.tjPagesLoading[n]) return state.tjPagesLoading[n];
+ const p = DATA.get(DATA.u.page(n, true), 15000).then(r => r.json()).then(j => {
+ if(!j || j.code !== 200 || !j.data || !j.data.ayahs) throw new Error('bad');
++j.data.ayahs.forEach(a => { a.text = qNoBasmala(a.text, a.surah && a.surah.number, a.numberInSurah); });
+ state.tjPages[n] = j.data; delete state.tjPagesLoading[n]; return j.data;
+ }).catch(e => { delete state.tjPagesLoading[n]; throw e; });
+ state.tjPagesLoading[n] = p; return p;
+@@ -10712,7 +10798,7 @@ const page = state.page;
+ let inner = '';
+ if(state.tajweed){
+ const tjData = (state.tjPages || {})[page];
+-if(!tjData && state.tjPagesErr && state.tjPagesErr[page]){ inner = '<div class="s7-note" style="margin:10px 4px">تعذّر جلب تلوين التجويد لهذه الصفحة الآن — هذا نصّ الصفحة العادي. <button class="btn sm" onclick="if(state.tjPagesErr)delete state.tjPagesErr[state.page];render()">أعد المحاولة</button></div>' + (state.curPage && state.curPage.number === page && state.curPage.ayahs ? state.curPage.ayahs.map(a => '<span class="tv" data-k="' + a.surah.number + ':' + a.numberInSurah + '">' + esc(a.text) + '</span> ').join('') : ''); }
++if(!tjData && state.tjPagesErr && state.tjPagesErr[page]){ inner = '<div class="s7-note" style="margin:10px 4px">تعذّر جلب تلوين التجويد لهذه الصفحة الآن — هذا نصّ الصفحة العادي. <button class="btn sm" onclick="if(state.tjPagesErr)delete state.tjPagesErr[state.page];render()">أعد المحاولة</button></div>' + (state.curPage && state.curPage.number === page && state.curPage.ayahs ? state.curPage.ayahs.map(a => qBasmalaHtml(a.surah.number, a.numberInSurah) + '<span class="tv" data-k="' + a.surah.number + ':' + a.numberInSurah + '">' + esc(a.text) + '</span> ').join('') : ''); }
+ else if(tjData){
+ let lastS = 0;
+ (tjData.ayahs || []).forEach(a => {
+@@ -10743,7 +10829,7 @@ inner += '<span class="tend">' + toArabicNum(v.ayah) + '</span></span> ';
+ } else if(state.curPage && state.curPage.number === page && state.curPage.ayahs){
+ let lastSurah = 0;
+ state.curPage.ayahs.forEach(a => {
+-if(a.surah.number !== lastSurah){ if(a.numberInSurah === 1) inner += '<div class="tsurah">' + esc(chapterName(a.surah.number)) + '</div>'; lastSurah = a.surah.number; }
++if(a.surah.number !== lastSurah){ if(a.numberInSurah === 1) inner += '<div class="tsurah">' + esc(chapterName(a.surah.number)) + '</div>' + qBasmalaHtml(a.surah.number, 1); lastSurah = a.surah.number; }
+ const key = a.surah.number + ':' + a.numberInSurah; const ws = splitArabicWords(a.text);
+ inner += '<span class="tv" data-g="' + a.number + '" data-k="' + key + '">';
+ ws.forEach((t, i) => { inner += '<span class="tw" data-v="' + key + '" data-w="' + (i + 1) + '">' + esc(t) + '</span> '; });
+@@ -10947,7 +11033,7 @@ function v4WirdToday(){ return v4Wird().days[v4TodayKey()] || []; }
+ function v4WirdHtml(){
+ const w = v4Wird(); const today = v4WirdToday();
+ const pct = Math.max(0, Math.min(100, Math.round(today.length / Math.max(1, w.target) * 100)));
+-return '<div class="sec-title">ورد اليوم</div><div class="panel wrdcard"><div class="wrdtop"><div><b>' + toArabicNum(today.length) + ' / ' + toArabicNum(w.target) + ' صفحة</b><div class="muted">' + (today.length >= w.target ? 'أتممت ورد اليوم ✓' : 'اقرأ ' + toArabicNum(Math.max(1, w.target - today.length)) + ' صفحة أخرى لتتمّه') + '</div></div><div class="wrdbtns"><button class="btn sm" onclick="H.setWird(-1)">−</button><button class="btn sm" onclick="H.setWird(1)">+</button></div></div><div class="progress" style="margin-top:8px"><span style="width:' + pct + '%"></span></div></div>';
++return '<div class="sec-title">ورد القراءة</div><div class="panel wrdcard"><div class="wrdtop"><div><b>' + toArabicNum(today.length) + ' / ' + toArabicNum(w.target) + ' صفحة</b><div class="muted">' + (today.length >= w.target ? 'أتممت ورد القراءة ✓' : 'اقرأ ' + toArabicNum(Math.max(1, w.target - today.length)) + ' صفحة أخرى لتتمّه') + '</div></div><div class="wrdbtns"><button class="btn sm" onclick="H.setWird(-1)">−</button><button class="btn sm" onclick="H.setWird(1)">+</button></div></div><div class="progress" style="margin-top:8px"><span style="width:' + pct + '%"></span></div></div>';
+ }
+ function v4MenuSheetHtml(){
+ const modes = [['page', 'صفحة'], ['text', 'نص'], ['scroll', 'سحب']];
+@@ -10963,7 +11049,7 @@ const viewRows = [
+ '<div class="mrow"><div class="grow">أحكام التجويد<span class="sub">تلوين صفحة المصحف ونص الآيات بأحكام التجويد</span></div><button class="btn sm ' + (state.tajweed ? 'on' : '') + '" aria-pressed="' + (state.tajweed ? 'true' : 'false') + '" onclick="H.toggleTajweed()">' + (state.tajweed ? 'مُفعّل' : 'تشغيل') + '</button></div>',
+ '<div class="mrow"><div class="grow">طريقة العرض</div><div class="seg">' + modes.map(m => '<button class="segbtn ' + (state.qmode === m[0] ? 'on' : '') + '" aria-pressed="' + (state.qmode === m[0] ? 'true' : 'false') + '" onclick="H.setMode(\'' + m[0] + '\')">' + m[1] + '</button>').join('') + '</div></div>',
+ '<div class="mrow"><div class="grow">' + (state.qmode === 'page' ? 'تكبير الصفحة' : 'حجم خط النص') + '<span class="sub">' + toArabicNum(Math.round((state.qmode === 'page' ? (Number(state.pageZoom) || 1) : (state.fontScale || 1)) * 100)) + '٪</span></div><button class="btn sm" onclick="H.fontStep(-1)" aria-label="تصغير">A−</button><button class="btn sm" onclick="H.fontStep(1)" aria-label="تكبير">A+</button></div>',
+-'<div class="mrow"><div class="grow">ورد اليوم<span class="sub">' + toArabicNum(today.length) + ' / ' + toArabicNum(w.target) + ' صفحة</span></div><button class="btn sm" onclick="H.setWird(-1)" aria-label="نقص الورد">−</button><button class="btn sm" onclick="H.setWird(1)" aria-label="زيادة الورد">+</button></div>'
++'<div class="mrow"><div class="grow">ورد القراءة<span class="sub">' + toArabicNum(today.length) + ' / ' + toArabicNum(w.target) + ' صفحة</span></div><button class="btn sm" onclick="H.setWird(-1)" aria-label="نقص الورد">−</button><button class="btn sm" onclick="H.setWird(1)" aria-label="زيادة الورد">+</button></div>'
+ ];
+ const recitRows = [
+ '<div class="mrow"><div class="grow">القارئ</div><select aria-label="القارئ" class="sel" onchange="H.setReciter(this.value)">' + recOpts + '</select></div>',
+@@ -11119,7 +11205,7 @@ try{ document.documentElement.style.setProperty('--tfs', state.fontScale); }catc
+ if(state.qmode === 'text' && state.view === 'quran' && state.qtab === 'mushaf') render(); else if(state.menuOpen) render();
+ H.toast('حجم الخط ' + toArabicNum(Math.round(state.fontScale * 100)) + '٪');
+ },
+-setWird(d){ const w = v4Wird(); w.target = Math.max(1, Math.min(40, (w.target || 4) + d)); store.set('wird', w); if(state.view === 'home' || state.menuOpen || state.qtab === 'progress') render(); H.toast('ورد اليوم: ' + toArabicNum(w.target) + ' صفحة'); },
++setWird(d){ const w = v4Wird(); w.target = Math.max(1, Math.min(40, (w.target || 4) + d)); store.set('wird', w); if(state.view === 'home' || state.menuOpen || state.qtab === 'progress') render(); H.toast('ورد القراءة: ' + toArabicNum(w.target) + ' صفحة'); },
+ setTafsirEd(ed){
+ const ok = TAFSIRS.some(x => x[0] === ed); if(!ok) return;
+ state.tafsirEd = ed; store.set('tafsirEd', ed);
+@@ -11376,7 +11462,7 @@ if(uiGet('wirdOn', false) && uiGet('wirdLast', '') !== v9Today() && hm >= uiGet(
+ const w = v4Wird(); const today = v4WirdToday();
+ if(today.length < (w.target || 4)){
+ uiSet('wirdLast', v9Today());
+-v9Notify('وردك اليومي', 'باقي ' + toArabicNum(Math.max(1, (w.target || 4) - today.length)) + ' صفحة لإتمام ورد اليوم.');
++v9Notify('وردك اليومي', 'باقي ' + toArabicNum(Math.max(1, (w.target || 4) - today.length)) + ' صفحة لإتمام ورد القراءة.');
+ }
+ }
+ if(uiGet('revOn', false) && uiGet('revLast', '') !== v9Today() && hm >= uiGet('revTime', '20:00')){
+@@ -11459,13 +11545,13 @@ h += '<div class="v9-hello"><div><h1>أهلًا يا حاتم</h1><div class="su
+ h += '<button class="v9-hero" onclick="H.nav(\'q:mushaf\')">' +
+ '<div class="v9-hrow">' +
+ '<div class="v9-ring"><svg viewBox="0 0 78 78"><circle class="ring-bg" cx="39" cy="39" r="' + R + '" fill="none" stroke-width="6"/><circle class="ring-fg" cx="39" cy="39" r="' + R + '" fill="none" stroke-width="6" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg><span class="ring-txt">' + toArabicNum(pct) + '٪</span></div>' +
+-'<div><div class="k">' + icon('bookopen') + ' الورد القرآني</div><div class="t">نكمل من صفحة ' + toArabicNum(state.page) + (ch ? ' · ' + uiEsc(ch) : '') + '</div><div class="s">' + toArabicNum(pagesRead.length) + ' صفحة من ' + toArabicNum(TOTAL_PAGES) + ' · ورد اليوم ' + toArabicNum(today.length) + '/' + toArabicNum(w.target) + '</div></div>' +
++'<div><div class="k">' + icon('bookopen') + ' الورد القرآني</div><div class="t">نكمل من صفحة ' + toArabicNum(state.page) + (ch ? ' · ' + uiEsc(ch) : '') + '</div><div class="s">' + toArabicNum(pagesRead.length) + ' صفحة من ' + toArabicNum(TOTAL_PAGES) + ' · ورد القراءة ' + toArabicNum(today.length) + '/' + toArabicNum(w.target) + '</div></div>' +
+ '</div>' +
+ '<div class="v9-cta"><span class="main">' + icon('play') + ' تابع القراءة</span><span ' + 'onclick="event.stopPropagation();H.nav(\'q:tashmi\')" class="clicky">' + icon('mic') + ' تسميع</span><span onclick="event.stopPropagation();H.nav(\'q:tafsir\')">' + icon('bookopen') + ' تفسير</span></div>' +
+ '</button>';
+ h += '<div class="v9-stats">' +
+ '<div class="v9-stat"><b>' + toArabicNum(pagesRead.length) + '</b><span>صفحة قرأتها</span></div>' +
+-'<div class="v9-stat"><b>' + toArabicNum(wp) + '٪</b><span>ورد اليوم</span></div>' +
++'<div class="v9-stat"><b>' + toArabicNum(wp) + '٪</b><span>ورد القراءة اليوم</span></div>' +
+ '<div class="v9-stat"><b>' + toArabicNum(marks) + '</b><span>علامة محفوظة</span></div>' +
+ '</div>';
+ h += '<div class="v9-quickrow">' +
+@@ -11491,7 +11577,7 @@ h += '<div class="list-item"><input aria-label="تمّت المهمة" type="che
+ });
+ h += '<div class="rec-row"><input aria-label="مهمة جديدة" type="text" id="newtask" placeholder="مهمة جديدة…" onkeydown="if(event.key===\'Enter\')H.addTask()"><button class="btn primary" onclick="H.addTask()">أضف</button></div>';
+ h += '</div>';
+-h += '<div class="v9-foot">حتومي · نسخة ١.٦.١ — القرآن والمنهج والألمانية والبحث العلمي والتصميم</div>';
++h += '<div class="v9-foot">حتومي · نسخة ١.٦.٢ — القرآن والمنهج والألمانية والبحث العلمي والتصميم</div>';
+ h += '</div>';
+ return h;
+ };
+@@ -11509,7 +11595,7 @@ h += tile(icon('chart'), 'تقدّمي', 'وردك من القرآن والصف
+ SECTIONS.forEach(function(s){ h += tile(v9Icon(s.ico), uiEsc(s.title), uiEsc(s.sub), 'H.go(\'' + s.id + '\')'); });
+ h += tile(icon('settings'), 'الإعدادات', 'المظهر · القراءة · الصوت · الإشعارات · الخصوصية · البيانات والقواعد', 'H.go(\'settings\')');
+ h += '</div>';
+-h += '<div class="v9-foot">حتومي · نسخة ١.٦.١</div></div>';
++h += '<div class="v9-foot">حتومي · نسخة ١.٦.٢</div></div>';
+ return h;
+ };
+ /* ============================================================
+@@ -11525,7 +11611,7 @@ const V9SET = [
+ ['storage', 'download', 'التخزين والأوفلاين', 'تنزيل البيانات · الصفحات المحفوظة · الحجم', function(){ const n = (typeof H.dlSaved === 'function') ? H.dlSaved() : 0; return toArabicNum(n) + ' صفحة محفوظة'; }],
+ ['rules', 'sliders', 'القواعد', 'قواعد تشغيل التطبيق وتفضيلاتك الثابتة', function(){ return ''; }],
+ ['sync', 'refresh', 'المزامنة', 'اقتران الجهازين بكود HAT-XXXXXX · مزامنة الآن · الحالة', function(){ try{ var m = _syMod; var ld = m && typeof m.getStatus === 'function' ? m.getStatus() : null; if(ld && ld.connected) return 'مربوط · ' + (ld.code || ''); }catch(e){} return 'غير مربوط'; }],
+-['about', 'info', 'عن التطبيق', 'الإصدار · المصادر · التحديثات', function(){ return '١.٦.١'; }]
++['about', 'info', 'عن التطبيق', 'الإصدار · المصادر · التحديثات', function(){ return '١.٦.٢'; }]
+ ];
+ function v9SetRow(title, sub, control){
+ if(control && control.indexOf('aria-label') < 0 && control.indexOf('type="checkbox"') >= 0) control = control.replace('<input ', '<input aria-label="' + esc(title) + '" ');
+@@ -11683,7 +11769,7 @@ h += '<div class="set-group">' +
+ }
+ if(sec === 'about'){
+ h += '<div class="set-group">' +
+-'<div class="set-kv"><span>الإصدار</span><b>حتومي ١.٦.١</b></div>' +
++'<div class="set-kv"><span>الإصدار</span><b>حتومي ١.٦.٢</b></div>' +
+ '<div class="set-kv"><span>المحتوى</span><span>القرآن · المنهج (تحفة والجزرية والشاطبية وأصول حفص) · الألمانية · البحث العلمي · التصميم</span></div>' +
+ '<div class="set-kv"><span>الخطوط</span><span>مصحف المدينة KFGQPC · Amiri · IBM Plex Sans Arabic · Reem Kufi</span></div>' +
+ '<div class="set-kv"><span>التلاوة</span><span>٢٠ قارئًا · التفسير: ٢٩ تفسيرًا/ترجمة (٩ كتب + ٢٠ من Quran.com)</span></div>' +
+@@ -11691,7 +11777,7 @@ h += '<div class="set-group">' +
+ h += '<div class="set-group">' +
+ '<div class="set-row"><div class="grow"><b>تنزيل التحديث</b><span id="updStat">' + updStatusText() + '</span></div><button class="btn sm primary" id="updBtn" onclick="H.uiDownloadUpdate()" ' + (UPD.busy ? 'disabled' : '') + '>' + (UPD.busy ? 'جارٍ التنزيل…' : 'تنزيل التحديث') + '</button></div>' +
+ '<div class="set-row"><div class="grow"><b>التحقق من التحديث</b><span>يسأل الخادم عن أحدث نسخة منشورة</span></div><button class="btn sm" onclick="H.uiCheckUpdate()">تحقق</button></div>' +
+-'<div class="set-row"><div class="grow"><b>ما الجديد في ١.٦.١</b><span>إصلاح تعليق المصحف في وضع «نص» (حلقة رسم لا نهائية كانت تجمّد الشاشة لما كلمات الصفحة ما تكون محمّلة)؛ شاشة التسميع بقت بنفس مقاس صفحة المصحف العادية وبنفس صورة الصفحة الحقيقية بنفس رقمها وإطارها؛ إصلاح زر «المتن» في التجويد (وكان يرمي خطأ يمنع فتح التبويب)؛ قسم التصميم يفتح على صفحة القسم والدروس بدل الدخول المباشر للمختبر</span></div></div>' +
++'<div class="set-row"><div class="grow"><b>ما الجديد في ١.٦.٢</b><span>المزامنة تدمج بيانات الجهازين بدل أن تمسح نسخة الأخرى؛ البحث في القرآن بالإملاء العادي؛ الصفحة تُحسب مقروءة بزر «قرأتها»؛ البسملة منفصلة عن الآية الأولى؛ تصحيحات في التجويد والمخارج وتقرير التسميع؛ مجسّم المخارج المتحرك على صوت القارئ؛ الأزرار لا تتحرك وقت الضغط؛ الألمانية والإنجليزية تفتحان على صفحتيهما الجديدتين.</span></div></div>' +
+ '</div>';
+ h += '<div class="set-note">تطبيق حتومي بيئة شخصية للقرآن والتعلّم والمهام اليومية. كل بياناتك على جهازك، والنسخة الاحتياطية بيدك.</div>';
+ }
+@@ -11712,7 +11798,7 @@ const val = s[4] ? s[4]() : '';
+ h += '<button class="v9-set-item" onclick="H.uiSet(\'' + s[0] + '\')"><span class="ico">' + v9Icon(s[1]) + '</span><div class="txt"><b>' + s[2] + '</b><span>' + s[3] + '</span></div>' + (val ? '<span class="val">' + uiEsc(val) + '</span>' : '') + '<span class="chev">‹</span></button>';
+ });
+ h += '</div>';
+-h += '<div class="v9-foot">حتومي · نسخة ١.٦.١</div></div>';
++h += '<div class="v9-foot">حتومي · نسخة ١.٦.٢</div></div>';
+ return h;
+ };
+ H.uiSet = function(id){ state.uiSec = id; render(); window.scrollTo(0, 0); };
+@@ -12165,9 +12251,9 @@ const tshReader = state.view === 'quran' && state.qtab === 'tashmi';
+ const _pkey = [state.view, state.qtab, state.qmode, state.mstage, state.mchap, state.mjchap, state.uiSec, state.utab, state.uchap, state.rs && state.rs.sheet ? 1 : 0].join('|');
+ const labv = state.view === 'design' && typeof SECSTATE !== 'undefined' && SECSTATE.design && (SECSTATE.design.sub === 'lab' || SECSTATE.design.sub === 'layout' || SECSTATE.design.sub === 'video' || SECSTATE.design.sub === 'motion' || SECSTATE.design.sub === '3d' || SECSTATE.design.sub === 'images');
+ document.body.classList.toggle('dlab', labv);
+-const trainv = state.view === 'german' && typeof DEUI !== 'undefined' && DEUI && (DEUI.view === 'trainer' || DEUI.view === 'b1b2' || DEUI.view === 'games');
++const trainv = false; // German is now one framed page (hscr)
+ document.body.classList.toggle('dtrain', trainv);
+-const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || state.view === 'secretary' || state.view === 'english' || state.view === 'deskprev' || (state.view === 'quran' && state.qtab === 'manhaj' && state.mstage === 'audit');
++const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || state.view === 'secretary' || state.view === 'english' || state.view === 'german' || state.view === 'deskprev' || (state.view === 'quran' && state.qtab === 'manhaj' && (state.mstage === 'audit' || state.mstage === 'mk3live'));
+ document.body.classList.toggle('hscr-on', hscrv);
+ app.innerHTML = mvWrap(body, reader || tshReader) + navHtml() + overlayHtml();
+ document.body.classList.toggle('reader', reader || tshReader);
+@@ -13409,8 +13495,7 @@ case 'german':
+ vcPrepNav(); H.go('german'); return 'فتح الألمانية';
+ case 'lesson': {
+ vcPrepNav();
+-if (state.view !== 'german') H.go('german');
+-try { if (typeof deLesson === 'function' && deLesson(r.id)) H.deGoLesson(r.id); else { H.go('german'); return 'فتح الألمانية'; } } catch (e) { H.go('german'); }
++H.deGoLesson(r.id);
+ return r.label || 'فتح الدرس';
+ }
+ case 'research':
+@@ -13805,7 +13890,7 @@ window.HatAyahPress = { duration: 480, isSuppressed: function(){ return Date.now
+ /* ---------- (ب) التسميع كلمة بكلمة مع صوت القارئ ---------- */
+ function twDefaults(){
+ return { wIdx: 0, wSt: [], wErr: [], wHear: '', wInterim: '', wPlaying: false, wErrAt: -1, wDone: false,
+-wTimer: null, wAudio: null, wWait: null, wSeg: null, wFinal: '', wPage: null, wPos: null, _errStopped: false, wHeardIdx: {} };
++wTimer: null, wAudio: null, wWait: null, wSeg: null, wFinal: '', wPage: null, wPos: null, _errStopped: false, wHeardIdx: {}, wTries: [] };
+ }
+ function twS(){
+ var T = tshS(); var D = twDefaults();
+@@ -14055,7 +14140,7 @@ function hzTitle(type, items){
+ if(type === 'page' && items.length) return 'صفحة ' + toArabicNum(items[0].p || state.page);
+ var f = items[0], l = items[items.length - 1];
+ if(type === 'ayah' || items.length === 1) return 'آية ' + chapterName(f.s) + ' ' + toArabicNum(f.a);
+-return toArabicNum(items.length) + ' آيات ' + chapterName(f.s) + ' ' + toArabicNum(f.a) + '–' + toArabicNum(l.a);
++return toArabicNum(items.length) + ' آيات ' + chapterName(f.s) + ' ' + toArabicNum(f.a) + (f.s === l.s ? '–' : ' – ' + chapterName(l.s) + ' ') + toArabicNum(l.a);
+ }
+ function hzLogDay(d){
+ var k = hzKey();
+@@ -14101,7 +14186,7 @@ acts = '<button class="btn sm primary" onclick="H.hzGrade(\'' + h.id + '\',\'goo
+ }
+ acts += '<button class="minibtn" onclick="H.hzDel(\'' + h.id + '\')" aria-label="حذف الحلقة">✕</button>';
+ return '<div class="' + cls + '" data-hz="' + h.id + '">' +
+-'<div class="top"><div class="ttl">' + esc(h.title) + '</div>' + badge + '</div>' +
++'<div class="top"><div class="ttl">' + esc(h.items && h.items.length && h.items[0].s !== h.items[h.items.length - 1].s && !/^صفحة/.test(h.title) ? hzTitle('ayah5', h.items) : h.title) + '</div>' + badge + '</div>' +
+ '<div class="meta">' + esc(meta) + '</div>' +
+ '<div class="hz-acts">' + acts + '</div>' +
+ '</div>';
+@@ -14123,16 +14208,17 @@ h += '<div class="shell">';
+ h += '<div class="qhead"><div><div class="qkicker">القرآن</div><h2 class="qtitle">الحفظ والمراجعة</h2></div></div>';
+ h += '<div class="hz-hero"><h2>ورد الحفظ اليوم</h2><div class="sub">حلقات الحفظ بصفحة أو ٥ آيات أو آية، ومراجعة بالتباعد: ' + HZ_LADDER.map(function(n){ return toArabicNum(n); }).join(' ← ') + ' يوم.</div>' +
+ '<div class="hz-nums">' +
+-'<div class="hz-num"><b>' + toArabicNum(newDone) + '/' + toArabicNum(target) + '</b><span>ورد اليوم (آيات)</span></div>' +
++'<div class="hz-num"><b>' + toArabicNum(newDone) + '/' + toArabicNum(target) + '</b><span>ورد الحفظ (آيات)</span></div>' +
+ '<div class="hz-num"><b>' + toArabicNum(due.length) + '</b><span>مراجعة مستحقة</span></div>' +
+ '<div class="hz-num"><b>' + toArabicNum(mem) + '</b><span>آية محفوظة</span></div>' +
+ '</div>' +
+-'<div class="hz-prog" aria-label="تقدم ورد اليوم"><span style="width:' + Math.max(0, pct) + '%"></span></div>' +
++'<div class="hz-prog" aria-label="تقدم ورد الحفظ"><span style="width:' + Math.max(0, pct) + '%"></span></div>' +
+ '<div class="sub" style="margin-top:6px">إنجاز اليوم ' + toArabicNum(pct) + '٪ · محفوظك ' + toArabicNum(memPct) + '٪ من المصحف (' + toArabicNum(mem) + ' من ٦٢٣٦ آية)</div>' +
+ '</div>';
+ if(due.length) h += '<div class="hz-banner"><b>عليك ' + toArabicNum(due.length) + ' حلقة مراجعة اليوم</b><button class="btn sm primary" onclick="H.hzGoDue()">ابدأ المراجعة</button></div>';
+ else if(newRem > 0 && pend.length) h += '<div class="hz-banner"><b>ورد الحفظ اليوم: ' + toArabicNum(newRem) + ' آية جديدة</b><button class="btn sm" onclick="H.hzOpen(\'' + pend[0].id + '\')">ابدأ</button></div>';
+-h += '<div class="hz-target"><span>الورد اليومي:</span><button class="btn sm" onclick="H.hzTarget(-1)" aria-label="تقليل">−</button><b>' + toArabicNum(target) + ' آية</b><button class="btn sm" onclick="H.hzTarget(1)" aria-label="زيادة">+</button></div>';
++h += '<div class="hz-target"><span>ورد الحفظ:</span><button class="btn sm" onclick="H.hzTarget(-1)" aria-label="تقليل">−</button><b>' + toArabicNum(target) + ' آية</b><button class="btn sm" onclick="H.hzTarget(1)" aria-label="زيادة">+</button></div>';
++h += '<div class="hz-target"><span>ورد القراءة:</span><button class="btn sm" onclick="H.setWird(-1)" aria-label="تقليل ورد القراءة">−</button><b>' + toArabicNum(v4Wird().target) + ' صفحة</b><button class="btn sm" onclick="H.setWird(1)" aria-label="زيادة ورد القراءة">+</button></div>';
+ h += '<div class="sec-title">أضف حلقة حفظ (من صفحة ' + toArabicNum(state.page) + ')</div>';
+ h += '<div class="hz-addgrid">' +
+ '<button class="hz-addbtn" onclick="H.hzAdd(\'page\')">حفظ صفحة<small>صفحة ' + toArabicNum(state.page) + ' كاملة</small></button>' +
+@@ -14231,10 +14317,12 @@ state.view = 'quran'; state.qtab = 'tashmi';
+ var T = tshS();
+ T.wordMode = true; store.set('tsh_wordmode', true);
+ T.startAyah = h.items && h.items.length ? h.items[0].n : null;
++T.rangeFrom = T.startAyah; T.rangeTo = h.items && h.items.length && !/^صفحة/.test(h.title) ? h.items[h.items.length - 1].n : null;
+ T.refPage = null; T.wPage = null; T.on = false;
+ twStopAudio(); twStopRec();
+ render(); window.scrollTo(0, 0);
+ };
++H.tshWholePage = function(){ var T = tshS(); T.rangeTo = null; T.refPage = null; T.wPage = null; T.on = false; twStopAudio(); twStopRec(); render(); };
+ H.hzGoDue = function(){
+ var d = hzD(); var due = hzDueList(d);
+ if(due.length) H.hzOpen(due[0].id);
+@@ -14270,6 +14358,7 @@ var T = tshS();
+ state.sheet = null; state.pageSheet = false; state.menuOpen = false;
+ state.view = 'quran'; state.qtab = 'tashmi';
+ if(ayahNum) T.startAyah = ayahNum;
++T.rangeTo = null;
+ T.wordMode = true; store.set('tsh_wordmode', true);
+ T.refPage = null; T.wPage = null; T.on = false;
+ try{ twStopAudio(); twStopRec(); }catch(e){}
+@@ -14482,6 +14571,21 @@ return String(s == null ? '' : s)
+ .replace(/[^\u0621-\u064A\s]/g, ' ')
+ .replace(/\s+/g, ' ').trim();
+ }
++/* صور البحث للآية: كما في المصحف، ثم الألف الخنجرية ألفًا (الصلاة، العالمين)، ثم الهمزة على السطر ياءً أو ألفًا (شيئا، سأل) */
++function q109SearchForms(t){
++/* كلمات رسمها في المصحف ينقص حرفًا: الليل، اللاتي، إسرائيل، يستهزئون، جاءوا */
++const s0 = String(t || ''), s = s0.replace(/ل\u0651?\u064E\u0651?(?=يْل)/g, 'لل').replace(/ٱلَّ(?=\u0670)/g, 'ٱلل').replace(/ءِي/g, 'ئي').replace(/\u0650ء(?=[\u064B-\u0652]*و)/g, 'ئ').replace(/ءُو(?=[\u06D6-\u06ED]*(\s|$))/g, 'ءوا');
++const f = s.replace(/و\u0670/g, 'ا').replace(/ى\u0670/g, 'ى').replace(/\u0670/g, 'ا').replace(/\u06E5/g, 'و').replace(/[\u06E6\u06E7]/g, 'ي').replace(/\u06E8/g, 'ن');
++const h = /\u0640([\u064B-\u0653\u06D6-\u06ED]*)\u0654/g;
++const g = s.replace(/و\u0670/g, 'ا').replace(/[ىي]\u0670/g, 'ا').replace(/\u0670/g, 'ا').replace(/ء/g, 'أ').replace(h, 'أ');
++return [s0, s, f, f.replace(h, 'ئ'), g].map(q109NormImla).concat(q109NormImla(g).replace(/اا+/g, 'ا')).filter(function(x, i, l){ return l.indexOf(x) === i; }).join(' | ');
++}
++/* كلمات يختلف رسمها في المصحف عن الإملاء العادي اختلافًا لا تغطيه القواعد: الكلمة ثم مواضعها */
++function q109PlainWords(){
++const o = {};
++'يحيي 2:73 22:6 30:50 36:78 42:9 57:17|ويبسط 2:245|تحيي 2:260|وأحيي 3:49|أفإن 3:144 21:34|واللاتي 4:15 4:34|واللذان 4:16|اللاتي 4:23 4:127 12:50 24:60 33:50|واسألوا 4:32 60:10|رأى 6:76 6:77 6:78 11:70 12:24 12:28 16:85 16:86 20:10 33:22|بسطة 7:69|وملئه 7:103 10:75 11:97 23:46 28:32 43:46|سأريكم 7:145 21:37|واسألهم 7:163|يبدأ 10:4 10:34 27:64 30:11 30:27|وملئهم 10:83|فاسأل 10:94 17:101 23:113 25:59|رؤياك 12:5|وجاءوا 12:16|لدى 12:25|آبائي 12:38|رؤياي 12:43 12:100|للرؤيا 12:43|فاسأله 12:50|واسأل 12:82 43:45|تفتأ 12:85|تيأسوا 12:87|ييأس 12:87 13:31|نبأ 14:9 38:21 38:67 64:5|شركائي 16:27 18:52 28:62 28:74 41:47|فاسألوا 16:43 21:7|يتفيأ 16:48|الأقصى 17:1|الرؤيا 17:60 37:105 48:27|ونأى 17:83 41:51|لشيء 18:23|ورأى 18:53|لاتخذت 18:77|ورائي 19:5|ورئيا 19:74|أتوكأ 20:18|هذان 20:63|يا 20:94|ابن 20:94|أم 20:94|تظمأ 20:119|فاسألوهم 21:63|الملأ 23:24 27:29 27:32 27:38|تترى 23:44|ويدرأ 24:8|وعتوا 25:21|يعبأ 25:77|تراءى 26:61|الأيكة 26:176 38:13|آتاني 27:36|أإله 27:60 27:61 27:62 27:63 27:64|أقصى 28:20 36:20|ويحيي 30:19|لمحيي 30:50 41:39|اللائي 33:4 58:2|وتؤوي 33:51|فاسألوهن 33:53|سعوا 34:5|نحيي 36:12|وجيء 39:69 89:23|اللذين 41:29|ينشأ 43:18|بأيد 51:47|واللائي 65:4|طغى 69:11|تؤويه 70:13|دعائي 71:6|وأن 72:16|ينبأ 75:13'.split('|').forEach(function(x){ const p = x.split(' '), w = q109NormImla(p[0]); p.slice(1).forEach(function(k){ o[k] = (o[k] || '') + ' | ' + w; }); });
++return o;
++}
+ function q109ApplyLook(){
+ try{
+ const d = document.documentElement;
+@@ -14605,10 +14709,10 @@ await c2.put(new Request(DATA.u.offlineQuran()), new Response(JSON.stringify(j),
+ }catch(e){}
+ }
+ if(!j || j.code !== 200 || !j.data || !j.data.surahs) throw new Error('no-text');
+-const arr = [];
++const arr = [], plain = q109PlainWords();
+ j.data.surahs.forEach(function(su){
+ (su.ayahs || []).forEach(function(ay){
+-arr.push({ g: ay.number, s: su.number, a: ay.numberInSurah, page: ay.page || 1, text: String(ay.text || '').replace(/^\uFEFF/, ''), nt: q109NormImla(ay.text) });
++arr.push({ g: ay.number, s: su.number, a: ay.numberInSurah, page: ay.page || 1, text: qNoBasmala(ay.text, su.number, ay.numberInSurah), nt: q109SearchForms(qNoBasmala(ay.text, su.number, ay.numberInSurah)) + (plain[su.number + ':' + ay.numberInSurah] || '') });
+ });
+ });
+ if(!arr.length) throw new Error('empty-text');
+@@ -14668,7 +14772,7 @@ if(!state.aotd || state.aotd.d !== key){
+ state.aotd = { d: key, g: g, s: sa.s, a: sa.a, text: '', page: q109PageOfGlobal(g) };
+ DATA.get(DATA.u.ayah(sa.s, sa.a), 12000).then(function(r){ return r.json(); }).then(function(j){
+ if(j && j.code === 200 && j.data && j.data.text){
+-state.aotd = { d: key, g: g, s: sa.s, a: sa.a, text: String(j.data.text).replace(/^\uFEFF/, ''), page: j.data.page || q109PageOfGlobal(g) };
++state.aotd = { d: key, g: g, s: sa.s, a: sa.a, text: qNoBasmala(j.data.text, sa.s, sa.a), page: j.data.page || q109PageOfGlobal(g) };
+ store.set('aotd', state.aotd);
+ try{ if(state.view === 'home' && state.unlocked) render(); }catch(e){}
+ }
+@@ -14809,13 +14913,6 @@ h += '<div class="panel kh-form">' +
+ '</div>';
+ return h;
+ }
+-const q109PrevHifz = renderHifzTab;
+-renderHifzTab = function(){
+-let h = q109PrevHifz.apply(this, arguments);
+-const i = h.lastIndexOf('</div>');
+-if(i > 0) h = h.slice(0, i) + q109KhHtml() + h.slice(i);
+-return h;
+-};
+ const q109PrevMarkRead = markRead;
+ markRead = function(n){
+ q109PrevMarkRead.apply(this, arguments);
+@@ -14826,6 +14923,39 @@ const from = k.from || 1, to = k.to || 604;
+ if(n >= from && n <= to){ k.read = k.read || {}; if(!k.read[n]){ k.read[n] = 1; q109KhSave(list); } }
+ }catch(e){}
+ };
++/* الصفحة تُحسب مقروءة بزر «قرأتها» فقط؛ فتحها أو الانتقال إليها لا يحسبها */
++const qCountRead = markRead;
++markRead = function(){ try{ qReadBtnPaint(); }catch(e){} };
++function qReadKhatma(n){ const id = q109KhActiveId(); const k = id && q109KhAll().find(function(x){ return x.id === id; }); return k && n >= (k.from || 1) && n <= (k.to || 604) ? k : null; }
++function qIsRead(n){ const k = qReadKhatma(n); return k ? !!(k.read || {})[n] : v4WirdToday().indexOf(n) >= 0; }
++function qReadBtnPaint(){
++let b = document.getElementById('qReadBtn');
++const show = state.unlocked && state.view === 'quran' && state.qtab === 'mushaf';
++if(!show){ if(b) b.remove(); return; }
++if(!b){ b = document.createElement('button'); b.id = 'qReadBtn'; b.type = 'button'; b.className = 'qread'; b.onclick = function(){ H.qPageRead(); }; document.body.appendChild(b); }
++const on = qIsRead(state.page), t = on ? '✓ مقروءة' : 'قرأتها';
++if(b.textContent !== t) b.textContent = t;
++b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', 'قرأت صفحة ' + toArabicNum(state.page));
++}
++H.qPageRead = function(){
++const n = state.page;
++if(!qIsRead(n)){ qCountRead(n); H.toast('اتحسبت صفحة ' + toArabicNum(n)); }
++else {
++const list = q109KhAll(), k = list.find(function(x){ return x.id === q109KhActiveId(); });
++if(k && k.read && k.read[n]){ delete k.read[n]; q109KhSave(list); }
++const w = v4Wird(), d = v4TodayKey(); if(w.days[d]){ w.days[d] = w.days[d].filter(function(x){ return x !== n; }); store.set('wird', w); }
++state.pagesRead = store.get('pagesRead', []).filter(function(x){ return x !== n; }); store.set('pagesRead', state.pagesRead);
++H.toast('اتشالت صفحة ' + toArabicNum(n) + ' من المقروء');
++}
++qReadBtnPaint();
++};
++const qPrevPill = updatePagePill;
++updatePagePill = function(){ const r = qPrevPill.apply(this, arguments); try{ qReadBtnPaint(); }catch(e){} return r; };
++const qPrevRender = render;
++render = function(){
++if(state.tjTemp && !(state.view === 'quran' && state.qtab === 'mushaf')){ state.tjTemp = false; state.tajweed = !!store.get('tajweed', store.get('tajweedDefault', false)); }
++const r = qPrevRender.apply(this, arguments); try{ qReadBtnPaint(); }catch(e){} return r;
++};
+ /* ---------- تكرار النطاق + المؤقت ---------- */
+ function q109FmtLeft(ms){
+ ms = Math.max(0, ms | 0);
+@@ -15131,7 +15261,7 @@ render();
+ };
+ if(text){ go(text); return; }
+ DATA.get(DATA.u.ayah(s, a), 10000).then(function(r){ return r.json(); }).then(function(j){
+-if(j && j.data && j.data.text) go(j.data.text); else H.toast('تعذّر جلب نص الآية');
++if(j && j.data && j.data.text) go(qNoBasmala(j.data.text, s, a)); else H.toast('تعذّر جلب نص الآية');
+ }).catch(function(){ H.toast('تعذّر جلب نص الآية'); });
+ },
+ qShareClose(){ state.qShare = null; render(); },
+@@ -15327,7 +15457,7 @@ h += head('العرض');
+ h += row('طريقة العرض', 'صفحة مصحف · نص · سحب', segModes);
+ h += row(state.qmode === 'page' ? 'تكبير الصفحة' : 'حجم خط النص', toArabicNum(Math.round((state.qmode === 'page' ? (Number(state.pageZoom) || 1) : (state.fontScale || 1)) * 100)) + '٪', '<button class="btn sm" onclick="H.fontStep(-1)" aria-label="تصغير">A−</button><button class="btn sm" onclick="H.fontStep(1)" aria-label="تكبير">A+</button>');
+ h += row('تلوين أحكام التجويد', '', '<button class="btn sm ' + (state.tajweed ? 'on' : '') + '" aria-pressed="' + (state.tajweed ? 'true' : 'false') + '" onclick="H.toggleTajweed()">' + (state.tajweed ? 'مُفعّل' : 'تشغيل') + '</button>');
+-h += row('ورد اليوم', toArabicNum(today.length) + ' / ' + toArabicNum(w.target) + ' صفحة', '<button class="btn sm" onclick="H.setWird(-1)" aria-label="نقص الورد">−</button><button class="btn sm" onclick="H.setWird(1)" aria-label="زيادة الورد">+</button>');
++h += row('ورد القراءة', toArabicNum(today.length) + ' / ' + toArabicNum(w.target) + ' صفحة', '<button class="btn sm" onclick="H.v94GoTab(\'hifz\')">غيّره من الحفظ</button>');
+ h += head('أدوات');
+ h += row('البحث في المصحف', 'بحث لحظي في كل الآيات', '<button class="btn sm" onclick="H.qSearchOpen()">' + icon('search') + ' بحث</button>');
+ h += row('العلامات', 'آيات وصفحات محفوظة', '<button class="btn sm" onclick="H.openBm()">عرض</button>');
+@@ -15808,6 +15938,7 @@ return null;
+ var prevMhRender094 = renderManhajTab;
+ renderManhajTab = function(){
+ if(state.mstage === 'audit') return v934AuditHtml();
++if(state.mstage === 'mk3live') return v934ScreenHtml('hmk3', 'مجسّم المخارج المتحرك', 'الحركة على صوت القارئ', '/makharij-3d.html?l=' + encodeURIComponent((MK_LETTERS[MKX.letter] || MK_LETTERS[0]).ch), "H.setMstage('makharij')", 'رجوع إلى المخارج');
+ var h = prevMhRender094.apply(this, arguments);
+ h = h.replace('>التخطيط</button>', '>الخطة</button>');
+ h = h.replace('>المخارج</button>', '>المخارج 3D</button>');
+@@ -16346,7 +16477,7 @@ start: mksStart, cancel: mksCancel, ui: mksPaintUI, now: mksNow, frame: mksFrame
+ (function(){
+ 'use strict';
+ var TVL = {
+-h: ['j', 15], l: ['t', 'lam-al-fil'], n: ['t', 'aqsam-almadd'], p: ['t', 'ahkam-almadd'],
++h: ['j', 15], l: ['t', 'lam-al-fil'], n: ['t', 'aqsam-almadd'], p: ['t', 'ahkam-almadd'], j: ['t', 'ahkam-almadd'],
+ o: ['t', 'ahkam-almadd'], m: ['t', 'aqsam-lazim'], q: ['j', 3], c: ['t', 'meem-sakinah'],
+ f: ['t', 'noon-sakinah-tanween'], w: ['t', 'meem-sakinah'], a: ['t', 'noon-sakinah-tanween'],
+ u: ['t', 'noon-sakinah-tanween'], d: ['t', 'mithlayn'], b: ['t', 'mithlayn'],
+@@ -16361,6 +16492,7 @@ var TVLETTER = {
+ 'ث': 'الثاء', 'ف': 'الفاء', 'ب': 'الباء', 'م': 'الميم', 'و': 'الواو', 'ا': 'الألف', 'ٱ': 'الألف'
+ };
+ function tvInfo(code){
++if(code === 'j') return { n: 'مد منفصل', c: tvInfo('o').c, lesson: TVL.j };
+ var t = (typeof TJ !== 'undefined' && TJ && TJ[code]) ? TJ[code] : null;
+ return {
+ n: t ? t.n : code,
+@@ -16406,6 +16538,14 @@ state.tv = state.tv || null;
+ state.tvStage = state.tvStage || null;
+ state.tvOrig = state.tvOrig || null;
+ state._tvRenderCtx = null;
++/* بيانات التلوين تضع المتصل والمنفصل تحت وسم واحد (o)، فنفرّق بينهما بمكان الهمز:
++   في بقية الكلمة نفسها = متصل، وإلا فمنفصل. و«يا» النداء و«ها» التنبيه منفصلتان وإن اتصلتا رسمًا. */
++function tvIsMunfasil(before, inner, rawAfter){
++var head = String(before || '').match(/\S*$/)[0];
++if(/^(?:[وفأ]\u064E)?[يه]\u064E$/.test(head) && /^\u0640*\u0670/.test(inner)) return true;
++var rest = String(rawAfter || '').replace(/\[[A-Za-z]+(?::\d+)?\[|\]/g, '').match(/^\S*/)[0];
++return !/[\u0621\u0623-\u0626\u0654\u0655]/.test(rest);
++}
+ function tvWhy(p, plain){
+ var inner = p.text || '';
+ var innerLetters = tvLetters(inner);
+@@ -16442,9 +16582,12 @@ return 'همزة وصل: تُنطق همزةً في الابتداء بالكل
+ case 'n':
+ return 'حرف مدّ طبيعي بلا همز ولا سكون — يُمدّ حركتين.';
+ case 'p':
+-return 'مدّ جائز: حرف المدّ بعده همز في كلمة أخرى (منفصل) أو سكون عارض للوقف — يجوز فيه حركتان أو أربع أو ست.';
++return 'مدّ جائز عارض للسكون: حرف المدّ أو اللين بعده حرف سُكِّن لأجل الوقف — يجوز فيه حركتان أو أربع أو ست.';
+ case 'o':
+ return 'مدّ واجب متصل: حرف المدّ بعده همز في الكلمة نفسها — يُمدّ أربع أو خمس حركات.';
++case 'j':
++if(/^\S*?[\u0621\u0623-\u0626\u0654\u0655]/.test(plain.slice(p.end))) return 'مدّ جائز منفصل: ' + (/\u064A\u064E$/.test(plain.slice(0, p.start)) ? '«يا» النداء' : '«ها» التنبيه') + ' كلمة، والهمز في أول الكلمة بعدها وإن اتصلتا في الرسم — يُمدّ حركتين أو أربعًا أو خمسًا.';
++return 'مدّ جائز منفصل: حرف المدّ في آخر الكلمة، والهمز في أول الكلمة التالية — يُمدّ حركتين أو أربعًا أو خمسًا.';
+ case 'm':
+ return 'مدّ لازم: حرف المدّ بعده سكون أصلي — يُمدّ ست حركات.';
+ case 'd':
+@@ -16458,6 +16601,8 @@ return 'حكم تجويد ملوّن في المصحف.';
+ }
+ }
+ function tvBuild(raw, tv){
++/* وسم مدّ بلا علامة مدّ (ٱبْنَىْ ءَادَمَ، ذَوَاتَىْ أُكُلٍ، وَنَبْلُوَاْ أَخْبَارَكُمْ): لا مدّ فيه، فيُعرض بلا وسم */
++raw = String(raw || '').replace(/\[o\[((?:[^\[\]]|\[[A-Za-z]+(?::\d+)?\[[^\[\]]*\])*)\](.?)/g, function(m, a, b){ return /[\u0622\u0653]/.test(a + b) ? m : a + b; });
+ var positions = [];
+ var plainAll = '';
+ var i = 0;
+@@ -16481,6 +16626,7 @@ positions.push(rec);
+ var sub = parse(depth + 1);
+ rec.text = sub.text;
+ rec.end = plainAll.length;
++if(code === 'o' && tvIsMunfasil(plainAll.slice(0, rec.start), sub.text, raw.slice(i))) code = rec.c = 'j';
+ var info = tvInfo(code);
+ rec.name = info.n; rec.color = info.c;
+ var cls = 'tvt' + (depth > 0 ? ' tvt-in' : '') + (tv && tv.sel === idx ? ' on' : '') + (filter ? (filter === code ? ' tvt-f' : ' tvt-off') : '');
+@@ -16543,7 +16689,7 @@ function tvLoad(tv){
+ tv.loading = true; tv.err = '';
+ var pageP;
+ if(tv.page >= 1 && tv.page <= 604) pageP = Promise.resolve(tv.page);
+-else pageP = DATA.get(DATA.u.ayahpage(tv.s, tv.a), 12000).then(function(r){ return r.json(); }).then(function(j){
++else pageP = DATA.get(DATA.u.ayahPage(tv.s, tv.a), 12000).then(function(r){ return r.json(); }).then(function(j){
+ var pg = j && (j.page || (j.data && j.data.page));
+ if(!pg) throw new Error('no-page');
+ return pg;
+@@ -16570,7 +16716,7 @@ render();
+ if(state.tv !== tv) return null;
+ return DATA.get(DATA.u.ayah(tv.s, tv.a), 12000).then(function(r){ return r.json(); }).then(function(j){
+ if(state.tv !== tv) return;
+-var t = j && j.data && j.data.text ? String(j.data.text) : '';
++var t = j && j.data && j.data.text ? qNoBasmala(j.data.text, tv.s, tv.a) : '';
+ if(!t) throw new Error('no-ayah');
+ if(j.data && j.data.page && j.data.page >= 1 && j.data.page <= 604) tv.page = j.data.page;
+ tv.raw = '';
+@@ -16825,7 +16971,7 @@ state.tajweed = true; store.set('tajweed', true);
+ state.view = 'quran'; state.qtab = 'mushaf'; state.qmode = 'page'; state.chromeless = false;
+ if(pg >= 1 && pg <= 604){ H.jumpToPage(pg); return; }
+ render();
+-DATA.get(DATA.u.ayahpage(s, a), 12000).then(function(r){ return r.json(); }).then(function(j){
++DATA.get(DATA.u.ayahPage(s, a), 12000).then(function(r){ return r.json(); }).then(function(j){
+ var p2 = j && (j.page || (j.data && j.data.page));
+ if(p2) H.jumpToPage(p2); else H.toast('تعذّر فتح الصفحة');
+ }).catch(function(){ H.toast('تعذّر فتح الصفحة'); });
+@@ -17732,6 +17878,7 @@ saveRouteSoon();
+ },
+ toggleTheme: function(){ H.cycleTheme(); },
+ toggleTajweed: function(){
++state.tjTemp = false;
+ state.tajweed = !state.tajweed;
+ store.set('tajweed', state.tajweed);
+ applyTajweedLocal();
+@@ -17849,16 +17996,16 @@ var n = v4WirdToday().length;
+ try{
+ qAll('.mrow').forEach(function(row){
+ var g = row.querySelector ? row.querySelector('.grow') : null;
+-if(g && String(g.textContent || '').indexOf('ورد اليوم') >= 0){
++if(g && String(g.textContent || '').indexOf('ورد القراءة') >= 0){
+ var sb = row.querySelector('.sub');
+ if(sb) sb.textContent = toArabicNum(n) + ' / ' + toArabicNum(w.target) + ' صفحة';
+ }
+ });
+ }catch(e){}
+-} else if(state.view === 'home' || state.qtab === 'progress'){
++} else if(state.view === 'home' || state.qtab === 'progress' || state.qtab === 'hifz'){
+ render();
+ }
+-H.toast('ورد اليوم: ' + toArabicNum(w.target) + ' صفحة');
++H.toast('ورد القراءة: ' + toArabicNum(w.target) + ' صفحة');
+ saveRouteSoon();
+ }
+ });
+@@ -18502,14 +18649,13 @@ var days = Array.isArray(plan) ? plan.length : 0;
+ return { passed: passed, total: 27, att: att, started: started, days: days };
+ }
+ function s7GermanProg(){
+-var total = (DE && DE.lessons) ? DE.lessons.length : 0;
+-var done = 0, mastered = 0;
+-try{
+-if(DE && DE.lessons) DE.lessons.forEach(function(L){ if(deLessonDone(L.id)) done++; if(deLessonMastered(L.id)) mastered++; });
+-}catch(e){}
+-var next = null;
+-try{ next = deNextLesson(); }catch(e){}
+-return { total: total, done: done, mastered: mastered, next: next };
++var L = {}, done = 0, stars = 0;
++try{ L = (JSON.parse(localStorage.getItem('hatoomi-german.v1')) || {}).lessons || {}; }catch(e){}
++Object.keys(L).forEach(function(k){
++if(!/^(a1|a2|b1|b2)-(0[1-9]|1\d|2[0-4])$/.test(k) || !L[k] || !(L[k].n > 0)) return;
++done++; if(L[k].best >= 95) stars++;
++});
++return { total: 96, done: done, mastered: stars };
+ }
+ function s7ResearchProg(){
+ var lvDone = (state.rLvlDone || []).length;
+@@ -18549,7 +18695,7 @@ try{ dateStr = d.toLocaleDateString('ar-EG', { weekday:'long', day:'numeric', mo
+ var de = s7GermanProg();
+ var rs = s7ResearchProg();
+ var dg = s7SideProg('design');
+-var deReady = !!(DE && DE.lessons && DE.lessons.length);
++var deReady = true;
+ var bundleReady = !!(DESIGN_LESSONS && R_LEVELS);
+ var h = topbar();
+ h += '<div class="shell">';
+@@ -18559,7 +18705,7 @@ var hDataErr = !bundleReady && typeof HDATA_D_STATE !== 'undefined' && HDATA_D_S
+ if(hDeErr || hDataErr) h += hDataErrPanel(hDeErr, hDataErr, true);
+ h += '<div class="sec-title">كل الأقسام — بوابات متوازنة</div><div class="s7-home-grid">';
+ h += s7HomeSecCard('book', 'القرآن', 'المصحف · التفسير · التسميع · الحفظ · التجويد', "H.nav('q:hub')");
+-h += s7HomeSecCard('globe', 'الألمانية', 'Netzwerk neu A1–A2 · B1/B2 · FSP', "H.go('german')");
++h += s7HomeSecCard('globe', 'الألمانية', 'A1–B2 · ٩٦ درسًا · تدريب وامتحانات · ألعاب', "H.go('german')");
+ h += s7HomeSecCard('globe', 'الإنجليزية', 'كورس A1–C1 · ٦ مستويات · ٧٢ وحدة · ١١٥٢ كلمة · ألعاب', "H.go('english')");
+ h += s7HomeSecCard('flask', 'البحث العلمي', '٨ مستويات · ٥ أوراق · أدوات · خطة ١٢ أسبوع', "H.go('research')");
+ h += s7HomeSecCard('palette', 'التصميم', '٨ دروس · مختبر التصميم · التخطيط والنشر', "H.go('design')");
+@@ -18572,9 +18718,9 @@ h += s7HomeSecCard('settings', 'الإعدادات', 'المظهر · القرا
+ h += '</div>';
+ h += '<div class="sec-title">واصل فيه</div>';
+ 
+-var deSub = !deReady ? '…' : (de.next ? ('التالي: ' + de.next.title + ' (' + de.next.level + ') · ' + s7Num(de.done) + '/' + s7Num(de.total) + ' درساً') : (s7Num(de.done) + '/' + s7Num(de.total) + ' درساً'));
+-var deAct = de.next ? ("H.deGoLesson('" + de.next.id + "')") : "H.go('german')";
+-h += s7HomeContCard('globe', 'الألمانية', deSub, deReady ? s7Pct(de.done, de.total) : 0, deAct);
++var deSub = de.done ? (s7Num(de.done) + '/' + s7Num(de.total) + ' درساً') : 'ابدأ أول درس';
++var deAct = "H.go('german')";
++h += s7HomeContCard('globe', 'الألمانية', deSub, s7Pct(de.done, de.total), deAct);
+ var rsSub = !bundleReady ? '…' : ('مستويات ' + s7Num(rs.lvDone) + '/' + s7Num(rs.lvTotal) + ' · أوراق ' + s7Num(rs.papers) + '/' + s7Num(rs.papersTotal) + ' · خطة ' + s7Num(rs.plan) + '/' + s7Num(rs.planTotal) + (rs.next ? ' · التالي: ' + rs.next.title : ''));
+ h += s7HomeContCard('flask', 'البحث العلمي', rsSub, bundleReady ? Math.round(s7Pct(rs.lvDone, rs.lvTotal) * 0.6 + s7Pct(rs.plan, rs.planTotal) * 0.4) : 0, "H.go('research')");
+ var sideSub = !bundleReady ? '…' : ('التصميم ' + s7Num(dg.passed) + '/' + s7Num(dg.total) + ' دروس مجتازة');
+@@ -18586,13 +18732,13 @@ h += '<div class="list-item"><input aria-label="تمّت المهمة" type="che
+ });
+ h += '<div class="rec-row"><input aria-label="مهمة جديدة" type="text" id="newtask" placeholder="مهمة جديدة…" onkeydown="if(event.key===\'Enter\')H.addTask()"><button class="btn primary" onclick="H.addTask()">أضف</button></div>';
+ h += '</div>';
+-h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ١.٦.١ — القرآن والمنهج والألمانية والبحث العلمي والتصميم</div>';
++h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ١.٦.٢ — القرآن والمنهج والألمانية والبحث العلمي والتصميم</div>';
+ h += '</div>';
+ return h;
+ }
+ function s7SectionsHtml(){
+ var de = s7GermanProg(), rs = s7ResearchProg(), tj = s7ManhajProg();
+-var deReady = !!(DE && DE.lessons && DE.lessons.length);
++var deReady = true;
+ var bundleReady = !!(DESIGN_LESSONS && R_LEVELS);
+ var secDeErr = !deReady && typeof HDATA_DE_STATE !== 'undefined' && HDATA_DE_STATE === 'err';
+ var secDataErr = !bundleReady && typeof HDATA_D_STATE !== 'undefined' && HDATA_D_STATE === 'err';
+@@ -18604,14 +18750,14 @@ h += '<div class="s7-home-grid">';
+ h += s7HomeSecCard('book', 'القرآن', 'مركز القرآن · ٩ أبواب · مصحف وتسميع وتجويد وتفسير', "H.nav('q:hub')");
+ h += s7HomeSecCard('layers', 'المنهج والتجويد', 'تحفة · الجزرية · أصول حفص · الشاطبية · مخارج · خطة', "H.nav('q:manhaj')");
+ h += s7HomeSecCard('chart', 'تقدّمي', 'وردك من القرآن والصفحات والعلامات', "H.nav('q:progress')");
+-h += s7HomeSecCard('globe', 'الألمانية', 'Netzwerk neu A1/A2 · B1/B2 · FSP — ' + (deReady ? s7Num(de.done) + '/' + s7Num(de.total) : '…'), "H.go('german')");
++h += s7HomeSecCard('globe', 'الألمانية', 'A1–B2 · دروس · تدريب وامتحانات · ألعاب — ' + s7Num(de.done) + '/' + s7Num(de.total), "H.go('german')");
+ h += s7HomeSecCard('globe', 'الإنجليزية', 'كورس A1–C1 · ٦ مستويات · ٧٢ وحدة · ألعاب — IELTS/TOEFL', "H.go('english')");
+ h += s7HomeSecCard('flask', 'البحث العلمي', '٨ مستويات · ٥ أوراق · أدوات · خطة ١٢ أسبوع — ' + (bundleReady ? s7Num(rs.lvDone) + '/' + s7Num(rs.lvTotal) : '…'), "H.go('research')");
+ h += s7HomeSecCard('palette', 'التصميم', '٨ دروس · مختبر التصميم · التخطيط والنشر', "H.go('design')");
+ h += s7HomeSecCard('settings', 'الإعدادات', 'المظهر · القراءة · الصوت · الخصوصية · البيانات', "H.go('settings')");
+ h += '</div>';
+ h += '<div class="muted" style="text-align:center;margin-top:14px;font-size:13px">الأبواب المجتازة في التجويد: ' + s7Num(tj.passed) + '/' + s7Num(tj.total) + '</div>';
+-h += '<div class="v9-foot">حتومي · نسخة ١.٦.١</div></div>';
++h += '<div class="v9-foot">حتومي · نسخة ١.٦.٢</div></div>';
+ return h;
+ }
+ /* ============================================================
+@@ -18619,7 +18765,7 @@ return h;
+      ============================================================ */
+ function s7SettingsProgressHtml(){
+ var de = s7GermanProg(), rs = s7ResearchProg(), dg = s7SideProg('design');
+-var deReady = !!(DE && DE.lessons && DE.lessons.length);
++var deReady = true;
+ var dataReady = !!(DESIGN_LESSONS && R_LEVELS);
+ var deErr = !deReady && HDATA_DE_STATE === 'err';
+ var dataErr = !dataReady && HDATA_D_STATE === 'err';
+@@ -18634,7 +18780,7 @@ retry = '<div class="panel" role="alert" style="display:flex;align-items:center;
+ '<button class="btn sm primary" onclick="H.reloadData()">إعادة المحاولة</button></div>';
+ }
+ return '<div class="set-group"><div class="set-sep">تقدّم الأقسام</div><div class="s7-sec-prog">' +
+-tile('الألمانية', !deReady ? dots : (s7Num(de.done) + '/' + s7Num(de.total) + ' درساً · ' + s7Num(de.mastered) + ' متقن'), "H.go('german')") +
++tile('الألمانية', s7Num(de.done) + '/' + s7Num(de.total) + ' درساً · ' + s7Num(de.mastered) + ' بثلاث نجوم', "H.go('german')") +
+ tile('البحث العلمي', !dataReady ? dots : (s7Num(rs.lvDone) + '/' + s7Num(rs.lvTotal) + ' مستوى · ' + s7Num(rs.papers) + '/' + s7Num(rs.papersTotal) + ' أوراق'), "H.go('research')") +
+ tile('التصميم', !dataReady ? dots : (s7Num(dg.passed) + '/' + s7Num(dg.total) + ' دروس'), "H.go('design')") +
+ '</div>' + retry + '</div>';
+@@ -18838,7 +18984,17 @@ var anc = '<div class="v94-ms-t">العرض</div>';
+ if(h.indexOf(anc) >= 0) h = h.replace(anc, anc + row);
+ return h;
+ };
++function r10EdNote(){
++var ed = store.get('mushafEd', 'hafs');
++if(!ed || ed === 'hafs' || state.tjTemp) return '';
++var nm = (Q109_EDS.find(function(p){ return p[0] === ed; }) || ['', ed])[1];
++if(state.qmode === 'text') return '<div class="s7-note qed-note">النص هنا برواية حفص. ' + esc(nm) + ' تظهر في وضع «صفحة».</div>';
++return state.tajweed ? '<div class="r10-tjbar" id="r10TjBar"><span class="r10-tjlead">' + esc(nm) + ': من غير ألوان تجويد</span><button type="button" class="r10-tjguide" onclick="H.openColoredMushaf()">افتح حفص الملوّن ›</button></div>' : '';
++}
+ function r10InjectBar(h){
++var note = r10EdNote();
++if(note && state.qmode === 'text' && h) h = h.replace(/(<article class="textpage[^>]*>)/, function(m){ return m + note; });
++else if(note && h && h.indexOf('r10-tjbar') < 0) return h.replace(/(<div class="reader"[^>]*>)/, function(m){ return m + note; });
+ if(!state.tajweed) return h;
+ if(!h || h.indexOf('r10-tjbar') >= 0) return h;
+ var k = h.indexOf('<div class="reader"');
+@@ -19135,6 +19291,14 @@ try{ r10TwErrMsg(); }catch(e){}
+ twPaint();
+ }
+ function r10TwNorm(s){ return v4TshNorm(s).replace(/\s+/g, ''); }
++/* البسملة قبل أول آية: تُقبل إن قيلت ولا تُطلب. عدد الكلمات التي تُتجاوز، أو -1 إن لم تكتمل بعد */
++function r10TwBasmala(ref, toks, k){
++if(!ref || ref.nInSurah !== 1 || ref.wi !== 0 || ref.surah === 1 || ref.surah === 9) return 0;
++var B = ['بسم', 'الله', 'الرحمن', 'الرحيم'], n = 0;
++while(n < 4 && k + n < toks.length && r10TwNorm(toks[k + n]) === r10TwNorm(B[n])) n++;
++if(n === 4) return 4;
++return n && k + n >= toks.length ? -1 : 0;
++}
+ function r10TwProcess(toksFin, toksInt){
+ var T = twS(); var active = twActive();
+ if(T.wDone || T.wErrAt >= 0) return;
+@@ -19152,6 +19316,9 @@ if(idx >= active.length) break;
+ var nm = r10TwNorm(all[k]);
+ if(!nm) continue;
+ var ref = active[idx];
++var bs = r10TwBasmala(ref, all, k);
++if(bs < 0) break;
++if(bs){ k += bs - 1; continue; }
+ if(tvEqWord(ref, all[k])){
+ T.wHeardIdx[idx] = all[k];
+ if(T.wSt[idx] !== 1){ T.wSt[idx] = 1; changed = true; }
+@@ -19160,7 +19327,8 @@ continue;
+ }
+ var isFinalTok = (k < nFin) || (ti.length === 0);
+ if(!isFinalTok) break;
+-T.wHeardIdx[idx] = all[k];
++/* wTries: كل كلمة سُمعت وأوقفت التسميع، تبقى للتقرير حتى بعد إعادة المحاولة أو التجاوز */
++delete T.wHeardIdx[idx]; T.wTries.push({ i: idx, t: all[k] });
+ err = { idx: idx, tok: all[k], ref: ref };
+ break;
+ }
+@@ -19192,7 +19360,7 @@ T.wErrAt = -1; T.wDone = false; T.wSeg = null;
+ if(resetIdx !== false) T.wIdx = 0;
+ T.wPage = state.page;
+ T.wStartAyah = T.startAyah || null;
+-T.wHeardIdx = {};
++T.wHeardIdx = {}; T.wTries = [];
+ T._sessIdx0 = null; T._r10Scrolled = -1; T._micPause = false; T._errStopped = false;
+ return T;
+ };
+@@ -19431,6 +19599,7 @@ h += '<div class="tsh-hud" id="twHud">' +
+ '<span class="tw-live-badge" id="twLive"' + (T.on ? '' : ' style="display:none"') + '>جاري الاستماع</span></div>' +
+ '<div class="tw-heard">سمعت: <b id="twHear">' + esc(T.wInterim || T.wHear || '…') + '</b></div>' +
+ '<div class="tsh-errmsg" id="twErrMsg" style="' + (T.err ? '' : 'display:none') + '">' + esc(T.err || '') + '</div>' +
++(store.get('mushafEd', 'hafs') !== 'hafs' ? '<div class="tsh-listenhint">التسميع على رواية حفص، حتى لو طبعة القراءة مختلفة.</div>' : '') +
+ '</div>';
+ if(!page){
+ h += '<div class="tsh-hud tsh-loadmsg">' + (state.tashmiLoadErr
+@@ -19440,6 +19609,7 @@ h += '<div class="tsh-hud tsh-loadmsg">' + (state.tashmiLoadErr
+ tshEnsureRefs();
+ if(T.wPage !== state.page || T.wStartAyah !== (T.startAyah || null) || !T.wSt || T.wSt.length !== active.length || !T.wHeardIdx) twInit();
+ active = twActive();
++if(tshInRange(T)) h += '<div class="tsh-hud tsh-listenhint">تسميع آيات الحلقة فقط' + (page.ayahs[page.ayahs.length - 1].number < T.rangeTo ? '، وباقيها في الصفحة التالية' : '') + '. <button class="btn sm" onclick="H.tshWholePage()">سمّع لآخر الصفحة</button></div>';
+ h += '<div class="tw-strip r10-twstrip tsh-hidstrip" id="twStrip" aria-hidden="true">';
+ var prevAy = 0, prevN = 0;
+ active.forEach(function(r, i){
+@@ -19637,7 +19807,7 @@ if(np === state.page) return;
+ state.page = np; store.set('page', np); markRead(np);
+ state.curPage = null; state.tashmiFetching = false; state.tashmiLoadErr = false;
+ var view = T.view;
+-state.tashmi = Object.assign(tshDefaults(), { view: view, startAyah: null, wordMode: true });
++state.tashmi = Object.assign(tshDefaults(), { view: view, startAyah: null, wordMode: true, rangeFrom: T.rangeFrom, rangeTo: T.rangeTo });
+ render();
+ try{ window.scrollTo(0, 0); }catch(e){}
+ }
+@@ -19708,6 +19878,15 @@ var groups = {}, order = [];
+ active.forEach(function(r, i){
+ if(!groups[r.ayah]){ groups[r.ayah] = { ayah: r.ayah, nInSurah: r.nInSurah, tokens: [], wiIdx: {} }; order.push(r.ayah); }
+ groups[r.ayah].wiIdx[r.wi] = i;
++(T.wTries || []).forEach(function(w){
++if(w.i !== i) return;
++/* إعادة آخر كلمة من الآية السابقة تُحسب على آيتها */
++var p = active[i - 1];
++var back = p && p.ayah !== r.ayah && v4TshEq(r10TwNorm(w.t), p.norm);
++var g = groups[back ? p.ayah : r.ayah], s = String(w.t).trim();
++g.tokens.push(s);
++if(T.wHeardIdx && T.wHeardIdx[i] != null) (g.fixed = g.fixed || []).push({ t: s, raw: r.raw });
++});
+ var h = (T.wHeardIdx && T.wHeardIdx[i] != null) ? String(T.wHeardIdx[i]).trim() : '';
+ if(h) groups[r.ayah].tokens.push(h);
+ });
+@@ -19718,7 +19897,7 @@ if(!a || !a.text) return;
+ var res = null;
+ try{ res = m.verify(a.text, g.tokens); }catch(e){ res = null; }
+ if(!res) return;
+-items.push({ nInSurah: g.nInSurah, res: res, wiIdx: g.wiIdx });
++items.push({ nInSurah: g.nInSurah, res: res, wiIdx: g.wiIdx, fixed: g.fixed || [] });
+ });
+ if(!items.length) return null;
+ var out = { accuracy: 0, counts: { words: 0, correct: 0, wrong: 0, missing: 0, extra: 0, repeated: 0, rulesOk: 0, rulesViolated: 0, rulesNotJudged: 0 }, missing: [], extra: [], repeatedWords: [], wrong: [], ruleGroups: [], notice: null, states: states };
+@@ -19747,6 +19926,8 @@ out.counts.rulesOk += c.rulesOk || 0; out.counts.rulesViolated += c.rulesViolate
+ (r.missingWords || []).forEach(function(w){ out.missing.push({ text: w.text, reason: w.reason || '', ayah: it.nInSurah }); });
+ (r.extraWords || []).forEach(function(w){
+ var item = { text: w.text, reason: w.reason || '', repeated: !!w.repeated, ayah: it.nInSurah };
++var fx = w.repeated ? null : it.fixed.filter(function(f){ return f.t === w.text; })[0];
++if(fx) item.reason = 'سُمعت مكان «' + fx.raw + '»، ثم قُرئت الكلمة صحيحة.';
+ if(w.repeated) out.repeatedWords.push(item); else out.extra.push(item);
+ });
+ (r.words || []).forEach(function(w){
+@@ -20874,12 +21055,12 @@ h += qhubDoor('bookmark', 'الحفظ', 'حلقات مراجعة وورد يوم
+ h += qhubDoor('layers', 'التجويد والمتون', 'تحفة · جزرية · شاطبية · مخارج · خطة', "H.nav('q:manhaj')", false);
+ h += qhubDoor('bookopen', 'التفسير', '٢٩ تفسيرًا/ترجمة · الميسّر وابن كثير', "H.nav('q:tafsir')", false);
+ h += qhubDoor('search', 'البحث والانتقال', 'ابحث في كل آيات المصحف واقفز لنتيجة', 'H.qSearchOpen()', false);
+-h += qhubDoor('palette', 'الآية الملوّنة', 'المصحف بأحكام التجويد ملوّنة', 'H.openColoredMushaf()', false);
++h += qhubDoor('palette', 'المصحف الملوّن', 'صفحات المصحف بألوان أحكام التجويد', 'H.openColoredMushaf()', false);
+ h += qhubDoor('check', 'الختمات', 'خطط ختمة بمدة · متابعة · تذكير يومي', "H.nav('q:khatma')", false);
+ h += qhubDoor('bookmark', 'الأذكار', 'صباح ومساء · بعد الصلاة · نوم · رقية · مسبحة', "H.go('adhkar')", false);
+ h += qhubDoor('settings', 'إعدادات القرآن', 'الورق · الخط · الطبعة · نطق الكلمة', "H.v94Settings('reading')", false);
+ h += '</div>';
+-h += '<div class="v9-foot">حتومي · نسخة ١.٦.١</div>';
++h += '<div class="v9-foot">حتومي · نسخة ١.٦.٢</div>';
+ h += '</div>';
+ return h;
+ }
+@@ -20917,6 +21098,23 @@ function v934CardsHtml(){ return v934ScreenHtml('hcards', 'البطاقات', '
+ function v934TasksHtml(){ return v934ScreenHtml('htasks', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
+ function v934AdhkarHtml(){ return v934ScreenHtml('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
+ function v934AuditHtml(){ return v934ScreenHtml('haudit', 'تدقيق التجويد', 'مدقّق أحكام التجويد — تحقّق من تطبيق الأحكام', '/tajweed-audit.html', "H.setMstage('tuhfat')", 'رجوع إلى باب التجويد والمتون'); }
++/* German: one page with two parts, lessons and practice (german.html), plus the games page. It replaces the old in-app German screens.
++   When the app redraws, the frame opens again where the learner was. deWant holds a lesson asked for by voice. */
++var deWant = '';
++function deFrameSrc(){
++var want = deWant; deWant = '';
++if(want) return '/german.html#' + want;
++try{ var l = document.getElementById('hgermanFrame').contentWindow.location; if(/^\/german(-games)?\.html$/.test(l.pathname)) return l.pathname + l.hash; }catch(e){}
++return '/german.html';
++}
++function v161GermanHtml(){ return v934ScreenHtml('hgerman', 'الألمانية A1–B2', 'الدروس · التدريب والامتحانات · الألعاب', deFrameSrc(), "H.go('home')", 'رجوع إلى الرئيسية'); }
++renderGerman = v161GermanHtml;
++H.deGoLesson = function(id){
++var m = /^(a1|a2|b1|b2)_(\d{1,2})$/.exec(String(id || '')), n = m ? Number(m[2]) : 0;
++if(n >= 1 && n <= 24) deWant = 'lesson/' + m[1] + '-' + (n < 10 ? '0' : '') + n;
++state.view = 'german'; state.chromeless = false; state.menuOpen = false;
++render(); window.scrollTo(0, 0);
++};
+ function v934SecretaryHtml(){ return v934ScreenHtml('hsecretary', 'السكرتير', 'سكرتيرك الشخصي — مهام · تخطيط · عادات · ملاحظات · تقارير', '/secretary.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
+ /* ---------- v1.6.1: شاشة استخدام الهاتف (Usage Access من تطبيق أندرويد) ---------- */
+ function usageFmt(ms){
+@@ -21386,7 +21584,7 @@ try{ window.HatRecPath = { stagesHtml: rpStagesHtml, lessonHtml: rpLessonHtml, s
+ 
+ /* v1.2.0 — السكرتير + المزامنة */
+ 
+-var SYNC_UI = { busy:false, msg:'', err:'', conflict:false, link:'' };
++var SYNC_UI = { busy:false, msg:'', err:'', link:'' };
+ var SYNC_CACHE = null;
+ var _syMod = null, _syModP = null;
+ function syLoad(){
+@@ -21404,22 +21602,234 @@ var d = new Date(iso); if(isNaN(d.getTime())) return String(iso);
+ return d.toLocaleString('ar-EG', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+ }catch(e){ return String(iso || ''); }
+ }
+-function syModAt(){ try{ return +store.get('_modAt', 0) || 0; }catch(e){ return 0; } }
+-function sySnapshot(){
+-var ls = {};
+-try{ ls = store.exportAll(); }catch(e){ ls = {}; }
+-try{ delete ls['hatoomi.sync']; delete ls['hatoomi.nativeBioPriv']; delete ls['hatoomi._modAt']; delete ls['hatoomi.pinhash']; delete ls['hatoomi.bio']; }catch(e){}
+-return { app:'hatoomi', v:1, updatedAt: new Date(syModAt() || Date.now()).toISOString(), ls: ls };
++/* ===== محرّك المزامنة: يدمج بيانات الجهازين بدل أن تمسح نسخة الأخرى =====
++   لكل رمز نحفظ «الأساس»: آخر حالة اتفق عليها الجهازان (في IndexedDB على هذا الجهاز).
++   بمقارنته نعرف من غيّر ماذا، فنأخذ تغييرات الطرفين معًا. */
++/* لا تُزامَن: السر، والقفل والبصمة، وما يصف تنزيلات هذا الجهاز، والكاش، وآخر شاشة مفتوحة */
++var SY_SKIP = /^hatoomi\.(sync|syncBackup|nativeBioPriv|_modAt|bio|pinhash|offline|offline_all|matnOffline_.*|matnUserAudio|matnUserTimes|cache\..*|lastRoute|syncdemo\..*|designlab\.ping)$|^hatoomi-english-data\.|\.corrupt$/;
++function syKey(k){ return /^hatoomi[.-]/.test(k) && !SY_SKIP.test(k); }
++/* صفحات تحفظ في IndexedDB. all: كل المخازن كما تنشئها الصفحة نفسها، recs/kv: ما يُزامَن منها (بلا مرفقات). */
++var SY_SEC = ['inbox','tasks','projects','events','notes','habits','health','meds','money','bills','goals','focus','places','plans','reviews'];
++var SY_DBS = {
++'hatoomi-daily-tasks': { all: ['tasks','notes','files'], out: [], recs: ['tasks','notes'], kv: {} },
++'hatoomi-secretary': { all: SY_SEC.concat(['files','snaps']), out: ['kv'], recs: SY_SEC, kv: { kv: ['settings'] } }
++};
++
++function syCanon(v){
++return JSON.stringify(v, function(k, x){
++if(!x || typeof x !== 'object' || Array.isArray(x)) return x;
++var o = {}; Object.keys(x).sort().forEach(function(q){ o[q] = x[q]; }); return o;
++});
++}
++function sySame(a, b){ return a === b || syCanon(a) === syCanon(b); }
++function syObj(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
++/* قائمة عناصرها كائنات لكل منها id فريد */
++function syIds(a){
++var s = {}; return a.every(function(x){ if(!syObj(x) || (typeof x.id !== 'string' && typeof x.id !== 'number') || s['i' + x.id]) return false; s['i' + x.id] = 1; return true; });
++}
++/* دمج ثلاثي. b: الأساس (undefined لو غير معروف)، l: هذا الجهاز، r: الخادم. pref: من يفوز لو غيّر الاثنان القيمة نفسها. */
++function syMerge(b, l, r, pref, top){
++if(sySame(l, r) || sySame(r, b)) return l;
++if(sySame(l, b)) return r;
++if(l === undefined) return r;
++if(r === undefined) return l;
++var out, pick = pref === 'r' ? r : l;
++if(syObj(l) && syObj(r)){
++var bo = syObj(b) ? b : {}; out = {};
++Object.keys(l).concat(Object.keys(r)).forEach(function(k){
++if(Object.prototype.hasOwnProperty.call(out, k)) return;
++var v = syMerge(bo[k], l[k], r[k], pref, false);
++if(v !== undefined) out[k] = v;
++});
++return out;
+ }
+-function syApply(st){
+-if(!st || !st.ls || typeof st.ls !== 'object') return 0;
+-var n = 0;
+-Object.keys(st.ls).forEach(function(k){
+-if(k.indexOf('hatoomi.') !== 0 || k === 'hatoomi.sync' || k === 'hatoomi.pinhash' || k === 'hatoomi.bio' || k === 'hatoomi.nativeBioPriv' || k === 'hatoomi._modAt') return;
+-try{ localStorage.setItem(k, st.ls[k]); n++; }catch(e){}
++if(!Array.isArray(l) || !Array.isArray(r)) return pick;
++var ba = Array.isArray(b) ? b : [];
++if(l.concat(r).length && syIds(l) && syIds(r) && syIds(ba)){
++var ix = function(a){ var m = {}; a.forEach(function(x){ m['i' + x.id] = x; }); return m; };
++var bm = ix(ba), lm = ix(l), rm = ix(r); out = [];
++l.concat(r.filter(function(x){ return !lm['i' + x.id]; })).forEach(function(x){
++var q = 'i' + x.id, v = syMerge(bm[q], lm[q], rm[q], pref, false);
++if(v !== undefined) out.push(v);
++});
++return out;
++}
++/* قائمة عادية: نجمع إضافات الطرفين وحذفهما، لو كانت فعلاً قائمة وليست قيمًا مرتبة بالموضع */
++var cs = function(a){ return a.map(syCanon); }, cb = cs(ba), cl = cs(l), cr = cs(r);
++var uniq = function(a){ return new Set(a).size === a.length; };
++var sub = function(a, z){ var s = new Set(z); return a.every(function(x){ return s.has(x); }); };
++var objs = l.concat(r).every(syObj);
++/* قائمة أرقام أيام (مثل 20813، أيام النشاط): تُجمع دائمًا وتبقى مرتبة. الأرقام الصغيرة قد تكون إجابات مرتبة بالموضع. */
++var isDays = function(a){ return a.every(function(x, i){ return Number.isInteger(x) && x >= 10000 && x < 100000 && (!i || x > a[i - 1]); }); };
++var days = l.length + r.length > 0 && isDays(ba) && isDays(l) && isDays(r);
++/* top: قيمة مفتاح كامل، وكلها في التطبيق قوائم (محفوظات، علامات، دروس منجزة) */
++var isList = uniq(cb) && uniq(cl) && uniq(cr) && (objs || top || days || (Array.isArray(b)
++? (sub(cb, cl) || sub(cl, cb)) && (sub(cb, cr) || sub(cr, cb))
++: l.concat(r).every(function(x){ return typeof x === 'string'; })));
++if(!isList) return pick;
++var sb = new Set(cb), sl = new Set(cl), sr = new Set(cr);
++var all = l.filter(function(x, i){ return sr.has(cl[i]) || !sb.has(cl[i]); })
++.concat(r.filter(function(x, i){ return !sl.has(cr[i]) && !sb.has(cr[i]); }));
++return days ? all.sort(function(x, y){ return x - y; }) : all;
++}
++function syParse(s){ if(typeof s !== 'string') return undefined; try{ return JSON.parse(s); }catch(e){ return s; } }
++/* دمج الحالة كلها { ls: نصوص localStorage، idb: { قاعدة: { مخزن: { id: سجل } } } } */
++function syMergeAll(b, l, r, pref){
++b = b || {}; var out = { ls: {}, idb: {} }, bl = b.ls || {};
++Object.keys(l.ls).concat(Object.keys(r.ls)).forEach(function(k){
++if(k in out.ls || !syKey(k)) return;
++var L = syParse(l.ls[k]), v = syMerge(syParse(bl[k]), L, syParse(r.ls[k]), pref, true);
++if(v === undefined) return;
++out.ls[k] = sySame(v, L) ? l.ls[k] : sySame(v, syParse(r.ls[k])) ? r.ls[k] : JSON.stringify(v);
++});
++out.idb = syMerge(b.idb, l.idb, r.idb, pref, false) || {};
++return out;
++}
++/* نسخة الخادم: نأخذ منها ما يُزامَن فقط */
++function syClean(st){
++if(!syObj(st) || !syObj(st.ls)) return null;
++var o = { ls: {}, idb: {} };
++Object.keys(st.ls).forEach(function(k){ if(syKey(k) && typeof st.ls[k] === 'string') o.ls[k] = st.ls[k]; });
++if(st.v >= 2 && syObj(st.idb)) o.idb = st.idb;
++return o;
++}
++/* الخادم يقبل نحو ٦٠٠ ألف بايت قبل التشفير، فالبيانات الكبيرة تُضغط أولاً */
++var SY_PLAIN = 500000, SY_MAX = 590000;
++async function syPipe(bytes, stream){ return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
++async function syPack(all, id, seen){
++var st = { app: 'hatoomi', v: 2, id: id, seen: seen, ls: all.ls, idb: all.idb }, raw = new TextEncoder().encode(JSON.stringify(st));
++if(raw.length <= SY_PLAIN) return st;
++if(typeof CompressionStream === 'function'){
++var gz = await syPipe(raw, new CompressionStream('gzip')), s = '';
++for(var i = 0; i < gz.length; i += 8192) s += String.fromCharCode.apply(null, gz.subarray(i, i + 8192));
++s = btoa(s);
++if(s.length < SY_MAX) return { app: 'hatoomi', v: 2, gz: s };
++} else if(raw.length <= SY_MAX) return st;
++throw Object.assign(new Error('بياناتك أكبر مما يقبله خادم المزامنة، فلم تُرفع. كلها محفوظة على هذا الجهاز.'), { code: 'TOO_LARGE' });
++}
++async function syUnpack(st){
++if(!syObj(st) || typeof st.gz !== 'string') return st;
++try{ return JSON.parse(new TextDecoder().decode(await syPipe(Uint8Array.from(atob(st.gz), function(c){ return c.charCodeAt(0); }), new DecompressionStream('gzip')))); }
++catch(e){ throw new Error('تعذّر فك بيانات الخادم على هذا المتصفح، ولم يتغير شيء. جرّب متصفحًا أحدث.'); }
++}
++
++/* ----- IndexedDB ----- */
++function syOpen(name, make){
++return new Promise(function(ok, no){
++var q = indexedDB.open(name);
++q.onupgradeneeded = function(){ make(q.result); };
++q.onsuccess = function(){ ok(q.result); }; q.onerror = function(){ no(q.error); };
++});
++}
++function syTx(db, stores, mode, fn){
++return new Promise(function(ok, no){
++var t = db.transaction(stores, mode), v = {};
++t.oncomplete = function(){ ok(v); }; t.onabort = t.onerror = function(){ no(t.error || new Error('idb')); };
++try{ fn(function(s){ return t.objectStore(s); }, v); }catch(e){ try{ t.abort(); }catch(_e){} no(e); }
++});
++}
++function syMakeDb(name){
++return function(db){
++SY_DBS[name].all.forEach(function(s){ db.createObjectStore(s, { keyPath: 'id' }); });
++SY_DBS[name].out.forEach(function(s){ db.createObjectStore(s); });
++};
++}
++/* مخزن خاص بالمزامنة على هذا الجهاز: الأساس والنسخة الاحتياطية. لا يُرفع. */
++async function syMeta(k, v){
++var db = await syOpen('hatoomi-sync-meta', function(d){ d.createObjectStore('kv'); });
++try{
++return (await syTx(db, ['kv'], arguments.length > 1 ? 'readwrite' : 'readonly', arguments.length > 1
++? function(s){ if(v === null) s('kv').delete(k); else s('kv').put(v, k); }
++: function(s, o){ var q = s('kv').get(k); q.onsuccess = function(){ o.v = q.result; }; })).v || null;
++} finally { db.close(); }
++}
++/* كل ما يُزامَن من هذا الجهاز */
++async function syCollect(){
++var out = { ls: {}, idb: {} }, name, i;
++for(i = 0; i < localStorage.length; i++){ name = localStorage.key(i); if(syKey(name)) out.ls[name] = localStorage.getItem(name); }
++for(name of Object.keys(SY_DBS)){
++var def = SY_DBS[name], db = await syOpen(name, syMakeDb(name)), res = out.idb[name] = {};
++try{
++var names = def.recs.concat(Object.keys(def.kv)).filter(function(s){ return db.objectStoreNames.contains(s); });
++if(!names.length) continue;
++await syTx(db, names, 'readonly', function(st){
++names.forEach(function(s){
++res[s] = {};
++if(def.kv[s]) def.kv[s].forEach(function(k){ var q = st(s).get(k); q.onsuccess = function(){ if(q.result !== undefined) res[s][k] = q.result; }; });
++else { var q = st(s).getAll(); q.onsuccess = function(){ q.result.forEach(function(x){ res[s][x.id] = x; }); }; }
++});
++});
++} finally { db.close(); }
++}
++out.idb = JSON.parse(JSON.stringify(out.idb));
++return out;
++}
++/* يغيّر الجهاز من cur إلى next. لو فشل أي جزء يرجع كل شيء كما كان ويرمي الخطأ. */
++async function syWrite(cur, next, undoing){
++var did = { ls: Object.assign({}, cur.ls), idb: Object.assign({}, cur.idb) };
++try{
++/* الحذف أولاً ليتسع المكان */
++Object.keys(cur.ls).forEach(function(k){ if(!(k in next.ls)){ localStorage.removeItem(k); delete did.ls[k]; } });
++Object.keys(next.ls).forEach(function(k){ if(syKey(k) && next.ls[k] !== cur.ls[k]){ localStorage.setItem(k, next.ls[k]); did.ls[k] = next.ls[k]; } });
++for(var name of Object.keys(SY_DBS)){
++var def = SY_DBS[name], a = cur.idb[name] || {}, z = next.idb[name] || {}, ops = [];
++def.recs.concat(Object.keys(def.kv)).forEach(function(s){
++var x = a[s] || {}, y = z[s] || {};
++Object.keys(x).forEach(function(k){ if(!(k in y)) ops.push([s, 'del', def.kv[s] ? k : x[k].id]); });
++Object.keys(y).forEach(function(k){ if(!sySame(x[k], y[k]) && (!def.kv[s] || def.kv[s].indexOf(k) >= 0)) ops.push([s, 'put', y[k], k]); });
++});
++if(!ops.length) continue;
++var db = await syOpen(name, syMakeDb(name));
++try{
++ops = ops.filter(function(o){ return db.objectStoreNames.contains(o[0]); });
++if(ops.length) await syTx(db, Array.from(new Set(ops.map(function(o){ return o[0]; }))), 'readwrite', function(st){
++ops.forEach(function(o){ if(o[1] === 'del') st(o[0]).delete(o[2]); else if(def.kv[o[0]]) st(o[0]).put(o[2], o[3]); else st(o[0]).put(o[2]); });
+ });
+-return n;
++} finally { db.close(); }
++did.idb[name] = z;
+ }
++}catch(e){
++if(!undoing){ try{ await syWrite(did, cur, true); }catch(_e){} }
++throw new Error('تعذّر حفظ البيانات على هذا الجهاز، فرجعت كما كانت. قد تكون مساحة التخزين ممتلئة.');
++}
++}
++/* مزامنة كاملة: تنزيل، ثم دمج، ثم حفظ هنا، ثم رفع. تعيد { changed, pushed, later, queued }.
++   may: دالة تقول هل يجوز تغيير بيانات هذا الجهاز الآن. */
++async function sySyncOnce(m, pref, may){
++var res = { changed: false, pushed: false };
++for(var n = 0; n < 4; n++){
++var got = await m.pull(), key = 'base:' + m.getStatus().code, mem = await syMeta(key);
++var st = got.action === 'pulled' ? await syUnpack(got.state) : null, remote = st && syClean(st), v2 = !!st && st.v >= 2;
++/* الخادم قد يعيد نسخة أقدم أو نسخة مركز بيانات آخر. الناقص فيها ليس محذوفًا، فلا نستعمل الأساس إلا لو كانت نسخة الخادم مبنية عليه. */
++var seen = v2 && Array.isArray(st.seen) ? st.seen : [];
++var base = mem && v2 && st.id && (st.id === mem.id || seen.indexOf(mem.id) >= 0) ? mem.all : null;
++if(got.action === 'pulled' && !remote) throw new Error('البيانات المحفوظة على الخادم ليست من حتومي، ولم يتغير شيء.');
++/* جهاز على نسخة التطبيق القديمة قد يرفع نسخة متأخرة، فلا نعدّ الناقص فيها محذوفًا */
++var cur = await syCollect(), all = remote ? syMergeAll(base, cur, remote, pref) : cur;
++if(!sySame(cur, all)){
++if(may && !may()) return { later: true };
++await syWrite(cur, all); res.changed = true;
++}
++if(remote && v2 && st.id && sySame(remote, all)){ await syMeta(key, { id: st.id, seen: seen, all: all }); return res; }
++var up, id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
++var line = Array.from(new Set([st && st.id, mem && mem.id].concat(seen, (mem && mem.seen) || []).filter(Boolean))).slice(0, 80);
++/* بلا updatedAt عمدًا: لو سبقنا جهاز آخر يرمي العميل CONFLICT فنعيد الدمج بدل الكتابة فوقه */
++try{ up = await m.sync(await syPack(all, id, line)); }
++catch(e){ if(e && e.code === 'CONFLICT') continue; if(e) e.changed = res.changed; throw e; }
++if(up.action === 'pulled') continue;
++if(up.action === 'queued'){ res.queued = true; return res; }
++await syMeta(key, { id: id, seen: line, all: all }); res.pushed = up.action === 'pushed'; return res;
++}
++throw Object.assign(new Error('جهاز آخر يرفع بياناته الآن. أعد المحاولة بعد لحظات.'), { changed: res.changed });
++}
++/* عملية واحدة في كل وقت (مزامنة أو ربط أو استرجاع أو إلغاء)، ولو كان التطبيق مفتوحًا في أكثر من تبويب.
++   من غير القفل، مزامنة لم تنته تعيد حفظ الربط بعد إلغائه. */
++var _syTail = Promise.resolve();
++function syLock(fn){
++if(navigator.locks) return navigator.locks.request('hatoomi-sync', fn);
++var job = _syTail.then(fn); _syTail = job.catch(function(){}); return job;
++}
++function sySync(m, pref, may){ return syLock(function(){ return sySyncOnce(m, pref, may); }); }
+ function syStatus(){
+ var st = SYNC_CACHE || { connected:false, code:null, online:true, busy:false, lastSyncAt:null, version:null, pending:false, needsChoice:false, lastError:null };
+ var m = _syMod;
+@@ -21428,8 +21838,8 @@ try{ if(m && typeof m.getLink === 'function') link = m.getLink() || ''; }catch(e
+ return { connected:!!st.connected, code:st.code || '', online:st.online !== false, busy:!!st.busy || !!SYNC_UI.busy, lastSyncAt:st.lastSyncAt || '', version:st.version || 0, pending:!!st.pending, needsChoice:!!st.needsChoice, lastError:st.lastError || null, link: link || SYNC_UI.link || '' };
+ }
+ function syRefresh(){
+-return syLoad().then(function(m){
+-SYNC_CACHE = m.getStatus();
++return Promise.all([syLoad(), syBakRefresh()]).then(function(a){
++SYNC_CACHE = a[0].getStatus();
+ try{ render(); }catch(e){}
+ }).catch(function(e){
+ var msg = 'تعذّر تحميل وحدة المزامنة' + (e && e.message ? ' (' + e.message + ')' : '');
+@@ -21444,7 +21854,7 @@ var st = syStatus();
+ var h = topbar();
+ h += '<div class="shell">';
+ h += '<div class="set-head"><button class="set-back" onclick="H.uiBack()" aria-label="رجوع">' + icon('back') + '</button><h2>المزامنة</h2></div>';
+-h += '<div class="set-note">مزامنة بين التلفون والكمبيوتر: البيانات (القرآن والمنهج والألمانية والإعدادات وكل ما تحفظه) تُشفَّر على جهازك بمفتاح مشتق من سرّ رابط الاقتران، فالخادم لا يرى إلا نصاً مشفّراً. الكود HAT-XXXXXX عنوان فقط، والسر الطويل في الجزء الذي بعد «#» من الرابط.</div>';
++h += '<div class="set-note">مزامنة بين التلفون والكمبيوتر: البيانات (القرآن والمنهج والألمانية والإنجليزية والبطاقات والمهام والسكرتير والإعدادات) تُشفَّر على جهازك بمفتاح مشتق من سرّ رابط الاقتران، فالخادم لا يرى إلا نصاً مشفّراً. الكود HAT-XXXXXX عنوان فقط، والسر الطويل في الجزء الذي بعد «#» من الرابط. الرقم السري والبصمة والصور والمرفقات والتسجيلات وملفات الأوفلاين لا تنتقل، وتبقى على كل جهاز.</div>';
+ if(!st.connected){
+ h += '<div class="set-group">' +
+ '<div class="set-row"><div class="grow"><b>توليد كود جديد</b><span>يولّد كود HAT-XXXXXX ورابط اقتران لهذا الجهاز ثم يرفع نسختك الحالية</span></div><button class="btn sm primary" onclick="H.syGen()" ' + (SYNC_UI.busy ? 'disabled' : '') + '>' + (SYNC_UI.busy ? 'جارٍ…' : 'توليد') + '</button></div>' +
+@@ -21463,15 +21873,12 @@ h += '<div class="set-group">' +
+ (st.lastError ? '<div class="set-kv"><span>آخر خطأ</span><span>' + syEsc(st.lastError.message || '') + '</span></div>' : '') +
+ '</div>';
+ h += '<div class="set-group">' +
+-'<div class="set-row"><div class="grow"><b>مزامنة الآن</b><span>يرفع تغييراتك أو ينزّل الأحدث من الخادم (والأحدث تعديلاً يفوز عند التعارض)</span></div><button class="btn sm primary" onclick="H.syNow()" ' + (SYNC_UI.busy ? 'disabled' : '') + '>' + (SYNC_UI.busy ? 'جارٍ…' : 'زامن الآن') + '</button></div>' +
++'<div class="set-row"><div class="grow"><b>مزامنة الآن</b><span>تتم تلقائيًا عند فتح التطبيق ومغادرته. تغييرات الجهازين تندمج، ولو غيّر الاثنان القيمة نفسها تبقى قيمة الجهاز الذي يزامن.</span></div><button class="btn sm primary" onclick="H.syNow()" ' + (SYNC_UI.busy ? 'disabled' : '') + '>' + (SYNC_UI.busy ? 'جارٍ…' : 'زامن الآن') + '</button></div>' +
+ '<div class="set-row"><div class="grow"><b>رابط اقتران جهاز آخر</b><span>انسخ الرابط وافتحه في الجهاز الثاني ليرتبط بنفس الكود</span></div><button class="btn sm" onclick="H.syCopy()">نسخ الرابط</button></div>' +
+ '<div class="set-row"><div class="grow"><b>إلغاء الربط من هذا الجهاز</b><span>يمسح الكود والسر من هذا الجهاز فقط (تبقى البيانات كما هي)</span></div><button class="btn sm ghost" onclick="H.syUnlink()">إلغاء الربط</button></div>' +
+ '</div>';
+-if(SYNC_UI.conflict){
+-h += '<div class="set-group"><div class="set-row"><div class="grow"><b>تعارض:</b><span>الجهازان اتغيّرا منذ آخر مزامنة. اختر أي نسخة تحتفظ بها.</span></div></div>' +
+-'<div class="set-row"><button class="btn sm primary" onclick="H.syForce(\'local\')">احتفظ بنسخة هذا الجهاز</button><button class="btn sm" onclick="H.syForce(\'remote\')">استخدم نسخة الخادم</button></div></div>';
+-}
+ }
++if(SYNC_BAK) h += '<div class="set-group"><div class="set-row"><div class="grow"><b>نسخة احتياطية على هذا الجهاز</b><span>بياناتك كما كانت في ' + syEsc(syArDate(SYNC_BAK.at)) + '</span></div><button class="btn sm" onclick="H.syRestore()" ' + (SYNC_UI.busy ? 'disabled' : '') + '>استرجاع</button></div></div>';
+ if(SYNC_UI.msg) h += '<div class="set-note" id="syMsg">' + syEsc(SYNC_UI.msg) + '</div>';
+ if(SYNC_UI.err) h += '<div class="set-note" style="color:var(--danger)" id="syErr">' + syEsc(SYNC_UI.err) + '</div>';
+ h += '</div>';
+@@ -21494,47 +21901,55 @@ try{ s = decodeURIComponent(s); }catch(e){}
+ var m = /(HAT-[A-HJ-NP-Z2-9]{6}\.[A-HJ-NP-Z2-9]{32})/i.exec(s);
+ return m ? m[1].toUpperCase() : '';
+ }
++function syShow(msg, err){ SYNC_UI.busy = false; SYNC_UI.msg = msg || ''; SYNC_UI.err = err || ''; if(_syMod) SYNC_CACHE = _syMod.getStatus(); try{ render(); }catch(e){} }
++function syReload(msg){
++SYNC_UI.msg = msg + ' — جارٍ إعادة التشغيل…'; SYNC_UI.err = '';
++try{ render(); }catch(e){}
++setTimeout(function(){ try{ location.reload(); }catch(e){} }, 700);
++}
+ function syFail(e){
+-SYNC_UI.busy = false;
+-if(e && e.code === 'CONFLICT'){ SYNC_UI.conflict = true; SYNC_UI.msg = 'حصل تعارض — اختر أي نسخة تحتفظ بها.'; SYNC_UI.err = ''; }
+-else { SYNC_UI.err = (e && e.message) ? e.message : 'تعذّر إتمام المزامنة.'; SYNC_UI.msg = ''; }
+-try{ render(); }catch(_e){}
++var off = e && e.code === 'OFFLINE';
++/* البيانات اندمجت هنا والرفع فشل: لازم يقرأها التطبيق من جديد قبل أن يكتب فوقها */
++if(e && e.changed){ syReload('اندمجت البيانات هنا، لكن الرفع لم يتم: ' + e.message); return; }
++syShow('', ((e && e.message) || 'تعذّر إتمام المزامنة.') + (off ? ' تغييراتك محفوظة على هذا الجهاز.' : ''));
++}
++function syDone(res){
++if(res.changed){ syReload('تم دمج بيانات الجهازين'); return; }
++syShow(res.queued ? 'لم يكتمل الرفع الآن. تغييراتك محفوظة على هذا الجهاز وستُرفع في المزامنة القادمة.' : res.pushed ? 'تم رفع تغييراتك.' : 'بياناتك متزامنة بالفعل مع الخادم.');
+ }
+-function syConnectDo(raw){
+-var link = syExtract(raw);
+-if(!link){ SYNC_UI.err = 'الرابط أو الكود غير صحيح — انسخ رابط الاقتران كاملاً من الجهاز الأول.'; SYNC_UI.msg = ''; try{ render(); }catch(e){} return; }
+-SYNC_UI.busy = true; SYNC_UI.err = ''; SYNC_UI.msg = 'جارٍ الاتصال…'; SYNC_UI.conflict = false;
++/* fresh: كود جديد وُلِّد على هذا الجهاز، فلا توجد نسخة سابقة على الخادم */
++async function syConnectDo(raw, fresh){
++if(SYNC_UI.busy) return;
++var link = syExtract(raw), prev = null;
++if(!link){ syShow('', 'الرابط أو الكود غير صحيح — انسخ رابط الاقتران كاملاً من الجهاز الأول.'); return; }
++if(!fresh && !(await HatDlg.confirm({ title:'تربط هذا الجهاز بالكود ' + link.split('.')[0] + '؟', text:'اربط فقط برابط من جهازك أنت: بيانات الجهازين تندمج وتظهر على الاثنين. الإعدادات المختلفة تؤخذ من الجهاز الآخر، وتُحفظ نسخة احتياطية من بياناتك الحالية.', ok:'اربط هذا الجهاز', cancel:'إلغاء' }))) return;
++if(SYNC_UI.busy) return;
++SYNC_UI.busy = true; SYNC_UI.err = ''; SYNC_UI.msg = 'جارٍ الاتصال…';
+ try{ render(); }catch(e){}
+-syLoad().then(function(m){
+-return m.connect(link).then(function(r){
++return syLock(async function(){
++try{ prev = localStorage.getItem('hatoomi.sync'); }catch(e){}
++try{
++var m = await syLoad(), before = m.getStatus().code, r = await m.connect(link);
++if(r.hasRemote === null) throw Object.assign(new Error('تعذّر الوصول إلى الخادم، فلم يتم الربط ولم يتغير شيء. أعد المحاولة عند عودة الاتصال.'), { syUndo: true });
++if(r.code !== before) await syMeta('base:' + r.code, null);
++if(!fresh) await syMeta('backup', { at: new Date().toISOString(), data: await syCollect() });
+ SYNC_UI.link = m.getLink() || '';
+-var state0 = sySnapshot();
+-var p = (r && r.hasRemote) ? m.sync(state0, { strategy:'remote' }) : m.sync(state0, { strategy:'local' });
+-return p.then(function(res){
+-SYNC_UI.busy = false;
+-if(res && res.action === 'pulled' && res.state){
+-var n = syApply(res.state);
+-SYNC_UI.msg = 'تم الربط وتنزيل نسخة الخادم (' + toArabicNum(n) + ' عنصر) — جارٍ إعادة التشغيل…';
+-try{ render(); }catch(e){}
+-setTimeout(function(){ try{ location.reload(); }catch(e){} }, 900);
+-return;
++var res = await sySyncOnce(m, 'r');
++if(res.changed) syReload('تم الربط ودمج بيانات الجهازين');
++else syShow(res.queued ? 'تم الربط، والرفع سيتم عند عودة الاتصال.' : 'تم الربط ورفع بياناتك.');
++}catch(e){
++try{ if(prev === null) localStorage.removeItem('hatoomi.sync'); else localStorage.setItem('hatoomi.sync', prev); }catch(_e){}
++if(e && e.changed){ /* الدمج تم هنا والرفع فشل: نرجع بيانات الجهاز كما كانت */
++try{ await syWrite(await syCollect(), (await syMeta('backup')).data); }catch(_e){}
++}
++SYNC_UI.link = prev && _syMod ? (_syMod.getLink() || '') : '';
++syShow('', (e && e.message) || 'تعذّر الربط، ولم يتغير شيء.');
+ }
+-if(res && res.action === 'queued'){ SYNC_UI.msg = res.message || 'تم الربط — التغييرات تُرفع عند عودة الاتصال.'; }
+-else { SYNC_UI.msg = (r && r.message) || 'تم الربط.'; if(res && res.version) SYNC_UI.msg += ' (إصدار ' + toArabicNum(res.version) + ')'; }
+-SYNC_CACHE = m.getStatus();
+-try{ render(); }catch(e){}
+-});
+ });
+-}).catch(syFail);
+ }
+ H.syGen = function(){
+-SYNC_UI.busy = true; SYNC_UI.err = ''; SYNC_UI.msg = 'جارٍ توليد الكود…'; SYNC_UI.conflict = false;
+-try{ render(); }catch(e){}
+-syLoad().then(function(m){
+-var cc = m.createCode();
+-SYNC_UI.link = cc.link;
+-syConnectDo(cc.link);
+-}).catch(syFail);
++if(SYNC_UI.busy) return;
++syLoad().then(function(m){ return syConnectDo(m.createCode().link, true); }).catch(syFail);
+ };
+ H.syConnect = function(){
+ var inp = document.getElementById('syInput');
+@@ -21544,62 +21959,75 @@ syConnectDo(raw);
+ };
+ H.syNow = function(){
+ if(SYNC_UI.busy) return;
+-SYNC_UI.busy = true; SYNC_UI.err = ''; SYNC_UI.msg = 'جارٍ المزامنة…'; SYNC_UI.conflict = false;
+-try{ render(); }catch(e){}
+-syLoad().then(function(m){
+-return m.sync(sySnapshot(), { strategy:'newest', updatedAt: syModAt() || undefined }).then(function(res){
+-SYNC_UI.busy = false;
+-if(res && res.action === 'pulled' && res.state){
+-var n = syApply(res.state);
+-SYNC_UI.msg = 'تم تنزيل أحدث نسخة (' + toArabicNum(n) + ' عنصر) — جارٍ إعادة التشغيل…';
+-SYNC_CACHE = m.getStatus();
+-try{ render(); }catch(e){}
+-setTimeout(function(){ try{ location.reload(); }catch(e){} }, 900);
+-return;
+-}
+-if(res && res.action === 'pushed'){
+-SYNC_UI.msg = 'تم رفع نسختك إلى الخادم' + (res.version ? ' (إصدار ' + toArabicNum(res.version) + ')' : '') + (res.conflict ? ' · حُلّ التعارض لصالح الأحدث' : '') + '.';
+-} else if(res && res.action === 'none'){
+-SYNC_UI.msg = 'بياناتك متزامنة بالفعل مع الخادم.';
+-} else if(res && res.action === 'queued'){
+-SYNC_UI.msg = res.message || 'لا يوجد اتصال — تُرفع التغييرات عند عودة الاتصال.';
+-} else if(res && res.action === 'empty'){
+-SYNC_UI.msg = 'ما في بيانات محفوظة على الخادم بعد — اضغط «زامن الآن» مرة أخرى للرفع، أو ولّد كوداً على الجهاز الآخر.';
+-} else { SYNC_UI.msg = (res && res.message) || 'تمت المزامنة.'; }
+-SYNC_CACHE = m.getStatus();
++SYNC_UI.busy = true; SYNC_UI.err = ''; SYNC_UI.msg = 'جارٍ المزامنة…';
+ try{ render(); }catch(e){}
+-});
++syLoad().then(function(m){ return sySync(m, 'l'); }).then(syDone).catch(syFail);
++};
++/* يرجع بيانات هذا الجهاز كما كانت قبل الربط، ويلغي الربط حتى لا تنتقل للأجهزة الأخرى */
++H.syRestore = async function(){
++if(SYNC_UI.busy || !SYNC_BAK) return;
++if(!(await HatDlg.confirm({ title:'استرجاع النسخة الاحتياطية؟', text:'ترجع بيانات هذا الجهاز كما كانت في ' + syArDate(SYNC_BAK.at) + '. يُلغى ربط المزامنة من هذا الجهاز، وتُحفظ بياناتك الحالية مكان النسخة الاحتياطية.', ok:'استرجاع', cancel:'رجوع', danger:true }))) return;
++if(SYNC_UI.busy) return;
++SYNC_UI.busy = true;
++syLock(async function(){
++var b = SYNC_BAK, cur = await syCollect();
++await syMeta('backup', { at: new Date().toISOString(), data: cur });
++try{ await syWrite(cur, b.data); }catch(e){ await syMeta('backup', b); throw e; }
++localStorage.removeItem('hatoomi.sync');
++syReload('رجعت بياناتك السابقة');
+ }).catch(syFail);
+ };
+-H.syForce = function(which){
++H.syUnlink = async function(){
+ if(SYNC_UI.busy) return;
+-SYNC_UI.busy = true; SYNC_UI.err = ''; SYNC_UI.msg = 'جارٍ تطبيق اختيارك…'; SYNC_UI.conflict = false;
+-try{ render(); }catch(e){}
+-syLoad().then(function(m){
+-if(which === 'local'){
+-return m.sync(sySnapshot(), { strategy:'local' }).then(function(res){
+-SYNC_UI.busy = false;
+-SYNC_UI.msg = 'تم الاحتفاظ بنسخة هذا الجهاز ورفعها' + (res && res.version ? ' (إصدار ' + toArabicNum(res.version) + ')' : '') + '.';
+-SYNC_CACHE = m.getStatus();
+-try{ render(); }catch(e){}
+-});
+-}
+-return m.pull().then(function(res){
+-SYNC_UI.busy = false;
+-if(res && res.action === 'pulled' && res.state){
+-var n = syApply(res.state);
+-SYNC_UI.msg = 'تم استخدام نسخة الخادم (' + toArabicNum(n) + ' عنصر) — جارٍ إعادة التشغيل…';
+-SYNC_CACHE = m.getStatus();
+-try{ render(); }catch(e){}
+-setTimeout(function(){ try{ location.reload(); }catch(e){} }, 900);
+-return;
+-}
+-SYNC_UI.msg = 'ما في نسخة على الخادم لتنزيلها.';
+-SYNC_CACHE = m.getStatus();
++if(!(await HatDlg.confirm({ title:'إلغاء ربط المزامنة؟', text:'يمسح الكود والسر من هذا الجهاز فقط، والبيانات تبقى كما هي.', ok:'إلغاء الربط', cancel:'رجوع', danger:true }))) return;
++if(SYNC_UI.busy) return;
++SYNC_UI.busy = true; SYNC_UI.err = ''; SYNC_UI.msg = 'جارٍ إلغاء الربط…';
+ try{ render(); }catch(e){}
+-});
++syLock(async function(){
++var code = _syMod ? _syMod.getStatus().code : '';
++localStorage.removeItem('hatoomi.sync');
++SYNC_UI.link = ''; SYNC_CACHE = { connected:false };
++if(code) await syMeta('base:' + code, null).catch(function(){});
++syShow('تم إلغاء الربط من هذا الجهاز.');
+ }).catch(syFail);
+ };
++var SYNC_BAK = null;
++function syBakRefresh(){ return syMeta('backup').then(function(b){ SYNC_BAK = b; }).catch(function(){}); }
++
++/* ----- مزامنة تلقائية للجهاز المربوط: عند الفتح، وعند عودة الاتصال، وعند مغادرة التطبيق ----- */
++var _syTouched = false, _syLastAuto = 0, _syLaterSaid = false;
++['pointerdown', 'keydown'].forEach(function(t){ window.addEventListener(t, function(){ _syTouched = true; }, { capture: true, passive: true }); });
++function syAuto(leaving){
++var linked = false; try{ linked = !!localStorage.getItem('hatoomi.sync'); }catch(e){}
++if(!linked || SYNC_UI.busy || navigator.onLine === false) return;
++if(leaving && Date.now() - _syLastAuto < 60000) return;
++_syLastAuto = Date.now();
++/* لا نبدّل البيانات تحت يد المستخدم ولا وصفحة فرعية مفتوحة: فقط لو لم يلمس شيئًا بعد الفتح */
++var may = function(){
++var t = 0; try{ t = +sessionStorage.getItem('sySyncReload') || 0; }catch(e){}
++return !leaving && !SYNC_UI.busy && !_syTouched && !document.querySelector('iframe') && Date.now() - t > 30000;
++};
++syLoad().then(async function(m){
++if(leaving){
++var base = await syMeta('base:' + m.getStatus().code);
++if(base && sySame(base.all, await syCollect())) return null;
++}
++return syLock(async function(){
++/* لو تغيّرت البيانات نعيد التشغيل والقفل معنا، فلا تبدأ عملية أخرى يقطعها التحميل */
++var again = function(){ try{ sessionStorage.setItem('sySyncReload', Date.now()); }catch(e){} location.reload(); return new Promise(function(){}); };
++try{ var r = await sySyncOnce(m, 'l', may); return r.changed ? again() : r; }
++catch(e){ if(e && e.changed) return again(); throw e; }
++});
++}).then(function(res){
++if(!res) return;
++if(res.later && !leaving && !_syLaterSaid && state.unlocked){ _syLaterSaid = true; H.toast('توجد بيانات أحدث من جهازك الآخر. افتح المزامنة واضغط «زامن الآن».'); }
++}).catch(function(e){
++if(e && e.code === 'TOO_LARGE' && !leaving && !_syLaterSaid && state.unlocked){ _syLaterSaid = true; H.toast('المزامنة متوقفة: بياناتك أكبر مما يقبله الخادم.'); }
++}); /* تظهر في «آخر خطأ» داخل صفحة المزامنة */
++}
++setTimeout(function(){ syAuto(false); }, 300);
++window.addEventListener('online', function(){ syAuto(false); });
++document.addEventListener('visibilitychange', function(){ if(document.hidden) syAuto(true); });
+ H.syCopy = function(){
+ var st = syStatus();
+ var link = st.link || SYNC_UI.link || '';
+@@ -21611,15 +22039,6 @@ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.wr
+ else show();
+ }catch(e){ show(); }
+ };
+-H.syUnlink = function(){
+-HatDlg.confirm({ title:'إلغاء ربط المزامنة؟', text:'يمسح الكود والسر من هذا الجهاز فقط، والبيانات تبقى كما هي.', ok:'إلغاء الربط', cancel:'رجوع', danger:true }).then(function(ok){
+-if(!ok) return;
+-try{ localStorage.removeItem('hatoomi.sync'); }catch(e){}
+-SYNC_UI.link = ''; SYNC_UI.msg = 'تم إلغاء الربط من هذا الجهاز.'; SYNC_UI.err = ''; SYNC_UI.conflict = false;
+-SYNC_CACHE = { connected:false };
+-try{ render(); }catch(e){}
+-});
+-};
+ /* قائمة الإعدادات: إضافة «المزامنة» قبل «عن التطبيق» */
+ try{
+ if(typeof V9SET !== 'undefined' && V9SET && !V9SET.some(function(x){ return x[0] === 'sync'; })){
+@@ -21632,17 +22051,6 @@ return 'غير مربوط';
+ }]);
+ }
+ }catch(e){}
+-/* تتبّع آخر تعديل محلي (لحلّ التعارض لصالح الأحدث) */
+-try{
+-if(!store._syWrapped){
+-var _syPrevSet = store.set;
+-store.set = function(k, v){
+-_syPrevSet.call(store, k, v);
+-if(k !== '_modAt'){ try{ _syPrevSet.call(store, '_modAt', Date.now()); }catch(e){} }
+-};
+-store._syWrapped = true;
+-}
+-}catch(e){}
+ /* أحداث حالة المزامنة */
+ try{
+ window.addEventListener('hatoomi-sync', function(){ try{ syRefresh(); }catch(e){} });
+@@ -21651,17 +22059,16 @@ window.addEventListener('offline', function(){ try{ syRefresh(); }catch(e){} });
+ }catch(e){}
+ /* رابط اقتران وارد: #sync=HAT-XXXXXX.السر — يُنظّف من العنوان ويُطلب إذن المستخدم قبل الربط */
+ try{
+-var syHash = /[#&]sync=([^&]+)/.exec(String(location.hash || ''));
+-if(syHash){
+-var syIncoming = '';
+-try{ syIncoming = decodeURIComponent(syHash[1]); }catch(e){ syIncoming = syHash[1]; }
+-try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+-setTimeout(function(){
+-var lk = syExtract(syIncoming);
+-if(!lk){ return; }
+-try{
+-HatDlg.confirm({ title:'رابط مزامنة وصل', text:'وصلك رابط مزامنة (' + lk.split('.')[0] + '). تربط هذا الجهاز وتستخدم نسخة الخادم؟', ok:'اربط هذا الجهاز', cancel:'لاحقًا' }).then(function(ok){ if(ok) syConnectDo(syIncoming); });
+-}catch(e){}
++var syHash = /[#&]sync=([^&]+)/.exec(window.__syHash || '');
++window.__syHash = '';
++if(syHash && syExtract(syHash[1])){
++if(location.hash) history.replaceState(history.state, '', location.pathname + location.search);
++/* لا سؤال ولا ربط قبل فتح القفل */
++setTimeout(function syAskLink(){
++if(!state.unlocked){ setTimeout(syAskLink, 500); return; }
++state.view = 'settings'; state.uiSec = 'sync';
++try{ render(); }catch(e){}
++syConnectDo(syHash[1]);
+ }, 700);
+ }
+ }catch(e){}
+@@ -21673,18 +22080,7 @@ var ENGUI = { tab: 'trainer' };
+ function v130EnglishHtml(){
+ var tab = ENGUI.tab === 'games' ? 'games' : (ENGUI.tab === 'exam' ? 'exam' : 'trainer');
+ var src = tab === 'games' ? '/english-games.html' : (tab === 'exam' ? '/english-exam.html' : '/english-trainer.html');
+-var h = '<div class="hscr" id="heng">';
+-h += '<div class="hscr-bar">';
+-h += '<button class="hscr-back" onclick="H.go(\'home\')" aria-label="رجوع إلى الرئيسية">' + icon('back') + '<span>رجوع</span></button>';
+-h += '<div class="hscr-ttl"><b>الإنجليزية A1–C1</b><span>' + (tab === 'games' ? 'الألعاب — ٦ ألعاب على مفردات الكورس' : (tab === 'exam' ? 'الامتحانات — IELTS · TOEFL · AWL وتدريبات' : 'الكورس الكامل — ٦ مستويات · ٧٢ وحدة · ١١٥٢ كلمة')) + '</span></div>';
+-h += '</div>';
+-h += '<div class="tabs" style="flex:none;padding:8px 12px 0">' +
+-'<button class="tab' + (tab === 'trainer' ? ' on' : '') + '" onclick="H.v130EngTab(\'trainer\')">الكورس</button>' +
+-'<button class="tab' + (tab === 'exam' ? ' on' : '') + '" onclick="H.v130EngTab(\'exam\')">الامتحانات</button>' +
+-'<button class="tab' + (tab === 'games' ? ' on' : '') + '" onclick="H.v130EngTab(\'games\')">الألعاب</button></div>';
+-h += '<iframe class="hscr-frame" id="hengFrame" src="' + src + '" title="الإنجليزية" loading="eager"></iframe>';
+-h += '</div>';
+-return h;
++return v934ScreenHtml('heng', 'الإنجليزية A1–C1', 'الدروس · التدريب والامتحانات · الألعاب', src, "H.go('home')", 'رجوع إلى الرئيسية');
+ }
+ function de26GamesHtml(){
+ return '<div class="dtrain" id="dtrain">' +
+diff --git a/sw.js b/sw.js
+index a82b843..4b46677 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,7 +1,7 @@
+ // v1.3.0: نسخة ١.٣.٠ — يضيف الإنجليزية A1–C1 والألمانية B1/B2 وعيّنات سطح المكتب والتصميم إلى الـshell (شبكة أولاً ثم الـshell)
+-const SHELL_VER = 'hatoomi-shell-v1.6.1';
+-const APP_VER = 'v1.6.1';
+-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/design-lab-layout.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tokens.css', '/components.css', '/components.js', '/desktop.css', '/desktop.js', '/adhkar.html', '/adhkar.json', '/makharij-3d.html', '/tashmi-verify.js', '/tajweed-content.json', '/reciter-path.json', '/secretary.html', '/secretary-logic.js', '/sync-client.js', '/english-trainer.html', '/english-games.html', '/german-b1b2.html', '/desktop-sample-a.html', '/desktop-sample-b.html', '/desktop-sample-c.html', '/design-samples-a.html', '/design-samples-b.html', '/design-samples-c.html', '/sync-demo.html', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json', '/english-exam.html', '/english-exam-awl.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-practice.json', '/german-games.html', '/german-games.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-a1a2-words.json', '/german-extra.json', '/design-lab-video.html', '/design-lab-motion.html', '/design-lab-3d.html', '/design-lab-images.html'];
++const SHELL_VER = 'hatoomi-shell-v1.6.2';
++const APP_VER = 'v1.6.2';
++const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/design-lab-layout.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tokens.css', '/components.css', '/components.js', '/desktop.css', '/desktop.js', '/adhkar.html', '/adhkar.json', '/makharij-3d.html', '/tashmi-verify.js', '/tajweed-content.json', '/reciter-path.json', '/secretary.html', '/secretary-logic.js', '/secretary-sw.js', '/sync-client.js', '/english-trainer.html', '/english-games.html', '/german-b1b2.html', '/desktop-sample-a.html', '/desktop-sample-b.html', '/desktop-sample-c.html', '/design-samples-a.html', '/design-samples-b.html', '/design-samples-c.html', '/sync-demo.html', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json', '/english-exam.html', '/english-exam-awl.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-practice.json', '/german-games.html', '/german-games.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-a1a2-words.json', '/german-extra.json', '/design-lab-video.html', '/design-lab-motion.html', '/design-lab-3d.html', '/design-lab-images.html'];
+ const FRAME_PAGES = { '/secretary.html': 'السكرتير', '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد', '/design-lab-layout.html': 'التخطيط والنشر', '/english-trainer.html': 'كورس الإنجليزية', '/english-games.html': 'ألعاب الإنجليزية', '/german-b1b2.html': 'الألمانية B1/B2', '/desktop-sample-a.html': 'تخطيط سطح المكتب A', '/desktop-sample-b.html': 'تخطيط سطح المكتب B', '/desktop-sample-c.html': 'تخطيط سطح المكتب C', '/design-samples-a.html': 'عيّنة تصميم A', '/design-samples-b.html': 'عيّنة تصميم B', '/design-samples-c.html': 'عيّنة تصميم C', '/sync-demo.html': 'تجربة المزامنة', '/adhkar.html': 'الأذكار', '/adhkar.json': 'الأذكار', '/english-exam.html': 'امتحانات الإنجليزية', '/german-games.html': 'ألعاب الألمانية', '/design-lab-video.html': 'الفيديو', '/design-lab-motion.html': 'الموشن', '/design-lab-3d.html': 'ثلاثي الأبعاد', '/design-lab-images.html': 'محرر الصور', '/makharij-3d.html': 'المخارج 3D' };
+ const PAGES = 'hatoomi-pages-v1';
+ const API = 'hatoomi-api-v1';
+@@ -228,7 +228,7 @@ self.addEventListener('fetch', e => {
+   }
+ 
+   // v1.3.0: بيانات الإنجليزية والألمانية B1/B2 (JSON) — شبكة أولاً ثم نسخة الـshell (يشتغل أوفلاين)
+-  if (url.origin === self.location.origin && /^\/(english-data-(a1|a2|b1|b2|c1|ex)|german-b[12]-(words|grammar|practice))\.json$/.test(url.pathname)) {
++  if (url.origin === self.location.origin && /^\/(english-data-(a1|a2|b1|b2|c1|ex)|german-b[12]-(words|grammar|practice)|english-exam-(ielts|toefl|awl)|english-practice|german-games|german-a1a2-words|german-lessons-(a1|a2|b1|b2|med)|german-extra|adhkar)\.json$/.test(url.pathname)) {
+     const pth = url.pathname;
+     e.respondWith((async () => {
+       let hit = null;
+@@ -332,3 +332,9 @@ self.addEventListener('message', e => {
+   if (d.type === 'SKIP_WAITING') self.skipWaiting();
+   if (d.type === 'CLEAR_PAGES') caches.delete(PAGES);
+ });
++
++// German: the lessons and practice page, the games page and their data, kept for offline use like the other framed pages
++for (const p of ['/german.html', '/german-games.html', '/german-games.json', '/german-extra.json', '/german-a1a2-words.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json']) {
++  if (!SHELL.includes(p)) SHELL.push(p);
++  FRAME_PAGES[p] = 'الألمانية';
++}
