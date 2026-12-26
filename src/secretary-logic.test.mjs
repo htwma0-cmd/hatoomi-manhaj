@@ -287,6 +287,19 @@ test('ics import: COUNT, unsupported repeat, cancelled, and junk', () => {
   eq(L.parseIcs('hello').warnings.length, 1);
 });
 
+test('ics export: holidays become excluded days', () => {
+  eq(L.icsRule({ type: 'daily', every: 1, noHolidays: true, skip: ['2027-01-02'] }, ['2027-01-01']).skip, ['2027-01-01', '2027-01-02']);
+  eq(L.icsRule({ type: 'daily', every: 1 }, ['2027-01-01']).skip, undefined);
+});
+test('reminders for the phone calendar: only what still has a reminder', () => {
+  const none = { tasks: [], events: [], habits: [], meds: [], bills: [] }, ids = d => L.reminderEvents({ ...none, ...d }, TODAY).map(x => [x.uid, x.date, x.time]);
+  const t = { title: 'x', date: TODAY, time: '10:00', remind: [15] };
+  eq(ids({ tasks: [{ ...t, id: 'a' }, { ...t, id: 'done', done: true }, { ...t, id: 'old', date: '2026-12-01' }, { ...t, id: 'silent', remind: [] }, { ...t, id: 'untimed', time: null }] }), [['a', TODAY, '10:00']]);
+  eq(ids({ events: [{ ...t, id: 'ended', date: '2026-12-01', rep: { type: 'daily', every: 1, until: '2026-12-10' } }, { ...t, id: 'on', date: '2026-12-01', rep: { type: 'daily', every: 1 } }] }), [['on', '2026-12-01', '10:00']]);
+  eq(ids({ habits: [habit({}, { time: '06:00', remind: [0], days: [0] })], meds: [{ id: 'm', title: 'd', times: ['08:00', '20:00'] }] }), [['h', '2026-12-27', '06:00'], ['m-0800', TODAY, '08:00'], ['m-2000', TODAY, '20:00']]);
+  eq(L.reminderEvents({ ...none, bills: [{ id: 'b', title: 'f', date: '2026-12-30' }, { id: 'p', title: 'f', date: '2026-12-30', paid: true }] }, TODAY).map(x => [x.uid, x.time, x.remind]), [['b', '09:00', [0, 1440]]]);
+});
+
 /* ---------- insights ---------- */
 const base = { tasks: [], habits: [], health: [], focus: [], money: [] };
 const texts = (d, now = NOW) => L.insights({ ...base, ...d }, now).map(x => x.text);

@@ -160,7 +160,8 @@
 
   /* ================= Reading Arabic text ================= */
   const B = '(?<![\\p{L}\\p{N}])', E = '(?![\\p{L}\\p{N}])';
-  const rx = s => new RegExp(s, 'u');
+  const built = new Map(); // each pattern is compiled once
+  const rx = s => { let r = built.get(s); if (!r) built.set(s, r = new RegExp(s, 'u')); return r; };
   const WORD_NUM = { 'واحده': 1, 'واحد': 1, 'اثنين': 2, 'ثنتين': 2, 'ثلاثه': 3, 'ثلاث': 3, 'تلاته': 3, 'تلات': 3, 'اربعه': 4, 'اربع': 4, 'خمسه': 5, 'خمس': 5, 'سته': 6, 'ست': 6, 'سبعه': 7, 'سبع': 7, 'ثمانيه': 8, 'ثماني': 8, 'ثمان': 8, 'تمانيه': 8, 'تسعه': 9, 'تسع': 9, 'عشره': 10, 'عشر': 10, 'احدعش': 11, 'اثنعش': 12 };
   const NUM = '(\\d+|' + Object.keys(WORD_NUM).join('|') + ')';
   const numOf = s => /^\d/.test(s) ? +s : WORD_NUM[s];
@@ -761,6 +762,22 @@
     if (rule.until) p.push('UNTIL=' + icsDate(rule.until) + 'T235959');
     return p.join(';');
   }
+  /* Calendar files know nothing about the holidays in the settings, so they are written as excluded days. */
+  const icsRule = (rule, holidays) => rule && rule.noHolidays && holidays && holidays.length ? { ...rule, skip: [...new Set([...(rule.skip || []), ...holidays])].sort() } : rule;
+  /* Everything that has a reminder, as calendar items: the phone's calendar can then ring while the page is closed. */
+  function reminderEvents(data, today, opt = {}) {
+    const out = [], first = (rule, start) => nextOccurrence(rule, start, addDays(today, -1), opt);
+    for (const t of data.tasks) if (!t.done && t.time && t.date && (t.remind || []).length && (t.date >= today || t.rep)) out.push({ uid: t.id, title: t.title, date: t.date, time: t.time, dur: t.dur, rep: icsRule(t.rep, opt.holidays), remind: t.remind });
+    for (const e of data.events) if (e.time && (e.remind || []).length && (e.rep ? first(e.rep, e.date) : e.date >= today)) out.push({ uid: e.id, title: e.title, date: expand(e.rep, e.date, e.date, addDays(e.date, 800), { ...opt, limit: 1 })[0] || e.date, time: e.time, dur: e.dur, rep: icsRule(e.rep, opt.holidays), remind: e.remind });
+    for (const h of data.habits) {
+      if (h.archived || !h.time || !(h.remind || []).length) continue;
+      const rep = !h.perWeek && h.days && h.days.length ? { type: 'weekly', every: 1, days: h.days } : { type: 'daily', every: 1 };
+      out.push({ uid: h.id, title: 'عادة ' + h.title, date: first(rep, today), time: h.time, dur: h.dur, rep, remind: h.remind });
+    }
+    for (const m of data.meds) for (const time of m.times) out.push({ uid: m.id + '-' + time.replace(':', ''), title: 'دواء ' + m.title, date: today, time, dur: 5, rep: { type: 'daily', every: 1 }, remind: [0] });
+    for (const b of data.bills) if (!b.paid && b.date >= today) out.push({ uid: b.id, title: 'فاتورة ' + b.title, date: b.date, time: '09:00', dur: 15, rep: icsRule(b.rep, opt.holidays), remind: [0, 1440] });
+    return out;
+  }
   /* items: [{uid,title,date,time,dur,rep,notes,place,remind}]. Times are local ("floating"). utc: "YYYYMMDDTHHMMSSZ". */
   function buildIcs(items, opt) {
     const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hatoomi//Secretary//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
@@ -904,5 +921,5 @@
     streak, adherence, canFreeze, canRecover, daysBehind, habitDue, isScheduled, weekState, didIt,
     taskXp, focusXp, xpByDay, levelOf, elapsed, remaining, focusStats, bestFocusWindow,
     monthMoney, billsDue, goalProgress, sleepEffect, insights, remindersBetween, isQuiet,
-    foldLine, ruleToRrule, buildIcs, parseIcs, validateBackup };
+    foldLine, ruleToRrule, icsRule, reminderEvents, buildIcs, parseIcs, validateBackup };
 });
