@@ -1,0 +1,58 @@
+diff --git a/index.html b/index.html
+index 861a2cf..3d170de 100644
+--- a/index.html
++++ b/index.html
+@@ -11918,6 +11918,7 @@ else if(state.view === 'german') body = renderGerman();
+ else if(state.view === 'research') body = renderResearch();
+ else if(state.view === 'cards') body = v934CardsHtml();
+ else if(state.view === 'tasks') body = v934TasksHtml();
++else if(state.view === 'adhkar') body = v934AdhkarHtml();
+ else if(state.view === 'secretary') body = v934SecretaryHtml();
+ else if(state.view === 'english') body = v130EnglishHtml();
+ else if(state.view === 'deskprev') body = v130DeskPrevHtml();
+@@ -11929,7 +11930,7 @@ const labv = state.view === 'design' && typeof SECSTATE !== 'undefined' && SECST
+ document.body.classList.toggle('dlab', labv);
+ const trainv = state.view === 'german' && typeof DEUI !== 'undefined' && DEUI && (DEUI.view === 'trainer' || DEUI.view === 'b1b2');
+ document.body.classList.toggle('dtrain', trainv);
+-const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'secretary' || state.view === 'english' || state.view === 'deskprev' || (state.view === 'quran' && state.qtab === 'manhaj' && state.mstage === 'audit');
++const hscrv = state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || state.view === 'secretary' || state.view === 'english' || state.view === 'deskprev' || (state.view === 'quran' && state.qtab === 'manhaj' && state.mstage === 'audit');
+ document.body.classList.toggle('hscr-on', hscrv);
+ app.innerHTML = mvWrap(body, reader) + navHtml() + overlayHtml();
+ document.body.classList.toggle('reader', reader);
+@@ -17089,6 +17090,7 @@ var VIEWS = ['home', 'quran', 'sections', 'settings', 'german', 'research', 'des
+ var UI_SECS = ['appearance', 'reading', 'audio', 'notify', 'privacy', 'data', 'storage', 'rules', 'sync', 'about'];
+ function uGet(k, d){ return store.get('u9_' + k, d); }
+ function uSet(k, v){ store.set('u9_' + k, v); }
++VIEWS.push('adhkar');
+ function qAll(sel){ try{ return Array.prototype.slice.call(document.querySelectorAll(sel)); } catch(e){ return []; } }
+ function curY(){ try{ return Math.round(window.scrollY || window.pageYOffset || 0) || 0; } catch(e){ return 0; } }
+ function mergeObj(a, b){ var o = {}, k; if(a) for(k in a) o[k] = a[k]; if(b) for(k in b) o[k] = b[k]; return o; }
+@@ -18303,6 +18305,7 @@ h += s7HomeSecCard('flask', 'البحث العلمي', '٨ مستويات · ٥
+ h += s7HomeSecCard('palette', 'التصميم', '٨ دروس + مختبر ألوان ومقياس خطوط', "H.go('design')");
+ h += s7HomeSecCard('bookmark', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', "H.go('cards')");
+ h += s7HomeSecCard('check', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', "H.go('tasks')");
++h += s7HomeSecCard('check', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', "H.go('adhkar')");
+ h += s7HomeSecCard('list', 'السكرتير', 'سكرتيرك الشخصي — مهام · تخطيط · عادات · ملاحظات · تقارير', "H.go('secretary')");
+ h += s7HomeSecCard('settings', 'الإعدادات', 'المظهر · القراءة · الصوت · الخصوصية', "H.go('settings')");
+ h += '</div>';
+@@ -20625,6 +20628,7 @@ return '<div class="hscr" id="' + id + '">' +
+ }
+ function v934CardsHtml(){ return v934ScreenHtml('hcards', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', '/cards-engine.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
+ function v934TasksHtml(){ return v934ScreenHtml('htasks', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
++function v934AdhkarHtml(){ return v934ScreenHtml('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
+ function v934AuditHtml(){ return v934ScreenHtml('haudit', 'تدقيق التجويد', 'مدقّق أحكام التجويد — تحقّق من تطبيق الأحكام', '/tajweed-audit.html', "H.setMstage('tuhfat')", 'رجوع إلى باب التجويد والمتون'); }
+ function v934SecretaryHtml(){ return v934ScreenHtml('hsecretary', 'السكرتير', 'سكرتيرك الشخصي — مهام · تخطيط · عادات · ملاحظات · تقارير', '/secretary.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
+ 
+diff --git a/sw.js b/sw.js
+index 7f3c639..6984885 100644
+--- a/sw.js
++++ b/sw.js
+@@ -6,6 +6,8 @@ const FRAME_PAGES = { '/secretary.html': 'السكرتير', '/cards-engine.html
+ const PAGES = 'hatoomi-pages-v1';
+ const API = 'hatoomi-api-v1';
+ const STATIC = 'hatoomi-static-v1';
++SHELL.push('/adhkar.html', '/adhkar.json');
++Object.assign(FRAME_PAGES, { '/adhkar.html': 'الأذكار', '/adhkar.json': 'الأذكار' });
+ 
+ self.addEventListener('install', e => {
+   e.waitUntil((async () => {
