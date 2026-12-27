@@ -3,10 +3,10 @@
     "dir": "hatoomi/v1.6.8",
     "index": "index.html",
     "version": "v1.6.8",
-    "bytes": 1478177,
-    "sha256": "4887301c75ae64ddc96047c62c1ad449fa7369f7b651f12d4907dfa6bb08f860"
+    "bytes": 1481384,
+    "sha256": "85e58654b6cf0ebcf3dedc71f354cc765bc681f1b98eadb0a363af476c10e27a"
   },
-  "at": "2026-12-27T11:49:32.127Z",
+  "at": "2026-12-27T12:16:44.033Z",
   "strict": false,
   "summary": {
     "checks": 19,
@@ -14,10 +14,10 @@
     "failed": 0,
     "openFailures": 0,
     "knownFailures": 5,
-    "itemsChecked": 18240,
+    "itemsChecked": 18283,
     "screens": 84,
-    "cssRules": 2563,
-    "screenshotsWordTotal": 32330
+    "cssRules": 2573,
+    "screenshotsWordTotal": 32339
   },
   "checks": [
     {
@@ -39,8 +39,8 @@
       "title": "كل معالجات inline تشير إلى دوال موجودة في H",
       "status": "pass",
       "numbers": {
-        "handlers": 2180,
-        "hRefs": 2183,
+        "handlers": 2183,
+        "hRefs": 2186,
         "unique": 154,
         "defined": 154,
         "failed": 0,
@@ -56,8 +56,8 @@
       "title": "لا أسماء مكرّرة (function / var / إسنادات H)",
       "status": "pass",
       "numbers": {
-        "checked": 3329,
-        "functions": 1019,
+        "checked": 3342,
+        "functions": 1023,
         "hAssignments": 94,
         "failed": 0,
         "openFailures": 0,
@@ -72,8 +72,8 @@
       "title": "لا دوال/معالجات غير مستخدمة",
       "status": "pass",
       "numbers": {
-        "checked": 1428,
-        "declaredFunctions": 1012,
+        "checked": 1432,
+        "declaredFunctions": 1016,
         "hMembers": 417,
         "failed": 1,
         "openFailures": 0,
@@ -94,7 +94,7 @@
       "status": "pass",
       "numbers": {
         "cssClasses": 1016,
-        "usedTokens": 3143,
+        "usedTokens": 3145,
         "dynamicPrefixes": 12,
         "checked": 1016,
         "failed": 3,
@@ -123,7 +123,7 @@
       "title": "لا تعارضات CSS (نفس المحدد والخاصية يُعاد تعريفها)",
       "status": "pass",
       "numbers": {
-        "checked": 9875,
+        "checked": 9896,
         "failed": 1,
         "openFailures": 0,
         "knownFailures": 1
@@ -172,9 +172,9 @@
       "title": "أهداف اللمس ≥ 44px (من قواعد CSS)",
       "status": "pass",
       "numbers": {
-        "interactiveRules": 416,
-        "selectors": 346,
-        "checked": 346,
+        "interactiveRules": 423,
+        "selectors": 350,
+        "checked": 350,
         "failed": 0,
         "openFailures": 0,
         "knownFailures": 0
@@ -190,7 +190,7 @@
       "numbers": {
         "screens": 84,
         "rendered": 84,
-        "totalWords": 32330,
+        "totalWords": 32339,
         "failed": 0,
         "openFailures": 0,
         "knownFailures": 0
@@ -311,8 +311,8 @@
       "title": "مفاتيح التخزين (localStorage) موحّدة وببادئة hatoomi.",
       "status": "pass",
       "numbers": {
-        "checked": 85,
-        "rawKeys": 5,
+        "checked": 86,
+        "rawKeys": 6,
         "storeKeys": 80,
         "failed": 0,
         "openFailures": 0,

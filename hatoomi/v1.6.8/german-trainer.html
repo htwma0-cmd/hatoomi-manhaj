@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light">
 <title>مدرّب الألمانية A1–A2</title>
 <link rel="stylesheet" href="/fonts.css">
+<link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
 <style>
 /* ===== Design tokens (the only :root block) ===== */
@@ -18,7 +20,7 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
   --r1:10px; --r2:16px; --tap:48px;
   --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
-  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
   --shell:720px;
 }
 *{box-sizing:border-box}
@@ -124,6 +126,20 @@ nav button[aria-current]{background:var(--accent-soft);color:var(--accent-dark);
 [hidden]{display:none!important}
 @media (min-width:640px){.decks{grid-template-columns:repeat(2,minmax(0,1fr))}.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:no-preference){button{transition:background-color .15s,border-color .15s}.fb{animation:rise .18s ease-out}@keyframes rise{from{transform:translateY(8px)}}}
+
+/* v1.6.8-r14: hover and press states (audit 14:12). Colours unchanged. */
+button{transition:background-color .15s,border-color .15s,transform .08s,filter .12s}
+button:active{transform:scale(.97);filter:brightness(.95)}
+.primary:hover{background:var(--accent-dark)}
+.primary:active{background:var(--accent-dark);transform:scale(.97)}
+.primary:disabled:active{transform:none;filter:none}
+.today .primary:hover{filter:brightness(.92)}
+.today .primary:active{filter:brightness(.88);transform:scale(.97)}
+.seg button:hover{background:var(--panel)}
+.seg button:active{transform:scale(.97)}
+.types button:hover,.umlauts button:hover,.options button:hover{background:var(--panel2)}
+nav button:hover{background:var(--accent-soft)}
+nav button:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -925,7 +941,7 @@ function run(s) {
 function startReview(deck) {
   const pool = deck ? deck.words : WORDS;
   const qs = [...shuffle(pool.filter(isDue)), ...pool.filter(isNew).slice(0, 10)];
-  if (qs.length) run({ kind:'review', deck, qs, title:'مراجعة ' + (deck ? deck.ar : 'اليوم'), seen:0 });
+  if (qs.length) run({ kind:'review', deck, qs, title:'مراجعة ' + (deck ? deck.ar : 'اليوم'), seen:0, total:qs.length, retried:[] });
 }
 const leave = () => go(session?.deck ? 'deck/' + session.deck.id : '');
 const go = hash => { if (location.hash.replace('#', '') === hash) render(); else location.hash = hash; };
@@ -1153,7 +1169,7 @@ function resultScreen() {
 }
 const days = n => n === 0 ? 'اليوم' : n === 1 ? 'غدًا' : n === 2 ? 'بعد يومين' : n <= 10 ? `${n} أيام` : `${n} يومًا`;
 function reviewScreen() {
-  const s = session, w = s.qs[0], all = s.seen + s.qs.length;
+  const s = session, w = s.qs[0], all = s.total || s.qs.length;
   if (!w) return { nodes:[h('section', { cls:'panel stack', style:'text-align:center' }, h('h1', { tabindex:-1 }, 'انتهت المراجعة'),
     h('p', {}, `عدد البطاقات التي قيّمتها: ${s.seen}. يظهر موعد كل كلمة القادم تلقائيًا في صفحة مجموعتها.`), btn('العودة', leave, 'primary wide'))] };
   const back = h('div', { cls:'stack', hidden:true }), show = btn('إظهار الإجابة', reveal, 'primary wide');
@@ -1162,7 +1178,12 @@ function reviewScreen() {
     show.hidden = true; back.hidden = false; back.querySelector('.grades button:nth-child(3)').focus({ preventScroll:true }); back.scrollIntoView({ block:'nearest' });
   }
   const rate = (q, name) => { const n = sm2(card(w), q, today()); return btn(`${name}، المراجعة القادمة ${days(n.ivl)}`, () => {
-    state.cards[w.id] = n; save(); s.seen++; s.qs.shift(); if (q < 3) s.qs.splice(Math.min(5, s.qs.length), 0, w);   // failed cards come back in this session
+    state.cards[w.id] = n; save();
+    const graded = s.graded || (s.graded = []);
+    if (!graded.includes(w.id)) { graded.push(w.id); s.seen++; }   // progress counts each card once, so the total never grows
+    s.qs.shift();
+    const retried = s.retried || (s.retried = []);
+    if (q < 3 && !retried.includes(w.id)) { retried.push(w.id); s.qs.splice(Math.min(5, s.qs.length), 0, w); }   // a failed card comes back once, then the session ends
     render();
   }, '', h('strong', {}, name), h('span', { cls:'small muted' }, days(n.ivl))); };
   back.append(

@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light">
 <title>الإنجليزية: التدريب والامتحانات</title>
 <link rel="stylesheet" href="/fonts.css">
+<link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
 <style>
 /* ===== Design tokens (the only :root block) ===== */
@@ -17,7 +19,7 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
   --r1:10px; --r2:16px; --tap:48px;
   --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
-  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
   --shell:720px;
 }
 *{box-sizing:border-box}
@@ -124,7 +126,7 @@ nav button[aria-current]{background:var(--accent-soft);color:var(--accent-dark);
 .accents{display:flex;gap:var(--s1);flex:none;direction:ltr}
 .chip2{display:inline-flex;align-items:center;gap:2px;padding:0 var(--s2);font-size:var(--fs-s);font-weight:600;border-color:var(--line)}
 .chip2 svg{width:18px;height:18px}
-.ipa{font-family:'IBM Plex Sans Arabic',"Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif;color:var(--muted);font-weight:400}
+.ipa{font-family:'IBM Plex Sans Arabic','Plex AR Fallback',"Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif;color:var(--muted);font-weight:400}
 .text{font-size:1.0625rem;line-height:1.8;text-align:left} .text p+p{margin-top:var(--s3)}
 .text mark{background:var(--gold-soft);color:var(--gold);border-radius:4px;padding:0 3px}
 .ltr{direction:ltr;text-align:left}
@@ -194,6 +196,20 @@ audio{width:100%}/* Exam centre */
 
 .match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)} .match button{width:100%;overflow-wrap:anywhere}
 @media (min-width:640px){.levels.five{grid-template-columns:repeat(5,minmax(0,1fr))}.sections.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v1.6.8-r14: hover and press states (audit 14:12). Colours unchanged. */
+button{transition:background-color .15s,border-color .15s,transform .08s,filter .12s}
+button:active{transform:scale(.97);filter:brightness(.95)}
+.primary:hover{background:var(--accent-dark)}
+.primary:active{background:var(--accent-dark);transform:scale(.97)}
+.primary:disabled:active{transform:none;filter:none}
+.today .primary:hover{filter:brightness(.92)}
+.today .primary:active{filter:brightness(.88);transform:scale(.97)}
+.seg button:hover{background:var(--panel)}
+.seg button:active{transform:scale(.97)}
+.types button:hover,.umlauts button:hover,.options button:hover{background:var(--panel2)}
+nav button:hover{background:var(--accent-soft)}
+nav button:active{transform:scale(.97)}
 </style>
 </head>
 <body>

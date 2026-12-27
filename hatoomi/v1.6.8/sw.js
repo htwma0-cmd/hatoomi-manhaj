@@ -1,5 +1,8 @@
 // v1.3.0: نسخة ١.٣.٠ — يضيف الإنجليزية A1–C1 والألمانية B1/B2 وعيّنات سطح المكتب والتصميم إلى الـshell (شبكة أولاً ثم الـshell)
 const SHELL_VER = 'hatoomi-shell-v1.6.8';
+// v1.6.8-r13: fonts live under a cache name built from the content fingerprint of fonts.css + all woff2 files,
+// so a changed font is a new cache instead of being served stale from a fixed shell key.
+const FONTS_VER = 'hatoomi-fonts-f185b0be2f944ca8';
 const APP_VER = 'v1.6.8';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/design-lab-layout.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/fonts.css', '/assets/fonts/plex-ar-400.woff2', '/assets/fonts/plex-ar-500.woff2', '/assets/fonts/plex-ar-600.woff2', '/assets/fonts/plex-ar-700.woff2', '/assets/fonts/plex-lat-400.woff2', '/assets/fonts/plex-lat-500.woff2', '/assets/fonts/plex-lat-600.woff2', '/assets/fonts/plex-lat-700.woff2', '/assets/fonts/amiri-quran-ar-400.woff2', '/assets/fonts/amiri-ar-400.woff2', '/assets/fonts/amiri-ar-700.woff2', '/assets/fonts/amiri-lat-400.woff2', '/assets/fonts/noto-naskh-ar-400.woff2', '/assets/fonts/noto-naskh-ar-600.woff2', '/assets/fonts/noto-naskh-ar-700.woff2', '/assets/fonts/scheherazade-ar-400.woff2', '/assets/fonts/scheherazade-ar-700.woff2', '/tokens.css', '/components.css', '/components.js', '/desktop.css', '/adhkar.html', '/adhkar.json', '/makharij-3d.html', '/tashmi-verify.js', '/tajweed-content.json', '/reciter-path.json', '/secretary.html', '/secretary-logic.js', '/secretary-sw.js', '/sync-client.js', '/english-trainer.html', '/english-games.html', '/german-b1b2.html', '/desktop-sample-a.html', '/desktop-sample-b.html', '/desktop-sample-c.html', '/design-samples-a.html', '/design-samples-b.html', '/design-samples-c.html', '/sync-demo.html', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json', '/english-exam.html', '/english-exam-awl.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-practice.json', '/german-games.html', '/german-games.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-a1a2-words.json', '/german-extra.json', '/design-lab-video.html', '/design-lab-motion.html', '/design-lab-3d.html', '/design-lab-images.html'];
 const FRAME_PAGES = { '/secretary.html': 'السكرتير', '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد', '/design-lab-layout.html': 'التخطيط والنشر', '/english-trainer.html': 'كورس الإنجليزية', '/english-games.html': 'ألعاب الإنجليزية', '/german-b1b2.html': 'الألمانية B1/B2', '/desktop-sample-a.html': 'تخطيط سطح المكتب A', '/desktop-sample-b.html': 'تخطيط سطح المكتب B', '/desktop-sample-c.html': 'تخطيط سطح المكتب C', '/design-samples-a.html': 'عيّنة تصميم A', '/design-samples-b.html': 'عيّنة تصميم B', '/design-samples-c.html': 'عيّنة تصميم C', '/sync-demo.html': 'تجربة المزامنة', '/adhkar.html': 'الأذكار', '/adhkar.json': 'الأذكار', '/english-exam.html': 'امتحانات الإنجليزية', '/german-games.html': 'ألعاب الألمانية', '/design-lab-video.html': 'الفيديو', '/design-lab-motion.html': 'الموشن', '/design-lab-3d.html': 'ثلاثي الأبعاد', '/design-lab-images.html': 'محرر الصور', '/makharij-3d.html': 'المخارج 3D' };
@@ -9,19 +12,21 @@ const API = 'hatoomi-api-v1';
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(SHELL_VER);
+    const fc = await caches.open(FONTS_VER);
+    const isFont = u => u === '/fonts.css' || u.indexOf('/assets/fonts/') === 0;
     const missed = [];
     for (const u of SHELL) {
       let ok = false;
       for (let attempt = 0; attempt < 2 && !ok; attempt++) {
         try {
           const r = await fetch(new Request(u, { cache: 'reload' }));
-          if (r && r.ok) { await c.put(u, r.clone()); ok = true; }
+          if (r && r.ok) { await (isFont(u) ? fc : c).put(u, r.clone()); ok = true; }
         } catch (err) {}
       }
       if (!ok) missed.push(u);
     }
     if (missed.length) {
-      try { await caches.delete(SHELL_VER); } catch (err) {}
+      try { await caches.delete(SHELL_VER); await caches.delete(FONTS_VER); } catch (err) {}
       throw new Error('hatoomi shell install incomplete: ' + missed.join(','));
     }
     try { await self.skipWaiting(); } catch (err) {}
@@ -34,6 +39,7 @@ self.addEventListener('activate', e => {
       const keys = await caches.keys();
       await Promise.all(keys.map(k => {
         if (k.indexOf('hatoomi-shell-') === 0 && k !== SHELL_VER) return caches.delete(k);
+        if (k.indexOf('hatoomi-fonts-') === 0 && k !== FONTS_VER) return caches.delete(k);
       }));
       // v0.9-14: نظّف مفاتيح de/data/mk3d القديمة من كاش الـAPI حتى لا تتراكم نسخة لكل إصدار
       const api = await caches.open(API);
@@ -317,7 +323,7 @@ self.addEventListener('fetch', e => {
   // v1.6.8: الخطوط المحلية (/fonts.css و/assets/fonts/*.woff2) — كاش الـshell أولاً (تشتغل أوفلاين)، ثم الشبكة. لا Google Fonts.
   if (url.origin === self.location.origin && (url.pathname === '/fonts.css' || url.pathname.indexOf('/assets/fonts/') === 0)) {
     e.respondWith((async () => {
-      const c = await caches.open(SHELL_VER);
+      const c = await caches.open(FONTS_VER);
       const hit = await c.match(url.pathname).catch(() => null);
       if (hit) return hit;
       try {

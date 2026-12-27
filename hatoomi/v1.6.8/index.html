@@ -2642,6 +2642,21 @@ html.light .tsh-toggle.on{color:#fff}
 .tsh-tools{max-height:86dvh;overflow:auto}
 @media (max-height:700px){.tsh-dock .tw-strip{max-height:18dvh;font-size:19px}}
 </style>
+<style id="r14-button-states">
+/* v1.6.8-r14: hover and press states for groups that had none (sidebar menu, level switcher, bottom bar, section cards) + a general press state. Colours unchanged. */
+button:active,.sec-tile:active,.desk-item:active,.segbtn:active,.v9-set-item:active,.v9-quick:active,.v9-hero:active,.qhub-door:active,.v9-avatar:active{transform:scale(.97)}
+button:active{filter:brightness(.95)}
+.brand{min-width:44px}
+.v9-avatar{min-width:44px;min-height:44px}
+@media (hover:hover){
+ .sec-tile:hover{transform:translateY(-1px)}
+ .v9-set-item:hover,.v9-quick:hover{background:var(--panel2)}
+ .segbtn:hover{background:var(--panel2);border-color:var(--line-strong)}
+ .navbtn:hover{background:var(--panel2)}
+ .desk-item:hover{background:var(--nav-on)}
+}
+.desk-item:active{background:var(--nav-on)}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -10559,12 +10574,76 @@ let HDATA_DE_STATE = 'idle', HDATA_D_STATE = 'idle';
 let HDATA_DE_ERR = '', HDATA_D_ERR = '';
 function hCacheGet(kind){
 try{
-if(store.get('cache.' + kind + 'V', '') !== APP_VERSION) return null;
-return store.get('cache.' + kind, null);
+var m = hCacheMem[kind];
+if(m && m.v === APP_VERSION) return m.d;
+return null;
 }catch(e){ return null; }
 }
 function hCacheSet(kind, val){
+try{
+hCacheMem[kind] = { v: APP_VERSION, d: val };
+hCacheIdbPut(kind, val).then(function(ok){
+if(ok) return;
 try{ store.set('cache.' + kind, val); store.set('cache.' + kind + 'V', APP_VERSION); }catch(e){}
+});
+}catch(e){}
+}
+/* v1.6.8-r13: the two large data caches (deV1 ~650KB, dataV1 ~250KB) live in IndexedDB now, not localStorage.
+   localStorage is used only as a fallback when IndexedDB is unavailable, and old copies are moved once. */
+var hCacheMem = {};
+var hCacheDb = null;
+function hCacheOpenDb(){
+return new Promise(function(ok, bad){
+try{
+if(!window.indexedDB) return bad(new Error('no idb'));
+var r = indexedDB.open('hatoomi-data-cache', 1);
+r.onupgradeneeded = function(){ try{ r.result.createObjectStore('kv'); }catch(e){} };
+r.onsuccess = function(){ ok(r.result); };
+r.onerror = function(){ bad(r.error); };
+}catch(e){ bad(e); }
+});
+}
+function hCacheIdbGet(kind){
+if(!hCacheDb) hCacheDb = hCacheOpenDb();
+return hCacheDb.then(function(db){
+return new Promise(function(ok){
+try{
+var q = db.transaction('kv','readonly').objectStore('kv').get(kind);
+q.onsuccess = function(){ ok(q.result || null); };
+q.onerror = function(){ ok(null); };
+}catch(e){ ok(null); }
+});
+}).catch(function(){ return null; });
+}
+function hCacheIdbPut(kind, val){
+if(!hCacheDb) hCacheDb = hCacheOpenDb();
+return hCacheDb.then(function(db){
+return new Promise(function(ok){
+try{
+var t = db.transaction('kv','readwrite');
+t.objectStore('kv').put({ v: APP_VERSION, d: val }, kind);
+t.oncomplete = function(){ ok(true); };
+t.onerror = t.onabort = function(){ ok(false); };
+}catch(e){ ok(false); }
+});
+}).catch(function(){ return false; });
+}
+function hCacheLoadIdb(){
+var kinds = ['deV1','dataV1'];
+return Promise.all(kinds.map(function(k){
+return hCacheIdbGet(k).then(function(rec){
+if(rec && rec.v === APP_VERSION && rec.d){ hCacheMem[k] = rec; return; }
+try{
+if(store.get('cache.' + k + 'V', '') !== APP_VERSION) return;
+var old = store.get('cache.' + k, null);
+if(!old) return;
+hCacheMem[k] = { v: APP_VERSION, d: old };
+return hCacheIdbPut(k, old).then(function(ok){
+if(ok){ try{ localStorage.removeItem('hatoomi.cache.' + k); localStorage.removeItem('hatoomi.cache.' + k + 'V'); }catch(e){} }
+});
+}catch(e){}
+});
+})).then(function(){ return true; }, function(){ return false; });
 }
 function hApplyWgStories(){
 try{
@@ -19187,6 +19266,7 @@ h += '<div class="list-item"><input aria-label="تمّت المهمة" type="che
 h += '<div class="rec-row"><input aria-label="مهمة جديدة" type="text" id="newtask" placeholder="مهمة جديدة…" onkeydown="if(event.key===\'Enter\')H.addTask()"><button class="btn primary" onclick="H.addTask()">أضف</button></div>';
 h += '</div>';
 h += '<div class="muted" style="text-align:center;margin-top:26px;font-size:13px">حتومي · نسخة ١.٦.٨ — القرآن والمنهج والألمانية والبحث العلمي والتصميم</div>';
+h += '<div class="row" style="justify-content:center;margin-top:12px"><button class="btn sm" onclick="H.exportData()">تنزيل نسخة احتياطية</button></div>';
 h += '</div>';
 return h;
 }
@@ -20526,6 +20606,7 @@ HDATA_DE_STATE = (DE && DE.lessons) ? 'ok' : 'idle';
 HDATA_D_STATE = (DESIGN_LESSONS && R_LEVELS) ? 'ok' : 'idle';
 return;
 }
+var bootData = function(){
 try{
 var cde = hCacheGet('deV1');
 if(cde && Array.isArray(cde.lessons)){ hApplyDeData(cde); HDATA_DE_STATE = 'ok'; }
@@ -20537,6 +20618,8 @@ if(cdb && cdb.design && cdb.r){ hApplyBundle(cdb); HDATA_D_STATE = 'ok'; }
 var kick = function(){ try{ hDataKick(); }catch(e){} };
 if(typeof requestIdleCallback === 'function'){ try{ requestIdleCallback(kick, { timeout: 1500 }); setTimeout(kick, 2200); }catch(e){ setTimeout(kick, 150); } }
 else setTimeout(kick, 150);
+};
+hCacheLoadIdb().then(bootData, bootData);
 }catch(e){}
 })();
 /* ============================================================

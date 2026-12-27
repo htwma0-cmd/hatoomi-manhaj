@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>اللغة الألمانية: دروس وتدريب</title>
 <link rel="stylesheet" href="/fonts.css">
+<link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
 <!-- German section: lessons and practice from A1 to B2. Data: german-lessons-*.json, german-extra.json, german-a1a2-words.json, german-b1-*.json and german-b2-*.json in the same folder. No external libraries. -->
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('hatoomi-german.theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
@@ -22,7 +24,7 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
   --r1:10px; --r2:16px; --tap:48px;
   --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
-  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
   --shell:720px;
 }
 /* Night values for the same tokens (colours of design-lab.html at night) */
@@ -204,6 +206,20 @@ a.deck{color:inherit;text-decoration:none;background:var(--panel);border:1px sol
 .meet .grow>p:first-child{font-size:var(--fs-l)}
 audio{width:100%} caption{text-align:start}
 .options .ltr{text-align:left}
+
+/* v1.6.8-r14: hover and press states (audit 14:12). Colours unchanged. */
+button{transition:background-color .15s,border-color .15s,transform .08s,filter .12s}
+button:active{transform:scale(.97);filter:brightness(.95)}
+.primary:hover{background:var(--accent-dark)}
+.primary:active{background:var(--accent-dark);transform:scale(.97)}
+.primary:disabled:active{transform:none;filter:none}
+.today .primary:hover{filter:brightness(.92)}
+.today .primary:active{filter:brightness(.88);transform:scale(.97)}
+.seg button:hover{background:var(--panel)}
+.seg button:active{transform:scale(.97)}
+.types button:hover,.umlauts button:hover,.options button:hover{background:var(--panel2)}
+nav button:hover{background:var(--accent-soft)}
+nav button:active{transform:scale(.97)}
 </style>
 </head>
 <body>

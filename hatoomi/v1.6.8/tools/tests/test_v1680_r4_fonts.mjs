@@ -80,10 +80,10 @@ for (const s of [tokens, idx]) {
 // الصفحات المستقلة التي كان خطها Segoe UI
 for (const f of ['german.html','german-games.html','german-trainer.html','german-b1b2.html','english-exam.html','english-games.html','english-trainer.html','design-samples-a.html','design-samples-b.html','design-samples-c.html','desktop-sample-a.html','desktop-sample-b.html','desktop-sample-c.html']) {
   const s = read(f);
-  ck(/--font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;/.test(s), `${f}: --font صار IBM Plex Sans Arabic`);
+  ck(/--font:'IBM Plex Sans Arabic'(,'Plex AR Fallback')?,system-ui,Tahoma,sans-serif;/.test(s), `${f}: --font صار IBM Plex Sans Arabic`);
 }
 for (const f of ['english-exam.html','english-games.html','english-trainer.html']) {
-  ck(/\.ipa\{font-family:'IBM Plex Sans Arabic',"Noto Sans"/.test(read(f)), `${f}: .ipa بلا Segoe UI`);
+  ck(/\.ipa\{font-family:'IBM Plex Sans Arabic'(,'Plex AR Fallback')?,"Noto Sans"/.test(read(f)), `${f}: .ipa بلا Segoe UI`);
 }
 
 // ── ٥) لا تغيير في الأحجام (قيم الرموز الأساسية كما هي) ────────────────
@@ -99,7 +99,7 @@ const shellUrls = [...shellBlock.matchAll(/'([^']+)'/g)].map(m => m[1]);
 ck(shellUrls.includes('/fonts.css'), 'sw.js SHELL: /fonts.css');
 for (const f of FONTS) ck(shellUrls.includes('/assets/fonts/' + f), `sw.js SHELL: /assets/fonts/${f}`);
 ck(sw.includes("url.pathname === '/fonts.css'") && sw.includes("url.pathname.indexOf('/assets/fonts/') === 0"), 'sw.js: معالج الخطوط المحلية (كاش أولاً)');
-ck(/caches\.open\(SHELL_VER\)/.test(sw.slice(sw.indexOf("url.pathname === '/fonts.css'") - 60, sw.indexOf("url.pathname === '/fonts.css'") + 600)), 'sw.js: الخطوط من كاش SHELL (أوفلاين)');
+ck(/caches\.open\(FONTS_VER\)/.test(sw.slice(sw.indexOf("url.pathname === '/fonts.css'") - 60, sw.indexOf("url.pathname === '/fonts.css'") + 600)), 'sw.js: الخطوط من كاش FONTS_VER المبصوم (أوفلاين)');
 
 // ── ٧) العامل v87: المسارات + SyncStore + الإصدار ───────────────────────
 const wk = read('worker.v87.mjs');

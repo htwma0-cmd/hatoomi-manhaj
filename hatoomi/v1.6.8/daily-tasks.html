@@ -317,11 +317,17 @@ const norm = s => String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0
    and back to the body when that dialog closes. */
 let toastTimer;
 const openDialogs = []; // in opening order
+let lastTrigger = null;   // the control that opened the dialog; on touch the tapped button does not become activeElement
 document.querySelectorAll('dialog').forEach(d => {
   const show = d.showModal.bind(d);
-  d.showModal = () => { show(); openDialogs.push(d); };
+  d.showModal = () => { d._opener = lastTrigger || document.activeElement; lastTrigger = null; show(); openDialogs.push(d); };
   d.addEventListener('close', () => {
     openDialogs.splice(openDialogs.indexOf(d), 1);
+    const o = d._opener; d._opener = null;
+    let el = o && o.isConnected ? o : null;
+    if (!el && o && o.dataset && o.dataset.key) el = document.querySelector(`[data-key="${CSS.escape(o.dataset.key)}"]`);
+    if (!el && d.id === 'taskDlg') el = document.querySelector('[data-act="new-task"]');
+    if (el && el.focus) el.focus({preventScroll: true});
     if (d.contains($('toast'))) document.body.append($('toast'));
   });
 });
@@ -757,7 +763,7 @@ const ACT = {
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
-  if (b && db) ACT[b.dataset.act](b);
+  if (b && db) { lastTrigger = b; ACT[b.dataset.act](b); }
 });
 $('q').addEventListener('input', () => db && renderTasks());
 $('nq').addEventListener('input', () => db && renderNotes());
