@@ -28,7 +28,7 @@ jobs:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           VID: ${{ steps.ver.outputs.version_id }}
         run: |
-          jq -n --arg v "$VID" '{strategy:"percentage",versions:[{version_id:$v,percentage:100}],annotations:{workers_message:"v1.6.8 fonts-local"},code_update_strategy:{mode:"immediate"}}' > dep-req.json
+          jq -n --arg v "$VID" '{strategy:"percentage",versions:[{version_id:$v,percentage:100}],code_update_strategy:{mode:"immediate"}}' > dep-req.json
           code=$(curl -sS -o dep.json -w "%{http_code}" -X POST "https://api.cloudflare.com/client/v4/accounts/916c04e4e5b8ebb67f7fff1c7120aea3/workers/scripts/hatoomi/deployments" -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data @dep-req.json)
           echo "HTTP $code"; cat dep.json
           test "$code" = "200"
