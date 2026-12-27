@@ -7,6 +7,10 @@
 <link rel="stylesheet" href="/fonts.css">
 <link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="مختبر التصميم ④: طبقات وأوضاع دمج وأقنعة ومنحنيات ومستويات ومرشحات وإزالة خلفية وقص، وتصدير JPEG وPNG وWebP، دون اتصال.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b53'/%3E%3Cpath d='M6 24l7-9 5 6 3-4 5 7zM21 11h.01' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E">
 <style>
@@ -1927,6 +1931,29 @@ TABS.lib=()=>renderLib();
 const LIB_API={data:LIB_DATA, items:LIB_ITEMS, search:libSearch, norm:libNorm, expand:libExpand, insert:libInsert, applyPalette:libApplyPalette, applyGradient:libApplyGradient, applyShadow:libApplyShadow, applyHex:libApplyHex, buildSvg:libBuildSvg, frameSvg:libFrameSvg, frameBody:libFrameBody, patternSvg:libPatternSvg, favKey:LIB_FAV_KEY, page:LIB_PAGE, drag:LIB_DRAG};
 
 window.HatImageLab={library:LIB_API, get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get selection(){return sel;}, get frames(){return frameNo;}, get tool(){return tool;}, get view(){return{...view};}, get crop(){return crop&&{...crop};}, get area(){return hasSel();}, get brush(){return{...brush};}, get held(){return[A.size, [...A.values()].filter(a=>a.src).length, GPU?GPU.tex.size:0];}, ready:loadFonts().then(loadSaved).then(takeInbox), importText, select:id=>{sel=[id].flat().filter(Boolean);render();}, undo, redo, saveNow, moveLayer:moveLayerTo, openAutos, autos, openBatch, batchOne, batchSize, batchExt, openPerf, perfSnap, loadTest, addFiles, exportPicture, useLook, addAdjust, setTool, dropPlain, cutOut, setBrush:o=>{Object.assign(brush, o);render();}, setOpt:o=>{Object.assign(opt, o);render();}, job:k=>JOBS[k][1](), toPx:(x, y)=>{const p=toPx(x, y), r=wrap.getBoundingClientRect();return[p[0]+r.left, p[1]+r.top];}, handle:id=>{const h=H1.find(q=>q.id===id), r=wrap.getBoundingClientRect();return h&&[h.x+r.left, h.y+r.top];}, picture:k=>pictureOf(k), dots:(x, y, w=1, h=1, k=1)=>[...dots(x, y, w, h, k, {hq:true})], areaAt:(x, y)=>area1?ctxOf(area1).getImageData(Math.floor(x*area1.width/project.w), Math.floor(y*area1.height/project.h), 1, 1).data[3]:0};
+})();
+</script>
+<style>
+/* r15-b: حلقة تركيز للأزرار المولّدة */
+[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+/* r15-b: العناصر اللي عليها onclick بس (div/h/span) بقت أزرار حقيقية للكيبورد */
+(function(){
+  var SEL='[onclick]:not(button):not(a):not(input):not(select):not(textarea):not(summary):not([role])';
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      el.setAttribute('role','button');
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+      if(el.__kbd) return;
+      el.__kbd=1;
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>

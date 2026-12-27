@@ -7,9 +7,16 @@
 <link rel="stylesheet" href="/fonts.css">
 <link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
 <!-- Standalone page. Data: german-b1-*.json and german-b2-*.json in the same folder (words, grammar, practice). No external libraries. -->
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('hatoomi-german.theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
+<script>/* v1.6.8-r16: start fetching this level's JSON files while the page script is still parsing; getFile() picks them up */
+(function(){try{var st=JSON.parse(localStorage.getItem('hatoomi-german-b1b2.v1')||'null');var L=st&&/^(b1|b2)$/.test(st.level)?st.level:'b1';var f=['german-'+L+'-words.json','german-'+L+'-grammar.json','german-'+L+'-practice.json'];window.__pre={};for(var i=0;i<f.length;i++){try{window.__pre[f[i]]=fetch(f[i]);}catch(e){}}}catch(e){window.__pre={};}})();
+</script>
 <style>
 /* ===== Design tokens (the only :root block, same values as german-trainer.html) ===== */
 :root{
@@ -79,6 +86,10 @@ svg{display:block}
 .today .primary{background:var(--hero-btn);border-color:var(--hero-btn);color:var(--on-hero-btn)}
 .today .big{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
 .notice{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r1);padding:var(--s3)}
+#voice-note{position:fixed;inset-inline:0;bottom:calc(72px + env(safe-area-inset-bottom,0px));margin:0 auto;width:calc(100% - 24px);max-width:var(--shell);z-index:20;box-shadow:0 6px 16px rgb(0 0 0 / .22);font-size:var(--fs-s);pointer-events:none}
+body.in-session #voice-note{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body.vn-open{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body.in-session.vn-open{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 
 /* Lists of cards */
 .decks{list-style:none;display:grid;gap:var(--s2);grid-template-columns:minmax(0,1fr)}
@@ -278,6 +289,8 @@ const shelf = {
 };
 async function getFile(name) {
   if (picked[name]) return picked[name];
+  const pre = window.__pre && window.__pre[name];
+  if (pre) { delete window.__pre[name]; try { const r = await pre; if (r && r.ok) return await r.json(); } catch { /* fall through */ } }
   if (location.protocol !== 'file:') {
     try { const r = await fetch(name); if (r.ok) return await r.json(); } catch { /* offline: try the saved copy */ }
   }
@@ -400,16 +413,29 @@ const audioRow = text => h('div', { cls:'audio' },
   btn('استمع بالسرعة العادية', () => speak(text), 'with-icon', svg(ICON.sound), 'استمع'),
   btn('استمع ببطء', () => speak(text, true), '', 'ببطء'));
 const soundBtn = (text, name) => btn('استمع إلى ' + name, () => speak(text), 'icon ghost', svg(ICON.sound));
-function voiceNotice() {
-  const text = noVoice() ? 'لا يوجد صوت ألماني على هذا الجهاز، لذلك يظهر المعنى أو النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام في جهازك.'
+function voiceNoteText() {
+  return noVoice() ? 'لا يوجد صوت ألماني على هذا الجهاز، لذلك يظهر المعنى أو النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام في جهازك.'
     : voiceState === 'unknown' && waited ? 'لم نجد قائمة أصوات على هذا الجهاز. إن لم تسمع شيئًا فاستعمل زر التلميح في التمارين، أو أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام.' : '';
+}
+function voiceNotice() {
+  const text = voiceNoteText();
   return h('p', { id:'voice-note', cls:'notice', role:'status', hidden:!text }, text);
 }
-// Calls redraw() when the voice list arrives later. If it is still empty after 3 seconds, only the notice is updated.
-function watchVoices(redraw) {
-  const refresh = () => { const before = voiceState; pickVoice(); if (voiceState !== before) redraw(); };
+// v1.6.8-r16: the notice is a fixed bottom bar outside the layout flow; it is patched in place and never inserted or redrawn after first paint.
+function paintVoiceNote() {
+  const n = document.getElementById('voice-note');
+  if (!n) { document.body.classList.remove('vn-open'); return; }
+  const text = voiceNoteText();
+  if (n.textContent !== text) n.textContent = text;
+  n.hidden = !text;
+  document.body.classList.toggle('vn-open', !!text);
+}
+
+// v1.6.8-r16: the voice list never redraws the screen; it only patches the fixed notice bar in place.
+function watchVoices() {
+  const refresh = () => { const before = voiceState; pickVoice(); if (voiceState !== before) paintVoiceNote(); };
   pickVoice(); synth?.addEventListener?.('voiceschanged', refresh);
-  setTimeout(() => { waited = true; refresh(); $('voice-note')?.replaceWith(voiceNotice()); }, 3000);
+  setTimeout(() => { waited = true; refresh(); paintVoiceNote(); }, 3000);
 }
 
 /* ----- Reasons for typing mistakes ----- */
@@ -923,6 +949,27 @@ const levelSeg = () => h('div', { cls:'seg', role:'group', 'aria-label':'الم�
 const header = (title, sub) => h('header', { cls:'head' }, h('div', { cls:'grow' }, h('h1', { tabindex:-1 }, title), sub && h('p', { cls:'muted' }, sub)), themeBtn());
 const backHeader = (title, sub, to, label) => h('header', { cls:'top' }, btn(label, () => go(to), 'icon', svg(ICON.back)), h('div', { cls:'grow' }, h('h1', { tabindex:-1 }, title), sub && h('p', { cls:'muted' }, sub)));
 
+/* v1.6.8-r16: compact home index embedded in the page — [deck id, ar, de, word count] per level — so the home screen is drawn before the JSON files arrive. */
+const HOME_DECKS = {"b1":[["arbeit","العمل والمهنة","Arbeit und Beruf",100],["gesundheit","الصحة","Gesundheit",100],["umwelt","البيئة","Umwelt und Natur",100],["medien","الإعلام والتقنية","Medien und Technik",100],["gesellschaft","المجتمع","Gesellschaft",100],["studium","الدراسة","Studium und Bildung",100],["reisen","السفر","Reisen und Verkehr",100],["gefuehle","المشاعر والعلاقات","Gefühle und Beziehungen",100]],"b2":[["arbeit","العمل والمهنة","Arbeit und Beruf",100],["gesundheit","الصحة","Gesundheit",100],["umwelt","البيئة","Umwelt und Natur",100],["medien","الإعلام والتقنية","Medien und Technik",100],["gesellschaft","المجتمع","Gesellschaft",100],["studium","الدراسة","Studium und Bildung",100],["reisen","السفر","Reisen und Verkehr",100],["gefuehle","المشاعر والعلاقات","Gefühle und Beziehungen",100]]};
+function homeFromDecks(rows) {
+  const L = state.level, day = today();
+  const sum = (prefix, total) => { let learned = 0, due = 0, seen = 0, str = 0; for (const id in state.cards) { if (id.indexOf(prefix) !== 0) continue; const c = state.cards[id]; seen++; if (c && c.reps > 0) { learned++; str += Math.min(1, (c.ivl || 0) / 21); } if (c && c.due <= day) due++; } return { total, learned, due, fresh: total - seen, pct: total ? Math.round(100 * str / total) : 0 }; };
+  const total = rows.reduce((a, r) => a + r[3], 0), s = sum(L + '.', total);
+  const whenReady = fn => () => { ensure(state.level).then(ok => { if (ok) fn(); }); };
+  return { nodes:[
+    header(['مدرّب الألمانية ', de('B1–B2')], `${total} كلمة في هذا المستوى، موزعة على ${rows.length} موضوعات`), levelSeg(), storageNotice(), voiceNotice(),
+    h('section', { cls:'panel today stack' },
+      s.due ? h('div', {}, h('p', { cls:'big num' }, String(s.due)), h('p', {}, 'عدد الكلمات التي حان موعد مراجعتها')) : h('div', {}, h('h2', {}, 'لا مراجعات مستحقة الآن'), h('p', {}, s.fresh ? 'ابدأ بعشر كلمات جديدة، أو اختر موضوعًا وتمرّن.' : 'كل الكلمات بدأت. تمرّن على أي موضوع.')),
+      (s.due || s.fresh) > 0 && btn('ابدأ مراجعة اليوم', whenReady(() => startReview(null)), 'primary wide')),
+    btn('جلسة منوّعة من كل الموضوعات', whenReady(() => start('mix', null)), 'wide'),
+    h('h2', {}, 'الموضوعات'),
+    h('ul', { cls:'decks' }, rows.map(r => { const x = sum(L + '.' + r[0] + '.', r[3]); return h('li', {}, btn(`${r[1]}، تعلّمت ${x.learned} من ${x.total}، الإتقان ${x.pct} بالمئة`, () => go('deck/' + r[0]), 'deck',
+      h('span', { cls:'row' }, h('span', { cls:'grow' }, h('strong', {}, r[1]), h('br'), h('span', { cls:'muted small' }, de(r[2]))), x.due > 0 && h('span', { cls:'due num' }, `${x.due} للمراجعة`)),
+      bar(x.pct, 'نسبة الإتقان'), h('span', { cls:'small muted num' }, `تعلّمت ${x.learned} من ${x.total}، والإتقان ${x.pct}%`))); })),
+    h('a', { cls:'linkbtn', href:'german-games.html' }, 'ألعاب ومسار يومي على كلمات المستويات كلها'),
+    h('a', { cls:'linkbtn', href:'german-trainer.html' }, h('span', {}, 'المستوى ', de('A1–A2'), ' في صفحة مستقلة'))
+  ] };
+}
 function homeScreen() {
   const ws = db().words, s = summary(ws);
   return { nodes:[
@@ -1239,7 +1286,7 @@ function route(hash) {
   return homeScreen();
 }
 function show(view, tab, full) {
-  $('app').replaceChildren(...view.nodes.filter(Boolean));
+  $('app').replaceChildren(...view.nodes.filter(Boolean)); paintVoiceNote();
   document.body.classList.toggle('in-session', full); $('nav').hidden = full;
   $('nav').replaceChildren(h('div', {}, TABS.map(([to, name]) => { const b = btn(name, () => go(to)); if (to === tab) b.setAttribute('aria-current', 'page'); return b; })));
   for (const s of $('app').querySelectorAll('.scroll')) if (s.scrollWidth > s.clientWidth + 1) s.after(h('p', { cls:'small muted' }, 'مرّر الجدول أفقيًا لرؤية بقية الأعمدة.'));
@@ -1255,7 +1302,9 @@ function render() {
   if (own && own[1] !== state.level) { state.level = own[1]; save(); }      // a link to a lesson of the other level
   const L = state.level, tab = { grammar:'grammar', lesson:'grammar', reading:'reading', text:'reading', exam:'exam', progress:'progress' }[a] || '';
   if (!DB[L]) {
-    show({ nodes:[h('h1', { tabindex:-1, cls:'muted', role:'status' }, 'جارٍ تحميل المستوى…')] }, tab, false);
+    // v1.6.8-r16: draw the home screen at once from the embedded deck index (same markup as homeScreen), before the JSON arrives
+    if (a === '' && HOME_DECKS[L]) show(homeFromDecks(HOME_DECKS[L]), tab, false);
+    else show({ nodes:[h('h1', { tabindex:-1, cls:'muted', role:'status' }, 'جارٍ تحميل المستوى…')] }, tab, false);
     ensure(L).then(ok => { if (ok) { if (L === state.level) render(); } else if (L === state.level) show({ nodes:[...filesScreen(FILES(L), render), levelSeg()] }, tab, false); });
     return;
   }
@@ -1264,7 +1313,7 @@ function render() {
 addEventListener('hashchange', render);
 // Another tab changed the progress: reload it so that this tab does not overwrite it
 addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { const r = clean(JSON.parse(e.newValue)); if (r) { const L = state.level; state = r.state; state.level = L; if (!session && location.hash !== '#exam/run') render(); } } catch { /* ignore */ } } });
-watchVoices(() => { if (!session) render(); });
+watchVoices();
 render();
 </script>
 </body>

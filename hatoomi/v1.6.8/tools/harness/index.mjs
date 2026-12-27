@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   resolveTarget, findWorker, extractBlocks, extractStyleCss, sha256, HARNESS_DIR, log,
+  appScriptIndex,
 } from './util.mjs';
 import { parseCss } from './css.mjs';
 import { loadApp, runScreens } from './dom.mjs';
@@ -53,7 +54,7 @@ export function runHarness(opts = {}) {
   const workerFile = findWorker(target.dir);
 
   const ctx = {
-    target, html, cssText, parsedCss, blocks, script: blocks[blocks.length - 1] || '',
+    target, html, cssText, parsedCss, blocks, script: blocks[appScriptIndex(blocks)] || '',
     bodyMarkup, api, screens, workerFile, evalError: loaded.evalError,
   };
   try { loaded.env && loaded.env.dispose(); } catch (e) {}

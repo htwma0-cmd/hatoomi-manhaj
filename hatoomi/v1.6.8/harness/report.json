@@ -3,10 +3,10 @@
     "dir": "hatoomi/v1.6.8",
     "index": "index.html",
     "version": "v1.6.8",
-    "bytes": 1481384,
-    "sha256": "85e58654b6cf0ebcf3dedc71f354cc765bc681f1b98eadb0a363af476c10e27a"
+    "bytes": 1508521,
+    "sha256": "986930880f0a1ba07e9b319b97c4f4ceddda0d860d307ae175f7527380ffaeed"
   },
-  "at": "2026-12-27T12:16:44.033Z",
+  "at": "2026-12-27T15:20:33.935Z",
   "strict": false,
   "summary": {
     "checks": 19,
@@ -14,10 +14,10 @@
     "failed": 0,
     "openFailures": 0,
     "knownFailures": 5,
-    "itemsChecked": 18283,
+    "itemsChecked": 18454,
     "screens": 84,
-    "cssRules": 2573,
-    "screenshotsWordTotal": 32339
+    "cssRules": 2584,
+    "screenshotsWordTotal": 32400
   },
   "checks": [
     {
@@ -25,7 +25,7 @@
       "title": "صياغة JavaScript (سكربتات index + العامل + sw)",
       "status": "pass",
       "numbers": {
-        "checked": 6,
+        "checked": 7,
         "failed": 0,
         "openFailures": 0,
         "knownFailures": 0
@@ -39,10 +39,10 @@
       "title": "كل معالجات inline تشير إلى دوال موجودة في H",
       "status": "pass",
       "numbers": {
-        "handlers": 2183,
-        "hRefs": 2186,
-        "unique": 154,
-        "defined": 154,
+        "handlers": 2185,
+        "hRefs": 2188,
+        "unique": 156,
+        "defined": 156,
         "failed": 0,
         "openFailures": 0,
         "knownFailures": 0
@@ -56,9 +56,9 @@
       "title": "لا أسماء مكرّرة (function / var / إسنادات H)",
       "status": "pass",
       "numbers": {
-        "checked": 3342,
-        "functions": 1023,
-        "hAssignments": 94,
+        "checked": 3453,
+        "functions": 1052,
+        "hAssignments": 96,
         "failed": 0,
         "openFailures": 0,
         "knownFailures": 0
@@ -72,9 +72,9 @@
       "title": "لا دوال/معالجات غير مستخدمة",
       "status": "pass",
       "numbers": {
-        "checked": 1432,
-        "declaredFunctions": 1016,
-        "hMembers": 417,
+        "checked": 1462,
+        "declaredFunctions": 1044,
+        "hMembers": 419,
         "failed": 1,
         "openFailures": 0,
         "knownFailures": 1
@@ -94,7 +94,7 @@
       "status": "pass",
       "numbers": {
         "cssClasses": 1016,
-        "usedTokens": 3145,
+        "usedTokens": 3159,
         "dynamicPrefixes": 12,
         "checked": 1016,
         "failed": 3,
@@ -123,7 +123,7 @@
       "title": "لا تعارضات CSS (نفس المحدد والخاصية يُعاد تعريفها)",
       "status": "pass",
       "numbers": {
-        "checked": 9896,
+        "checked": 9922,
         "failed": 1,
         "openFailures": 0,
         "knownFailures": 1
@@ -172,9 +172,9 @@
       "title": "أهداف اللمس ≥ 44px (من قواعد CSS)",
       "status": "pass",
       "numbers": {
-        "interactiveRules": 423,
-        "selectors": 350,
-        "checked": 350,
+        "interactiveRules": 426,
+        "selectors": 353,
+        "checked": 353,
         "failed": 0,
         "openFailures": 0,
         "knownFailures": 0
@@ -190,7 +190,7 @@
       "numbers": {
         "screens": 84,
         "rendered": 84,
-        "totalWords": 32339,
+        "totalWords": 32400,
         "failed": 0,
         "openFailures": 0,
         "knownFailures": 0

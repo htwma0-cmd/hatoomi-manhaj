@@ -2,29 +2,38 @@
 const SHELL_VER = 'hatoomi-shell-v1.6.8';
 // v1.6.8-r13: fonts live under a cache name built from the content fingerprint of fonts.css + all woff2 files,
 // so a changed font is a new cache instead of being served stale from a fixed shell key.
-const FONTS_VER = 'hatoomi-fonts-f185b0be2f944ca8';
+const FONTS_VER = 'hatoomi-fonts-12920cb001f13024';
 const APP_VER = 'v1.6.8';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/design-lab-layout.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/fonts.css', '/assets/fonts/plex-ar-400.woff2', '/assets/fonts/plex-ar-500.woff2', '/assets/fonts/plex-ar-600.woff2', '/assets/fonts/plex-ar-700.woff2', '/assets/fonts/plex-lat-400.woff2', '/assets/fonts/plex-lat-500.woff2', '/assets/fonts/plex-lat-600.woff2', '/assets/fonts/plex-lat-700.woff2', '/assets/fonts/amiri-quran-ar-400.woff2', '/assets/fonts/amiri-ar-400.woff2', '/assets/fonts/amiri-ar-700.woff2', '/assets/fonts/amiri-lat-400.woff2', '/assets/fonts/noto-naskh-ar-400.woff2', '/assets/fonts/noto-naskh-ar-600.woff2', '/assets/fonts/noto-naskh-ar-700.woff2', '/assets/fonts/scheherazade-ar-400.woff2', '/assets/fonts/scheherazade-ar-700.woff2', '/tokens.css', '/components.css', '/components.js', '/desktop.css', '/adhkar.html', '/adhkar.json', '/makharij-3d.html', '/tashmi-verify.js', '/tajweed-content.json', '/reciter-path.json', '/secretary.html', '/secretary-logic.js', '/secretary-sw.js', '/sync-client.js', '/english-trainer.html', '/english-games.html', '/german-b1b2.html', '/desktop-sample-a.html', '/desktop-sample-b.html', '/desktop-sample-c.html', '/design-samples-a.html', '/design-samples-b.html', '/design-samples-c.html', '/sync-demo.html', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json', '/english-exam.html', '/english-exam-awl.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-practice.json', '/german-games.html', '/german-games.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-a1a2-words.json', '/german-extra.json', '/design-lab-video.html', '/design-lab-motion.html', '/design-lab-3d.html', '/design-lab-images.html'];
 const FRAME_PAGES = { '/secretary.html': 'السكرتير', '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد', '/design-lab-layout.html': 'التخطيط والنشر', '/english-trainer.html': 'كورس الإنجليزية', '/english-games.html': 'ألعاب الإنجليزية', '/german-b1b2.html': 'الألمانية B1/B2', '/desktop-sample-a.html': 'تخطيط سطح المكتب A', '/desktop-sample-b.html': 'تخطيط سطح المكتب B', '/desktop-sample-c.html': 'تخطيط سطح المكتب C', '/design-samples-a.html': 'عيّنة تصميم A', '/design-samples-b.html': 'عيّنة تصميم B', '/design-samples-c.html': 'عيّنة تصميم C', '/sync-demo.html': 'تجربة المزامنة', '/adhkar.html': 'الأذكار', '/adhkar.json': 'الأذكار', '/english-exam.html': 'امتحانات الإنجليزية', '/german-games.html': 'ألعاب الألمانية', '/design-lab-video.html': 'الفيديو', '/design-lab-motion.html': 'الموشن', '/design-lab-3d.html': 'ثلاثي الأبعاد', '/design-lab-images.html': 'محرر الصور', '/makharij-3d.html': 'المخارج 3D' };
 const PAGES = 'hatoomi-pages-v1';
 const API = 'hatoomi-api-v1';
 
+// v1.6.8-r16: lighter install — a small parallel pool instead of one asset after another, and assets already
+// present in this version's cache are not downloaded again (the pages themselves stay network-first).
+const INSTALL_POOL = 6;
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(SHELL_VER);
     const fc = await caches.open(FONTS_VER);
     const isFont = u => u === '/fonts.css' || u.indexOf('/assets/fonts/') === 0;
     const missed = [];
-    for (const u of SHELL) {
-      let ok = false;
-      for (let attempt = 0; attempt < 2 && !ok; attempt++) {
-        try {
-          const r = await fetch(new Request(u, { cache: 'reload' }));
-          if (r && r.ok) { await (isFont(u) ? fc : c).put(u, r.clone()); ok = true; }
-        } catch (err) {}
+    let next = 0;
+    const worker = async () => {
+      while (next < SHELL.length) {
+        const u = SHELL[next++];
+        try { if (await (isFont(u) ? fc : c).match(u)) continue; } catch (err) {}
+        let ok = false;
+        for (let attempt = 0; attempt < 2 && !ok; attempt++) {
+          try {
+            const r = await fetch(new Request(u, { cache: 'reload' }));
+            if (r && r.ok) { await (isFont(u) ? fc : c).put(u, r.clone()); ok = true; }
+          } catch (err) {}
+        }
+        if (!ok) missed.push(u);
       }
-      if (!ok) missed.push(u);
-    }
+    };
+    await Promise.all(Array.from({ length: INSTALL_POOL }, worker));
     if (missed.length) {
       try { await caches.delete(SHELL_VER); await caches.delete(FONTS_VER); } catch (err) {}
       throw new Error('hatoomi shell install incomplete: ' + missed.join(','));
@@ -150,7 +159,9 @@ self.addEventListener('fetch', e => {
   }
 
   // v0.9-34: ثلاث شاشات مستقلة داخل iframe (البطاقات · مهامي اليومية · تدقيق التجويد) — شبكة أولاً ثم كاش الـshell
-  if (url.origin === self.location.origin && FRAME_PAGES[url.pathname]) {
+  // v1.6.8-r16: JSON files listed in FRAME_PAGES (the German level data) fall through to the JSON handler below,
+  // which is cache-first with a background refresh instead of network-first.
+  if (url.origin === self.location.origin && FRAME_PAGES[url.pathname] && !/\.json$/.test(url.pathname)) {
     const pth = url.pathname;
     const pageTitle = FRAME_PAGES[pth];
     e.respondWith((async () => {
@@ -235,20 +246,20 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // v1.3.0: بيانات الإنجليزية والألمانية B1/B2 (JSON) — شبكة أولاً ثم نسخة الـshell (يشتغل أوفلاين)
+  // v1.3.0: بيانات الإنجليزية والألمانية B1/B2 (JSON) — v1.6.8-r16: كاش أولاً ثم تحديث في الخلفية (stale-while-revalidate)
+  // so a repeat visit paints from the cached JSON at once; a changed file is picked up on the next visit.
   if (url.origin === self.location.origin && /^\/(english-data-(a1|a2|b1|b2|c1|ex)|german-b[12]-(words|grammar|practice)|english-exam-(ielts|toefl|awl)|english-practice|german-games|german-a1a2-words|german-lessons-(a1|a2|b1|b2|med)|german-extra|adhkar)\.json$/.test(url.pathname)) {
     const pth = url.pathname;
     e.respondWith((async () => {
       let hit = null;
       try { const c0 = await caches.open(SHELL_VER); hit = await c0.match(pth); } catch (err) {}
-      try {
+      const fresh = (async () => {
         const res = await fetchT(req, 9000);
-        if (res && res.ok) {
-          try { const c1 = await caches.open(SHELL_VER); c1.put(pth, res.clone()).catch(() => {}); } catch (err) {}
-          return res;
-        }
-      } catch (err) {}
-      if (hit) return hit;
+        if (res && res.ok) { try { const c1 = await caches.open(SHELL_VER); c1.put(pth, res.clone()).catch(() => {}); } catch (err) {} }
+        return res;
+      })();
+      if (hit) return hit;                                  // instant from cache; the network copy lands in the background
+      try { const res = await fresh; if (res && res.ok) return res; } catch (err) {}
       return new Response(JSON.stringify({ code: 503, status: 'OFFLINE', message: 'لا يوجد اتصال' }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
     })());
     return;

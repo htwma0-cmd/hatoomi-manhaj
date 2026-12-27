@@ -7,6 +7,10 @@
 <link rel="stylesheet" href="/fonts.css">
 <link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="مختبر التصميم ①: لوحة رسم متجهة ومحرر صور يعملان دون اتصال.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b53'/%3E%3Cpath d='M9 22 16 8l7 14' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <style>
@@ -226,7 +230,7 @@ kbd{font:12px/1.4 var(--font);color:var(--muted);direction:ltr;unicode-bidi:isol
 .pro .i{width:18px;height:18px}.pro .xl{display:inline}.pro #bMenu{width:auto;padding:0 12px;gap:6px;background:var(--accent);color:var(--on-accent);margin-inline-start:6px;font-weight:600}.pro #bMenu .i{display:none}
 /* شريط الخيارات */
 .pro #obar{grid-area:obar;display:flex;align-items:center;gap:0 10px;min-height:44px;padding:3px 10px;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
-#oname{white-space:nowrap;font-weight:600;padding-inline-end:10px;border-inline-end:1px solid var(--line);min-height:22px;min-width:64px}#obar.empty #oname{display:none}
+#oname{white-space:nowrap;font-weight:600;padding-inline-end:10px;border-inline-end:1px solid var(--line);min-height:22px;min-width:64px}#obar.empty #oname{visibility:hidden}/* v1.6.8-r16: keep the slot so the toolbar does not jump when the tool name changes */
 #obar .sec{margin:0!important;padding:0 0 0 10px!important;border:0!important;border-left:1px solid var(--line)!important;display:flex;align-items:center;flex:none}#obar .sec:last-child{border-left:0!important}#obar h2{display:none}
 #obar .grid{display:flex;align-items:center;gap:8px}#obar .f{flex-direction:row;align-items:center;gap:5px;white-space:nowrap}#obar .f>span{font-size:12px}#obar .in{width:54px}#obar select.in{width:auto;min-width:44px;max-width:112px}#obar .color .in{width:72px}#obar .rl{gap:5px;align-items:center}#obar .rl output{min-width:34px}#obar input[type=range]{width:92px}#obar .row{flex-wrap:nowrap;gap:3px}#obar .chk{white-space:nowrap}#obar .btn{white-space:nowrap}
 .pro #ctx{position:static;transform:none;max-width:none;overflow:visible;box-shadow:none;border:0;background:none;padding:0;gap:4px;flex:none;order:9;margin-inline-start:auto}.pro #ctx .btn{padding:0 9px}
@@ -235,7 +239,7 @@ kbd{font:12px/1.4 var(--font);color:var(--muted);direction:ltr;unicode-bidi:isol
 .pro #tools .ib{width:44px;height:44px;min-width:44px;min-height:44px}.pro.big #tools .ib{width:48px;height:48px}.pro #tools .gap{margin-top:7px;position:relative}.pro #tools .gap::before{content:"";position:absolute;inset:-5px 5px auto;border-top:1px solid var(--line)}
 /* الألواح */
 .pro #panel{border:0;border-left:1px solid var(--line);overflow:hidden}.pro[data-flip] #panel{border-left:0;border-right:1px solid var(--line)}
-.pro #tabs{display:flex;flex-wrap:wrap;background:var(--bg);padding:0;flex:none}.pro #tabs button{flex:1 1 auto;padding:0 8px;min-height:44px;font-size:12.5px;border-bottom:0;border-top:2px solid transparent}.pro #tabs button[aria-expanded=true]{background:var(--panel);border-color:var(--accent)}.pro #tabs .pinned{display:none}.pro .badge{position:static;line-height:16px;min-width:16px;font-size:11px}
+.pro #tabs{display:flex;flex-wrap:wrap;background:var(--bg);padding:0;flex:none}.pro #tabs button{flex:1 1 auto;padding:0 8px;min-height:44px;font-size:12.5px;border-bottom:0;border-top:2px solid transparent}.pro #tabs button[aria-expanded=true]{background:var(--panel);border-color:var(--accent)}.pro #tabs .pinned{display:none}.pro .badge{position:absolute;top:2px;inset-inline-end:3px;line-height:16px;min-width:16px;font-size:11px}/* v1.6.8-r16: overlays the tab button, so showing the audit badge never pushes the tabs */
 .pro .body{flex:1 1 0;height:auto;min-height:0;padding:9px 10px 16px;border-top:0;scrollbar-width:thin}
 .pro #dock{display:flex;flex-direction:column;flex:none;min-height:0;height:var(--dkh,270px);background:var(--panel)}.pro[data-pin=left] #dock{grid-area:dock;width:var(--dw,230px);height:auto;border-right:1px solid var(--line)}.pro[data-pin=left][data-flip] #dock{border-right:0;border-left:1px solid var(--line)}
 .dh{margin:0;padding:0 10px;font-size:12.5px;line-height:30px;background:var(--bg);flex:none}
@@ -1436,6 +1440,7 @@ function showPage(id){
 
 /* === saving === */
 const KEY='hatoomi.designlab.project', WHERE='hatoomi.designlab.where', THEME='hatoomi.designlab.theme';
+let savedWait=false;      // v1.6.8-r16: true while the first draw waits for loadSaved() (IndexedDB project)
 let saveT=0, dirty=false, saveChain=Promise.resolve();
 const serialize=()=>JSON.stringify(project);
 
@@ -1494,13 +1499,15 @@ function openAutos(){
  d.replaceChildren(el('h2', {textContent:'استعادة نسخة تلقائية'}), el('p', {className:'note', textContent:L.length?'اختر نسخة لتعود إليها. تُحفظ نسخة تلقائية كل بضع دقائق أثناء العمل وآخر ثلاث تُبقى.':'لا نسخ تلقائية محفوظة بعد. تُحفظ نسخة كل بضع دقائق أثناء العمل.'}), el('div', {className:'body'}, ...rows), close);
  d.showModal();
 }
+function finishBoot(){ if(!savedWait)return; savedWait=false; try{openTab(innerWidth>=900?'props':null);$('pname').value=project.name;render();}catch(e){ /* draw anyway */ } }
 async function loadSaved(){
  let s=null;
- try{s=localStorage.getItem(WHERE)==='idb'?await idb('readonly', st=>st.get('project')):localStorage.getItem(KEY);}
- catch(e){status('الحفظ غير متاح', true);return;}
- if(!s)return;
+ try{s=localStorage.getItem(WHERE)==='idb'?await Promise.race([idb('readonly', st=>st.get('project')), new Promise(r=>setTimeout(()=>r(null), 2000))]):localStorage.getItem(KEY);}   /* v1.6.8-r16: a hung IndexedDB never leaves the stage blank; the saved copy stays in the database */
+ catch(e){status('الحفظ غير متاح', true);finishBoot();return;}
+ if(!s){finishBoot();return;}
  try{useProject(normProject(JSON.parse(s)).project);status('محفوظ');}
  catch(e){try{localStorage.setItem(KEY+'.broken', s);}catch(x){ /* no space */ }const A=autos();let back=false;for(let i=A.length-1;i>=0;i--){try{useProject(normProject(JSON.parse(A[i].s)).project);status('محفوظ');back=true;break;}catch(x){ /* try older */ }}if(back){toast('تعذرت قراءة آخر حفظ، فاسترجعنا أحدث نسخة تلقائية سالمة.');}else{toast('تعذرت قراءة المشروع المحفوظ، فبدأنا مشروعاً جديداً.');}}
+ finishBoot();
 }
 
 /* === geometry === */
@@ -3341,7 +3348,11 @@ new ResizeObserver(()=>{const[W, H]=stageSize();if(!W||!H)return;if(!size){size=
  }
  renderView();
 }).observe($('stageWrap'));
-openTab(innerWidth>=900?'props':null);$('pname').value=project.name;render();
+/* v1.6.8-r16: a project saved in IndexedDB (big images) is read asynchronously; wait for loadSaved() before the first draw
+   so the layers, the chip and the stage never paint in one place and then move. localStorage projects still draw at once. */
+function bootDraw(){openTab(innerWidth>=900?'props':null);$('pname').value=project.name;render();}
+const savedInIdb=(()=>{try{return localStorage.getItem(WHERE)==='idb';}catch(e){return false;}})();
+if(savedInIdb)savedWait=true;else bootDraw();
 /* small API for tests and for the app later */
 /* === things a library page can send into the lab inbox === */
 const swatches=el('datalist', {id:'swatches'}), SWATCH='hatoomi.designlab.swatches';document.body.append(swatches);
@@ -3628,6 +3639,29 @@ window.HatDesignLab={
  get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get view(){return{...view};}, get selection(){return[...sel];}, ready:loadSaved().then(takeInbox),
  toSVG, toPNG, importText, importSVG, library:LIB_API, addImages, addImage:f=>addImages([f]), outline, audit, booleanSubs, subsToD, saveNow, zip, showPage, undo, redo, select(ids){sel=[...ids];edit=null;render();}, moveLayer:moveLayerTo, openAutos, autos, openPerf, loadTest, perfSnap, applyTemplate, TEMPLATES, refitPage
 };
+})();
+</script>
+<style>
+/* r15-b: حلقة تركيز للأزرار المولّدة */
+[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+/* r15-b: العناصر اللي عليها onclick بس (div/h/span) بقت أزرار حقيقية للكيبورد */
+(function(){
+  var SEL='[onclick]:not(button):not(a):not(input):not(select):not(textarea):not(summary):not([role])';
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      el.setAttribute('role','button');
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+      if(el.__kbd) return;
+      el.__kbd=1;
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>

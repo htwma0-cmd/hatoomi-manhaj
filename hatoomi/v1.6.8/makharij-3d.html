@@ -582,5 +582,28 @@ function start(img){
   if(dark&&/dark|night/.test(dark))document.documentElement.dataset.theme='dark';if(window.top!==window.self)document.documentElement.classList.add('embed');
   const im=new Image();im.onload=()=>start(im);im.onerror=()=>{$('msg').hidden=false;$('msg').textContent='صورة المجسّم لم تُحمّل.'};im.src=PHOTO})();
 </script>
+<style>
+/* r15-b: حلقة تركيز للأزرار المولّدة */
+[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+/* r15-b: العناصر اللي عليها onclick بس (div/h/span) بقت أزرار حقيقية للكيبورد */
+(function(){
+  var SEL='[onclick]:not(button):not(a):not(input):not(select):not(textarea):not(summary):not([role])';
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      el.setAttribute('role','button');
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+      if(el.__kbd) return;
+      el.__kbd=1;
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>

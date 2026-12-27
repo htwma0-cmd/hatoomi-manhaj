@@ -61,7 +61,7 @@ li+li .sec,li+li .door,li+li .cont{border-top:1px solid var(--line)}
 .tasks label{flex:1;padding:11px 0}
 .tasks .done label{color:var(--muted);text-decoration:line-through}
 .tasks input[type=checkbox]{appearance:none;width:44px;height:44px;margin:0;flex:none;border:11px solid transparent;border-radius:50%;background:padding-box;box-shadow:inset 0 0 0 1.5px var(--muted);cursor:pointer}
-.tasks input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 5px var(--accent),inset 0 0 0 12px var(--on-accent)}
+.tasks input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 5px var(--on-accent),inset 0 0 0 12px var(--accent)}
 .tasks form{display:flex;border-bottom:1px solid var(--muted);margin-top:8px}
 .tasks form input{flex:1;min-width:0;height:var(--tap);border:0;background:none;padding:0}
 .tasks form input::placeholder{color:var(--muted);opacity:1}
@@ -246,5 +246,39 @@ $('taskForm').addEventListener('submit', e => {
   drawTasks();
 });
 </script>
+<style>
+/* r15-a: الثيم الداكن - نفس لوحة الثيم الداكن في german.html */
+html{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#07130f; --bg2:#0d1b16; --panel:#10201a; --panel2:#182e26;
+  --line:#5f8073; --line2:#5f8073; --line-strong:#5f8073; --hair:#5f8073;
+  --text:#e9f1ec; --ink:#e9f1ec; --muted:#9bb3a9;
+  --accent:#31c79a; --accent2:#6fe0bd; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
+  --gold:#d9b665; --gold-soft:#2e2410; --gold-tint:#2e2410;
+  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912; --danger:#ff9d8a; --danger-soft:#3a1912; --danger-tint:#3a1912;
+  --tint:#17392e; --wash:#17392e; --hard:#e6c069; --hard-tint:#2e2410; --easy:#8db8ff; --easy-tint:#12212e;
+  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
+  --scrim:rgba(0,0,0,.6); --shadow:0 6px 16px rgb(0 0 0 / .6);
+ }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#07130f; --bg2:#0d1b16; --panel:#10201a; --panel2:#182e26;
+  --line:#5f8073; --line2:#5f8073; --line-strong:#5f8073; --hair:#5f8073;
+  --text:#e9f1ec; --ink:#e9f1ec; --muted:#9bb3a9;
+  --accent:#31c79a; --accent2:#6fe0bd; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
+  --gold:#d9b665; --gold-soft:#2e2410; --gold-tint:#2e2410;
+  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912; --danger:#ff9d8a; --danger-soft:#3a1912; --danger-tint:#3a1912;
+  --tint:#17392e; --wash:#17392e; --hard:#e6c069; --hard-tint:#2e2410; --easy:#8db8ff; --easy-tint:#12212e;
+  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
+  --scrim:rgba(0,0,0,.6); --shadow:0 6px 16px rgb(0 0 0 / .6);
+}
+</style>
+<style>
+/* r15-b: لون علامة الاختيار — تباين مقيس */
+input[type=checkbox]{accent-color:var(--accent)}
+</style>
 </body>
 </html>

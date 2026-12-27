@@ -1189,5 +1189,33 @@ window.Hat3DLab={get project(){return JSON.parse(serialize());}, get steps(){ret
  /* a finished picture as a plain canvas, for checks */ frame:async(t=T, w=320, n=16)=>{const h=Math.max(2, Math.round(w*project.h/project.w/2)*2);return rendering(w, h, async tg=>{await shoot(tg, t, n);const c=el('canvas', {width:w, height:h});c.getContext('2d').drawImage(cv, 0, 0);return c;});}, handle:k=>{renderOver();const e=$('giz')&&[...$('giz').querySelectorAll('[data-g]')].find(q=>q.dataset.g===k), r=wrap.getBoundingClientRect();if(!e)return null;if(tool==='rotate'){const p=Q.g['r'+AX.indexOf(k)];const q=p[6];return[r.left+q[0], r.top+q[1], ...p.map(z=>[r.left+z[0], r.top+z[1]])];}const b=e.getBoundingClientRect();return[b.left+b.width/2, b.top+b.height/2];}, toPx:p=>{look();const q=toPx(p), r=wrap.getBoundingClientRect();return q&&[r.left+q[0], r.top+q[1]];}};
 })();
 </script>
+<style>
+/* r15-a: مناطق لمس - WCAG 2.5.8 */
+input[type=checkbox],input[type=radio]{min-inline-size:24px;min-block-size:24px}
+.chk,.chk.full{min-block-size:44px}
+</style>
+<style>
+/* r15-b: حلقة تركيز للأزرار المولّدة */
+[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+/* r15-b: العناصر اللي عليها onclick بس (div/h/span) بقت أزرار حقيقية للكيبورد */
+(function(){
+  var SEL='[onclick]:not(button):not(a):not(input):not(select):not(textarea):not(summary):not([role])';
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      el.setAttribute('role','button');
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+      if(el.__kbd) return;
+      el.__kbd=1;
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>

@@ -72,7 +72,7 @@ h2{font-size:var(--fs-l);font-weight:700;line-height:1.2;border-top:2px solid va
 .tasks label{flex:1;padding:8px 0}
 .tasks .done label{color:var(--muted);text-decoration:line-through}
 .tasks input[type=checkbox]{appearance:none;width:44px;height:44px;margin:0 0 0 0;margin-inline-start:-11px;flex:none;border:11px solid transparent;background:padding-box;box-shadow:inset 0 0 0 2px var(--ink);cursor:pointer}
-.tasks input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 5px var(--bg)}
+.tasks input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 5px var(--accent)}
 .tasks form{display:flex;margin-top:16px;border:2px solid var(--line)}
 .tasks form input{flex:1;min-width:0;height:var(--tap);border:0;background:none;padding:0 12px}
 .tasks form input::placeholder{color:var(--muted);opacity:1}
@@ -264,5 +264,23 @@ $('taskForm').addEventListener('submit', e => {
   drawTasks();
 });
 </script>
+<style>
+/* r15-a: الثيم الداكن - نفس لوحة الثيم الداكن في german.html */
+html{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#131418; --ink:#f1efe8; --muted:#a9adb6; --line:#f1efe8; --hair:#6b6f78; --accent:#ff8279;
+ }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#131418; --ink:#f1efe8; --muted:#a9adb6; --line:#f1efe8; --hair:#6b6f78; --accent:#ff8279;
+}
+</style>
+<style>
+/* r15-b: لون علامة الاختيار — --bg على --accent بدل --ink */
+input[type=checkbox]{accent-color:var(--accent)}
+</style>
 </body>
 </html>

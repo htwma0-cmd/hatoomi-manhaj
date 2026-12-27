@@ -514,5 +514,21 @@ function applyTheme() {
 async function start() { D = await loadData(); render(); tick(); }
 applyTheme(); rollDay(); start(); setInterval(tick, 15000);
 </script>
+<style>
+/* r15-a: حالات الأزرار */
+.btn.main:hover{filter:brightness(.96)}
+.btn.main:active{transform:scale(.97)}
+.btn.main:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<style>
+/* r15-b: حالات .btn.icon و.chip */
+.btn.icon:hover{background:var(--panel2);border-color:var(--line2)}
+.btn.icon:active{transform:scale(.97)}
+.btn.icon:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip:hover{background:var(--panel2);border-color:var(--accent)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]:hover{filter:brightness(1.08)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
 </body>
 </html>

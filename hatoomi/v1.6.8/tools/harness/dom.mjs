@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import vm from 'node:vm';
+import { appScriptIndex } from './util.mjs';
 
 function makeEl(id) {
   const cls = {
@@ -208,7 +209,8 @@ export function loadApp(target) {
     .filter(m => !/\bid\s*=\s*["']desktopjs-inline["']/.test(m[1]))
     .map(m => m[2]);
   if (!blocks.length) throw new Error('no inline scripts found');
-  let script = blocks[blocks.length - 1];
+  const ai = appScriptIndex(blocks);
+  let script = blocks[ai];
   const bootRe = /try\{ render\(\); \}catch\(e\)\{ if\(window\.__hatoomiBootError\) window\.__hatoomiBootError\(e\); else throw e; \}\n\}\)\(\);/;
   delete globalThis.__api;
   if (bootRe.test(script)) {
@@ -222,7 +224,10 @@ export function loadApp(target) {
   const ctx = vm.createContext(globalThis);
   let evalError = null;
   try {
-    for (let i = 0; i < blocks.length - 1; i++) vm.runInContext(blocks[i], ctx, { filename: `boot_${i}.js` });
+    for (let i = 0; i < blocks.length; i++) {
+      if (i === ai) continue;
+      try { vm.runInContext(blocks[i], ctx, { filename: `boot_${i}.js` }); } catch (e) { /* كتل مساعدة قد تحتاج متصفحاً */ }
+    }
     vm.runInContext(script, ctx, { filename: 'app.js' });
   } catch (e) {
     evalError = e && e.stack ? e.stack.split('\n').slice(0, 6).join('\n') : String(e);

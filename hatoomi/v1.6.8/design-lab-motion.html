@@ -1249,5 +1249,33 @@ last=snap();$('pname').value=project.name;renderPlay();openTab(innerWidth>=900?'
 window.HatMotionLab={get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get time(){return T;}, get playing(){return playing;}, get selection(){return sel;}, get pps(){return pps;}, get head(){return HEAD;}, get view(){return view;}, get frames(){return frameNo;}, get keySel(){return kSel;}, get edit(){return edit;}, ready:loadFonts().then(loadSaved).then(takeInbox), importText, goT, play, stop, select:id=>{sel=[id].flat().filter(Boolean);render();}, undo, redo, saveNow, addFiles, exportVideo, exportGif, exportPngs, framePNG, applyMove, applyLoop, addScene, canEncode, encodeGIF, parseD, subD, frame:(t, k=.25)=>{const[w, h]=evenK(k), c=el('canvas', {width:w, height:h});paint(c.getContext('2d'), w/comp().w, t);return c;}, corners:id=>cornersOf(layerOf(id)).map(p=>{const r=over.getBoundingClientRect(), q=toPx(p);return[r.left+q[0], r.top+q[1]];})};
 })();
 </script>
+<style>
+/* r15-a: مناطق لمس - WCAG 2.5.8 */
+input[type=checkbox],input[type=radio]{min-inline-size:24px;min-block-size:24px}
+.chk,.chk.full{min-block-size:44px}
+</style>
+<style>
+/* r15-b: حلقة تركيز للأزرار المولّدة */
+[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+/* r15-b: العناصر اللي عليها onclick بس (div/h/span) بقت أزرار حقيقية للكيبورد */
+(function(){
+  var SEL='[onclick]:not(button):not(a):not(input):not(select):not(textarea):not(summary):not([role])';
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      el.setAttribute('role','button');
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+      if(el.__kbd) return;
+      el.__kbd=1;
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>

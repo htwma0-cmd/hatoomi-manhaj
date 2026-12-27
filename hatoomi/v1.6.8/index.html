@@ -3375,11 +3375,12 @@ PREFIX: 'hatoomi.',
 MIGRATIONS: { 'hat_mk3d': 'mk3d' },
 full(k){ return this.PREFIX + k; },
 get(k, d){ try{ const v = localStorage.getItem(this.PREFIX + k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
-set(k, v){ try{ localStorage.setItem(this.PREFIX + k, JSON.stringify(v)); }catch(e){} },
+set(k, v){ try{ localStorage.setItem(this.PREFIX + k, JSON.stringify(v)); return true; }catch(e){ return false; } },
 remove(k){ try{ localStorage.removeItem(this.PREFIX + k); }catch(e){} },
 keys(){ try{ return Object.keys(localStorage).filter(k => k.indexOf(this.PREFIX) === 0); }catch(e){ return []; } },
-exportAll(){ const out = {}; this.keys().forEach(k => { if(/^hatoomi\.cache\.(deV1|dataV1)V?$/.test(k)) return; out[k] = localStorage.getItem(k); }); return out; },
-importAll(data){ let n = 0; Object.keys(data || {}).forEach(k => { if(k.indexOf(this.PREFIX) === 0 && k !== 'hatoomi.pinhash' && k !== 'hatoomi.bio' && k !== 'hatoomi.nativeBioPriv' && k !== 'hatoomi._modAt'){ try{ localStorage.setItem(k, data[k]); n++; }catch(e){} } }); return n; },
+/* v1.6.8-r15: one selector for what a backup holds — store keys plus the hyphenated German/English progress keys, never secrets or caches (see hbKeyAllowed) */
+exportAll(){ const out = {}; try{ Object.keys(localStorage).forEach(k => { if(!hbKeyAllowed(k)) return; const v = localStorage.getItem(k); if(v !== null) out[k] = v; }); }catch(e){} return out; },
+importAll(data){ let n = 0; if(!data || typeof data !== 'object' || Array.isArray(data)) return 0; Object.keys(data).forEach(k => { if(typeof HB === 'undefined' || !HB.keyAllowed(k)) return; const v = data[k]; if(typeof v !== 'string' || HB.checkValue(k, v)) return; try{ localStorage.setItem(k, v); n++; }catch(e){} }); return n; },
 clearAll(keep){ const keepFull = (keep || []).map(k => this.PREFIX + k); this.keys().forEach(k => { if(keepFull.indexOf(k) < 0) try{ localStorage.removeItem(k); }catch(e){} }); },
 migrate(){
 try{
@@ -3387,19 +3388,31 @@ Object.keys(this.MIGRATIONS).forEach(oldKey => {
 const raw = localStorage.getItem(oldKey);
 if(raw === null) return;
 const nk = this.MIGRATIONS[oldKey];
+let ok = true;
 if(localStorage.getItem(this.full(nk)) === null){
 let val = raw;
 try{ val = JSON.parse(raw); }catch(e){}
 if(val === '1' || val === 1 || val === 'true') val = true;
 if(val === '0' || val === 0 || val === 'false') val = false;
-this.set(nk, val);
+/* v1.6.8-r15: only drop the old key once the new value really is stored */
+ok = this.set(nk, val);
 }
-localStorage.removeItem(oldKey);
+if(ok){ try{ localStorage.removeItem(oldKey); }catch(e){} }
 });
 }catch(e){}
 }
 };
 store.migrate();
+/* v1.6.8-r15: backup key rules — what a backup may hold, and what it must never carry */
+function hbKeySecret(k){ return k === 'hatoomi.sync' || k === 'hatoomi.pinhash' || k === 'hatoomi.bio' || k === 'hatoomi.nativeBioPriv' || k === 'hatoomi._modAt'; }
+function hbKeyAllowed(k){
+if(typeof k !== 'string' || hbKeySecret(k)) return false;
+if(/^hatoomi\.cache\./.test(k)) return false;
+if(/^hatoomi\.designlab.*\.(autos|broken|ping)$/.test(k)) return false;
+if(k.indexOf('hatoomi.') === 0) return true;
+if(/^hatoomi-(german|english)/.test(k) && !/^hatoomi-english-data\./.test(k)) return true;
+return false;
+}
 const DATA = {
 version: APP_VERSION,
 u: {
@@ -8077,6 +8090,423 @@ if(reader) mountReader();
 else if(state.view==='quran' && state.qtab==='mushaf' && state.qmode==='scroll') mountScroll();
 else if(state.view==='quran' && state.qtab==='tashmi') ensureTashmiPage();
 }
+/* ============================================================
+   v1.6.8-r15 — النسخ الاحتياطي والاستعادة (دفعة ٣):
+   ملف واحد يجمع مفاتيح localStorage المسموحة + مخازن IndexedDB المهمة
+   (السكرتير · daily-tasks · وسائط البطاقات · مختبر التصميم) في غلاف
+   {app, version, exportedAt, ls, idb}، مع تحقق عند الاستعادة ولقطة قبلية
+   وتراجع تلقائي عند فشل الحفظ + لقطات تلقائية دوّارة في hatoomi-backup.
+   ============================================================ */
+var HB = (function(){
+var APP = 'hatoomi-backup';
+var META = 'hatoomi-backup';
+var AUTO_MAX = 3;
+var DBS = [
+{ name: 'hatoomi-secretary', ver: 1, stores: [['inbox','id'],['tasks','id'],['projects','id'],['events','id'],['notes','id'],['habits','id'],['health','id'],['meds','id'],['money','id'],['bills','id'],['goals','id'],['focus','id'],['places','id'],['plans','id'],['reviews','id'],['files','id'],['kv',null],['snaps','id']] },
+{ name: 'hatoomi-daily-tasks', ver: 1, stores: [['tasks','id'],['notes','id'],['files','id']] },
+{ name: 'hatoomi-cards-media', ver: 1, stores: [['media','id']] },
+{ name: 'hatoomi-designlab', ver: 1, stores: [['kv',null]] }
+];
+var TYPES = {
+'hatoomi.tasks':'array', 'hatoomi.pagesRead':'array', 'hatoomi.bookmarks':'array', 'hatoomi.ayahMarks':'array',
+'hatoomi.offline':'array', 'hatoomi.khatmas':'array', 'hatoomi.manhaj_plan':'array', 'hatoomi.r_done':'array',
+'hatoomi.page':'number',
+'hatoomi.srs':'object', 'hatoomi.ayahNotes':'object', 'hatoomi.wird':'object', 'hatoomi.hifz':'object',
+'hatoomi.qres':'object', 'hatoomi.manhaj_quiz':'object', 'hatoomi.manhaj_hw':'object', 'hatoomi.qzSec':'object',
+'hatoomi.deProg':'object', 'hatoomi.dePlan':'object', 'hatoomi.r_chk':'object',
+'hatoomi-german.v1':'object', 'hatoomi-german-trainer.v1':'object', 'hatoomi-german-games.v1':'object',
+'hatoomi-german-b1b2.v1':'object', 'hatoomi-english-trainer.v1':'object', 'hatoomi-english-exam.v1':'object',
+'hatoomi-english-games.v1':'object'
+};
+function dbDef(name){ for(var i=0;i<DBS.length;i++) if(DBS[i].name === name) return DBS[i]; return null; }
+function major(v){ var m = String(v || '').match(/^v(\d+)/); return m ? +m[1] : 0; }
+function parts(v){ return String(v || '').replace(/^v/, '').split('.').map(function(n){ return parseInt(n, 10) || 0; }); }
+function cmpVer(a, b){
+var x = parts(a), y = parts(b), n = Math.max(x.length, y.length);
+for(var i=0;i<n;i++){ var d = (x[i]||0) - (y[i]||0); if(d) return d > 0 ? 1 : -1; }
+return 0;
+}
+/* "" when the value is fine for this key, otherwise an Arabic error line. Types are checked only where a wrong type would break a screen. */
+function checkValue(k, v){
+if(typeof v !== 'string') return 'قيمة المفتاح ' + k + ' ليست نصًا';
+if(k === 'hatoomi-german.theme') return (v === 'dark' || v === 'light') ? '' : 'قيمة ثيم الألمانية غير صالحة';
+var parsed;
+try{ parsed = JSON.parse(v); }catch(e){ return 'قيمة المفتاح ' + k + ' غير صالحة (JSON)'; }
+var want = TYPES[k];
+if(!want) return '';
+if(want === 'array') return Array.isArray(parsed) ? '' : 'نوع المفتاح ' + k + ' خاطئ (المتوقع مصفوفة)';
+if(want === 'object') return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? '' : 'نوع المفتاح ' + k + ' خاطئ (المتوقع كائن)';
+if(want === 'number') return (typeof parsed === 'number' && isFinite(parsed)) ? '' : 'نوع المفتاح ' + k + ' خاطئ (المتوقع رقم)';
+return '';
+}
+function blobToB64(b){
+if(b && typeof b.arrayBuffer === 'function'){
+return b.arrayBuffer().then(function(ab){
+var u = new Uint8Array(ab), str = '', CH = 0x8000;
+for(var i=0;i<u.length;i+=CH) str += String.fromCharCode.apply(null, u.subarray(i, i + CH));
+return btoa(str);
+});
+}
+return new Promise(function(ok, bad){
+var r = new FileReader();
+r.onload = function(){ var t = String(r.result || ''); ok(t.slice(t.indexOf(',') + 1)); };
+r.onerror = function(){ bad(r.error || new Error('blob read')); };
+r.readAsDataURL(b);
+});
+}
+function b64ToBlob(b64, type){
+var bin = atob(String(b64 || '')), n = bin.length, u = new Uint8Array(n);
+for(var i=0;i<n;i++) u[i] = bin.charCodeAt(i);
+return new Blob([u], { type: type || 'application/octet-stream' });
+}
+/* IndexedDB values → JSON-safe: Blob becomes {__hbBlob:1,t,d(base64)}, Date becomes {__hbDate:iso} */
+function enc(v){
+if(typeof Blob !== 'undefined' && v instanceof Blob) return blobToB64(v).then(function(d){ return { __hbBlob: 1, t: v.type || '', d: d }; });
+if(Array.isArray(v)) return Promise.all(v.map(enc));
+if(v && typeof v === 'object'){
+if(v instanceof Date) return Promise.resolve({ __hbDate: v.toISOString() });
+var ks = Object.keys(v), o = {};
+return Promise.all(ks.map(function(k){ return enc(v[k]).then(function(x){ o[k] = x; }); })).then(function(){ return o; });
+}
+return Promise.resolve(v);
+}
+function dec(v){
+if(Array.isArray(v)) return v.map(dec);
+if(v && typeof v === 'object'){
+if(v.__hbBlob === 1){
+if(typeof v.d !== 'string' || typeof v.t !== 'string') throw new Error('blob');
+return b64ToBlob(v.d, v.t);
+}
+if(typeof v.__hbDate === 'string'){
+var d = new Date(v.__hbDate);
+if(isNaN(d.getTime())) throw new Error('date');
+return d;
+}
+var o = {};
+Object.keys(v).forEach(function(k){ o[k] = dec(v[k]); });
+return o;
+}
+return v;
+}
+/* Opening with each page's own schema: if the database does not exist yet it is created exactly as its page creates it.
+   (A bare indexedDB.open(name) would make an empty v1 database and the page's own upgrade would never run.) */
+function openDb(def){
+return new Promise(function(ok, bad){
+try{
+if(typeof indexedDB === 'undefined' || !indexedDB) return bad(new Error('no idb'));
+var r = indexedDB.open(def.name, def.ver);
+r.onupgradeneeded = function(){
+try{
+var db = r.result;
+def.stores.forEach(function(s){
+if(!db.objectStoreNames.contains(s[0])) db.createObjectStore(s[0], s[1] ? { keyPath: s[1] } : undefined);
+});
+}catch(e){}
+};
+r.onsuccess = function(){ ok(r.result); };
+r.onerror = function(){ bad(r.error || new Error('idb open')); };
+r.onblocked = function(){ bad(new Error('idb blocked')); };
+}catch(e){ bad(e); }
+});
+}
+function readDb(db){
+return new Promise(function(ok, bad){
+try{
+var names = [];
+for(var i=0;i<db.objectStoreNames.length;i++) names.push(db.objectStoreNames.item(i));
+if(!names.length) return ok({});
+var tx = db.transaction(names, 'readonly');
+var jobs = names.map(function(n){
+return new Promise(function(res){
+try{
+var st = tx.objectStore(n), vs = [], ks = [], done = 0;
+function fin(){ if(++done === 2) res([n, ks, vs]); }
+var q1 = st.getAll(), q2 = st.getAllKeys();
+q1.onsuccess = function(){ vs = q1.result || []; fin(); };
+q2.onsuccess = function(){ ks = q2.result || []; fin(); };
+q1.onerror = q2.onerror = function(){ res([n, [], []]); };
+}catch(e){ res([n, [], []]); }
+});
+});
+tx.oncomplete = function(){
+Promise.all(jobs).then(function(rs){
+var out = {};
+return Promise.all(rs.map(function(t){
+return Promise.all(t[2].map(function(v, i){
+return enc(v).then(function(ev){ return { k: t[1][i], v: ev }; });
+})).then(function(list){ out[t[0]] = list; });
+})).then(function(){ ok(out); });
+}).catch(bad);
+};
+tx.onerror = tx.onabort = function(){ bad(tx.error || new Error('idb read')); };
+}catch(e){ bad(e); }
+});
+}
+/* Replaces every listed store's content in one transaction each: a throw or quota error rolls that store back by itself. */
+function applyIdb(idbMap){
+var names = Object.keys(idbMap || {});
+var total = 0;
+var chain = Promise.resolve();
+names.forEach(function(name){
+chain = chain.then(function(){
+var def = dbDef(name);
+if(!def || !idbMap[name] || typeof idbMap[name] !== 'object') return;
+return openDb(def).then(function(db){
+var stores = Object.keys(idbMap[name]).filter(function(s){
+return def.stores.some(function(x){ return x[0] === s; });
+});
+if(!stores.length){ try{ db.close(); }catch(e){} return; }
+return new Promise(function(ok, bad){
+var tx;
+try{ tx = db.transaction(stores, 'readwrite'); }catch(e){ try{ db.close(); }catch(x){} bad(e); return; }
+tx.oncomplete = function(){ try{ db.close(); }catch(e){} ok(); };
+tx.onerror = tx.onabort = function(){ try{ db.close(); }catch(e){} bad(tx.error || new Error('idb write')); };
+try{
+stores.forEach(function(sn){
+var kp = null;
+def.stores.forEach(function(x){ if(x[0] === sn) kp = x[1]; });
+var st = tx.objectStore(sn), list = idbMap[name][sn];
+st.clear();
+list.forEach(function(rec){
+var val = dec(rec.v);
+if(kp) st.put(val); else st.put(val, rec.k);
+total++;
+});
+});
+}catch(e){ try{ tx.abort(); }catch(x){} }
+});
+});
+});
+});
+return chain.then(function(){ return { ok: true, n: total }; }, function(e){ return { ok: false, error: (e && e.message) || 'idb write error' }; });
+}
+function keyList(){
+var out = [];
+try{ Object.keys(localStorage).forEach(function(k){ if(hbKeyAllowed(k)) out.push(k); }); }catch(e){}
+return out;
+}
+/* hatoomi-backup: local store for the pre-import snapshot and the rotating automatic snapshots (not part of exports). */
+function meta(mode, fn){
+return new Promise(function(ok, bad){
+try{
+if(typeof indexedDB === 'undefined' || !indexedDB) return bad(new Error('no idb'));
+var r = indexedDB.open(META, 1);
+r.onupgradeneeded = function(){ try{ var db = r.result; if(!db.objectStoreNames.contains('kv')) db.createObjectStore('kv'); }catch(e){} };
+r.onsuccess = function(){
+var db = r.result;
+try{
+var tx = db.transaction('kv', mode), st = tx.objectStore('kv'), q = fn(st), res;
+tx.oncomplete = function(){ try{ res = q && q.result; }catch(e){} try{ db.close(); }catch(e){} ok(res); };
+tx.onerror = tx.onabort = function(){ try{ db.close(); }catch(e){} bad(tx.error || new Error('meta')); };
+}catch(e){ try{ db.close(); }catch(x){} bad(e); }
+};
+r.onerror = function(){ bad(r.error || new Error('meta open')); };
+}catch(e){ bad(e); }
+});
+}
+function putSnap(key, val){ return meta('readwrite', function(st){ return st.put(val, key); }).then(function(){ return true; }, function(){ return false; }); }
+function getSnap(key){ return meta('readonly', function(st){ return st.get(key); }).then(function(v){ return v || null; }, function(){ return null; }); }
+function buildEnv(withIdb){
+var env = { app: APP, version: APP_VERSION, exportedAt: new Date().toISOString(), ls: {}, idb: {} };
+try{ env.ls = store.exportAll(); }catch(e){ env.ls = {}; }
+if(withIdb === false) return Promise.resolve({ env: env, failed: false });
+var failed = false, chain = Promise.resolve();
+DBS.forEach(function(def){
+chain = chain.then(function(){
+return openDb(def).then(function(db){
+return readDb(db).then(function(stores){
+try{ db.close(); }catch(e){}
+env.idb[def.name] = stores;
+});
+}).catch(function(){ failed = true; });
+});
+});
+return chain.then(function(){ return { env: env, failed: failed }; });
+}
+function parse(text){
+var raw;
+try{ raw = JSON.parse(String(text || '')); }catch(e){ return { ok:false, error:'الملف غير صالح (ليس JSON)' }; }
+if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok:false, error:'الملف غير صالح (شكل غير متوقع)' };
+var legacy = false, env;
+if(Object.prototype.hasOwnProperty.call(raw, 'app')){
+if(raw.app !== APP) return { ok:false, error:'هذا الملف ليس نسخة احتياطية من الصفحة الرئيسية لحتومي' };
+if(typeof raw.version !== 'string' || !/^v\d+(\.\d+)*$/.test(raw.version)) return { ok:false, error:'ملف النسخة بلا رقم إصدار صالح' };
+if(major(raw.version) !== major(APP_VERSION)) return { ok:false, error:'النسخة من إصدار غير متوافق (' + raw.version + ')' };
+if(cmpVer(raw.version, APP_VERSION) > 0) return { ok:false, error:'النسخة من إصدار أحدث (' + raw.version + ') من هذا التطبيق' };
+if(typeof raw.exportedAt !== 'string' || isNaN(Date.parse(raw.exportedAt))) return { ok:false, error:'ملف النسخة بلا تاريخ تصدير صالح' };
+if(!raw.ls || typeof raw.ls !== 'object' || Array.isArray(raw.ls)) return { ok:false, error:'الملف بلا بيانات محفوظة' };
+env = raw;
+} else {
+/* backups from before r15 were a plain { "hatoomi.x": "…" } map: they are merged, never used to delete anything */
+legacy = true;
+env = { app: APP, version: APP_VERSION, exportedAt: '', ls: raw, idb: null };
+}
+var ls = {}, skipped = 0, blocked = 0, bad = '';
+Object.keys(env.ls).forEach(function(k){
+if(bad) return;
+if(hbKeySecret(k)){ blocked++; return; }
+if(!hbKeyAllowed(k)){ skipped++; return; }
+var err = checkValue(k, env.ls[k]);
+if(err){ bad = err; return; }
+ls[k] = env.ls[k];
+});
+if(bad) return { ok:false, error: bad };
+var idb = {}, idbCount = 0;
+if(env.idb != null){
+if(typeof env.idb !== 'object' || Array.isArray(env.idb)) return { ok:false, error:'قسم بيانات التطبيقات في الملف غير صالح' };
+var dbNames = Object.keys(env.idb);
+for(var di=0; di<dbNames.length; di++){
+var dn = dbNames[di], def = dbDef(dn);
+if(!def){ skipped++; continue; }
+var d = env.idb[dn];
+if(!d || typeof d !== 'object' || Array.isArray(d)) return { ok:false, error:'بيانات ' + dn + ' في الملف غير صالحة' };
+var outStores = {}, stNames = Object.keys(d);
+for(var si=0; si<stNames.length; si++){
+var sn = stNames[si], kp = null, known = false;
+def.stores.forEach(function(x){ if(x[0] === sn){ known = true; kp = x[1]; } });
+if(!known){ skipped++; continue; }
+var list = d[sn];
+if(!Array.isArray(list)) return { ok:false, error:'سجلات ' + sn + ' في الملف غير صالحة' };
+var recs = [];
+for(var li=0; li<list.length; li++){
+var rec = list[li];
+if(!rec || typeof rec !== 'object' || !('v' in rec)) return { ok:false, error:'سجل غير صالح في ' + sn };
+var val;
+try{ val = dec(rec.v); }catch(e){ return { ok:false, error:'قيمة تالفة (Blob/تاريخ) في ' + sn }; }
+if(kp){
+if(!val || typeof val !== 'object' || Array.isArray(val) || val[kp] === undefined || val[kp] === null) return { ok:false, error:'سجل بلا معرف في ' + sn };
+recs.push({ k: val[kp], v: rec.v });
+} else {
+if(typeof rec.k !== 'string' && typeof rec.k !== 'number') return { ok:false, error:'مفتاح غير صالح في ' + sn };
+recs.push({ k: rec.k, v: rec.v });
+}
+}
+idbCount += recs.length;
+outStores[sn] = recs;
+}
+idb[dn] = outStores;
+}
+}
+var nLs = Object.keys(ls).length;
+if(!nLs && !idbCount) return { ok:false, error:'الملف لا يحتوي بيانات حتومي صالحة' };
+var mode = legacy ? 'merge' : 'replace';
+var scope = legacy ? 'merge' : (env.scope === 'main' ? 'main' : 'full');
+return { ok:true, legacy: legacy, mode: mode, version: env.version, exportedAt: env.exportedAt || '', env: { app: APP, version: APP_VERSION, exportedAt: env.exportedAt || new Date().toISOString(), ls: ls, idb: idb, scope: scope }, counts: { ls: nLs, idb: idbCount, skipped: skipped, blocked: blocked } };
+}
+function writeAll(env, mode){
+var before = keyList(), ls = env.ls || {}, nLs = 0, removed = 0;
+try{
+Object.keys(ls).forEach(function(k){
+if(!hbKeyAllowed(k)) return;
+localStorage.setItem(k, String(ls[k]));
+nLs++;
+});
+if(mode === 'replace'){
+var mainOnly = env.scope === 'main';
+before.forEach(function(k){
+if(mainOnly && k.indexOf('hatoomi.designlab') === 0) return; /* main snapshots never own the lab projects */
+if(!Object.prototype.hasOwnProperty.call(ls, k)){
+try{ localStorage.removeItem(k); removed++; }catch(e){}
+}
+});
+}
+}catch(e){
+return Promise.resolve({ ok:false, error: (e && e.name === 'QuotaExceededError') ? 'مساحة التخزين ممتلئة' : 'تعذّر حفظ البيانات في التخزين', nLs:0, nIdb:0, removed:0 });
+}
+return applyIdb(env.idb || {}).then(function(r){
+if(!r.ok) return { ok:false, error: r.error || 'تعذّر حفظ بيانات التطبيقات', nLs:0, nIdb:0, removed:0 };
+return { ok:true, nLs: nLs, nIdb: r.n, removed: removed };
+});
+}
+function apply(parsed){
+return buildEnv(true).then(function(b){
+return putSnap('pre-import', b.env).then(function(){
+return writeAll(parsed.env, parsed.mode);
+}).then(function(r){
+if(r.ok) return r;
+return writeAll(b.env, 'replace').then(function(r2){
+if(r2 && r2.ok) return { ok:false, error: (r.error || 'تعذّر الاستيراد') + ' — رجعت البيانات كما كانت', nLs:0, nIdb:0, removed:0 };
+return { ok:false, error: (r.error || 'تعذّر الاستيراد') + ' — وتعذّر التراجع التلقائي؛ جرّب «تراجع عن آخر استيراد»', nLs:0, nIdb:0, removed:0 };
+});
+});
+});
+}
+function autoData(){
+var out = { app: APP, version: APP_VERSION, exportedAt: new Date().toISOString(), scope: 'main', ls: {}, idb: {} };
+keyList().forEach(function(k){
+if(k.indexOf('hatoomi.designlab') === 0) return; /* lab projects already keep their own 3 rotating copies */
+var v = localStorage.getItem(k);
+if(v !== null) out.ls[k] = v;
+});
+return out;
+}
+function hashStr(s){ var h = 2166136261; for(var i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16) + ':' + s.length; }
+function autoSnap(){
+if(typeof indexedDB === 'undefined' || !indexedDB) return Promise.resolve(false);
+var s, h;
+try{
+var out = autoData();
+s = JSON.stringify(out);
+h = hashStr(JSON.stringify(out.ls)); /* content only: two calls in the same second are one snapshot */
+}catch(e){ return Promise.resolve(false); }
+if(!s || s.length > 1200000) return Promise.resolve(false);
+return getSnap('auto').then(function(list){
+var arr = Array.isArray(list) ? list.filter(function(x){ return x && typeof x.s === 'string'; }) : [];
+if(arr.length && arr[arr.length - 1].h === h) return false;
+arr.push({ at: Date.now(), h: h, s: s });
+arr = arr.slice(-AUTO_MAX);
+return putSnap('auto', arr);
+}).catch(function(){ return false; });
+}
+function lastAuto(){
+return getSnap('auto').then(function(list){
+var arr = Array.isArray(list) ? list.filter(function(x){ return x && typeof x.s === 'string'; }) : [];
+return arr.length ? arr[arr.length - 1] : null;
+});
+}
+function restoreAuto(){
+return lastAuto().then(function(last){
+if(!last) return { ok:false, error:'لا توجد لقطة تلقائية محفوظة بعد' };
+var p = parse(last.s);
+if(!p.ok) return { ok:false, error: p.error || 'اللقطة التلقائية تالفة' };
+return apply(p);
+});
+}
+function undoImport(){
+return getSnap('pre-import').then(function(snap){
+if(!snap) return { ok:false, error:'لا توجد لقطة استيراد محفوظة' };
+var p = parse(JSON.stringify(snap));
+if(!p.ok) return { ok:false, error: p.error || 'لقطة الاستيراد تالفة' };
+return apply(p);
+});
+}
+try{
+if(typeof document !== 'undefined' && document && document.addEventListener){
+document.addEventListener('visibilitychange', function(){ try{ if(document.visibilityState === 'hidden') autoSnap(); }catch(e){} });
+}
+if(typeof window !== 'undefined' && window && window.addEventListener){
+window.addEventListener('pagehide', function(){ try{ autoSnap(); }catch(e){} });
+}
+if(typeof setTimeout === 'function'){
+setTimeout(function(){ try{ autoSnap(); }catch(e){} }, 4000);
+if(typeof setInterval === 'function') setInterval(function(){ try{ autoSnap(); }catch(e){} }, 600000);
+}
+}catch(e){}
+return {
+keyAllowed: hbKeyAllowed,
+checkValue: checkValue,
+build: function(){ return buildEnv(true).then(function(b){ return { data: b.env, idbFailed: b.failed }; }); },
+parse: parse,
+apply: apply,
+snap: autoSnap,
+lastAuto: lastAuto,
+restoreAuto: restoreAuto,
+undoImport: undoImport,
+lastImportSnap: function(){ return getSnap('pre-import'); }
+};
+})();
+/* <<< HB-BLOCK */
+
 /* ---------- actions ---------- */
 const H = {
 toast(msg){
@@ -8449,11 +8879,13 @@ return pinMakeRecord(String(v)).then(function(rec){ store.set('pinhash', rec); t
 },
 lock(){ state.unlocked = false; state.chromeless = false; render(); },
 exportData(){
-const out = {};
-Object.assign(out, store.exportAll());
-try{ delete out['hatoomi.sync']; delete out['hatoomi._modAt']; delete out['hatoomi.nativeBioPriv']; delete out['hatoomi.pinhash']; delete out['hatoomi.bio']; }catch(e){}
-const blob = new Blob([JSON.stringify(out,null,2)], {type:'application/json'});
+try{ H.toast('جارٍ تجهيز النسخة…'); }catch(e){}
+/* v1.6.8-r15: one envelope with localStorage keys (incl. German/English progress) and the four IndexedDB stores */
+HB.build().then(function(r){
+const blob = new Blob([JSON.stringify(r.data,null,2)], {type:'application/json'});
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hatoomi-backup.json'; a.click();
+try{ H.toast(r.idbFailed ? 'نزلت النسخة — تعذّرت قراءة بعض بيانات التطبيقات' : 'نزلت النسخة'); }catch(e){}
+}).catch(function(){ try{ H.toast('تعذّر تجهيز النسخة'); }catch(e){} });
 },
 startTashmiFor(ayahNum){
 if(!state.curPage) return;
@@ -10634,13 +11066,18 @@ return Promise.all(kinds.map(function(k){
 return hCacheIdbGet(k).then(function(rec){
 if(rec && rec.v === APP_VERSION && rec.d){ hCacheMem[k] = rec; return; }
 try{
-if(store.get('cache.' + k + 'V', '') !== APP_VERSION) return;
+var ver = store.get('cache.' + k + 'V', '');
 var old = store.get('cache.' + k, null);
-if(!old) return;
+if(ver === APP_VERSION && old){
 hCacheMem[k] = { v: APP_VERSION, d: old };
 return hCacheIdbPut(k, old).then(function(ok){
 if(ok){ try{ localStorage.removeItem('hatoomi.cache.' + k); localStorage.removeItem('hatoomi.cache.' + k + 'V'); }catch(e){} }
 });
+}
+/* v1.6.8-r15: a cache from an older version (or an orphan value) is dropped instead of sitting in localStorage for ever —
+   the data is fetched again from /api/de and /api/data and cached under APP_VERSION */
+if(old !== null){ try{ localStorage.removeItem('hatoomi.cache.' + k); }catch(e){} }
+if(ver !== ''){ try{ localStorage.removeItem('hatoomi.cache.' + k + 'V'); }catch(e){} }
 }catch(e){}
 });
 })).then(function(){ return true; }, function(){ return false; });
@@ -12256,8 +12693,10 @@ h += '<div class="v9-datagrid">' +
 '<div class="v9-datacell"><b>' + toArabicNum(srsN) + '</b><span>بطاقة مراجعة</span></div>' +
 '</div>';
 h += '<div class="set-group">' +
-'<div class="set-row"><div class="grow"><b>تصدير نسخة احتياطية</b><span>ملف JSON بكل ما يحفظه التطبيق على جهازك</span></div><button class="btn sm primary" onclick="H.exportData()">تصدير</button></div>' +
-'<div class="set-row"><div class="grow"><b>استيراد نسخة احتياطية</b><span>استرجع بياناتك من ملف صدّرته سابقًا</span></div><button class="btn sm" onclick="H.uiImport()">استيراد</button><input type="file" id="v9import" accept="application/json,.json" style="display:none" onchange="H.uiImportFile(this)"></div>' +
+'<div class="set-row"><div class="grow"><b>تصدير نسخة احتياطية</b><span>ملف JSON واحد: بياناتك وتقدّمك في كل الأقسام (القرآن · المنهج · الألمانية والإنجليزية · البحث · التصميم) + السكرتير والمهام اليومية والبطاقات ومشروع المختبر — بلا الرمز السري والبصمة وسر المزامنة</span></div><button class="btn sm primary" onclick="H.exportData()">تصدير</button></div>' +
+'<div class="set-row"><div class="grow"><b>استيراد نسخة احتياطية</b><span>يُفحص الملف أولًا (الشكل والأنواع والإصدار) وتُحفظ لقطة قبلية قبل أي تغيير</span></div><button class="btn sm" onclick="H.uiImport()">استيراد</button><input type="file" id="v9import" accept="application/json,.json" style="display:none" onchange="H.uiImportFile(this)"></div>' +
+'<div class="set-row"><div class="grow"><b>استعادة لقطة تلقائية</b><span>آخر ٣ لقطات محفوظة تلقائيًا من بياناتك الرئيسية (عند الفتح، وكل عشر دقائق، وعند مغادرة الصفحة)</span></div><button class="btn sm" onclick="H.hbRestoreAuto()">استعادة</button></div>' +
+'<div class="set-row"><div class="grow"><b>تراجع عن آخر استيراد</b><span>يرجع البيانات لحالتها قبل آخر استيراد</span></div><button class="btn sm" onclick="H.hbUndoImport()">تراجع</button></div>' +
 '</div>';
 h += '<div class="set-group">' +
 '<div class="set-row"><div class="grow"><b>مسح العلامات والورد والصفحات</b><span>يبقي المهام وتقدم المنهج</span></div><button class="btn sm set-danger" onclick="H.uiClear(\'reading\')">مسح</button></div>' +
@@ -12364,15 +12803,59 @@ H.uiImportFile = function(inp){
 const f = inp.files && inp.files[0]; if(!f) return;
 const rd = new FileReader();
 rd.onload = function(){
-try {
-const data = JSON.parse(String(rd.result || '{}'));
-let n = 0;
-n = store.importAll(data);
-H.toast('تم استيراد ' + toArabicNum(n) + ' عنصرًا');
+let p;
+try{ p = HB.parse(String(rd.result || '')); }catch(e){ p = { ok:false, error:'الملف غير صالح' }; }
+if(!p || !p.ok){ H.toast((p && p.error) || 'الملف غير صالح'); try{ inp.value = ''; }catch(e){} return; }
+const c = p.counts;
+const lines = [
+'الملف: ' + c.ls + ' مفتاح بيانات' + (c.idb ? ' + ' + c.idb + ' سجل تطبيقات' : '') + (p.version ? ' · إصدار ' + p.version : ''),
+p.mode === 'replace'
+? 'سيُستبدل المحتوى الحالي بالكامل: المفاتيح غير الموجودة في الملف تُحذف (يبقى الرمز السري والبصمة وسر المزامنة).'
+: 'نسخة قديمة (بلا غلاف): تُدمج فوق البيانات الحالية ولا تُحذف مفاتيح غائبة.',
+'تُحفظ لقطة قبلية تلقائيًا، فتقدر ترجع بـ«تراجع عن آخر استيراد» لو صار خطأ.'
+];
+if(c.blocked) lines.push('تُجاهل مفاتيح محمية (مثل سر المزامنة): ' + c.blocked);
+HatDlg.confirm({ title:'استيراد نسخة احتياطية', text: lines.join('\n'), ok:'استورد', cancel:'إلغاء' }).then(function(ok){
+if(!ok){ try{ inp.value = ''; }catch(e){} return; }
+HB.apply(p).then(function(r){
+if(r.ok){
+H.toast('تم الاستيراد: ' + toArabicNum(r.nLs) + ' مفتاح' + (r.nIdb ? ' و' + toArabicNum(r.nIdb) + ' سجل' : '') + (r.removed ? ' · حُذف ' + toArabicNum(r.removed) : ''));
 setTimeout(function(){ location.reload(); }, 700);
-} catch(e){ H.toast('الملف غير صالح'); }
+} else H.toast(r.error || 'تعذّر الاستيراد');
+});
+});
 };
+rd.onerror = function(){ H.toast('تعذّر قراءة الملف'); };
 rd.readAsText(f);
+};
+H.hbRestoreAuto = function(){
+HB.lastAuto().then(function(last){
+if(!last) return H.toast('لا توجد لقطة تلقائية محفوظة بعد');
+let when = '';
+try{ when = new Date(last.at).toLocaleString('ar-EG-u-nu-latn', { dateStyle:'medium', timeStyle:'short' }); }
+catch(e){ when = new Date(last.at).toISOString().slice(0,16).replace('T',' '); }
+HatDlg.confirm({ title:'استعادة لقطة تلقائية', text:'أحدث لقطة: ' + when + '\nتُستبدل البيانات الحالية بها (وتُحفظ لقطة قبلية للتراجع).', ok:'استعد', cancel:'إلغاء' }).then(function(ok){
+if(!ok) return;
+HB.restoreAuto().then(function(r){
+if(r.ok){ H.toast('رجعت اللقطة التلقائية'); setTimeout(function(){ location.reload(); }, 700); }
+else H.toast(r.error || 'تعذّرت الاستعادة');
+});
+});
+});
+};
+H.hbUndoImport = function(){
+HB.lastImportSnap().then(function(snap){
+if(!snap) return H.toast('لا توجد لقطة استيراد محفوظة');
+let when = '';
+try{ when = new Date(snap.exportedAt).toLocaleString('ar-EG-u-nu-latn', { dateStyle:'medium', timeStyle:'short' }); }catch(e){ when = String(snap.exportedAt || '').slice(0,16).replace('T',' '); }
+HatDlg.confirm({ title:'تراجع عن آخر استيراد', text:'يرجع البيانات لحالتها قبل آخر استيراد (اللقطة: ' + when + ').', ok:'تراجع', cancel:'إلغاء' }).then(function(ok){
+if(!ok) return;
+HB.undoImport().then(function(r){
+if(r.ok){ H.toast('رجعت البيانات'); setTimeout(function(){ location.reload(); }, 700); }
+else H.toast(r.error || 'تراجع غير متاح: ' + (r.error || ''));
+});
+});
+});
 };
 H.uiClear = function(kind, _skipAsk){
 if(uiGet('confirmDel', true) && !_skipAsk){
@@ -23056,5 +23539,43 @@ body.dtrain .topbar{display:none !important}
 </style>
 
 
+<style>
+/* r15-a: حالات الأزرار والتركيز */
+#dockplay:hover,#twMicBtn:hover{filter:brightness(1.12)}
+#dockplay:active,#twMicBtn:active{transform:scale(.97)}
+#dockplay:focus-visible,#twMicBtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#dzbase,#dzfg{min-inline-size:44px;min-block-size:44px}
+select#dztyperatio{min-block-size:44px}
+.rlib a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.list-item a.btn.sm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<style>
+/* r15-b: مناطق لمس + حدود الشل الداكن */
+#dzbg{min-inline-size:44px;min-block-size:44px}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){--line:#5f8073;--line2:#5f8073}
+}
+html[data-theme="dark"]{--line:#5f8073;--line2:#5f8073}
+</style>
+<script>
+/* r15-b: العناصر اللي عليها onclick بس (div/h/span) بقت أزرار حقيقية للكيبورد */
+(function(){
+  var SEL='[onclick]:not(button):not(a):not(input):not(select):not(textarea):not(summary):not([role])';
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      el.setAttribute('role','button');
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+      if(el.__kbd) return;
+      el.__kbd=1;
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<style>[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}</style>
 </body>
 </html>

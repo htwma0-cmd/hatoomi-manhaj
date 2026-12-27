@@ -243,7 +243,7 @@ kbd{font-size:17px;color:var(--muted)}
 .cont:hover .t,.task:hover .t,.sec:hover .t,.deck:hover .t{color:var(--accent)}
 .tasklist li{border-bottom:1px solid var(--hair)}
 .tasklist input{margin-inline-start:-11px;border:11px solid transparent;background:padding-box;box-shadow:inset 0 0 0 2px var(--ink)}
-.tasklist input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 5px var(--bg)}
+.tasklist input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 5px var(--accent)}
 .tasklist .empty{padding:14px 0;color:var(--muted)}
 .task{padding:8px 0}
 .task .t{font-size:var(--fs);font-weight:400;line-height:1.3}
@@ -1102,5 +1102,9 @@ drawLab();
 drawSync();
 show(false);
 </script>
+<style>
+/* r15-a: مناطق لمس - WCAG 2.5.8 */
+#q{min-inline-size:44px;min-block-size:44px}
+</style>
 </body>
 </html>

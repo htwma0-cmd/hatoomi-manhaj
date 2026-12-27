@@ -232,6 +232,17 @@ export function extractBlocks(html, tag) {
   return res;
 }
 
+
+// r19: سكربت التطبيق الرئيسي هو أكبر كتلة <script> مضمّنة (وليس بالضرورة الأخيرة — قد تُضاف سكربتات كيبورد/شيم بعدها)
+export function appScriptIndex(blocks) {
+  let idx = -1, best = -1;
+  for (let i = 0; i < blocks.length; i++) {
+    const len = blocks[i] ? blocks[i].length : 0;
+    if (len > best) { best = len; idx = i; }
+  }
+  return idx;
+}
+
 export function extractStyleCss(html, dir) {
   const blocks = extractBlocks(html, 'style');
   let css = blocks.map(b => b.body).join('\n');
