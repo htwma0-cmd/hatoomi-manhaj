@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "at": "2026-12-26T18:25:25.767Z",
+  "target": {
+    "dir": "hatoomi/v1.6.5",
+    "index": "index.html",
+    "version": "v1.6.5",
+    "bytes": 1429139,
+    "sha256": "91333a192df7dd97e888a77ce6cbf41ae4da02be9c5289c1f5eb3d5df3eecb25"
+  },
+  "sha256": "91333a192df7dd97e888a77ce6cbf41ae4da02be9c5289c1f5eb3d5df3eecb25",
+  "summary": {
+    "checks": 19,
+    "passed": 19,
+    "failed": 0,
+    "openFailures": 0,
+    "knownFailures": 0,
+    "itemsChecked": 17781,
+    "screens": 84,
+    "cssRules": 2442,
+    "screenshotsWordTotal": 32276
+  },
+  "blocker": null
+}

@@ -1,0 +1,689 @@
+{"file":"german-b2-practice",
+"level":"B2",
+"decks":{"arbeit":{"order":[
+{"ok":["Je länger er in der Firma arbeitet, desto mehr Verantwortung bekommt er."],"ar":"كلما طال عمله في الشركة زادت مسؤوليته.","why":"فعل جملة {je} في آخرها، وبعد {desto} تأتي المقارنة ثم الفعل ثم الفاعل."},
+{"ok":["Der Vertrag hätte bis Freitag unterschrieben werden müssen."],"ar":"كان يجب توقيع العقد قبل يوم الجمعة.","why":"في آخر الجملة: التصريف الثالث ثم {werden} ثم الفعل الناقص."},
+{"ok":["Aufgrund der schlechten Auftragslage wurden zwanzig Mitarbeiter entlassen."],"ar":"سُرّح عشرون موظفًا بسبب قلة الطلبات.","why":"بعد عبارة {aufgrund} يأتي الفعل مباشرة، والتصريف الثالث في الآخر."},
+{"ok":["Sie tut so, als hätte sie von der Kündigung nichts gewusst.","Sie tut so, als hätte sie nichts von der Kündigung gewusst."],"ar":"تتظاهر بأنها لم تكن تعلم بالاستقالة.","why":"بعد {als} وحدها يأتي الفعل مباشرة."},
+{"ok":["Sowohl die Gewerkschaft als auch der Arbeitgeber waren zufrieden.","Sowohl der Arbeitgeber als auch die Gewerkschaft waren zufrieden."],"ar":"كان كل من النقابة وصاحب العمل راضيًا.","why":"الجزء الثاني من {sowohl} هو {als auch}، ثم يأتي الفعل."},
+{"ok":["Statt sich zu beschweren, sollte er mit der Chefin reden."],"ar":"بدلًا من أن يشتكي ينبغي أن يتحدث مع المديرة.","why":"بعد عبارة {statt … zu} يأتي الفعل الرئيسي مباشرة."},
+{"ok":["Der Betriebsrat fordert, dass die Überstunden bezahlt werden."],"ar":"يطالب مجلس العمال بدفع أجر الساعات الإضافية.","why":"المجهول في جملة {dass}: التصريف الثالث ثم {werden} في الآخر."},
+{"ok":["Es lässt sich nicht vermeiden, die Preise zu erhöhen."],"ar":"لا يمكن تجنّب رفع الأسعار.","why":"{sich lassen} مع المصدر، ثم مصدر ثانٍ مع {zu} في الآخر."}
+],
+"errors":[
+{"pre":"Je mehr ich arbeite, desto ","bad":"müde","ok":["müder"],"post":" werde ich.","ar":"كلما عملت أكثر زاد تعبي.","why":"بعد {desto} تأتي صيغة المقارنة: {müder}."},
+{"pre":"Er arbeitet als ","bad":"Angestellte","ok":["Angestellter"],"post":" bei einer Bank.","ar":"يعمل موظفًا في بنك.","why":"اسم أصله صفة، ومذكر بلا أداة: النهاية {er}."},
+{"pre":"Die Stelle ist letzte Woche besetzt ","bad":"geworden","ok":["worden"],"post":".","ar":"شُغلت الوظيفة الأسبوع الماضي.","why":"في المجهول نستعمل {worden} بلا {ge}."},
+{"pre":"Wegen ","bad":"seinem","ok":["seines"],"post":" Fehlers verlor die Firma Geld.","ar":"خسرت الشركة مالًا بسبب خطئه.","why":"{wegen} تأخذ Genitiv، والاسم {Fehlers} يدل على ذلك."},
+{"pre":"Sie will weder Überstunden machen ","bad":"oder","ok":["noch"],"post":" am Wochenende arbeiten.","ar":"لا تريد أن تعمل ساعات إضافية ولا في نهاية الأسبوع.","why":"الزوج هو {weder … noch}."},
+{"pre":"Wir müssen heute eine Entscheidung ","bad":"machen","ok":["treffen","fällen"],"post":".","ar":"يجب أن نتخذ قرارًا اليوم.","why":"العبارة هي {eine Entscheidung treffen}."},
+{"pre":"Das Problem lässt ","bad":"es","ok":["sich"],"post":" schnell lösen.","ar":"يمكن حل المشكلة بسرعة.","why":"الصيغة هي {sich lassen} مع المصدر."},
+{"pre":"Der Chef sagte, die Zahlen ","bad":"sei","ok":["seien","wären"],"post":" gut.","ar":"قال المدير إن الأرقام جيدة.","why":"الفاعل جمع، فصيغة الكلام المنقول {seien}."}
+],
+"cases":[
+{"s":"Die Verantwortung liegt bei ___ Abteilungsleiter.","hint":"der","ok":["dem"],"ar":"المسؤولية على عاتق رئيس القسم.","why":"{bei} تأخذ Dativ، والاسم مذكر: {dem}."},
+{"s":"Im Namen ___ gesamten Teams bedanke ich mich.","hint":"das","ok":["des"],"ar":"أشكركم باسم الفريق كله.","why":"ملكية في Genitiv، والاسم محايد: {des}."},
+{"s":"Er hat sich mit ___ neuen Aufgabe schnell vertraut gemacht.","hint":"die","ok":["der"],"ar":"تعرّف بسرعة على المهمة الجديدة.","why":"{mit} تأخذ Dativ، والاسم مؤنث: {der}."},
+{"s":"Die Gewerkschaft streikt für ___ Löhne.","hint":"höher","ok":["höhere"],"ar":"تُضرب النقابة من أجل أجور أعلى.","why":"جمع في Akkusativ بلا أداة: النهاية {e}."},
+{"s":"Wir verhandeln ___ der Firma über den Preis.","hint":"حرف الجر","ok":["mit"],"ar":"نتفاوض مع الشركة على السعر.","why":"{verhandeln mit} للطرف الآخر، و{über} للموضوع."},
+{"s":"Mehrere ___ Mitarbeiter wurden befördert.","hint":"jung","ok":["junge"],"ar":"رُقّي عدد من الموظفين الشباب.","why":"بعد {mehrere} في Nominativ تأتي {e}."},
+{"s":"Trotz ___ Drucks blieb sie ruhig.","hint":"der","ok":["des"],"ar":"بقيت هادئة رغم الضغط.","why":"{trotz} تأخذ Genitiv، والاسم مذكر: {des}."},
+{"s":"Er wurde zum Leiter ___ Abteilung ernannt.","hint":"eine","ok":["einer"],"ar":"عُيّن رئيسًا لأحد الأقسام.","why":"ملكية في Genitiv، والاسم مؤنث: {einer}."}
+],
+"paras":[
+{"title":"أسبوع عمل من أربعة أيام","why":"{die Idee dahinter} تعود على الأسبوع القصير، ثم المؤيدون، ثم المعارضون مع {jedoch}، ثم الخلاصة.","parts":["Immer mehr Firmen testen die Vier-Tage-Woche.","Die Idee dahinter klingt einfach: gleiches Gehalt, aber ein freier Tag mehr.","Befürworter sind überzeugt, dass die Beschäftigten dadurch motivierter arbeiten.","Kritiker wenden jedoch ein, dass die Arbeit an vier Tagen stressiger wird.","Ob sich das Modell durchsetzt, hängt letztlich von der Branche ab."]},
+{"title":"رسالة استقالة","why":"التحية، ثم الاستقالة مع {hiermit}، و{diese Entscheidung} تعود عليها، ثم {dennoch}، ثم الطلب والختام.","parts":["Sehr geehrter Herr Lorenz,","hiermit kündige ich meinen Arbeitsvertrag fristgerecht zum 30. September.","Diese Entscheidung ist mir nicht leichtgefallen, denn ich habe gern in Ihrem Team gearbeitet.","Dennoch möchte ich mich beruflich weiterentwickeln und eine neue Aufgabe übernehmen.","Ich bitte Sie, mir den Erhalt dieser Kündigung schriftlich zu bestätigen.","Mit freundlichen Grüßen, Hana Rashid"]}
+],
+"writing":[
+{"title":"أسبوع من أربعة أيام؟","task":"يناقش منتدى فكرة أسبوع العمل من أربعة أيام. اكتب مشاركتك.","points":["رأيك مع سبب","مثال","اعتراض محتمل","خلاصة"],"phrases":["Meiner Meinung nach wäre …","Natürlich gibt es auch Einwände.","Trotzdem finde ich, dass …"],"min":80,"model":["Meiner Meinung nach wäre die Vier-Tage-Woche für viele Berufe ein Gewinn. Wer einen zusätzlichen freien Tag hat, kann sich besser erholen und arbeitet anschließend konzentrierter. Das kenne ich aus eigener Erfahrung: Seitdem meine Schwester freitags nicht mehr arbeitet, ist sie deutlich seltener krank.","Natürlich gibt es auch Einwände. In Krankenhäusern oder Schulen lässt sich die Arbeit nicht einfach auf vier Tage verteilen, weil schon jetzt Personal fehlt. Außerdem besteht die Gefahr, dass die Beschäftigten in kürzerer Zeit genauso viel schaffen müssen.","Trotzdem finde ich, dass Firmen das Modell zumindest testen sollten. Erst danach lässt sich beurteilen, ob die Vorteile überwiegen."]},
+{"title":"تغيير مواعيد العمل","task":"اكتب إلى مديرتك السيدة فينتر تطلب تغيير مواعيد عملك.","points":["الطلب","السبب","اقتراح يعوّض غيابك","طلب لقاء"],"phrases":["Ich schreibe Ihnen, weil …","Selbstverständlich würde ich dafür …","Ich wäre Ihnen sehr dankbar, wenn …"],"min":80,"model":["Sehr geehrte Frau Winter,","ich schreibe Ihnen, weil ich meine Arbeitszeiten gern ändern würde. Ab September besucht meine Tochter die Schule, und ich muss sie morgens um acht Uhr dorthin bringen. Deshalb könnte ich erst um neun Uhr mit der Arbeit beginnen.","Selbstverständlich würde ich dafür abends länger bleiben, sodass sich an der Zahl der Stunden nichts ändert. Auch mit den Kollegen habe ich bereits gesprochen: Herr Yilmaz wäre bereit, in der ersten Stunde die Anrufe zu übernehmen.","Ich wäre Ihnen sehr dankbar, wenn wir in den nächsten Tagen darüber sprechen könnten. Für Ihr Verständnis danke ich Ihnen im Voraus.","Mit freundlichen Grüßen","Hana Rashid"]}
+]},
+"gesundheit":{"order":[
+{"ok":["Ohne die rechtzeitige Operation hätte er nicht überlebt."],"ar":"لولا العملية في الوقت المناسب لما نجا.","why":"بعد عبارة {ohne} يأتي {hätte} ثم الفاعل، والتصريف الثالث في الآخر."},
+{"ok":["Die Ärztin behauptet, das Medikament habe keine Nebenwirkungen."],"ar":"تؤكد الطبيبة أن الدواء بلا آثار جانبية.","why":"كلام منقول بلا {dass}، فالفعل {habe} في الموضع الثاني."},
+{"ok":["Wer gegen Nüsse allergisch ist, darf diesen Kuchen nicht essen."],"ar":"من لديه حساسية من المكسرات لا يجوز له أكل هذه الكعكة.","why":"جملة {wer} فعلها في الآخر، ثم يأتي الفعل الرئيسي."},
+{"ok":["Die Wunde muss zweimal täglich gereinigt werden."],"ar":"يجب تنظيف الجرح مرتين في اليوم.","why":"المجهول مع الفعل الناقص: التصريف الثالث ثم {werden}."},
+{"ok":["Obwohl er geimpft war, hat er sich angesteckt."],"ar":"أُصيب بالعدوى مع أنه كان مطعّمًا.","why":"فعل جملة {obwohl} في آخرها، ثم المساعد {hat} مباشرة."},
+{"ok":["Man kann Stress abbauen, indem man spazieren geht."],"ar":"يمكن تخفيف التوتر بالمشي.","why":"فعل جملة {indem} المصرّف في آخرها."},
+{"ok":["Der Patient, dessen Zustand sich verschlechtert hatte, wurde verlegt."],"ar":"نُقل المريض الذي ساءت حالته.","why":"{dessen} يأتي بعده الاسم بلا أداة، والفعل المصرّف في آخر جملة الوصل."},
+{"ok":["Hätte sie doch früher mit dem Rauchen aufgehört!","Hätte sie doch mit dem Rauchen früher aufgehört!"],"ar":"ليتها توقفت عن التدخين أبكر!","why":"أمنية بلا {wenn} تبدأ بالفعل المصرّف."}
+],
+"errors":[
+{"pre":"Viele Menschen leiden ","bad":"von","ok":["an","unter"],"post":" Schlafstörungen.","ar":"يعاني كثير من الناس من اضطرابات النوم.","why":"الفعل {leiden} يأتي مع {an} أو {unter}."},
+{"pre":"Wenn er vorsichtiger gewesen ","bad":"hätte","ok":["wäre"],"post":", wäre nichts passiert.","ar":"لو كان أكثر حذرًا لما حدث شيء.","why":"الفعل {sein} يأخذ المساعد {sein}: {wäre}."},
+{"pre":"Die Tabletten dürfen nicht mit Alkohol ","bad":"nehmen","ok":["genommen"],"post":" werden.","ar":"لا يجوز تناول الحبوب مع الكحول.","why":"المجهول يحتاج إلى التصريف الثالث: {genommen}."},
+{"pre":"Innerhalb ","bad":"einem","ok":["eines"],"post":" Monats war sie wieder gesund.","ar":"تعافت خلال شهر.","why":"{innerhalb} تأخذ Genitiv، والاسم مذكر: {eines}."},
+{"pre":"Sie verzichtet ganz ","bad":"von","ok":["auf"],"post":" Zucker.","ar":"تمتنع عن السكر تمامًا.","why":"الفعل {verzichten} يأتي مع {auf}."},
+{"pre":"Er sieht aus, als ","bad":"hat","ok":["hätte","habe"],"post":" er Fieber.","ar":"يبدو كأنه مصاب بالحمى.","why":"تشبيه غير مؤكد بعد {als}: {hätte}."},
+{"pre":"Die gestern ","bad":"operierende","ok":["operierte"],"post":" Patientin darf nach Hause.","ar":"يمكن للمريضة التي أُجريت لها العملية أمس العودة إلى البيت.","why":"المريضة أُجريت لها العملية، فالمعنى مجهول: Partizip II."},
+{"pre":"Bei ","bad":"starke","ok":["starken"],"post":" Schmerzen sollte man einen Arzt rufen.","ar":"عند الشعور بآلام شديدة ينبغي استدعاء طبيب.","why":"{bei} تأخذ Dativ، والجمع بلا أداة نهايته {en}."}
+],
+"cases":[
+{"s":"Sie hat sich von ___ schweren Krankheit erholt.","hint":"eine","ok":["einer"],"ar":"تعافت من مرض خطير.","why":"{sich erholen von} تأخذ Dativ، والاسم مؤنث: {einer}."},
+{"s":"Er ist gegen ___ Wirkstoff allergisch.","hint":"dieser","ok":["diesen"],"ar":"لديه حساسية من هذه المادة.","why":"{gegen} تأخذ Akkusativ، والاسم مذكر: {diesen}."},
+{"s":"Nach Meinung ___ Arztes ist keine Operation nötig.","hint":"der","ok":["des"],"ar":"يرى الطبيب أن العملية غير ضرورية.","why":"ملكية في Genitiv، والاسم مذكر: {des}."},
+{"s":"Durch ___ Bewegung stärkt man das Herz.","hint":"regelmäßig","ok":["regelmäßige"],"ar":"يقوّي المرء قلبه بالحركة المنتظمة.","why":"{durch} تأخذ Akkusativ، ومؤنث بلا أداة: النهاية {e}."},
+{"s":"Er muss auf ___ Blutdruck achten.","hint":"sein","ok":["seinen"],"ar":"عليه أن ينتبه إلى ضغط دمه.","why":"{achten auf} تأخذ Akkusativ، والاسم مذكر: {seinen}."},
+{"s":"Die Ansteckung lässt sich mit ___ Mitteln verhindern.","hint":"einfach","ok":["einfachen"],"ar":"يمكن منع العدوى بوسائل بسيطة.","why":"{mit} تأخذ Dativ، والجمع بلا أداة نهايته {en}."},
+{"s":"Der Arzt riet ihr ___ einer Kur.","hint":"حرف الجر","ok":["zu"],"ar":"نصحها الطبيب بفترة علاج واستجمام.","why":"العبارة هي {raten zu} مع Dativ."},
+{"s":"Infolge ___ Unfalls kann er nicht mehr laufen.","hint":"ein","ok":["eines"],"ar":"لم يعد قادرًا على المشي نتيجة حادث.","why":"{infolge} تأخذ Genitiv، والاسم مذكر: {eines}."}
+],
+"paras":[
+{"title":"قصة إرهاق","why":"حياتها المرهقة، ثم علامات التحذير، ثم {erst als}، و{dieser} تعود على الطبيب، ثم {heute}.","parts":["Frau Albers arbeitete jahrelang sechzig Stunden pro Woche.","Die ersten Warnzeichen wie Schlaflosigkeit und Kopfschmerzen ignorierte sie.","Erst als sie eines Morgens nicht mehr aufstehen konnte, ging sie zum Arzt.","Dieser stellte ein Burnout fest und schrieb sie für mehrere Wochen krank.","Heute arbeitet sie in Teilzeit und achtet bewusst auf Pausen."]},
+{"title":"كيف يعمل التطعيم","why":"{dazu} تعود على الهدف، ثم {daraufhin}، ثم ما يحدث لاحقًا، ثم النتيجة مع {dadurch}.","parts":["Eine Impfung bereitet den Körper auf einen Krankheitserreger vor.","Dazu wird ihm eine harmlose Form dieses Erregers gezeigt.","Das Immunsystem bildet daraufhin Abwehrstoffe.","Kommt der echte Erreger später in den Körper, wird er schnell erkannt.","Dadurch verläuft die Krankheit meist milder oder bricht gar nicht aus."]}
+],
+"writing":[
+{"title":"ضريبة على السكر؟","task":"يناقش منتدى: هل ينبغي فرض ضريبة أعلى على المشروبات السكرية؟ اكتب مشاركتك.","points":["رأيك","سببان","رد على المعارضين","اقتراح إضافي"],"phrases":["Ich halte … für sinnvoll.","Zum einen … Zum anderen …","Gegner behaupten zwar, …"],"min":80,"model":["Ob zuckerhaltige Getränke höher besteuert werden sollten, wird seit Jahren diskutiert. Ich halte eine solche Steuer für sinnvoll. Zum einen essen die meisten Menschen mehr Zucker, als ihnen guttut, und die Folgen wie Übergewicht oder Diabetes belasten das Gesundheitssystem. Zum anderen reagieren Hersteller auf höhere Kosten, indem sie ihre Rezepte ändern.","Gegner behaupten zwar, jeder müsse selbst entscheiden, was er isst. Das stimmt, doch gerade Kinder können diese Entscheidung noch nicht treffen.","Allerdings reicht eine Steuer allein nicht aus. Ebenso wichtig wäre es, gesundes Essen in Schulen billiger anzubieten und besser über Ernährung zu informieren."]},
+{"title":"شكوى إلى نادٍ رياضي","task":"تُلغى دورة الظهر في ناديك كثيرًا. اكتب شكوى.","points":["ما المشكلة","لماذا تزعجك","ماذا تطلب","ماذا لو لم يتحقق طلبك"],"phrases":["ohne dass wir vorher informiert wurden","Ich bitte Sie daher, …","Sollte das nicht möglich sein, …"],"min":80,"model":["Sehr geehrte Damen und Herren,","seit einem Jahr bin ich Mitglied in Ihrem Fitnessstudio und war bisher sehr zufrieden. In den letzten sechs Wochen ist der Rückenkurs am Mittwoch jedoch viermal ausgefallen, ohne dass wir vorher informiert wurden. Für mich ist das besonders ärgerlich, weil mir mein Arzt gerade diesen Kurs empfohlen hat.","Ich bitte Sie daher, einen Ersatz für die kranke Trainerin zu finden. Sollte das nicht möglich sein, erwarte ich, dass mir ein Teil des Beitrags erstattet wird. Außerdem wäre es hilfreich, wenn Sie Ausfälle künftig per E-Mail ankündigen würden.","Ich freue mich auf Ihre Antwort.","Mit freundlichen Grüßen","Adam Jaber"]}
+]},
+"umwelt":{"order":[
+{"ok":["Wenn wir früher gehandelt hätten, wäre der Schaden kleiner."],"ar":"لو تصرفنا أبكر لكان الضرر أقل.","why":"{hätten} في آخر جملة الشرط، ثم {wäre} مباشرة."},
+{"ok":["Die durch den Sturm zerstörten Häuser wurden wieder aufgebaut."],"ar":"أُعيد بناء البيوت التي دمرتها العاصفة.","why":"المعلومات الإضافية تقع بين الأداة والصفة."},
+{"ok":["Je mehr Bäume gefällt werden, desto schneller steigt die Temperatur."],"ar":"كلما قُطعت أشجار أكثر ارتفعت الحرارة أسرع.","why":"فعل جملة {je} في آخرها، وبعد {desto} المقارنة ثم الفعل."},
+{"ok":["Der Minister erklärte, man werde die Ziele erreichen."],"ar":"أعلن الوزير أن الأهداف ستتحقق.","why":"كلام منقول بلا {dass}: الفعل {werde} في الموضع الثاني."},
+{"ok":["Weder die Politik noch die Industrie will die Kosten tragen.","Weder die Industrie noch die Politik will die Kosten tragen."],"ar":"لا السياسة ولا الصناعة تريد تحمّل التكاليف.","why":"الزوج {weder … noch} ثم الفعل، والمصدر في الآخر."},
+{"ok":["Trotz strenger Gesetze wird der Fluss weiter verschmutzt."],"ar":"يستمر تلويث النهر رغم القوانين الصارمة.","why":"بعد عبارة {trotz} يأتي الفعل ثم الفاعل."},
+{"ok":["Das Abwasser muss gereinigt werden, bevor es in den Fluss gelangt."],"ar":"يجب تنقية مياه الصرف قبل أن تصل إلى النهر.","why":"فعل جملة {bevor} في آخرها."},
+{"ok":["Es gibt kaum etwas, was wichtiger ist als sauberes Wasser.","Es gibt kaum etwas, was wichtiger als sauberes Wasser ist."],"ar":"لا يكاد يوجد ما هو أهم من الماء النظيف.","why":"بعد {etwas} يأتي ضمير الوصل {was}."}
+],
+"errors":[
+{"pre":"Infolge ","bad":"des","ok":["der"],"post":" Dürre fiel die Ernte aus.","ar":"ضاع المحصول نتيجة الجفاف.","why":"{die Dürre} مؤنث في Genitiv: {der}."},
+{"pre":"Der Müll hätte getrennt werden ","bad":"müssten","ok":["müssen"],"post":".","ar":"كان يجب فرز النفايات.","why":"الفعل الناقص هنا في صيغة المصدر في آخر الجملة."},
+{"pre":"Der Experte warnt ","bad":"von","ok":["vor"],"post":" den Folgen.","ar":"يحذّر الخبير من العواقب.","why":"الفعل {warnen} يأتي مع {vor} وDativ."},
+{"pre":"Nicht nur die Luft, ","bad":"aber","ok":["sondern"],"post":" auch der Boden ist belastet.","ar":"ليس الهواء وحده ملوثًا، بل التربة أيضًا.","why":"الزوج هو {nicht nur … sondern auch}."},
+{"pre":"Der ","bad":"gestiegenen","ok":["gestiegene"],"post":" Meeresspiegel bedroht viele Inseln.","ar":"يهدد ارتفاع مستوى البحر جزرًا كثيرة.","why":"مذكر في Nominativ بعد {der}: النهاية {e}."},
+{"pre":"Auf der Erde wird es immer ","bad":"warm","ok":["wärmer"],"post":".","ar":"تزداد حرارة الأرض باستمرار.","why":"التزايد المستمر: {immer} مع صيغة المقارنة."},
+{"pre":"Man spart Energie, ","bad":"damit","ok":["indem"],"post":" man weniger heizt.","ar":"يوفّر المرء الطاقة بتقليل التدفئة.","why":"نعبّر عن الوسيلة بـ {indem}."},
+{"pre":"Die Regierung setzt sich ","bad":"um","ok":["für"],"post":" saubere Energie ein.","ar":"تعمل الحكومة من أجل طاقة نظيفة.","why":"الفعل {sich einsetzen} يأتي مع {für}."}
+],
+"cases":[
+{"s":"Der Ausstoß ___ Treibhausgasen muss sinken.","hint":"حرف الجر","ok":["von"],"ar":"يجب أن تنخفض انبعاثات غازات الدفيئة.","why":"جمع بلا أداة، فنستعمل {von} بدل Genitiv."},
+{"s":"Viele Arten sind ___ Aussterben bedroht.","hint":"von + das","ok":["vom"],"ar":"أنواع كثيرة مهددة بالانقراض.","why":"{von} تأخذ Dativ: {von dem} تصبح {vom}."},
+{"s":"Die Folgen ___ Klimawandels sind spürbar.","hint":"der","ok":["des"],"ar":"آثار تغيّر المناخ محسوسة.","why":"ملكية في Genitiv، والاسم مذكر: {des}."},
+{"s":"Wir müssen ___ erneuerbare Energien umsteigen.","hint":"حرف الجر","ok":["auf"],"ar":"يجب أن ننتقل إلى الطاقات المتجددة.","why":"الفعل {umsteigen} يأتي مع {auf} وAkkusativ."},
+{"s":"Mithilfe ___ Sonnenenergie wird das Haus geheizt.","hint":"die","ok":["der"],"ar":"يُدفّأ البيت بالطاقة الشمسية.","why":"{mithilfe} تأخذ Genitiv، والاسم مؤنث: {der}."},
+{"s":"Das Land leidet unter einer ___ Dürre.","hint":"lang","ok":["langen"],"ar":"تعاني البلاد من جفاف طويل.","why":"Dativ بعد {einer}: النهاية {en}."},
+{"s":"Einige ___ Tierarten sind verschwunden.","hint":"selten","ok":["seltene"],"ar":"اختفت بعض أنواع الحيوانات النادرة.","why":"بعد {einige} في Nominativ تأتي {e}."},
+{"s":"Man kann auf ___ Flug verzichten.","hint":"ein","ok":["einen"],"ar":"يمكن الاستغناء عن رحلة بالطائرة.","why":"{verzichten auf} تأخذ Akkusativ، والاسم مذكر: {einen}."}
+],
+"paras":[
+{"title":"عودة غابة","why":"القطع أولًا، ثم العواقب، ثم {daraufhin}، ثم ما فعله المتطوعون، ثم {inzwischen}.","parts":["Vor dreißig Jahren wurde der Wald am Stadtrand fast vollständig abgeholzt.","Die Folgen zeigten sich bald: Nach jedem starken Regen wurden die Keller überflutet.","Daraufhin beschloss die Gemeinde, wieder Bäume zu pflanzen.","Freiwillige setzten innerhalb von zwei Jahren zehntausend junge Bäume.","Inzwischen sind sie so groß, dass sogar seltene Vögel zurückgekehrt sind."]},
+{"title":"السفر بالطائرة والمناخ","why":"الفكرة العامة، ثم {trotzdem}، ثم السبب مع {ein Grund dafür}، ثم الحل، ثم شرطه مع {allerdings}.","parts":["Fliegen gehört zu den klimaschädlichsten Arten zu reisen.","Trotzdem steigt die Zahl der Passagiere von Jahr zu Jahr.","Ein Grund dafür sind die niedrigen Preise vieler Fluggesellschaften.","Würde man Flüge höher besteuern, stiegen vielleicht mehr Menschen auf die Bahn um.","Voraussetzung wäre allerdings, dass Züge pünktlicher und günstiger werden."]}
+],
+"writing":[
+{"title":"مركز بلا سيارات؟","task":"يناقش منتدى منع السيارات في وسط المدينة. اكتب مشاركتك.","points":["رأيك","ميزتان","من يحتاج إلى استثناء","شرط النجاح"],"phrases":["Ich bin dafür, auch wenn …","Man darf jedoch nicht vergessen, dass …","Vor allem aber …"],"min":80,"model":["In vielen Städten wird überlegt, Autos aus dem Zentrum zu verbannen. Ich bin dafür, auch wenn ich selbst gern Auto fahre. Ohne den ständigen Verkehr wäre die Luft sauberer, und auf den Straßen hätten Cafés, Bäume und Spielplätze Platz.","Man darf jedoch nicht vergessen, dass nicht jeder auf das Auto verzichten kann. Für ältere Menschen, Handwerker und Lieferdienste müsste es Ausnahmen geben.","Vor allem aber muss zuerst der öffentliche Nahverkehr ausgebaut werden. Nur wenn Busse und Bahnen häufig und zuverlässig fahren, werden die Bürger eine solche Maßnahme akzeptieren."]},
+{"title":"قناة ملوثة","task":"لاحظت أن ماء القناة قرب بيتك ملوث. اكتب إلى البلدية.","points":["ماذا لاحظت ومنذ متى","تخمينك","لماذا الأمر عاجل","طلبك"],"phrases":["Ich wende mich mit einer dringenden Bitte an Sie.","Ich vermute, dass …","Könnten Sie … untersuchen lassen?"],"min":80,"model":["Sehr geehrte Damen und Herren,","als Anwohnerin der Uferstraße wende ich mich mit einer dringenden Bitte an Sie. Seit etwa drei Wochen riecht das Wasser im Kanal unangenehm, und gestern habe ich mehrere tote Fische entdeckt. Ich vermute, dass Abwasser aus der Fabrik in den Kanal gelangt, kann es aber nicht beweisen.","Da hier im Sommer viele Kinder spielen, mache ich mir große Sorgen. Könnten Sie das Wasser bitte so schnell wie möglich untersuchen lassen? Sinnvoll wäre außerdem, bis dahin ein Warnschild aufzustellen. Gern zeige ich Ihren Mitarbeitern die genaue Stelle.","Über eine baldige Rückmeldung würde ich mich freuen.","Mit freundlichen Grüßen","Salma Aziz"]}
+]},
+"medien":{"order":[
+{"ok":["Viele Nutzer wissen nicht, was mit ihren Daten geschieht."],"ar":"لا يعرف كثير من المستخدمين ما يحدث لبياناتهم.","why":"سؤال غير مباشر يبدأ بـ {was}، وفعله في الآخر."},
+{"ok":["Die Autorin, deren Blog ich lese, hat einen Preis gewonnen."],"ar":"فازت بجائزة الكاتبة التي أقرأ مدونتها.","why":"{deren} يأتي بعده الاسم بلا أداة، ثم الفاعل، والفعل في الآخر."},
+{"ok":["Nicht alles, was im Internet steht, entspricht der Wahrheit."],"ar":"ليس كل ما في الإنترنت مطابقًا للحقيقة.","why":"بعد {alles} يأتي {was}، وجملة الوصل بين فاصلتين."},
+{"ok":["Laut einer Studie verbringen Jugendliche täglich drei Stunden online.","Laut einer Studie verbringen Jugendliche drei Stunden täglich online."],"ar":"وفق دراسة يقضي المراهقون ثلاث ساعات يوميًا على الإنترنت.","why":"بعد عبارة {laut} يأتي الفعل ثم الفاعل."},
+{"ok":["Statt die Quelle zu prüfen, hat er die Nachricht weitergeleitet."],"ar":"أعاد إرسال الخبر بدلًا من أن يتحقق من المصدر.","why":"بعد عبارة {statt … zu} يأتي المساعد مباشرة."},
+{"ok":["Das Konto wurde gesperrt, ohne dass wir informiert wurden."],"ar":"أُغلق الحساب دون إبلاغنا.","why":"الفاعلان مختلفان، فتأتي {ohne dass} والفعل المصرّف في الآخر."},
+{"ok":["Der Journalist soll einen falschen Namen benutzt haben."],"ar":"يُقال إن الصحفي استعمل اسمًا مستعارًا.","why":"بعد {soll} يقع التصريف الثالث ثم {haben} في الآخر."},
+{"ok":["Es ist fraglich, ob sich das Gesetz durchsetzen lässt.","Es ist fraglich, ob das Gesetz sich durchsetzen lässt."],"ar":"من المشكوك فيه أن يمكن تطبيق القانون.","why":"{sich lassen} في جملة فرعية: المصدر ثم {lässt} في الآخر."}
+],
+"errors":[
+{"pre":"Alles, ","bad":"das","ok":["was"],"post":" er schreibt, ist erfunden.","ar":"كل ما يكتبه مختلق.","why":"بعد {alles} نستعمل ضمير الوصل {was}."},
+{"pre":"Der Artikel geht ","bad":"auf","ok":["von"],"post":" falschen Zahlen aus.","ar":"ينطلق المقال من أرقام خاطئة.","why":"الفعل {ausgehen} يأتي مع {von} وDativ."},
+{"pre":"Der Blogger, ","bad":"deren","ok":["dessen"],"post":" Videos ich mag, wohnt in Wien.","ar":"المدوّن الذي تعجبني مقاطعه يسكن في فيينا.","why":"الاسم قبل الفاصلة مذكر: {dessen}."},
+{"pre":"Man sollte Nachrichten prüfen, ","bad":"obwohl","ok":["bevor","ehe"],"post":" man sie teilt.","ar":"ينبغي التحقق من الأخبار قبل مشاركتها.","why":"الترتيب الزمني يحتاج إلى {bevor}."},
+{"pre":"Das Video wurde gelöscht, ohne ","bad":"zu","ok":["dass"],"post":" jemand gefragt wurde.","ar":"حُذف الفيديو دون أن يُسأل أحد.","why":"الفاعلان مختلفان، فنستعمل {ohne dass}."},
+{"pre":"Ich verlasse mich nicht ","bad":"an","ok":["auf"],"post":" diese Quelle.","ar":"لا أعتمد على هذا المصدر.","why":"الفعل {sich verlassen} يأتي مع {auf}."},
+{"pre":"Die Daten werden ","bad":"automatische","ok":["automatisch"],"post":" gespeichert.","ar":"تُحفظ البيانات تلقائيًا.","why":"الكلمة تصف الفعل لا الاسم، فلا تأخذ نهاية."},
+{"pre":"Viele ","bad":"Jugendlichen","ok":["Jugendliche"],"post":" folgen ihm im Netz.","ar":"يتابعه كثير من المراهقين على الشبكة.","why":"بعد {viele} في Nominativ تأتي {e}."}
+],
+"cases":[
+{"s":"Die Glaubwürdigkeit ___ Quelle ist wichtig.","hint":"die","ok":["der"],"ar":"مصداقية المصدر مهمة.","why":"ملكية في Genitiv، والاسم مؤنث: {der}."},
+{"s":"In ___ sozialen Netzwerken wird viel gestritten.","hint":"die","ok":["den"],"ar":"تكثر المشاحنات في الشبكات الاجتماعية.","why":"مكان ثابت، والاسم جمع في Dativ: {den}."},
+{"s":"Ich habe mich für ___ Online-Kurs angemeldet.","hint":"ein","ok":["einen"],"ar":"سجّلت في دورة على الإنترنت.","why":"{für} تأخذ Akkusativ، والاسم مذكر: {einen}."},
+{"s":"Er warnt vor ___ Nachrichten.","hint":"falsch","ok":["falschen"],"ar":"يحذّر من الأخبار الكاذبة.","why":"{warnen vor} تأخذ Dativ، والجمع بلا أداة نهايته {en}."},
+{"s":"Der Zugriff ___ die Daten ist geschützt.","hint":"حرف الجر","ok":["auf"],"ar":"الوصول إلى البيانات محمي.","why":"الاسم {der Zugriff} يأتي مع {auf} وAkkusativ."},
+{"s":"Angesichts ___ Kritik löschte sie den Beitrag.","hint":"die","ok":["der"],"ar":"حذفت المنشور أمام الانتقادات.","why":"{angesichts} تأخذ Genitiv، والاسم مؤنث: {der}."},
+{"s":"Viele ___ Zeitungen haben Probleme.","hint":"klein","ok":["kleine"],"ar":"تعاني صحف صغيرة كثيرة من مشكلات.","why":"بعد {viele} في Nominativ تأتي {e}."},
+{"s":"Das ist ein Film, ___ Ende mich überrascht hat.","hint":"ضمير الملكية","ok":["dessen"],"ar":"هذا فيلم فاجأتني نهايته.","why":"{der Film} مذكر: {dessen}."}
+],
+"paras":[
+{"title":"صورة كاذبة","why":"الصورة أولًا، و{es} تعود عليها، ثم {erst eine Journalistin}، و{sie} تعود على الصحفية، ثم العبرة.","parts":["Vor einigen Tagen verbreitete sich im Netz das Foto eines Hais in einer überfluteten Straße.","Tausende Menschen teilten es, ohne die Quelle zu prüfen.","Erst eine Journalistin fand heraus, dass das Bild bearbeitet worden war.","Obwohl sie den Fehler sofort öffentlich machte, kursierte das Foto noch wochenlang.","Der Fall zeigt, wie schwer sich falsche Nachrichten stoppen lassen."]},
+{"title":"مستقبل الجرائد","why":"الظاهرة، ثم سببها مع {das liegt daran}، ثم رد الناشرين، ثم العائق مع {jedoch}، ثم الخلاصة.","parts":["Die Zahl der gedruckten Zeitungen sinkt seit Jahren.","Das liegt vor allem daran, dass junge Leser ihre Nachrichten online suchen.","Die Verlage haben darauf reagiert und bieten digitale Abonnements an.","Viele Nutzer sind jedoch nicht bereit, dafür zu bezahlen.","Deshalb bleibt offen, wie guter Journalismus künftig finanziert werden soll."]}
+],
+"writing":[
+{"title":"الهواتف في المدرسة","task":"يناقش منتدى منع الهواتف في المدارس. اكتب مشاركتك.","points":["رأيك","فائدة الهاتف","مشكلته","حل وسط"],"phrases":["Ich halte … für übertrieben.","Andererseits lässt sich nicht leugnen, dass …","Deshalb schlage ich einen Kompromiss vor: …"],"min":80,"model":["Handys in der Schule sind ein Thema, bei dem Eltern und Lehrer oft streiten. Ich halte ein generelles Verbot für übertrieben. Smartphones sind Teil unseres Alltags, und Kinder müssen lernen, vernünftig damit umzugehen. Im Unterricht können sie durchaus nützlich sein, etwa um Informationen zu suchen.","Andererseits lässt sich nicht leugnen, dass viele Schüler durch Nachrichten und Spiele abgelenkt werden. Auch in den Pausen unterhalten sie sich weniger miteinander.","Deshalb schlage ich einen Kompromiss vor: Während des Unterrichts bleiben die Geräte ausgeschaltet in der Tasche, es sei denn, die Lehrkraft erlaubt sie ausdrücklich. So lernen die Schüler sowohl Konzentration als auch einen sinnvollen Umgang mit Medien."]},
+{"title":"خطأ في مقال","task":"نشرت الجريدة مقالًا فيه أخطاء عن احتفال حيّك. اكتب إلى هيئة التحرير.","points":["أي مقال تقصد","ما الخطأ وما الصحيح","لماذا يهمك الأمر","طلبك"],"phrases":["Mit Interesse habe ich … gelesen.","Sie schreiben, … sei …","In Wirklichkeit …"],"min":80,"model":["Sehr geehrte Redaktion,","mit Interesse habe ich Ihren Artikel über unser Stadtteilfest gelesen. Leider enthält er einige Fehler, die ich gern richtigstellen möchte. Sie schreiben, das Fest sei von der Stadt finanziert worden. In Wirklichkeit wurde es ausschließlich durch Spenden und ehrenamtliche Arbeit ermöglicht. Außerdem waren nicht hundert, sondern über vierhundert Besucher da.","Für die vielen Helfer, die monatelang geplant haben, ist eine solche Darstellung enttäuschend. Ich möchte Sie daher bitten, die Angaben in der nächsten Ausgabe zu korrigieren. Falls Sie weitere Informationen oder Fotos benötigen, stehe ich Ihnen gern zur Verfügung.","Mit freundlichen Grüßen","Tarek Hamdan"]}
+]},
+"gesellschaft":{"order":[
+{"ok":["Das neue Gesetz, über das viel diskutiert wurde, tritt morgen in Kraft."],"ar":"يبدأ غدًا سريان القانون الجديد الذي دار حوله نقاش كثير.","why":"حرف الجر {über} يسبق ضمير الوصل، والعبارة هي {in Kraft treten}."},
+{"ok":["Angesichts der hohen Mieten ziehen viele Familien aufs Land."],"ar":"تنتقل عائلات كثيرة إلى الريف نظرًا إلى الإيجارات المرتفعة.","why":"بعد عبارة {angesichts} يأتي الفعل ثم الفاعل."},
+{"ok":["Er behauptet, nie gegen das Gesetz verstoßen zu haben.","Er behauptet, gegen das Gesetz nie verstoßen zu haben."],"ar":"يزعم أنه لم يخالف القانون قط.","why":"مصدر في الماضي: التصريف الثالث ثم {zu haben} في الآخر."},
+{"ok":["Zwar ist die Arbeitslosigkeit gesunken, aber die Armut bleibt."],"ar":"صحيح أن البطالة انخفضت، لكن الفقر باقٍ.","why":"بعد {zwar} في أول الجملة يأتي الفعل، و{aber} لا تغيّر الترتيب."},
+{"ok":["Die Demonstranten forderten, dass die Löhne erhöht werden."],"ar":"طالب المتظاهرون برفع الأجور.","why":"المجهول في جملة {dass}: التصريف الثالث ثم {werden}."},
+{"ok":["Wer sich engagieren möchte, kann sich beim Verein melden."],"ar":"من يريد المشاركة يمكنه التواصل مع الجمعية.","why":"جملة {wer} فعلها في الآخر، ثم يأتي الفعل الرئيسي."},
+{"ok":["Integration gelingt nur, wenn beide Seiten aufeinander zugehen."],"ar":"لا ينجح الاندماج إلا إذا اقترب الطرفان أحدهما من الآخر.","why":"الفعل المنفصل متصل في آخر جملة {wenn}."},
+{"ok":["Ohne ehrenamtliche Helfer könnte das Fest nicht stattfinden."],"ar":"لولا المتطوعون لما أمكن إقامة الاحتفال.","why":"بعد عبارة {ohne} يأتي الفعل، والمصدر في الآخر."}
+],
+"errors":[
+{"pre":"Das Gesetz trat im Januar ","bad":"an","ok":["in"],"post":" Kraft.","ar":"بدأ سريان القانون في يناير.","why":"العبارة هي {in Kraft treten}."},
+{"pre":"Ein ","bad":"Obdachlose","ok":["Obdachloser"],"post":" bat um Hilfe.","ar":"طلب أحد المشردين المساعدة.","why":"اسم أصله صفة، ومذكر بعد {ein}: النهاية {er}."},
+{"pre":"Die Stadt braucht mehr Wohnungen, ","bad":"wie","ok":["als"],"post":" gebaut werden.","ar":"تحتاج المدينة إلى مساكن أكثر مما يُبنى.","why":"بعد صيغة المقارنة {mehr} نستعمل {als}."},
+{"pre":"Im Gegensatz ","bad":"mit","ok":["zu"],"post":" früher heiraten die Menschen später.","ar":"يتزوج الناس في سن متأخرة خلافًا للماضي.","why":"العبارة هي {im Gegensatz zu}."},
+{"pre":"Die Demonstration ","bad":"findet","ok":["fand"],"post":" gestern trotz des Regens statt.","ar":"أُقيمت المظاهرة أمس رغم المطر.","why":"{gestern} تدل على الماضي: {fand … statt}."},
+{"pre":"Die Kritik ","bad":"am","ok":["an"],"post":" den Plänen wächst.","ar":"يزداد النقد الموجه إلى الخطط.","why":"{am} تعني {an dem}، والأداة {den} موجودة، فتكفي {an}."},
+{"pre":"Es ist ungerecht, dass Frauen weniger ","bad":"verdient","ok":["verdienen"],"post":".","ar":"ليس من العدل أن تكسب النساء أقل.","why":"الفاعل جمع: {verdienen}."},
+{"pre":"Er setzt sich dafür ein, ","bad":"damit","ok":["dass"],"post":" alle die gleichen Chancen haben.","ar":"يعمل على أن يحصل الجميع على الفرص نفسها.","why":"بعد {dafür} تأتي جملة {dass}."}
+],
+"cases":[
+{"s":"Die Rechte ___ Kindes müssen geschützt werden.","hint":"ein","ok":["eines"],"ar":"يجب حماية حقوق الطفل.","why":"ملكية في Genitiv، والاسم محايد: {eines}."},
+{"s":"Er kämpft gegen ___ Rassismus im Alltag.","hint":"der","ok":["den"],"ar":"يناضل ضد العنصرية في الحياة اليومية.","why":"{gegen} تأخذ Akkusativ، والاسم مذكر: {den}."},
+{"s":"Aufgrund ___ neuen Gesetzes ändert sich viel.","hint":"das","ok":["des"],"ar":"يتغير الكثير بسبب القانون الجديد.","why":"{aufgrund} تأخذ Genitiv، والاسم محايد: {des}."},
+{"s":"Der Verein hilft ___ Menschen.","hint":"geflüchtet","ok":["geflüchteten"],"ar":"تساعد الجمعية اللاجئين.","why":"{helfen} يأخذ Dativ، والجمع بلا أداة نهايته {en}."},
+{"s":"Die Mehrheit ist mit ___ Reform einverstanden.","hint":"die","ok":["der"],"ar":"الأغلبية موافقة على الإصلاح.","why":"{einverstanden mit} تأخذ Dativ، والاسم مؤنث: {der}."},
+{"s":"Alle ___ Bürger dürfen wählen.","hint":"volljährig","ok":["volljährigen"],"ar":"يحق لكل المواطنين البالغين أن ينتخبوا.","why":"بعد {alle} تأتي النهاية {en}."},
+{"s":"Sie engagiert sich ___ den Umweltschutz.","hint":"حرف الجر","ok":["für"],"ar":"تعمل من أجل حماية البيئة.","why":"الفعل {sich engagieren} يأتي مع {für}."},
+{"s":"Es mangelt an ___ Wohnraum.","hint":"bezahlbar","ok":["bezahlbarem"],"ar":"هناك نقص في المساكن ذات الإيجار المعقول.","why":"{mangeln an} تأخذ Dativ، ومذكر بلا أداة: النهاية {em}."}
+],
+"paras":[
+{"title":"بيت للأجيال","why":"البيت، ثم الاتفاق، ثم المثال، و{diese} تعود على الجارة، ثم الخلاصة مع {also}.","parts":["In einem Haus in Freiburg leben Studierende und Senioren unter einem Dach.","Die Miete ist niedrig, dafür helfen die Jüngeren den Älteren im Alltag.","Eine Studentin kauft zum Beispiel jeden Montag für ihre Nachbarin ein.","Diese bringt ihr im Gegenzug das Kochen bei.","Von dem Modell profitieren also beide Generationen."]},
+{"title":"رسالة قارئ","why":"ما قاله المقال، ثم الاعتراض على {dieser Aussage}، ثم المثال، و{sie} تعود على الشباب، ثم الطلب مع {daher}.","parts":["In Ihrem Artikel vom Montag behaupten Sie, die Jugend interessiere sich nicht für Politik.","Dieser Aussage möchte ich entschieden widersprechen.","In meinem Bekanntenkreis engagieren sich viele junge Leute ehrenamtlich.","Sie gehen zwar nicht in Parteien, organisieren aber Demonstrationen und Hilfsprojekte.","Es wäre daher wünschenswert, dass Ihre Zeitung auch darüber berichtet."]}
+],
+"writing":[
+{"title":"سنة خدمة إلزامية؟","task":"يناقش منتدى: هل ينبغي أن يؤدي كل الشباب سنة خدمة اجتماعية؟ اكتب مشاركتك.","points":["ما يؤيد الفكرة","تجربة أو مثال","رأيك","بديل"],"phrases":["Auf den ersten Blick klingt das überzeugend.","Trotzdem bin ich gegen …","Besser wäre es, …"],"min":80,"model":["Immer wieder wird gefordert, dass alle jungen Menschen ein soziales Jahr leisten. Auf den ersten Blick klingt das überzeugend: Sie würden Verantwortung übernehmen, andere Lebenswelten kennenlernen und Einrichtungen unterstützen, denen Personal fehlt. Ich habe selbst ein Jahr in einem Pflegeheim gearbeitet und dabei mehr gelernt als in manchem Schuljahr.","Trotzdem bin ich gegen eine Pflicht. Wer zu etwas gezwungen wird, hilft selten mit Freude, und darunter leiden am Ende die Menschen, um die es eigentlich geht.","Besser wäre es, freiwilliges Engagement attraktiver zu machen, zum Beispiel durch eine angemessene Bezahlung."]},
+{"title":"اعتذار عن منصب","task":"عرض عليك السيد برانت رئاسة جمعية الحي، لكنك لا تستطيع قبولها.","points":["الشكر","سبب الرفض","ما يمكنك تقديمه","مرشح بديل"],"phrases":["Vielen Dank für Ihr Vertrauen.","Ich muss Ihnen leider absagen.","Gern helfe ich jedoch weiterhin …"],"min":80,"model":["Sehr geehrter Herr Brandt,","vielen Dank für Ihr Vertrauen und für das Angebot, im nächsten Jahr die Leitung unseres Nachbarschaftsvereins zu übernehmen. Ich habe lange darüber nachgedacht, muss Ihnen aber leider absagen. Seit Kurzem pflege ich meine Mutter, und neben dem Beruf bleibt mir kaum noch Zeit. Eine so wichtige Aufgabe möchte ich nicht nur halbherzig erfüllen.","Gern helfe ich jedoch weiterhin bei einzelnen Veranstaltungen, etwa beim Sommerfest. Für die Leitung könnte ich mir Frau Novak gut vorstellen. Sie ist engagiert, gut organisiert und bei allen beliebt.","Ich hoffe auf Ihr Verständnis und wünsche dem Verein weiterhin viel Erfolg.","Mit freundlichen Grüßen","Rami Khoury"]}
+]},
+"studium":{"order":[
+{"ok":["Die Hausarbeit muss bis Ende des Monats abgegeben werden."],"ar":"يجب تسليم البحث قبل نهاية الشهر.","why":"المجهول مع الفعل الناقص: التصريف الثالث ثم {werden}."},
+{"ok":["Hätte ich rechtzeitig angefangen, wäre ich jetzt fertig."],"ar":"لو بدأت في الوقت المناسب لكنت قد انتهيت الآن.","why":"شرط بلا {wenn} يبدأ بـ {hätte}، ثم {wäre} بعد الفاصلة."},
+{"ok":["Sie hat das Studium abgebrochen, um eine Firma zu gründen."],"ar":"تركت الدراسة لتؤسس شركة.","why":"في {um … zu} يقع المصدر في الآخر."},
+{"ok":["Der Professor, bei dem ich die Prüfung ablege, ist streng."],"ar":"الأستاذ الذي أؤدي الامتحان عنده صارم.","why":"حرف الجر {bei} يسبق ضمير الوصل {dem}."},
+{"ok":["Nicht nur die Theorie, sondern auch die Praxis ist wichtig."],"ar":"ليست النظرية وحدها مهمة، بل التطبيق أيضًا.","why":"الزوج هو {nicht nur … sondern auch}."},
+{"ok":["Es hängt von den Noten ab, ob man einen Platz bekommt."],"ar":"يتوقف الحصول على مقعد على الدرجات.","why":"البادئة {ab} في آخر الجملة الأولى، وفعل جملة {ob} في الآخر."},
+{"ok":["Die an der Universität angebotenen Kurse sind kostenlos."],"ar":"الدورات المقدمة في الجامعة مجانية.","why":"المعلومات الإضافية بين الأداة والصفة."},
+{"ok":["Nachdem das Stipendium bewilligt worden war, konnte sie beruhigt studieren."],"ar":"بعد الموافقة على المنحة استطاعت أن تدرس مطمئنة.","why":"المجهول في الماضي الأسبق: التصريف الثالث ثم {worden war}."}
+],
+"errors":[
+{"pre":"Das ist der Professor, ","bad":"den","ok":["dessen"],"post":" Vorlesung ich besuche.","ar":"هذا هو الأستاذ الذي أحضر محاضرته.","why":"علاقة ملكية ومذكر: {dessen}."},
+{"pre":"Er hat sein Studium beendet, ohne einen Abschluss zu ","bad":"gemacht","ok":["machen"],"post":".","ar":"أنهى دراسته دون الحصول على شهادة.","why":"بعد {zu} يأتي المصدر."},
+{"pre":"Aufgrund ","bad":"seinen","ok":["seiner"],"post":" guten Noten bekam er ein Stipendium.","ar":"حصل على منحة بفضل درجاته الجيدة.","why":"{aufgrund} تأخذ Genitiv، والاسم جمع: {seiner}."},
+{"pre":"Ich hätte mehr lernen ","bad":"gesollt","ok":["sollen"],"post":".","ar":"كان ينبغي أن أذاكر أكثر.","why":"مع فعل ثانٍ يأتي الفعل الناقص مصدرًا."},
+{"pre":"Die Ergebnisse müssen genau ","bad":"überprüfen","ok":["überprüft"],"post":" werden.","ar":"يجب مراجعة النتائج بدقة.","why":"المجهول يحتاج إلى التصريف الثالث."},
+{"pre":"Sie beschäftigt sich ","bad":"für","ok":["mit"],"post":" moderner Literatur.","ar":"تنشغل بالأدب الحديث.","why":"الفعل {sich beschäftigen} يأتي مع {mit}."},
+{"pre":"Je früher man anfängt, ","bad":"dann","ok":["desto","umso"],"post":" besser.","ar":"كلما بدأ المرء أبكر كان ذلك أفضل.","why":"الزوج هو {je … desto}."},
+{"pre":"Die Bibliothek steht allen Studenten ","bad":"zu","ok":["zur"],"post":" Verfügung.","ar":"المكتبة متاحة لكل الطلاب.","why":"العبارة هي {zur Verfügung stehen}."}
+],
+"cases":[
+{"s":"Sie hält einen Vortrag über ___ Einfluss der Medien.","hint":"der","ok":["den"],"ar":"تلقي محاضرة عن تأثير وسائل الإعلام.","why":"{über} بمعنى «عن» تأخذ Akkusativ، والاسم مذكر: {den}."},
+{"s":"Am Ende ___ Semesters gibt es Prüfungen.","hint":"das","ok":["des"],"ar":"هناك امتحانات في نهاية الفصل الدراسي.","why":"ملكية في Genitiv، والاسم محايد: {des}."},
+{"s":"Ich bin mit ___ Betreuer sehr zufrieden.","hint":"mein","ok":["meinem"],"ar":"أنا راضٍ جدًا عن مشرفي.","why":"{mit} تأخذ Dativ، والاسم مذكر: {meinem}."},
+{"s":"Für die Arbeit braucht man ___ Quellen.","hint":"zuverlässig","ok":["zuverlässige"],"ar":"يحتاج البحث إلى مصادر موثوقة.","why":"جمع في Akkusativ بلا أداة: النهاية {e}."},
+{"s":"Er nahm an ___ Austauschprogramm teil.","hint":"ein","ok":["einem"],"ar":"شارك في برنامج تبادل.","why":"{teilnehmen an} تأخذ Dativ، والاسم محايد: {einem}."},
+{"s":"Das Stipendium gilt für die Dauer ___ Jahres.","hint":"ein","ok":["eines"],"ar":"المنحة صالحة لمدة سنة.","why":"ملكية في Genitiv، والاسم محايد: {eines}."},
+{"s":"Das Interesse ___ diesem Fach wächst.","hint":"حرف الجر","ok":["an"],"ar":"يزداد الاهتمام بهذه المادة.","why":"الاسم {das Interesse} يأتي مع {an} وDativ."},
+{"s":"Einer ___ Studenten stellte eine gute Frage.","hint":"die","ok":["der"],"ar":"طرح أحد الطلاب سؤالًا جيدًا.","why":"«واحد من» مع جمع في Genitiv: {der}."}
+],
+"paras":[
+{"title":"تغيير التخصص","why":"بداية الدراسة، ثم الملل، ثم التردد، ثم {als er es endlich tat}، ثم {heute}.","parts":["Nach dem Abitur begann Faris auf Wunsch seiner Eltern ein Jurastudium.","Schon im zweiten Semester merkte er, dass ihn Gesetze langweilten.","Monatelang zögerte er, mit seinen Eltern darüber zu sprechen.","Als er es endlich tat, reagierten sie überraschend verständnisvoll.","Heute studiert er Architektur und bereut den Wechsel nicht."]},
+{"title":"خطوات كتابة بحث","why":"{am Anfang}، و{diese} تعود على السؤال، ثم المخطط، ثم {erst danach}، ثم {zum Schluss}.","parts":["Am Anfang einer Hausarbeit steht eine möglichst genaue Frage.","Ist diese formuliert, sucht man passende Literatur in der Bibliothek.","Auf dieser Grundlage entsteht eine Gliederung.","Erst danach beginnt man mit dem eigentlichen Schreiben.","Zum Schluss werden alle Quellen überprüft und im Literaturverzeichnis aufgeführt."]}
+],
+"writing":[
+{"title":"التعليم عبر الإنترنت","task":"يناقش منتدى: محاضرات عبر الإنترنت أم في القاعة؟ اكتب مشاركتك.","points":["مزايا الإنترنت","رأيك وسببه","تجربة شخصية","الحل الأمثل"],"phrases":["Das hat unbestreitbare Vorteile.","Dennoch würde ich mich … entscheiden.","Ideal wäre aus meiner Sicht …"],"min":80,"model":["Viele Universitäten bieten ihre Vorlesungen inzwischen auch online an. Das hat unbestreitbare Vorteile. Wer arbeiten muss oder weit entfernt wohnt, kann sich die Zeit frei einteilen und schwierige Stellen so oft ansehen, wie er möchte.","Dennoch würde ich mich immer für den Unterricht vor Ort entscheiden. Vor dem Bildschirm lasse ich mich leicht ablenken, und Fragen stelle ich dort viel seltener. Vor allem fehlt mir der Austausch mit anderen Studierenden, denn viele Dinge habe ich erst im Gespräch nach der Vorlesung wirklich verstanden.","Ideal wäre aus meiner Sicht eine Kombination: Vorlesungen könnten aufgezeichnet werden, während Seminare weiterhin in der Universität stattfinden."]},
+{"title":"تمديد موعد التسليم","task":"لا تستطيع تسليم بحثك في الموعد. اكتب إلى الأستاذ ليندنر.","points":["أي بحث وأي موعد","سبب التأخر","ما أنجزته حتى الآن","طلب التمديد"],"phrases":["Leider war ich … krank und konnte daher …","Es fehlt jedoch noch …","Wäre es möglich, … zu verlängern?"],"min":80,"model":["Sehr geehrter Herr Professor Lindner,","ich nehme an Ihrem Seminar über Stadtgeschichte teil und schreibe zurzeit meine Hausarbeit, die am 15. Juli abgegeben werden muss. Leider war ich in den letzten zwei Wochen krank und konnte daher kaum daran arbeiten. Ein Attest meines Arztes habe ich dieser E-Mail beigefügt.","Die Gliederung und die ersten beiden Kapitel sind bereits fertig, es fehlt jedoch noch die Auswertung der Interviews. Wäre es möglich, die Frist um zehn Tage zu verlängern? Selbstverständlich schicke ich Ihnen die fertigen Teile gern schon jetzt.","Für Ihr Verständnis wäre ich Ihnen sehr dankbar.","Mit freundlichen Grüßen","Dina Malik"]}
+]},
+"reisen":{"order":[
+{"ok":["Hätten wir den Flug früher gebucht, wäre er billiger gewesen."],"ar":"لو حجزنا الرحلة أبكر لكانت أرخص.","why":"شرط بلا {wenn} يبدأ بـ {hätten}، ثم {wäre} بعد الفاصلة."},
+{"ok":["Falls der Zug ausfällt, wird Ihnen das Geld erstattet.","Falls der Zug ausfällt, wird das Geld Ihnen erstattet."],"ar":"إذا أُلغي القطار فسيُعاد إليكم المال.","why":"فعل جملة {falls} في آخرها، ثم {wird} مباشرة."},
+{"ok":["Die Gegend, in der wir gewandert sind, ist kaum besiedelt."],"ar":"المنطقة التي تجولنا فيها قليلة السكان.","why":"حرف الجر {in} يسبق ضمير الوصل، والمساعد {sind} في آخر الجملة."},
+{"ok":["Aufgrund eines Streiks konnten viele Reisende nicht abfliegen."],"ar":"لم يستطع مسافرون كثيرون الإقلاع بسبب إضراب.","why":"بعد عبارة {aufgrund} يأتي الفعل ثم الفاعل."},
+{"ok":["Der Reiseleiter riet uns, den Pass immer bei uns zu tragen.","Der Reiseleiter riet uns, immer den Pass bei uns zu tragen."],"ar":"نصحنا المرشد بأن نحمل جواز السفر معنا دائمًا.","why":"بعد الفاصلة مصدر مع {zu} في الآخر."},
+{"ok":["Es wird empfohlen, sich vor der Reise impfen zu lassen."],"ar":"يُنصح بأخذ التطعيم قبل السفر.","why":"مع {lassen} يأتي المصدر الأول ثم {zu lassen}."},
+{"ok":["Kaum waren wir gelandet, begann es heftig zu schneien."],"ar":"ما إن هبطنا حتى بدأ الثلج يتساقط بغزارة.","why":"بعد {kaum} يأتي الفعل مباشرة، وكذلك بعد الفاصلة."},
+{"ok":["Anstatt im Hotel zu essen, probierten wir kleine Lokale."],"ar":"جرّبنا مطاعم صغيرة بدلًا من الأكل في الفندق.","why":"بعد عبارة {anstatt … zu} يأتي الفعل الرئيسي مباشرة."}
+],
+"errors":[
+{"pre":"Außerhalb ","bad":"die","ok":["der"],"post":" Saison sind die Hotels billiger.","ar":"الفنادق أرخص خارج الموسم.","why":"{außerhalb} تأخذ Genitiv، والاسم مؤنث: {der}."},
+{"pre":"Wenn ich das ","bad":"wusste","ok":["gewusst"],"post":" hätte, wäre ich nicht gefahren.","ar":"لو كنت أعرف ذلك لما سافرت.","why":"مع {hätte} نحتاج إلى التصريف الثالث: {gewusst}."},
+{"pre":"Unser Gepäck ist nie ","bad":"angekommt","ok":["angekommen"],"post":".","ar":"لم تصل أمتعتنا أبدًا.","why":"{ankommen} غير منتظم، وتصريفه الثالث {angekommen}."},
+{"pre":"Wir fuhren los, ","bad":"obwohl","ok":["ohne"],"post":" auf den Wetterbericht zu achten.","ar":"انطلقنا دون أن ننتبه إلى نشرة الطقس.","why":"مع {zu} والمصدر نستعمل {ohne}."},
+{"pre":"Das Hotel ist zwar teuer, ","bad":"sondern","ok":["aber","doch"],"post":" sehr schön.","ar":"صحيح أن الفندق غالٍ، لكنه جميل جدًا.","why":"الزوج هو {zwar … aber}."},
+{"pre":"Wir haben uns ","bad":"auf","ok":["über"],"post":" den Service beschwert.","ar":"اشتكينا من الخدمة.","why":"الفعل {sich beschweren} يأتي مع {über}."},
+{"pre":"Die ","bad":"wartende","ok":["wartenden"],"post":" Passagiere bekamen Getränke.","ar":"حصل الركاب المنتظرون على مشروبات.","why":"جمع بعد أداة التعريف: النهاية {en}."},
+{"pre":"Man muss den Pass bei der Einreise ","bad":"vorzeigt","ok":["vorzeigen"],"post":".","ar":"يجب إظهار جواز السفر عند الدخول.","why":"بعد الفعل الناقص يأتي المصدر."}
+],
+"cases":[
+{"s":"Innerhalb ___ Stadt fährt man am besten mit der U-Bahn.","hint":"die","ok":["der"],"ar":"أفضل وسيلة للتنقل داخل المدينة هي المترو.","why":"{innerhalb} تأخذ Genitiv، والاسم مؤنث: {der}."},
+{"s":"Wir haben uns gegen ___ Flug entschieden.","hint":"der","ok":["den"],"ar":"قررنا ألا نسافر بالطائرة.","why":"{gegen} تأخذ Akkusativ، والاسم مذكر: {den}."},
+{"s":"Entlang ___ Flusses gibt es einen Radweg.","hint":"der","ok":["des"],"ar":"يوجد طريق للدراجات على طول النهر.","why":"{entlang} قبل الاسم مع Genitiv، والاسم {Flusses} يدل عليه."},
+{"s":"Das Dorf liegt in einer ___ Gegend.","hint":"einsam","ok":["einsamen"],"ar":"تقع القرية في منطقة معزولة.","why":"Dativ بعد {einer}: النهاية {en}."},
+{"s":"Bei ___ Sicht sieht man die Alpen.","hint":"gut","ok":["guter"],"ar":"تُرى جبال الألب عندما تكون الرؤية جيدة.","why":"{bei} تأخذ Dativ، ومؤنث بلا أداة: النهاية {er}."},
+{"s":"Er schwärmt noch heute ___ dieser Reise.","hint":"حرف الجر","ok":["von"],"ar":"ما زال يتحدث عن تلك الرحلة بإعجاب.","why":"الفعل {schwärmen} يأتي مع {von} وDativ."},
+{"s":"Der Reisepass ___ Kindes ist abgelaufen.","hint":"das","ok":["des"],"ar":"انتهت صلاحية جواز سفر الطفل.","why":"ملكية في Genitiv، والاسم محايد: {des}."},
+{"s":"Sie reisen am liebsten mit ___ Gepäck.","hint":"leicht","ok":["leichtem"],"ar":"يفضلون السفر بأمتعة خفيفة.","why":"{mit} تأخذ Dativ، ومحايد بلا أداة: النهاية {em}."}
+],
+"paras":[
+{"title":"عاصفة في الجبل","why":"الانطلاق صباحًا، ثم {zunächst}، ثم {gegen Mittag}، ثم {kurz darauf}، ثم النهاية السعيدة.","parts":["Trotz der Warnung im Wetterbericht brachen wir früh am Morgen zum Gipfel auf.","Zunächst schien die Sonne, und wir kamen schnell voran.","Gegen Mittag zogen jedoch dunkle Wolken auf.","Kurz darauf gerieten wir in ein heftiges Gewitter.","Zum Glück entdeckten wir eine Hütte, in der wir abwarten konnten."]},
+{"title":"مدينة مزدحمة بالسياح","why":"المدينة، ثم عدد الزوار، و{dieser Andrang} تعود عليهم، و{viele von ihnen} على السكان، ثم الحل مع {deshalb}.","parts":["Venedig zählt zu den beliebtesten Reisezielen der Welt.","Jedes Jahr kommen Millionen Besucher in die kleine Stadt.","Für die Einheimischen hat dieser Andrang unangenehme Folgen.","Die Mieten sind so stark gestiegen, dass viele von ihnen weggezogen sind.","Deshalb verlangt die Stadt inzwischen an bestimmten Tagen Eintritt von Tagesgästen."]}
+],
+"writing":[
+{"title":"شكوى لشركة سياحة","task":"لم تكن رحلتك كما وُصفت في الإعلان. اكتب إلى شركة السياحة.","points":["أي رحلة ومتى","مشكلتان","ماذا فعلت المرشدة","طلبك والمهلة"],"phrases":["Leider entsprach vieles nicht der Beschreibung.","Statt des versprochenen … bekamen wir …","Aus diesen Gründen verlange ich, dass …"],"min":80,"model":["Sehr geehrte Damen und Herren,","vom 2. bis zum 9. August habe ich mit meiner Familie die von Ihnen angebotene Reise nach Kreta gemacht. Leider entsprach vieles nicht der Beschreibung in Ihrem Katalog. Statt des versprochenen Zimmers mit Meerblick bekamen wir eines, das direkt neben einer Baustelle lag. Wegen des Lärms konnten wir uns tagsüber kaum erholen. Außerdem war der Pool die ganze Woche geschlossen. Unsere Reiseleiterin bemühte sich zwar, konnte jedoch kein anderes Zimmer finden.","Aus diesen Gründen verlange ich, dass Sie mir dreißig Prozent des Reisepreises erstatten. Fotos der Baustelle finden Sie im Anhang. Ich erwarte Ihre Antwort innerhalb von zwei Wochen.","Mit freundlichen Grüßen","Nour Sabbagh"]},
+{"title":"السياحة: نفعها وضررها","task":"يناقش منتدى آثار السياحة. اكتب مشاركتك.","points":["فائدة","ضرران","رأيك","اقتراح للمسافرين"],"phrases":["Trotzdem sehe ich die Entwicklung kritisch.","Auch die Natur leidet, wenn …","Sinnvoller wäre es, …"],"min":80,"model":["Tourismus bringt Geld und Arbeitsplätze, und in manchen Regionen lebt fast die ganze Bevölkerung davon. Trotzdem sehe ich die Entwicklung der letzten Jahre kritisch. An beliebten Orten sind die Mieten so stark gestiegen, dass sich Einheimische das Wohnen dort kaum noch leisten können. Auch die Natur leidet, wenn täglich Tausende Menschen durch ein Schutzgebiet laufen.","Ganz auf Reisen zu verzichten, halte ich aber für keine Lösung, denn nichts baut Vorurteile besser ab als die Begegnung mit anderen Menschen. Sinnvoller wäre es, außerhalb der Hauptsaison zu fahren, länger an einem Ort zu bleiben und in kleinen Unterkünften zu übernachten."]}
+]},
+"gefuehle":{"order":[
+{"ok":["Er ließ sich nicht anmerken, wie enttäuscht er war."],"ar":"لم يُظهر كم كان خائب الأمل.","why":"سؤال غير مباشر: {wie} مع الصفة، ثم الفاعل، والفعل في الآخر."},
+{"ok":["Je besser ich sie kenne, desto mehr vertraue ich ihr."],"ar":"كلما عرفتها أكثر زادت ثقتي بها.","why":"بعد {desto} تأتي المقارنة ثم الفعل ثم الفاعل."},
+{"ok":["Sie bereut es, ihm nicht die Wahrheit gesagt zu haben.","Sie bereut es, ihm die Wahrheit nicht gesagt zu haben."],"ar":"تندم على أنها لم تقل له الحقيقة.","why":"مصدر في الماضي: التصريف الثالث ثم {zu haben}."},
+{"ok":["Wenn ich nur wüsste, warum er so eifersüchtig ist!"],"ar":"ليتني أعرف لماذا يغار إلى هذا الحد!","why":"الفعل {wüsste} في آخر جملة الأمنية، و{ist} في آخر السؤال."},
+{"ok":["Aus Rücksicht auf seine Mutter hat er geschwiegen."],"ar":"سكت مراعاةً لأمه.","why":"بعد عبارة السبب يأتي المساعد ثم الفاعل."},
+{"ok":["Sie sah aus, als ob sie jeden Moment weinen würde."],"ar":"بدت كأنها ستبكي في أي لحظة.","why":"مع {als ob} يقع الفعل المصرّف في الآخر."},
+{"ok":["Dass er mich belogen hat, kann ich ihm nicht verzeihen."],"ar":"لا أستطيع أن أغفر له أنه كذب عليّ.","why":"بدأت الجملة بـ {dass}، فيأتي الفعل الرئيسي بعد الفاصلة."},
+{"ok":["Weder Vorwürfe noch Mitleid helfen in dieser Situation.","Weder Mitleid noch Vorwürfe helfen in dieser Situation."],"ar":"لا اللوم ولا الشفقة يفيدان في هذا الموقف.","why":"الزوج {weder … noch} ثم الفعل."}
+],
+"errors":[
+{"pre":"Er benimmt sich, als ob er mein Vater ","bad":"ist","ok":["wäre","sei"],"post":".","ar":"يتصرف كأنه أبي.","why":"تشبيه غير حقيقي: Konjunktiv II {wäre}."},
+{"pre":"Ich bin sehr von ihm ","bad":"enttäuschen","ok":["enttäuscht"],"post":".","ar":"خاب أملي فيه كثيرًا.","why":"بعد {bin} يأتي التصريف الثالث: {enttäuscht}."},
+{"pre":"Er ist eifersüchtig ","bad":"über","ok":["auf"],"post":" ihren Erfolg.","ar":"يغار من نجاحها.","why":"الصفة {eifersüchtig} تأتي مع {auf}."},
+{"pre":"","bad":"Aus","ok":["Vor"],"post":" Freude sprang sie in die Luft.","ar":"قفزت في الهواء من الفرح.","why":"رد فعل لا إرادي على الشعور: {vor}."},
+{"pre":"Ich habe ihm längst ","bad":"verzeiht","ok":["verziehen"],"post":".","ar":"سامحته منذ زمن طويل.","why":"{verzeihen} غير منتظم، وتصريفه الثالث {verziehen}."},
+{"pre":"Ihr ","bad":"größte","ok":["größter"],"post":" Wunsch ist ein eigenes Haus.","ar":"أكبر أمنياتها بيت تملكه.","why":"مذكر في Nominativ بعد أداة الملكية: النهاية {er}."},
+{"pre":"Er leidet darunter, ","bad":"das","ok":["dass"],"post":" niemand ihm glaubt.","ar":"يؤلمه أن أحدًا لا يصدقه.","why":"بعد {darunter} يأتي الرابط {dass}."},
+{"pre":"Ich hätte dich nicht anlügen ","bad":"dürften","ok":["dürfen"],"post":".","ar":"ما كان يجوز لي أن أكذب عليك.","why":"الفعل الناقص هنا في صيغة المصدر."}
+],
+"cases":[
+{"s":"Er schämt sich wegen ___ Verhaltens.","hint":"sein","ok":["seines"],"ar":"يشعر بالخجل بسبب تصرفه.","why":"{wegen} تأخذ Genitiv، والاسم محايد: {seines}."},
+{"s":"Sie ist stolz auf ___ Sohn.","hint":"ihr","ok":["ihren"],"ar":"هي فخورة بابنها.","why":"{stolz auf} تأخذ Akkusativ، والاسم مذكر: {ihren}."},
+{"s":"Mit ___ Geduld hörte sie zu.","hint":"groß","ok":["großer"],"ar":"استمعت بصبر كبير.","why":"{mit} تأخذ Dativ، ومؤنث بلا أداة: النهاية {er}."},
+{"s":"Das Gefühl ___ Einsamkeit kennt jeder.","hint":"die","ok":["der"],"ar":"الشعور بالوحدة يعرفه الجميع.","why":"ملكية في Genitiv، والاسم مؤنث: {der}."},
+{"s":"Er reagierte mit ___ Lachen.","hint":"ein","ok":["einem"],"ar":"رد بضحكة.","why":"{mit} تأخذ Dativ، والاسم محايد: {einem}."},
+{"s":"Ich kann mich ___ diesen Gedanken nicht gewöhnen.","hint":"حرف الجر","ok":["an"],"ar":"لا أستطيع أن أعتاد هذه الفكرة.","why":"الفعل {sich gewöhnen} يأتي مع {an} وAkkusativ."},
+{"s":"Aus ___ Grund war sie so wütend?","hint":"welcher","ok":["welchem"],"ar":"لأي سبب كانت غاضبة إلى هذا الحد؟","why":"{aus} تأخذ Dativ، والاسم مذكر: {welchem}."},
+{"s":"Sein ___ Traum ging in Erfüllung.","hint":"groß, صيغة التفضيل","ok":["größter"],"ar":"تحقق أكبر أحلامه.","why":"مذكر في Nominativ بعد {sein}: النهاية {er}."}
+],
+"paras":[
+{"title":"الوحدة ليست كالانفراد","why":"الفكرة، ثم معنى {allein}، ثم المقارنة مع {dagegen}، و{dieses Gefühl} تعود على الوحدة، ثم النصيحة.","parts":["Einsamkeit ist nicht dasselbe wie Alleinsein.","Wer allein ist, kann sich dabei durchaus wohlfühlen.","Einsam ist man dagegen, wenn einem der Kontakt zu anderen fehlt.","Dieses Gefühl kann auf Dauer sogar krank machen.","Fachleute raten deshalb, frühzeitig Hilfe zu suchen."]},
+{"title":"خلاف بين أخوين","why":"سبب الخلاف، ثم القطيعة، ثم {dann}، ثم الزيارة، ثم الخلاصة مع {seitdem}.","parts":["Als ihr Vater starb, stritten sich die Brüder um das Haus.","Fast zehn Jahre lang wechselten sie kein Wort miteinander.","Dann wurde der Jüngere schwer krank und lag im Krankenhaus.","Ohne zu zögern, fuhr der Ältere zu ihm.","Seitdem wissen beide, dass ihnen ihre Beziehung wichtiger ist als jedes Haus."]}
+],
+"writing":[
+{"title":"مواساة صديقة","task":"توفيت جدة صديقتك لينا. اكتب لها رسالة تعزية.","points":["مشاعرك","تجربة مشابهة","ما تعرضه عليها","تفهّمك لرغبتها"],"phrases":["Es tut mir unendlich leid, dass …","Damals hat mir geholfen, dass …","Falls du lieber allein sein möchtest, …"],"min":80,"model":["Liebe Lena,","gerade habe ich deine Nachricht gelesen, und es tut mir unendlich leid, dass deine Großmutter gestorben ist. Ich weiß, wie nah ihr euch gestanden habt. Als mein Großvater starb, hatte ich wochenlang das Gefühl, die Zeit sei stehen geblieben. Damals hat mir geholfen, dass Freunde einfach da waren, ohne viel zu reden.","Genau das möchte ich jetzt für dich tun. Wenn du willst, komme ich am Wochenende zu dir, und wir gehen spazieren oder sehen uns alte Fotos an. Falls du lieber allein sein möchtest, verstehe ich das natürlich auch. Du musst jetzt nicht stark sein.","Ich denke an dich!","Deine Maja"]},
+{"title":"هل يمكن تعلّم السعادة؟","task":"يناقش منتدى: هل السعادة مهارة تُتعلّم؟ اكتب مشاركتك.","points":["رأيك","ما لا نتحكم فيه","تجربة أو عادة","تحفّظ"],"phrases":["Ich bin davon überzeugt, dass …","Natürlich hängt vieles von … ab.","Andererseits finde ich es gefährlich, wenn …"],"min":80,"model":["Kann man Glück lernen? Ich bin davon überzeugt, dass man zumindest einiges dafür tun kann. Natürlich hängt vieles von Dingen ab, auf die wir keinen Einfluss haben, zum Beispiel von unserer Gesundheit oder unserer Herkunft. Wie wir mit Schwierigkeiten umgehen, lässt sich aber durchaus üben. Ich schreibe seit einem Jahr jeden Abend drei Dinge auf, für die ich dankbar bin. Seitdem nehme ich schöne Momente viel bewusster wahr.","Andererseits finde ich es gefährlich, wenn man ständig glücklich sein will. Auch Trauer und Wut gehören zum Leben. Vielleicht besteht Glück gerade darin, alle Gefühle zuzulassen."]}
+]}},
+"reading":[
+{"id":"b2-arbeit-1",
+"deck":"arbeit",
+"de":"Büro mit Meerblick",
+"ar":"مكتب يطل على البحر",
+"text":[
+"Laptop auf, Meer im Blick: So stellen sich viele das Leben digitaler Nomaden vor. Marta Reimann, die als Übersetzerin arbeitet, hat vor drei Jahren ihre Wohnung in Dresden aufgegeben und zieht seitdem von Land zu Land. Auf die Frage, ob sie ihren Entschluss bereue, schüttelt sie den Kopf. Allerdings habe sie sich den Alltag einfacher vorgestellt.",
+"Wer am Strand arbeitet, kämpft nämlich mit Sonnenlicht auf dem Bildschirm und schlechtem Internet. Außerdem verschwimmen die Grenzen zwischen Arbeit und Freizeit, weil Kunden aus verschiedenen Zeitzonen zu jeder Tageszeit anrufen. Hinzu kommen Fragen, die selten erwähnt werden: In welchem Land zahlt man Steuern? Wer hilft, wenn man krank wird?",
+"Am meisten fehlen Marta jedoch feste Freundschaften. Kaum hat sie jemanden näher kennengelernt, reist sie oder der andere weiter. Deshalb bleibt sie inzwischen mindestens drei Monate an einem Ort und mietet dort einen Platz in einem Gemeinschaftsbüro. Für immer wolle sie so nicht leben, sagt sie, doch missen möchte sie die Erfahrung keinesfalls."
+],
+"qs":[
+{"q":"Wie beurteilt Marta ihren Entschluss?","opts":["Sie bereut ihn nicht, hatte es sich aber leichter vorgestellt.","Sie hält ihn inzwischen für einen Fehler.","Sie will nie wieder an einem festen Ort wohnen."],"why":"تهزّ رأسها نفيًا عند سؤالها عن الندم، ثم تضيف: {Allerdings habe sie sich den Alltag einfacher vorgestellt}."},
+{"q":"Was fehlt Marta am meisten?","opts":["Dauerhafte Freundschaften.","Eine schnelle Internetverbindung.","Regelmäßige Aufträge."],"why":"يقول النص: {Am meisten fehlen Marta jedoch feste Freundschaften}. الإنترنت مشكلة لكنها ليست الأهم."},
+{"q":"Was hat Marta an ihrer Lebensweise geändert?","opts":["Sie bleibt länger an einem Ort.","Sie nimmt nur noch Kunden aus einer Zeitzone an.","Sie hat ihre Wohnung in Dresden wieder gemietet."],"why":"التغيير مذكور بعد {inzwischen}: {mindestens drei Monate an einem Ort}."}
+],
+"gloss":[
+["der Entschluss","القرار"],
+["bereuen","يندم على"],
+["verschwimmen","تتداخل حدوده"],
+["die Steuer","الضريبة"],
+["kaum …","ما إن … حتى"],
+["nicht missen mögen","لا يريد أن تفوته"]
+]},
+{"id":"b2-gesundheit-1",
+"deck":"gesundheit",
+"de":"Die Kraft der Erwartung",
+"ar":"قوة التوقّع",
+"text":[
+"Kann eine Tablette ohne Wirkstoff gegen Schmerzen helfen? Erstaunlicherweise ja. In zahlreichen Studien ging es Patienten besser, obwohl sie lediglich ein Scheinmedikament, ein sogenanntes Placebo, erhalten hatten. Das bedeutet keineswegs, dass sie sich ihre Beschwerden nur eingebildet hätten. Vielmehr schüttet das Gehirn, sobald es Hilfe erwartet, körpereigene Stoffe aus, die Schmerzen tatsächlich lindern.",
+"Wie stark der Effekt ausfällt, hängt von vielen Faktoren ab. Eine Spritze wirkt meist besser als eine Tablette, und das Gespräch mit einer Ärztin, die sich Zeit nimmt, kann viel bewirken. Manche Versuche deuten sogar darauf hin, dass Placebos auch dann helfen können, wenn die Patienten Bescheid wissen.",
+"Grenzen gibt es trotzdem: Einen Knochenbruch oder eine schwere Infektion heilt kein Placebo. Ärzte dürfen ihre Patienten außerdem nicht einfach täuschen. Was sie jedoch tun können, ist, Vertrauen aufzubauen und verständlich zu erklären, warum eine Behandlung hilft. Denn die Erwartung des Patienten wirkt auch bei echten Medikamenten mit."
+],
+"qs":[
+{"q":"Warum kann ein Placebo Schmerzen lindern?","opts":["Weil das Gehirn selbst schmerzlindernde Stoffe freisetzt.","Weil die Patienten gar keine Schmerzen hatten.","Weil es eine kleine Menge Wirkstoff enthält."],"why":"الدماغ يفرز مواد من الجسم نفسه تخفف الألم: {schüttet das Gehirn … körpereigene Stoffe aus}."},
+{"q":"Was kann die Wirkung laut Text verstärken?","opts":["Ein Arztgespräch, für das genug Zeit ist.","Eine besonders große Tablette.","Ein möglichst hoher Preis."],"why":"يذكر النص الحديث مع طبيبة تمنح المريض وقتًا: {die sich Zeit nimmt}. ولا يتحدث عن الحجم أو السعر."},
+{"q":"Wo stößt der Effekt an seine Grenzen?","opts":["Bei einem gebrochenen Knochen.","Bei Kopfschmerzen.","Bei Patienten, die Bescheid wissen."],"why":"يقول النص: {Einen Knochenbruch oder eine schwere Infektion heilt kein Placebo}."}
+],
+"gloss":[
+["der Wirkstoff","المادة الفعّالة"],
+["lediglich","فقط"],
+["sich einbilden","يتوهّم"],
+["lindern","يخفّف"],
+["auf etwas hindeuten","يشير إلى"],
+["täuschen","يخدع"]
+]},
+{"id":"b2-umwelt-1",
+"deck":"umwelt",
+"de":"Der Wolf ist zurück",
+"ar":"عودة الذئب",
+"text":[
+"Lange Zeit galt der Wolf in Deutschland als ausgerottet. Im Jahr 2000 wurden dann in Sachsen zum ersten Mal seit Generationen wieder Welpen in Freiheit geboren. Inzwischen leben hierzulande mehr als zweihundert Rudel, vor allem im Norden und Osten.",
+"Was Naturschützer als Erfolg feiern, bereitet Tierhaltern Sorgen. Immer wieder werden Schafe gerissen, obwohl die Weiden eingezäunt sind. Zwar ersetzt der Staat in vielen Fällen den Schaden und bezahlt Schutzzäune, doch der zusätzliche Aufwand bleibt an den Schäfern hängen. Manche überlegen bereits, ihren Beruf aufzugeben.",
+"Fachleute weisen darauf hin, dass der Wolf in der Natur eine wichtige Aufgabe erfüllt, indem er kranke und schwache Wildtiere frisst. Angriffe auf Menschen seien äußerst selten. Dennoch wird heftig darüber gestritten, unter welchen Bedingungen Wölfe geschossen werden dürfen.",
+"Eine einfache Lösung ist nicht in Sicht. Einig sind sich beide Seiten immerhin darin, dass Herden besser geschützt werden müssen, etwa durch Hunde, die mit den Schafen aufwachsen."
+],
+"qs":[
+{"q":"Worüber klagen die Schäfer vor allem?","opts":["Über den zusätzlichen Aufwand.","Über Angriffe auf Menschen.","Über das Verbot, Zäune zu bauen."],"why":"الدولة تعوّض الضرر، لكن الجهد الإضافي يقع على الرعاة: {der zusätzliche Aufwand bleibt an den Schäfern hängen}."},
+{"q":"Welche Aufgabe erfüllt der Wolf in der Natur?","opts":["Er frisst kranke und schwache Wildtiere.","Er schützt Schafherden vor anderen Tieren.","Er verdrängt seltene Tierarten."],"why":"الوسيلة مذكورة بعد {indem}: {indem er kranke und schwache Wildtiere frisst}."},
+{"q":"Worin stimmen Tierhalter und Naturschützer überein?","opts":["Herden brauchen besseren Schutz.","Wölfe sollten häufiger geschossen werden.","Der Staat zahlt zu viel Geld."],"why":"عبارة {einig sind sich beide Seiten} تقدّم نقطة الاتفاق: حماية القطعان بشكل أفضل."}
+],
+"gloss":[
+["ausrotten","يُبيد نوعًا بالكامل"],
+["der Welpe","الجرو"],
+["das Rudel","قطيع الذئاب"],
+["ein Schaf reißen","يفترس خروفًا"],
+["der Aufwand","الجهد والتكلفة"],
+["die Herde","القطيع"]
+]},
+{"id":"b2-medien-1",
+"deck":"medien",
+"de":"Wem gehören meine Daten?",
+"ar":"من يملك بياناتي؟",
+"text":[
+"Wer eine kostenlose App installiert, bezahlt häufig trotzdem, und zwar mit seinen Daten. Standort, Kontakte, Suchanfragen: Was auf den ersten Blick harmlos wirkt, ergibt zusammengesetzt ein erstaunlich genaues Bild des Nutzers. Unternehmen verwenden solche Profile, um Werbung gezielt zu platzieren.",
+"„Ich habe doch nichts zu verbergen“, bekommt die Datenschützerin Ines Kolbe oft zu hören. Dieses Argument überzeugt sie nicht. Schließlich würde auch niemand sein Tagebuch auf einer Parkbank liegen lassen, selbst wenn nichts Verbotenes darin steht. Zudem könne man nie wissen, wer morgen Zugriff auf die Daten habe und zu welchem Zweck sie genutzt würden.",
+"Ganz auf digitale Dienste zu verzichten, hält Kolbe für unrealistisch. Sie empfiehlt stattdessen, vor der Installation zu prüfen, welche Rechte eine App verlangt. Eine Taschenlampe brauche keinen Zugriff auf das Adressbuch. Auch lohne es sich, nicht mehr benutzte Konten zu löschen. In der Europäischen Union haben Verbraucher übrigens das Recht, von Firmen Auskunft über die gespeicherten Daten zu verlangen."
+],
+"qs":[
+{"q":"Wofür nutzen Unternehmen die Daten laut Text?","opts":["Für gezielte Werbung.","Für bessere Taschenlampen.","Für wissenschaftliche Studien."],"why":"الغرض مذكور بعد {um}: {um Werbung gezielt zu platzieren}."},
+{"q":"Was will Ines Kolbe mit dem Tagebuch zeigen?","opts":["Dass Privates privat bleiben soll, auch wenn es harmlos ist.","Dass man wichtige Dinge lieber auf Papier schreibt.","Dass die meisten Menschen etwas Verbotenes tun."],"why":"لا أحد يترك مذكراته للغرباء {selbst wenn nichts Verbotenes darin steht}، أي أن الخصوصية لا تعني أن هناك ما نخفيه."},
+{"q":"Was rät sie den Nutzern?","opts":["Auf die Rechte zu achten, die eine App verlangt.","Keine Apps mehr zu installieren.","Für jede App zu bezahlen."],"why":"تنصح بأن نفحص قبل التثبيت {welche Rechte eine App verlangt}. أما الاستغناء الكامل فتراه غير واقعي."}
+],
+"gloss":[
+["und zwar","وتحديدًا"],
+["auf den ersten Blick","للوهلة الأولى"],
+["verbergen","يُخفي"],
+["der Zugriff","الوصول إلى البيانات"],
+["der Zweck","الغرض"],
+["die Auskunft","المعلومات المطلوبة"]
+]},
+{"id":"b2-gesellschaft-1",
+"deck":"gesellschaft",
+"de":"Zeit statt Geld",
+"ar":"الوقت بدل المال",
+"text":[
+"Herr Dörfler, 72, repariert seiner Nachbarin den Wasserhahn. Geld nimmt er dafür nicht. Stattdessen werden ihm zwei Stunden auf seinem Konto gutgeschrieben, und zwar bei der örtlichen Zeitbank. Das Prinzip ist simpel: Wer anderen hilft, sammelt Stunden, die er später gegen Hilfe einlösen kann. Dabei zählt jede Stunde gleich viel, egal ob jemand den Rasen mäht oder Nachhilfe in Physik gibt.",
+"Entstanden ist die Idee aus der Erfahrung, dass vielen älteren Menschen weniger das Geld fehlt als jemand, der ihnen zur Hand geht. Gleichzeitig wollen sie anderen nicht zur Last fallen. Da sie in der Zeitbank selbst etwas beitragen, sei es auch nur durch Vorlesen oder Telefonate, fällt es ihnen leichter, Unterstützung anzunehmen.",
+"Kritiker befürchten, der Staat könnte sich auf solche Vereine verlassen und bei der Pflege sparen. Herr Dörfler sieht das gelassen. Eine professionelle Pflegekraft könne die Zeitbank ohnehin nicht ersetzen. Aber seit er Mitglied sei, kenne er in seiner Straße mehr Menschen als in den dreißig Jahren zuvor."
+],
+"qs":[
+{"q":"Wie funktioniert die Zeitbank?","opts":["Für geleistete Hilfe bekommt man Stunden gutgeschrieben.","Man bezahlt die Helfer pro Stunde mit Geld.","Man leiht sich Werkzeug von den Nachbarn."],"why":"من يساعد غيره يجمع ساعات يستعملها لاحقًا: {sammelt Stunden, die er später gegen Hilfe einlösen kann}."},
+{"q":"Warum nehmen ältere Menschen dort leichter Hilfe an?","opts":["Weil sie selbst auch etwas für andere tun.","Weil die Helfer besonders gut ausgebildet sind.","Weil der Staat die Kosten übernimmt."],"why":"السبب بعد {da}: {Da sie in der Zeitbank selbst etwas beitragen}."},
+{"q":"Was befürchten die Kritiker?","opts":["Dass der Staat bei der Pflege spart.","Dass die Mitglieder zu viel arbeiten.","Dass schwierige Arbeiten weniger zählen als leichte."],"why":"يخشون أن تعتمد الدولة على الجمعيات وتوفّر في الرعاية: {bei der Pflege sparen}."}
+],
+"gloss":[
+["gutschreiben","يضيف إلى الرصيد"],
+["einlösen","يستبدل (قسيمة أو رصيدًا)"],
+["jemandem zur Hand gehen","يساعد شخصًا"],
+["jemandem zur Last fallen","يكون عبئًا على"],
+["beitragen","يساهم"],
+["gelassen","بهدوء"]
+]},
+{"id":"b2-studium-1",
+"deck":"studium",
+"de":"Vergessen gehört zum Lernen",
+"ar":"النسيان جزء من التعلّم",
+"text":[
+"Am Abend sitzt jedes Wort, am nächsten Morgen ist die Hälfte weg: Diese Erfahrung macht fast jeder, der eine Sprache lernt. Schon im 19. Jahrhundert untersuchte der Psychologe Hermann Ebbinghaus das Phänomen, indem er sinnlose Silben auswendig lernte und regelmäßig prüfte, wie viele er noch wusste. Sein Ergebnis: Das meiste vergessen wir in den ersten Stunden und Tagen, danach verlangsamt sich der Verlust.",
+"Daraus lässt sich eine einfache Regel ableiten. Statt am Tag vor der Prüfung stundenlang zu büffeln, sollte man den Stoff auf mehrere Tage verteilen und in wachsenden Abständen wiederholen. Am wirksamsten ist es, sich die Antwort selbst ins Gedächtnis zu rufen, bevor man nachschaut. Das ist zwar anstrengender als das bloße Durchlesen, doch gerade diese Mühe festigt das Wissen.",
+"Auch Schlaf spielt eine entscheidende Rolle, weil das Gehirn Gelerntes in der Nacht weiterverarbeitet. Wer also vor einer Klausur die Nacht durchmacht, tut sich keinen Gefallen. Vergessen ist demnach kein Zeichen mangelnder Begabung, sondern ein normaler Teil des Lernens."
+],
+"qs":[
+{"q":"Was fand Ebbinghaus heraus?","opts":["Am Anfang vergisst man besonders schnell.","Sinnlose Silben behält man am besten.","Nach einer Woche hat man alles vergessen."],"why":"معظم النسيان يحدث في الساعات والأيام الأولى، ثم يتباطأ: {danach verlangsamt sich der Verlust}."},
+{"q":"Welche Methode empfiehlt der Text?","opts":["Sich selbst abzufragen und in wachsenden Abständen zu wiederholen.","Den Stoff mehrmals hintereinander durchzulesen.","Am Tag vor der Prüfung möglichst lange zu lernen."],"why":"ينصح النص بالتكرار {in wachsenden Abständen} وباستدعاء الإجابة من الذاكرة قبل النظر إليها."},
+{"q":"Warum sollte man vor einer Klausur schlafen?","opts":["Weil das Gehirn das Gelernte nachts weiterverarbeitet.","Weil man sonst zu spät zur Prüfung kommt.","Weil man im Schlaf nichts vergisst."],"why":"السبب مذكور بعد {weil}: {weil das Gehirn Gelerntes in der Nacht weiterverarbeitet}."}
+],
+"gloss":[
+["auswendig lernen","يحفظ عن ظهر قلب"],
+["die Silbe","المقطع اللفظي"],
+["ableiten","يستنتج"],
+["büffeln","يذاكر بكثافة (عامية)"],
+["festigen","يرسّخ"],
+["mangelnd","ناقص، غير كافٍ"]
+]},
+{"id":"b2-reisen-1",
+"deck":"reisen",
+"de":"Zu Fuß über die Alpen",
+"ar":"عبور جبال الألب سيرًا",
+"text":[
+"Sechs Tage, rund hundert Kilometer und ein Rucksack, der keinesfalls mehr als acht Kilo wiegen sollte: Nils Ahrens, 38, ist von Oberstdorf nach Meran gewandert. Trainiert hatte er zwar, doch auf den Regen am dritten Tag war er nicht gefasst. Stundenlang kämpfte er sich durch Nebel, und als er die Hütte erreichte, waren sämtliche Betten belegt. Geschlafen hat er schließlich auf einer Matte im Speiseraum, zwischen zwölf Fremden.",
+"Gerade diese Nacht ist ihm am stärksten in Erinnerung geblieben. Die Wanderer teilten Suppe und trockene Socken, und am nächsten Morgen brach die ganze Gruppe gemeinsam auf. „Im Alltag hätte ich mit keinem von ihnen ein Wort gewechselt“, meint Nils.",
+"Der Weg ist mittlerweile so beliebt, dass Hütten Monate im Voraus reserviert werden müssen. Nils rät daher, die Hauptsaison zu meiden und lieber im September loszugehen. Wer sich unsicher sei, solle sich einer geführten Gruppe anschließen. Und er selbst? Er plant bereits die nächste Tour, diesmal allerdings mit besseren Schuhen."
+],
+"qs":[
+{"q":"Was geschah am dritten Tag?","opts":["Nils fand in der Hütte kein freies Bett.","Nils verlor seinen Rucksack.","Nils musste die Tour abbrechen."],"why":"وصل بعد ساعات في الضباب ووجد كل الأسرّة محجوزة: {waren sämtliche Betten belegt}."},
+{"q":"Warum erinnert sich Nils besonders an diese Nacht?","opts":["Weil die Wanderer alles miteinander teilten.","Weil er endlich allein war.","Weil das Wetter plötzlich schön wurde."],"why":"تقاسم المتنزهون ما لديهم: {Die Wanderer teilten Suppe und trockene Socken}."},
+{"q":"Welchen Rat gibt Nils?","opts":["Nicht in der Hauptsaison zu wandern.","Ohne Reservierung loszugehen.","Nur allein zu wandern."],"why":"ينصح بتجنّب موسم الذروة: {die Hauptsaison zu meiden und lieber im September loszugehen}."}
+],
+"gloss":[
+["auf etwas gefasst sein","يكون مستعدًا لأمر"],
+["der Nebel","الضباب"],
+["sämtliche","جميع"],
+["aufbrechen","ينطلق"],
+["im Voraus","مسبقًا"],
+["meiden","يتجنّب"]
+]},
+{"id":"b2-gefuehle-1",
+"deck":"gefuehle",
+"de":"Warum wir uns schämen",
+"ar":"لماذا نشعر بالخجل؟",
+"text":[
+"Man stolpert auf der Straße, und sofort wird das Gesicht heiß: Scham gehört zu den unangenehmsten Gefühlen überhaupt. Am liebsten würde man im Boden versinken. Dabei erfüllt sie durchaus einen Zweck. Wer sich schämt, zeigt den anderen, dass er die gemeinsamen Regeln kennt und seinen Fehler bemerkt hat. Untersuchungen legen nahe, dass Menschen, die nach einem Missgeschick erröten, sogar als sympathischer und vertrauenswürdiger wahrgenommen werden.",
+"Problematisch wird Scham, wenn sie sich nicht auf eine Handlung, sondern auf die ganze Person bezieht. Aus „Ich habe etwas Dummes getan“ wird dann „Ich bin dumm“. Wer so denkt, zieht sich zurück und bittet selbst dann nicht um Hilfe, wenn er sie dringend bräuchte.",
+"Psychologen empfehlen, über peinliche Erlebnisse zu sprechen, denn Scham verliert an Kraft, sobald man sie mit anderen teilt. Tröstlich ist auch ein anderer Gedanke: Während wir noch tagelang über unser Missgeschick grübeln, haben es die meisten Zeugen längst vergessen. Sie sind nämlich viel zu sehr damit beschäftigt, über sich selbst nachzudenken."
+],
+"qs":[
+{"q":"Welchen Nutzen hat Scham laut Text?","opts":["Sie zeigt, dass man gemeinsame Regeln anerkennt.","Sie macht Menschen mutiger.","Sie verhindert, dass man Fehler macht."],"why":"من يخجل يبيّن للآخرين أنه يعرف القواعد المشتركة: {dass er die gemeinsamen Regeln kennt}."},
+{"q":"Wann wird Scham zum Problem?","opts":["Wenn man sich als ganzen Menschen schlecht findet.","Wenn man im Gesicht rot wird.","Wenn andere den Fehler bemerken."],"why":"المشكلة حين ينتقل الخجل من الفعل إلى الشخص كله: {auf die ganze Person bezieht}."},
+{"q":"Was soll man nach einem peinlichen Erlebnis tun?","opts":["Mit anderen darüber reden.","Möglichst lange darüber nachdenken.","Den Zeugen aus dem Weg gehen."],"why":"ينصح علماء النفس بالحديث عنه: {über peinliche Erlebnisse zu sprechen}."}
+],
+"gloss":[
+["stolpern","يتعثّر"],
+["das Missgeschick","موقف محرج، خطأ غير مقصود"],
+["erröten","يحمرّ وجهه"],
+["sich zurückziehen","ينعزل"],
+["tröstlich","مواسٍ"],
+["grübeln","يفكّر طويلًا بقلق"]
+]},
+{"id":"b2-arbeit-2",
+"deck":"arbeit",
+"de":"Handwerk sucht Nachwuchs",
+"ar":"الحِرف تبحث عن شباب",
+"text":[
+"Wer in Deutschland einen Elektriker oder eine Dachdeckerin braucht, muss oft wochenlang auf einen Termin warten. Die Auftragsbücher sind voll, doch es fehlt an Nachwuchs. Viele Betriebe finden keine Auszubildenden, weil immer mehr Jugendliche lieber studieren möchten.",
+"Auch Lea Brunner hatte nach dem Abitur zunächst ein Studium begonnen. Nach drei Semestern Betriebswirtschaft stellte sie fest, dass ihr etwas fehlte: „Am Ende des Tages wollte ich sehen, was ich geschafft habe.“ Heute ist sie ausgebildete Tischlerin und leitet die Werkstatt ihres früheren Chefs.",
+"Ihre Familie war anfangs alles andere als begeistert. Das Vorurteil, eine Ausbildung sei weniger wert als ein Studium, hält sich hartnäckig. Dabei verdienen Handwerksmeister nicht selten mehr als manche Akademiker, und ihre Arbeitsplätze gelten als vergleichsweise sicher.",
+"Um junge Leute zu gewinnen, bieten Betriebe Praktika in den Ferien an und werben gezielt um junge Frauen. Lea besucht regelmäßig Schulen und lässt die Jugendlichen dort selbst einen Stuhl bauen. „Danach“, sagt sie, „stellen sie ganz andere Fragen.“"
+],
+"qs":[
+{"q":"Warum hat Lea ihr Studium aufgegeben?","opts":["Weil sie sichtbare Ergebnisse ihrer Arbeit vermisste.","Weil sie die Prüfungen nicht bestanden hatte.","Weil ihre Familie es verlangte."],"why":"أرادت أن ترى في نهاية اليوم ما أنجزته: {wollte ich sehen, was ich geschafft habe}."},
+{"q":"Welches Vorurteil erwähnt der Text?","opts":["Eine Ausbildung sei weniger wert als ein Studium.","Frauen seien für das Handwerk ungeeignet.","Jugendliche seien heute faul."],"why":"الجملة التي تبدأ بـ {Das Vorurteil} تنقل هذا الرأي في صيغة الكلام المنقول {sei}."},
+{"q":"Was macht Lea in den Schulen?","opts":["Sie lässt die Jugendlichen selbst etwas bauen.","Sie hält Vorträge über Betriebswirtschaft.","Sie verkauft Stühle an die Schulen."],"why":"يقول النص: {lässt die Jugendlichen dort selbst einen Stuhl bauen}."}
+],
+"gloss":[
+["der Nachwuchs","الجيل الجديد في المهنة"],
+["der Auszubildende","المتدرّب المهني"],
+["der Tischler","النجّار"],
+["alles andere als","بعيد كل البعد عن"],
+["das Vorurteil","الحكم المسبق"],
+["hartnäckig","بعناد، بإصرار"]
+]},
+{"id":"b2-umwelt-2",
+"deck":"umwelt",
+"de":"Brot von gestern",
+"ar":"خبز الأمس",
+"text":[
+"Rund neun Millionen Tonnen Lebensmittel landen in Deutschland jedes Jahr im Müll, etwa die Hälfte davon in privaten Haushalten. Oft ist das Essen gar nicht verdorben, sondern nur das Datum auf der Packung abgelaufen. Das Mindesthaltbarkeitsdatum besagt jedoch lediglich, wie lange der Hersteller die Qualität garantiert. Joghurt etwa kann man häufig noch Tage später bedenkenlos essen, sofern er normal aussieht und riecht.",
+"In vielen Städten haben sich deshalb Freiwillige zusammengeschlossen. Sie holen abends bei Bäckereien und Supermärkten ab, was sonst weggeworfen würde, und verteilen es weiter. Manche Bäcker verkaufen Brot vom Vortag auch selbst zum halben Preis, und die Kunden stehen dafür Schlange.",
+"Andere Länder setzen eher auf Gesetze. In Frankreich dürfen große Supermärkte seit 2016 unverkaufte Lebensmittel nicht mehr einfach vernichten, sondern müssen mit gemeinnützigen Organisationen zusammenarbeiten. Ob ein solches Gesetz auch hierzulande sinnvoll wäre, ist umstritten. Unbestritten ist dagegen, dass jeder Einzelne etwas tun kann, indem er seinen Einkauf plant und Reste verwertet."
+],
+"qs":[
+{"q":"Was bedeutet das Mindesthaltbarkeitsdatum?","opts":["So lange garantiert der Hersteller die Qualität.","Danach ist das Essen auf jeden Fall verdorben.","Danach muss man das Essen wegwerfen."],"why":"التاريخ يعني فقط مدة ضمان الجودة: {wie lange der Hersteller die Qualität garantiert}."},
+{"q":"Was tun die Freiwilligen?","opts":["Sie holen übrig gebliebenes Essen ab und verteilen es.","Sie kontrollieren die Supermärkte.","Sie backen Brot für arme Menschen."],"why":"يجمعون مساءً ما كان سيُرمى: {was sonst weggeworfen würde}، ثم يوزعونه."},
+{"q":"Was gilt seit 2016 in Frankreich?","opts":["Große Supermärkte dürfen Unverkauftes nicht einfach vernichten.","Supermärkte müssen altes Brot billiger verkaufen.","Haushalte müssen weniger Müll produzieren."],"why":"القانون يخص المتاجر الكبيرة: {dürfen … unverkaufte Lebensmittel nicht mehr einfach vernichten}."}
+],
+"gloss":[
+["verdorben","فاسد"],
+["das Mindesthaltbarkeitsdatum","تاريخ الصلاحية الأدنى"],
+["bedenkenlos","بلا قلق"],
+["sich zusammenschließen","يتّحد مع غيره"],
+["gemeinnützig","ذو نفع عام"],
+["umstritten","مثير للجدل"]
+]},
+{"id":"b2-gesellschaft-2",
+"deck":"gesellschaft",
+"de":"Kommentar: Museen kostenlos für alle?",
+"ar":"رأي: متاحف مجانية للجميع؟",
+"text":[
+"Soll der Eintritt in staatliche Museen frei sein? In Großbritannien ist das bei den großen Nationalmuseen seit 2001 der Fall, und die Zahl der Besuche hat sich seither fast verdoppelt. Befürworter fordern dasselbe für Deutschland: Kunst und Geschichte gehörten schließlich allen, und eine vierköpfige Familie könne sich einen Museumstag oft kaum leisten.",
+"So sympathisch ich die Idee finde, so skeptisch bin ich, was ihre Wirkung angeht. Wer nie ins Museum geht, bleibt selten nur wegen des Preises weg. Vielen ist die Atmosphäre fremd, oder sie haben das Gefühl, nicht dazuzugehören. Von freiem Eintritt würden daher vor allem jene profitieren, die ohnehin regelmäßig kommen.",
+"Zudem fehlt das Geld dann an anderer Stelle, etwa bei Programmen für Schulklassen. Sinnvoller fände ich einen Kompromiss: ein kostenloser Tag pro Woche, freier Eintritt für alle unter 25 und Führungen, die auch ohne Vorwissen verständlich sind. Denn die wichtigste Frage lautet nicht, was eine Karte kostet, sondern ob sich die Menschen willkommen fühlen."
+],
+"qs":[
+{"q":"Welche Haltung hat der Verfasser?","opts":["Er findet die Idee sympathisch, zweifelt aber an ihrer Wirkung.","Er fordert freien Eintritt für alle Besucher.","Er hält höhere Preise für notwendig."],"why":"الجملة {So sympathisch ich die Idee finde, so skeptisch bin ich} تجمع الإعجاب بالفكرة والشك في أثرها."},
+{"q":"Warum gehen laut Text viele nie ins Museum?","opts":["Weil sie sich dort fremd fühlen.","Weil die Museen zu weit entfernt sind.","Weil sie zu wenig Freizeit haben."],"why":"يذكر الكاتب الشعور بالغربة: {das Gefühl, nicht dazuzugehören}، ويرى أن السعر ليس السبب الأهم."},
+{"q":"Welchen Kompromiss schlägt er vor?","opts":["Unter anderem einen kostenlosen Tag pro Woche.","Freien Eintritt nur für Familien.","Weniger Programme für Schulklassen."],"why":"الحل الوسط يأتي بعد كلمة {Kompromiss}: {ein kostenloser Tag pro Woche, freier Eintritt für alle unter 25 und Führungen}."}
+],
+"gloss":[
+["der Befürworter","المؤيّد"],
+["sich etwas leisten","يتحمّل تكلفة شيء"],
+["was … angeht","فيما يخص"],
+["ohnehin","على أي حال"],
+["das Vorwissen","المعرفة المسبقة"],
+["der Verfasser","الكاتب"]
+]},
+{"id":"b2-studium-2",
+"deck":"studium",
+"de":"Wenn eine Sprache stirbt",
+"ar":"عندما تموت لغة",
+"text":[
+"Etwa sechstausend Sprachen werden weltweit gesprochen, und rund die Hälfte davon gilt als bedroht. Auch in Deutschland gibt es solche Sprachen. Nordfriesisch etwa sprechen nur noch ungefähr zehntausend Menschen, die meisten von ihnen an der Küste und auf den Inseln Schleswig-Holsteins.",
+"Eine Sprache verschwindet selten plötzlich. Meist hören Eltern auf, sie an ihre Kinder weiterzugeben, weil sie sich von der größeren Sprache bessere Chancen in Schule und Beruf versprechen. Nach zwei oder drei Generationen verstehen die Enkel ihre Großeltern nur noch teilweise.",
+"Warum sollte man das verhindern, wenn sich doch alle auf Hochdeutsch verständigen können? Sprachforscher antworten, mit jeder Sprache gehe ein eigener Blick auf die Welt verloren, dazu Lieder, Witze und Wissen über Natur und Wetter.",
+"Kindergärten und Schulen versuchen gegenzusteuern, und im Internet gibt es Kurse und Radiosendungen. Entscheidend ist aber, ob die Sprache im Alltag gebraucht wird: beim Einkaufen, beim Streiten, beim Verlieben."
+],
+"qs":[
+{"q":"Wie verschwindet eine Sprache in der Regel?","opts":["Eltern geben sie nicht mehr an ihre Kinder weiter.","Sie wird von der Regierung verboten.","Alle Sprecher ziehen in die Stadt."],"why":"يقول النص: {Meist hören Eltern auf, sie an ihre Kinder weiterzugeben}."},
+{"q":"Warum verzichten Eltern auf die kleine Sprache?","opts":["Weil sie sich für ihre Kinder bessere Chancen erhoffen.","Weil sie sich nicht mehr an sie erinnern.","Weil die Großeltern es so wollen."],"why":"السبب بعد {weil}: {bessere Chancen in Schule und Beruf}."},
+{"q":"Was ist laut Text entscheidend, damit eine Sprache überlebt?","opts":["Dass man sie im täglichen Leben benutzt.","Dass es genügend Wörterbücher gibt.","Dass sie im Radio läuft."],"why":"الدروس والإذاعة تساعد، لكن الحاسم هو الاستعمال اليومي: {ob die Sprache im Alltag gebraucht wird}."}
+],
+"gloss":[
+["bedroht","مهدَّد"],
+["weitergeben","ينقل إلى غيره"],
+["sich etwas versprechen von","يأمل خيرًا من"],
+["sich verständigen","يتفاهم"],
+["verloren gehen","يضيع"],
+["gegensteuern","يتخذ إجراءً مضادًا"]
+]}
+],
+"exam":{"lesen":[
+{"de":"Stadtplanung: Die Stadt der kurzen Wege",
+"text":["Arbeit, Schule, Supermarkt und Park: Alles, was man im Alltag braucht, soll zu Fuß oder mit dem Rad in höchstens fünfzehn Minuten erreichbar sein. So lautet die Idee der „15-Minuten-Stadt“, die vor allem durch Paris bekannt geworden ist. Dort wurden in den vergangenen Jahren zahlreiche Straßen in Radwege umgewandelt und Schulhöfe am Wochenende für die Nachbarschaft geöffnet.","Stadtplaner versprechen sich davon weniger Verkehr, sauberere Luft und lebendigere Viertel. Gerade ältere Menschen, die nicht mehr Auto fahren, würden an Selbstständigkeit gewinnen.","Kritisch sehen das Konzept vor allem Geschäftsleute in den Zentren, die um ihre Kundschaft fürchten. Soziologen geben außerdem zu bedenken, dass beliebte Viertel schnell teurer werden. Wenn sich dann nur noch Wohlhabende die kurzen Wege leisten könnten, sei wenig gewonnen.","Überdies lässt sich die Idee nicht überall verwirklichen. In Paris leben auf engem Raum so viele Menschen, dass sich Läden an fast jeder Ecke lohnen. In weitläufigen Vororten dagegen müsste man zunächst dichter bauen, und dagegen wehren sich häufig gerade diejenigen, die wegen der Ruhe dorthin gezogen sind."],
+"qs":[{"q":"Was ist das Ziel der 15-Minuten-Stadt?","opts":["Man soll alles Alltägliche schnell ohne Auto erreichen.","Autofahrer sollen schneller einen Parkplatz finden.","In der Innenstadt soll es nur noch Geschäfte geben."],"why":"الفكرة في الجملة الأولى: كل ما نحتاجه {zu Fuß oder mit dem Rad in höchstens fünfzehn Minuten erreichbar}."},{"q":"Wovor haben die Geschäftsleute im Zentrum Angst?","opts":["Dass weniger Kunden kommen.","Dass die Mieten sinken.","Dass ältere Menschen wegziehen."],"why":"عبارة {um ihre Kundschaft fürchten} تعني الخوف من فقدان الزبائن."},{"q":"Welchen Einwand bringen Soziologen vor?","opts":["Beliebte Viertel könnten zu teuer werden.","Radwege seien zu gefährlich.","Die Luft werde dadurch nicht besser."],"why":"بعد {geben zu bedenken} يأتي الاعتراض: {dass beliebte Viertel schnell teurer werden}."},{"q":"In den Vororten lässt sich die Idee genauso leicht umsetzen wie in Paris.","opts":["Falsch","Richtig"],"why":"في الضواحي الواسعة يجب أولًا البناء بكثافة أكبر: {müsste man zunächst dichter bauen}، وكثير من السكان يرفضون ذلك."}]},
+{"de":"Familie: Zwei Sprachen, ein Kind",
+"text":["„Verwirrt das die Kinder nicht?“ Diese Frage hört Samira Behrens ständig, seit ihre Tochter auf der Welt ist. Sie selbst spricht mit der Kleinen ausschließlich Arabisch, ihr Mann Deutsch. Früher rieten sogar manche Ärzte davon ab, weil sie befürchteten, die Kinder würden keine der beiden Sprachen richtig lernen.","Heute weiß man, dass diese Sorge unbegründet ist. Zwar verfügen zweisprachige Kinder zu Beginn in jeder einzelnen Sprache oft über einen etwas kleineren Wortschatz, doch zählt man beide zusammen, stehen sie Gleichaltrigen in nichts nach. Auch dass sie gelegentlich Wörter mischen, ist kein Zeichen von Verwirrung. Sie greifen vielmehr zu dem Ausdruck, der ihnen gerade einfällt.","Entscheidend ist, dass ein Kind beide Sprachen regelmäßig hört, und zwar von Menschen, die ihm wichtig sind. Schwierig wird es häufig mit dem Schulbeginn, wenn die Umgebungssprache immer mehr Raum einnimmt. Samira hat deshalb mit zwei anderen Familien eine Spielgruppe gegründet. „Wenn meine Tochter merkt, dass andere Kinder auch Arabisch sprechen, ist es keine Geheimsprache mehr, sondern etwas ganz Normales.“"],
+"qs":[{"q":"Warum rieten manche Ärzte früher von zwei Sprachen ab?","opts":["Sie glaubten, die Kinder würden beide Sprachen schlecht lernen.","Sie hielten Arabisch für zu schwierig.","Sie fanden, dass Eltern zu viel mit den Kindern sprechen."],"why":"السبب بعد {weil}: {die Kinder würden keine der beiden Sprachen richtig lernen}."},{"q":"Was gilt für den Wortschatz zweisprachiger Kinder?","opts":["In beiden Sprachen zusammen ist er so groß wie bei anderen.","Er ist in jeder Sprache größer als bei anderen.","Er bleibt auf Dauer deutlich kleiner."],"why":"{jemandem in nichts nachstehen} تعني أنه لا يقل عن غيره، وذلك إذا جمعنا اللغتين: {zählt man beide zusammen}."},{"q":"Wenn Kinder Wörter mischen, sind sie laut Text verwirrt.","opts":["Falsch","Richtig"],"why":"يقول النص صراحة: {ist kein Zeichen von Verwirrung}."},{"q":"Warum hat Samira die Spielgruppe gegründet?","opts":["Damit ihre Tochter andere Kinder trifft, die Arabisch sprechen.","Damit sie selbst besser Deutsch lernt.","Damit die Kinder früher in die Schule kommen."],"why":"تريد أن تلاحظ ابنتها {dass andere Kinder auch Arabisch sprechen}."}]},
+{"de":"Brief: Reklamation eines Esstischs",
+"text":["Sehr geehrte Damen und Herren,","am 4. Mai habe ich bei Ihnen einen Esstisch aus Eichenholz bestellt, der laut Ihrer Internetseite innerhalb von zehn Werktagen geliefert werden sollte. Tatsächlich erhielt ich ihn erst nach fünf Wochen. Darüber hätte ich hinweggesehen, wäre die Ware in Ordnung gewesen. Beim Auspacken musste ich jedoch feststellen, dass die Tischplatte einen etwa zwanzig Zentimeter langen Riss hat. Außerdem entspricht die Farbe nicht der Abbildung in Ihrem Katalog.","Ihr Kundendienst bot mir am Telefon einen Rabatt von zehn Prozent an, falls ich den Tisch behalte. Dieses Angebot lehne ich ab, da ich für eine derart beschädigte Platte keine Verwendung habe.","Ich fordere Sie daher auf, mir bis zum 30. Juni einen einwandfreien Tisch zu liefern und den beschädigten kostenlos abzuholen. Sollte dies innerhalb der Frist nicht geschehen, trete ich vom Kaufvertrag zurück und verlange den vollen Kaufpreis zurück. Fotos des Schadens sowie eine Kopie der Rechnung liegen diesem Schreiben bei.","Mit freundlichen Grüßen, Cornelia Vogel"],
+"qs":[{"q":"Was ist für Frau Vogel der Hauptgrund der Beschwerde?","opts":["Die Tischplatte ist beschädigt.","Der Tisch kam zu früh.","Der Preis war höher als vereinbart."],"why":"كانت ستتغاضى عن التأخير لو كانت البضاعة سليمة: {wäre die Ware in Ordnung gewesen}. السبب الأهم هو الشق في سطح الطاولة."},{"q":"Wie reagiert sie auf den angebotenen Rabatt?","opts":["Sie lehnt ihn ab.","Sie verlangt einen höheren Rabatt.","Sie nimmt ihn unter einer Bedingung an."],"why":"تكتب بوضوح: {Dieses Angebot lehne ich ab}."},{"q":"Was verlangt Frau Vogel zuerst?","opts":["Einen neuen Tisch ohne Schäden.","Das ganze Geld.","Eine Reparatur bei ihr zu Hause."],"why":"تطلب أولًا {einen einwandfreien Tisch}، ولا تطلب المال إلا إذا انتهت المهلة."},{"q":"Frau Vogel hat dem Brief Beweise beigelegt.","opts":["Richtig","Falsch"],"why":"الصور ونسخة الفاتورة مرفقة: {liegen diesem Schreiben bei}."}]},
+{"de":"Psychologie: Morgen fange ich an",
+"text":["Die Steuererklärung liegt seit Wochen auf dem Schreibtisch, stattdessen wird erst einmal die Küche geputzt. Wer Unangenehmes vor sich herschiebt, gilt schnell als faul. Psychologen widersprechen: Faule Menschen genießen das Nichtstun, während Aufschieber dabei ein schlechtes Gewissen haben.","Nach heutigem Kenntnisstand geht es weniger um schlechte Zeitplanung als um den Umgang mit Gefühlen. Eine Aufgabe löst Langeweile, Unsicherheit oder Angst vor dem Scheitern aus, und indem man sie verschiebt, wird man diese Gefühle für einen Moment los. Die Erleichterung hält allerdings nicht lange an, und der Druck wächst.","Was hilft? Statt sich vorzunehmen, „endlich die Hausarbeit zu schreiben“, sollte man einen winzigen ersten Schritt festlegen, etwa zehn Minuten lang Stichpunkte zu notieren. Oft fällt das Weitermachen dann leichter als gedacht. Überraschend ist ein Befund aus Kanada: Studierende, die sich ihr Aufschieben vor einer Prüfung verziehen hatten, schoben das Lernen vor der nächsten seltener auf. Sich selbst Vorwürfe zu machen, ist also offenbar die schlechtere Strategie."],
+"qs":[{"q":"Worin unterscheiden sich Aufschieber von faulen Menschen?","opts":["Sie haben ein schlechtes Gewissen.","Sie arbeiten langsamer.","Sie genießen die freie Zeit mehr."],"why":"الكسول يستمتع، أما المؤجِّل فيشعر بالذنب: {während Aufschieber dabei ein schlechtes Gewissen haben}."},{"q":"Warum schieben Menschen Aufgaben auf?","opts":["Um unangenehme Gefühle loszuwerden.","Weil sie keinen Kalender benutzen.","Weil die Aufgaben unwichtig sind."],"why":"الأمر يتعلق بالمشاعر لا بتنظيم الوقت: {wird man diese Gefühle für einen Moment los}."},{"q":"Welchen Tipp gibt der Text?","opts":["Mit einem sehr kleinen Schritt zu beginnen.","Zuerst die Küche aufzuräumen.","Die ganze Aufgabe an einem Tag zu erledigen."],"why":"النصيحة هي {einen winzigen ersten Schritt festlegen}، أي خطوة أولى صغيرة جدًا."},{"q":"Wer sich selbst Vorwürfe macht, schiebt laut Text beim nächsten Mal weniger auf.","opts":["Falsch","Richtig"],"why":"العكس هو الصحيح: من سامحوا أنفسهم أجّلوا أقل، ولوم النفس {die schlechtere Strategie}."}]}
+],
+"hoeren":[
+{"de":"Verkehrsmeldung im Radio",
+"text":["Und hier die Verkehrsmeldungen. Auf der A7 zwischen Hannover und Hildesheim ist nach einem Unfall mit zwei Lastwagen die Fahrbahn in Richtung Süden vollständig gesperrt. Die Aufräumarbeiten werden voraussichtlich bis in den späten Abend dauern. Autofahrern wird empfohlen, den Bereich weiträumig über die A2 und die A39 zu umfahren. Bitte bilden Sie im Stau eine Rettungsgasse, damit die Einsatzkräfte ungehindert durchkommen. Sonst gibt es zurzeit keine größeren Behinderungen."],
+"qs":[{"q":"Wie lange bleibt die Autobahn vermutlich gesperrt?","opts":["Bis zum späten Abend.","Bis zum nächsten Morgen.","Nur noch wenige Minuten."],"why":"سمعت: {voraussichtlich bis in den späten Abend}."},{"q":"Wozu werden die Fahrer im Stau aufgefordert?","opts":["Platz für die Rettungskräfte zu lassen.","Den Motor auszuschalten.","Die Polizei anzurufen."],"why":"{eine Rettungsgasse bilden} تعني ترك ممر في الوسط لسيارات الإسعاف والشرطة."}]},
+{"de":"Anruf einer Firma",
+"text":["Guten Tag, Herr Haddad, hier spricht Miriam Petersen von der Firma Nordlicht. Vielen Dank für Ihre Bewerbung, die uns sehr überzeugt hat. Die Stelle in der Buchhaltung, um die Sie sich beworben haben, ist inzwischen leider vergeben. Wir könnten uns aber gut vorstellen, Sie im Einkauf einzusetzen. Dort bräuchten wir allerdings jemanden, der bereits zum ersten März anfangen kann. Falls Sie grundsätzlich Interesse haben, geben Sie mir doch bitte bis Donnerstag Bescheid, dann vereinbaren wir einen Termin für ein Gespräch."],
+"qs":[{"q":"Was bietet Frau Petersen an?","opts":["Eine Stelle in einer anderen Abteilung.","Die Stelle in der Buchhaltung.","Ein Praktikum ab März."],"why":"وظيفة المحاسبة لم تعد متاحة {leider vergeben}، والعرض في قسم المشتريات: {Sie im Einkauf einzusetzen}."},{"q":"Was soll Herr Haddad bis Donnerstag tun?","opts":["Mitteilen, ob er interessiert ist.","Weitere Unterlagen schicken.","Zum Vorstellungsgespräch kommen."],"why":"{geben Sie mir doch bitte bis Donnerstag Bescheid} تعني أن يخبرها. موعد المقابلة يُحدَّد بعد ذلك."}]},
+{"de":"Gesundheitstipp im Radio",
+"text":["Zehntausend Schritte am Tag, das empfehlen viele Fitness-Apps. Woher kommt diese Zahl eigentlich? Nicht aus der Medizin, sondern aus der Werbung. In den sechziger Jahren brachte eine japanische Firma einen Schrittzähler auf den Markt, dessen Name übersetzt so viel wie Zehntausend-Schritte-Messer bedeutete. Neuere Studien zeigen, dass schon etwa siebentausend Schritte die Gesundheit deutlich verbessern. Wer bisher kaum zu Fuß geht, profitiert sogar von wenigen zusätzlichen Schritten. Sie müssen also kein schlechtes Gewissen haben, wenn Ihre App abends noch nicht zufrieden ist."],
+"qs":[{"q":"Woher stammt die Zahl zehntausend?","opts":["Aus der Werbung für ein Gerät.","Aus einer medizinischen Studie.","Aus einer Empfehlung japanischer Ärzte."],"why":"يقول المذيع: {Nicht aus der Medizin, sondern aus der Werbung}، والجهاز هو عدّاد الخطوات."},{"q":"Was sagen neuere Studien?","opts":["Auch weniger Schritte sind schon sehr gesund.","Zehntausend Schritte sind das Minimum.","Es bringt nichts, Schritte zu zählen."],"why":"نحو سبعة آلاف خطوة تكفي لتحسّن واضح: {schon etwa siebentausend Schritte}."}]},
+{"de":"Führung im Museum",
+"text":["Wir stehen jetzt vor dem berühmtesten Bild unserer Sammlung. Viele Besucher halten die Frau für eine Adlige, weil sie ein kostbares Kleid trägt. In Wirklichkeit war sie Köchin im Haus des Malers. Das Kleid gehörte seiner verstorbenen Frau. Entdeckt wurde das erst vor zehn Jahren, als man im Archiv einen Brief des Künstlers fand. Bitte fotografieren Sie hier ohne Blitz, und treten Sie nicht über die Linie, sonst wird ein Alarm ausgelöst. Im nächsten Saal sehen wir anschließend die Zeichnungen, die er kurz vor seinem Tod angefertigt hat."],
+"qs":[{"q":"Wer ist die Frau auf dem Bild?","opts":["Die Köchin des Malers.","Eine Adlige.","Die Ehefrau des Malers."],"why":"الزوار يظنونها نبيلة، لكن {in Wirklichkeit war sie Köchin}. الفستان فقط كان لزوجته."},{"q":"Was ist vor diesem Bild erlaubt?","opts":["Fotos ohne Blitz zu machen.","Ganz nah an das Bild heranzugehen.","Den Rahmen zu berühren."],"why":"قالت المرشدة: {fotografieren Sie hier ohne Blitz}، وتجاوز الخط يشغّل الإنذار."}]},
+{"de":"Interview: Mein Sohn, der Koch",
+"text":["Ehrlich gesagt war ich zuerst enttäuscht. Mein Sohn hatte das beste Abitur seines Jahrgangs, und alle rechneten damit, dass er Medizin studiert. Und dann erklärt er uns beim Abendessen, er wolle Koch werden! Wir haben wochenlang diskutiert. Überzeugt hat mich schließlich nicht sein Reden, sondern ein Besuch in der Küche, in der er ein Praktikum machte. So konzentriert und glücklich hatte ich ihn noch nie erlebt. Heute führt er ein eigenes Restaurant, und wenn mich jemand fragt, ob ich stolz sei, kann ich nur lachen. Natürlich bin ich das!"],
+"qs":[{"q":"Wie war die erste Reaktion auf den Berufswunsch des Sohnes?","opts":["Enttäuschung.","Freude.","Gleichgültigkeit."],"why":"أول جملة: {Ehrlich gesagt war ich zuerst enttäuscht}."},{"q":"Was hat die Meinung geändert?","opts":["Ein Besuch am Arbeitsplatz des Sohnes.","Ein Gespräch mit einem Arzt.","Das gute Abitur des Sohnes."],"why":"الذي أقنع هو {ein Besuch in der Küche}، لا كلام الابن."}]},
+{"de":"Hinweise vor der Vorlesung",
+"text":["Bevor wir anfangen, noch einige organisatorische Hinweise. Die Vorlesung zum Umweltrecht findet ab nächster Woche im großen Hörsaal statt, da sich deutlich mehr Studierende angemeldet haben als erwartet. An der Uhrzeit ändert sich nichts. Die Folien stelle ich jeweils am Vorabend ins Netz, sie ersetzen allerdings nicht die Teilnahme, denn die Beispiele, die ich hier bespreche, sind für die Prüfung wichtig. Wer an der Klausur teilnehmen will, muss sich bis zum fünfzehnten Januar online anmelden. Eine spätere Anmeldung ist leider ausgeschlossen."],
+"qs":[{"q":"Was ändert sich ab nächster Woche?","opts":["Der Raum.","Die Uhrzeit.","Das Thema."],"why":"تنتقل المحاضرة إلى القاعة الكبيرة: {im großen Hörsaal}. أما الوقت فلا يتغير."},{"q":"Warum sollte man trotz der Folien kommen?","opts":["Weil die besprochenen Beispiele in der Prüfung wichtig sind.","Weil die Teilnahme kontrolliert wird.","Weil die Folien erst später erscheinen."],"why":"السبب بعد {denn}: {die Beispiele, die ich hier bespreche, sind für die Prüfung wichtig}."}]}
+],
+"gaps":[
+{"s":"___ Ihres Angebots vom 3. Mai habe ich noch einige Fragen.",
+"hint":"بخصوص، يبدأ بحرف B",
+"ok":["Bezüglich"],
+"ar":"لديّ بعض الأسئلة بخصوص عرضكم المؤرخ في 3 مايو.",
+"why":"{bezüglich} حرف جر رسمي يأخذ Genitiv."},
+{"s":"Ich wäre Ihnen dankbar, wenn Sie mir bald antworten ___.",
+"hint":"können",
+"ok":["könnten"],
+"ar":"سأكون ممتنًا لو أمكنكم الرد عليّ قريبًا.",
+"why":"الطلب المهذب يحتاج إلى Konjunktiv II في الجملتين: {wäre … könnten}."},
+{"s":"Meiner Meinung ___ sollte der Eintritt kostenlos sein.",
+"hint":"حرف الجر",
+"ok":["nach"],
+"ar":"في رأيي ينبغي أن يكون الدخول مجانيًا.",
+"why":"في عبارة {meiner Meinung nach} يأتي حرف الجر بعد الاسم."},
+{"s":"Der Antrag hätte bis gestern abgegeben werden ___.",
+"hint":"müssen",
+"ok":["müssen"],
+"ar":"كان يجب تسليم الطلب قبل أمس.",
+"why":"بعد {hätte} يأتي الفعل الناقص مصدرًا في آخر الجملة: {abgegeben werden müssen}."},
+{"s":"Je länger man wartet, ___ teurer wird es.",
+"hint":"الجزء الثاني من الزوج",
+"ok":["desto","umso"],
+"ar":"كلما انتظر المرء أكثر ارتفع السعر أكثر.",
+"why":"الزوج هو {je … desto} أو {je … umso}."},
+{"s":"Im Gegensatz ___ meinem Bruder fahre ich nie Auto.",
+"hint":"حرف الجر",
+"ok":["zu"],
+"ar":"خلافًا لأخي لا أقود السيارة أبدًا.",
+"why":"العبارة هي {im Gegensatz zu} مع Dativ."},
+{"s":"Ob wir umziehen, hängt ___ den Kosten ab.",
+"hint":"حرف الجر",
+"ok":["von"],
+"ar":"يتوقف انتقالنا على التكاليف.",
+"why":"الفعل {abhängen} يأتي مع {von} وDativ."},
+{"s":"Nicht nur die Kosten, ___ auch die Dauer spielt eine Rolle.",
+"hint":"رابط",
+"ok":["sondern"],
+"ar":"ليست التكاليف وحدها مهمة، بل المدة أيضًا.",
+"why":"الزوج هو {nicht nur … sondern auch}."},
+{"s":"Aufgrund ___ hohen Nachfrage ist das Produkt ausverkauft.",
+"hint":"die",
+"ok":["der"],
+"ar":"نفد المنتج بسبب الطلب الكبير.",
+"why":"{aufgrund} تأخذ Genitiv، و{die Nachfrage} مؤنث: {der}."},
+{"s":"Die Ministerin sagte, das Gesetz ___ notwendig.",
+"hint":"sein",
+"ok":["sei"],
+"ar":"قالت الوزيرة إن القانون ضروري.",
+"why":"في الكلام المنقول نستعمل Konjunktiv I: {er sei}."}
+],
+"orders":[
+{"ok":["Ich möchte Sie darauf hinweisen, dass die Frist morgen endet."],
+"ar":"أود أن أنبهكم إلى أن المهلة تنتهي غدًا.",
+"why":"بعد {darauf hinweisen} تأتي جملة {dass}، وفعلها في الآخر."},
+{"ok":["Hätte ich das gewusst, wäre ich früher gekommen."],
+"ar":"لو علمت بذلك لجئت أبكر.",
+"why":"شرط بلا {wenn} يبدأ بالفعل {hätte}، ثم {wäre} بعد الفاصلة."},
+{"ok":["Obwohl ich mehrmals angerufen habe, hat niemand geantwortet."],
+"ar":"لم يجب أحد مع أنني اتصلت عدة مرات.",
+"why":"{habe} في آخر جملة {obwohl}، ثم {hat} مباشرة بعد الفاصلة."},
+{"ok":["Das Problem lässt sich nur lösen, wenn alle mitmachen."],
+"ar":"لا يمكن حل المشكلة إلا إذا شارك الجميع.",
+"why":"{sich lassen} مع المصدر، ثم جملة {wenn} وفعلها في الآخر."},
+{"ok":["Die Unterlagen müssen spätestens am Montag eingereicht werden."],
+"ar":"يجب تقديم الأوراق يوم الاثنين على أبعد تقدير.",
+"why":"المجهول مع الفعل الناقص: التصريف الثالث ثم {werden}."},
+{"ok":["Anstatt zu klagen, sollten wir nach einer Lösung suchen."],
+"ar":"بدلًا من الشكوى ينبغي أن نبحث عن حل.",
+"why":"بعد عبارة {anstatt … zu} يأتي الفعل المصرّف ثم الفاعل."}
+],
+"writing":[
+{"title":"العمل التطوعي",
+"task":"يناقش منتدى: هل ينبغي أن يحصل المتطوعون على أجر؟ اكتب مشاركتك.",
+"points":["رأيك","سببان","اعتراض محتمل وردّك عليه","خلاصة"],
+"phrases":["Meiner Ansicht nach …","Dagegen spricht, dass …","Zusammenfassend lässt sich sagen, dass …"],
+"min":90,
+"model":["Ob ehrenamtliche Arbeit bezahlt werden sollte, wird immer wieder diskutiert. Meiner Ansicht nach wäre ein Gehalt der falsche Weg. Wer sich freiwillig engagiert, tut das aus Überzeugung, und gerade das macht den Wert dieser Arbeit aus. Außerdem könnten sich viele kleine Vereine Löhne gar nicht leisten.","Dagegen spricht, dass sich manche Menschen ein Ehrenamt finanziell kaum erlauben können. Dieses Argument nehme ich ernst. Deshalb sollten zumindest Fahrtkosten und Ausgaben für Material erstattet werden. Denkbar wären auch Vorteile wie ein kostenloses Monatsticket.","Zusammenfassend lässt sich sagen, dass freiwillige Hilfe zwar nicht bezahlt, aber deutlich besser anerkannt werden muss."]}
+]}}
