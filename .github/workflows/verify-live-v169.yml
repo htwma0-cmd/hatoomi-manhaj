@@ -1,0 +1,60 @@
+name: Live verify v1.6.9
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check live site digests
+        run: |
+          set -uo pipefail
+          python3 - <<'PY'
+          import urllib.request, hashlib, json
+          BASE = "https://hatoomi.htwma0.workers.dev"
+          EXPECT = {
+            "index.html": "58d2c726d18d5f5bcd540f3a50daf666756ef37c4fcb937edabcbef3faf5ab7e",
+            "sw.js": "0e49b4c6784f97808689c179599b0e33c9890aa9c2ef7d15454b36a77de1849f",
+            "desktop.css": "230f82d25740c5079d55ef3a1506148df15d494abe9c42d954349cceaffd61e8",
+            "tokens.css": "f59de40e3cffd065ed3270098262de663739759985a5435a240a4e6e301063d2",
+            "components.css": "6de2a7138fb891ce55f1d7eb5fb5c7ca0d607ab29cff53e9c3929befb39ae811",
+            "design-lab-vector.html": "f0546e70438d20638207f711f38e49b2b793ab1915aec6f1b9cbc8add4ba311e",
+          }
+          out = []
+          def get(path):
+              r = urllib.request.Request(BASE + path, headers={"User-Agent": "hatoomi-verify"})
+              with urllib.request.urlopen(r, timeout=60) as resp:
+                  return resp.read(), resp.headers
+          try:
+              b, h = get("/api/version")
+              j = json.loads(b)
+              out.append("api_version=" + str(j.get("version")) + " build=" + str(j.get("build")))
+          except Exception as e:
+              out.append("api_version=ERROR " + str(e))
+          for name, path in [("index.html", "/"), ("sw.js", "/sw.js?v=r50"), ("desktop.css", "/desktop.css?v=r50"), ("tokens.css", "/tokens.css?v=r50"), ("components.css", "/components.css?v=r50"), ("design-lab-vector.html", "/design-lab-vector.html")]:
+              try:
+                  b, h = get(path)
+                  sha = hashlib.sha256(b).hexdigest()
+                  out.append(name + "=" + sha + (" OK" if sha == EXPECT[name] else " MISMATCH") + " bytes=" + str(len(b)))
+                  if name == "index.html":
+                      ok = (b"version: '1.6.9'" in b) and (b"hash: 'r50'" in b) and (b"APP_VERSION = 'v1.6.9'" in b)
+                      out.append("index_build_marker=" + ("ok" if ok else "missing"))
+              except Exception as e:
+                  out.append(name + "=ERROR " + str(e))
+          txt = "\n".join(out) + "\n"
+          open("verify-live-v169.txt", "w").write(txt)
+          print(txt)
+          PY
+      - name: Commit result
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verify-live-v169.txt
+          git commit -m "verify live v1.6.9"
+          git push
