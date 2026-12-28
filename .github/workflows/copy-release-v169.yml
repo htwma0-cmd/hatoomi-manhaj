@@ -1,0 +1,103 @@
+name: Release v1.6.9 - copy v1.6.8 assets and bump version
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copy-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy assets from v1.6.8 to v1.6.9 with version bump
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, json, hashlib, urllib.request, urllib.error, urllib.parse
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "htwma0-cmd/hatoomi-manhaj"
+          OLD = "v1.6.8"
+          NEW = "v1.6.9"
+          API = "https://api.github.com/repos/" + REPO
+          EXPECT = {
+              "index.html": "58d2c726d18d5f5bcd540f3a50daf666756ef37c4fcb937edabcbef3faf5ab7e",
+              "sw.js": "0e49b4c6784f97808689c179599b0e33c9890aa9c2ef7d15454b36a77de1849f",
+          }
+          SKIP = {"worker.v87.mjs", "worker.v88.mjs", "worker.v91.mjs", "worker.v92.mjs", "wrangler.toml"}
+          WHATS_NEW_OLD = "١.٦.٩: زر «تحديث جديد جاهز»"
+          WHATS_NEW_NEW = "١.٦.٩: إصدار مستقل بمسار كاش محدّث — كل ملف يُطلب برقم بنائه (?v=) فلا تظهر نسخة قديمة بعد النشر، وصفحة البداية تتحدّث خلال دقيقة، مع مساحة حتومي الجديدة وقارئ المصحف (حجم النص ٢٤/٢٨/٣٢ وعلامة نهاية السورة). وقبلها في ١.٦.٨: زر «تحديث جديد جاهز»"
+
+          def api(method, url, data=None, ctype=None):
+              h = {"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json", "User-Agent": "hatoomi-release-bot"}
+              if ctype: h["Content-Type"] = ctype
+              r = urllib.request.Request(url, data=data, headers=h, method=method)
+              return urllib.request.urlopen(r, timeout=180).read()
+
+          def release(tag):
+              return json.loads(api("GET", API + "/releases/tags/" + tag))
+
+          def assets(rel):
+              out = []
+              page = 1
+              while True:
+                  chunk = json.loads(api("GET", API + "/releases/" + str(rel["id"]) + "/assets?per_page=100&page=" + str(page)))
+                  out += chunk
+                  if len(chunk) < 100: break
+                  page += 1
+              return out
+
+          def patch(name, b):
+              if name not in ("index.html", "sw.js"): return b
+              t = b.decode("utf-8")
+              if name == "index.html":
+                  t = t.replace("const APP_VERSION = 'v1.6.8';", "const APP_VERSION = 'v1.6.9';")
+                  t = t.replace("const HATOOMI_BUILD = { version: '1.6.8', hash: 'r50', date: '2026-12-28' };", "const HATOOMI_BUILD = { version: '1.6.9', hash: 'r50', date: '2026-12-28' };")
+                  t = t.replace("/نسخة ١\\.٦\\.٨/g", "/نسخة ١\\.٦\\.٩/g")
+                  t = t.replace("١.٦.٨", "١.٦.٩")
+                  assert t.count(WHATS_NEW_OLD) == 1
+                  t = t.replace(WHATS_NEW_OLD, WHATS_NEW_NEW)
+              else:
+                  t = t.replace("const SHELL_VER = 'hatoomi-shell-v1.6.8';", "const SHELL_VER = 'hatoomi-shell-v1.6.9';")
+                  t = t.replace("const APP_VER = 'v1.6.8';", "const APP_VER = 'v1.6.9';")
+              return t.encode("utf-8")
+
+          old = release(OLD)
+          new = release(NEW)
+          have = {a["name"] for a in assets(new)}
+          old_assets = [a for a in assets(old) if a["name"] not in SKIP]
+
+          done = []
+          for a in old_assets:
+              name = a["name"]
+              if name in have:
+                  print("skip existing", name)
+                  continue
+              raw = urllib.request.urlopen("https://github.com/" + REPO + "/releases/download/" + OLD + "/" + urllib.parse.quote(name), timeout=180).read()
+              data = patch(name, raw)
+              sha = hashlib.sha256(data).hexdigest()
+              if name in EXPECT and sha != EXPECT[name]:
+                  raise SystemExit("DIGEST MISMATCH " + name + " " + sha)
+              url = "https://uploads.github.com/repos/" + REPO + "/releases/" + str(new["id"]) + "/assets?name=" + urllib.parse.quote(name)
+              r = urllib.request.Request(url, data=data, headers={"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json", "Content-Type": a.get("content_type") or "application/octet-stream", "User-Agent": "hatoomi-release-bot"}, method="POST")
+              up = json.loads(urllib.request.urlopen(r, timeout=300).read())
+              done.append((name, sha, up.get("size")))
+              print("uploaded", name, sha[:16], up.get("size"))
+
+          after = {a["name"] for a in assets(new)}
+          missing = [a["name"] for a in old_assets if a["name"] not in after]
+          summary = "release=v1.6.9\nrelease_id=" + str(new["id"]) + "\nold_assets=" + str(len(old_assets)) + "\nuploaded=" + str(len(done)) + "\nnew_assets=" + str(len(after)) + "\nmissing=" + (",".join(missing) if missing else "none") + "\n"
+          for name, sha, size in done:
+              if name in EXPECT: summary += name + "_sha256=" + sha + "\n"
+          print(summary)
+
+          vname = "VERIFY-v1.6.9.txt"
+          if vname not in after:
+              r = urllib.request.Request("https://uploads.github.com/repos/" + REPO + "/releases/" + str(new["id"]) + "/assets?name=" + vname, data=summary.encode("utf-8"), headers={"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json", "Content-Type": "text/plain; charset=utf-8", "User-Agent": "hatoomi-release-bot"}, method="POST")
+              urllib.request.urlopen(r, timeout=120).read()
+          if missing:
+              raise SystemExit("MISSING ASSETS: " + ",".join(missing))
+          PY
