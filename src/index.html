@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="theme-color" content="#13161B">
+<meta name="theme-color" content="#0D1424">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,9 +19,9 @@
 /* ============================================================
    Hatoomi design tokens. Values only: no element or page is styled here.
 
-   Identity     المتن والهامش (text and margin): a page of Arabic writing. The matn is the wide
-                column where the work happens; the margin beside it says where you are and what
-                belongs here. Things are separated by ruled lines and space, not by boxes.
+   Identity     مدار (orbit): one courtyard of rings, one ring for each world, and the Quran in the middle.
+                An arc always means the same thing: where you are, or how far you have come. It is never
+                decoration. A world lends its colour to its own pages only. Lists are lines, not boxes.
    1. Base      ground, ink, sizes, type, motion, layers (day)
    2. Night     html without .light (the live app's switch)
    3. Worlds    one ink per world. <html data-world="…"> chooses it and --accent follows, so every
@@ -36,30 +36,32 @@
 /* ---------- 1. Base ---------- */
 :root{
   /* The inks of the worlds, day. Each is at least 4.5:1 on the ground and under white text */
-  --w-home:#2B3A55; --w-quran:#1C6A4F; --w-learn:#1F5FA6; --w-research:#7B3A78; --w-create:#BC3A1C; --w-day:#865808; --w-settings:#4A5260;
-  --world:var(--w-home);
+  --w-home:#3559D8; --w-learn:#3559D8; --w-create:#A93A63; --w-play:#8D4F00; --w-day:#086E6A; --w-quran:#17233D; --w-settings:#54617D;
+  --w-research:var(--w-learn);                 /* older name: research is now split between learning and organising */
+  /* The ground of each world: the band at the top of its first page */
+  --w-home-soft:#DDE5FC; --w-learn-soft:#DDE5FC; --w-create-soft:#F8E0E8; --w-play-soft:#FBE7C6; --w-day-soft:#D2EEEB; --w-quran-soft:#EAF0FA; --w-settings-soft:#EAF0FA;
+  --world:var(--w-home); --world-soft:var(--w-home-soft);
 
   /* Ground and ink */
-  --bg:#F4F5F2; --bg2:#F4F5F2;
-  --panel:#FFFFFF; --panel-solid:#FFFFFF; --panel2:#EAECE7; --surface-raised:#FFFFFF;
-  --line:#D9DDD5; --line2:#B2B9AE; --line-strong:#7F877D; --gold-line:#D9DDD5;
+  --bg:#F3F6FC; --bg2:#F3F6FC;
+  --panel:#FFFFFF; --panel-solid:#FFFFFF; --panel2:#EAF0FA; --surface-raised:#FFFFFF;
+  --line:#D3DCEC; --line2:#B3C0D6; --line-strong:#74829E; --gold-line:#D3DCEC;
   --edge:var(--line); --edge-strong:var(--line2);
-  --text:#15191F; --paper-ink:#15191F; --muted:#565E66; --text-subtle:#6B737A;
-  --ink:#15191F; --ink-soft:#333A43; --paper:#FFFFFF; --paper-warm:#EAECE7;
-  --page-bg:#F4F5F2;
-  --accent:var(--world); --accent2:color-mix(in oklab,var(--world),#15191F 22%); --accent-hover:var(--accent2);
-  --accent-soft:color-mix(in srgb,var(--world) 9%,#FFFFFF); --on-accent:#FFFFFF;
+  --text:#17233D; --paper-ink:#17233D; --muted:#54617D; --text-subtle:#5F6C88;
+  --ink:#17233D; --ink-soft:#33415F; --paper:#FFFFFF; --paper-warm:#EAF0FA;
+  --page-bg:#F3F6FC;
+  --accent:var(--world); --accent2:color-mix(in oklab,var(--world),#17233D 22%); --accent-hover:var(--accent2);
+  --accent-soft:var(--world-soft); --on-accent:#FFFFFF;
   --primary:var(--accent); --primary-hover:var(--accent2); --primary-soft:var(--accent-soft); --on-primary:var(--on-accent);
   --secondary:var(--accent); --secondary-soft:var(--accent-soft);
   --accent-lime:var(--accent); --accent-lime-ink:var(--accent);
-  --gold:#865808; --gold2:#6E4806;
+  --gold:#8D4F00; --gold2:#754100;
   --danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:color-mix(in srgb,var(--danger) 9%,#FFFFFF);
-  --ok:#1C6A4F; --success:#1C6A4F; --on-success:#FFFFFF; --success-soft:#E3EFE9;
-  --warning:#865808; --on-warning:#FFFFFF; --warning-soft:#F6EDDB;
-  --info:#1F5FA6; --on-info:#FFFFFF; --info-soft:#E3EBF5;
-  --nav-bg:#F4F5F2; --nav-on:var(--accent-soft); --glass:#FFFFFF;
-  /* The rail of the worlds is written in ink, day and night */
-  --rail:#191D24; --rail-text:#A9B0B8; --rail-on:#FFFFFF; --rail-line:#2C323B;
+  --ok:#086E6A; --success:#086E6A; --on-success:#FFFFFF; --success-soft:#D2EEEB;
+  --warning:#8D4F00; --on-warning:#FFFFFF; --warning-soft:#FBE7C6;
+  --info:#3559D8; --on-info:#FFFFFF; --info-soft:#DDE5FC;
+  --nav-bg:#FFFFFF; --nav-on:var(--accent-soft); --glass:#FFFFFF;
+  --rail:#FFFFFF; --rail-text:#54617D; --rail-on:#17233D; --rail-line:#D3DCEC;
 
   /* Spacing. The h steps are half steps */
   --sp-0:0px; --sp-1:4px; --sp-1h:6px; --sp-2:8px; --sp-2h:10px; --sp-3:12px;
@@ -69,12 +71,12 @@
   --space-section:clamp(28px,4.4vw,44px); --space-item:clamp(14px,2.2vw,20px);
   --measure:62ch;
 
-  /* Corners: cut paper, not pillows */
-  --r-xs:4px; --r-sm:6px; --r-md:8px; --r-lg:10px; --r-xl:12px; --r-pill:999px; --radius:10px; --r-round:50%;
+  /* Corners */
+  --r-xs:4px; --r-sm:8px; --r-md:10px; --r-lg:12px; --r-xl:16px; --r-pill:999px; --radius:12px; --r-round:50%;
 
-  /* Type. Naskh names things, Plex works them, the Quran keeps its own faces */
+  /* Type. One face for the whole interface; the Quran and the classical texts keep their own */
   --font-ui:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
-  --font-display:'Noto Naskh Arabic','IBM Plex Sans Arabic','Amiri',serif;
+  --font-display:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
   --font-head:var(--font-ui);
   --font-quran:"Amiri Quran","Amiri",serif;
   --font-reading:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;
@@ -90,8 +92,8 @@
   --reading-size:24px; --reading-lh:2;
 
   /* Shadow only for what truly floats: a dialog, a menu, a toast */
-  --shadow-sm:none; --shadow:none; --shadow-lg:0 18px 50px rgb(21 25 31/16%);
-  --elev-0:none; --elev-1:none; --elev-2:0 6px 20px rgb(21 25 31/10%); --elev-3:0 18px 50px rgb(21 25 31/16%); --elev-4:0 24px 70px rgb(21 25 31/22%);
+  --shadow-sm:none; --shadow:none; --shadow-lg:0 18px 50px rgb(23 35 61/16%);
+  --elev-0:none; --elev-1:none; --elev-2:0 6px 20px rgb(23 35 61/10%); --elev-3:0 18px 50px rgb(23 35 61/16%); --elev-4:0 24px 70px rgb(23 35 61/22%);
   --sh-1:var(--elev-1); --sh-2:var(--elev-2); --nav-shadow:none;
 
   /* Motion: short, and only to show where something went */
@@ -105,7 +107,7 @@
   --hover:color-mix(in srgb,var(--accent) 7%,transparent); --press:color-mix(in srgb,var(--accent) 13%,transparent); --disabled-opacity:.5;
   --selection:color-mix(in srgb,var(--accent) 18%,transparent);
   --focus:var(--accent); --focus-w:2px; --focus-offset:2px; --focus-ring-color:var(--accent); --focus-ring:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);
-  --scrim:rgba(21,25,31,.5);
+  --scrim:rgba(23,35,61,.5);
   --z-topbar:45; --z-nav:80; --z-sheet:90; --z-toast:120;
   --tap:44px; --ui-scale:1;
 
@@ -124,22 +126,23 @@
 
 /* ---------- 2. Night ---------- */
 html:not(.light):where(:not([data-theme="light"])){
-  --w-home:#AEBEDD; --w-quran:#74C9A5; --w-learn:#8DB9F2; --w-research:#D7A0D3; --w-create:#FF957A; --w-day:#E2B55F; --w-settings:#B4BBC6;
-  --bg:#13161B; --bg2:#13161B;
-  --panel:#1A1E25; --panel-solid:#1A1E25; --panel2:#242932; --surface-raised:#242932;
-  --line:#2E343E; --line2:#49515D; --line-strong:#77808C; --gold-line:#2E343E;
-  --text:#ECEDEA; --paper-ink:#ECEDEA; --muted:#A8AEB6; --text-subtle:#8F969F;
-  --ink:#ECEDEA; --ink-soft:#CDD1D6; --paper:#1A1E25; --paper-warm:#242932;
-  --page-bg:#13161B;
+  --w-home:#8EA7FF; --w-learn:#8EA7FF; --w-create:#F29AB6; --w-play:#F0B45E; --w-day:#50D6C8; --w-quran:#EAF0FF; --w-settings:#A3B0CC;
+  --w-home-soft:#202F5C; --w-learn-soft:#202F5C; --w-create-soft:#452339; --w-play-soft:#47331A; --w-day-soft:#123F44; --w-quran-soft:#1C2942; --w-settings-soft:#1C2942;
+  --bg:#0D1424; --bg2:#0D1424;
+  --panel:#151F35; --panel-solid:#151F35; --panel2:#1C2942; --surface-raised:#1C2942;
+  --line:#2B3A59; --line2:#43557A; --line-strong:#7D8DAE; --gold-line:#2B3A59;
+  --text:#EAF0FF; --paper-ink:#EAF0FF; --muted:#A3B0CC; --text-subtle:#94A2C0;
+  --ink:#EAF0FF; --ink-soft:#C9D3EA; --paper:#151F35; --paper-warm:#1C2942;
+  --page-bg:#0D1424;
   --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%);
-  --accent-soft:color-mix(in srgb,var(--world) 15%,#1A1E25); --on-accent:#13161B;
-  --gold:#E2B55F; --gold2:#CFA14A;
-  --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#1A1E25);
-  --ok:#74C9A5; --success:#74C9A5; --on-success:#0C1F17; --success-soft:#1E322A;
-  --warning:#E2B55F; --on-warning:#261B05; --warning-soft:#332B1B;
-  --info:#8DB9F2; --on-info:#0E1A2B; --info-soft:#1F2B3C;
-  --nav-bg:#13161B; --glass:#1A1E25;
-  --rail:#0B0D11; --rail-text:#949BA5; --rail-on:#FFFFFF; --rail-line:#20242B;
+  --on-accent:#0D1424;
+  --gold:#F0B45E; --gold2:#DDA24D;
+  --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#151F35);
+  --ok:#50D6C8; --success:#50D6C8; --on-success:#0D1424; --success-soft:#123F44;
+  --warning:#F0B45E; --on-warning:#0D1424; --warning-soft:#47331A;
+  --info:#8EA7FF; --on-info:#0D1424; --info-soft:#202F5C;
+  --nav-bg:#151F35; --glass:#151F35;
+  --rail:#151F35; --rail-text:#A3B0CC; --rail-on:#EAF0FF; --rail-line:#2B3A59;
   --shadow-lg:0 18px 50px rgb(0 0 0/50%);
   --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --elev-4:0 24px 70px rgb(0 0 0/60%);
   --scrim:rgba(0,0,0,.62);
@@ -148,17 +151,17 @@ html:not(.light):where(:not([data-theme="light"])){
 }
 
 /* ---------- 3. Worlds ---------- */
-:root[data-world="quran"]{--world:var(--w-quran)}
-:root[data-world="learn"]{--world:var(--w-learn)}
-:root[data-world="research"]{--world:var(--w-research)}
-:root[data-world="create"]{--world:var(--w-create)}
-:root[data-world="day"]{--world:var(--w-day)}
-:root[data-world="settings"]{--world:var(--w-settings)}
+:root[data-world="quran"]{--world:var(--w-quran);--world-soft:var(--w-quran-soft)}
+:root[data-world="learn"]{--world:var(--w-learn);--world-soft:var(--w-learn-soft)}
+:root[data-world="create"]{--world:var(--w-create);--world-soft:var(--w-create-soft)}
+:root[data-world="play"]{--world:var(--w-play);--world-soft:var(--w-play-soft)}
+:root[data-world="day"]{--world:var(--w-day);--world-soft:var(--w-day-soft)}
+:root[data-world="settings"]{--world:var(--w-settings);--world-soft:var(--w-settings-soft)}
 
 /* ---------- 4. Frame ----------
    phone: a bar at the bottom, no rail. tablet: the rail. desktop: the rail and the margin */
 :root{
-  --rail-w:80px; --margin-w:204px; --desk-side:0px;
+  --rail-w:88px; --margin-w:204px; --desk-side:0px;
   --desk-pad:16px; --desk-gap:14px; --desk-rule:2px;
   --desk-content:1120px;                       /* widest page */
   --desk-text:820px;                           /* widest column of running text */
@@ -1027,7 +1030,6 @@ button{transition:transform var(--dur-fast) var(--ease), background var(--dur), 
 .navbtn svg{width:21px;height:21px}
 .navbtn.on{color:var(--accent);font-weight:700}
 .navbtn.on svg{stroke-width:2.1}
-.navbtn.on::before{content:"";position:absolute;inset:-1px 22% auto;height:3px;background:var(--accent)}
 .navbtn:active{transform:scale(.93)}
 .v9-hello{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin:20px 2px 22px}
 .v9-hello h1{margin:0;font-family:var(--font-head);font-size:var(--fs-h1);font-weight:700;line-height:var(--lh-display)}
@@ -1349,11 +1351,10 @@ input[type=time]{min-height:44px}
 body{line-height:1.72}
 .topbar{position:sticky;top:0;z-index:var(--z-topbar);display:flex;align-items:center;gap:var(--sp-1);height:var(--topbar-h);padding:0 18px;border-bottom:1px solid var(--line);background:var(--bg);transition:opacity var(--dur),transform var(--dur)}
 .topbar .brand{margin-inline-end:6px;padding:0}
-.tb-here{display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--fs-base);white-space:nowrap}
-.tb-here b{overflow:hidden;font-weight:700;color:var(--text);text-overflow:ellipsis}
-.tb-w{flex:none;min-height:44px;padding:0;color:var(--muted);font-size:inherit}
+.tb-here{min-width:0;white-space:nowrap}
+.tb-here b{overflow:hidden;color:var(--text);text-overflow:ellipsis}
+.tb-w{padding:0;color:var(--muted)}
 .tb-w:hover{color:var(--accent)}
-.tb-here i{color:var(--line-strong);font-style:normal}
 .topbar .sp{flex:1}
 .tb-find :is(span,kbd){display:none}
 @media (min-width:1024px){
@@ -2102,10 +2103,10 @@ html.light .v94-act.primary{color:#fff}
    <script id="desktopjs-inline">, written by tools/shell-sync.mjs. Edit this file, never the copy.
 
    One list of worlds (WORLDS) feeds every kind of navigation:
-     rail     from 768px: the worlds, written in ink at the side where Arabic starts
+     rail     from 768px: the worlds, the Quran and the map, at the side where Arabic starts
      margin   from 1024px: the places of the world you stand in, and its own "carry on" line
      strip    below 1024px: the same places in one row under the top bar
-     map      on a phone: every world and place on one sheet, opened by "المزيد"
+     map      every world and place on one sheet, opened by the ring in the top bar
 
    The app tells the shell where it is: HDesk.at(view, sub), on every render, before the page is
    written. The shell puts the world on <html data-world> and the tokens give it its ink.
@@ -2127,59 +2128,68 @@ html.light .v94-act.primary{color:#fff}
 
   /* ---------- The worlds ----------
      A place is [id, name, what a press does]. The id is the view, or the view's letter and its part:
-     q: the Quran, r: research, d: design, s: settings. A place whose id starts with ! opens a tool
+     q: the Quran, r: research, d: design, g: games, s: settings. A place whose id starts with ! opens a tool
      over the page and is never "the current page" */
   var ICON = {
     home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
-    quran: 'M12 6.5C10 5 7.500 4.500 4 4.500v13.500c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4.500c-3.500 0-6 .5-8 2zM12 6.500V20',
-    learn: 'M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5',
-    research: 'M9 3h6M10 3v6L4.500 19a1.400 1.400 0 0 0 1.200 2h12.600a1.400 1.400 0 0 0 1.200-2L14 9V3M7.500 15h9',
-    create: 'M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4',
-    day: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8.500 15.500l2.200 2 4.300-4.500',
-    settings: 'M4 7h8M16 7h4M4 17h4M12 17h8M16 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM12 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
-    more: 'M4 6h16M4 12h16M4 18h10', shut: 'M6 6l12 12M18 6 6 18'
+    quran: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M10 8h5',
+    learn: 'M12 6c-2-1.6-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.4 12 6zM12 6v13.5',
+    create: 'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',
+    play: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',
+    day: 'M4 6h16M4 12h10M4 18h13M18 12h2',
+    settings: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c.5-4 3.5-6 8-6s7.5 2 8 6',
+    map: 'M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14',
+    back: 'M9 5l7 7-7 7', shut: 'M6 6l12 12M18 6 6 18'
   };
   function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICON[n] + '"/></svg>'; }
   function go(v) { return function (H) { H.go(v); }; }
   function nav(q) { return function (H) { H.nav('q:' + q); }; }
   function res(t) { return function (H) { if (here.view !== 'research') H.go('research'); H.rTab(t); }; }
   function lab(t) { return function (H) { if (here.view !== 'design') H.go('design'); H.secSub('design', t); }; }
+  function english(t) { return function (H) { H.w2LearnOpen('en', t); }; }
   function set(s) { return function (H) { if (here.view !== 'settings') H.go('settings'); H.uiSet(s); }; }
   var WORLDS = [
     { id: 'home', name: 'الرئيسية', go: go('home'), parts: [] },
+    { id: 'learn', name: 'تعلّم', go: go('learning'), parts: [
+      ['', [['learning', 'كل المجالات', go('learning')]]],
+      ['اللغات', [['german', 'الألمانية', go('german')], ['english', 'الإنجليزية', english('trainer')]]],
+      ['المناهج', [['d:course', 'منهج التصميم', function (H) { H.courseGo('design'); }], ['r:learn', 'مستويات البحث', res('learn')], ['r:papers', 'اقرأ معي', res('papers')], ['r:plan', 'خطة ١٢ أسبوع', res('plan')]]],
+      ['تثبيت', [['cards', 'البطاقات', go('cards')]]]] },
+    { id: 'create', name: 'أبدع', go: lab('lessons'), parts: [
+      ['', [['d:lessons', 'الاستوديو والدروس', lab('lessons')]]],
+      ['المعامل', [['d:images', 'محرر الصور', lab('images')], ['d:vector', 'المتجهات', lab('vector')], ['d:layout', 'التخطيط والنشر', lab('layout')], ['d:motion', 'الموشن', lab('motion')], ['d:video', 'الفيديو', lab('video')], ['d:3d', 'ثلاثي الأبعاد', lab('3d')], ['d:lab', 'مختبر التصميم', lab('lab')]]],
+      ['مساعدة', [['d:colors', 'مختبر الألوان', lab('colors')], ['d:type', 'مقياس الخطوط', lab('type')]]]] },
+    { id: 'play', name: 'العب', go: go('play'), parts: [
+      ['', [['play', 'كل الألعاب', go('play')]]],
+      ['حسب اللغة', [['g:en', 'ألعاب الإنجليزية', english('games')], ['g:de', 'ألعاب الألمانية', function (H) { H.deBack('/german-games.html#games'); }]]]] },
+    { id: 'day', name: 'نظّم', go: go('taskscenter'), parts: [
+      ['اليوم', [['taskscenter', 'مركز المهام', go('taskscenter')], ['tasks', 'قائمة اليوم', go('tasks')], ['secretary', 'السكرتير', go('secretary')]]],
+      ['بحثك', [['r:pico', 'سؤال البحث', res('pico')], ['r:lit', 'الأدبيات', res('lit')], ['r:tools', 'أدوات البحث', res('tools')], ['r:library', 'مكتبة البحث', res('library')]]],
+      ['متابعة', [['progresscenter', 'التقدّم والأهداف', go('progresscenter')], ['usage', 'استخدام الهاتف', go('usage')]]]] },
     { id: 'quran', name: 'القرآن', go: nav('hub'), parts: [
       ['', [['q:hub', 'مركز القرآن', nav('hub')]]],
-      ['قراءة', [['q:mushaf', 'المصحف', nav('mushaf')], ['!color', 'المصحف الملوّن', function (H) { H.openColoredMushaf(); }], ['q:tafsir', 'التفسير', nav('tafsir')], ['!find', 'البحث في الآيات', function (H) { H.qSearchOpen(); }]]],
+      ['قراءة', [['q:mushaf', 'المصحف', nav('mushaf')], ['!color', 'المصحف الملوّن', function (H) { H.openColoredMushaf(); }], ['q:tafsir', 'التفسير', nav('tafsir')], ['!find', 'البحث في الآيات', function (H) { H.qSearchOpen(); }], ['!notes', 'ملاحظات الآيات', function (H) { H.qNotesOpen(); }]]],
       ['حفظ وإتقان', [['q:tashmi', 'التسميع', nav('tashmi')], ['q:hifz', 'الحفظ', nav('hifz')], ['q:manhaj', 'التجويد والمتون', nav('manhaj')]]],
       ['متابعة', [['q:khatma', 'الختمات', nav('khatma')], ['q:progress', 'تقدّمي', nav('progress')], ['adhkar', 'الأذكار', go('adhkar')]]]] },
-    { id: 'learn', name: 'التعلّم', go: go('learning'), parts: [
-      ['', [['learning', 'رحلة التعلّم', go('learning')]]],
-      ['اللغات', [['german', 'الألمانية', go('german')], ['english', 'الإنجليزية', go('english')]]],
-      ['مهارات', [['!course', 'منهج التصميم', function (H) { H.courseGo('design'); }]]],
-      ['تثبيت', [['cards', 'البطاقات', go('cards')]]]] },
-    { id: 'research', name: 'البحث', full: 'البحث العلمي', go: go('research'), parts: [
-      ['تعلّم المنهج', [['r:learn', 'المستويات', res('learn')], ['r:papers', 'اقرأ معي', res('papers')], ['r:plan', 'خطة ١٢ أسبوع', res('plan')]]],
-      ['اعمل بحثك', [['r:pico', 'سؤال البحث PICO', res('pico')], ['r:lit', 'الأدبيات', res('lit')], ['r:tools', 'الأدوات', res('tools')], ['r:library', 'المكتبة', res('library')]]]] },
-    { id: 'create', name: 'الإبداع', go: go('design'), parts: [
-      ['تعلّم', [['d:lessons', 'الاستوديو والدروس', lab('lessons')], ['d:course', 'منهج التصميم', function (H) { H.courseGo('design'); }], ['d:colors', 'مختبر الألوان', lab('colors')], ['d:type', 'مقياس الخطوط', lab('type')]]],
-      ['الاستوديو', [['d:lab', 'مختبر التصميم', lab('lab')], ['d:images', 'محرر الصور', lab('images')], ['d:vector', 'المتجهات', lab('vector')], ['d:layout', 'التخطيط والنشر', lab('layout')], ['d:motion', 'الموشن', lab('motion')], ['d:video', 'الفيديو', lab('video')], ['d:3d', 'ثلاثي الأبعاد', lab('3d')]]]] },
-    { id: 'day', name: 'يومي', go: go('taskscenter'), parts: [
-      ['', [['taskscenter', 'مركز المهام', go('taskscenter')], ['tasks', 'قائمة اليوم', go('tasks')], ['secretary', 'السكرتير', go('secretary')]]],
-      ['نظرة للخلف', [['progresscenter', 'التقدّم والأهداف', go('progresscenter')], ['usage', 'استخدام الهاتف', go('usage')]]]] },
-    { id: 'settings', name: 'الإعدادات', go: go('settings'), parts: [
+    { id: 'settings', name: 'الإعدادات', go: function (H) { if (here.view !== 'settings') H.go('settings'); H.uiSet(null); }, parts: [
       ['', [['s:', 'كل الإعدادات', set(null)]]],
       ['العرض', [['s:appearance', 'المظهر', set('appearance')], ['s:reading', 'القراءة', set('reading')], ['s:audio', 'الصوت', set('audio')], ['s:notify', 'الإشعارات', set('notify')]]],
       ['بياناتك', [['s:privacy', 'الخصوصية والقفل', set('privacy')], ['s:data', 'الذاكرة والبيانات', set('data')], ['s:storage', 'التخزين دون اتصال', set('storage')], ['s:sync', 'المزامنة', set('sync')]]],
       ['التطبيق', [['s:rules', 'القواعد', set('rules')], ['s:about', 'عن التطبيق', set('about')]]]] }
   ];
+  var RAIL = ['home', 'learn', 'create', 'play', 'day', 'quran'], TABS = RAIL.slice(0, 5);
+  /* Alt and a number, as they were before the worlds were put in this order. 4 still opens research */
+  var ALT = ['home', 'quran', 'learn', 'research', 'create', 'day', 'settings', 'play'];
+  function altOf(id) { return ALT.indexOf(id) + 1; }
   var LETTER = { quran: 'q', research: 'r', design: 'd', settings: 's' };
-  var WORLD_OF = { home: 'home', sections: 'home', quran: 'quran', adhkar: 'quran', learning: 'learn', german: 'learn', english: 'learn', cards: 'learn', research: 'research', design: 'create', taskscenter: 'day', tasks: 'day', secretary: 'day', progresscenter: 'day', usage: 'day', settings: 'settings' };
+  var WORLD_OF = { home: 'home', sections: 'home', quran: 'quran', adhkar: 'quran', learning: 'learn', german: 'learn', english: 'learn', cards: 'learn', research: 'learn', design: 'create', play: 'play', taskscenter: 'day', tasks: 'day', secretary: 'day', progresscenter: 'day', usage: 'day', settings: 'settings' };
   function places(w) { return w.parts.reduce(function (all, p) { return all.concat(p[1]); }, []); }
   function world(id) { return WORLDS.filter(function (w) { return w.id === id; })[0] || WORLDS[0]; }
+  /* A view can hold places of two worlds: research and design are learnt in one and used in another, and so are the languages and their games */
   function locate(view, sub) {
-    var w = world(WORLD_OF[view]), key = LETTER[view] ? LETTER[view] + ':' + (sub || '') : view, all = places(w);
-    var p = all.filter(function (x) { return x[0] === key; })[0] || (view === 'research' ? all[0] : null);
-    return { view: view, world: w, place: p };
+    var key = LETTER[view] ? LETTER[view] + ':' + (sub || '') : sub === 'games' ? (view === 'german' ? 'g:de' : 'g:en') : view, found = null;
+    WORLDS.some(function (w) { return places(w).some(function (p) { if (p[0] === key) found = { view: view, world: w, place: p }; return !!found; }); });
+    return found || { view: view, world: world(WORLD_OF[view]), place: null };
   }
 
   /* ---------- Where the app is ---------- */
@@ -2190,9 +2200,11 @@ html.light .v94-act.primary{color:#fff}
   }
   /* For the top bar: the world, and the place inside it when that is not the world's own first page */
   function crumbs(view, sub) {
-    var h = locate(view, sub), first = places(h.world)[0], inside = h.place && (h.place !== first || h.world.id === 'research' || h.world.id === 'create');
-    return { world: h.world.full || h.world.name, id: h.world.id, place: view === 'sections' ? 'كل الأقسام' : inside ? h.place[1] : '' };
+    var h = locate(view, sub), first = places(h.world)[0], inside = h.place && h.place !== first;
+    return { world: h.world.name, id: h.world.id, place: view === 'sections' ? 'كل الأقسام' : inside ? h.place[1] : '' };
   }
+  /* The first page of a world, where its band stands behind the heading */
+  function landing() { return !!here.world.parts.length && here.place === places(here.world)[0]; }
 
   /* ---------- Rail, margin, map ---------- */
   var side = null, margin, map, veil, back = null, painted = '';
@@ -2202,9 +2214,9 @@ html.light .v94-act.primary{color:#fff}
   }
   function build() {
     side = el('<div class="desk-side" hidden><a class="desk-skip" href="#app">تخطَّ إلى المحتوى</a>' +
-      '<nav class="desk-rail" aria-label="العوالم"><button type="button" class="desk-brand" data-world-go="home" aria-label="حتومي، الرئيسية">ح</button><ul>' +
-      WORLDS.map(function (w, i) { return '<li' + (w.id === 'settings' ? ' class="desk-end"' : '') + '><button type="button" class="desk-world" data-world-go="' + w.id + '" aria-keyshortcuts="Alt+' + (i + 1) + '" title="' + (w.full || w.name) + ' (Alt+' + (i + 1) + ')">' + svg(w.id) + '<span>' + w.name + '</span></button></li>'; }).join('') +
-      '</ul></nav><nav class="desk-margin" aria-label="محتويات العالم"></nav></div>');
+      '<nav class="desk-rail" aria-label="العوالم"><ul>' +
+      RAIL.map(function (id) { var w = world(id), n = altOf(id); return '<li><button type="button" class="desk-world" data-world-go="' + id + '" aria-keyshortcuts="Alt+' + n + '" title="' + w.name + ' (Alt+' + n + ')">' + svg(id) + '<span>' + w.name + '</span></button></li>'; }).join('') +
+      '<li class="desk-end"><button type="button" class="desk-world" data-map="1" aria-haspopup="dialog">' + svg('map') + '<span>الخريطة</span></button></li></ul></nav><nav class="desk-margin" aria-label="محتويات العالم"></nav></div>');
     margin = side.querySelector('.desk-margin');
     veil = el('<div class="desk-veil" hidden></div>');
     map = el('<div class="desk-map" role="dialog" aria-modal="true" aria-label="خريطة حتومي" hidden></div>');
@@ -2217,6 +2229,7 @@ html.light .v94-act.primary{color:#fff}
     var b = e.target.closest('button,a'); if (!b) return;
     if (b.classList.contains('desk-skip')) { e.preventDefault(); var app = document.getElementById('app'); app.tabIndex = -1; app.focus(); return; }
     if (b.classList.contains('desk-shut')) return shut();
+    if (b.dataset.map) return openMap();
     if (b.dataset.worldGo) return press(world(b.dataset.worldGo).go);
     if (b.dataset.note) return; /* its own onclick */
     var id = b.dataset.place; if (id === undefined) return;
@@ -2239,8 +2252,8 @@ html.light .v94-act.primary{color:#fff}
   function shortcut(e) {
     if (e.defaultPrevented || !root.classList.contains('desk') || e.shiftKey || document.querySelector('.sheet-bg,dialog[open],[aria-modal="true"]:not([hidden])')) return;
     if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK' && e.view !== window && window.W1) { e.preventDefault(); window.focus(); window.W1.open(); return; }
-    var n = e.altKey && !e.ctrlKey && !e.metaKey && /^Digit([1-9])$/.exec(e.code), w = n && WORLDS[n[1] - 1];
-    if (w) { e.preventDefault(); press(w.go); }
+    var n = e.altKey && !e.ctrlKey && !e.metaKey && /^Digit([1-9])$/.exec(e.code), id = n && ALT[n[1] - 1];
+    if (id) { e.preventDefault(); press(id === 'research' ? go('research') : world(id).go); }
   }
   window.addEventListener('keydown', shortcut, true);
 
@@ -2250,7 +2263,7 @@ html.light .v94-act.primary{color:#fff}
     map.innerHTML = '<div class="desk-map-head"><h2>خريطة حتومي</h2><button type="button" class="desk-shut" aria-label="إغلاق">' + svg('shut') + '</button></div>' +
       WORLDS.map(function (w) {
         return '<section class="desk-map-w" data-w="' + w.id + '"><button type="button" class="desk-map-t" data-world-go="' + w.id + '">' + svg(w.id) + '<span>' + (w.full || w.name) + '</span></button>' +
-          (w.parts.length ? '<ul>' + places(w).slice(w.parts[0][0] ? 0 : (w.id === 'day' ? 0 : 1)).map(placeBtn).join('') + '</ul>' : '') + '</section>';
+          (w.parts.length ? '<ul>' + places(w).map(placeBtn).join('') + '</ul>' : '') + '</section>';
       }).join('');
     mark(map); map.hidden = veil.hidden = false; root.classList.add('desk-open'); map.scrollTop = 0;
     document.getElementById('app').inert = true; map.querySelector('.desk-shut').focus();
@@ -2264,7 +2277,7 @@ html.light .v94-act.primary{color:#fff}
   }
   function mark(box) {
     box.querySelectorAll('[data-place]').forEach(function (b) { if (here.place && b.dataset.place === here.place[0]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    box.querySelectorAll('[data-world-go]').forEach(function (b) { if (b.dataset.worldGo === here.world.id && !b.classList.contains('desk-brand')) b.setAttribute('aria-current', here.place && here.world.parts.length ? 'true' : 'page'); else b.removeAttribute('aria-current'); });
+    box.querySelectorAll('[data-world-go]').forEach(function (b) { if (b.dataset.worldGo === here.world.id) b.setAttribute('aria-current', here.place && here.world.parts.length ? 'true' : 'page'); else b.removeAttribute('aria-current'); });
   }
   /* The margin is written again only when the world or its "carry on" line changes, so focus stays put */
   function paintMargin() {
@@ -2286,8 +2299,10 @@ html.light .v94-act.primary{color:#fff}
       var on = strip.querySelector('[aria-current]'); if (on) { var r = on.getBoundingClientRect(), s = strip.getBoundingClientRect(); strip.scrollLeft += r.left + r.width / 2 - s.left - s.width / 2; }
     }
     document.querySelectorAll('#app :is(.hscr-bar,.dlab-bar,.dtrain-bar)').forEach(function (b) {
-      var had = b.querySelector('.desk-open-btn'); if (mid.matches) { if (had) had.remove(); return; } if (had) return;
-      var n = el('<button type="button" class="desk-open-btn iconbtn" aria-label="خريطة حتومي" aria-haspopup="dialog">' + svg('more') + '</button>'); n.addEventListener('click', openMap); b.appendChild(n);
+      var had = b.querySelector('.desk-open-btn'); if (mid.matches) { if (had) { had.remove(); var hq = b.querySelector('.desk-quran-btn'); if (hq) hq.remove(); } return; } if (had) return;
+      var n = el('<button type="button" class="desk-open-btn iconbtn" aria-label="خريطة حتومي" aria-haspopup="dialog">' + svg('map') + '</button>'); n.addEventListener('click', openMap);
+      if (!b.matches('.dlab-bar')) { var q = el('<button type="button" class="desk-quran-btn iconbtn" aria-label="المصحف">' + svg('quran') + '</button>'); q.addEventListener('click', function () { press(nav('mushaf')); }); b.appendChild(q); }
+      b.appendChild(n);
     });
   }
 
@@ -2296,13 +2311,14 @@ html.light .v94-act.primary{color:#fff}
     if (!side) return;
     /* The lock screen has no bottom bar, so it gets no shell either */
     var ready = !!document.querySelector('#app .bottomnav'), on = ready && wide.matches, rail = ready && mid.matches;
-    if (!ready || rail) shut();
+    if (!ready) shut();
     if (!ready) delete root.dataset.world;
     var whole = !here.world.parts.length || (here.view === 'design' && document.body.classList.contains('dlab'));
     root.classList.toggle('desk', ready); root.classList.toggle('desk-on', on); root.classList.toggle('desk-phone', ready && !on); root.classList.toggle('desk-tab', rail && !on); root.classList.toggle('desk-whole', whole);
     side.hidden = !rail; margin.hidden = !on || whole;
     if (ready) { if (!margin.hidden) paintMargin(); mark(side); dressPage(); arrange(); }
     frames();
+    if (window.HDesk.after) window.HDesk.after();
   }
   /* The app adds new tabs at the end of a row. Here each row starts with what is studied, then practice,
      then plans and references. The buttons themselves are moved, so the keyboard follows the same order.
@@ -2367,9 +2383,11 @@ html.light .v94-act.primary{color:#fff}
     var old = f.deskDoc, n = 0;
     (function look() { var doc; try { doc = f.contentDocument; } catch (e) { return; } if (doc && doc !== old && doc.body) { dress(f); return; } if (f.isConnected && n++ < 300) requestAnimationFrame(look); })();
   }
+  /* The learner can walk from the lessons to the games inside a frame. The rail follows */
+  function moved() { var H = window.H; if (!H || !H.shellAt) return; var was = here.place; H.shellAt(); if (here.place !== was) { mark(side); if (!margin.hidden) paintMargin(); } }
   function frames() {
     document.querySelectorAll('#app iframe').forEach(function (f) {
-      if (!f.deskSeen) { f.deskSeen = true; f.addEventListener('load', function () { dress(f); try { f.contentWindow.addEventListener('keydown', shortcut); var place = function () { setTimeout(function () { if (window.W1 && window.W1.frame) window.W1.frame(f.contentWindow); }, 600); }; f.contentWindow.addEventListener('hashchange', place); place(); f.contentWindow.addEventListener('pagehide', function () { setTimeout(function () { follow(f); }, 0); }); } catch (e) { /* not ours */ } }); follow(f); }
+      if (!f.deskSeen) { f.deskSeen = true; f.addEventListener('load', function () { dress(f); try { f.contentWindow.addEventListener('keydown', shortcut); var place = function () { setTimeout(function () { if (window.W1 && window.W1.frame) window.W1.frame(f.contentWindow); moved(); }, 600); }; f.contentWindow.addEventListener('hashchange', place); place(); f.contentWindow.addEventListener('pagehide', function () { setTimeout(function () { follow(f); }, 0); }); } catch (e) { /* not ours */ } }); follow(f); }
       dress(f);
     });
   }
@@ -2389,9 +2407,193 @@ html.light .v94-act.primary{color:#fff}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.HDesk = { at: at, crumbs: crumbs, menu: openMap, go: function (id) { press(world(id).go); }, due: due, worlds: WORLDS, world: function () { return here.world.id; }, note: null };
+  window.HDesk = { at: at, crumbs: crumbs, menu: openMap, go: function (id) { press(world(id).go); }, due: due, worlds: WORLDS, world: function () { return here.world.id; }, landing: landing, tabs: function () { return TABS.map(function (id) { return [id, world(id).name]; }); }, icon: svg, note: null, after: null };
 })();
-</script><script src="/components.js?v=r61" defer></script>
+</script>
+<script id="madarjs-inline">
+/* ============================================================
+   MADAR: the courtyard behind the app. index.html carries a copy inside <script id="madarjs-inline">,
+   written by tools/shell-sync.mjs. Edit this file, never the copy.
+
+   One place drawn on one canvas: four rings, one for each world, and the Quran in the middle.
+     home      the whole courtyard, seen from above
+     landing   the first page of a world: the same rings, nearer, so that the band of that world is the top of the page
+     inside    any other page: only the edge of the band shows, under the top bar
+   Moving between them moves the camera. A page that covers the window (a reader, a frame, the lock screen) hides it.
+
+   The canvas stands at the top of the page and scrolls with it, so it is drawn only when something changes:
+   a move, a new size, another time of day, more progress, a press, or the mouse. Nothing runs while the page rests.
+   The numbers come from the page itself (data-p on each ring), which takes them from saved data.
+   Needs HDesk (desktop.js) for the world. Colours of the worlds come from tokens.css.
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.Madar) return;
+  var root = document.documentElement, TAU = Math.PI * 2;
+  var E = [1, .79, .6, .42, .25];                                   /* outer edge of each ring, and of the centre, as a share of R */
+  var RING = { learn: 0, create: 1, play: 2, day: 3, quran: 3, home: 0, settings: 0 };
+  /* sky, outer ring, centre, colour and strength of the shadows, where the sun stands, how long the shadows are */
+  var LIGHT = {
+    dawn: { sky: [250, 232, 220], o: [255, 246, 238], i: [241, 208, 196], sh: [120, 56, 70], a: .3, sun: [.96, -.28], len: 1.5, rim: .7, glow: 0 },
+    day: { sky: [226, 235, 252], o: [255, 255, 255], i: [205, 219, 247], sh: [38, 66, 150], a: .27, sun: [.5, -.86], len: .8, rim: .7, glow: 0 },
+    dusk: { sky: [245, 216, 211], o: [254, 232, 224], i: [229, 182, 192], sh: [96, 30, 92], a: .34, sun: [-.95, -.3], len: 1.6, rim: .7, glow: 0 }
+  };
+  LIGHT.night = LIGHT.dusk;                                         /* the reader chose light: the last light of the day stays */
+  /* The dark theme keeps the night. Only its sun and a breath of colour follow the hour */
+  function night(sky, sun, len) { return { sky: sky, o: [24, 35, 62], i: [46, 68, 132], sh: [0, 3, 12], a: .62, sun: sun, len: len, rim: .13, glow: .24 }; }
+  var DARK = { night: night([13, 20, 36], [-.6, -.8], 1), dawn: night([24, 22, 37], [.96, -.28], 1.3), day: night([13, 23, 43], [.5, -.86], .8), dusk: night([26, 19, 38], [-.95, -.3], 1.4) };
+
+  var cv = null, g = null, W = 0, H = 0, from = null, cam = null, to = null, t0 = 0, dur = 0, raf = 0, press = -1, pressC = null, ptr = [0, 0], mode = '', shown = null, soft = 0, slow = 0, tone = {}, tw = 0;
+  function calm() { return root.classList.contains('reduce-motion') || window.matchMedia('(prefers-reduced-motion:reduce)').matches; }
+  /* A weak phone gets fewer pixels and fewer shadow steps. If a move still stutters, later moves are cuts */
+  var nav = navigator; if ((nav.deviceMemory && nav.deviceMemory <= 2) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2) || (nav.connection && nav.connection.saveData)) slow = 1;
+  function hour() { var h = new Date().getHours(); return h < 5 || h >= 19 ? 'night' : h < 9 ? 'dawn' : h < 16 ? 'day' : 'dusk'; }
+  function light() { return (root.classList.contains('light') ? LIGHT : DARK)[hour()]; }
+  function rgb(c, a) { return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + (a === undefined ? 1 : a) + ')'; }
+  function mix(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
+  function read(name) { var h = getComputedStyle(root).getPropertyValue(name).trim(); if (h.charAt(0) !== '#') return [128, 128, 128]; if (h.length === 4) h = '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3]; return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function tones() { tone = { learn: read('--w-learn'), create: read('--w-create'), play: read('--w-play'), day: read('--w-day'), quran: read('--text'), ink: read('--text') }; }
+  function $(s) { return document.querySelector(s); }
+
+  /* Where a part of the page stands on the canvas. Offsets, not rectangles: a page that is still coming in is measured where it will rest */
+  function spot(n) { var x = 0, y = 0; for (var e = n; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x: x - cv.offsetLeft, y: y - cv.offsetTop, w: n.offsetWidth, h: n.offsetHeight }; }
+
+  /* ---------- Where the camera should stand ---------- */
+  function where() {
+    var bar = $('#app .topbar'), court = $('#app .court'), b = document.body.classList;
+    if (!bar || !bar.offsetHeight || b.contains('reader') || b.contains('chromeless')) return null;
+    var L = light();
+    if (court) {
+      var c = spot(court), gr = court.querySelector('.greet'), wide = c.w >= 1000, x = c.x, y = c.y;
+      var top = wide ? y + 4 : y + gr.offsetTop + gr.offsetHeight + 12, end = y + c.h;
+      var R = wide ? Math.min((end - top) / 1.28, c.w * .44) : (end - top) / 1.12;
+      return { mode: 'home', k: 0, cx: wide ? x + c.w * .31 : x + c.w / 2, R: R, y: top + R - E[1] * R, f: E.map(function (_, i) { return mix(L.o, L.i, i / 4); }), sky: L.sky, ed: [1, 1, 1, 1, 1], st: 1, L: L, need: end + 70, court: court };
+    }
+    var D = window.HDesk, w = D ? D.world() : 'home', own = RING[w] !== undefined && w !== 'home' && w !== 'settings' && w !== 'quran';
+    var hd = own && D.landing && D.landing() ? $('#app .shell>:is(.v9-hello,.rhero,.qhead,.v4-hello)') : null, k = RING[w] || 0;
+    var band = own ? read('--w-' + w + '-soft') : read('--panel2'), bg = read('--bg');
+    var strip = $('#app .desk-strip'), base = (strip || bar).getBoundingClientRect().bottom + window.pageYOffset;
+    var edge = hd ? spot(hd).y + hd.offsetHeight + 26 : base - 2, rho = (hd ? (W < 640 ? 1.6 : 3.2) : 7) * W;
+    var drop = rho - Math.sqrt(rho * rho - W * W / 4);
+    return { mode: hd ? 'landing' : 'inside', k: k, cx: W / 2, R: rho / E[k + 1], y: edge, f: E.map(function (_, i) { return i <= k ? band : bg; }), sky: band, ed: E.map(function (_, i) { return i === k + 1 ? (hd ? .8 : .35) : 0; }), st: 0, L: L, need: edge + drop + 40, hd: hd };
+  }
+  /* k is the ring the camera looks at, and y the height of its inner edge */
+  function edgeY(c, k) { return c.y + (E[c.k + 1] - E[k + 1]) * c.R; }
+  function between(a, b, t) {
+    var e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, k = b.st ? a.k : b.k, ya = edgeY(a, k), yb = edgeY(b, k), n = function (p, q) { return p + (q - p) * e; };
+    return { k: k, cx: n(a.cx, b.cx), R: Math.exp(n(Math.log(a.R), Math.log(b.R))), y: n(ya, yb), f: a.f.map(function (c, i) { return mix(c, b.f[i], e); }), sky: mix(a.sky, b.sky, e), ed: a.ed.map(function (v, i) { return n(v, b.ed[i]); }), st: n(a.st, b.st),
+      L: { sh: mix(a.L.sh, b.L.sh, e), a: n(a.L.a, b.L.a), sun: mix(a.L.sun, b.L.sun, e), len: n(a.L.len, b.L.len), rim: n(a.L.rim, b.L.rim), glow: n(a.L.glow, b.L.glow) } };
+  }
+
+  /* ---------- Drawing ---------- */
+  function disc(x, y, r) { g.beginPath(); g.arc(x, y, r, 0, TAU); }
+  function hole(x, y, r) { g.beginPath(); g.rect(-9, -9, W + 18, H + 18); g.arc(x, y, r, 0, TAU); }
+  function draw() {
+    var c = cam, L = c.L, cy = c.y + E[c.k + 1] * c.R, steps = slow ? 2 : 5, i, n;
+    var sx = L.sun[0] + ptr[0] * .18, sy = L.sun[1] + ptr[1] * .12, len = Math.min(c.R * .03, 24) * L.len;
+    g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); g.fillStyle = rgb(c.sky); g.fillRect(0, 0, W, H);
+    for (i = 0; i < 5; i++) {
+      var r = E[i] * c.R; if (cy - r > H + 40) continue;
+      g.save(); disc(c.cx, cy, r); g.fillStyle = rgb(press === i ? mix(c.f[i], pressC, .3) : c.f[i]); g.fill();
+      if (c.ed[i] > .01) {
+        g.clip();
+        for (n = 1; n <= steps; n++) { var s = len * n * 5 / steps / 3.4; hole(c.cx - sx * s, cy - sy * s, r); g.fillStyle = rgb(L.sh, L.a * c.ed[i] / steps); g.fill('evenodd'); }
+        hole(c.cx + sx * 3, cy + sy * 3, r); g.fillStyle = rgb([255, 255, 255], L.rim * c.ed[i]); g.fill('evenodd');
+      }
+      g.restore();
+    }
+    if (c.st <= .02) return;
+    g.globalAlpha = c.st; g.lineCap = 'round';
+    if (L.glow) { var q = g.createRadialGradient(c.cx, cy, 0, c.cx, cy, c.R * .5); q.addColorStop(0, 'rgba(255,214,150,' + L.glow + ')'); q.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+    tiers().forEach(function (t, i) {
+      if (i > 3) return; var a = arc(c, i), p = shown ? shown[i] : t.p;
+      g.strokeStyle = rgb(tone.ink, .13); g.lineWidth = 4; g.beginPath(); g.arc(c.cx, cy, a.r, a.a0, a.a0 - 2 * a.am, true); g.stroke();
+      if (p > 0) { g.strokeStyle = rgb(tone[t.w]); g.lineWidth = 5; g.beginPath(); g.arc(c.cx, cy, a.r, a.a0, a.a0 - 2 * a.am * p, true); g.stroke(); }
+    });
+    g.globalAlpha = 1;
+  }
+  /* The line of progress stands just outside the inner edge of its ring. It starts on the right and runs over the top */
+  function arc(c, i) { var r = E[i + 1] * c.R + 11, half = Math.min(c.cx, W - c.cx) - 22, am = Math.min(1.25, Math.asin(Math.min(1, half / r))); return { r: r, am: am, a0: -Math.PI / 2 + am }; }
+  function tiers() { return [].map.call(document.querySelectorAll('#app .court .tier'), function (b) { return { b: b, w: b.dataset.w, p: Math.max(0, Math.min(1, parseFloat(b.dataset.p) || 0)) }; }); }
+
+  /* The names of the rings are real buttons. They and the end of each line are placed over the drawing */
+  function place(c) {
+    if (!c.court) return;
+    var box = spot(c.court), dx = box.x, dy = box.y, cy = c.y + E[1] * c.R, dots = c.court.querySelectorAll('.mad-dot');
+    c.court.classList.toggle('tight', c.R * .17 < (window.innerWidth < 768 ? 52 : 74));
+    tiers().forEach(function (t, i) {
+      var a = E[i] * c.R, d = i < 4 ? E[i + 1] * c.R : 0, s = t.b.style;
+      s.left = c.cx - dx + 'px'; s.top = (i < 4 ? cy - (a + d) / 2 - 6 : cy) - dy + 'px'; s.height = (i < 4 ? a - d - 14 : a * 1.5) + 'px'; s.width = (i < 4 ? Math.min(280, a * 1.25) : a * 1.6) + 'px';
+      if (i > 3 || !dots[i]) return;
+      var k = arc(c, i), p = shown ? shown[i] : t.p, an = k.a0 - 2 * k.am * p; dots[i].hidden = !(p > 0);
+      dots[i].style.transform = 'translate(' + (c.cx - dx + k.r * Math.cos(an)).toFixed(1) + 'px,' + (cy - dy + k.r * Math.sin(an)).toFixed(1) + 'px)';
+    });
+  }
+  function size(h) {
+    var w = cv.clientWidth, d = Math.min(window.devicePixelRatio || 1, slow ? 1 : 2); h = Math.max(80, Math.ceil(h));
+    if (w === W && h === H && cv.width === Math.round(w * d)) return; W = w; H = h; cv.style.height = h + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+  }
+  function rest() { root.classList.remove('mad-fly'); if (cam) { size(cam.need); draw(); paintBar(); } }
+  function paintBar() { var m = $('meta[name=theme-color]'); if (m && cam) m.setAttribute('content', '#' + cam.sky.map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join('')); }
+
+  var frames = 0;
+  function tick(now) {
+    raf = 0; if (!cam) return;
+    if (to) {
+      var t = Math.min(1, Math.max(0, (now - t0) / dur)); frames++;
+      if (t < 1) { cam = between(from, to, t); draw(); raf = requestAnimationFrame(tick); return; }
+      if (dur > 700) { var per = dur / frames; if (per > 40) slow = Math.min(2, slow + 1); } /* fewer than 25 pictures a second */
+      cam = to; to = null; rest(); return;
+    }
+    if (tw) { var goal = tiers().map(function (x) { return x.p; }), left = false; if (!shown || shown.length !== goal.length) shown = goal; shown = shown.map(function (v, i) { var n = v + (goal[i] - v) * .16; if (Math.abs(goal[i] - n) < .002) return goal[i]; left = true; return n; }); if (!left) tw = 0; place(cam); }
+    draw(); if (tw) raf = requestAnimationFrame(tick);
+  }
+  function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+  function go(next, ms) {
+    if (!cam || !ms || calm() || slow > 1 || document.hidden) { cam = next; to = null; shown = null; rest(); place(cam); return; }
+    from = cam; to = next; t0 = performance.now(); dur = ms; frames = 0; size(Math.max(cam.need || 0, next.need, Math.min(window.innerHeight, 1200))); place(next); cam = from; draw(); wake();
+  }
+
+  /* ---------- Following the page ---------- */
+  var key = '', watch = null, seen = [];
+  function sync(why) {
+    if (!cv || !document.getElementById('app')) return;
+    var was = mode, wasKey = key; cv.hidden = false; if (cv.clientWidth !== W || !W) size(H || 200);
+    var next = where();
+    root.classList.toggle('mad-on', !!next); root.classList.toggle('mad-top', !!next && next.mode === 'landing'); cv.hidden = !next;
+    if (!next) { mode = ''; key = ''; cam = to = null; root.classList.remove('mad-fly'); return; }
+    if (next.hd) next = where(); /* the page makes room under its heading once mad-top is on */
+    tones(); mode = next.mode; key = mode + (mode === 'home' ? '' : window.HDesk.world());
+    if (watch) { /* a new observation always reports once, so the same parts are not observed again */
+      var parts = [next.court, next.court && next.court.querySelector('.greet'), next.hd];
+      if (parts.some(function (n, i) { return n !== seen[i]; })) { watch.disconnect(); seen = parts; parts.forEach(function (n) { if (n) watch.observe(n); }); }
+    }
+    if (key === wasKey && cam) {
+      if (to) { to = next; place(next); return; } /* the page was written again on the way */
+      if (mode === 'home' && why !== 'size') { var now = tiers().map(function (t) { return t.p; }); if (shown && now.some(function (p, i) { return p !== shown[i]; }) && !calm()) tw = 1; else shown = now; cam = next; size(next.need); place(next); draw(); paintBar(); if (tw) wake(); return; }
+      go(next, why === 'light' ? 600 : 0); if (mode === 'home') shown = tiers().map(function (t) { return t.p; }); return;
+    }
+    var far = was && (was === 'home' || mode === 'home' || mode === 'landing') && why !== 'size';
+    if (mode === 'home') shown = tiers().map(function (t) { return t.p; });
+    if (far && !calm() && slow < 2) { root.classList.add('mad-fly'); go(next, 850); } else go(next, 0);
+  }
+  function start() {
+    cv = document.createElement('canvas'); cv.id = 'madar'; cv.setAttribute('aria-hidden', 'true'); cv.hidden = true; g = cv.getContext('2d'); document.body.insertBefore(cv, document.body.firstChild);
+    if (window.ResizeObserver) watch = new ResizeObserver(function () { if (!to) requestAnimationFrame(function () { if (!to) sync('size'); }); });
+    window.addEventListener('resize', function () { to = null; sync('size'); });
+    window.addEventListener('scroll', scrolled, { passive: true }); scrolled();
+    var lastTheme = root.classList.contains('light'); new MutationObserver(function () { var n = root.classList.contains('light'); if (n !== lastTheme) { lastTheme = n; to = null; sync('light'); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+    var lastHour = hour(); function clock() { if (!document.hidden && hour() !== lastHour) { lastHour = hour(); sync('light'); } } setInterval(clock, 60000); document.addEventListener('visibilitychange', clock);
+    document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.tier'); if (!b || !cam || to) return; press = [].indexOf.call(b.parentNode.querySelectorAll('.tier'), b); pressC = tone[b.dataset.w] || tone.ink; draw(); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { window.addEventListener(n, function () { if (press < 0) return; setTimeout(function () { press = -1; if (cam && !to) draw(); }, 180); }); });
+    window.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || mode !== 'home' || to || slow || calm()) return; ptr = [e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1]; wake(); }, { passive: true });
+    if (window.HDesk) window.HDesk.after = sync; sync();
+  }
+  var wasDown = null;
+  function scrolled() { var d = window.pageYOffset > 8; if (d !== wasDown) { wasDown = d; root.classList.toggle('mad-down', d); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  window.Madar = { sync: sync, hour: hour, state: function () { return { mode: mode, slow: slow, moving: !!to, dpr: cv && W ? cv.width / W : 0 }; } };
+})();</script><script src="/components.js?v=r61" defer></script>
 <style id="v161-tsh">
 /* v1.6.1 — شاشة التسميع بنفس صفحة المصحف العادية: نفس الإطار والأبعاد وصورة الصفحة الحقيقية */
 /* v1.6.5 — الكلمات المتحركة رجعت ظاهرة فوق + زر إخفاء/إظهار الصفحة + كل الأزرار فوق وتشتغل بلمسة */
@@ -3638,7 +3840,7 @@ function qreadApplyVisual(){
 state.light = qreadThemeLight();
 document.documentElement.classList.toggle('light', !!state.light);
 var meta = document.querySelector('meta[name=theme-color]');
-if(meta) meta.setAttribute('content', state.light ? '#F4F5F2' : '#13161B');
+if(meta) meta.setAttribute('content', state.light ? '#F3F6FC' : '#0D1424');
 document.documentElement.dataset.desk = 'b';
 document.documentElement.removeAttribute('data-accent');
 document.documentElement.removeAttribute('data-paper');
@@ -3658,17 +3860,27 @@ for(var i = 0; i < bs.length; i++){ bs[i].innerHTML = icon(state.light ? 'moon' 
 /* ---------- topbar / nav ---------- */
 /* أين أنت الآن، بلغة الشِل: العالم ثم مكانك داخله */
 function shellSub(){
-try{ return state.view === 'quran' ? state.qtab : state.view === 'research' ? (state.rtab || 'learn') : state.view === 'design' ? SECSTATE.design.sub : state.view === 'settings' ? (state.uiSec || '') : ''; }catch(e){ return ''; }
+try{
+if(state.view === 'german') return w2FrameOn('de') && /^\/german-games/.test(deWant || deFrameAt()) ? 'games' : '';
+if(state.view === 'english') return w2FrameOn('en') && ENGUI.tab === 'games' ? 'games' : '';
+return state.view === 'quran' ? state.qtab : state.view === 'research' ? (state.rtab || 'learn') : state.view === 'design' ? SECSTATE.design.sub : state.view === 'settings' ? (state.uiSec || '') : '';
+}catch(e){ return ''; }
 }
+/* الشريط العلوي: حلقة تقدّم العالم تفتح الخريطة، ثم أين أنت، ثم البحث والمصحف وحسابك.
+   الصفحة الداخلية فيها رجوع لما كان قبلها، من أي عالم جاء */
 function topbar(){
 var D = typeof window !== 'undefined' ? window.HDesk : null, c = D && D.crumbs ? D.crumbs(state.view || 'home', shellSub()) : { id:'home', world:'حتومي', place:'' };
+var p = 0; try{ p = H.courtOf(c.id); }catch(e){}
 return '<div class="topbar">' +
-'<button class="brand" onclick="H.go(\'home\')" aria-label="حتومي، الرئيسية"><span class="mark">ح</span></button>' +
-'<div class="tb-here">' + (c.place ? '<button class="tb-w" onclick="HDesk.go(\'' + c.id + '\')">' + c.world + '</button><i aria-hidden="true">/</i><b>' + c.place + '</b>' : '<b>' + c.world + '</b>') + '</div>' +
+(c.place ? '<button class="iconbtn tb-back" onclick="H.back()" aria-label="رجوع">' + icon('back') + '</button>' : '') +
+'<button class="tb-ring" onclick="HDesk.menu()" aria-label="خريطة حتومي" aria-haspopup="dialog"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11"/>' + (p > 0 ? '<circle cx="14" cy="14" r="11" pathLength="100" stroke-dasharray="' + Math.max(3, Math.min(100, p * 100)).toFixed(1) + ' 100" transform="rotate(-90 14 14)"/>' : '') + '</svg></button>' +
+'<div class="tb-here">' + (c.place ? '<button class="tb-w" onclick="HDesk.go(\'' + c.id + '\')">' + c.world + '</button><b>' + c.place + '</b>' : '<b>' + (c.id === 'home' ? 'حتومي' : c.world) + '</b>') + '</div>' +
 '<div class="sp"></div>' +
 '<button class="iconbtn tb-find" data-w1-cc="1" onclick="W1.open()" aria-label="ابحث أو افتح أي شيء" aria-haspopup="dialog" aria-keyshortcuts="Control+K">' + icon('search') + '<span>ابحث أو افتح أي شيء</span><kbd>Ctrl K</kbd></button>' +
+'<button class="iconbtn tb-quran" onclick="H.nav(\'q:mushaf\')" aria-label="المصحف">' + icon('book') + '<span>المصحف</span></button>' +
 '<button class="iconbtn tb-theme" onclick="H.cycleTheme()" aria-label="تبديل المظهر">' + icon(state.light ? 'moon' : 'sun') + '</button>' +
-'<button class="iconbtn" onclick="H.openMenu()" aria-label="الخيارات">' + icon('dots') + '</button>' +
+(state.view === 'quran' ? '<button class="iconbtn" onclick="H.openMenu()" aria-label="خيارات القرآن">' + icon('dots') + '</button>'
+  : '<button class="iconbtn tb-me" onclick="HDesk.go(\'settings\')" aria-label="حسابك والإعدادات">' + (D && D.icon ? D.icon('settings') : icon('dots')) + '</button>') +
 '</div>';
 }
 /* r57: زر الرجوع الموحّد إلى مركز القرآن — نفس العنصر في كل شاشات القرآن (ختمات · تفسير · حفظ · منهج · تقدّمي) */
@@ -11487,7 +11699,7 @@ sub = '<div class="panel dz-panel">' +
 } else {
 sub = '<div class="sec-title">منهج التصميم</div>' + courseGoHtml('design') + '<p class="hm-w-p"><button type="button" class="hm-a" onclick="H.courseGo(\'design\')">كل المسارات والدروس</button></p>' + studioHtml() + '<div class="sec-title">ملخصات سريعة</div><p class="muted">ثمانية ملخصات قصيرة ببطاقاتها، وتقدمك فيها محفوظ كما هو.</p>' + v4LessonsList('design', DESIGN_LESSONS);
 }
-return v4SecShell('design', { colors:'مختبر الألوان', type:'مقياس الخطوط' }[SECSTATE.design.sub] || 'الإبداع', SECSTATE.design.sub === 'lessons' ? 'خذ درساً وطبّقه، أو افتح أداة واشتغل.' : '', [['lab','مختبر التصميم'],['layout','التخطيط والنشر'],['video','الفيديو'],['motion','الموشن'],['3d','ثلاثي الأبعاد'],['images','محرر الصور'],['vector','المتجهات'],['lessons','الدروس'],['colors','مختبر الألوان'],['type','مقياس الخطوط']], sub);
+return v4SecShell('design', { colors:'مختبر الألوان', type:'مقياس الخطوط' }[SECSTATE.design.sub] || 'أبدع', SECSTATE.design.sub === 'lessons' ? 'خذ درساً وطبّقه، أو افتح أداة واشتغل.' : '', [['lab','مختبر التصميم'],['layout','التخطيط والنشر'],['video','الفيديو'],['motion','الموشن'],['3d','ثلاثي الأبعاد'],['images','محرر الصور'],['vector','المتجهات'],['lessons','الدروس'],['colors','مختبر الألوان'],['type','مقياس الخطوط']], sub);
 }
 /* ---- أدوات الأقسام ---- */
 function v4Hex2Rgb(hex){
@@ -13320,7 +13532,7 @@ else if(state.view === 'adhkar') body = v934AdhkarHtml();
 else if(state.view === 'secretary') body = v934SecretaryHtml();
 else if(state.view === 'english') body = v130EnglishHtml();
 else if(state.view === 'usage') body = v934UsageHtml();
-else if(state.view === 'taskscenter' || state.view === 'progresscenter' || state.view === 'learning') body = w2Disp(state.view);
+else if(state.view === 'taskscenter' || state.view === 'progresscenter' || state.view === 'learning' || state.view === 'play') body = w2Disp(state.view);
 else body = renderSoon(state.view);
 const reader = state.view === 'quran' && state.qtab === 'mushaf' && (state.qmode === 'page' || state.qmode === 'text');
 const tshReader = state.view === 'quran' && state.qtab === 'tashmi';
@@ -18703,7 +18915,7 @@ return ret;
 (function(){
 'use strict';
 var ROUTE_KEY = 'lastRoute';
-var VIEWS = ['home', 'quran', 'sections', 'settings', 'german', 'research', 'design', 'cards', 'tasks', 'adhkar', 'secretary', 'english', 'usage', 'taskscenter', 'progresscenter', 'learning'];
+var VIEWS = ['home', 'quran', 'sections', 'settings', 'german', 'research', 'design', 'cards', 'tasks', 'adhkar', 'secretary', 'english', 'usage', 'taskscenter', 'progresscenter', 'learning', 'play'];
 var UI_SECS = ['appearance', 'reading', 'audio', 'notify', 'privacy', 'data', 'storage', 'rules', 'sync', 'about'];
 function uGet(k, d){ return store.get('u9_' + k, d); }
 function uSet(k, v){ store.set('u9_' + k, v); }
@@ -22329,11 +22541,13 @@ function v934AuditHtml(){ return v934ScreenHtml('haudit', 'تدقيق التجو
 /* German: one page with two parts, lessons and practice (german.html), plus the games page. It replaces the old in-app German screens.
    When the app redraws, the frame opens again where the learner was. deWant holds a lesson asked for by voice. */
 var deWant = '';
+function deFrameAt(){ try{ var l = document.getElementById('hgermanFrame').contentWindow.location; if(/^\/german(-games)?\.html$/.test(l.pathname)) return l.pathname + l.hash; }catch(e){}
+  /* a frame still loading: the address it was given */
+  try{ var m = /^(\/german(?:-games)?\.html)[^#]*(#.*)?$/.exec(document.getElementById('hgermanFrame').getAttribute('src')); return m ? m[1] + (m[2] || '') : ''; }catch(e){ return ''; } }
 function deFrameSrc(){
 var want = deWant; deWant = '';
 if(want) return want.charAt(0) === '/' ? want : '/german.html#' + want;
-try{ var l = document.getElementById('hgerman' + 'Frame').contentWindow.location; if(/^\/german(-games)?\.html$/.test(l.pathname)) return l.pathname + l.hash; }catch(e){}
-return '/german.html';
+return deFrameAt() || '/german.html';
 }
 function v161GermanHtml(){ return v934ScreenHtml('hgerman', 'الألمانية A1–B2', 'الدروس · التدريب والامتحانات · الألعاب', deFrameSrc(), "H.go('home')", 'رجوع إلى الرئيسية'); }
 renderGerman = v161GermanHtml;
@@ -22359,8 +22573,10 @@ function courseHtml(){
 var want = courseWant; courseWant = '';
 if(!want){ try{ var f = document.getElementById('hcourseFrame'), l = f.contentWindow.location; want = l.pathname === '/course.html' ? l.hash.slice(1) : String(f.getAttribute('src')).split('#')[1] || ''; }catch(e){} } /* a frame still loading keeps the address it was given */
 if(!want){ try{ var o = JSON.parse(localStorage.getItem('hatoomi.course.v1')).last; want = o.s + '/' + o.l.replace('-', '/') + '/' + o.p; }catch(e){} } /* reopened, or back from a lab: the lesson it was on */
-return v934ScreenHtml('hcourse', 'منهج التصميم', 'دروس · تدريب · اختبارات · مراجعة متباعدة', '/course.html#' + (want || 'design'), "H.secSub('design','lessons')", 'رجوع إلى الإبداع');
+return v934ScreenHtml('hcourse', 'منهج التصميم', 'دروس · تدريب · اختبارات · مراجعة متباعدة', '/course.html#' + (want || 'design'), "H.secSub('design','lessons')", 'رجوع إلى أبدع');
 }
+/* the shell asks where the app is after a page in a frame has moved */
+H.shellAt = function(){ try{ if(window.HDesk) window.HDesk.at(state.view, shellSub()); }catch(e){} };
 /* open a course page at an address of its own, such as design/color/3 */
 H.courseGo = function(at){
 courseWant = /^[a-z]+(\/[a-z0-9]+)*$/.test(String(at || '')) ? String(at) : 'design'; courseBack = null;
@@ -23435,7 +23651,7 @@ syConnectDo(syHash[1]);
 /* ============================================================
    حتومي ١.٥.١ — تنظيف ١.٥.١: إزالة مفاتيح يتيمة من البيانات · تعريف --txt و--zc · تنقية أدوات الفحص
    ============================================================ */
-var ENGUI = { tab: 'trainer' };
+var ENGUI = { tab: 'trainer' }, engWant = '';
 function v130EnglishHtml(){
 var tab = ENGUI.tab === 'games' ? 'games' : (ENGUI.tab === 'exam' ? 'exam' : 'trainer');
 var src = tab === 'games' ? '/english-games.html' : (tab === 'exam' ? '/english-exam.html' : '/english-trainer.html');
@@ -23967,7 +24183,7 @@ function u4EngMode(id, label, on){
 }
 function u4EnglishHtml(){
   var tab = ENGUI.tab === 'games' ? 'games' : (ENGUI.tab === 'exam' ? 'exam' : 'trainer');
-  var src = tab === 'games' ? '/english-games.html' : (tab === 'exam' ? '/english-exam.html' : '/english-trainer.html');
+  var src = tab === 'games' ? '/english-games.html' + engWant : (tab === 'exam' ? '/english-exam.html' : '/english-trainer.html'); engWant = '';
   var modes = '<div class="v4-embed-modes" role="group" aria-label="طريقة التعلّم">' +
     u4EngMode('trainer', 'تعلّم', tab === 'trainer') +
     u4EngMode('games', 'تدرّب', tab === 'games') +
@@ -24026,7 +24242,7 @@ renderQuran = function(){
   return u4PrevQuran.apply(this, arguments);
 };
 v934CardsHtml = function(){ return u4Embed('hcards', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', '/cards-engine.html', "H.go('home')", 'رجوع إلى الرئيسية'); };
-v934TasksHtml = function(){ return u4Embed('htasks', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.go('home')", 'رجوع إلى الرئيسية'); };
+v934TasksHtml = function(){ return u4Embed('htasks', 'قائمة اليوم', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.go('home')", 'رجوع إلى الرئيسية'); };
 v934AdhkarHtml = function(){ return u4Embed('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.go('home')", 'رجوع إلى الرئيسية'); };
 v934SecretaryHtml = function(){ return u4Embed('hsecretary', 'السكرتير', 'سكرتيرك الشخصي — مهام · تخطيط · عادات · ملاحظات · تقارير', '/secretary.html', "H.go('home')", 'رجوع إلى الرئيسية'); };
 v130EnglishHtml = u4EnglishHtml;
@@ -24053,7 +24269,7 @@ var W1 = (function(){
     ['3d','3d','ثلاثي الأبعاد'],
     ['vector','vector','المتجهات']
   ];
-  var VIEW_LABEL = { quran:'القرآن', german:'الألمانية', english:'الإنجليزية', research:'البحث العلمي', design:'التصميم', tasks:'مهامي اليومية', cards:'البطاقات', adhkar:'الأذكار', secretary:'السكرتير', settings:'الإعدادات', sections:'الأقسام', usage:'استخدام الهاتف', home:'الرئيسية', learning:'التعلّم', taskscenter:'مركز المهام', progresscenter:'مركز التقدّم' };
+  var VIEW_LABEL = { quran:'القرآن', german:'الألمانية', english:'الإنجليزية', research:'البحث العلمي', design:'أبدع', play:'العب', tasks:'قائمة اليوم', cards:'البطاقات', adhkar:'الأذكار', secretary:'السكرتير', settings:'الإعدادات', sections:'الأقسام', usage:'استخدام الهاتف', home:'الرئيسية', learning:'تعلّم', taskscenter:'مركز المهام', progresscenter:'التقدّم والأهداف' };
   function deTitle(id){ try{ var L = DE.lessons.filter(function(x){ return x && x.id === id; })[0]; return L ? L.title : ''; }catch(e){ return ''; } }
   function labName(sub){ var d = LABS.filter(function(x){ return x[1] === sub; })[0]; return d ? d[2] : ''; }
   var QTAB_LABEL = { hub:'مركز القرآن', mushaf:'المصحف', tashmi:'التسميع', hifz:'الحفظ', manhaj:'التجويد والمتون', tafsir:'التفسير', progress:'تقدّمي', khatma:'الختمات' };
@@ -24072,12 +24288,24 @@ var W1 = (function(){
     ['تقدّمي','وردك وصفحاتك وعلاماتك', "H.nav('q:progress')"],
     ['الأذكار','صباح ومساء · بعد الصلاة · مسبحة', "H.go('adhkar')"],
     ['البطاقات','مراجعة بتباعد', "H.go('cards')"],
-    ['مهامي اليومية','مهام اليوم وتقويم', "H.go('tasks')"],
+    ['قائمة اليوم','مهامي اليومية، مهام وتقويم', "H.go('tasks')"],
     ['السكرتير','مهام وتخطيط وعادات وملاحظات', "H.go('secretary')"],
     ['الألمانية','A1–B2 · دروس وتدريب', "H.go('german')"],
     ['الإنجليزية','A1–C1 · دروس وتدريب واختبار', "H.go('english')"],
     ['البحث العلمي','مسار الباحث من الصفر', "H.go('research')"],
-    ['التصميم','دروس ومختبرات التصميم', "H.go('design')"],
+    ['أبدع','الاستوديو والدروس، التصميم والإبداع', "H.p1OpenLab('lessons')"],
+    ['مختبر الألوان','لوحات وتباين', "H.go('design');H.secSub('design','colors')"],
+    ['مقياس الخطوط','سلم أحجام الخط', "H.go('design');H.secSub('design','type')"],
+    ['مستويات البحث','تعلّم البحث العلمي خطوة خطوة', "H.go('research');H.rTab('learn')"],
+    ['اقرأ معي','أوراق بحثية مشروحة', "H.go('research');H.rTab('papers')"],
+    ['خطة ١٢ أسبوع','خطة تعلّم البحث', "H.go('research');H.rTab('plan')"],
+    ['سؤال البحث','PICO', "H.go('research');H.rTab('pico')"],
+    ['الأدبيات','مراجعة الأدبيات', "H.go('research');H.rTab('lit')"],
+    ['أدوات البحث','أدوات تساعدك في بحثك', "H.go('research');H.rTab('tools')"],
+    ['مكتبة البحث','مراجعك المحفوظة', "H.go('research');H.rTab('library')"],
+    ['الخريطة','كل الأماكن في صفحة واحدة', 'HDesk.menu()'],
+    ['الأوامر الصوتية','تكلّم: سورة البقرة، صفحة ٢٥٥، شغّل', 'H.vcOpen()'],
+    ['العب','كل الألعاب', "H.go('play')"],
     ['منهج التصميم','مسارات ودروس وتدريب واختبارات', "H.courseGo('design')"],
     ['مختبر التصميم','لوح متجه ومحرر صور', "H.go('design');H.secSub('design','lab')"],
     ['محرر الصور','قص وقناع وفرشاة', "H.go('design');H.secSub('design','images')"],
@@ -24088,7 +24316,7 @@ var W1 = (function(){
     ['المتجهات','رسم متجهي ومسارات وتصدير SVG', "H.go('design');H.secSub('design','vector')"],
     ['الإعدادات','المظهر والقراءة والصوت والبيانات', "H.go('settings')"],
     ['استخدام الهاتف','متابعة وقت الشاشة', "H.go('usage')"],
-    ['التعلّم','رحلة الألمانية والإنجليزية', "H.go('learning')"],
+    ['تعلّم','كل المجالات، الألمانية والإنجليزية والتصميم', "H.go('learning')"],
     ['مركز المهام','كل مهامك ومواعيدها', "H.go('taskscenter')"],
     ['التقدّم والأهداف','قياس وأهداف', "H.go('progresscenter')"],
     ['كل الأقسام','فهرس التطبيق', "H.go('sections')"],
@@ -24181,6 +24409,7 @@ var W1 = (function(){
     }catch(e){}
   };
 
+  W1.addDoors = function(list){ DOORS.push.apply(DOORS, list); };
   W1.labs = function(){
     var out = [];
     try{
@@ -25477,7 +25706,7 @@ function learningOverviewHtml(){
       '<div class="hm-w-p">' + links.map(function(x){ return hmLink(x[1], x[0]); }).join('') + '</div></section>';
   };
   var lv = []; ds.lessons.forEach(function(x){ if(lv.indexOf(x.level) < 0) lv.push(x.level); });
-  var h = topbar() + '<div class="shell w2-page"><div class="v9-hello"><div><h1>التعلّم</h1><div class="sub">كل مجالاتك، وفي كل مجال خطوة تالية واحدة وتحتها الطريق كله.</div></div></div>';
+  var h = topbar() + '<div class="shell w2-page"><div class="v9-hello"><div><h1>تعلّم</h1><div class="sub">كل مجالاتك، وفي كل مجال خطوة تالية واحدة وتحتها الطريق كله.</div></div></div>';
   h += lang('الألمانية', 'A1–B2', num(ds.done) + ' من ' + num(ds.total) + ' درساً، وفي المدرب ' + num(ds.trainerDone) + ' من ' + num(ds.trainerTotal), ds.next ? (ds.done ? 'الدرس التالي' : 'ابدأ من هنا') : 'أكملت الدروس',
     ds.next ? { t:esc2(ds.next.title), s:'<span dir="ltr" lang="de">' + esc2(ds.next.de || '') + '</span> · ' + esc2(ds.next.level) + ' · الدرس ' + num(ds.next.n || 0), act:"H.w2DeLesson('" + String(ds.next.id).replace(/[^a-z0-9_]/gi, '') + "')", a:ds.done ? 'تابع' : 'ابدأ' } : { t:'المدرب والاختبارات', s:'للمراجعة والتثبيت', act:"H.w2LearnOpen('de','')", a:'افتح' },
     lv.map(function(l){ var a = ds.lessons.filter(function(x){ return x.level === l; }); return [l, a.filter(function(x){ var e = ds.prog[x.id]; return e && e.done; }).length, a.length]; }),
@@ -25721,7 +25950,7 @@ function progressHtml(){
   var tabs = [['overview', 'نظرة عامة'], ['domains', 'المجالات'], ['goals', 'الأهداف'], ['trends', 'الاتجاهات'], ['review', 'المراجعة']];
   var h = topbar();
   h += '<div class="shell w2-page">';
-  h += '<div class="v9-hello"><div><h1>مركز التقدّم</h1><div class="sub">كل رقم هنا محسوب من نشاطك المحفوظ.</div></div></div>';
+  h += '<div class="v9-hello"><div><h1>التقدّم والأهداف</h1><div class="sub">كل رقم هنا محسوب من نشاطك المحفوظ.</div></div></div>';
   h += '<div class="w2-tabs" aria-label="أقسام التقدّم">' + tabs.map(function(x){ return '<button class="tab w2-tab' + (tab === x[0] ? ' on' : '') + '" onclick="H.w2PTab(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>';
   var D = domainStats();
   if(tab === 'overview') h += progOverview(D);
@@ -25924,10 +26153,10 @@ function p1ActiveWork(){
   }catch(e){}
   return out.slice(0, 6);
 }
-/* ================= (١) الرئيسية — صفحة اليوم =================
-   المتن: اليوم وجملته، ثم «وقفت هنا»، ثم ما عليك اليوم، ثم الجاري، ثم فهرس العوالم.
-   الهامش: ورد اليوم وقياس كل مسار، وآخر سبعة أيام، والملاحظات.
-   كل رقم وكل جملة محسوبة من البيانات المحفوظة. ما لا بيانات له لا يظهر. */
+/* ================= (١) الرئيسية — الفِناء =================
+   الأعلى: تحية، وأين وقفت، وزر واحد، ثم حلقة لكل عالم والقرآن في الوسط (يرسمها madar.js).
+   تحته: آخر ما فتحته، ثم ما عليك اليوم، ثم الجاري، وفي الهامش القياس والمراجعة.
+   كل رقم وكل جملة من البيانات المحفوظة. ما لا بيانات له مساره فارغ ومعه دعوة للبدء. */
 function hmCount(n, one, two, few, many){ return n === 1 ? one : n === 2 ? two : num(n) + ' ' + (n % 100 > 2 && n % 100 < 11 ? few : many); }
 function hmLink(act, text){ return '<button type="button" class="hm-a" onclick="' + p1EscQ(act) + '">' + esc2(text) + '</button>'; }
 function hmDate(){
@@ -25936,30 +26165,69 @@ function hmDate(){
   try{ out.date += ' · ' + new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { day:'numeric', month:'long' }).format(d); }catch(e){}
   return out;
 }
-/* اليوم في جملة: أين وقفت، والورد، والمهام */
-function hmSay(f){
-  var fc = focusCounts(), wt = v4Wird().target || 4, wn = v4WirdToday().length, s = '';
-  var known = f.read ? ((state.pagesRead || []).length > 0 || (state.page || 1) > 1) : true;
-  s += known ? (f.read ? 'وقفت عند ' : 'آخر ما فتحته ') + hmLink(f.act, f.read ? f.place : f.title) : 'المصحف مفتوح على ' + hmLink(f.act, 'أول صفحة');
-  s += '، و' + (wn >= wt ? hmLink("H.nav('q:progress')", 'أتممت ورد اليوم') : wn ? 'قرأت من ورد اليوم ' + hmLink("H.nav('q:mushaf')", num(wn) + ' من ' + num(wt)) : 'ورد اليوم ' + hmLink("H.nav('q:mushaf')", 'لم يبدأ بعد'));
-  var n = fc.active.length;
-  if(!n) return s + '. لا مهام مفتوحة.';
-  s += '، وعندك ' + hmLink("H.go('taskscenter')", hmCount(n, 'مهمة واحدة مفتوحة', 'مهمتان مفتوحتان', 'مهام مفتوحة', 'مهمة مفتوحة'));
-  if(fc.overdue.length) s += n === 1 ? ' وقد تأخرت' : '، تأخرت منها ' + hmCount(fc.overdue.length, 'واحدة', 'اثنتان', 'مهام', 'مهمة');
-  return s + '.';
+/* ألعاب الموقع كما هي في صفحتي الألعاب، وسجلها المحفوظ */
+var PLAY = [
+  { id:'en', name:'إنجليزية', title:'بالإنجليزية', key:'hatoomi-english-games.v1', games:[['guess','خمّن الكلمة','ست محاولات لاكتشاف كلمة مخفية'],['span','سلسلة الذاكرة','اسمع سلسلة كلمات وأعدها بالترتيب'],['cross','كلمات متقاطعة','خمس كلمات متشابكة، والدليل هو المعنى'],['letters','رتّب الحروف','أعد كل كلمة مبعثرة إلى أصلها'],['memory','أزواج الذاكرة','اكشف ستة أزواج بأقل محاولات'],['sprint','سباق الكلمات','أكثر معانٍ صحيحة في ٦٠ ثانية'],['speed','تحدي السرعة','هل المعنى صحيح؟ والوقت يقصر'],['listen','اسمع واختر','عشر كلمات بالصوت'],['build','ركّب الجملة','ست جمل، رتّب كلماتها'],['story','قصص الفراغات','أعد الكلمات الناقصة إلى مكانها']] },
+  { id:'de', name:'ألمانية', title:'بالألمانية', key:'hatoomi-german-games.v1', games:[['sprint','سباق الكلمات','أكبر عدد من الكلمات في ٦٠ ثانية'],['build','تركيب الجملة','اسحب الكلمات إلى مكانها'],['listen','اسمع واختر','كلمات وجمل بالصوت'],['match','التعريف والصورة','صِل كل تعريف أو صورة بكلمتها'],['memory','أزواج الذاكرة','اعثر على ستة أزواج'],['speed','تحدي السرعة','der أم die أم das؟'],['story','قصص بفراغات','اختر الكلمة التي تكمل القصة']] }
+];
+PLAY.forEach(function(L){ W1.addDoors(L.games.map(function(g){ return [g[1], 'لعبة ' + L.name, "H.playGo('" + L.id + "','" + g[0] + "')"]; })); });
+function playPlays(L){ var o = null; try{ o = JSON.parse(rawLS([L.key])); }catch(e){} return (o && o.plays) || {}; }
+function playInfo(){ var n = 0, all = 0; PLAY.forEach(function(L){ var p = playPlays(L); L.games.forEach(function(g){ all++; if(Number(p[g[0]]) > 0) n++; }); }); return { played:n, total:all }; }
+H.playGo = function(lang, id){
+  id = String(id || '').replace(/[^a-z]/g, '');
+  if(lang === 'de') return H.deBack('/german-games.html#' + (id ? 'game/' + id : 'games'));
+  engWant = id === 'today' ? '#today' : id ? '#game/' + id : '#all'; H.w2LearnOpen('en', 'games');
+};
+function playHtml(){
+  var h = topbar() + '<div class="shell w2-page"><div class="v9-hello"><div><h1>العب</h1><div class="sub">' + num(playInfo().total) + ' لعبة على كلمات دروسك. نقاطها تبقى هنا ولا تغيّر مستواك في الدروس.</div></div></div>';
+  h += '<section class="pl-now"><p>لعب اليوم</p><h2>خمس محطات قصيرة بالإنجليزية</h2><p>دقيقة أو دقيقتان لكل محطة</p><button type="button" class="btn primary" onclick="H.playGo(\'en\',\'today\')">العب الآن</button></section>';
+  PLAY.forEach(function(L){
+    var p = playPlays(L);
+    h += '<section class="pl" aria-labelledby="pl-' + L.id + '"><h2 class="hm-h" id="pl-' + L.id + '">' + L.title + '</h2><ul>' + L.games.map(function(g){
+      var n = Number(p[g[0]]) || 0;
+      return '<li><button type="button" class="pl-g" onclick="H.playGo(\'' + L.id + '\',\'' + g[0] + '\')"><b>' + g[1] + '</b><span>' + (n ? hmCount(n, 'لعبتها مرة', 'لعبتها مرتين', 'مرات', 'مرة') : '') + '</span><small>' + g[2] + '</small></button></li>';
+    }).join('') + '</ul></section>';
+  });
+  return h + '<div class="v9-foot">حتومي · نسخة ١.٦.٩</div></div>';
+}
+/* المسار الذي تتعلّمه الآن: آخر ما فتحته من الثلاثة إن بدأته، وإلا أبعدها تقدماً */
+function learnPick(){
+  var ds = deStats(), ei = enInfo(), ci = courseInfo('design'), lv = sg('w1_last', null) || {}, now = lv.v === 'design' && lv.sub === 'course' ? 'course' : lv.v;
+  var all = [
+    { id:'german', p:ds.total ? ds.done / ds.total : 0, on:ds.done > 0, next:ds.next ? String(ds.next.title || '') : '', act:ds.next ? "H.w2DeLesson('" + String(ds.next.id).replace(/[^a-z0-9_]/gi, '') + "')" : "H.go('german')" },
+    { id:'english', p:ei.total ? ei.done / ei.total : 0, on:ei.started > 0, next:ei.next ? (enUnitTitle(ei.next.lv, ei.next.id) || 'الإنجليزية، الوحدة ' + num(ei.next.idx)) : '', act:"H.w2LearnOpen('en','trainer')" },
+    { id:'course', p:ci.total ? ci.passed / ci.total : 0, on:ci.began, next:ci.next ? ci.next.t : '', act:"H.courseGo('" + (ci.next ? ci.next.at : 'design') + "')" }
+  ].filter(function(x){ return x.on; });
+  return all.filter(function(x){ return x.id === now; })[0] || all.sort(function(a, b){ return b.p - a.p; })[0] || null;
+}
+/* حلقات الفِناء: لكل عالم نسبة حقيقية وسطر حال */
+function courtTiers(){
+  var L = learnPick(), labs = [], pl = playInfo(), fc = focusCounts(), left = fc.overdue.length + fc.today.length, done = fc.done.length, wt = v4Wird().target || 4, wn = v4WirdToday().length, pg = Math.max(1, state.page || 1);
+  try{ labs = W1.labs(); }catch(e){}
+  return [
+    { id:'learn', name:'تعلّم', p:L ? L.p : 0, t:L ? (L.next ? 'التالي: ' + L.next : 'أكملت المسار') : 'ابدأ أول درس' },
+    { id:'create', name:'أبدع', p:labs.length / 7, t:labs.length ? 'آخر مشروع: ' + labs[0].name : 'ابدأ أول مشروع' },
+    { id:'play', name:'العب', p:pl.played / pl.total, t:pl.played ? 'لعبت ' + num(pl.played) + ' من ' + num(pl.total) : num(pl.total) + ' لعبة' },
+    { id:'day', name:'نظّم', p:done + left ? done / (done + left) : 0, t:left ? 'باقي ' + hmCount(left, 'مهمة', 'مهمتان', 'مهام', 'مهمة') : done ? 'أنهيت مهام اليوم' : fc.active.length ? hmCount(fc.active.length, 'مهمة مفتوحة', 'مهمتان مفتوحتان', 'مهام مفتوحة', 'مهمة مفتوحة') : 'أضف أول مهمة' },
+    { id:'quran', name:'القرآن', p:Math.min(1, wn / wt), t:wn >= wt ? 'أتممت الورد' : wn ? 'الورد ' + num(wn) + ' من ' + num(wt) : 'صفحة ' + num(pg) }
+  ];
+}
+H.courtOf = function(id){ var t = courtTiers().filter(function(x){ return x.id === id; })[0] || courtTiers()[4]; return t.p; };
+function courtHtml(f){
+  var T = courtTiers(), h = new Date().getHours(), d = hmDate(), known = (state.pagesRead || []).length > 0 || (state.page || 1) > 1;
+  return '<section class="court" aria-label="الرئيسية"><div class="greet"><p class="hi">' + (h >= 4 && h < 12 ? 'صباح الخير' : 'مساء الخير') + '، اليوم ' + esc2(d.day) + '</p>' +
+    '<h1>' + esc2(f.read ? (known ? 'وقفت عند ' + f.place : 'ابدأ من أول صفحة في المصحف') : 'أكمل «' + f.title + '»') + '</h1>' +
+    '<button type="button" class="hm-cta" onclick="' + p1EscQ(f.act) + '">' + (f.read ? (known ? 'تابع القراءة' : 'ابدأ القراءة') : 'تابع') + '</button></div>' +
+    T.map(function(t){ return '<button type="button" class="tier' + (t.id === 'quran' ? ' core' : '') + '" data-w="' + t.id + '" data-p="' + t.p.toFixed(4) + '" onclick="HDesk.go(\'' + t.id + '\')"><b>' + t.name + '</b><span>' + esc2(t.t) + '</span></button>'; }).join('') +
+    T.slice(0, 4).map(function(t){ return '<i class="mad-dot" style="--c:var(--w-' + t.id + ')" aria-hidden="true" hidden></i>'; }).join('') + '</section>';
 }
 function hmNow(f){
-  var h = '<section class="hm-sec hm-now" aria-labelledby="hmNowT"><h2 class="hm-h" id="hmNowT">وقفت هنا</h2>' +
-    '<button type="button" class="hm-go" style="--c:var(--w-' + (f.world || 'home') + ')" onclick="' + p1EscQ(f.act) + '">' +
-      '<span class="hm-go-t">' + esc2(f.title) + '</span>' + (f.sub ? '<span class="hm-go-s">' + esc2(f.sub) + '</span>' : '') +
-      (f.read ? '<span class="hm-bar" aria-hidden="true"><i style="width:' + (Math.max(1, state.page || 1) / 6.04).toFixed(1) + '%"></i></span>' : '') +
-      '<span class="hm-go-a">تابع' + icon('chevLeft') + '</span></button>';
   var more = [];
   try{ more = (W1.lastWork() || []).filter(function(it){ return it && it.act && it.k !== 'آخر مهمة' && it.act !== f.act && !(f.read && (it.k === 'آخر قراءة' || it.act.indexOf('q:mushaf') >= 0)) && String(it.t).indexOf('الرئيسية') !== 0; }).slice(0, 3); }catch(e){}
-  if(more.length) h += '<ul class="hm-rows">' + more.map(function(it){
+  if(!more.length) return '';
+  return '<section class="hm-sec hm-now" aria-labelledby="hmNowT"><h2 class="hm-h" id="hmNowT">آخر ما فتحته</h2><ul class="hm-rows">' + more.map(function(it){
     return '<li><button type="button" class="hm-row" onclick="' + p1EscQ(it.act) + '"><span class="hm-k">' + esc2(it.k) + '</span><span class="hm-t">' + esc2(it.t) + '</span></button></li>';
-  }).join('') + '</ul>';
-  return h + '</section>';
+  }).join('') + '</ul></section>';
 }
 /* المهام التي عليك: المتأخرة ثم المستحقة اليوم ثم الجارية ثم بقية المفتوحة */
 function hmToday(){
@@ -25989,31 +26257,6 @@ function hmGoing(){
       '<small>' + [x.pctLabel, x.next ? 'الخطوة: ' + x.next : '', x.updated ? 'آخر تحديث ' + esc2(x.updated) : ''].filter(Boolean).join(' · ') + '</small></span></button></li>';
   }).join('') + '</ul></section>';
 }
-/* فهرس العوالم: من قائمة الشِل نفسها، ومع كل عالم مقياسه الحقيقي */
-function hmWorlds(){
-  var W = (typeof window !== 'undefined' && window.HDesk && window.HDesk.worlds) || [];
-  if(!W.length) return '';
-  var ds = deStats(), ei = enInfo(), labs = [], open = focusCounts().active.length, lv = Array.isArray(state.rLvlDone) ? state.rLvlDone.length : (sg('r_lvldone', []) || []).length;
-  try{ labs = W1.labs(); }catch(e){}
-  var read = (state.pagesRead || []).length;
-  var size = {
-    quran: read ? num(read) + ' من ' + num(TOTAL_PAGES) + ' صفحة' : '',
-    learn: [ds.done ? num(ds.done) + ' من ' + num(ds.total) + ' درساً ألمانياً' : '', ei.done ? num(ei.done) + ' من ' + num(ei.total) + ' وحدة إنجليزية' : ''].filter(Boolean).join('، '),
-    research: lv && typeof R_LEVELS !== 'undefined' && R_LEVELS ? num(lv) + ' من ' + num(R_LEVELS.length) + ' مستويات' : '',
-    create: labs.length ? hmCount(labs.length, 'مشروع واحد محفوظ', 'مشروعان محفوظان', 'مشاريع محفوظة', 'مشروعاً محفوظاً') : '',
-    day: open ? hmCount(open, 'مهمة مفتوحة', 'مهمتان مفتوحتان', 'مهام مفتوحة', 'مهمة مفتوحة') : ''
-  };
-  var acts = { quran:"H.nav('q:hub')", learn:"H.go('learning')", research:"H.go('research')", create:"H.go('design')", day:"H.go('taskscenter')" };
-  var pick = { quran:[['المصحف',"H.nav('q:mushaf')"],['التسميع',"H.nav('q:tashmi')"],['الحفظ',"H.nav('q:hifz')"],['التجويد والمتون',"H.nav('q:manhaj')"],['التفسير',"H.nav('q:tafsir')"],['الأذكار',"H.go('adhkar')"]],
-    learn:[['الألمانية',"H.go('german')"],['الإنجليزية',"H.go('english')"],['البطاقات',"H.go('cards')"]],
-    research:[['المستويات',"H.go('research');H.rTab('learn')"],['سؤال البحث',"H.go('research');H.rTab('pico')"],['المكتبة',"H.go('research');H.rTab('library')"]],
-    create:[['منهج التصميم',"H.courseGo('design')"],['الاستوديو',"H.p1OpenLab('lessons')"],['مختبر التصميم',"H.p1OpenLab('lab')"],['محرر الصور',"H.p1OpenLab('images')"],['الفيديو',"H.p1OpenLab('video')"]],
-    day:[['المهام',"H.go('taskscenter')"],['السكرتير',"H.go('secretary')"],['التقدّم والأهداف',"H.go('progresscenter')"]] };
-  return '<section class="hm-sec hm-index" aria-labelledby="hmWT"><h2 class="hm-h" id="hmWT">العوالم</h2>' + W.filter(function(w){ return acts[w.id]; }).map(function(w){
-    return '<div class="hm-w" style="--c:var(--w-' + w.id + ')"><button type="button" class="hm-w-t" onclick="' + p1EscQ(acts[w.id]) + '">' + esc2(w.full || w.name) + '</button>' +
-      '<div class="hm-w-p">' + pick[w.id].map(function(p){ return hmLink(p[1], p[0]); }).join('') + '</div>' + (size[w.id] ? '<span class="hm-w-n">' + size[w.id] + '</span>' : '') + '</div>';
-  }).join('') + '</section>';
-}
 function hmMeasure(name, a, b, act, text){
   return '<li><button type="button" class="hm-m" onclick="' + p1EscQ(act) + '"><span>' + esc2(name) + '</span><b>' + (text ? esc2(text) : num(a) + ' / ' + num(b)) + '</b>' + (b ? '<span class="hm-bar" aria-hidden="true"><i style="width:' + Math.min(100, a / b * 100).toFixed(1) + '%"></i></span>' : '') + '</button></li>';
 }
@@ -26039,11 +26282,16 @@ function p1EscQ(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, functi
 /* آخر موضع عمل حقيقي: القراءة إن كانت الأحدث، وإلا آخر قسم فُتح */
 function p1FollowPick(){
   var lv = sg('w1_last', null), ql = sg('q_last', null), pg = parseInt(sg('page', 1), 10) || 1;
+  /* the first page of a world is a way through, not a piece of work: the next lesson stands in for it */
+  if(lv && ['learning', 'play', 'sections', 'settings', 'home'].indexOf(lv.v) >= 0){
+    var L = learnPick(); if(L && L.next) return { read:false, title:L.next, sub:'', act:L.act, src:'', world:'learn' };
+    lv = null;
+  }
   /* q_last says when the reader was opened, page says where it stands now */
   if(lv && lv.v !== 'quran' && !(ql && (!lv.at || (Number(ql.at) || 0) >= Number(lv.at)))){
     var work = []; try{ work = W1.lastWork() || []; }catch(e){}
     var it = work.filter(function(x){ return x && x.act && x.k === 'آخر زيارة' && String(x.t).indexOf('الرئيسية') !== 0; })[0];
-    if(it) return { read:false, title:String(it.t).split(' · ')[0], sub:lv.at ? 'فتحته ' + when(lv.at) : '', act:it.act, src:it.src, world:{ german:'learn', english:'learn', cards:'learn', learning:'learn', research:'research', design:'create', adhkar:'quran', settings:'settings', sections:'home' }[lv.v] || 'day' };
+    if(it) return { read:false, title:String(it.t).split(' · ')[0], sub:lv.at ? 'فتحته ' + when(lv.at) : '', act:it.act, src:it.src, world:{ german:'learn', english:'learn', cards:'learn', learning:'learn', research:'learn', play:'play', design:'create', adhkar:'quran', settings:'settings', sections:'home' }[lv.v] || 'day' };
   }
   var chn = ''; try{ chn = chaptersForPage(pg) || ''; }catch(e){}
   var at = 'صفحة ' + num(pg) + (chn ? ' من ' + (chn.indexOf(' · ') > 0 ? 'سور ' : 'سورة ') + chn.split(' · ').join(' و') : '');
@@ -26052,18 +26300,16 @@ function p1FollowPick(){
 /* سطر «تابع» في هامش كل عالم: موضعك الحقيقي فيه، أو لا شيء */
 function shellNote(world){
   if(world === 'quran'){ var pg = parseInt(sg('page', 1), 10) || 1; return pg > 1 ? { k:'وقفت عند', t:'صفحة ' + num(pg), act:"H.p1Resume('quran'," + pg + ")", pct:pg / 6.04 } : null; }
-  if(world === 'learn'){ var ds = deStats(); return ds.next && ds.done ? { k:'الدرس التالي', t:String(ds.next.title || ''), act:"H.w2DeLesson('" + String(ds.next.id).replace(/[^a-z0-9_]/gi, '') + "')", pct:ds.done / ds.total * 100 } : null; }
-  if(world === 'create'){ var cc = courseInfo('design'); if(cc.began && cc.next) return { k:'الدرس التالي', t:cc.next.t, act:"H.courseGo('" + cc.next.at + "')", pct:cc.passed / cc.total * 100 }; var l = W1.labs()[0]; return l ? { k:'آخر مشروع', t:l.name, act:"H.p1OpenLab('" + l.sub + "')" } : null; }
-  if(world === 'research'){ var q = resProj().question; return q ? { k:'سؤال بحثك', t:q, act:"H.go('research')" } : null; }
+  if(world === 'learn'){ var L = learnPick(); return L && L.next ? { k:'الدرس التالي', t:L.next, act:L.act, pct:L.p * 100 } : null; }
+  if(world === 'create'){ var l = W1.labs()[0]; return l ? { k:'آخر مشروع', t:l.name, act:"H.p1OpenLab('" + l.sub + "')" } : null; }
   if(world === 'day'){ var o = focusCounts().today.length; return o ? { k:'مستحق اليوم', t:hmCount(o, 'مهمة واحدة', 'مهمتان', 'مهام', 'مهمة'), act:"H.go('taskscenter');H.tcTab('focus')" } : null; }
   return null;
 }
 function homeHtml(){
   var d = hmDate(), f = p1FollowPick();
-  return topbar() + '<div class="shell hm"><header class="hm-head"><p class="hm-date">' + esc2(d.date) + (state.online ? '' : ' <span class="offline-tag">دون اتصال</span>') + '</p>' +
-    '<h1 class="hm-day">' + esc2(d.day) + '</h1><p class="hm-say">' + hmSay(f) + '</p></header>' +
-    '<div class="hm-body"><div class="hm-matn">' + hmNow(f) + hmToday() + hmGoing() + hmWorlds() + '</div>' + hmMargin() + '</div>' +
-    '<footer class="hm-foot">' + hmLink("H.go('sections')", 'كل الأقسام') + hmLink('H.exportData()', 'نزّل نسخة احتياطية') + hmLink("H.go('settings')", 'الإعدادات') + '<span>حتومي · نسخة ١.٦.٩</span></footer></div>';
+  return topbar() + courtHtml(f) + '<div class="hm-below"><div class="shell hm"><p class="hm-date">' + esc2(d.date) + (state.online ? '' : ' <span class="offline-tag">دون اتصال</span>') + '</p>' +
+    '<div class="hm-body"><div class="hm-matn">' + hmNow(f) + hmToday() + hmGoing() + '</div>' + hmMargin() + '</div>' +
+    '<footer class="hm-foot">' + hmLink("H.go('sections')", 'كل الأقسام') + hmLink('H.exportData()', 'نزّل نسخة احتياطية') + hmLink("H.go('settings')", 'الإعدادات') + '<span>حتومي · نسخة ١.٦.٩</span></footer></div></div>';
 }
 
 /* ================= H handlers (Object.assign — بلا إعادة إسناد) ================= */
@@ -26304,6 +26550,7 @@ var W2 = {
     if(view === 'taskscenter') return tasksCenterHtml();
     if(view === 'progresscenter') return progressHtml();
     if(view === 'learning') return learningOverviewHtml();
+    if(view === 'play') return playHtml();
     return '';
   },
   frameOn: function(k){ return !!(state && state.w2Frame && state.w2Frame[k]); },
@@ -26334,7 +26581,7 @@ var _w2PrevGerman = renderGerman;
 renderGerman = function(){
   if(W2.frameOn('de')){
     var h = _w2PrevGerman.apply(this, arguments);
-    return String(h).replace('onclick="H.go(\'home\')"', 'onclick="H.w2DeBack()"');
+    return String(h).replace('onclick="H.go(\'home\')"', shellSub() === 'games' ? 'onclick="H.go(\'play\')"' : 'onclick="H.w2DeBack()"');
   }
   return W2.hubDe();
 };
@@ -26342,7 +26589,7 @@ var _w2PrevEnglish = v130EnglishHtml;
 v130EnglishHtml = function(){
   if(W2.frameOn('en')){
     var h = _w2PrevEnglish.apply(this, arguments);
-    return String(h).replace('onclick="H.go(\'home\')"', 'onclick="H.w2EnBack()"');
+    return String(h).replace('onclick="H.go(\'home\')"', shellSub() === 'games' ? 'onclick="H.go(\'play\')"' : 'onclick="H.w2EnBack()"');
   }
   return W2.hubEn();
 };
@@ -26463,22 +26710,15 @@ var W25 = (function(){
     }catch(e){}
   };
 
-  /* —— الشريط السفلي: 5 عناصر (الرئيسية · القرآن · التعلّم · يومي · المزيد) —— */
+  /* —— الشريط السفلي: الرئيسية والعوالم الأربعة، من قائمة الشِل نفسها. القرآن زره في أعلى كل شاشة —— */
   try{
     navHtml = function(){
-      var cur = 'home'; try{ cur = window.HDesk.world(); }catch(e){}
-      if(['home', 'quran', 'learn', 'day'].indexOf(cur) < 0) cur = 'more';
-      var items = [
-        ['home', 'الرئيسية', "H.go('home')", icon('home')],
-        ['quran', 'القرآن', "H.nav('q:hub')", icon('book')],
-        ['learn', 'التعلّم', "H.go('learning')", icon('bookopen')],
-        ['day', 'يومي', "H.go('taskscenter')", icon('check')],
-        ['more', 'المزيد', 'HDesk.menu()', icon('menu')]
-      ];
+      var cur = 'home', D = window.HDesk; try{ cur = D.world(); }catch(e){}
+      var items = (D ? D.tabs() : [['home', 'الرئيسية']]).map(function(t){ return [t[0], t[1], "HDesk.go('" + t[0] + "')", D ? D.icon(t[0]) : icon('home')]; });
       var h = '<nav class="bottomnav" aria-label="التنقل الرئيسي"><div class="inner">';
       items.forEach(function(x){
         var on = x[0] === cur;
-        h += '<button type="button" class="navbtn' + (on ? ' on' : '') + '"' + (on ? ' aria-current="page"' : '') + ' onclick="' + x[2] + '"' + (x[0] === 'more' ? ' aria-haspopup="dialog"' : '') + '>' + x[3] + '<span>' + x[1] + '</span></button>';
+        h += '<button type="button" class="navbtn' + (on ? ' on' : '') + '"' + (on ? ' aria-current="page"' : '') + ' onclick="' + x[2] + '"' + '>' + x[3] + '<span>' + x[1] + '</span></button>';
       });
       return h + '</div></nav>';
     };
@@ -27064,12 +27304,9 @@ html.desk .v9-hello+.w2-set-groups>.w2-set-g:first-child{padding-block-start:0;b
 .rstep-head{display:flex;align-items:flex-start;gap:14px;padding:14px 0}
 .rstep-num{width:32px;height:44px;background:none;color:var(--accent);font-family:var(--font-display);font-size:24px;font-weight:700}
 .rstep.done .rstep-num{background:none;color:var(--success)}
-@media (min-width:768px){.rstep-body{padding-inline-start:46px}}/* ===== الرئيسية: صفحة اليوم. متن واسع وهامش بجانبه، تفصل بينهما خطوط لا صناديق ===== */
+@media (min-width:768px){.rstep-body{padding-inline-start:46px}}/* ===== الرئيسية تحت الفِناء: متن واسع وهامش بجانبه، تفصل بينهما خطوط لا صناديق. الفِناء نفسه في shell/madar.css ===== */
 .hm{display:block}
-.hm-head{padding-block:clamp(18px,3.4vw,40px) clamp(22px,3vw,34px)}
-.hm-date{margin:0;color:var(--muted);font-size:var(--fs-meta)}
-.hm-day{margin:0;font-family:var(--font-display);font-size:var(--fs-display);font-weight:700;line-height:1.5;color:var(--text)}
-.hm-say{max-width:34em;margin:0;font-family:var(--font-display);font-size:var(--fs-lead);line-height:2;color:var(--ink-soft);text-wrap:pretty}
+.hm-date{margin:0 0 18px;color:var(--muted);font-size:var(--fs-meta)}
 .hm-a{display:inline;padding:0;border:0;background:none;color:var(--text);font:inherit;font-weight:600;text-align:start;text-decoration:underline;text-decoration-color:var(--line2);text-decoration-thickness:1px;text-underline-offset:.36em;cursor:pointer}
 .hm-a:hover{text-decoration-color:currentColor}
 .hm-body{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-section)}
@@ -27106,15 +27343,9 @@ html.desk .v9-hello+.w2-set-groups>.w2-set-g:first-child{padding-block-start:0;b
 .hm-task .hm-row{grid-template-columns:78px minmax(0,1fr)}
 .hm-add{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-block-start:10px}
 .hm-add input{min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--field);color:var(--text);font:inherit;font-size:var(--fs-base)}
-/* فهرس العوالم */
-.hm-w{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 20px;padding-block:14px;border-block-start:1px solid var(--line)}
-.hm-h+.hm-w{border-block-start:0;padding-block-start:4px}
-.hm-w-t{min-height:44px;padding:0;border:0;background:none;color:var(--c);font-family:var(--font-display);font-size:var(--fs-h2);font-weight:700;line-height:1.6;text-align:start;cursor:pointer}
-.hm-w-t:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
 .hm-w-p{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px}
 .hm-w-p .hm-a{min-height:44px;font-weight:500;text-decoration:none}
 .hm-w-p .hm-a:hover{color:var(--c);text-decoration:underline}
-.hm-w-n{color:var(--muted);font-size:var(--fs-meta);text-align:end}
 /* الهامش */
 .hm-margin{display:grid;gap:26px;align-content:start;min-width:0}
 .hm-mh,.hm-margin .w2-sh-t{margin:0 0 6px;font-family:var(--font-ui);font-size:var(--fs-meta);font-weight:700;color:var(--text)}
@@ -27148,9 +27379,105 @@ html.desk .v9-hello+.w2-set-groups>.w2-set-g:first-child{padding-block-start:0;b
 @media (min-width:1200px){
   .hm-body{grid-template-columns:minmax(0,1fr) 272px;gap:0 56px}
   .hm-margin{padding-inline-start:36px}
-  .hm-w{grid-template-columns:180px minmax(0,1fr) auto}
-  .hm-w-p{grid-column:2;grid-row:1}
 }
 </style>
+<style id="madar-css">
+/* ============================================================
+   MADAR: the home page and the light behind every page. index.html carries a copy inside <style id="madar-css">,
+   written by tools/shell-sync.mjs. Edit this file, never the copy.
+     html.mad-on     the drawing is behind the page
+     html.mad-top    the first page of a world: its heading stands on the band
+     html.mad-fly    the camera is moving; the page comes in at its end
+     html.mad-down   the page is scrolled, so the bars get a ground of their own
+   ============================================================ */
+#madar{position:absolute;inset-block-start:0;inset-inline:0;z-index:-1;display:block;width:100%;pointer-events:none}
+#madar[hidden]{display:none}
+html:is(.desk-on,.desk-tab) #madar{inset-inline-start:var(--rail-w);width:calc(100% - var(--rail-w))}
+html.mad-on body{background:transparent}
+html.mad-on .topbar{border-color:transparent;background:transparent}
+html.mad-on.mad-down .topbar{border-color:var(--line);background:var(--bg)}
+html.mad-on .desk-strip{border-color:transparent;background:transparent}
+html.mad-on.mad-down .desk-strip{border-color:var(--line);background:var(--bg)}
+html.mad-on .desk-margin{border-color:transparent;background:transparent}
+html.mad-on.mad-down .desk-margin{background:var(--bg)}
+html.desk.mad-top .shell>:is(.v9-hello,.rhero,.qhead):first-child{margin-block-end:70px;padding-block-end:0;border:0}
+html.desk.mad-top :is(.v9-hello .sub,.rhero p){color:var(--ink-soft);font-size:17px}
+@media (min-width:768px){html.desk.mad-top .shell>:is(.v9-hello,.rhero,.qhead):first-child{margin-block-end:98px}}
+html.mad-fly .mv-view{animation:none}
+html.mad-fly .mv-view>:not(.topbar,.desk-strip){animation:mad-in .45s .48s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes mad-in{from{opacity:0;translate:0 10px}}
+
+/* The courtyard */
+.court{position:relative;overflow:hidden;height:calc(100vh - var(--topbar-h) - var(--navh) - var(--safe) - 46px);height:calc(100dvh - var(--topbar-h) - var(--navh) - var(--safe) - 46px);min-height:430px;max-height:900px}
+.greet{padding:2px 16px 0;text-align:center}
+.greet .hi{margin:0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.greet h1{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:15em;margin:2px auto 12px;font-family:var(--font-ui);font-size:clamp(23px,7vw,32px);font-weight:600;line-height:1.35;color:var(--text);text-wrap:balance;overflow-wrap:anywhere}
+.greet .hm-cta{min-width:116px;min-height:48px;padding:8px 22px;border:0;border-radius:var(--r-lg);background:var(--w-learn);color:var(--on-accent);font:600 16px/1.5 var(--font-ui);cursor:pointer}
+.greet .hm-cta:hover{background:color-mix(in oklab,var(--w-learn),var(--text) 18%)}
+.tier{position:absolute;display:grid;align-content:center;justify-items:center;margin:0;padding:0;border:0;border-radius:16px;background:none;color:var(--text);font-family:var(--font-ui);line-height:1.25;text-align:center;translate:-50% -50%;cursor:pointer}
+/* buttons elsewhere move a little when pressed; a ring must stay under the finger */
+.court .tier.tier{position:absolute!important;transform:none!important;filter:none}
+.tier b{font-size:21px;font-weight:600}
+.tier span{overflow:hidden;max-width:100%;font-size:14px;color:var(--ink-soft);white-space:nowrap;text-overflow:ellipsis}
+.tier:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.tier.core b{font-size:26px}.tier.core span{color:var(--text)}
+.court.tight .tier{grid-auto-flow:column;justify-content:center;align-items:baseline;gap:8px}
+.court.tight .tier b{font-size:18px}.court.tight .tier span{font-size:13px}
+.court.tight .tier.core{grid-auto-flow:row;align-content:center;align-items:normal;gap:0}
+.mad-dot{position:absolute;inset:0 auto auto 0;width:0;height:0;pointer-events:none;--c:var(--w-learn)}
+.mad-dot[hidden]{display:none}
+.mad-dot::before,.mad-dot::after{content:"";position:absolute;inset:-7px auto auto -7px;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.mad-dot::before{opacity:.22;scale:1.8;animation:mad-breathe 5.6s ease-in-out infinite alternate}
+@keyframes mad-breathe{from{scale:1.55}to{scale:2.15}}
+/* The page under the courtyard rises over it like a horizon */
+.hm-below{position:relative;padding:40px 0 24px;border-radius:50% 50% 0 0/34px 34px 0 0;background:var(--bg)}
+.hm-below .shell{padding-block-start:0}
+@media (min-width:768px){
+  .court{height:calc(100vh - var(--topbar-h) - 26px);height:calc(100dvh - var(--topbar-h) - 26px);min-height:560px}
+  .greet .hi{font-size:18px}.greet h1{font-size:42px}
+  .tier b{font-size:28px}.tier span{font-size:16px}.tier.core b{font-size:34px}
+  .hm-below{padding-block-start:56px;border-radius:50% 50% 0 0/60px 60px 0 0}
+}
+@media (min-width:1088px){
+  .greet{position:absolute;inset-inline-start:max(40px,4%);top:50%;max-width:min(420px,36%);padding:0;text-align:start;translate:0 -56%}
+  .greet .hi{font-size:20px}.greet h1{-webkit-line-clamp:3;margin:4px 0 22px;font-size:clamp(34px,3.2vw,52px);line-height:1.3}
+}
+@media (max-height:619px) and (max-width:767px){.greet .hi{display:none}.greet h1{-webkit-line-clamp:1;margin-block-end:8px;font-size:21px}.greet .hm-cta{min-height:44px;padding-block:6px}}
+html.reduce-motion .mad-dot::before{animation:none}
+@media (prefers-reduced-motion:reduce){.mad-dot::before{animation:none}}
+
+.bottomnav{background:var(--nav-bg)}
+
+/* The top bar */
+.topbar .tb-ring{display:grid;flex:none;place-items:center;width:44px;height:44px;margin-inline-start:-8px;padding:0;border:0;background:none;cursor:pointer}
+.tb-ring svg{width:28px;height:28px}
+.tb-ring circle{fill:none;stroke-width:2.6;stroke:var(--line2)}
+.tb-ring circle+circle{stroke:var(--accent);stroke-linecap:round}
+.topbar .tb-back{margin-inline-start:-10px}
+.tb-back+.tb-ring{display:none}
+.tb-here{display:grid;gap:0;line-height:1.3}
+.tb-here .tb-w{min-height:24px;justify-self:start;font-size:13px;line-height:1.3}
+.tb-here b{font-size:17px;font-weight:600}
+.topbar .tb-quran{display:flex;align-items:center;justify-content:center;gap:8px}
+.tb-quran span{display:none}
+@media (min-width:768px){
+  .tb-back+.tb-ring{display:grid;margin-inline-start:0}
+  .topbar .iconbtn.tb-quran{width:auto;padding:0 14px;border-color:transparent;border-radius:var(--r-lg);background:var(--panel);font-size:15px}
+  .tb-quran span{display:inline}
+  .topbar .iconbtn.tb-find{border-color:transparent;border-radius:var(--r-lg)}
+}
+
+/* The world of games: a list, the way in and the best result so far */
+.pl-now{display:grid;justify-items:start;gap:4px;margin-block-end:var(--space-section)}
+.pl-now p{margin:0;color:var(--muted)}
+.pl-now h2{margin:0;font-size:var(--fs-h1);font-weight:600;line-height:1.4}
+.pl-now .btn{margin-block-start:10px}
+.pl{margin-block-start:var(--space-section)}
+.pl ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 40px;margin:0;padding:0;list-style:none}
+.pl-g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;width:100%;min-height:72px;padding:12px 0;border:0;border-block-end:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:start;cursor:pointer}
+.pl-g b{font-size:18px;font-weight:600}
+.pl-g:hover b{color:var(--accent)}
+.pl-g span{color:var(--accent);font-size:var(--fs-meta);font-weight:600}
+.pl-g small{grid-column:1/-1;color:var(--muted);font-size:14px;line-height:1.7}</style>
 </body>
 </html>
