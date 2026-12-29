@@ -2280,7 +2280,7 @@ html.light .v94-act.primary{color:#fff}
 .tsh-dock .tw-strip .tw-w{margin:0;padding:0 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tsh-dock .tw-strip .tw-w.hid{cursor:default}
 .tw-w .tj{font-style:normal}
-.tw-w.hid .tj{color:transparent !important}
+.tsh-dock .tw-strip .tw-w.hid .tj{color:transparent !important}
 .tw-w.sel{outline:2px solid var(--gold);outline-offset:-1px}
 .tsh-surah{margin:4px 0;padding:2px;border-radius:var(--r-lg);background:var(--panel2);color:var(--gold);font-size:.8em;line-height:1.8}
 .tsh-basmala{color:var(--muted);font-size:.86em;line-height:1.9}
@@ -17659,7 +17659,7 @@ var R10_TAJ_LIMIT = 'التطبيق يسمع الكلمات فقط، ولا يق
 function r10TshFit(){
 var el = r10Id('twStrip'); if(!el || !el.clientHeight) return;
 var n = r10Id('twNote'), was = n && n.classList.contains('full'); if(was) n.classList.remove('full');
-var base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-size')) || 24, lo = Math.max(18, base * .72), hi = Math.max(lo, Math.min(40, base * 1.5));
+var base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-size')) || 24, lo = Math.max(16, base * .66), hi = Math.max(lo, Math.min(40, base * 1.5));
 el.style.fontSize = hi + 'px';
 if(el.scrollHeight > el.clientHeight + 1){
 for(var k = 0; k < 7; k++){ var mid = (lo + hi) / 2; el.style.fontSize = mid + 'px'; if(el.scrollHeight > el.clientHeight + 1) hi = mid; else lo = mid; }
@@ -18323,7 +18323,6 @@ b.textContent = T.hideAyah ? 'إظهار الصفحة' : 'إخفاء الصفح�
 }
 try{ tshPaintLive(); }catch(e){}
 try{ render(); }catch(e){}
-H.toast(T.hideAyah ? 'الصفحة مخفية. سمّع من حفظك، وكل كلمة تظهر لما تقرأها' : 'الصفحة ظاهرة');
 },
 r10TshGo: function(d){
 var T = tshS();
