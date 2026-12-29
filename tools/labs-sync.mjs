@@ -1,7 +1,7 @@
 // node tools/labs-sync.mjs [--check]
 // The professional shell of the design labs has one source. This writes it into every lab page that uses it:
 //   design-lab-pro.js        the shell (menus, options bar, docked panels, command search)
-//   design-lab-pro.css       its styles 
+//   design-lab-pro.css       its styles, and design-lab-<lab>-pro.css those of one lab 
 //   design-lab-terms.js      the English name of every tool, for the help cards and the search (each page gets the shared names and its own)
 //   design-lab-mp4.js, design-lab-fx.js  parts used by some labs
 //   design-lab-<lab>-pro.js  the professional tools of one lab
@@ -24,7 +24,7 @@ for (const [lab, page] of Object.entries(PAGES)) {
   const name = page + '.html', before = read(name); if (!before.includes('id="design-lab-pro-inline"')) continue;
   let h = put(before, '<script id="design-lab-pro-inline">', '</script>', [read('design-lab-pro.js').trim(), termsOf(lab), ...(PARTS[lab] || []).map(n => read(n).trim())].join('\n'), name);
   h = put(h, `<script id="design-lab-${lab}-pro-inline">`, '</script>', read(`design-lab-${lab}-pro.js`), name);
-  h = put(h, '<style id="dl-pro-css">', '</style>', read('design-lab-pro.css'), name);
+  h = put(h, '<style id="dl-pro-css">', '</style>', read('design-lab-pro.css') + (fs.existsSync(path.join(src, `design-lab-${lab}-pro.css`)) ? read(`design-lab-${lab}-pro.css`) : ''), name);
   if (h !== before) { stale.push(name); if (!check) fs.writeFileSync(path.join(src, name), h); }
 }
 console.log(stale.length ? (check ? 'out of date: ' : 'updated ') + stale.join(', ') : 'every lab matches');
