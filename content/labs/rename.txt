@@ -1,0 +1,2 @@
+# When a control in a lab gets a new name, write:  lab | old name => new name
+# Every lesson that says [[old name]] then shows the new one. Refresh the lists with tools\labnames.mjs

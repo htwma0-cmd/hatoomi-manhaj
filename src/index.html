@@ -22368,9 +22368,23 @@ state.view = 'design'; state.chromeless = false; state.menuOpen = false; SECSTAT
 render(); window.scrollTo(0, 0);
 };
 /* from the task of a lesson to its lab, with a way back to that lesson */
-H.courseLab = function(lab, at, title){ H.p1OpenLab(lab, ''); courseBack = { at: String(at).replace(/[^a-z0-9\/]/g, ''), t: String(title || '') }; render(); };
+H.courseLab = function(lab, at, title, show){ H.p1OpenLab(lab, ''); courseBack = { at: String(at).replace(/[^a-z0-9\/]/g, ''), t: String(title || ''), show: show && show.s && show.s.length ? show : null, i: 0 }; render(); };
+/* the worked example of the lesson, one step at a time above the lab. The lab itself is not drawn again */
+function courseStepHtml(){
+  var w = courseBack.show, i = courseBack.i, end = i >= w.s.length;
+  var text = esc(end ? 'النتيجة: ' + w.r : w.s[i]).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
+  return '<p class="dlab-step-n">' + (end ? 'انتهى المثال' : 'الخطوة ' + toArabicNum(i + 1) + ' من ' + toArabicNum(w.s.length)) + '<span>' + esc(w.t) + '</span></p><p class="dlab-step-t" role="status">' + text + '</p>' +
+    '<div class="dlab-step-b"><button type="button" onclick="H.courseStep(-1)"' + (i ? '' : ' disabled') + '>السابقة</button><button type="button" onclick="H.courseStep(1)"' + (end ? ' disabled' : '') + '>' + (i === w.s.length - 1 ? 'النتيجة' : 'التالية') + '</button><button type="button" onclick="H.courseStep(0)">أغلق الخطوات</button></div>';
+}
+H.courseStep = function(d){
+  var b = document.querySelector('.dlab-steps'); if(!b || !courseBack || !courseBack.show) return;
+  if(!d){ courseBack.show = null; b.remove(); return; }
+  courseBack.i = Math.max(0, Math.min(courseBack.show.s.length, courseBack.i + d)); b.innerHTML = courseStepHtml();
+  var k = b.querySelectorAll('button')[d > 0 ? 1 : 0]; if(k.disabled) k = b.querySelectorAll('button')[d > 0 ? 0 : 1]; k.focus();
+};
 function courseBackHtml(h){
 if(!courseBack || state.view !== 'design') return h;
+  if(courseBack.show){ var st = '<section class="dlab-steps" aria-label="خطوات المثال">' + courseStepHtml() + '</section>'; h = h.indexOf('<iframe class="dlab-frame"') > 0 ? h.replace('<iframe class="dlab-frame"', function(m){ return st + m; }) : h.replace('<div class="shell">', function(m){ return m + st; }); }
 var act = 'onclick="H.courseGo(\'' + courseBack.at + '\')" aria-label="ارجع إلى درس ' + esc(courseBack.t) + '"';
 return h.indexOf('class="dlab-back"') > 0 ? h.replace(/(<button class="dlab-back") onclick="[^"]*" aria-label="[^"]*">([\s\S]*?)<span>رجوع<\/span>/, function(m, a, ic){ return a + ' ' + act + '>' + ic + '<span>إلى الدرس</span>'; })
 : h.replace('<div class="shell">', '<div class="shell"><p class="hm-w-p"><button type="button" class="hm-a" ' + act + '>ارجع إلى درس: ' + esc(courseBack.t) + '</button></p>');
@@ -26534,6 +26548,10 @@ body.dlab .topbar{display:none !important}
 .dlab-ttl{display:flex;flex-direction:column;min-width:0;line-height:1.35}
 .dlab-ttl b{font-size:15px;font-weight:700;color:var(--text)}
 .dlab-ttl span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlab-steps{flex:none;background:var(--panel);border-bottom:2px solid var(--accent);padding:10px 14px;max-height:38vh;overflow:auto}
+.dlab-step-n{font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin:0} .dlab-step-n span{color:var(--text);font-weight:600}
+.dlab-step-t{font-size:16px;line-height:1.8;margin:4px 0 8px;max-width:80ch} .dlab-step-t b{color:var(--accent)}
+.dlab-step-b{display:flex;gap:8px;flex-wrap:wrap} .dlab-step-b button{min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-pill);font-weight:600;font-size:14px;color:var(--text)} .dlab-step-b button:disabled{opacity:.45}
 .dlab-frame{flex:1;width:100%;min-height:0;border:0;display:block;background:var(--panel)}
 /* v3: شريط تنقل موحد للمختبرات الستة داخل التطبيق (2026-12-27) */
 .dlab-labs{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--panel);-webkit-overflow-scrolling:touch}
