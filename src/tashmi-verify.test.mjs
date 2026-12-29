@@ -1,7 +1,7 @@
 /* Tests for tashmi-verify.js. Run: node --test src/tashmi-verify.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {verify, expectedChecks} from './tashmi-verify.js';
+import {verify, expectedChecks, follow, joinPieces, pieceMemory} from './tashmi-verify.js';
 
 const FATIHA_2 = 'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ';
 const FATIHA_4 = 'مَٰلِكِ يَوْمِ ٱلدِّينِ';
@@ -175,4 +175,60 @@ test('23. ghunna of a merge: in ٱركب مّعنا, and implied by with_ghunna'
   assert.ok(expectedChecks('ٱرْكَب مَّعَنَا').some(c => c.kind === 'ghunna' && c.word === 1));
   const ya = id(ZALZALA_7, 'idgham_ghunna', 'idgham');
   assert.equal(verify(ZALZALA_7, 'فمن يعمل مثقال ذرة خيرا يره', {measured: {[ya]: 'with_ghunna'}}).counts.rulesOk, 2);
+});
+
+/* ---------- Following a live recitation ---------- */
+const L = (text, ayah = 1) => text.split(' ').map(raw => ({raw, ayah, nInSurah: ayah}));
+const ZALZALA = [...L('إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا', 1), ...L('وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا', 2), ...L('وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا', 3), ...L('يَوْمَئِذٍۢ تُحَدِّثُ أَخْبَارَهَا', 4)];
+const heard = (...pieces) => joinPieces(pieces.map(t => ({t, fin: true})));
+
+test('follow: a correct reading, a repeat and a corrected word are not mistakes', () => {
+  for (const t of ['اذا زلزلت الارض زلزالها واخرجت الارض اثقالها وقال الانسان ما لها يومئذ تحدث اخبارها',
+    'اذا زلزلت الارض زلزالها واخرجت الارض زلزالها واخرجت الارض اثقالها وقال الانسان ما لها يومئذ تحدث اخبارها',
+    'اذا زلزلت الارض زلزالها واخرجت السماء واخرجت الارض اثقالها وقال الانسان ما لها يومئذ تحدث اخبارها']) {
+    const r = follow(ZALZALA, 0, heard(t));
+    assert.equal(r.issues.some(i => i.sure), false, t);
+    assert.equal(r.next, ZALZALA.length);
+  }
+});
+
+test('follow: a word cut between two pieces is one word', () => {
+  const r = follow(ZALZALA, 0, joinPieces([{t: 'اذا زلز', fin: true}, {t: 'لت الارض', fin: true}, {t: ' زلزالها', fin: true}]));
+  assert.equal(r.next, 4);
+  assert.deepEqual(r.issues, []);
+});
+
+test('follow: Android repeats the whole text in every piece', () => {
+  const r = follow(ZALZALA, 0, heard('اذا', 'اذا زلزلت', 'اذا زلزلت الارض'));
+  assert.equal(r.next, 3);
+  assert.deepEqual(r.issues, []);
+});
+
+test('follow: a skipped ayah is named, one unheard word is only asked for', () => {
+  const [a] = follow(ZALZALA, 0, heard('اذا زلزلت الارض زلزالها وقال الانسان ما لها يومئذ تحدث')).issues;
+  assert.deepEqual([a.type, a.i, a.to, a.sure], ['skipped', 4, 6, true]);
+  const [b] = follow(ZALZALA, 0, heard('اذا زلزلت الارض زلزالها الارض اثقالها وقال الانسان ما لها')).issues;
+  assert.deepEqual([b.type, b.i, b.sure], ['skipped', 4, false]);
+});
+
+test('follow: words the recogniser lost are not called skipped', () => {
+  const lost = joinPieces([{t: 'اذا زلزلت الارض زلزالها', fin: true}, {t: '', fin: true}, {t: ' وقال الانسان ما لها يومئذ تحدث', fin: true}]);
+  assert.equal(follow(ZALZALA, 0, lost).issues.some(i => i.sure), false);
+});
+
+test('follow: numbers written as digits', () => {
+  const w = L('وَحَمْلُهُۥ وَفِصَـٰلُهُۥ ثَلَـٰثُونَ شَهْرًا حَتَّىٰٓ إِذَا بَلَغَ');
+  assert.deepEqual(follow(w, 0, heard('وحمله وفصاله 30 شهرا حتى اذا بلغ')).issues, []);
+});
+
+test('pieceMemory: text shown and then dropped is kept', () => {
+  const mem = pieceMemory();
+  mem([{t: 'اذا زلزلت', fin: false}]);
+  assert.equal(mem([{t: '', fin: true}])[0].t, 'اذا زلزلت');
+});
+
+test('follow: recordings of real reciters, no false stop on a correct recitation', async () => {
+  const {measure} = await import('../tools/tashmi-measure.mjs'), n = measure();
+  assert.equal(n.falseStops, 0);
+  assert.ok(n.stoppedAtIt + n.notedAtIt >= 38, JSON.stringify(n));
 });
