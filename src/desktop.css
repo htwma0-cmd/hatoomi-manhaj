@@ -115,7 +115,7 @@ html.desk-on body:not(.chromeless) .qread{right:auto;left:0;border-right:1px sol
 html.desk .shell{width:100%;min-width:0;padding-inline:var(--desk-pad)}
 html.desk-tab .shell{max-width:calc(var(--desk-text) + 2*var(--desk-pad));padding-block-end:72px}
 html.desk-on .shell{max-width:calc(var(--desk-text) + 2*var(--desk-pad));padding-block:8px 72px}
-html:is(.desk-on,.desk-tab) .shell:is(.hm,.w2-page,.v4-sections,.v4-research,.qhub,.taf-shell,:has(>.hz-hero),:has(>.v9-set-list),:has(>.st-list)){max-width:calc(var(--desk-content) + 2*var(--desk-pad))}
+html:is(.desk-on,.desk-tab) .shell:is(.hm,.w2-page,.v4-sections,.v4-research,.qhub,.taf-shell,:has(>.hz-hero),:has(>.v9-set-list),:has(>.tbl)){max-width:calc(var(--desk-content) + 2*var(--desk-pad))}
 html:is(.desk-on,.desk-tab) body.has-player .shell{padding-bottom:140px}
 /* One heading for every page: its name in naskh, a line of explanation, and a rule under them */
 html.desk .shell>:is(.qhead,.rhero,.v9-hello,.qhub-head){display:block;margin:0 0 var(--desk-gap);padding:clamp(14px,2.4vw,26px) 0 14px;border:0;border-block-end:2px solid var(--text);border-radius:0;background:none;box-shadow:none}
