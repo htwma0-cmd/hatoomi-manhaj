@@ -34,18 +34,15 @@ html.desk-on #app:focus{outline:0}
 .desk-skip:focus{translate:0}
 html.desk :is(button,a,input,select,textarea,summary,[tabindex="0"]):focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:2px;box-shadow:none}
 
-/* The rail: every world, always in the same place */
-.desk-rail{display:flex;flex-direction:column;width:var(--rail-w);padding-block:14px;overflow:hidden auto;scrollbar-width:none;background:var(--rail);color:var(--rail-text)}
-.desk-rail ul{flex:1;display:flex;flex-direction:column;gap:2px}
-.desk-rail .desk-brand{display:grid;place-items:center;flex:none;height:52px;margin-block-end:8px;color:var(--rail-on);font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1}
-.desk-rail .desk-world{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;width:100%;min-height:62px;font-size:12.5px;line-height:1.4;text-align:center;transition:color var(--dur-fast)}
+/* The rail: the worlds, the Quran and the map, always in the same place */
+.desk-rail{display:flex;flex-direction:column;width:var(--rail-w);padding:12px 8px;overflow:hidden auto;scrollbar-width:none;border-inline-end:1px solid var(--rail-line);background:var(--rail);color:var(--rail-text)}
+.desk-rail ul{flex:1;display:flex;flex-direction:column;gap:4px}
+.desk-rail .desk-world{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;width:100%;min-height:60px;border-radius:var(--r-lg);font-size:13px;line-height:1.4;text-align:center;transition:color var(--dur-fast)}
 .desk-world:hover{color:var(--rail-on)}
-.desk-world[aria-current]{color:var(--rail-on);font-weight:600}
-/* The page reaches into the rail at the place where you are */
-.desk-world[aria-current]::before{content:"";position:absolute;inset-inline-end:0;inset-block:10px;width:4px;background:var(--bg)}
+.desk-side .desk-world[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .desk-end{margin-top:auto}
-html.desk .desk-rail :focus-visible{outline-color:var(--rail-on);outline-offset:-3px}
-@media (max-height:640px){.desk-rail .desk-world{min-height:50px;gap:1px}.desk-rail .desk-brand{height:42px;margin:0}}
+html.desk .desk-rail :focus-visible{outline-offset:-3px}
+@media (max-height:640px){.desk-rail .desk-world{min-height:50px;gap:1px}}
 
 /* The margin: the places of this world */
 .desk-margin{display:flex;flex-direction:column;width:var(--margin-w);padding:20px 18px 18px;overflow:hidden auto;scrollbar-width:thin;border-inline-end:1px solid var(--line);background:var(--bg)}
@@ -54,8 +51,8 @@ html.desk .desk-rail :focus-visible{outline-color:var(--rail-on);outline-offset:
 .desk-count{display:block;margin:0 0 2px;color:var(--text-subtle);font-size:12.5px}
 .desk-side .desk-item{position:relative;display:block;width:100%;min-height:36px;padding:6px 0;color:var(--ink-soft)}
 .desk-item:hover{color:var(--accent)}
-.desk-side .desk-item[aria-current]{color:var(--text);font-weight:700}
-.desk-margin .desk-item[aria-current]::before{content:"";position:absolute;inset-inline-start:-18px;inset-block:7px;width:3px;background:var(--accent)}
+.desk-margin .desk-item{margin-inline:-10px;padding-inline:10px;border-radius:var(--r-sm);width:calc(100% + 20px)}
+.desk-side .desk-item[aria-current]{background:var(--panel);color:var(--accent);font-weight:600}
 .desk-side .desk-note{display:grid;gap:2px;width:100%;margin-block-start:auto;padding-block-start:14px;border-block-start:1px solid var(--line2);color:var(--text)}
 .desk-note b{font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .desk-note:hover b{color:var(--accent)}
@@ -83,13 +80,22 @@ html.desk-open{overflow:hidden}
 .desk-map-head h2{margin:0;font-family:var(--font-display);font-size:22px;line-height:1.6}
 .desk-map .desk-shut{display:grid;place-items:center;width:44px;height:44px;margin-inline-end:-10px}
 .desk-map-w{padding-block:8px;border-block-start:1px solid var(--line)}
-.desk-map-w[data-w="home"]{--c:var(--w-home)}.desk-map-w[data-w="quran"]{--c:var(--w-quran)}.desk-map-w[data-w="learn"]{--c:var(--w-learn)}.desk-map-w[data-w="research"]{--c:var(--w-research)}.desk-map-w[data-w="create"]{--c:var(--w-create)}.desk-map-w[data-w="day"]{--c:var(--w-day)}.desk-map-w[data-w="settings"]{--c:var(--w-settings)}
+.desk-map-w[data-w="home"]{--c:var(--w-home)}.desk-map-w[data-w="quran"]{--c:var(--w-quran)}.desk-map-w[data-w="learn"]{--c:var(--w-learn)}.desk-map-w[data-w="play"]{--c:var(--w-play)}.desk-map-w[data-w="create"]{--c:var(--w-create)}.desk-map-w[data-w="day"]{--c:var(--w-day)}.desk-map-w[data-w="settings"]{--c:var(--w-settings)}
 .desk-map .desk-map-t{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;color:var(--c);font-family:var(--font-display);font-size:20px;font-weight:700}
 .desk-map-w ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding-inline-start:32px}
 .desk-map .desk-item{width:100%;min-height:44px;color:var(--ink-soft)}
 .desk-map [aria-current="page"]{color:var(--c);font-weight:700;text-decoration:underline;text-underline-offset:.35em}
-.desk-open-btn{display:inline-grid;flex:none;place-items:center;width:44px;height:44px;margin-inline-start:auto;padding:0;border:0;background:none;color:var(--text);cursor:pointer}
-.desk-open-btn svg{width:22px;height:22px}
+.desk-quran-btn+.desk-open-btn{margin-inline-start:0}
+.hscr-back{flex:none}
+@media (min-width:768px){
+  .desk-map{inset:5vh max(24px,calc(50% - 520px));max-height:90vh;padding:0 32px 24px;border-radius:var(--r-xl)}
+  .desk-map:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;align-content:start}
+  .desk-map-head,.desk-map-w[data-w="home"]{grid-column:1/-1}
+  .desk-map-w ul{grid-template-columns:minmax(0,1fr)}
+  .desk-map .desk-item{min-height:36px}
+}
+:is(.desk-open-btn,.desk-quran-btn){display:inline-grid;flex:none;place-items:center;width:44px;height:44px;margin-inline-start:auto;padding:0;border:0;background:none;color:var(--text);cursor:pointer}
+:is(.desk-open-btn,.desk-quran-btn) svg{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){.desk-map{animation:none}.desk-world{transition:none}}
 html.reduce-motion .desk-map{animation:none}
 
@@ -109,7 +115,7 @@ html.desk-on body:not(.chromeless) .qread{right:auto;left:0;border-right:1px sol
 html.desk .shell{width:100%;min-width:0;padding-inline:var(--desk-pad)}
 html.desk-tab .shell{max-width:calc(var(--desk-text) + 2*var(--desk-pad));padding-block-end:72px}
 html.desk-on .shell{max-width:calc(var(--desk-text) + 2*var(--desk-pad));padding-block:8px 72px}
-html:is(.desk-on,.desk-tab) .shell:is(.hm,.w2-page,.v4-sections,.v4-research,.qhub,.taf-shell,:has(>.hz-hero),:has(>.v9-set-list)){max-width:calc(var(--desk-content) + 2*var(--desk-pad))}
+html:is(.desk-on,.desk-tab) .shell:is(.hm,.w2-page,.v4-sections,.v4-research,.qhub,.taf-shell,:has(>.hz-hero),:has(>.v9-set-list),:has(>.st-list)){max-width:calc(var(--desk-content) + 2*var(--desk-pad))}
 html:is(.desk-on,.desk-tab) body.has-player .shell{padding-bottom:140px}
 /* One heading for every page: its name in naskh, a line of explanation, and a rule under them */
 html.desk .shell>:is(.qhead,.rhero,.v9-hello,.qhub-head){display:block;margin:0 0 var(--desk-gap);padding:clamp(14px,2.4vw,26px) 0 14px;border:0;border-block-end:2px solid var(--text);border-radius:0;background:none;box-shadow:none}
@@ -172,11 +178,7 @@ html.desk-on .shell:has(>.hz-hero)>.hz-target{margin-top:0}
 html.desk .hz-hero{background:var(--panel);color:var(--text);border-radius:var(--radius);box-shadow:none}
 html.desk .hz-target span{color:inherit}
 html.desk .hz-target b{color:var(--accent)}
-html.desk :is(.mkx-tab.on,.mkx-btn.prim){background:var(--primary) !important;color:var(--on-primary) !important;box-shadow:none} /* forced in the app too */
-html.desk .mkx-pbeats b{color:var(--text) !important}
 html.desk .v9-merge:not(.jaz){color:color-mix(in oklab,var(--gold),var(--text) 30%)}
-/* The places of articulation keep a colour each. As text it is darkened or lightened until it can be read */
-html.desk :is(.mkx-panelhead b,.mkx-lt:not(.on),.mkx-ltx,.mkx-ilets,.mkx-item b,.mkx-ghead b,.mkx-rule span,.mkx-stepbody b){color:color-mix(in oklab,var(--mc,var(--accent)),var(--text) 55%)}
 html.desk .r10-twfloat .r10-twb.main:not(.on){background:var(--primary);color:var(--on-primary)}
 /* Reciting: the page and its bars keep clear of the shell. The dock holds the state, the words and the buttons in
    the page's own flow; with room it stands beside the page instead of under it */

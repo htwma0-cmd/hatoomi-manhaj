@@ -1,9 +1,9 @@
 /* ============================================================
    Hatoomi design tokens. Values only: no element or page is styled here.
 
-   Identity     المتن والهامش (text and margin): a page of Arabic writing. The matn is the wide
-                column where the work happens; the margin beside it says where you are and what
-                belongs here. Things are separated by ruled lines and space, not by boxes.
+   Identity     مدار (orbit): one courtyard of rings, one ring for each world, and the Quran in the middle.
+                An arc always means the same thing: where you are, or how far you have come. It is never
+                decoration. A world lends its colour to its own pages only. Lists are lines, not boxes.
    1. Base      ground, ink, sizes, type, motion, layers (day)
    2. Night     html without .light (the live app's switch)
    3. Worlds    one ink per world. <html data-world="…"> chooses it and --accent follows, so every
@@ -18,30 +18,32 @@
 /* ---------- 1. Base ---------- */
 :root{
   /* The inks of the worlds, day. Each is at least 4.5:1 on the ground and under white text */
-  --w-home:#2B3A55; --w-quran:#1C6A4F; --w-learn:#1F5FA6; --w-research:#7B3A78; --w-create:#BC3A1C; --w-day:#865808; --w-settings:#4A5260;
-  --world:var(--w-home);
+  --w-home:#3559D8; --w-learn:#3559D8; --w-create:#A93A63; --w-play:#8D4F00; --w-day:#086E6A; --w-quran:#17233D; --w-settings:#54617D;
+  --w-research:var(--w-learn);                 /* older name: research is now split between learning and organising */
+  /* The ground of each world: the band at the top of its first page */
+  --w-home-soft:#DDE5FC; --w-learn-soft:#DDE5FC; --w-create-soft:#F8E0E8; --w-play-soft:#FBE7C6; --w-day-soft:#D2EEEB; --w-quran-soft:#EAF0FA; --w-settings-soft:#EAF0FA;
+  --world:var(--w-home); --world-soft:var(--w-home-soft);
 
   /* Ground and ink */
-  --bg:#F4F5F2; --bg2:#F4F5F2;
-  --panel:#FFFFFF; --panel-solid:#FFFFFF; --panel2:#EAECE7; --surface-raised:#FFFFFF;
-  --line:#D9DDD5; --line2:#B2B9AE; --line-strong:#7F877D; --gold-line:#D9DDD5;
+  --bg:#F3F6FC; --bg2:#F3F6FC;
+  --panel:#FFFFFF; --panel-solid:#FFFFFF; --panel2:#EAF0FA; --surface-raised:#FFFFFF;
+  --line:#D3DCEC; --line2:#B3C0D6; --line-strong:#74829E; --gold-line:#D3DCEC;
   --edge:var(--line); --edge-strong:var(--line2);
-  --text:#15191F; --paper-ink:#15191F; --muted:#565E66; --text-subtle:#6B737A;
-  --ink:#15191F; --ink-soft:#333A43; --paper:#FFFFFF; --paper-warm:#EAECE7;
-  --page-bg:#F4F5F2;
-  --accent:var(--world); --accent2:color-mix(in oklab,var(--world),#15191F 22%); --accent-hover:var(--accent2);
-  --accent-soft:color-mix(in srgb,var(--world) 9%,#FFFFFF); --on-accent:#FFFFFF;
+  --text:#17233D; --paper-ink:#17233D; --muted:#54617D; --text-subtle:#5F6C88;
+  --ink:#17233D; --ink-soft:#33415F; --paper:#FFFFFF; --paper-warm:#EAF0FA;
+  --page-bg:#F3F6FC;
+  --accent:var(--world); --accent2:color-mix(in oklab,var(--world),#17233D 22%); --accent-hover:var(--accent2);
+  --accent-soft:var(--world-soft); --on-accent:#FFFFFF;
   --primary:var(--accent); --primary-hover:var(--accent2); --primary-soft:var(--accent-soft); --on-primary:var(--on-accent);
   --secondary:var(--accent); --secondary-soft:var(--accent-soft);
   --accent-lime:var(--accent); --accent-lime-ink:var(--accent);
-  --gold:#865808; --gold2:#6E4806;
+  --gold:#8D4F00; --gold2:#754100;
   --danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:color-mix(in srgb,var(--danger) 9%,#FFFFFF);
-  --ok:#1C6A4F; --success:#1C6A4F; --on-success:#FFFFFF; --success-soft:#E3EFE9;
-  --warning:#865808; --on-warning:#FFFFFF; --warning-soft:#F6EDDB;
-  --info:#1F5FA6; --on-info:#FFFFFF; --info-soft:#E3EBF5;
-  --nav-bg:#F4F5F2; --nav-on:var(--accent-soft); --glass:#FFFFFF;
-  /* The rail of the worlds is written in ink, day and night */
-  --rail:#191D24; --rail-text:#A9B0B8; --rail-on:#FFFFFF; --rail-line:#2C323B;
+  --ok:#086E6A; --success:#086E6A; --on-success:#FFFFFF; --success-soft:#D2EEEB;
+  --warning:#8D4F00; --on-warning:#FFFFFF; --warning-soft:#FBE7C6;
+  --info:#3559D8; --on-info:#FFFFFF; --info-soft:#DDE5FC;
+  --nav-bg:#FFFFFF; --nav-on:var(--accent-soft); --glass:#FFFFFF;
+  --rail:#FFFFFF; --rail-text:#54617D; --rail-on:#17233D; --rail-line:#D3DCEC;
 
   /* Spacing. The h steps are half steps */
   --sp-0:0px; --sp-1:4px; --sp-1h:6px; --sp-2:8px; --sp-2h:10px; --sp-3:12px;
@@ -51,12 +53,12 @@
   --space-section:clamp(28px,4.4vw,44px); --space-item:clamp(14px,2.2vw,20px);
   --measure:62ch;
 
-  /* Corners: cut paper, not pillows */
-  --r-xs:4px; --r-sm:6px; --r-md:8px; --r-lg:10px; --r-xl:12px; --r-pill:999px; --radius:10px; --r-round:50%;
+  /* Corners */
+  --r-xs:4px; --r-sm:8px; --r-md:10px; --r-lg:12px; --r-xl:16px; --r-pill:999px; --radius:12px; --r-round:50%;
 
-  /* Type. Naskh names things, Plex works them, the Quran keeps its own faces */
+  /* Type. One face for the whole interface; the Quran and the classical texts keep their own */
   --font-ui:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
-  --font-display:'Noto Naskh Arabic','IBM Plex Sans Arabic','Amiri',serif;
+  --font-display:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
   --font-head:var(--font-ui);
   --font-quran:"Amiri Quran","Amiri",serif;
   --font-reading:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;
@@ -72,8 +74,8 @@
   --reading-size:24px; --reading-lh:2;
 
   /* Shadow only for what truly floats: a dialog, a menu, a toast */
-  --shadow-sm:none; --shadow:none; --shadow-lg:0 18px 50px rgb(21 25 31/16%);
-  --elev-0:none; --elev-1:none; --elev-2:0 6px 20px rgb(21 25 31/10%); --elev-3:0 18px 50px rgb(21 25 31/16%); --elev-4:0 24px 70px rgb(21 25 31/22%);
+  --shadow-sm:none; --shadow:none; --shadow-lg:0 18px 50px rgb(23 35 61/16%);
+  --elev-0:none; --elev-1:none; --elev-2:0 6px 20px rgb(23 35 61/10%); --elev-3:0 18px 50px rgb(23 35 61/16%); --elev-4:0 24px 70px rgb(23 35 61/22%);
   --sh-1:var(--elev-1); --sh-2:var(--elev-2); --nav-shadow:none;
 
   /* Motion: short, and only to show where something went */
@@ -87,7 +89,7 @@
   --hover:color-mix(in srgb,var(--accent) 7%,transparent); --press:color-mix(in srgb,var(--accent) 13%,transparent); --disabled-opacity:.5;
   --selection:color-mix(in srgb,var(--accent) 18%,transparent);
   --focus:var(--accent); --focus-w:2px; --focus-offset:2px; --focus-ring-color:var(--accent); --focus-ring:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);
-  --scrim:rgba(21,25,31,.5);
+  --scrim:rgba(23,35,61,.5);
   --z-topbar:45; --z-nav:80; --z-sheet:90; --z-toast:120;
   --tap:44px; --ui-scale:1;
 
@@ -106,22 +108,23 @@
 
 /* ---------- 2. Night ---------- */
 html:not(.light):where(:not([data-theme="light"])){
-  --w-home:#AEBEDD; --w-quran:#74C9A5; --w-learn:#8DB9F2; --w-research:#D7A0D3; --w-create:#FF957A; --w-day:#E2B55F; --w-settings:#B4BBC6;
-  --bg:#13161B; --bg2:#13161B;
-  --panel:#1A1E25; --panel-solid:#1A1E25; --panel2:#242932; --surface-raised:#242932;
-  --line:#2E343E; --line2:#49515D; --line-strong:#77808C; --gold-line:#2E343E;
-  --text:#ECEDEA; --paper-ink:#ECEDEA; --muted:#A8AEB6; --text-subtle:#8F969F;
-  --ink:#ECEDEA; --ink-soft:#CDD1D6; --paper:#1A1E25; --paper-warm:#242932;
-  --page-bg:#13161B;
+  --w-home:#8EA7FF; --w-learn:#8EA7FF; --w-create:#F29AB6; --w-play:#F0B45E; --w-day:#50D6C8; --w-quran:#EAF0FF; --w-settings:#A3B0CC;
+  --w-home-soft:#202F5C; --w-learn-soft:#202F5C; --w-create-soft:#452339; --w-play-soft:#47331A; --w-day-soft:#123F44; --w-quran-soft:#1C2942; --w-settings-soft:#1C2942;
+  --bg:#0D1424; --bg2:#0D1424;
+  --panel:#151F35; --panel-solid:#151F35; --panel2:#1C2942; --surface-raised:#1C2942;
+  --line:#2B3A59; --line2:#43557A; --line-strong:#7D8DAE; --gold-line:#2B3A59;
+  --text:#EAF0FF; --paper-ink:#EAF0FF; --muted:#A3B0CC; --text-subtle:#94A2C0;
+  --ink:#EAF0FF; --ink-soft:#C9D3EA; --paper:#151F35; --paper-warm:#1C2942;
+  --page-bg:#0D1424;
   --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%);
-  --accent-soft:color-mix(in srgb,var(--world) 15%,#1A1E25); --on-accent:#13161B;
-  --gold:#E2B55F; --gold2:#CFA14A;
-  --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#1A1E25);
-  --ok:#74C9A5; --success:#74C9A5; --on-success:#0C1F17; --success-soft:#1E322A;
-  --warning:#E2B55F; --on-warning:#261B05; --warning-soft:#332B1B;
-  --info:#8DB9F2; --on-info:#0E1A2B; --info-soft:#1F2B3C;
-  --nav-bg:#13161B; --glass:#1A1E25;
-  --rail:#0B0D11; --rail-text:#949BA5; --rail-on:#FFFFFF; --rail-line:#20242B;
+  --on-accent:#0D1424;
+  --gold:#F0B45E; --gold2:#DDA24D;
+  --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#151F35);
+  --ok:#50D6C8; --success:#50D6C8; --on-success:#0D1424; --success-soft:#123F44;
+  --warning:#F0B45E; --on-warning:#0D1424; --warning-soft:#47331A;
+  --info:#8EA7FF; --on-info:#0D1424; --info-soft:#202F5C;
+  --nav-bg:#151F35; --glass:#151F35;
+  --rail:#151F35; --rail-text:#A3B0CC; --rail-on:#EAF0FF; --rail-line:#2B3A59;
   --shadow-lg:0 18px 50px rgb(0 0 0/50%);
   --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --elev-4:0 24px 70px rgb(0 0 0/60%);
   --scrim:rgba(0,0,0,.62);
@@ -130,17 +133,17 @@ html:not(.light):where(:not([data-theme="light"])){
 }
 
 /* ---------- 3. Worlds ---------- */
-:root[data-world="quran"]{--world:var(--w-quran)}
-:root[data-world="learn"]{--world:var(--w-learn)}
-:root[data-world="research"]{--world:var(--w-research)}
-:root[data-world="create"]{--world:var(--w-create)}
-:root[data-world="day"]{--world:var(--w-day)}
-:root[data-world="settings"]{--world:var(--w-settings)}
+:root[data-world="quran"]{--world:var(--w-quran);--world-soft:var(--w-quran-soft)}
+:root[data-world="learn"]{--world:var(--w-learn);--world-soft:var(--w-learn-soft)}
+:root[data-world="create"]{--world:var(--w-create);--world-soft:var(--w-create-soft)}
+:root[data-world="play"]{--world:var(--w-play);--world-soft:var(--w-play-soft)}
+:root[data-world="day"]{--world:var(--w-day);--world-soft:var(--w-day-soft)}
+:root[data-world="settings"]{--world:var(--w-settings);--world-soft:var(--w-settings-soft)}
 
 /* ---------- 4. Frame ----------
    phone: a bar at the bottom, no rail. tablet: the rail. desktop: the rail and the margin */
 :root{
-  --rail-w:80px; --margin-w:204px; --desk-side:0px;
+  --rail-w:88px; --margin-w:204px; --desk-side:0px;
   --desk-pad:16px; --desk-gap:14px; --desk-rule:2px;
   --desk-content:1120px;                       /* widest page */
   --desk-text:820px;                           /* widest column of running text */

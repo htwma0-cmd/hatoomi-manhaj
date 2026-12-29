@@ -694,3 +694,296 @@ export function verify(ayah, transcript, opts = {}) {
     notice: notJudged ? 'النسبة للكلمات والحروف فقط. الأحكام التي بلا قياس صوتي لم يُحكم عليها بصواب ولا خطأ.' : null
   };
 }
+
+/* ---------- 9. Following a live recitation ----------
+   follow() reads everything heard since the microphone opened and finds where the reciter is.
+   It never looks at one word alone: a recogniser cuts words in two, joins them, drops short ones
+   and rewrites its text, and a reciter goes back to correct himself. So a word is only called a
+   mistake when the words after it show that the reading went on without it.
+
+   words   [{raw, ayah, nInSurah}] the words asked for, in order
+   start   index of the first word expected when the microphone opened
+   heard   [{t: text, fin: true if the recogniser will not change it any more}]
+   Returns {
+     next     index of the word expected next
+     read     {index: {status: 'ok' | 'near', heard, tok}}
+                 near: accepted, but heard with a letter that recognisers often change
+     issues   [{type, i, to, said, sure, tok, letters, ayah, reason}] in reading order
+                 type: 'skipped' (words i..to) | 'wrong' | 'extra' (said before word i) | 'swapped' (i and i+1)
+                 sure: false = the recogniser may be at fault, so ask for a repeat, do not call it a mistake
+     tail     text heard after the last word that fitted, or ''
+   } */
+const FORMS = new Map(), SCORES = new Map();
+function formsOf(raw) {
+  let f = FORMS.get(raw);
+  if (!f) {
+    const w = analyse(raw)[0];
+    f = {lists: w ? spellings(w) : [], opener: !!(w && w.opener)};
+    f.size = f.lists.length ? f.lists[0].filter(u => !u.opt).length : 0;
+    FORMS.set(raw, f);
+  }
+  return f;
+}
+// Share of wrong letters: 0 = the same word, 1 = nothing in common.
+function score(raw, text) {
+  const key = raw + '|' + text;
+  let s = SCORES.get(key);
+  if (s === undefined) {
+    s = 1;
+    for (const units of formsOf(raw).lists) {
+      const size = Math.max(units.filter(u => !u.opt).length, text.length, 1);
+      s = Math.min(s, wrongLetters(units, text) / size);
+    }
+    if (SCORES.size > 60000) SCORES.clear();
+    SCORES.set(key, s);
+  }
+  return s;
+}
+// Letters a recogniser cannot be trusted to tell apart in recitation: the emphatic pairs, letters
+// with one place of articulation, and long vowels, whose length it does not write reliably.
+const ALIKE = ['سصثز', 'تطد', 'ذزظضد', 'قكغ', 'هحة', 'اأإآءؤئعى', 'ايىئ', 'اوؤ', 'نم'];
+const alike = (a, b) => ALIKE.some(g => g.includes(a) && g.includes(b));
+const WEAK = 'اوىيأإآءؤئةهن';
+// Recognisers write numbers as digits (30 for ثلاثون).
+const NUMBERS = {1:'واحد|احد', 2:'اثن|مثني', 3:'ثلث|ثلاث', 4:'اربع', 5:'خمس', 6:'ست', 7:'سبع', 8:'ثمن|ثماني', 9:'تسع', 10:'عشر', 20:'عشر', 30:'ثلث|ثلاث', 40:'اربع', 50:'خمس', 60:'ست', 70:'سبع', 80:'ثمن|ثمان', 90:'تسع', 100:'ما?[يء]ه', 1000:'ال?ف'};
+const numeral = t => {
+  const n = +t.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const one = k => ({t: String(k), l: '#' + k, num: new RegExp('^[وفبل]*(ال)?(' + NUMBERS[k] + ')')});
+  if (NUMBERS[n]) return [one(n)];
+  return n > 10 && n < 100 ? [one(n % 10), one(n - n % 10)] : [];
+};
+const fits = (raw, x) => x.num ? (x.num.test(plain(raw).replace(/ى/g, 'ي')) ? 0 : 1) : score(raw, x.l);
+function nearWord(raw, text) {
+  if (score(raw, text) > 0.34) return false;
+  return formsOf(raw).lists.some(units => {
+    const errors = letterErrors(units, text);
+    // The first letter carries meaning (يعلمون / تعلمون, وقال / فقال), so it is never waved through as weak.
+    const first = units.find(u => !u.opt);
+    // One letter lost or added inside or at the end of a longer word: the recogniser, far more often than the reciter.
+    if (errors.length === 1 && errors[0].type !== 'changed' && units.length >= 5 && score(raw, text) <= 0.25 && text[0] && first && first.ok.includes(text[0])) return true;
+    return errors.length === 1 && errors.every(e => e.type === 'changed' ? alike(e.expected, e.heard)
+      : e.type === 'missing' ? WEAK.includes(e.expected) && !(first && first.c === e.expected && 'وف'.includes(e.expected)) : WEAK.includes(e.heard));
+  });
+}
+const lettersOf = (raw, text) => {
+  let best = null;
+  for (const units of formsOf(raw).lists) { const e = letterErrors(units, text); if (!best || e.length < best.length) best = e; }
+  return (best || []).map(({w, ...e}) => e);
+};
+
+const F = {EXTRA: 1, NOISE: 0.7, SKIP: 0.75, SKIP_MORE: 0.3, BACK: 0.75, BACK_MORE: 0.015, WRONG: 1.55, JOINED: 0.06, FIT: 0.4, WINDOW_BACK: 40, WINDOW_ON: 45};
+
+export function follow(words, start, heard, opts = {}) {
+  let toks = [];
+  for (const h of heard) {
+    let gap = !!h.gap;
+    for (const t of clean(h.t).replace(/[^\p{L}\p{M}\p{N}\u0640\u06E5\u06E6]+/gu, ' ').split(' ')) {
+      const list = /^[\d٠-٩]+$/.test(t) ? numeral(t) : t && plain(t) ? [{t, l: heardLetters(t)}] : [];
+      for (const x of list) { toks.push({...x, fin: h.fin !== false, alts: h.alts, gap}); gap = false; }
+    }
+  }
+  // The isti'adha at the start of a session, and the basmala before the first word of a surah, are not asked for.
+  const keys = toks.map(x => plain(x.t));
+  const asked = i => plain(words[i] ? words[i].raw : '');
+  let from = 0;
+  if (startsWith(keys, ISTIADHA) && asked(start) !== ISTIADHA[0]) from = ISTIADHA.length;
+  else if (keys.length < ISTIADHA.length && keys.length && keys.every((k, i) => k === ISTIADHA[i]) && asked(start) !== ISTIADHA[0]) return {next: start, read: {}, issues: [], tail: ''};
+  toks = toks.slice(from);
+  for (let i = 0; i + 3 < toks.length; i++) {
+    if (!BASMALA.every((b, k) => plain(toks[i + k].t) === b)) continue;
+    const inPage = words.some((w, k) => k >= start - 4 && BASMALA.every((b, q) => asked(k + q) === b));
+    if (!inPage) toks.splice(i, 4);
+  }
+  if (!words.some((w, k) => k >= start && k < start + 2 && asked(k) === BASMALA[0]) && toks.length < 4 && toks.length && toks.every((x, i) => plain(x.t) === BASMALA[i])) return {next: start, read: {}, issues: [], tail: ''};
+  const T = toks.length, lo = Math.max(0, start - F.WINDOW_BACK), hi = Math.min(words.length, start + T + F.WINDOW_ON), W = hi - lo;
+  if (!T || W < 1) return {next: start, read: {}, issues: [], tail: ''};
+
+  const cost = Array.from({length: T + 1}, () => new Float64Array(W + 1).fill(Infinity)), from_ = cost.map(() => new Array(W + 1));
+  cost[0][start - lo] = 0;
+  const put = (j, p, c, step) => { if (c < cost[j][p] - 1e-9) { cost[j][p] = c; from_[j][p] = step; } };
+  for (let j = 0; j <= T; j++) {
+    // Jumps, from the positions reached by hearing only (jumps are never chained).
+    if (j < T) {
+      const base = Float64Array.from(cost[j]);
+      for (let p = 0, best = Infinity, at = -1; p <= W; p++) {
+        if (at >= 0) put(j, p, best + F.SKIP + F.SKIP_MORE * p, {k: 'skip', j, p: at});
+        if (base[p] - F.SKIP_MORE * p < best) { best = base[p] - F.SKIP_MORE * p; at = p; }
+      }
+      for (let p = W, best = Infinity, at = -1; p >= 0; p--) {
+        if (at >= 0) put(j, p, best + F.BACK - F.BACK_MORE * p, {k: 'back', j, p: at});
+        if (base[p] + F.BACK_MORE * p < best) { best = base[p] + F.BACK_MORE * p; at = p; }
+      }
+      const x = toks[j], live = !x.fin && j === T - 1;
+      for (let p = 0; p <= W; p++) {
+        const c = cost[j][p]; if (c === Infinity) continue;
+        put(j + 1, p, c + (x.l.length <= 2 ? F.NOISE : F.EXTRA), {k: 'extra', j, p});
+        if (p === W) continue;
+        const raw = words[lo + p].raw;
+        let s = fits(raw, x);
+        // The last word of unfinished text is often half a word.
+        if (live && s > 0 && !x.num && x.l.length >= 1 && formsOf(raw).lists.some(u => { const need = u.filter(q => !q.opt); return need.length > x.l.length && [...x.l].every((ch, q) => need[q].ok.includes(ch)); })) s = 0.05;
+        put(j + 1, p + 1, c + F.WRONG * s, {k: 'word', j, p, n: 1, a: 1, s});
+        const size = formsOf(raw).size, most = formsOf(raw).opener ? 5 : 3;
+        for (let n = 2, text = x.l; !x.num && n <= most && j + n <= T; n++) {          // one word heard in pieces
+          text += toks[j + n - 1].l;
+          if (text.length > size + 3 && !formsOf(raw).opener) break;
+          const q = score(raw, text), alone = Math.min(...toks.slice(j, j + n).map(z => score(raw, z.l)));
+          if (q <= 0.25 && alone > 0.12 && q < alone) put(j + n, p + 1, c + F.WRONG * q + F.JOINED, {k: 'word', j, p, n, a: 1, s: q});
+        }
+        if (p + 1 < W && !x.num && x.l.length >= 4) {                                  // two words heard as one
+          const A = formsOf(raw).lists[0], B = formsOf(words[lo + p + 1].raw).lists[0];
+          if (A && B && A.length && B.length) {
+            const tail = A[A.length - 1], units = [...(tail.c === 'ن' && 'ينمولر'.includes(B[0].c) ? [...A.slice(0, -1), {...tail, opt: true}] : A), ...B];
+            const need = units.filter(u => !u.opt).length;
+            if (Math.abs(need - x.l.length) <= 2) { const q = wrongLetters(units, x.l) / Math.max(need, x.l.length); if (q <= 0.2) put(j + 1, p + 2, c + F.WRONG * q + F.JOINED, {k: 'word', j, p, n: 1, a: 2, s: q}); }
+          }
+        }
+      }
+    }
+  }
+  let end = 0;
+  for (let p = 1; p <= W; p++) if (cost[T][p] < cost[T][end] - 1e-9) end = p;
+  const path = [];
+  for (let j = T, p = end; from_[j][p];) { const s = from_[j][p]; path.push(s); j = s.j; p = s.p; }
+  path.reverse();
+
+  // What became of each word: the last reading counts, so a corrected word is not a mistake.
+  const read = {}, state = {}, extras = [];
+  let furthest = start, tailFrom = T;
+  path.forEach((s, x) => {
+    if (s.k === 'skip') {
+      const to = path[x + 1] ? path[x + 1].p : end;
+      // Going forward again after a repeat is not skipping: only words that were never reached count.
+      for (let p = Math.max(s.p, furthest - lo); p < to; p++) state[lo + p] = {k: 'skipped', j: s.j};
+    } else if (s.k === 'extra') {
+      // A word said by mistake and taken back at once (the reciter returns and goes on) was corrected.
+      const nx = path.slice(x + 1).find(q => q.k !== 'extra');
+      if (!nx || nx.k !== 'back') extras.push({j: s.j, p: lo + s.p, text: toks[s.j].t, l: toks[s.j].l});
+    } else if (s.k === 'word') {
+      const text = toks.slice(s.j, s.j + s.n).map(q => q.t).join(s.n > 1 ? '' : ' '), l = toks.slice(s.j, s.j + s.n).map(q => q.l).join('');
+      for (let a = 0; a < s.a; a++) {
+        const i = lo + s.p + a, raw = words[i].raw;
+        const k = s.s === 0 || s.a > 1 || (s.s <= 0.06) ? 'ok' : nearWord(raw, l) ? 'near' : 'wrong';
+        const was = state[i], again = !!was && was.k === 'wrong' && k === 'wrong' && score(was.t, l) <= 0.34;
+        state[i] = {k, again, t: text, j: s.j, end: s.j + s.n, text, l, s: s.s, letters: k === 'ok' ? [] : lettersOf(raw, l)};
+        furthest = Math.max(furthest, i + 1);
+      }
+    }
+  });
+  const good = i => state[i] && (state[i].k === 'ok' || state[i].k === 'near');
+  const last = lo + end;
+  // How well the reading went on after token j: words that fitted, long ones counting fully.
+  const support = (j, dir = 1) => {
+    let n = 0;
+    const list = dir > 0 ? path.filter(s => s.j >= j) : path.filter(s => s.j < j).reverse();
+    let begun = false;
+    for (const s of list) {
+      if (!begun && s.k !== 'word') continue;                              // the jump or the odd word itself
+      begun = true;
+      if (s.k !== 'word' || s.s > 0.25) break;
+      n += toks[s.j].l.length >= 3 ? 1 : 0.5;
+      if (n >= 4) break;
+    }
+    return n;
+  };
+  const sureEnough = j => { if (opts.ended) return true; const n = support(j); return n >= (toks[Math.min(T - 1, j + 2)] && toks[Math.min(T - 1, j + 2)].fin ? 2 : 3); };
+  // Another guess of the recogniser for the same piece had the right word: no reason to doubt the reciter.
+  const guessed = (i, j) => (toks[Math.min(j, T - 1)].alts || []).some(a => a.split(' ').some(t => t && score(words[i].raw, heardLetters(t)) === 0));
+
+  // Text that was recognised between two words that did not fit it: a piece came back empty, so words were lost, not left out.
+  const lost = j => [j, j + 1].some(q => toks[q] && toks[q].gap);
+  const onPage = l => l.length >= 4 && words.slice(lo, hi).some(w => score(w.raw, l) === 0);
+  const issues = [];
+  const add = o => issues.push(Object.assign({to: o.i, said: '', letters: [], ayah: words[o.i] ? words[o.i].nInSurah : null}, o));
+  for (let i = lo; i < Math.max(last, furthest); i++) {
+    const s = state[i];
+    if (good(i)) { read[i] = {status: s.k, heard: s.text, tok: s.j}; continue; }
+    if (!s) continue;
+    if (s.k === 'wrong' && guessed(i, s.j)) { read[i] = {status: 'near', heard: s.text, tok: s.j}; continue; }
+    if (s.k === 'skipped') {
+      let to = i; while (to + 1 < furthest && state[to + 1] && state[to + 1].k === 'skipped') to++;
+      const past = to, fresh = q => q === 0 || words[q].ayah !== words[q - 1].ayah, same = (a, b) => words[a] && words[b] && plain(words[a].raw) === plain(words[b].raw);
+      // Where the text repeats itself (ليلة القدر … ليلة القدر) the gap can be put in several places: take the one that starts an ayah.
+      let from = i, till = to;
+      for (let q = 1; !fresh(from) && q <= 8 && same(i + q - 1, to + q); q++) if (fresh(i + q)) { from = i + q; till = to + q; }
+      for (let q = 1; !fresh(from) && q <= 8 && i - q >= 0 && same(i - q, to - q + 1); q++) if (fresh(i - q)) { from = i - q; till = to - q; }
+      const size = words.slice(i, to + 1).reduce((n, w) => n + formsOf(w.raw).size, 0);
+      if (sureEnough(s.j)) add({type: 'skipped', i: from, to: till, tok: s.j, sure: to > i && size >= 6 && !lost(s.j) && support(s.j) >= 2 && support(s.j, -1) >= 1});
+      i = past; continue;
+    }
+    if (state[i + 1] && state[i + 1].k === 'wrong' && i + 1 < last && score(words[i].raw, state[i + 1].l) <= 0.2 && score(words[i + 1].raw, s.l) <= 0.2) {
+      if (sureEnough(state[i + 1].end)) add({type: 'swapped', i, to: i + 1, said: s.text + ' ' + state[i + 1].text, tok: s.j, sure: true});
+      i++; continue;
+    }
+    if (sureEnough(s.end)) {
+      const run = state[i + 1] && state[i + 1].k === 'wrong' || state[i - 1] && state[i - 1].k === 'wrong';
+      add({type: 'wrong', i, said: s.text, tok: s.j, letters: s.letters, share: s.s, run: !!run,
+        // Clearly another word of these ayahs, with good reading on both sides.
+        sure: s.again || (!run && s.s >= 0.5 && onPage(s.l) && support(s.end) >= 2 && support(s.j, -1) >= 2)});
+    }
+  }
+  for (let q = 0; q < extras.length; q++) {
+    let r = q; while (extras[r + 1] && extras[r + 1].j === extras[r].j + 1 && extras[r + 1].p === extras[q].p) r++;
+    const text = extras.slice(q, r + 1).map(e => e.text).join(' ');
+    if (extras[q].p >= start && sureEnough(extras[r].j + 1)) add({type: 'extra', i: extras[q].p, said: text, tok: extras[q].j, n: r - q + 1, sure: false});
+    q = r;
+  }
+  // One word left out where another was said is one mistake: a word in place of a word.
+  for (const e of issues.filter(x => x.type === 'extra')) {
+    const s = issues.find(x => x.type === 'skipped' && x.to === x.i && (x.i === e.i || x.i === e.i - 1));
+    if (!s) continue;
+    Object.assign(s, {type: 'wrong', sure: e.sure, said: e.said, tok: Math.min(s.tok, e.tok), letters: lettersOf(words[s.i].raw, heardLetters(e.said.replace(/ /g, ''))), share: 1});
+    issues.splice(issues.indexOf(e), 1);
+  }
+  issues.sort((a, b) => a.i - b.i);
+  const lastFit = path.filter(s => s.k === 'word' && s.s <= 0.34).pop();
+  tailFrom = lastFit ? lastFit.j + lastFit.n : 0;
+  let next = start;
+  if (lastFit) next = lo + lastFit.p + lastFit.a;
+  return {next, read, issues, tail: toks.slice(tailFrom).map(x => x.t).join(' '), tailFin: tailFrom < T && toks.slice(tailFrom).every(x => x.fin)};
+}
+
+/* Remembers what the recogniser showed and then dropped. A piece can be shown word by word and then
+   end empty, or start again from later words. The first is read from memory, the second is marked
+   (gap), so that words lost by the recogniser are not taken for words left out by the reciter.
+   Make one for each time the microphone opens; call it with every list of results. */
+export function pieceMemory() {
+  let shown = '', at = -1;
+  const kept = {}, gaps = {};
+  const head = s => (heardLetters(clean(s).trim().split(/\s+/)[0] || '')).slice(0, 2);
+  return results => {
+    let k = results.findIndex(r => !r.fin); if (k < 0) k = results.length;
+    const now = results.slice(k).map(r => r.t || '').join('');
+    if (at >= 0 && k > at && shown.trim() && !results.slice(at, k).some(r => String(r.t || '').trim())) kept[at] = shown;
+    else if (at === k && shown.trim() && now.trim() && head(shown).length > 1 && head(now).length > 1 && head(shown) !== head(now)) gaps[k] = true;
+    if (k !== at || now.trim()) shown = now;
+    at = k;
+    return results.map((r, i) => ({...r, t: String(r.t || '').trim() ? r.t : kept[i] || '', gap: !!gaps[i]}));
+  };
+}
+
+/* The recogniser gives its text in pieces and may cut in the middle of a word. Chrome starts a piece
+   with a space when a new word begins; Android repeats the whole text in every piece.
+   results: [{t, fin}] in order. Returns the same list, ready for follow(). */
+export function joinPieces(results) {
+  const list = [], out = [];
+  let gap = false;
+  for (const r of results) if (r && String(r.t || '').trim()) { list.push({...r, gap: !!r.gap || (gap && list.length > 0)}); gap = false; } else if (r && r.fin) gap = true;
+  const spaced = list.some((r, i) => i > 0 && /^\s/.test(r.t));
+  for (const r of list) {
+    const last = out[out.length - 1], t = String(r.t), bare = plain(t);
+    if (last) {
+      const before = plain(last.t);
+      if (before && bare.startsWith(before) && (bare.length > before.length || !spaced) && !/^\s/.test(t)) { out[out.length - 1] = {...r, t, gap: last.gap}; continue; }
+      if (spaced && !/^\s/.test(t) && !/\s$/.test(last.t)) {                 // the piece goes on with the same word
+        const cut = t.search(/\s|$/);
+        last.t += t.slice(0, cut);
+        if (!r.fin) last.fin = false;
+        if (t.slice(cut).trim()) out.push({...r, t: t.slice(cut), gap: false});
+        continue;
+      }
+    }
+    out.push({...r, t});
+  }
+  return out;
+}
