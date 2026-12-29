@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-ds-nohome>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الموشن — حتومي</title>
+<link rel="stylesheet" href="/fonts.css">
 <meta name="description" content="مختبر التصميم ⑤: طبقات وتراكيب وأقنعة ومسارات حركة وتحريك حروف ومحرر منحنيات وتصدير WebM وGIF، دون اتصال.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b53'/%3E%3Cpath d='M6 23C14 23 12 9 26 9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -38,12 +39,12 @@
   --sh-1:0 1px 3px light-dark(rgba(25,45,35,.16),rgba(0,0,0,.5));
   --sh-2:0 14px 40px light-dark(rgba(25,45,35,.2),rgba(0,0,0,.6));
   /* خطوط */
-  --font:'IBM Plex Sans Arabic','Segoe UI',system-ui,Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --mono:ui-monospace,Consolas,monospace;
   --fs-xs:12px; --fs-sm:13px; --fs-md:14px; --fs-lg:16px; --fs-xl:19px;
 }
-[data-theme=light]{color-scheme:light}
-[data-theme=dark]{color-scheme:dark}
+html[data-theme=light]:root:root{color-scheme:light}
+html[data-theme=dark]:root:root{color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -76,6 +77,9 @@ button:disabled{opacity:.38;cursor:not-allowed}
 #pname:hover{border-color:var(--line)}
 #save{font-size:var(--fs-xs);color:var(--muted);white-space:nowrap}
 #save.err{color:var(--danger)}
+#bPipeSlot{flex:none;inline-size:44px;block-size:44px;border-radius:var(--r-md)}
+#top:has(#bPipe) #bPipeSlot{display:none}
+#lyAll{margin-inline-start:auto}
 
 /* اللوحة */
 #stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;display:block}
@@ -124,7 +128,7 @@ input[type=range]{width:100%;height:var(--tap);accent-color:var(--accent);margin
 h2{font-size:var(--fs-md);margin:0 0 var(--sp-2);font-weight:700}
 .chk{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--accent);margin:0;flex:none}
-.note{color:var(--muted);font-size:var(--fs-sm);margin:0;max-width:60ch}
+.note{color:var(--muted);font-size:var(--fs-sm);margin:0;max-width:36em}
 ul{list-style:none;margin:0;padding:0}
 .lay{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .lay .nm{flex:1;min-width:0;min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-2);border:0;background:none;text-align:start;cursor:pointer;padding:0 var(--sp-1);border-radius:var(--r-sm)}
@@ -133,7 +137,7 @@ ul{list-style:none;margin:0;padding:0}
 .lay.on{background:var(--accent-soft)}
 .lay>.in{flex:1;width:auto;border-color:transparent;background:transparent;font-size:var(--fs-md);font-weight:600;text-overflow:ellipsis}
 .lay>.in:hover{border-color:var(--line-strong)}
-.lay .nm small{margin-inline-start:auto;flex:none;color:var(--muted);font-size:var(--fs-xs)}
+.lay .nm small{margin-inline-start:auto;flex:none;color:var(--muted);font-size:var(--fs-sm)}
 .lay.off .nm span{opacity:.5;text-decoration:line-through}
 .lay .ib .i{width:19px;height:19px}
 .lay .ib.act{color:var(--gold)}
@@ -141,7 +145,7 @@ ul{list-style:none;margin:0;padding:0}
 .iss b{display:block}.iss.bad b{color:var(--danger)}.iss.warn b{color:var(--gold)}
 .iss small{font-size:var(--fs-sm);color:var(--muted)}
 .snap{display:flex;gap:var(--sp-1);align-items:center;border-bottom:1px solid var(--line);padding:var(--sp-1) 0}
-.snap div{flex:1;min-width:0}.snap small{color:var(--muted);font-size:var(--fs-xs);display:block}
+.snap div{flex:1;min-width:0}.snap small{color:var(--muted);font-size:var(--fs-sm);display:block}
 
 /* نوافذ */
 dialog{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);color:var(--text);padding:var(--sp-4);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:var(--sh-2)}
@@ -180,7 +184,11 @@ dialog h2{font-size:var(--fs-xl);margin-bottom:var(--sp-3)}
 .pn{fill:var(--handle);stroke:var(--select);stroke-width:2;pointer-events:none}.pn.on{fill:var(--gold)}.ph2{fill:var(--gold);stroke:var(--panel);pointer-events:none}
 #ctx{z-index:3}
 #toast{top:var(--sp-2);z-index:5}
-#play{grid-area:play;display:flex;align-items:center;gap:2px;padding:2px var(--sp-1);background:var(--panel);border-top:1px solid var(--line);direction:ltr}
+#play{grid-area:play;display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:2px var(--sp-1);background:var(--panel);border-top:1px solid var(--line);direction:ltr}
+#play .pg{display:flex;align-items:center;gap:2px;min-width:0}
+#pgGo{flex:1 1 auto}
+#pgAux{flex:0 0 auto;margin-inline-start:auto}
+#bSpeed{font-size:var(--fs-sm);font-variant-numeric:tabular-nums;padding:0 4px}
 #time{flex:1;min-width:0;padding:0 var(--sp-1);background:none;font-variant-numeric:tabular-nums;font-size:var(--fs-sm);direction:ltr}
 #tlBox{grid-area:tl;position:relative;height:clamp(150px,29dvh,320px);display:flex;flex-direction:column;background:var(--bg);border-top:1px solid var(--line);direction:ltr;overflow:hidden}
 #stageWrap,#play,#tlBox{user-select:none;-webkit-user-select:none}
@@ -191,12 +199,12 @@ dialog h2{font-size:var(--fs-xl);margin-bottom:var(--sp-3)}
 .trk,.pr{position:relative;height:48px;border-bottom:1px solid var(--line)}
 .trk.cur{background:var(--panel-2)}.trk.dim .clip{opacity:.4}.trk.lock .clip{cursor:not-allowed}
 .pr{height:44px;touch-action:pan-y;background:var(--panel)}.pr canvas{position:absolute;top:0}
-.th{position:sticky;left:0;z-index:4;width:var(--head);height:47px;padding:0 6px;border:0;border-right:1px solid var(--line);background:var(--panel);color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;direction:rtl;font-size:var(--fs-xs);overflow:hidden;white-space:nowrap}
+.th{position:sticky;left:0;z-index:4;width:var(--head);height:47px;padding:0 6px;border:0;border-right:1px solid var(--line);background:var(--panel);color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;direction:rtl;font-size:var(--fs-sm);overflow:hidden;white-space:nowrap}
 .th .i{width:18px;height:18px}.th span{overflow:hidden;text-overflow:ellipsis}
 .pr .th{height:44px;justify-content:center}.pr.on .th{color:var(--text);font-weight:700}
 .trk.cur .th{color:var(--accent);background:var(--accent-soft)}
 .clip{position:absolute;top:2px;height:43px;border-radius:var(--r-sm);overflow:hidden;background:var(--accent-soft);border:1px solid var(--line-strong);cursor:grab;-webkit-touch-callout:none}
-.clip span{position:absolute;inset-inline:6px;line-height:40px;font-size:var(--fs-xs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl}
+.clip span{position:absolute;inset-inline:6px;line-height:40px;font-size:var(--fs-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl}
 .k-text{background:color-mix(in srgb,var(--gold) 20%,var(--panel))}.k-image{background:color-mix(in srgb,var(--base) 20%,var(--panel))}.k-null{background:var(--panel-2)}
 .clip.on{border:2px solid var(--accent);touch-action:none;z-index:1}
 .grip{position:absolute;top:0;width:44px;height:47px;z-index:3;cursor:ew-resize;touch-action:none}
@@ -216,11 +224,627 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset>.sec:first-child{margi
 fieldset>.sec[hidden]:first-child~.sec{margin-top:var(--sp-4)}
 @media(max-width:899px){[data-panel=on] #tlBox{height:140px}.body{height:36dvh}}
 @media(max-height:520px) and (max-width:899px){#tlBox{height:94px}[data-panel=on] #tlBox,[data-panel=on] #play{display:none}}
-@media(min-width:900px){#app{grid-template:"top top top" auto "tools stage panel" minmax(0,1fr) "tools play panel" auto "tools tl panel" auto / auto minmax(0,1fr) 350px}#tlBox{height:36dvh}#time{flex:none;width:170px;margin-inline-end:auto}}
+@media(min-width:900px){#app{grid-template:"top top top" auto "tools stage panel" minmax(0,1fr) "tools play panel" auto "tools tl panel" auto / auto minmax(0,1fr) 350px}#tlBox{height:36dvh}#time{flex:none;width:170px}}
 @media(max-width:359px){#bLoop{display:none}}
+</style>
+<link rel="stylesheet" href="/ds.css">
+<style id="v4-page">/* Hatoomi UI layer v4 — design-lab-motion.html (2026-12-27) */
+html.ds-v4-lab-motion{--v4-page:1}
+html.ds-v4-lab-motion{--v4-lab:var(--lab-accent)}
+html.ds-v4-lab-motion #top{box-shadow:inset 0 -2px 0 var(--v4-lab)}
+html.ds-v4-lab-motion #tools [aria-pressed=true]{background:var(--v4-lab);color:var(--on-accent)}
+html.ds-v4-lab-motion .btn.main{background:var(--v4-lab);color:var(--on-accent)}
+html.ds-v4-lab-motion #tabs button{font-size:13px}
+html.ds-v4-lab-motion .in,html.ds-v4-lab-motion .btn{min-height:44px}
+html.ds-v4-lab-motion .body{padding-block-end:20px}
+</style>
+<style id="lab-identity">
+/* ============================================================
+   هوية محرر الصور — عقد هوية واحد (Wave 3.1 · r25)
+   كل لون وخط ومسافة وزاوية وظل ومكوّنات الواجهة تُعرَّف هنا فقط.
+   رموز الصفحة القديمة (--bg · --panel · --accent …) أسماء بديلة تقرأ من هنا،
+   فلا يبقى لون قديم حر في الصفحة. تعمل على محرر الصور وحده (صفحته المستقلة).
+   ============================================================ */
+html:root:root{
+  color-scheme:light dark;
+  /* ١) الألوان — light-dark(نهار, ليل) */
+  --lab-surface-0:light-dark(#efebe3,#0d1116);
+  --lab-surface-1:light-dark(#fbfaf7,#151b22);
+  --lab-surface-2:light-dark(#f1ede5,#1c242d);
+  --lab-surface-3:light-dark(#dcd6c9,#090c10);
+  --lab-ink:light-dark(#14181c,#eef2f5);
+  --lab-ink-2:light-dark(#59626c,#9fa9b3);
+  --lab-line:light-dark(#d8d2c5,#26303a);
+  --lab-line-strong:light-dark(#8f8b7c,#4a5966);
+  --lab-accent:light-dark(#a8481c,#f6a35c);
+  --lab-accent-ink:light-dark(#ffffff,#1a0e04);
+  --lab-accent-soft:light-dark(#f4e2d6,#3a2617);
+  --lab-info:light-dark(#0f5f8a,#7cc4f2);
+  --lab-mark:light-dark(#8a5a12,#d9b665);
+  --lab-danger:light-dark(#a8341e,#ff8d7a);
+  --lab-danger-soft:light-dark(#f6ddd7,#3a1c17);
+  --lab-guide:light-dark(#a3214f,#ff7eb0);
+  --lab-handle:#ffffff;
+  --lab-scrim:light-dark(rgba(12,16,22,.55),rgba(0,0,0,.62));
+  --lab-field-bg:light-dark(#ffffff,#111820);
+  --lab-chip-bg:light-dark(#ece7dc,#1a232c);
+  --lab-card-bg:light-dark(#ffffff,#171f27);
+  --lab-elev-1:0 1px 2px light-dark(rgba(20,28,38,.14),rgba(0,0,0,.55));
+  --lab-elev-2:0 6px 18px light-dark(rgba(20,28,38,.16),rgba(0,0,0,.55));
+  --lab-elev-3:0 18px 48px light-dark(rgba(20,28,38,.22),rgba(0,0,0,.65));
+  /* رموز الصفحة القديمة = أسماء بديلة لعقد الهوية */
+  --bg:var(--lab-surface-0); --panel:var(--lab-surface-1); --panel-2:var(--lab-surface-2); --stage:var(--lab-surface-3);
+  --line:var(--lab-line); --line-strong:var(--lab-line-strong); --text:var(--lab-ink); --muted:var(--lab-ink-2);
+  --accent:var(--lab-accent); --on-accent:var(--lab-accent-ink); --accent-soft:var(--lab-accent-soft);
+  --gold:var(--lab-mark); --danger:var(--lab-danger); --base:var(--lab-info); --select:var(--lab-accent);
+  --guide:var(--lab-guide); --handle:var(--lab-handle); --scrim:var(--lab-scrim);
+  --sh-1:var(--lab-elev-1); --sh-2:var(--lab-elev-2);
+  --field:var(--lab-field-bg); --focus:var(--lab-accent);
+}
+:root{
+  /* ٢) الخطوط والأحجام */
+  --lab-font:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
+  --lab-mono:ui-monospace,Consolas,monospace;
+  --lab-fs-xs:12px; --lab-fs-sm:13px; --lab-fs-md:14px; --lab-fs-lg:16px; --lab-fs-xl:19px;
+  /* ٣) المسافات */
+  --lab-sp-1:4px; --lab-sp-2:8px; --lab-sp-3:12px; --lab-sp-4:16px; --lab-sp-5:20px; --lab-sp-6:24px;
+  /* ٤) الحدود والزوايا */
+  --lab-r-xs:6px; --lab-r-md:14px; --lab-r-lg:20px; --lab-r-pill:999px;
+  /* ٥) الحركة */
+  --lab-dur-fast:120ms; --lab-dur-base:180ms; --lab-dur-slow:320ms; --lab-ease:cubic-bezier(.2,.7,.2,1);
+  /* ٦) المكوّنات */
+  --lab-ctl-h:44px; --lab-focus-w:2px;
+  --font:var(--lab-font); --mono:var(--lab-mono);
+  --fs-xs:var(--lab-fs-xs); --fs-sm:var(--lab-fs-sm); --fs-md:var(--lab-fs-md); --fs-lg:var(--lab-fs-lg); --fs-xl:var(--lab-fs-xl);
+  --sp-1:var(--lab-sp-1); --sp-2:var(--lab-sp-2); --sp-3:var(--lab-sp-3); --sp-4:var(--lab-sp-4); --sp-5:var(--lab-sp-5); --sp-6:var(--lab-sp-6);
+  --r-sm:8px; --r-md:var(--lab-r-md); --r-lg:var(--lab-r-lg);
+  --tap:var(--lab-ctl-h); --rul:0px;
+}
+/* ٧) مكوّنات الهوية: تستعملها الألواح الجديدة وحدها، ولا تلمس كلاسات الصفحة القديمة */
+.lab-list{display:flex;flex-direction:column;gap:var(--lab-sp-2);margin:var(--lab-sp-2) 0 0;padding:0;list-style:none}
+.lab-item{display:flex;align-items:center;gap:var(--lab-sp-2);padding:var(--lab-sp-2);border:1px solid var(--lab-line);border-radius:var(--r-sm);background:var(--lab-card-bg);min-width:0}
+.lab-thumb{width:52px;height:52px;object-fit:cover;border-radius:var(--lab-r-xs);border:1px solid var(--lab-line);background:var(--lab-surface-2);flex:none}
+.lab-ico{width:52px;height:52px;border-radius:var(--lab-r-xs);border:1px solid var(--lab-line);background:var(--lab-accent-soft);color:var(--lab-accent);display:grid;place-items:center;flex:none;font-size:var(--lab-fs-lg);font-weight:700}
+.lab-meta{flex:1;min-width:0}
+.lab-meta b{display:block;font-size:var(--lab-fs-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab-meta small{display:block;color:var(--lab-ink-2);font-size:var(--lab-fs-xs)}
+.lab-empty{color:var(--lab-ink-2);font-size:var(--lab-fs-sm);margin:var(--lab-sp-2) 0 0}
+.lab-stat{display:flex;justify-content:space-between;align-items:center;gap:var(--lab-sp-2);padding:6px 0;border-bottom:1px dashed var(--lab-line);font-size:var(--lab-fs-sm)}
+.lab-stat:last-child{border-bottom:0}
+.lab-stat b{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:600}
+.lab-seg{display:flex;flex-wrap:wrap;gap:var(--lab-sp-1)}
+.lab-chip{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border-radius:var(--lab-r-pill);border:1px solid var(--lab-line);background:var(--lab-chip-bg);color:var(--lab-ink);font-size:var(--lab-fs-xs);cursor:pointer;transition:background var(--lab-dur-fast) var(--lab-ease),border-color var(--lab-dur-fast) var(--lab-ease)}
+.lab-chip[aria-pressed=true]{background:var(--lab-accent);border-color:var(--lab-accent);color:var(--lab-accent-ink)}
+.lab-mini{min-height:40px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--lab-line);background:var(--lab-field-bg);color:var(--lab-ink);font-size:var(--lab-fs-xs);cursor:pointer;transition:border-color var(--lab-dur-fast) var(--lab-ease)}
+.lab-mini:hover{border-color:var(--lab-line-strong)}
+.lab-mini.bad{color:var(--lab-danger)}
+input.lab-search{width:100%;min-height:var(--lab-ctl-h);padding:0 var(--lab-sp-3);border:1px solid var(--lab-line-strong);border-radius:var(--r-sm);background:var(--lab-field-bg);color:var(--lab-ink)}
+.lab-crop-ratio{display:flex;gap:var(--lab-sp-1);align-items:center;flex-wrap:wrap}
+.lab-crop-ratio .in{width:64px;min-width:0}
+@media(prefers-reduced-motion:reduce){.lab-chip,.lab-mini{transition:none}}
+@media(max-width:480px){.lab-thumb,.lab-ico{width:44px;height:44px}.lab-item{padding:var(--lab-sp-1)}}
 </style>
 </head>
 <body>
+<script id="lab-pipe">
+/* Wave 4.0 · r37 — مسار الأصول الموحّد بين المختبرات الستة (عبر عقود inbox:* القائمة · بلا تغيير عقد الحفظ أو HDS) */
+(()=>{
+'use strict';
+const VERSION='4.3-r49';
+const KEY='hatoomi.designlab.pipeline';
+const ORDER=['images','vector','layout','motion','video','3d','design'];
+const NAME={images:'محرر الصور', vector:'المتجهات', layout:'التخطيط والنشر', motion:'الموشن', video:'الفيديو', '3d':'ثلاثي الأبعاد', design:'معمل التصميم'};
+const PAGE={images:'design-lab-images.html', vector:'design-lab-vector.html', layout:'design-lab-layout.html', motion:'design-lab-motion.html', video:'design-lab-video.html', '3d':'design-lab-3d.html', design:'design-lab.html'};
+const KINDS={images:['image','svg','palette','doc'], vector:['image','svg','palette'], layout:['doc','palette','image','svg'], motion:['image','svg','palette','doc'], video:['image','svg','palette','doc'], '3d':['image','svg','palette','doc'], design:['image','svg','palette','doc']};
+const OP_AR={send:'إرسال', receive:'استلام', save:'حفظ', output:'إخراج', return:'رجوع للأصل', copy:'نسخ', rename:'إعادة تسمية', trash:'حذف', restore:'استرجاع', snapshot:'نسخة مشروع', update:'تحديث نسخة', open:'فتح مشروع'};
+const LOG_MAX=200, SNAP_MAX=12, SNAP_BYTES=700000, TRASH_MAX=40, NAME_MAX=60;
+const nowISO=()=>new Date().toISOString();
+const ls=()=>{try{return typeof localStorage!=='undefined'?localStorage:null;}catch(e){return null;}};
+function uid(p){return String(p||'as')+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2, 7);}
+function empty(){return {v:1, assets:{}, log:[], last:{}, projects:[], trash:[], cur:{}};}
+function norm(x){
+ const s=empty();
+ if(x&&typeof x==='object'){
+  if(x.assets&&typeof x.assets==='object'&&!Array.isArray(x.assets))s.assets=x.assets;
+  if(Array.isArray(x.log))s.log=x.log.slice(-LOG_MAX);
+  if(x.last&&typeof x.last==='object'&&!Array.isArray(x.last))s.last=x.last;
+  if(Array.isArray(x.projects))s.projects=x.projects.slice(0, SNAP_MAX);
+  if(Array.isArray(x.trash))s.trash=x.trash.slice(-TRASH_MAX);
+  if(x.cur&&typeof x.cur==='object'&&!Array.isArray(x.cur))s.cur=x.cur;
+ }
+ return s;
+}
+function read(){const l=ls();if(!l)return empty();try{return norm(JSON.parse(l.getItem(KEY)||'null'));}catch(e){return empty();}}
+function write(st){const l=ls();if(!l)return false;try{l.setItem(KEY, JSON.stringify(st));return true;}catch(e){return false;}}
+function logPush(st, e){st.log.push(e);if(st.log.length>LOG_MAX)st.log=st.log.slice(-LOG_MAX);}
+function inboxKey(to){return to==='design'?'inbox:vector':('inbox:'+String(to||''));}
+function accepts(item, lab){
+ if(!item||typeof item!=='object')return false;
+ if(!item.from||item.from===lab)return false;
+ if(item.to&&item.to!==lab)return false;
+ const ks=KINDS[lab];if(!ks)return false;
+ return ks.indexOf(item.kind)>=0;
+}
+function projInfo(p){p=p&&typeof p==='object'?p:{};return {projectId:String(p.id||''), projectName:String(p.name||'').slice(0, 80)};}
+function assetOf(st, id){
+ let a=st.assets[id];
+ if(!a){a=st.assets[id]={id, name:'', kind:'', from:'', origin:null, labs:[], ops:[], at:nowISO()};}
+ if(!Array.isArray(a.labs))a.labs=[];
+ if(!Array.isArray(a.ops))a.ops=[];
+ return a;
+}
+function setLastIn(st, lab, w){
+ const L=String(lab||'');if(!L||!w)return;
+ st.last[L]={id:String(w.id||''), name:String(w.name||'').slice(0, 80), at:String(w.at||nowISO()), kind:String(w.kind||'')};
+}
+function makeItem(from, to, kind, name, extra, project){
+ const e=extra&&typeof extra==='object'?extra:{};
+ const pj=projInfo(project);
+ const id=(typeof e.id==='string'&&e.id)?e.id:uid('as');
+ const it=Object.assign({}, e, {kind:String(kind||'image'), name:String(name||'').slice(0, 80), from:String(from||''), to:String(to||'design'), id, at:e.at||nowISO()});
+ if(!it.origin||typeof it.origin!=='object')it.origin={lab:it.from, projectId:pj.projectId, projectName:pj.projectName, assetId:id};
+ return it;
+}
+function _sent(st, item){
+ const id=String(item.id);
+ const a=assetOf(st, id);
+ a.name=String(item.name||a.name||'').slice(0, 80);
+ a.kind=String(item.kind||a.kind||'');
+ a.from=String(item.from||a.from||'');
+ if(item.origin&&typeof item.origin==='object')a.origin=Object.assign({}, item.origin);
+ if(item.to)a.sentTo=String(item.to);
+ a.at=item.at||a.at||nowISO();
+ if(a.from&&a.labs.indexOf(a.from)<0)a.labs.unshift(a.from);
+ a.ops.push({op:'send', at:a.at, to:String(item.to||'')});
+ a.updatedAt=nowISO();
+ logPush(st, {t:a.updatedAt, op:'send', id, name:a.name, from:a.from, to:String(item.to||'')});
+ setLastIn(st, a.from, {id, name:a.name, at:a.updatedAt, kind:a.kind});
+ return a;
+}
+function _got(st, item, lab){
+ const id=String((item&&item.id)||uid('as'));
+ const a=assetOf(st, id);
+ if(!a.from)a.from=String((item&&item.from)||'');
+ if(item&&item.name&&!a.name)a.name=String(item.name).slice(0, 80);
+ if(item&&item.kind&&!a.kind)a.kind=String(item.kind);
+ if(item&&item.origin&&typeof item.origin==='object'&&!a.origin)a.origin=Object.assign({}, item.origin);
+ if(a.from&&a.labs.indexOf(a.from)<0)a.labs.unshift(a.from);
+ if(lab&&a.labs.indexOf(lab)<0)a.labs.push(lab);
+ if(!a.at)a.at=(item&&item.at)||nowISO();
+ a.ops.push({op:'receive', at:nowISO(), lab:String(lab||'')});
+ a.updatedAt=nowISO();
+ logPush(st, {t:a.updatedAt, op:'receive', id, name:a.name, from:a.from, to:String(lab||'')});
+ setLastIn(st, lab, {id, name:a.name, at:a.updatedAt, kind:a.kind});
+ return a;
+}
+function _prod(st, lab, rec, project, kind){
+ const id=String((rec&&rec.id)||uid('as'));
+ const a=assetOf(st, id);
+ a.name=String((rec&&rec.name)||a.name||'أصل').slice(0, 80);
+ a.kind=String(kind||a.kind||'asset');
+ a.from=String(lab||a.from);
+ const pj=projInfo(project);
+ if(!a.origin)a.origin={lab:a.from, projectId:pj.projectId, projectName:pj.projectName, assetId:id};
+ if(rec&&rec.originId&&!a.parentId)a.parentId=String(rec.originId);
+ if(a.from&&a.labs.indexOf(a.from)<0)a.labs.unshift(a.from);
+ a.at=(rec&&rec.at)||a.at||nowISO();
+ a.ops.push({op:'output', at:a.at});
+ logPush(st, {t:a.at, op:'output', id, name:a.name, from:a.from, to:a.from});
+ setLastIn(st, a.from, {id, name:a.name, at:a.at, kind:a.kind});
+ return a;
+}
+function _saveWork(st, lab, project){
+ const p=project&&typeof project==='object'?project:{};
+ const id=String(p.id||p.createdAt||lab);
+ const name=String(p.name||'').slice(0, 80)||'مشروع بلا اسم';
+ const t=nowISO();
+ setLastIn(st, lab, {id, name, at:t, kind:'project'});
+ const lastLog=st.log[st.log.length-1];
+ if(!lastLog||lastLog.op!=='save'||lastLog.from!==lab||lastLog.name!==name||(Date.parse(t)-Date.parse(lastLog.t||0))>60000)
+  logPush(st, {t, op:'save', id, name, from:String(lab||''), to:''});
+}
+function sent(item){
+ if(!item||typeof item!=='object')return item;
+ const st=read();_sent(st, item);write(st);return item;
+}
+function decorate(item, info){
+ if(!item||typeof item!=='object')return item;
+ info=info||{};
+ if(!item.id)item.id=uid('as');
+ if(!item.at)item.at=nowISO();
+ if(!item.from&&info.lab)item.from=String(info.lab);
+ if(!item.to)item.to=String(info.to||'design');
+ if(!item.origin||typeof item.origin!=='object'){const pj=projInfo(info.project);item.origin={lab:item.from, projectId:pj.projectId, projectName:pj.projectName, assetId:item.id};}
+ return sent(item);
+}
+function received(item, lab){
+ const st=read();_got(st, item, lab);write(st);return item;
+}
+function produced(lab, rec, project, kind){
+ const st=read();const a=_prod(st, lab, rec, project, kind);write(st);return a;
+}
+function saveWork(lab, project){
+ const st=read();_saveWork(st, lab, project);write(st);
+}
+function lastList(){
+ const st=read();
+ return ORDER.filter(k=>st.last&&st.last[k]).map(k=>Object.assign({lab:k, labName:NAME[k]||k}, st.last[k])).sort((a, b)=>String(b.at).localeCompare(String(a.at)));
+}
+function assetList(){
+ const st=read();
+ return Object.keys(st.assets).map(k=>st.assets[k]).filter(a=>a&&a.id).sort((a, b)=>String(b.at||'').localeCompare(String(a.at||'')));
+}
+function pathOf(id){
+ const st=read();const a=st.assets[id];return a?{id:a.id, from:a.from, labs:(a.labs||[]).slice(), ops:(a.ops||[]).slice(), origin:a.origin||null}:null;
+}
+function returnUrl(id){
+ const st=read();const a=st.assets[id];
+ if(!a||!a.from||!PAGE[a.from])return '';
+ return PAGE[a.from]+'#pipe-return='+encodeURIComponent(id);
+}
+function trashAsset(id){
+ const st=read();const a=st.assets[id];if(!a)return null;
+ delete st.assets[id];
+ st.trash.push({kind:'asset', at:nowISO(), rec:a});
+ st.trash=st.trash.slice(-TRASH_MAX);
+ logPush(st, {t:nowISO(), op:'trash', id, name:a.name||'', from:a.from||'', to:''});
+ write(st);return a;
+}
+function projIdOf(data){
+ try{const o=typeof data==='string'?JSON.parse(data):data;const id=o&&typeof o==='object'&&typeof o.id==='string'?o.id:'';return /^pj_/.test(id)?'':id;}catch(e){return '';}
+}
+function pjKey(lab, name, data){const pid=projIdOf(data);return String(lab||'')+'::'+(pid?('id:'+pid):('name:'+String(name||'مشروع').slice(0, NAME_MAX)));}
+function keyOf(rec){return (rec&&rec.key)?String(rec.key):pjKey(rec&&rec.lab, rec&&rec.name, rec&&rec.data);}
+function bindCurrent(lab, id){const st=read();if(!st.cur||typeof st.cur!=='object')st.cur={};if(id)st.cur[String(lab||'')]=String(id);else delete st.cur[String(lab||'')];return write(st);}
+function currentOf(lab){const c=read().cur||{};return c[lab]?String(c[lab]):'';}
+function addProject(lab, name, data, opts){
+ /* r42: هوية ثابتة للمشروع — مفتاح = lab::id:<معرّف المشروع داخل الصيغة> (أو lab::name:<الاسم> إن غاب).
+    أول حفظ ينشئ pj_، والحفظ التالي يحدّث نفس السجل ويُبقي pj_ (روابط #open= تبقى صالحة). */
+ const o=opts&&typeof opts==='object'?opts:{};
+ const s=typeof data==='string'?data:JSON.stringify(data==null?{}:data);
+ if(s.length>SNAP_BYTES)return {ok:false, reason:'too_big', bytes:s.length};
+ const L=String(lab||''), nm=String(name||'مشروع').slice(0, NAME_MAX), pid=projIdOf(s), key=pjKey(L, nm, s);
+ const st=read(); if(!st.cur||typeof st.cur!=='object')st.cur={};
+ const pl=st.projects;
+ const same=(r,id)=>!!r&&r.lab===L&&String(r.id)===String(id);
+ let idx=-1;
+ if(o.pj)idx=pl.findIndex(x=>same(x, o.pj)&&(!pid||projIdOf(x.data)===pid));
+ if(idx<0&&st.cur[L])idx=pl.findIndex(x=>same(x, st.cur[L])&&(!pid||projIdOf(x.data)===pid));
+ if(idx<0)idx=pl.findIndex(x=>x.lab===L&&keyOf(x)===key);
+ if(idx<0&&!pid)idx=pl.findIndex(x=>x.lab===L&&x.name===nm);
+ if(idx>=0){
+  const old=pl[idx];
+  if(old.data===s&&(Date.parse(nowISO())-Date.parse(old.at||0))<1200)return {ok:true, rec:old, replaced:true, same:true};
+  const rec=Object.assign({}, old, {name:nm, at:nowISO(), bytes:s.length, data:s, key:old.key||key});
+  const rest=pl.filter((x, i)=>i!==idx);
+  st.projects=[rec].concat(rest).slice(0, SNAP_MAX);
+  st.cur[L]=rec.id;
+  logPush(st, {t:rec.at, op:'update', id:rec.id, name:rec.name, from:rec.lab, to:''});
+  if(!write(st))return {ok:false, reason:'write_failed'};
+  return {ok:true, rec, replaced:true};
+ }
+ if(pl.length>=SNAP_MAX)return {ok:false, reason:'full', max:SNAP_MAX};
+ const pj={id:uid('pj'), lab:L, name:nm, at:nowISO(), bytes:s.length, data:s, key};
+ st.projects=[pj].concat(pl).slice(0, SNAP_MAX);
+ st.cur[L]=pj.id;
+ logPush(st, {t:pj.at, op:'snapshot', id:pj.id, name:pj.name, from:pj.lab, to:''});
+ if(!write(st))return {ok:false, reason:'write_failed'};
+ return {ok:true, rec:pj, replaced:false};
+}
+function findProject(id){const st=read();return st.projects.find(p=>p.id===id)||null;}
+function openTarget(id, curLab){
+  const p=findProject(id);
+  if(!p)return {ok:false, reason:'not_found'};
+  if(p.lab!==curLab)return {ok:false, lab:p.lab, redirect:(PAGE[p.lab]||'')+'#open='+encodeURIComponent(id)};
+  return {ok:true, lab:curLab, project:p};
+ }
+/* r40: جسر فتح مشروع محفوظ بمعرّفه (#open=) — منطق خالص بلا DOM */
+function copyProject(id){
+ const st=read();const i=st.projects.findIndex(p=>p.id===id);if(i<0)return null;
+ if(st.projects.length>=SNAP_MAX)return null;
+ const src=st.projects[i];
+ const base=src.name.replace(/ — نسخة( \d+)?$/,'');
+ const names=new Set(st.projects.map(p=>p.name));
+ let name=base+' — نسخة', n=2;
+ while(names.has(name)&&n<50)name=base+' — نسخة '+n++;
+ const nid=uid('pj');
+ const rec=Object.assign({}, src, {id:nid, key:'pj:'+nid, name:name.slice(0, NAME_MAX), at:nowISO(), copiedFrom:src.id});
+ st.projects=[rec].concat(st.projects).slice(0, SNAP_MAX);
+ logPush(st, {t:rec.at, op:'copy', id:rec.id, name:rec.name, from:rec.lab, to:''});
+ write(st);return rec;
+}
+function renameProject(id, name){
+ const st=read();const p=st.projects.find(x=>x.id===id);if(!p)return null;
+ const n=String(name||'').trim().slice(0, NAME_MAX);if(!n)return null;
+ p.name=n;if(!p.key)p.key=pjKey(p.lab, n, p.data);
+ logPush(st, {t:nowISO(), op:'rename', id, name:n, from:p.lab, to:''});
+ write(st);return p;
+}
+function trashProject(id){
+ const st=read();const i=st.projects.findIndex(p=>p.id===id);if(i<0)return null;
+ const rec=st.projects.splice(i, 1)[0];
+ if(st.cur&&st.cur[rec.lab]===id)delete st.cur[rec.lab];
+ st.trash.push({kind:'project', at:nowISO(), rec});
+ st.trash=st.trash.slice(-TRASH_MAX);
+ logPush(st, {t:nowISO(), op:'trash', id, name:rec.name, from:rec.lab, to:''});
+ write(st);return rec;
+}
+function trashList(){return read().trash.slice().reverse();}
+function restoreTrash(id){
+ const st=read();const i=st.trash.findIndex(x=>x.rec&&x.rec.id===id);if(i<0)return false;
+ const e=st.trash.splice(i, 1)[0];
+ if(e.kind==='asset')st.assets[id]=e.rec;
+ else if(e.kind==='project'){if(st.projects.length>=SNAP_MAX){st.trash.push(e);write(st);return false;}st.projects.unshift(e.rec);}
+ logPush(st, {t:nowISO(), op:'restore', id, name:(e.rec&&e.rec.name)||'', from:(e.rec&&(e.rec.from||e.rec.lab))||'', to:''});
+ write(st);return true;
+}
+function projectList(lab){
+ const st=read();
+ return st.projects.filter(p=>!lab||p.lab===lab).slice().sort((a, b)=>String(b.at).localeCompare(String(a.at)));
+}
+function labOfPath(p){
+ const s=String(p||'').split('?')[0].split('#')[0];
+ for(const k in PAGE)if(s.endsWith('/'+PAGE[k]))return k;
+ return '';
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function ago(iso){
+ const t=Date.parse(iso);if(!isFinite(t))return '';
+ const d=Math.max(0, Date.now()-t), m=Math.floor(d/60000);
+ if(m<1)return 'الآن';
+ if(m<60)return 'قبل '+m+' د';
+ const h=Math.floor(m/60);if(h<24)return 'قبل '+h+' س';
+ return 'قبل '+Math.floor(h/24)+' ي';
+}
+function pad2(n){return (n<10?'0':'')+n;}
+function stamp(iso){const t=Date.parse(iso);if(!isFinite(t))return '';const d=new Date(t);return pad2(d.getDate())+'/'+pad2(d.getMonth()+1)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());}
+function css(){
+ return '#pipeDlg{width:min(680px,calc(100vw - 24px));max-height:min(82vh,760px);padding:0;border:1px solid var(--line,#334);border-radius:16px;background:var(--panel,#12161c);color:var(--text,#eee);overflow:hidden}'
+ +'#pipeDlg::backdrop{background:rgba(0,0,0,.55)}'
+ +'.hpipe-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line,#334)}'
+ +'.hpipe-head h2{margin:0;font-size:16px;flex:1}'
+ +'.hpipe-x{border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer;padding:4px 8px;border-radius:8px}'
+ +'.hpipe-tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line,#334);flex-wrap:wrap}'
+ +'.hpipe-tab{border:1px solid var(--line,#334);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}'
+ +'.hpipe-tab[aria-selected="true"]{background:var(--accent,#2c7);border-color:var(--accent,#2c7);color:#fff}'
+ +'.hpipe-body{padding:10px 14px 16px;overflow:auto;max-height:calc(82vh - 110px);display:grid;gap:8px}'
+ +'.hpipe-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line,#334);border-radius:12px;padding:8px 10px}'
+ +'.hpipe-main{flex:1;min-width:0}'
+ +'.hpipe-main b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+ +'.hpipe-main small{display:block;font-size:12px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+ +'.hpipe-btn{border:1px solid var(--line,#334);background:transparent;color:inherit;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;white-space:nowrap}'
+ +'.hpipe-btn.main{background:var(--accent,#2c7);border-color:var(--accent,#2c7);color:#fff}'
+ +'.hpipe-note{font-size:12px;opacity:.75;margin:2px 0 4px;line-height:1.6}'
+ +'.hpipe-empty{opacity:.7;font-size:13px;padding:10px 2px}'
+ +'.hpipe-in{flex:1;min-width:0;border:1px solid var(--line,#334);background:transparent;color:inherit;border-radius:8px;padding:5px 8px;font-size:13px}'
+ +'.hpipe-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}'
+ +'.hsave-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border:1px solid var(--line,#334);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;vertical-align:middle}'
+ +'.hsave-chip[data-state="saved"]{border-color:#1c7a4a}'
+ +'.hsave-chip[data-state="dirty"]{border-color:#b3121d;color:#b3121d}'
+ +'.hsave-chip[data-state="none"]{opacity:.75}';
+}
+function mount(){
+ if(typeof window==='undefined'||typeof document==='undefined')return null;
+ const doc=document;
+ const lab=labOfPath((typeof location!=='undefined'&&location.pathname)||'');
+ if(!lab||doc.getElementById('pipeDlg'))return null;
+ const apiOf=()=>window.HatPipeLab||{}; /* r40: قراءة حيّة — window.HatPipeLab قد يُعرَّف بعد mount (ترتيب DOMContentLoaded) */
+ const say=t=>{try{if(typeof window.toast==='function')window.toast(t);}catch(e){}};
+ let tab='last', renaming='', undoT=null;
+ if(!doc.getElementById('pipe-style')){const stl=doc.createElement('style');stl.id='pipe-style';stl.textContent=css();(doc.head||doc.documentElement).appendChild(stl);}
+ const top=doc.getElementById('top');
+ if(top&&!doc.getElementById('bPipe')){
+  const b=doc.createElement('button');b.type='button';b.className='ib';b.id='bPipe';b.title='مسار الأصول';b.setAttribute('aria-label','مسار الأصول بين المختبرات');
+  b.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 9-3 7H9l-3-7zM12 3v9M9 22h6"/></svg>';
+  const anchor=doc.getElementById('bMenu')||doc.getElementById('bTheme');
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(b, anchor);else top.appendChild(b);
+  b.onclick=()=>open();
+  /* r47: مؤشر حالة الحفظ الموحّد — يقرأ snap() والمشاريع القائمة (بلا تغيير أي عقد) */
+  try{
+   const chip=doc.createElement('button');chip.type='button';chip.className='hsave-chip';chip.id='hsaveChip';chip.title='حالة الحفظ — اضغط للمشاريع';chip.setAttribute('aria-live','polite');
+   chip.onclick=()=>open('projects');
+   top.insertBefore(chip,b.nextSibling);
+   let lastK='';
+   const hm=ts=>{try{const d=new Date(ts);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}catch(e){return '';}};
+   const tick=()=>{
+    try{
+     if(doc.hidden)return;
+     const api=apiOf();if(typeof api.snap!=='function')return;
+     const cur=api.snap()||{};
+     const id=String(cur.id||'');
+     let rec=null;
+     /* r49: match the open project by cur[lab] and the project id inside the data (projIdOf) — not only snap().id */
+     try{
+      if(id)rec=findProject(id);
+      if(!rec){
+       const st0=read(); const curId=(st0.cur&&st0.cur[lab])?String(st0.cur[lab]):'';
+       const want=id||projIdOf(cur.data);
+       if(curId){const c=st0.projects.find(p=>p.id===curId); if(c&&(want?projIdOf(c.data)===want:String(c.data||'')===String(cur.data||'')))rec=c;}
+       if(!rec&&want)rec=st0.projects.find(p=>p.lab===lab&&projIdOf(p.data)===want)||null;
+       if(!rec&&!want)rec=st0.projects.find(p=>p.lab===lab&&String(p.data||'')===String(cur.data||''))||null;
+      }
+     }catch(e){}
+     let state='none',label='غير محفوظ بعد',when='';
+     if(rec){const same=String(rec.data||'')===String(cur.data||'');state=same?'saved':'dirty';label=same?'محفوظ':'تعديلات غير محفوظة';when=rec.at?hm(rec.at):'';}
+     const k=state+'|'+when+'|'+String(cur.name||'');
+     if(k!==lastK){lastK=k;chip.setAttribute('data-state',state);chip.textContent=(state==='saved'?'● ':state==='dirty'?'● ':'○ ')+label+(when&&state==='saved'?' · '+when:'');chip.setAttribute('aria-label','حالة الحفظ: '+label+(when&&state==='saved'?' — آخر حفظ '+when:''));}
+    }catch(e){}
+   };
+   tick();setInterval(tick,1200);doc.addEventListener('visibilitychange',tick);
+  }catch(e){}
+ }
+ const dlg=doc.createElement('dialog');
+ dlg.id='pipeDlg';
+ dlg.setAttribute('aria-label','مسار الأصول بين المختبرات');
+ dlg.innerHTML='<div class="hpipe-head"><h2>مسار الأصول</h2><button type="button" class="hpipe-x" data-ha="close" aria-label="إغلاق">✕</button></div>'
+  +'<div class="hpipe-tabs" role="tablist" aria-label="أقسام المسار">'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="last" aria-selected="true">آخر عمل</button>'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="assets" aria-selected="false">الأصول</button>'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="log" aria-selected="false">السجل</button>'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="projects" aria-selected="false">المشاريع</button>'
+  +'</div><div class="hpipe-body" id="pipeBody"></div>';
+ if(doc.body)doc.body.appendChild(dlg);else return null;
+ const body=dlg.querySelector('#pipeBody');
+ function open(t){if(t)tab=t;draw();try{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}catch(e){dlg.setAttribute('open','');}}
+ function draw(){
+  if(!body)return;
+  dlg.querySelectorAll('.hpipe-tab').forEach(x=>x.setAttribute('aria-selected', String(x.getAttribute('data-ht')===tab)));
+  if(tab==='last')body.innerHTML=hLast();
+  else if(tab==='assets')body.innerHTML=hAssets();
+  else if(tab==='log')body.innerHTML=hLog();
+  else body.innerHTML=hProjects();
+ }
+ function hLast(){
+  const L=lastList();
+  let h='<p class="hpipe-note">آخر عمل في كل مختبر — يُسجَّل مع الحفظ والإرسال والإخراج. المعرّفات محفوظة عبر المختبرات.</p>';
+  if(!L.length)h+='<p class="hpipe-empty">لا عمل مسجَّل بعد. أي حفظ أو إرسال في أي مختبر يظهر هنا.</p>';
+  for(const x of L){
+   const cur=x.lab===lab;
+   h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(x.name||'بلا اسم')+'</b><small>'+esc(x.labName)+' · '+esc(ago(x.at))+' · '+esc(stamp(x.at))+'</small></div>'
+    +(cur?'<span class="hpipe-note">هنا</span>':'<button type="button" class="hpipe-btn" data-ha="open-lab" data-lab="'+esc(x.lab)+'">افتح المختبر</button>')
+    +'</div>';
+  }
+  return h;
+ }
+ function hAssets(){
+  const L=assetList();
+  let h='<p class="hpipe-note">كل أصل صادر أو وارد بين المختبرات: معرّفه ثابت، مصدره مسجَّل، وله مسار عمليات.</p>';
+  if(!L.length)return h+'<p class="hpipe-empty">لا أصول بعد. أرسل من مختبر إلى آخر ليظهر المسار.</p>';
+  for(const a of L.slice(0, 80)){
+   const path=(a.labs&&a.labs.length?a.labs:[a.from]).map(k=>NAME[k]||k).join(' ← ');
+   const src=(a.origin&&a.origin.lab)?NAME[a.origin.lab]||a.origin.lab:NAME[a.from]||a.from||'';
+   const pname=a.origin&&a.origin.projectName?(' · مشروع: '+a.origin.projectName):'';
+   h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(a.name||'أصل')+'</b><small>'+esc(path)+' · '+esc(src)+esc(pname)+' · '+esc(a.id)+'</small>'
+    +'<small>'+esc(ago(a.at))+' · عمليات: '+((a.ops&&a.ops.length)||0)+'</small></div>'
+    +'<button type="button" class="hpipe-btn" data-ha="return" data-id="'+esc(a.id)+'">ارجع للأصل</button>'
+    +'<button type="button" class="hpipe-btn" data-ha="trash-asset" data-id="'+esc(a.id)+'">حذف</button></div>';
+  }
+  return h+(undoT?undoBar():'');
+ }
+ function hLog(){
+  const st=read();
+  const L=st.log.slice().reverse();
+  let h='<p class="hpipe-note">سجل العمليات بين المختبرات (آخر '+LOG_MAX+' عملية).</p>';
+  if(!L.length)return h+'<p class="hpipe-empty">السجل فارغ.</p>';
+  for(const e of L.slice(0, 60)){
+   const op=OP_AR[e.op]||e.op;
+   const dir=e.from&&e.to&&e.from!==e.to?(' · '+(NAME[e.from]||e.from)+' ← '+(NAME[e.to]||e.to)):'';
+   h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(op)+' — '+esc(e.name||e.id||'')+'</b><small>'+esc(ago(e.t))+' · '+esc(stamp(e.t))+esc(dir)+'</small></div></div>';
+  }
+  return h;
+ }
+ function undoBar(){
+  return '<div class="hpipe-bar"><span class="hpipe-note">حُذف «'+esc(undoT.name||'')+'» — الحذف آمن ويمكن التراجع.</span><button type="button" class="hpipe-btn main" data-ha="restore" data-id="'+esc(undoT.id)+'">تراجع</button></div>';
+ }
+ function hProjects(){
+  const P=projectList();
+  const T=trashList();
+  let h='<div class="hpipe-bar"><span class="hpipe-note">مشاريع موحّدة: احفظ نسخة من مشروع هذا المختبر، ثم انسخها أو أعد تسميتها أو احذفها حذفاً آمناً.</span>'
+   +'<button type="button" class="hpipe-btn main" data-ha="snapshot">احفظ نسخة من مشروع هذا المختبر</button></div>';
+  if(!P.length)h+='<p class="hpipe-empty">لا نسخ محفوظة بعد.</p>';
+  for(const p of P){
+   const same=p.lab===lab;
+   if(renaming===p.id){
+    h+='<div class="hpipe-row"><input class="hpipe-in" id="pipeRn" aria-label="اسم المشروع" value="'+esc(p.name)+'" maxlength="60"><button type="button" class="hpipe-btn main" data-ha="rn-save" data-id="'+esc(p.id)+'">حفظ</button><button type="button" class="hpipe-btn" data-ha="rn-cancel">إلغاء</button></div>';
+   }else{
+    h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(p.name)+'</b><small>'+esc(NAME[p.lab]||p.lab)+' · '+esc(ago(p.at))+' · '+esc(Math.max(1, Math.round((p.bytes||0)/1024)))+' ك.ب</small></div>'
+     +(same&&typeof apiOf().apply==='function'?'<button type="button" class="hpipe-btn main" data-ha="proj-apply" data-id="'+esc(p.id)+'">افتح</button>':'')
+     +'<button type="button" class="hpipe-btn" data-ha="proj-open" data-lab="'+esc(p.lab)+'">المختبر</button>'
+     +'<button type="button" class="hpipe-btn" data-ha="proj-copy" data-id="'+esc(p.id)+'">نسخة</button>'
+     +'<button type="button" class="hpipe-btn" data-ha="proj-rename" data-id="'+esc(p.id)+'">تسمية</button>'
+     +'<button type="button" class="hpipe-btn" data-ha="proj-trash" data-id="'+esc(p.id)+'">حذف</button></div>';
+   }
+  }
+  if(T.length){
+   h+='<p class="hpipe-note">المحذوف (يمكن استرجاعه):</p>';
+   for(const t of T){
+    const r=t.rec||{};
+    h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(r.name||r.id||'')+'</b><small>'+esc(t.kind==='project'?'مشروع':'أصل')+' · '+esc(ago(t.at))+'</small></div><button type="button" class="hpipe-btn" data-ha="restore" data-id="'+esc(r.id||'')+'">استرجع</button></div>';
+   }
+  }
+  return h;
+ }
+ dlg.addEventListener('click', e=>{
+  const t=e.target&&e.target.closest?e.target.closest('[data-ha],[data-ht]'):null;
+  if(!t)return;
+  const ht=t.getAttribute('data-ht');
+  if(ht){tab=ht;renaming='';draw();return;}
+  const a=t.getAttribute('data-ha'), id=t.getAttribute('data-id')||'';
+  try{
+   if(a==='close'){if(dlg.close)dlg.close();else dlg.removeAttribute('open');}
+   else if(a==='open-lab'||a==='proj-open'){const l=t.getAttribute('data-lab');if(l&&PAGE[l])location.href=PAGE[l];}
+   else if(a==='return'){const u=returnUrl(id);if(u)location.href=u;}
+   else if(a==='trash-asset'){const r=trashAsset(id);if(r){undoT={id, name:r.name};draw();clearTimeout(undoT.t);undoT.t=setTimeout(()=>{undoT=null;if(tab==='assets')draw();}, 9000);}}
+   else if(a==='proj-trash'){const r=trashProject(id);if(r){undoT={id, name:r.name};draw();clearTimeout(undoT.t);undoT.t=setTimeout(()=>{undoT=null;if(tab==='projects')draw();}, 9000);}}
+   else if(a==='restore'){if(restoreTrash(id)){undoT=null;draw();say('استُرجع.');}}
+   else if(a==='snapshot'){
+    if(typeof apiOf().snap!=='function')return say('هذا المختبر لا يوفّر نسخة محفوظة.');
+    const s=apiOf().snap()||{};
+    if(s.data===undefined||s.data===null||String(s.data).length<2)return say('لا يوجد مشروع لحفظه.');
+    const r=addProject(lab, s.name||'مشروع', s.data, {pj:s.pj||''});
+    if(!r.ok)say(r.reason==='too_big'?'النسخة أكبر من الحد (700 ك.ب) — نزّل ملف المشروع بدلاً منها.':(r.reason==='full'?'امتلأت قائمة النسخ ('+SNAP_MAX+') — احذف نسخة أولاً.':(r.reason==='write_failed'?'تعذّر الحفظ: مساحة التخزين على الجهاز ممتلئة.':'تعذر حفظ النسخة.')));
+    else say(r.replaced?'حُدّثت النسخة «'+r.rec.name+'».':'حُفظت النسخة «'+r.rec.name+'».');
+    draw();
+   }
+   else if(a==='proj-copy'){const r=copyProject(id);if(r)say('نُسخت إلى «'+r.name+'».');draw();}
+   else if(a==='proj-rename'){renaming=id;draw();const el=dlg.querySelector('#pipeRn');if(el){el.focus();el.select();}}
+   else if(a==='rn-cancel'){renaming='';draw();}
+   else if(a==='rn-save'){const el=dlg.querySelector('#pipeRn');const r=el?renameProject(id, el.value):null;renaming='';if(r)say('أُعيدت التسمية.');draw();}
+   else if(a==='proj-apply'){const p=findProject(id);if(p&&typeof apiOf().apply==='function'){try{if(dlg.close)dlg.close();}catch(x){}const done=ok=>{if(ok){bindCurrent(lab, id);say('فُتح المشروع «'+(p.name||'')+'».');}else say('تعذّر فتح المشروع.');};Promise.resolve(apiOf().apply(p.data)).then(done, ()=>done(false));}}
+  }catch(err){say('تعذر إتمام العملية.');}
+ });
+ function handleReturn(){
+  try{
+   const m=String((typeof location!=='undefined'&&location.hash)||'').match(/^#pipe-return=(.+)$/);
+   if(!m)return false;
+   const id=decodeURIComponent(m[1]);
+   try{history.replaceState(null, '', (location.pathname||'')+(location.search||''));}catch(e){try{location.hash='';}catch(x){}}
+   const st=read();const a=st.assets[id];
+   if(!a){say('الأصل غير موجود في سجل المسار.');return false;}
+   let ok=false;
+   if(a.from===lab&&typeof apiOf().returnTo==='function'){try{ok=!!apiOf().returnTo(a);}catch(e){ok=false;}}
+   if(ok){logPush(st, {t:nowISO(), op:'return', id, name:a.name||'', from:a.from||'', to:a.from||''});write(st);say('رجعت إلى الأصل «'+(a.name||'')+'».');}
+   else say('الأصل «'+(a.name||'')+'» من '+(NAME[a.from]||a.from||'')+(a.origin&&a.origin.projectName?' — مشروع: '+a.origin.projectName:''));
+   return ok;
+  }catch(e){return false;}
+ }
+ function handleOpen(){
+  /* r40: فتح مشروع محفوظ بمعرّفه داخل المحرر — #open=<pj_…> (أصغر جسر: قراءة مشاريع المسار ثم apply) */
+  try{
+   const m=String((typeof location!=='undefined'&&location.hash)||'').match(/^#open=(.+)$/);
+   if(!m)return false;
+   const id=decodeURIComponent(m[1]);
+   const t=openTarget(id, lab);
+   if(!t.ok&&!t.redirect){say('المشروع غير موجود.');return false;}
+   if(t.redirect){try{location.replace(t.redirect);return true;}catch(e){return false;}}
+   try{history.replaceState(null,'',(location.pathname||'')+(location.search||''));}catch(e){try{location.hash='';}catch(x){}}
+   if(typeof apiOf().apply!=='function'){say('افتح النسخة من نافذة «مسار الأصول» ← «المشاريع».');return false;}
+   const p=t.project;
+   let r=null;try{r=apiOf().apply(p.data);}catch(e){r=false;}
+   const done=(ok)=>{try{const st=read();logPush(st, {t:nowISO(), op:'open', id, name:p.name||'', from:p.lab||'', to:lab});write(st);}catch(e){}if(ok)bindCurrent(lab, id);say(ok?('فُتح المشروع «'+(p.name||'')+'».'):'تعذّر فتح المشروع.');};
+   if(r&&typeof r.then==='function'){r.then(v=>done(!!v)).catch(()=>done(false));return true;}
+   done(!!r);return !!r;
+  }catch(e){return false;}
+ }
+ window.HatPipe=api_ref;
+ setTimeout(handleReturn, 600);
+ setTimeout(handleOpen, 650);
+ return {open, draw, close:()=>{try{dlg.close();}catch(e){}}};
+}
+const api_ref={VERSION, KEY, ORDER, NAME, PAGE, KINDS, OP_AR, LOG_MAX, SNAP_MAX, SNAP_BYTES,
+ empty, norm, read, write, uid, inboxKey, accepts, makeItem, decorate, sent, received, produced, saveWork,
+ lastList, assetList, pathOf, returnUrl, trashAsset, restoreTrash, addProject, findProject, copyProject, renameProject, pjKey, keyOf, projIdOf, bindCurrent, currentOf,
+ trashProject, trashList, projectList, labOfPath, mount, openTarget};
+if(typeof globalThis!=='undefined')globalThis.HatPipe=api_ref;
+try{
+ if(typeof document!=='undefined'&&typeof window!=='undefined'){
+  const boot=()=>{try{mount();}catch(e){}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded', boot);else setTimeout(boot, 0);
+ }
+}catch(e){}
+})();
+
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 010 10h-3"/></symbol>
 <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 6l5 5-5 5M20 11H10a5 5 0 000 10h3"/></symbol>
@@ -256,16 +880,32 @@ fieldset>.sec[hidden]:first-child~.sec{margin-top:var(--sp-4)}
 <symbol id="i-key" viewBox="0 0 24 24"><path d="M12 5l7 7-7 7-7-7z"/></symbol>
 <symbol id="i-in" viewBox="0 0 24 24"><path d="M8 4H5v16h3M20 12h-9M14 8l-4 4 4 4"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M16 4h3v16h-3M4 12h9M10 8l4 4-4 4"/></symbol>
+<symbol id="i-prevf" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7M6 5v14"/></symbol>
+<symbol id="i-nextf" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7M18 5v14"/></symbol>
 </svg>
 
 <div id="app">
   <header id="top">
     <h1 class="sr">مختبر التصميم: الموشن</h1>
+    <details class="ds-menu ds-labs">
+      <summary class="ds-iconbtn" aria-label="مختبرات التصميم الستة" title="المختبرات"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <nav class="ds-menu-list ds-labs-list" aria-label="المختبرات الستة">
+        <a class="ds-menu-item" href="/design-lab.html">مختبر التصميم</a>
+        <a class="ds-menu-item" href="/design-lab-images.html">محرر الصور</a>
+        <a class="ds-menu-item" href="/design-lab-layout.html">التخطيط والنشر</a>
+        <a class="ds-menu-item" href="/design-lab-motion.html" aria-current="page">الموشن</a>
+        <a class="ds-menu-item" href="/design-lab-video.html">الفيديو</a>
+        <a class="ds-menu-item" href="/design-lab-3d.html">ثلاثي الأبعاد</a>
+        <hr class="ds-menu-sep">
+        <a class="ds-menu-item" href="/">حتومي — الرئيسية</a>
+      </nav>
+    </details>
     <input id="pname" aria-label="اسم المشروع" maxlength="80" autocomplete="off">
     <span id="save" role="status"></span>
     <button class="ib" id="bUndo" aria-label="تراجع" title="تراجع (Ctrl+Z)"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button>
     <button class="ib" id="bRedo" aria-label="إعادة" title="إعادة (Ctrl+Y)"><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg></button>
     <button class="ib" id="bTheme" aria-label="تبديل الوضع الفاتح والداكن" title="فاتح / داكن"><svg class="i" aria-hidden="true"><use href="#i-theme"/></svg></button>
+    <span id="bPipeSlot" aria-hidden="true"></span>
     <button class="ib" id="bMenu" aria-label="ملف وتصدير" title="ملف وتصدير" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </header>
 
@@ -275,9 +915,20 @@ fieldset>.sec[hidden]:first-child~.sec{margin-top:var(--sp-4)}
   </main>
 
   <div id="play" role="group" aria-label="التشغيل">
-    <button class="ib" id="bPlay"></button><button class="btn" id="time" aria-label="الوقت. اضغط للعودة إلى البداية" title="العودة إلى البداية"></button>
-    <button class="ib" id="bLoop" aria-label="تكرار التشغيل" title="تكرار"><svg class="i" aria-hidden="true"><use href="#i-loop"/></svg></button><button class="ib" id="bGraph" aria-label="محرر المنحنيات" title="محرر المنحنيات (G)"><svg class="i" aria-hidden="true"><use href="#i-path"/></svg></button>
-    <button class="ib" id="tzOut" aria-label="تصغير خط الزمن" title="تصغير (-)"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><button class="ib" id="tzIn" aria-label="تكبير خط الزمن" title="تكبير (+)"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="ib" id="tzFit" aria-label="عرض المشهد كله" title="عرض الكل (0)"><svg class="i" aria-hidden="true"><use href="#i-fit"/></svg></button>
+    <div class="pg" id="pgGo">
+      <button class="ib" id="bPlay"></button>
+      <button class="ib" id="bPrevF" aria-label="الإطار السابق" title="الإطار السابق (,)"><svg class="i" aria-hidden="true"><use href="#i-prevf"/></svg></button>
+      <button class="btn" id="time" aria-label="الوقت. اضغط للعودة إلى البداية" title="العودة إلى البداية"></button>
+      <button class="ib" id="bNextF" aria-label="الإطار التالي" title="الإطار التالي (.)"><svg class="i" aria-hidden="true"><use href="#i-nextf"/></svg></button>
+      <button class="ib" id="bSpeed" aria-label="سرعة التشغيل" title="سرعة التشغيل (X)">1×</button>
+    </div>
+    <div class="pg" id="pgAux">
+      <button class="ib" id="bLoop" aria-label="تكرار التشغيل" title="تكرار"><svg class="i" aria-hidden="true"><use href="#i-loop"/></svg></button>
+      <button class="ib" id="bGraph" aria-label="محرر المنحنيات" title="محرر المنحنيات (G)"><svg class="i" aria-hidden="true"><use href="#i-path"/></svg></button>
+      <button class="ib" id="tzOut" aria-label="تصغير خط الزمن" title="تصغير (-)"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <button class="ib" id="tzIn" aria-label="تكبير خط الزمن" title="تكبير (+)"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <button class="ib" id="tzFit" aria-label="عرض المشهد كله" title="عرض الكل (0)"><svg class="i" aria-hidden="true"><use href="#i-fit"/></svg></button>
+    </div>
   </div>
 
   <section id="tlBox" aria-label="خط الزمن">
@@ -306,6 +957,7 @@ fieldset>.sec[hidden]:first-child~.sec{margin-top:var(--sp-4)}
     <div class="body" id="t-moves" hidden><div class="grid"><label class="f"><span>متى؟</span><select class="in" id="mvSide"><option value="in">عند الدخول</option><option value="out">عند الخروج</option></select></label><label class="f"><span>المدة (ث)</span><input class="in num" id="mvDur" value="0.7" inputmode="decimal" autocomplete="off"></label><label class="f full"><span>الاتجاه (للانزلاق والارتداد والكشف)</span><select class="in" id="mvDir"></select></label></div><div class="sec"><h2>دخول وخروج</h2><div class="row" id="mvBtns" role="group" aria-label="حركات الدخول والخروج"></div></div><div class="sec"><h2>للنصوص</h2><div class="row" id="mvText" role="group" aria-label="حركات النصوص"></div></div><div class="sec"><h2>حركة مستمرة</h2><div class="row" id="mvLoops" role="group" aria-label="حركات مستمرة"></div></div></div>
     <div class="body" id="t-project" hidden><div id="pjFields"></div><div class="sec"><h2>التراكيب</h2><ul id="cmList"></ul><button class="btn" id="cmAdd" style="margin-top:8px">تركيب جديد</button></div><div class="sec"><h2>المدى</h2><p class="note" id="rangeT"></p><div class="row" style="margin-top:8px"><button class="btn" id="rIn">البداية هنا</button><button class="btn" id="rOut">النهاية هنا</button><button class="btn" id="rangeX">ألغِ المدى</button></div><label class="chk"><input type="checkbox" id="snapOn"> التصاق بالحواف والمؤشر والوسط</label></div>
       <div class="sec"><h2>لقطات</h2><form id="snapForm" class="row" style="flex-wrap:nowrap"><input class="in" id="snapName" aria-label="اسم اللقطة" placeholder="اسم اللقطة" maxlength="40" autocomplete="off"><button class="btn main" style="flex:none">احفظ لقطة</button></form><ul id="snapList" style="margin-top:8px"></ul><p class="note" id="snapNote" style="margin-top:8px"></p></div>
+      <div class="sec" id="lbSec"><h2>مكتبة الأصول</h2><p class="note" id="lbNote"></p><ul id="lbList" class="lab-list"></ul><div class="row" style="margin-top:8px"><button class="btn" id="lbReload">تحديث المكتبة</button></div></div>
     </div>
   </section>
 
@@ -323,7 +975,7 @@ fieldset>.sec[hidden]:first-child~.sec{margin-top:var(--sp-4)}
     <label class="f full"><span>ما الذي يُصدَّر؟</span><select class="in" id="xRange"></select></label><label class="f full"><span>المقاس</span><select class="in" id="xSize"></select></label>
     <p class="note full" id="xNo">هذا المتصفح لا يصدّر الفيديو. افتح الصفحة في كروم أو إيدج، أو صدّر GIF.</p>
     <button class="btn main full" id="mVideo">تصدير فيديو WebM</button><button class="btn" id="mFrame">صورة PNG</button><button class="btn" id="mPngs">كل الإطارات PNG</button>
-    <label class="f"><span>عرض GIF</span><select class="in" id="gSize"></select></label><label class="f"><span>سرعة GIF</span><select class="in" id="gFps"></select></label><button class="btn full" id="mGif">تصدير GIF</button><button class="btn full" id="mSend">أرسله إلى معمل الفيديو</button>
+    <label class="f"><span>عرض GIF</span><select class="in" id="gSize"></select></label><label class="f"><span>سرعة GIF</span><select class="in" id="gFps"></select></label><button class="btn full" id="mGif">تصدير GIF</button><button class="btn full" id="mSend">أرسله إلى معمل الفيديو</button><button class="btn full" id="mSendDesign">أرسل الإطار الحالي إلى معمل التصميم</button>
     <button class="btn" id="mSave">حفظ ملف المشروع</button><button class="btn" id="mOpen">فتح ملف مشروع</button>
     <label class="f full"><span>مقاس المشروع الجديد</span><select class="in" id="nPreset"></select></label><button class="btn bad" id="mNew">مشروع جديد</button><button class="btn" id="mClose">إغلاق</button>
   </div>
@@ -331,10 +983,52 @@ fieldset>.sec[hidden]:first-child~.sec{margin-top:var(--sp-4)}
 <dialog id="dExp" aria-labelledby="expT"><h2 id="expT"></h2><div class="bar"><i id="expB"></i></div><p class="note" id="expS" role="status" style="margin:12px 0"></p><button class="btn" id="expX">إلغاء</button></dialog>
 <dialog id="dAsk" aria-labelledby="askT"><h2 id="askT"></h2><p id="askB"></p><div class="row"><button class="btn bad" id="askY"></button><button class="btn" id="askN">إلغاء</button></div></dialog>
 
+<script id="w34-core">
+/* Wave 3.4 · r34 — منطق خالص لمختبر الموشن (بلا DOM): سرعة التشغيل · الإطارات · مكتبة الأصول · صندوق المختبرات */
+(()=>{
+'use strict';
+const VERSION='3.4-r34';
+const SPEEDS=[0.25, 0.5, 1, 1.5, 2];
+const cl=(v, a, b)=>Math.min(b, Math.max(a, v));
+const round3=v=>{const n=Math.round(v*1000)/1000;return n===0?0:n;};
+const speedOf=v=>SPEEDS.includes(v)?v:1;
+const nextSpeed=v=>{const i=SPEEDS.indexOf(speedOf(v));return SPEEDS[(i+1)%SPEEDS.length];};
+const speedLabel=v=>String(speedOf(v))+'×';
+const frameCount=(dur, fps)=>Math.max(1, Math.round(dur*Math.max(1, fps)));
+const stepT=(t, fps, d, dur)=>{
+  const f=Math.max(1, fps), n=frameCount(dur, f);
+  const cur=cl(Math.round(t*f), 0, n);
+  return round3(cl(cur+d, 0, n)/f);
+};
+const frameAt=(t, fps, dur)=>{
+  const f=Math.max(1, fps), n=frameCount(dur, f);
+  return {n:cl(Math.round(t*f)+1, 1, n), total:n};
+};
+/* the asset shelf: Vector Lab assets (full SVG) + Image Lab outputs (thumbnail) */
+function libFrom(imgs, vecs, max=12){
+  const out=[];
+  if(Array.isArray(vecs))for(const a of vecs){
+    if(!a||typeof a.svg!=='string'||!a.svg)continue;
+    out.push({kind:'svg', source:'vector', name:String(a.name||'أصل متجه').slice(0, 60), svg:a.svg, w:Math.max(0, +a.w||0), h:Math.max(0, +a.h||0)});
+  }
+  if(Array.isArray(imgs))for(const o of imgs){
+    if(!o||typeof o.thumb!=='string'||!/^data:image\//.test(o.thumb))continue;
+    out.push({kind:'image', source:'images', name:String(o.name||'صورة').slice(0, 60), thumb:o.thumb, w:Math.max(0, +o.w||0), h:Math.max(0, +o.h||0)});
+  }
+  return out.slice(0, Math.max(0, max|0));
+}
+const libCounts=L=>{const a=Array.isArray(L)?L:[];return {total:a.length, svg:a.filter(x=>x.kind==='svg').length, image:a.filter(x=>x.kind==='image').length};};
+/* inbox: only what is addressed to the motion lab */
+const acceptsInbox=x=>!!x&&typeof x==='object'&&x.from!=='motion'&&(!x.to||x.to==='motion')&&['image', 'svg', 'palette', 'doc'].includes(x.kind);
+const outItem=(to, name, dataUrl)=>({kind:'image', from:'motion', to:String(to||'video'), name:String(name||'موشن').slice(0, 80), dataUrl});
+globalThis.HatMotionW34={VERSION, SPEEDS, speedOf, nextSpeed, speedLabel, frameCount, stepT, frameAt, libFrom, libCounts, acceptsInbox, outItem};
+})();
+</script>
 <script>
 (()=>{
 'use strict';
 const LAB='motion';
+const W34=window.HatMotionW34||null;
 /* === helpers === */
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
@@ -436,7 +1130,7 @@ function idb(mode, fn){
 function status(t, err){const e=$('save');e.textContent=t;e.classList.toggle('err', !!err);}
 function queueSave(){dirty=true;status('يحفظ…');clearTimeout(saveT);saveT=setTimeout(saveNow, 400);}
 function saveNow(){
- clearTimeout(saveT);if(!dirty)return saveChain;dirty=false;project.updatedAt=new Date().toISOString();const s=serialize();
+ clearTimeout(saveT);if(!dirty)return saveChain;dirty=false;project.updatedAt=new Date().toISOString();const s=serialize();try{window.HatPipe&&window.HatPipe.saveWork('motion',project);}catch(e){}
  try{localStorage.setItem(KEY, s);localStorage.removeItem(WHERE);status('محفوظ');}
  catch(e){saveChain=saveChain.catch(()=>{}).then(()=>idb('readwrite', st=>st.put(s, LAB))).then(()=>{try{localStorage.removeItem(KEY);localStorage.setItem(WHERE, 'idb');}catch(x){ /* storage blocked */ }status('محفوظ');}).catch(()=>{status('لم يُحفظ', true);toast('تعذر الحفظ التلقائي. احفظ ملف المشروع من القائمة.');});}
  return saveChain;
@@ -462,7 +1156,7 @@ function renderSnaps(){
 function wireSnaps(){$('snapForm').onsubmit=e=>{e.preventDefault();if(project.history.length>=MAX_SNAPS)return;flush();project.history.push({id:uid('s'), name:$('snapName').value.trim()||'لقطة '+(project.history.length+1), at:new Date().toISOString(), data:clone(core(project))});$('snapName').value='';queueSave();renderSnaps();};}
 
 /* === fonts: built in + files the user adds, shared by all labs === */
-const FONTS={ui:"'IBM Plex Sans Arabic','Segoe UI',system-ui,Tahoma,sans-serif", sans:'Tahoma,Arial,sans-serif', arial:'Arial,Helvetica,sans-serif', serif:"Amiri,'Traditional Arabic','Times New Roman',serif", mono:"Consolas,'Courier New',monospace"};
+const FONTS={ui:"'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif", sans:'Tahoma,Arial,sans-serif', arial:'Arial,Helvetica,sans-serif', serif:"Amiri,'Traditional Arabic','Times New Roman',serif", mono:"Consolas,'Courier New',monospace"};
 const FONT_AR={ui:'واجهة', sans:'تاهوما', arial:'أريال', serif:'نسخ', mono:'ثابت العرض'}, faces=new Map(), FONT_FILE=/\.(ttf|otf|woff2?)$/i, lost=new Set();
 const crc=d=>{let c=-1;for(const b of d)c=CRC[(c^b)&255]^(c>>>8);return~c>>>0;};
 const toUrl=(b, type)=>new Promise((res, rej)=>{const r=new FileReader();r.onload=()=>res(r.result.replace(/^data:[^;,]*/, 'data:'+type));r.onerror=()=>rej(r.error);r.readAsDataURL(new Blob([b]));});
@@ -486,13 +1180,14 @@ $('fileFont').onchange=async e=>{const L=[...e.target.files];e.target.value='';f
 const fontField=(S, T, o)=>pickOf(S, T, 'الخط', fontList, n=>n.font, (n, v)=>{if(v==='+'){if(n===T.first())askFont(k=>{for(const q of T.list())if(!o.can||o.can(q))q.font=k;});}else n.font=v;}, o);
 
 /* === things sent from the library page: receive(item) is defined by the page === */
-async function takeInbox(){let L;const k='inbox:'+LAB;try{L=await idb('readonly', s=>s.get(k));if(!L||!L.length)return;await idb('readwrite', s=>s.delete(k));}catch(e){return;}await loadFonts();for(const x of L){try{await receive(x);}catch(e){toast('تعذرت إضافة «'+x.name+'».');}}}
+async function takeInbox(){let L;const k='inbox:'+LAB;try{L=await idb('readonly', s=>s.get(k));if(!L||!L.length)return;await idb('readwrite', s=>s.delete(k));}catch(e){return;}await loadFonts();for(const x of L){if(W34&&!W34.acceptsInbox(x))continue;try{await receive(x);try{if(window.HatPipe)window.HatPipe.received(x, 'motion');}catch(e2){}}catch(e){toast('تعذرت إضافة «'+x.name+'».');}}}
 
 /* a palette from the library becomes the ready colours of every colour field */
 const SWATCH='hatoomi.designlab.swatches', swatches=el('datalist', {id:'swatches'});document.body.append(swatches);
 function setSwatches(L){L=L.filter(c=>c&&HEX.test(c.value)).slice(0, 40);swatches.replaceChildren(...L.map(c=>el('option', {value:c.value, label:String(c.name||c.value).slice(0, 40)})));try{localStorage.setItem(SWATCH, JSON.stringify(L));}catch(e){ /* storage blocked */ }}
 try{setSwatches(JSON.parse(localStorage.getItem(SWATCH))||[]);}catch(e){ /* none saved */ }
-const itemFile=async x=>x.kind==='svg'?new File([x.text], safe(x.name)+'.svg', {type:'image/svg+xml'}):(b=>new File([b], safe(x.name)+'.'+(b.type.split('/')[1]||'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg'), {type:b.type}))(await(await fetch(x.dataUrl)).blob());
+const dataBlob=async u=>{u=String(u||'');if(u.indexOf('data:')!==0){const r=await fetch(u);return await r.blob();}const m=u.match(/^data:([^;,]*)(;base64)?,([\s\S]*)$/i);if(!m)throw new Error('bad data url');const type=m[1]||'application/octet-stream';if(m[2]){const bin=atob(m[3]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type});}return new Blob([decodeURIComponent(m[3])],{type});};
+const itemFile=async x=>x.kind==='svg'?new File([x.text], safe(x.name)+'.svg', {type:'image/svg+xml'}):(b=>new File([b], safe(x.name)+'.'+(b.type.split('/')[1]||'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg'), {type:b.type}))(await dataBlob(x.dataUrl));
 
 /* === theme and page events === */
 function startPage(){
@@ -673,7 +1368,7 @@ function reaches(comps, a, b, seen=new Set()){if(a===b)return true;if(seen.has(a
 function childrenOf(c, id){const S=new Set();let more=[id];while(more.length){const next=c.layers.filter(L=>more.includes(L.parent)&&!S.has(L.id));next.forEach(L=>S.add(L.id));more=next.map(L=>L.id);}return S;}
 
 /* === state === */
-let project=newProject(), sel=[], T=0, playing=false, loop=true, kSel=null, edit=null;
+let project=newProject(), sel=[], T=0, playing=false, loop=true, speed=1, kSel=null, edit=null;
 const comp=()=>project.comps.find(c=>c.id===project.active)||project.comps[0], compOf=id=>project.comps.find(c=>c.id===id), layerOf=(id, c=comp())=>c.layers.find(L=>L.id===id), picked=()=>sel.length?layerOf(sel[0]):null, pickedAll=()=>sel.map(id=>layerOf(id)).filter(Boolean), freeAll=()=>pickedAll().filter(L=>!L.locked);
 const end=L=>r3(L.start+L.dur), inPt=(c=comp())=>c.in??0, outPt=(c=comp())=>c.out!==null&&c.out>inPt(c)?Math.min(c.out, c.dur):c.dur, locT=L=>r3(T-L.start), frameT=t=>r3(Math.round(t*project.fps)/project.fps);
 function fixSel(){const c=comp();project.active=c.id;sel=sel.filter(id=>layerOf(id));if(kSel&&(!layerOf(kSel.id)||!layerOf(kSel.id).keys[kSel.k]))kSel=null;if(edit&&!layerOf(edit.id))edit=null;T=Math.min(T, c.dur);}
@@ -862,9 +1557,11 @@ const zoomFit=()=>{zm={k:1, x:0, y:0};};
 function zoomAt(k, px, py){const r=$('stageWrap').getBoundingClientRect(), a=px-r.left-r.width/2, b=py-r.top-r.height/2, n=clamp(zm.k*k, 1, 16), f=n/zm.k;zm={k:n, x:a-(a-zm.x)*f, y:b-(b-zm.y)*f};sizeStage();ask4Draw();renderOver();}
 function drawNow(){frameNo++;paint(sx, cv.width/comp().w, T);}
 let asked=0;function ask4Draw(){if(!playing&&!asked&&!busy)asked=requestAnimationFrame(()=>{asked=0;if(!busy)drawNow();});}
-function tick(){if(!playing)return;T=from0+(performance.now()-t0)/1000;const z=outPt(), a=inPt();if(T>=z){if(loop){T=a+(T-z)%Math.max(.01, z-a);from0=T;t0=performance.now();}else{T=z;stop();return;}}drawNow();renderTime();raf=requestAnimationFrame(tick);}
+function tick(){if(!playing)return;T=from0+(performance.now()-t0)/1000*speed;const z=outPt(), a=inPt();if(T>=z){if(loop){T=a+(T-z)%Math.max(.01, z-a);from0=T;t0=performance.now();}else{T=z;stop();return;}}drawNow();renderTime();raf=requestAnimationFrame(tick);}
 function play(){if(playing||busy)return;if(!comp().layers.length)return toast('أضف طبقة أولاً.');if(edit)endEdit();if(T>=outPt()-.5/project.fps||T<inPt())T=inPt();playing=true;from0=T;t0=performance.now();raf=requestAnimationFrame(tick);renderPlay();renderOver();}
 function stop(){if(!playing)return;playing=false;cancelAnimationFrame(raf);T=frameT(T);renderPlay();render();}
+function setSpeed(v){if(playing){const cur=clamp(from0+(performance.now()-t0)/1000*speed, inPt(), outPt());from0=cur;t0=performance.now();}speed=W34?W34.speedOf(v):v;renderPlay();}
+function stepF(d){const t=W34?W34.stepT(T, project.fps, d, comp().dur):clamp(T+d/project.fps, 0, comp().dur);goT(t);}
 function goT(t){const was=playing;if(was)stop();T=frameT(clamp(t, 0, comp().dur));ask4Draw();renderTime(true);if(['props', 'keys', 'fx'].includes(tab))TABS[tab]();renderOver();if(was)play();}
 const fmt=t=>{const f=Math.round(t*project.fps), s=Math.floor(f/project.fps);return String(Math.floor(s/60)).padStart(2, '0')+':'+String(s%60).padStart(2, '0')+'.'+String(f%project.fps).padStart(2, '0');};
 
@@ -996,9 +1693,9 @@ function drawRuler(){
 }
 let shownT='';
 function renderTime(follow){
- if(follow||playing){const x=T*pps, w=viewW();if(!G&&(x<tl.scrollLeft||x>tl.scrollLeft+w-24))tl.scrollLeft=Math.max(0, x-w*(playing?.1:.5));}const p=X(T)-tl.scrollLeft, h=$('ph'), d=comp().dur;h.hidden=p<HEAD-2;h.style.transform=`translateX(${p}px)`;const s=fmt(T)+' / '+fmt(d);if(s!==shownT){shownT=s;$('time').textContent=s;setA(ruler, {'aria-valuemax':r3(d), 'aria-valuenow':r3(T), 'aria-valuetext':fmt(T)});}drawRuler();
+ if(follow||playing){const x=T*pps, w=viewW();if(!G&&(x<tl.scrollLeft||x>tl.scrollLeft+w-24))tl.scrollLeft=Math.max(0, x-w*(playing?.1:.5));}const p=X(T)-tl.scrollLeft, h=$('ph'), d=comp().dur;h.hidden=p<HEAD-2;h.style.transform=`translateX(${p}px)`;const s=fmt(T)+' / '+fmt(d);if(s!==shownT){shownT=s;$('time').textContent=s;const fr=W34?W34.frameAt(T, project.fps, d).n:Math.round(T*project.fps)+1, tot=W34?W34.frameAt(T, project.fps, d).total:Math.max(1, Math.round(d*project.fps));$('time').title='إطار '+fr+' من '+tot+' — اضغط للعودة إلى البداية';setA(ruler, {'aria-valuemax':r3(d), 'aria-valuenow':r3(T), 'aria-valuetext':fmt(T)+' · إطار '+fr+' من '+tot});}drawRuler();
 }
-function renderPlay(){const b=$('bPlay'), n=playing?'إيقاف مؤقت':'تشغيل';b.replaceChildren(icon(playing?'pause':'play'));named(b, n);b.title=n+' (مسافة)';$('bLoop').setAttribute('aria-pressed', loop);}
+function renderPlay(){const b=$('bPlay'), n=playing?'إيقاف مؤقت':'تشغيل';b.replaceChildren(icon(playing?'pause':'play'));named(b, n);b.title=n+' (مسافة)';$('bLoop').setAttribute('aria-pressed', loop);$('bSpeed').textContent=(W34?W34.speedLabel(speed):speed+'×');$('bSpeed').title='سرعة التشغيل '+(W34?W34.speedLabel(speed):speed+'×')+' (X)';}
 function fitTime(){HEAD=innerWidth>=900?132:64;pps=clamp((viewW()-30)/Math.max(.1, comp().dur), 2, 2000);tl.scrollLeft=0;renderTL();}
 function zoomT(k, at){const t=at??T, p=clamp(X(t)-tl.scrollLeft, HEAD, tl.clientWidth);pps=clamp(pps*k, 2, 4000);renderTL();tl.scrollLeft=X(t)-p;paintKeys();renderTime();}
 let scrolled=0;tl.addEventListener('scroll', ()=>{if(!scrolled)scrolled=requestAnimationFrame(()=>{scrolled=0;paintKeys();renderTime();});});
@@ -1118,7 +1815,7 @@ TABS.keys=()=>{
 /* === project and compositions === */
 {const PJ={list:()=>[comp()], first:comp}, S=section('pjFields', 'التركيب المفتوح'), key=p=>Object.keys(PRESETS).find(k=>PRESETS[k][1]===p.w&&PRESETS[k][2]===p.h)||'', ev=v=>Math.round(v/2)*2;{const e=nameInput('', 'اسم التركيب', v=>{comp().name=v;});field(S, 'الاسم', e, ()=>put(e, comp().name), {full:true});}pickOf(S, PJ, 'المقاس', ()=>[...Object.entries(PRESETS).map(([k, v])=>[k, v[0]]), ['', 'مقاس خاص']], key, (p, v)=>{if(v)[, p.w, p.h]=PRESETS[v];}, {full:true});num(S, PJ, 'العرض', p=>p.w, (p, v)=>{p.w=ev(v);}, {min:16, max:7680});num(S, PJ, 'الارتفاع', p=>p.h, (p, v)=>{p.h=ev(v);}, {min:16, max:7680});
  /* layers that filled the whole time follow the new length */ num(S, PJ, 'المدة (ث)', p=>p.dur, (p, v)=>{for(const L of p.layers)if(Math.abs(end(L)-p.dur)<.005&&v>L.start)L.dur=r3(v-L.start);p.dur=v;}, {min:.1, max:3600});pickOf(S, {list:()=>[project], first:()=>project}, 'إطار في الثانية', [10, 20, 24, 25, 30, 50, 60].map(v=>[v, v]), p=>p.fps, (p, v)=>{p.fps=+v;});color(S, PJ, 'الخلفية', p=>p.bg, (p, v)=>{p.bg=v;}, {none:true});check(S, {list:()=>[project], first:()=>project}, 'ضبابية الحركة عند التصدير', p=>p.blurOn, (p, v)=>{p.blurOn=v;});}
-TABS.project=()=>{const c=comp(), n=c.in!==null||c.out!==null;$('rangeT').textContent=n?'المدى المحدد: '+fmt(inPt())+' إلى '+fmt(outPt()):'لا مدى محدد. مفتاحا I و O يحددانه عند المؤشر.';$('rangeX').disabled=!n;$('snapOn').checked=snapOn;fill($('cmList'), [project.comps.map(q=>[q.id, q.name, q.w, q.h, q.dur, q.layers.length]), c.id], ul=>{for(const q of project.comps){const b=el('button', {type:'button', className:'nm', onclick:()=>openComp(q.id)}, icon('frame'), el('span', {textContent:q.name}), el('small', {textContent:show2(q.dur)+' ث · '+count(q.layers.length, 'طبقة', 'طبقتان', 'طبقات')}));b.dataset.f=q.id+'n';ul.append(el('li', {className:'lay'+(q===c?' on':'')}, b, button('ib', 'ضع '+q.name+' في المشهد المفتوح', 'inst', ()=>placeComp(q), q.id+'i', q===c), button('ib', 'حذف '+q.name, 'trash', ()=>dropComp(q), q.id+'x', project.comps.length<2)));}});syncFields();renderSnaps();};
+TABS.project=()=>{const c=comp(), n=c.in!==null||c.out!==null;$('rangeT').textContent=n?'المدى المحدد: '+fmt(inPt())+' إلى '+fmt(outPt()):'لا مدى محدد. مفتاحا I و O يحددانه عند المؤشر.';$('rangeX').disabled=!n;$('snapOn').checked=snapOn;fill($('cmList'), [project.comps.map(q=>[q.id, q.name, q.w, q.h, q.dur, q.layers.length]), c.id], ul=>{for(const q of project.comps){const b=el('button', {type:'button', className:'nm', onclick:()=>openComp(q.id)}, icon('frame'), el('span', {textContent:q.name}), el('small', {textContent:show2(q.dur)+' ث · '+count(q.layers.length, 'طبقة', 'طبقتان', 'طبقات')}));b.dataset.f=q.id+'n';ul.append(el('li', {className:'lay'+(q===c?' on':'')}, b, button('ib', 'ضع '+q.name+' في المشهد المفتوح', 'inst', ()=>placeComp(q), q.id+'i', q===c), button('ib', 'حذف '+q.name, 'trash', ()=>dropComp(q), q.id+'x', project.comps.length<2)));}});syncFields();renderSnaps();renderLib();};
 $('cmAdd').onclick=addComp;$('snapOn').onchange=e=>{snapOn=e.target.checked;};$('rangeX').onclick=()=>{comp().in=comp().out=null;commit();};$('rIn').onclick=()=>setRange('in');$('rOut').onclick=()=>setRange('out');
 function setRange(k){const c=comp(), t=r3(T), o=k==='in'?'out':'in';if(c[k]===t||(k==='in'&&!t))c[k]=null;else{c[k]=t;if(c[o]!==null&&(k==='in'?t>=c.out:t<=(c.in??0)))c[o]=null;}if(c.out!==null&&c.out<=(c.in??0))c.out=null;commit();toast(c[k]===null?'أُزيلت العلامة.':(k==='in'?'البداية ':'النهاية ')+fmt(t));}
 
@@ -1221,8 +1918,8 @@ async function run(title, fn, name, after){
 const allOf=()=>$('xRange').value==='all';$('expX').onclick=()=>{quit=true;};dx.addEventListener('cancel', e=>{e.preventDefault();quit=true;});const vidExt=b=>b.type==='video/mp4'?'.mp4':'.webm';
 $('mVideo').onclick=()=>run('نجهز الفيديو', tick=>exportVideo({k:+$('xSize').value, all:allOf(), tick}), vidExt);$('mGif').onclick=()=>run('نجهز صورة GIF', tick=>exportGif({width:+$('gSize').value, fps:+$('gFps').value, all:allOf(), tick}), ()=>'.gif');$('mPngs').onclick=()=>run('نجهز الصور', tick=>exportPngs({k:+$('xSize').value, all:allOf(), tick}), ()=>' - frames.zip');$('mFrame').onclick=async()=>{menu.close();try{download(await framePNG(+$('xSize').value), safe(project.name)+' - '+fmt(T).replace(/[:.]/g, '-')+'.png');}catch(e){toast(e.message);}};
 /* the video lab picks things up from the shared shelf */
-$('mSend').onclick=()=>run('نجهز الفيديو', tick=>exportVideo({all:allOf(), tick}), null, async b=>{try{const k='inbox:video', L=await idb('readonly', s=>s.get(k))||[];L.push({kind:'image', name:project.name, dataUrl:await toUrl(await b.arrayBuffer(), b.type)});await idb('readwrite', s=>s.put(L, k));localStorage.setItem(PING, String(Date.now()));toast('وصل إلى معمل الفيديو. افتحه لتجده على خط الزمن.');}catch(e){toast('تعذر الإرسال. صدّر الفيديو ثم أضفه هناك.');}});
-$('bMenu').onclick=()=>{flush();if(edit)endEdit();const c=comp(), n=c.in!==null||c.out!==null, any=c.layers.length>0;optionsOf($('xRange'), [...(n?[['range', 'المدى '+fmt(inPt())+' إلى '+fmt(outPt())]]:[]), ['all', 'المشهد كله ('+fmt(c.dur)+')']]);$('xRange').value=n?'range':'all';optionsOf($('xSize'), [1, 2, .5, .25].filter(k=>Math.max(c.w, c.h)*k<=7680).map(k=>{const[w, h]=evenK(k);return[k, w+' × '+h+(k===1?' (المقاس الأصلي)':'')];}));optionsOf($('gSize'), [320, 480, 640, 800, 1080].filter(w=>w<=c.w||w===320).map(w=>[w, w+' × '+Math.round(c.h*w/c.w)]));if(!$('gSize').value)$('gSize').selectedIndex=0;const v=any&&(canEncode()||!!liveMime());$('mVideo').disabled=$('mSend').disabled=!v;$('mGif').disabled=$('mPngs').disabled=$('mFrame').disabled=!any;$('xNo').hidden=canEncode()||!!liveMime();menu.showModal();};$('mClose').onclick=()=>menu.close();optionsOf($('gFps'), [10, 20, 25, 50].map(v=>[v, v+' إطاراً في الثانية']));$('gFps').value=20;
+$('mSend').onclick=()=>run('نجهز الفيديو', tick=>exportVideo({all:allOf(), tick}), null, async b=>{try{const k='inbox:video', L=await idb('readonly', s=>s.get(k))||[];const it={kind:'image', name:project.name, dataUrl:await toUrl(await b.arrayBuffer(), b.type)};try{if(window.HatPipe)window.HatPipe.decorate(it, {lab:'motion', to:'video', project});}catch(e2){}L.push(it);await idb('readwrite', s=>s.put(L, k));localStorage.setItem(PING, String(Date.now()));toast('وصل إلى معمل الفيديو. افتحه لتجده على خط الزمن.');}catch(e){toast('تعذر الإرسال. صدّر الفيديو ثم أضفه هناك.');}});
+$('bMenu').onclick=()=>{flush();if(edit)endEdit();const c=comp(), n=c.in!==null||c.out!==null, any=c.layers.length>0;optionsOf($('xRange'), [...(n?[['range', 'المدى '+fmt(inPt())+' إلى '+fmt(outPt())]]:[]), ['all', 'المشهد كله ('+fmt(c.dur)+')']]);$('xRange').value=n?'range':'all';optionsOf($('xSize'), [1, 2, .5, .25].filter(k=>Math.max(c.w, c.h)*k<=7680).map(k=>{const[w, h]=evenK(k);return[k, w+' × '+h+(k===1?' (المقاس الأصلي)':'')];}));optionsOf($('gSize'), [320, 480, 640, 800, 1080].filter(w=>w<=c.w||w===320).map(w=>[w, w+' × '+Math.round(c.h*w/c.w)]));if(!$('gSize').value)$('gSize').selectedIndex=0;const v=any&&(canEncode()||!!liveMime());$('mVideo').disabled=$('mSend').disabled=!v;$('mGif').disabled=$('mPngs').disabled=$('mFrame').disabled=$('mSendDesign').disabled=!any;$('xNo').hidden=canEncode()||!!liveMime();menu.showModal();};$('mClose').onclick=()=>menu.close();optionsOf($('gFps'), [10, 20, 25, 50].map(v=>[v, v+' إطاراً في الثانية']));$('gFps').value=20;
 const notBlank=()=>project.comps.some(c=>c.layers.length);
 $('mSave').onclick=()=>{menu.close();flush();download(serialize(), safe(project.name)+'.hatmotion.json', 'application/json');toast('حُفظ المشروع بصوره. ملفات الخطوط لا تُحفظ داخله.');};
 async function importText(s){let p;try{p=normProject(JSON.parse(s));}catch(e){toast(e instanceof SyntaxError?'الملف تالف أو ليس JSON.':e.message);return false;}if(notBlank()&&!await ask('فتح المشروع؟', 'سيحل الملف محل المشروع الحالي ولقطاته. احفظ ملف المشروع الحالي أولاً إن كنت تحتاجه.', 'افتح واستبدل'))return false;await useProject(p);queueSave();if(lost.size)toast('فُتح المشروع، وينقصه خط: '+[...lost].join('، ')+'.');return true;}
@@ -1230,14 +1927,40 @@ $('mOpen').onclick=()=>{menu.close();$('fileJson').click();};$('fileJson').oncha
 optionsOf($('nPreset'), Object.entries(PRESETS).map(([k, v])=>[k, v[0]]));$('mNew').onclick=async()=>{const k=$('nPreset').value;menu.close();if(notBlank()&&!await ask('مشروع جديد؟', 'سيُحذف المشروع الحالي ولقطاته من هذا الجهاز.', 'احذف وابدأ'))return;await useProject(newProject(k));queueSave();};
 async function receive(x){if(x.kind==='palette'){setSwatches(x.colors);return toast('وصلت ألوان «'+x.name+'». تجدها داخل كل خانة لون.');}if(x.kind==='doc')return importText(x.json);await addFiles([await itemFile(x)]);}
 
+/* === مكتبة الأصول (مخرجات محرر الصور + أصول المتجهات) والإرسال إلى معمل التصميم === */
+const LB_IMG='hatoomi.designlab.images.outputs', LB_VEC='hatoomi.designlab.vector.assets';
+const lbRead=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+function libItems(){return W34?W34.libFrom(lbRead(LB_IMG), lbRead(LB_VEC), 14):[];}
+function renderLib(){
+ const L=libItems(), c=W34?W34.libCounts(L):{svg:0, image:L.length, total:L.length};
+ $('lbNote').textContent=L.length?('أصول من مختبرات التصميم: '+(c.svg?c.svg+' متجهاً':'')+(c.svg&&c.image?' · ':'')+(c.image?c.image+' مخرج صورة (مصغّرة)':'')+'. الصور الكاملة تصل عبر «أرسل إلى الموشن» من محرر الصور.'):'لا أصول محفوظة بعد. صدّر من محرر الصور أو المتجهات ثم اضغط تحديث المكتبة.';
+ fill($('lbList'), L.map(x=>[x.kind, x.name, x.w, x.h, x.kind==='svg'?x.svg.length:(x.thumb||'').length]), ul=>{
+  L.forEach((x, i)=>{
+   const add=named(btn('أضف', ()=>libAdd(x), 'main'), 'أضف '+x.name);add.dataset.f='lb'+i+'n';
+   ul.append(el('li', {className:'lab-item'},
+    x.kind==='image'&&x.thumb?el('img', {className:'lab-thumb', src:x.thumb, alt:''}):el('div', {className:'lab-ico', textContent:'◇'}),
+    el('div', {className:'lab-meta'}, el('b', {textContent:x.name}), el('small', {textContent:(x.kind==='svg'?'أصل متجه':'مخرج صورة (مصغّرة)')+(x.w&&x.h?' · '+Math.round(x.w)+'×'+Math.round(x.h):'')})),
+    add));
+  });
+ });
+}
+async function libAdd(x){
+ try{
+  if(x.kind==='svg')await addFiles([new File([x.svg], safe(x.name)+'.svg', {type:'image/svg+xml'})]);
+  else{const b=await dataBlob(x.thumb);await addFiles([new File([b], safe(x.name)+' (مصغّرة).jpg', {type:b.type||'image/jpeg'})]);}
+ }catch(e){toast('تعذرت إضافة «'+x.name+'».');}
+}
+$('lbReload').onclick=renderLib;
+$('mSendDesign').onclick=()=>run('نجهز الصورة', ()=>framePNG(1), null, async b=>{try{const k='inbox:vector', L=await idb('readonly', s=>s.get(k))||[], it=W34.outItem('design', project.name+' — إطار '+W34.frameAt(T, project.fps, comp().dur).n, await toUrl(await b.arrayBuffer(), b.type));try{if(window.HatPipe)window.HatPipe.decorate(it, {lab:'motion', to:'design', project});}catch(e2){}L.push(it);await idb('readwrite', s=>s.put(L, k));localStorage.setItem(PING, String(Date.now()));toast('وصل الإطار إلى معمل التصميم. افتحه لتجده.');}catch(e){toast('تعذر الإرسال. صدّر الصورة ثم أضفها هناك.');}});
+
 /* === buttons and keys === */
-$('bText').onclick=()=>addText();$('bPen').onclick=()=>edit&&edit.fresh?endEdit():drawPath();$('bDup').onclick=duplicate;$('bDel').onclick=remove;$('bPlay').onclick=()=>playing?stop():play();$('time').onclick=()=>goT(inPt());$('bLoop').onclick=()=>{loop=!loop;renderPlay();};$('bGraph').onclick=()=>{graphOn=!graphOn;renderTL();};$('tzOut').onclick=()=>zoomT(.7);$('tzIn').onclick=()=>zoomT(1.43);$('tzFit').onclick=()=>{zoomFit();sizeStage();ask4Draw();renderOver();fitTime();};
+$('bText').onclick=()=>addText();$('bPen').onclick=()=>edit&&edit.fresh?endEdit():drawPath();$('bDup').onclick=duplicate;$('bDel').onclick=remove;$('bPlay').onclick=()=>playing?stop():play();$('time').onclick=()=>goT(inPt());$('bLoop').onclick=()=>{loop=!loop;renderPlay();};$('bPrevF').onclick=()=>stepF(-1);$('bNextF').onclick=()=>stepF(1);$('bSpeed').onclick=()=>setSpeed(W34?W34.nextSpeed(speed):(speed>=2?.25:speed*2));$('bGraph').onclick=()=>{graphOn=!graphOn;renderTL();};$('tzOut').onclick=()=>zoomT(.7);$('tzIn').onclick=()=>zoomT(1.43);$('tzFit').onclick=()=>{zoomFit();sizeStage();ask4Draw();renderOver();fitTime();};
 /* jumps between the keys of the chosen layers */
 function hopKey(d){const S=[...new Set(pickedAll().flatMap(L=>moving(L).flatMap(k=>L.keys[k].map(q=>r3(L.start+q.t)))))].sort((a, b)=>a-b), t=d>0?S.find(v=>v>T+KEY_EPS):S.reverse().find(v=>v<T-KEY_EPS);if(t!==undefined)goT(t);}
 function nudge(dx, dy){const A=freeAll();if(!A.length)return false;for(const L of A){const q=locT(L), v=inv(parentM(L, T, comp()));setVal(L, 'x', r3(val(L, 'x', q)+v[0]*dx+v[2]*dy), q);setVal(L, 'y', r3(val(L, 'y', q)+v[1]*dx+v[3]*dy), q);}commit();return true;}
 document.addEventListener('keydown', e=>{
  if(document.querySelector('dialog[open]'))return;const m=e.ctrlKey||e.metaKey, code=e.code, f=1/project.fps;if(typingIn(e.target)){if(e.key==='Escape')e.target.blur();return;}if(code==='Space'&&zm.k>1&&e.target===document.body)spaceDown=true;
- const step=e.shiftKey?10:1, act=m?{KeyZ:e.shiftKey?redo:undo, KeyY:redo, KeyD:duplicate, KeyC:copyKeys, KeyV:pasteKeys, KeyA:()=>{sel=comp().layers.map(L=>L.id);render();}, KeyG:precomp, KeyS:()=>{flush();saveNow();toast('حُفظ على هذا الجهاز.');}}[code]:e.altKey?{ArrowLeft:()=>nudge(-step, 0), ArrowRight:()=>nudge(step, 0), ArrowUp:()=>nudge(0, -step), ArrowDown:()=>nudge(0, step)}[code]:{Space:()=>playing?stop():play(), ArrowRight:()=>goT(T+(e.shiftKey?1:f)), ArrowLeft:()=>goT(T-(e.shiftKey?1:f)), Home:()=>goT(0), End:()=>goT(comp().dur), KeyJ:()=>hopKey(-1), KeyK:()=>hopKey(1), KeyS:split, KeyT:()=>addText(), KeyP:drawPath, KeyG:()=>$('bGraph').click(), KeyI:()=>setRange('in'), KeyO:()=>setRange('out'), Delete:()=>kSel&&tab==='keys'?dropKey():remove(), Backspace:()=>kSel&&tab==='keys'?dropKey():remove(), BracketLeft:()=>trimHere('l'), BracketRight:()=>trimHere('r'), Equal:()=>zoomT(1.43), Minus:()=>zoomT(.7), Digit0:()=>$('tzFit').click(), Enter:()=>{if(edit)endEdit();else return false;}, Escape:()=>edit?endEdit():select(null)}[code];
+ const step=e.shiftKey?10:1, act=m?{KeyZ:e.shiftKey?redo:undo, KeyY:redo, KeyD:duplicate, KeyC:copyKeys, KeyV:pasteKeys, KeyA:()=>{sel=comp().layers.map(L=>L.id);render();}, KeyG:precomp, KeyS:()=>{flush();saveNow();toast('حُفظ على هذا الجهاز.');}}[code]:e.altKey?{ArrowLeft:()=>nudge(-step, 0), ArrowRight:()=>nudge(step, 0), ArrowUp:()=>nudge(0, -step), ArrowDown:()=>nudge(0, step)}[code]:{Space:()=>playing?stop():play(), ArrowRight:()=>goT(T+(e.shiftKey?1:f)), ArrowLeft:()=>goT(T-(e.shiftKey?1:f)), Home:()=>goT(0), End:()=>goT(comp().dur), KeyJ:()=>hopKey(-1), KeyK:()=>hopKey(1), Comma:()=>stepF(-1), Period:()=>stepF(1), KeyX:()=>setSpeed(W34?W34.nextSpeed(speed):(speed>=2?.25:speed*2)), KeyS:split, KeyT:()=>addText(), KeyP:drawPath, KeyG:()=>$('bGraph').click(), KeyI:()=>setRange('in'), KeyO:()=>setRange('out'), Delete:()=>kSel&&tab==='keys'?dropKey():remove(), Backspace:()=>kSel&&tab==='keys'?dropKey():remove(), BracketLeft:()=>trimHere('l'), BracketRight:()=>trimHere('r'), Equal:()=>zoomT(1.43), Minus:()=>zoomT(.7), Digit0:()=>$('tzFit').click(), Enter:()=>{if(edit)endEdit();else return false;}, Escape:()=>edit?endEdit():select(null)}[code];
  if(!act)return;const t=e.target;if(/^(Space|Enter|Arrow)/.test(code)&&(t.type==='range'||(/^(Space|Enter)$/.test(code)&&(t.tagName==='BUTTON'||t.classList.contains('clip')))||t.closest('.curve')))return;e.preventDefault();act();
 });addEventListener('keyup', e=>{if(e.code==='Space')spaceDown=false;});
 addEventListener('dragover', e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault();});addEventListener('drop', e=>{if(e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();addFiles([...e.dataTransfer.files]);}});
@@ -1245,8 +1968,38 @@ addEventListener('dragover', e=>{if(e.dataTransfer&&[...e.dataTransfer.types].in
 /* === start === */
 startPage();new ResizeObserver(()=>{sizeStage();ask4Draw();renderOver();}).observe($('stageWrap'));new ResizeObserver(()=>renderTL()).observe(tl);
 last=snap();$('pname').value=project.name;renderPlay();openTab(innerWidth>=900?'layers':null);render();requestAnimationFrame(fitTime);
-window.HatMotionLab={get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get time(){return T;}, get playing(){return playing;}, get selection(){return sel;}, get pps(){return pps;}, get head(){return HEAD;}, get view(){return view;}, get frames(){return frameNo;}, get keySel(){return kSel;}, get edit(){return edit;}, ready:loadFonts().then(loadSaved).then(takeInbox), importText, goT, play, stop, select:id=>{sel=[id].flat().filter(Boolean);render();}, undo, redo, saveNow, addFiles, exportVideo, exportGif, exportPngs, framePNG, applyMove, applyLoop, addScene, canEncode, encodeGIF, parseD, subD, frame:(t, k=.25)=>{const[w, h]=evenK(k), c=el('canvas', {width:w, height:h});paint(c.getContext('2d'), w/comp().w, t);return c;}, corners:id=>cornersOf(layerOf(id)).map(p=>{const r=over.getBoundingClientRect(), q=toPx(p);return[r.left+q[0], r.top+q[1]];})};
+window.HatMotionLab={get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get time(){return T;}, get playing(){return playing;}, get speed(){return speed;}, get selection(){return sel;}, get pps(){return pps;}, get head(){return HEAD;}, get view(){return view;}, get frames(){return frameNo;}, get keySel(){return kSel;}, get edit(){return edit;}, ready:loadFonts().then(loadSaved).then(takeInbox), importText, goT, play, stop, select:id=>{sel=[id].flat().filter(Boolean);render();}, undo, redo, saveNow, addFiles, exportVideo, exportGif, exportPngs, framePNG, applyMove, applyLoop, addScene, canEncode, encodeGIF, parseD, subD, frame:(t, k=.25)=>{const[w, h]=evenK(k), c=el('canvas', {width:w, height:h});paint(c.getContext('2d'), w/comp().w, t);return c;}, corners:id=>cornersOf(layerOf(id)).map(p=>{const r=over.getBoundingClientRect(), q=toPx(p);return[r.left+q[0], r.top+q[1]];})};
+window.HatPipeLab={snap:()=>({id:project.id||'', name:project.name, data:serialize()}), apply:s=>importText(s)};
 })();
 </script>
+<style>
+/* r15-a: مناطق لمس - WCAG 2.5.8 */
+input[type=checkbox],input[type=radio]{min-inline-size:24px;min-block-size:24px}
+.chk,.chk.full{min-block-size:44px}
+</style>
+<style>
+/* r15-b: حلقة تركيز للأزرار المولّدة */
+[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+/* r15-b: العناصر اللي عليها onclick بس (div/h/span) بقت أزرار حقيقية للكيبورد */
+(function(){
+  var SEL='[onclick]:not(button):not(a):not(input):not(select):not(textarea):not(summary):not([role])';
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      el.setAttribute('role','button');
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+      if(el.__kbd) return;
+      el.__kbd=1;
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<script src="/ds.js" defer></script>
 </body>
 </html>

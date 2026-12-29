@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>بطاقات حتومي</title>
+<link rel="stylesheet" href="/fonts.css">
 <style>
 /* ---------- Design tokens (the only token block) ---------- */
 :root{
@@ -20,7 +21,7 @@
   --r-sm:12px; --r-md:14px; --r-lg:18px; --r-pill:99px;
   --tap:44px; --navh:66px; --shell:740px;
   --safe:env(safe-area-inset-bottom,0px);
-  --font:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --fs-sm:13px; --fs-md:15px; --fs-lg:18px; --fs-xl:23px; --fs-card:25px;
   --shadow:0 4px 16px rgba(25,45,35,.07);
 }
@@ -111,10 +112,27 @@ dialog::backdrop{background:rgba(10,25,18,.5)}
 @media(min-width:600px){dialog{margin:auto;border-radius:var(--r-lg)}}
 .toast{position:fixed;inset:auto var(--sp4) calc(var(--navh) + var(--safe) + var(--sp3));z-index:9;margin:auto;width:fit-content;max-width:calc(100% - 32px);padding:10px 18px;border-radius:var(--r-md);background:var(--text);color:var(--bg);font-size:var(--fs-md);text-align:center}
 </style>
+<link rel="stylesheet" href="/ds.css">
+<style id="v4-page">/* Hatoomi UI layer v4 — cards-engine.html (2026-12-27) */
+html.ds-v4-cards{--v4-page:1}
+html.ds-v4-cards main{max-width:780px;margin-inline:auto}
+html.ds-v4-cards .panel{border-radius:16px;padding:16px}
+html.ds-v4-cards .card{border-radius:16px}
+html.ds-v4-cards .prompt{font-size:1.12em;line-height:1.75}
+html.ds-v4-cards .btn,html.ds-v4-cards .seg .btn{min-height:44px;border-radius:12px}
+html.ds-v4-cards .row{gap:8px;flex-wrap:wrap}
+html.ds-v4-cards .stats{font-variant-numeric:tabular-nums}
+html.ds-v4-cards .top h1{font-size:19px}
+
+html.ds-v4-cards body{padding-bottom:calc(var(--navh) + 22px + env(safe-area-inset-bottom,0px))}
+html.ds-v4-cards .build-foot{display:block;text-align:center;font-size:12px;line-height:1.6;color:var(--muted);padding:12px 12px 6px;direction:rtl}
+</style>
 </head>
 <body>
 <header class="top" id="top"><h1>بطاقات حتومي</h1><span class="streak" id="streak"></span></header>
 <main id="main"></main>
+<footer class="build-foot" aria-label="رقم البناء">حتومي · بناء r23</footer>
+
 <nav id="nav" aria-label="التنقل"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <input type="file" id="filePick" aria-label="اختيار ملف" hidden>
@@ -869,5 +887,42 @@ load(); render(); mediaSweep();
 /* Small public API, also used by the tests. */
 window.HatoomiCards = { sm2, newCard, addDays, dayStr, streak, parseCsv, readCsv, csvText, ankiText, backupText, readBackup, applyBackup, addCsvNotes, clozeHtml, clozeNums, split, save, render, get state() { return S; } };
 </script>
+<style>
+/* r15-a: الثيم الداكن - نفس لوحة الثيم الداكن في german.html */
+html{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#07130f; --bg2:#0d1b16; --panel:#10201a; --panel2:#182e26;
+  --line:#5f8073; --line2:#5f8073; --line-strong:#5f8073; --hair:#5f8073;
+  --text:#e9f1ec; --ink:#e9f1ec; --muted:#9bb3a9;
+  --accent:#31c79a; --accent2:#6fe0bd; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
+  --gold:#d9b665; --gold-soft:#2e2410; --gold-tint:#2e2410;
+  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912; --danger:#ff9d8a; --danger-soft:#3a1912; --danger-tint:#3a1912;
+  --tint:#17392e; --wash:#17392e; --hard:#e6c069; --hard-tint:#2e2410; --easy:#8db8ff; --easy-tint:#12212e;
+  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
+  --scrim:rgba(0,0,0,.6); --shadow:0 6px 16px rgb(0 0 0 / .6);
+ }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#07130f; --bg2:#0d1b16; --panel:#10201a; --panel2:#182e26;
+  --line:#5f8073; --line2:#5f8073; --line-strong:#5f8073; --hair:#5f8073;
+  --text:#e9f1ec; --ink:#e9f1ec; --muted:#9bb3a9;
+  --accent:#31c79a; --accent2:#6fe0bd; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
+  --gold:#d9b665; --gold-soft:#2e2410; --gold-tint:#2e2410;
+  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912; --danger:#ff9d8a; --danger-soft:#3a1912; --danger-tint:#3a1912;
+  --tint:#17392e; --wash:#17392e; --hard:#e6c069; --hard-tint:#2e2410; --easy:#8db8ff; --easy-tint:#12212e;
+  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
+  --scrim:rgba(0,0,0,.6); --shadow:0 6px 16px rgb(0 0 0 / .6);
+}
+</style>
+<style>
+/* r15-a: حالات الأزرار */
+.btn.primary:hover{filter:brightness(.96)}
+.btn.primary:active{transform:scale(.97)}
+.btn.primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script src="/ds.js" defer></script>
 </body>
 </html>

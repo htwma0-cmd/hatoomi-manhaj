@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>الإنجليزية: الدروس</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
 <style>
 /* ===== Design tokens (the only :root block) ===== */
@@ -16,7 +23,7 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
   --r1:10px; --r2:16px; --tap:48px;
   --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
-  --font:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --shell:720px;
 }
 *{box-sizing:border-box}
@@ -52,6 +59,10 @@ svg{display:block}
 .today .primary{background:var(--on-accent);color:var(--accent-dark)}
 .today .big{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
 .notice{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r1);padding:var(--s3)}
+#voice-note{position:fixed;inset-inline:0;bottom:calc(72px + env(safe-area-inset-bottom,0px));margin:0 auto;width:calc(100% - 24px);max-width:var(--shell);z-index:20;box-shadow:0 6px 16px rgb(0 0 0 / .22);font-size:var(--fs-s);pointer-events:none}
+body.in-session #voice-note{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body.vn-open{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body.in-session.vn-open{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 
 /* Deck list */
 .decks{list-style:none;display:grid;gap:var(--s2);grid-template-columns:minmax(0,1fr)}
@@ -123,7 +134,7 @@ nav button[aria-current]{background:var(--accent-soft);color:var(--accent-dark);
 .accents{display:flex;gap:var(--s1);flex:none;direction:ltr}
 .chip2{display:inline-flex;align-items:center;gap:2px;padding:0 var(--s2);font-size:var(--fs-s);font-weight:600;border-color:var(--line)}
 .chip2 svg{width:18px;height:18px}
-.ipa{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif;color:var(--muted);font-weight:400}
+.ipa{font-family:'IBM Plex Sans Arabic',"Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif;color:var(--muted);font-weight:400}
 .text{font-size:1.0625rem;line-height:1.8;text-align:left} .text p+p{margin-top:var(--s3)}
 .text mark{background:var(--gold-soft);color:var(--gold);border-radius:4px;padding:0 3px}
 .ltr{direction:ltr;text-align:left}
@@ -162,9 +173,27 @@ h3{margin:0;font-size:var(--fs-m);line-height:1.5}
 .glossary{position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:var(--s2) 0;min-height:var(--tap);display:flex;align-items:center}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)} .checks li{display:flex;gap:var(--s2)}
 audio{width:100%}</style>
+<link rel="stylesheet" href="/ds.css">
+<style id="v4-page">/* Hatoomi UI layer v4 — english-trainer.html (2026-12-27) */
+html.ds-v4-english{--v4-page:1}
+html.ds-v4-english main{max-width:780px;margin-inline:auto;padding-inline:14px}
+html.ds-v4-english .panel{border-radius:16px}
+html.ds-v4-english .prompt{font-size:1.14em;line-height:1.75}
+html.ds-v4-english .fb{border-inline-start:4px solid var(--accent)}
+html.ds-v4-english .seg button,html.ds-v4-english .btn{min-height:44px;border-radius:12px}
+html.ds-v4-english .num,html.ds-v4-english .score{font-variant-numeric:tabular-nums}
+html.ds-v4-english nav>div{max-width:480px;margin-inline:auto}
+html.ds-v4-english .ltr{direction:ltr;text-align:start}
+html.ds-v4-english table{font-variant-numeric:tabular-nums}
+
+html.ds-v4-english body:not(.in-session){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html.ds-v4-english .build-foot{display:block;text-align:center;font-size:12px;line-height:1.6;color:var(--muted);padding:12px 12px 6px;direction:rtl}
+</style>
 </head>
 <body>
 <main id="app"></main>
+<footer class="build-foot" aria-label="رقم البناء">حتومي · بناء r23</footer>
+
 <nav id="nav" aria-label="التنقل الرئيسي" hidden></nav>
 <input id="file" type="file" accept="application/json,.json" aria-label="اختيار ملف التقدّم للاستيراد" hidden>
 
@@ -270,18 +299,31 @@ const soundBtn = (text, name) => !noVoice() && btn('استمع إلى ' + name, 
 // Two buttons: British and American
 const accentBtns = (text, name) => !noVoice() && h('div', { cls:'accents', role:'group', 'aria-label':'نطق ' + name },
   btn(`${name}، نطق بريطاني`, () => speak(text, { acc:'gb' }), 'chip2', svg(ICON.sound), 'UK'), btn(`${name}، نطق أمريكي`, () => speak(text, { acc:'us' }), 'chip2', svg(ICON.sound), 'US'));
-function voiceNotice() {
-  const text = noVoice() ? 'لا يوجد صوت إنجليزي على هذا الجهاز، لذلك يظهر النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الإنجليزية من إعدادات تحويل النص إلى كلام في جهازك.'
+function voiceNoteText() {
+  return noVoice() ? 'لا يوجد صوت إنجليزي على هذا الجهاز، لذلك يظهر النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الإنجليزية من إعدادات تحويل النص إلى كلام في جهازك.'
     : voiceState === 'unknown' && waited ? 'لم نجد قائمة أصوات على هذا الجهاز. إن لم تسمع شيئًا فاقرأ النص المكتوب، أو أضِف اللغة الإنجليزية من إعدادات تحويل النص إلى كلام.' : '';
+}
+function voiceNotice() {
+  const text = voiceNoteText();
   return h('p', { id:'voice-note', cls:'notice', role:'status', hidden:!text }, text);
 }
+// v1.6.8-r16: the notice is a fixed bottom bar outside the layout flow; it is patched in place and never inserted or redrawn after first paint.
+function paintVoiceNote() {
+  const n = document.getElementById('voice-note');
+  if (!n) { document.body.classList.remove('vn-open'); return; }
+  const text = voiceNoteText();
+  if (n.textContent !== text) n.textContent = text;
+  n.hidden = !text;
+  document.body.classList.toggle('vn-open', !!text);
+}
+
 // The computer may have only one of the two accents: say which button is using another voice
 const accentNote = () => { const miss = voiceState === 'ok' && (!voices.gb.length ? ['بريطاني', 'UK'] : !voices.us.length ? ['أمريكي', 'US'] : null); return miss && h('p', { cls:'small muted' }, `لا يوجد صوت ${miss[0]} على هذا الجهاز، فيستعمل زر `, en(miss[1]), ' صوتًا إنجليزيًا آخر.'); };
-function refreshVoice() { const before = voiceState; pickVoice(); if (voiceState !== before && typeof busy === 'function' && !busy()) render(); }
+function refreshVoice() { const before = voiceState; pickVoice(); if (voiceState !== before) paintVoiceNote(); }   // v1.6.8-r16: no full redraw on voiceschanged
 pickVoice();
 synth?.addEventListener?.('voiceschanged', refreshVoice);
-// The list can arrive late. If it is still empty after 3 seconds, say so without redrawing the page.
-setTimeout(() => { waited = true; refreshVoice(); $('voice-note')?.replaceWith(voiceNotice()); }, 3000);
+// v1.6.8-r16: after 3 seconds the fixed notice bar is filled in place (no insertion, no layout push).
+setTimeout(() => { waited = true; refreshVoice(); paintVoiceNote(); }, 3000);
 addEventListener('pagehide', stopSpeech);
 
 /* ===== Data files ===== */
@@ -791,7 +833,7 @@ function render() {
   const hash = location.hash.slice(1), [a, b, c] = hash.split('/'), u = a === 'unit' && UNIT.get(b), step = u && Object.hasOwn(STEPS, c || '');
   stopSpeech(); stopClock(); stopMic(); if (!step) L = null;
   const view = step ? stepScreen(u, c) : u ? lessonScreen(u) : a === 'level' && LV.includes(b) ? lessonsScreen(b) : hash === 'lessons' ? lessonsScreen(currentLevel()) : hash === 'refs' ? refsScreen() : hash === 'progress' ? progressScreen() : homeScreen();
-  typing = !!view.typing; $('app').replaceChildren(...view.nodes.flat(Infinity).filter(Boolean));
+  typing = !!view.typing; $('app').replaceChildren(...view.nodes.flat(Infinity).filter(Boolean)); paintVoiceNote();
   navBar(u || a === 'level' || hash === 'lessons' ? 'lessons' : 'home', step);
   scrollTo(0, 0); (view.focus || $('app').querySelector('h1'))?.focus({ preventScroll:true });
   if (view.say) speak(view.say); view.start?.();
@@ -800,5 +842,74 @@ addEventListener('hashchange', render);
 // Another tab changed the progress: reload it so that this tab does not overwrite it
 addEventListener('storage', e => { if (e.key === KEY && e.newValue && UNITS.length) { const r = clean(get(KEY)); if (r) { state = r.state; if (!busy()) render(); } } });
 boot(LV.map(fileOf), validCourse, files => { useFreeze(); setData(files); state = clean(get(KEY))?.state || blank(); render(); });</script>
+<style>
+/* r15-a: الثيم الداكن - نفس لوحة الثيم الداكن في german.html */
+html{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#07130f; --bg2:#0d1b16; --panel:#10201a; --panel2:#182e26;
+  --line:#5f8073; --line2:#5f8073; --line-strong:#5f8073; --hair:#5f8073;
+  --text:#e9f1ec; --ink:#e9f1ec; --muted:#9bb3a9;
+  --accent:#31c79a; --accent2:#6fe0bd; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
+  --gold:#d9b665; --gold-soft:#2e2410; --gold-tint:#2e2410;
+  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912; --danger:#ff9d8a; --danger-soft:#3a1912; --danger-tint:#3a1912;
+  --tint:#17392e; --wash:#17392e; --hard:#e6c069; --hard-tint:#2e2410; --easy:#8db8ff; --easy-tint:#12212e;
+  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
+  --scrim:rgba(0,0,0,.6); --shadow:0 6px 16px rgb(0 0 0 / .6);
+ }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#07130f; --bg2:#0d1b16; --panel:#10201a; --panel2:#182e26;
+  --line:#5f8073; --line2:#5f8073; --line-strong:#5f8073; --hair:#5f8073;
+  --text:#e9f1ec; --ink:#e9f1ec; --muted:#9bb3a9;
+  --accent:#31c79a; --accent2:#6fe0bd; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
+  --gold:#d9b665; --gold-soft:#2e2410; --gold-tint:#2e2410;
+  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912; --danger:#ff9d8a; --danger-soft:#3a1912; --danger-tint:#3a1912;
+  --tint:#17392e; --wash:#17392e; --hard:#e6c069; --hard-tint:#2e2410; --easy:#8db8ff; --easy-tint:#12212e;
+  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
+  --scrim:rgba(0,0,0,.6); --shadow:0 6px 16px rgb(0 0 0 / .6);
+}
+</style>
+<script id="r23-lang-dir">
+/* r23: لغة واتجاه المحتوى الأجنبي — النصوص الألمانية/الإنجليزية الخالصة تأخذ lang/dir=ltr،
+   وواجهة الصفحة العربية تبقى RTL. المحتوى داخل iframe لا يرث dir/lang من التطبيق. */
+(function(){
+  var L = /german/i.test(location.pathname) ? 'de' : 'en';
+  try{ document.documentElement.setAttribute('data-content-lang', L); }catch(e){}
+  function latinish(t){
+    var lat = (t.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+    var ar = (t.match(/[\u0600-\u06FF]/g) || []).length;
+    return lat >= 2 && lat >= ar * 2;
+  }
+  function mark(root){
+    try{
+      var all = (root || document).querySelectorAll('h1,h2,h3,h4,h5,p,li,td,th,button,label,summary,option,figcaption,strong,em,b,span,div,a');
+      for (var i = 0; i < all.length; i++){
+        var el = all[i];
+        if (el.getAttribute('lang') === L) continue;
+        if (el.getAttribute('dir') === 'rtl') continue;
+        var anc = el.closest ? el.closest('[lang="' + L + '"]') : null;
+        if (anc && anc !== el) continue;
+        var own = '';
+        for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) own += n.nodeValue;
+        own = own.replace(/\s+/g, ' ').trim();
+        if (own.length < 2 || !latinish(own)) continue;
+        el.setAttribute('lang', L);
+        el.setAttribute('dir', 'ltr');
+      }
+    }catch(e){}
+  }
+  function boot(){
+    mark(document);
+    try{ new MutationObserver(function(){ mark(document); }).observe(document.body, { childList: true, subtree: true }); }catch(e){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script src="/ds.js" defer></script>
+
+
 </body>
 </html>

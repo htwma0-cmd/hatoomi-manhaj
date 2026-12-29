@@ -1,55 +1,65 @@
 /* ============================================================
    Hatoomi design tokens. Values only: no element or page is styled here.
 
-   1. Base          sizes, fonts, motion, layers, and the first colours
+   0. Identity      MADAR — مَدار (r49 soft system): digital calm, spatial, precise, human
+   1. Base          sizes, fonts, motion, layers, the Madar palette (day)
    2. Night         html without .light (the live app's switch)
-   3. Day           html.light, or data-theme="light" on a standalone page
-   4. Designs       phone and desktop: B is the default, data-desk="a" or "c" picks another,
-                    data-desk="none" keeps the first look. The phone has its own measures at the end
-   5. Accents       data-accent="gold | blue | violet"
-   6. Paper         data-paper="paper | beige | night"
-   7. Quran font    data-qfont="naskh | scheherazade"
+   3. Frame         the measures of the desktop frame, read by desktop.css
+   4. Motion        the movement, the press effects and the Madar timings
+   5. Quran font    data-qfont="naskh | scheherazade"
+   6. Madar         type scale, orbit lines and dots, focus arc, surfaces
 
-   Sections 1, 2, 3, 5, 6 and 7 carry the names and values of <style id="ds-tokens"> in
-   index.html, so the phone looks the same with this file as without it.
-   Keep the order: accents and paper are the user's own choice and must win over section 4.
-   Every theme of section 4 weighs as much as an accent or a paper (:root plus one attribute):
-   more than day and night, and the accents and papers come later and win.
+   One identity only: Madar (day #F3F6FC ground with white surfaces and one
+   blue #3559D8; night #0D1424 with #8EA7FF). Day and night are the only
+   appearance choices. The Quran keeps its own calm reading face (Amiri).
+   The same names and values live in tokens.css and in <style id="ds-tokens">
+   in index.html, so the phone looks the same with this file as without it.
    ============================================================ */
 
 /* ---------- 1. Base ---------- */
 :root{
-  /* Colours */
-  --paper-ink:#eaf2ed;
-  --bg:#f7f4ed; --bg2:#efe9dc;
-  --panel:#ffffff; --panel-solid:#ffffff; --panel2:#f4efe4;
-  --line:rgba(18,48,36,.08); --line2:rgba(18,48,36,.16); --gold-line:rgba(160,115,35,.28);
-  --text:#15241e; --muted:#66796f;
-  --accent:#0f6b53; --accent2:#0b5340;
-  --gold:#8a6415; --gold2:#7d5a1a;
-  --danger:#b03a20;
-  --page-bg:#ffffff;
-  --nav-bg:rgba(255,255,255,.86); --nav-on:rgba(15,107,83,.10); --glass:rgba(255,255,255,.78);
+  /* Colours — Madar day: #F3F6FC ground · #FFFFFF surface · #17233D ink · #3559D8 primary */
+  --paper-ink:#17233D;
+  --bg:#F3F6FC; --bg2:#F3F6FC;
+  --panel:#FFFFFF; --panel-solid:#FFFFFF; --panel2:#EAF0FA; --surface-raised:#FFFFFF;
+  --line:#DCE4F1; --line2:#B9C8E0; --gold-line:#DCE4F1;
+  --edge:color-mix(in srgb,var(--line) 30%,transparent); /* surface step, not a drawn box: separation comes from surface tone and space */
+  --edge-strong:color-mix(in srgb,var(--line) 55%,transparent);
+  --text:#17233D; --muted:#606D87; --text-subtle:#8793A9;
+  --primary-hover:#2948BD; --primary-soft:#E8EDFF;
+  --accent:#3559D8; --accent2:#2948BD; --accent-hover:#2948BD; --accent-soft:#E8EDFF;
+  --secondary:#16A6A1; --secondary-soft:#E2F6F4;
+  --accent-lime:#C7E85A; --accent-lime-ink:#5E7A0E;
+  --gold:#B9822F; --gold2:#9E6E24;
+  --danger:#D65B69;
+  --page-bg:#F3F6FC;
+  --nav-bg:#FFFFFF; --nav-on:#E8EDFF; --glass:rgba(255,255,255,.9);
   /* Shell */
   --shell-max:740px; --navh:74px; --topbar-h:58px; --safe:env(safe-area-inset-bottom,0px);
   /* Spacing. The h steps are half steps */
   --sp-0:0px; --sp-1:4px; --sp-1h:6px; --sp-2:8px; --sp-2h:10px; --sp-3:12px;
   --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-7:32px; --sp-8:40px;
-  /* Corners */
-  --r-xs:10px; --r-sm:12px; --r-md:14px; --r-lg:18px; --r-xl:24px;
-  --r-pill:99px; --r-round:50%; --radius:22px;
-  /* Type */
-  --font-ui:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
-  --font-head:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;
+  /* Corners — Madar Soft r49: surfaces 30/24 · cards 24/20 · fields and buttons 16 · 999 only for pills */
+  --r-xs:14px; --r-sm:16px; --r-md:20px; --r-lg:24px; --r-xl:30px; --r-pill:999px; --radius:24px;
+  --r-round:50%;
+  /* Type — interface is IBM Plex Sans Arabic, never Amiri; the Quran keeps its own face */
+  --font-ui:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
+  --font-head:var(--font-ui);
   --font-quran:"Amiri Quran","Amiri",serif;
-  --font-serif:"Amiri",serif;
-  --fs-xs:12px; --fs-sm:13px; --fs-base:13.5px; --fs-md:14px; --fs-lg:15px; --fs-xl:17px;
-  --lh:1.72;
-  /* Shadows */
-  --shadow:0 18px 46px rgba(25,45,35,.12); --shadow-sm:0 4px 16px rgba(25,45,35,.07);
+  --font-reading:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;
+  --font-serif:"Hatoomi Naskh","Amiri","Noto Naskh Arabic",serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --fs-xs:12.5px; --fs-sm:13px; --fs-base:15px; --fs-md:16px; --fs-lg:21px; --fs-xl:28px; --fs-2xl:36px;
+  --lh:1.65;
+  /* Reading — 24px at 2.0, and the reader may set 28 or 32 (data-rsize) */
+  --reading-size:24px; --reading-lh:2;
+  /* Shadows — soft floating surfaces: a hairline contact plus two wide, low-alpha layers */
+  --shadow-sm:0 1px 2px rgb(23 35 61/3%);
+  --shadow:0 8px 30px rgb(23 35 61/6%);
+  --shadow-lg:0 16px 48px rgb(23 35 61/9%);
   /* Motion */
-  --dur-fast:120ms; --dur:220ms; --dur-slow:420ms;
-  --spring:cubic-bezier(.2,1.25,.35,1); --spring-soft:cubic-bezier(.34,1.45,.64,1);
+  --dur-fast:120ms; --dur:200ms; --dur-panel:160ms; --dur-page:200ms; --dur-progress:250ms; --dur-slow:420ms;
+  --spring:cubic-bezier(.2,1.15,.35,1); --spring-soft:cubic-bezier(.34,1.3,.64,1);
   --ease-in:cubic-bezier(.4,0,1,1); --ease:cubic-bezier(.2,.8,.2,1); --ease-out:cubic-bezier(.2,.8,.2,1);
   --stagger:32ms;
   /* Layers */
@@ -62,219 +72,155 @@
   --panel-2:var(--panel2); --font:var(--font-ui); --sh-1:var(--shadow-sm); --sh-2:var(--shadow);
   --select:var(--accent);
   --mono:ui-monospace,Consolas,monospace;
-  --stage:#e3ddcd;                             /* the table under a canvas */
+  --stage:#E6ECF7;                             /* the table under a canvas */
   --handle:#ffffff; --guide:#c2185b;           /* resize handles and snap lines */
-  --scrim:rgba(4,14,10,.55);                   /* behind a window or a sheet */
-  --line-strong:#7d7f70;                       /* edge of a field or a switch: 3:1 on every surface */
-  --on-accent:#ffffff;                         /* text on --accent */
-  --accent-soft:color-mix(in srgb,var(--accent) 10%,var(--panel-solid)); /* a chosen row or chip */
+  --scrim:rgba(13,20,36,.55);                  /* behind a window or a sheet */
+  --line-strong:#B9C8E0;                       /* edge of a field or a switch: 3:1 on every surface */
+  --on-accent:#FFFFFF;                         /* text on --accent */
 
   /* Added for the components */
-  --ok:#1c7a4a; --on-danger:#ffffff;
+  --ok:#168B78; --on-danger:#ffffff;
   --danger-soft:color-mix(in srgb,var(--danger) 10%,var(--panel-solid));
   --field:var(--panel-solid);                  /* ground of an input */
-  --focus:var(--accent); --focus-w:2px;        /* focus ring */
-  --primary:var(--accent); --on-primary:var(--on-accent); /* the main button. B paints it in ink */
+  --focus:var(--accent); --focus-w:3px;        /* focus ring */
+  --primary:var(--accent); --on-primary:var(--on-accent); /* the main button is the primary blue */
   --head-weight:700;
+  /* Wave 1 — semantic layers, state layers, elevation, focus, motion (2026-12-28) */
+  --success:#168B78; --on-success:#ffffff; --success-soft:#E2F6F4;
+  --warning:#B9822F; --on-warning:#ffffff; --warning-soft:#FAF1E3;
+  --info:#3559D8; --on-info:#ffffff; --info-soft:#E8EDFF;
+  --hover:rgba(53,89,216,.06); --press:rgba(53,89,216,.12); --disabled-opacity:.5;
+  --elev-0:none;
+  --elev-1:0 1px 2px rgb(23 35 61/3%);
+  --elev-2:0 8px 30px rgb(23 35 61/6%);
+  --elev-3:0 16px 48px rgb(23 35 61/9%);
+  --elev-4:0 24px 64px rgb(23 35 61/12%);
+  --focus-ring:0 0 0 3px color-mix(in srgb,#7894FF 45%,transparent);
+  --focus-ring-color:#7894FF;
+  --focus-offset:2px;
+  --dur-0:0ms; --dur-micro:120ms; --motion-fast:var(--dur-fast); --motion-base:var(--dur); --motion-slow:var(--dur-slow);
+  --motion-standard:var(--ease); --motion-emphasized:var(--spring); --motion-exit:var(--ease-in);
+  color-scheme:light;
+}
+
+/* ---------- 6. Madar Soft (r49) ----------
+   The Madar Soft layer (r48 Madar + r49 soft surfaces): a type scale for the interface, hairline orbit rules,
+   surface modules and the focus arc. Names only — no element is styled here. */
+:root{
+  /* Ink and paper */
+  --ink:#17233D; --ink-soft:#2C3A5C;
+  --paper:#FFFFFF; --paper-warm:#EAF0FA;
+  --surface-0:var(--bg); --surface-1:var(--panel); --surface-2:var(--panel2);
+  --hairline:var(--line); --hairline-strong:var(--line2);
+  --rule-ink:var(--text);
+  /* Madar type scale — interface is IBM Plex (no Amiri); 12 / 13 / 15 / 16 / 21 / 28 / 36 */
+  --fs-display:clamp(34px,7vw,44px);
+  --fs-h1:clamp(28px,5.4vw,34px);
+  --fs-h2:clamp(20px,3.4vw,23px); --fs-h3:clamp(16px,2.6vw,17px); --fs-h4:15px;
+  --fs-kicker:12.5px; --fs-meta:14px; --fs-body:15px; --fs-lead:16px; --fs-caption:12.5px; --fs-num:clamp(32px,6vw,40px);
+  --lh-display:1.18; --lh-title:1.4; --lh-body:1.65;
+  --track-kicker:.08em; --track-title:0;
+  --fw-display:700; --fw-title:600; --fw-body:400; --fw-num:600;
+  --font-display:var(--font-ui);
+  --num:var(--font-ui);
+  /* Rhythm */
+  --gap-xs:6px; --gap-sm:10px; --gap-md:16px; --gap-lg:28px; --gap-xl:40px;
+  --pad-card:clamp(20px,3.2vw,28px); --pad-card-sm:clamp(16px,2.4vw,20px); --pad-sheet:24px;
+  --space-section:clamp(28px,5vw,40px); --space-item:clamp(14px,2.4vw,20px);
+  --rule-h:1px; --rule-w:3px;
+  --measure:62ch;
+  /* Signature: orbit line and dot, focus arc, quiet selection */
+  --kicker-rule:var(--secondary);
+  --selection:color-mix(in srgb,var(--accent) 16%,transparent);
+  --sheen:linear-gradient(100deg,color-mix(in srgb,var(--accent) 5%,transparent),transparent 58%);
+  --hero-wash:var(--panel);
+  --nav-shadow:0 8px 24px rgb(23 35 61/10%);
+  --side-w:224px;
+  --orbit:color-mix(in srgb,var(--line2) 52%,transparent); --orbit-dot:var(--accent);
+  --arc:var(--accent); --arc-w:2px;
+  --sheen-soft:linear-gradient(180deg,color-mix(in srgb,var(--panel) 92%,var(--accent) 8%),var(--panel) 38%);
+  --press-scale:.985;
+  --motion-page:200ms; --motion-panel:160ms; --motion-btn:120ms; --motion-progress:250ms;
+  /* Worlds: one colour per world, the same in day and night */
+  --world-command:var(--accent); --world-learning:var(--secondary); --world-creative:var(--accent-lime-ink); --world-personal:#6B5BD6;
 }
 
 /* ---------- 2. Night ---------- */
 html:not(.light):where(:not([data-theme="light"])){
-  --bg:#07130f; --bg2:#0b1a15;
-  --panel:rgba(16,32,26,.92); --panel-solid:#10201a; --panel2:#152a22;
-  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.14); --gold-line:rgba(216,178,95,.22);
-  --text:#e9f1ec; --muted:#8ba59a;
-  --accent:#31c79a; --accent2:#0f7b5f;
-  --gold:#d9b665; --gold2:#b9934a;
-  --danger:#ff8a7a;
-  --page-bg:#0b0f11;
-  --shadow:0 18px 50px rgba(0,0,0,.45); --shadow-sm:0 6px 20px rgba(0,0,0,.25);
-  --nav-bg:rgba(10,22,17,.86); --nav-on:rgba(49,199,154,.14); --glass:rgba(12,26,20,.72);
-  --stage:#040b09; --guide:#ff7eb0; --line-strong:#6f9183;
-  --on-accent:#04140e; --on-danger:#2a0503; --ok:#6fc894;
+  --bg:#0D1424; --bg2:#0D1424;
+  --panel:#151F35; --panel-solid:#151F35; --panel2:#1C2942; --surface-raised:#202E49;
+  --line:#2A3852; --line2:#40516F; --gold-line:#2A3852;
+  --text:#EAF0FF; --paper-ink:#EAF0FF; --muted:#A3B0C8; --text-subtle:#7F8DA8;
+  --primary:#8EA7FF; --primary-hover:#A9B9FF; --primary-soft:#202D50;
+  --accent:#8EA7FF; --accent2:#A9B9FF; --accent-hover:#A9B9FF; --accent-soft:#202D50;
+  --secondary:#50D6C8; --secondary-soft:#183A40;
+  --accent-lime:#D5F078; --accent-lime-ink:#D5F078;
+  --gold:#E8BD72; --gold2:#D3A457;
+  --danger:#F0808D; --on-danger:#2A0B10;
+  --page-bg:#0D1424;
+  --shadow-sm:0 1px 2px rgb(0 0 0/10%);
+  --shadow:0 8px 30px rgb(0 0 0/26%);
+  --shadow-lg:0 16px 48px rgb(0 0 0/34%);
+  --edge:color-mix(in srgb,var(--line) 45%,transparent); --edge-strong:color-mix(in srgb,var(--line) 80%,transparent);
+  --nav-bg:#151F35; --nav-on:#202D50; --glass:rgba(13,20,36,.9);
+  --stage:#0A1020; --guide:#ff7eb0; --line-strong:#40516F;
+  --on-accent:#0D1424; --on-primary:#0D1424; --ok:#50D6C8;
+  --success:#50D6C8; --on-success:#06201B; --success-soft:#183A40;
+  --warning:#E8BD72; --on-warning:#2A1C05; --warning-soft:#33270F;
+  --info:#8EA7FF; --on-info:#0D1424; --info-soft:#202D50;
+  --hover:rgba(234,240,255,.07); --press:rgba(234,240,255,.13);
+  --elev-1:0 1px 2px rgb(0 0 0/10%);
+  --elev-2:0 8px 30px rgb(0 0 0/26%);
+  --elev-3:0 16px 48px rgb(0 0 0/34%);
+  --elev-4:0 24px 64px rgb(0 0 0/40%);
+  --focus-ring:0 0 0 3px color-mix(in srgb,#A9B9FF 45%,transparent);
+  --focus-ring-color:#A9B9FF;
+  --ink:#EAF0FF; --ink-soft:#C9D3E6;
+  --paper:#151F35; --paper-warm:#1C2942;
+  --surface-0:var(--bg); --surface-1:var(--panel); --surface-2:var(--panel2);
+  --hairline:var(--line); --hairline-strong:var(--line2);
+  --rule-ink:var(--text);
+  --scrim:rgba(0,0,0,.62);
+  --selection:color-mix(in srgb,var(--accent) 30%,transparent);
+  --sheen:linear-gradient(100deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 58%);
+  --hero-wash:var(--panel);
+  --nav-shadow:0 8px 24px rgb(0 0 0/35%);
+  --world-command:var(--accent); --world-learning:var(--secondary); --world-creative:var(--accent-lime-ink); --world-personal:#B3A6FF;
+  color-scheme:dark;
 }
 
-/* ---------- 3. Day ---------- */
-html.light,:root:where([data-theme="light"]){
-  --bg:#f5f2e9; --bg2:#fbf9f3;
-  --panel:rgba(255,255,255,.94); --panel-solid:#ffffff; --panel2:#f3efe3;
-  --line:rgba(20,50,40,.09); --line2:rgba(20,50,40,.16); --gold-line:rgba(150,110,30,.28);
-  --text:#14261f; --muted:#52695e;
-  --accent:#0f7b5f; --accent2:#0a5e48;
-  --gold:#8a6415; --gold2:#7d5c15;
-  --page-bg:#ffffff;
-  --shadow:0 16px 40px rgba(40,60,45,.14); --shadow-sm:0 4px 14px rgba(40,60,45,.08);
-  --nav-bg:rgba(255,255,255,.92); --glass:rgba(255,255,255,.82);
-  --paper-ink:#16261f;
-  color-scheme:light;
-}
-
-/* ---------- 4. Designs ----------
-   The colours, type and corners of the three desktop samples, under the app's own names.
-   --desk-* are the measures of the frame, read by desktop.css */
+/* ---------- 3. Frame ----------
+   The measures of the desktop frame, read by desktop.css */
 @media all{
   :root{
-    --desk-side:232px;                         /* menu column */
-    --desk-pad:clamp(24px,2.8vw,52px);         /* air beside the content */
+    --desk-side:264px;                         /* menu column (the panel is 248px and floats 16px off the edge) */
+    --desk-pad:clamp(22px,2.6vw,48px);         /* air beside the content */
     --desk-content:1180px;                     /* widest content column */
     --desk-text:820px;                         /* widest column of running text */
-    --desk-gap:20px;
-    --desk-rule:0px;                           /* thick rule under a heading */
-    --desk-hero:42px; --desk-title:30px; --desk-nav:16px; --desk-num:46px;
+    --desk-gap:18px;
+    --desk-rule:3px;                           /* the mark beside a heading */
+    --desk-hero:36px; --desk-title:28px; --desk-nav:17px; --desk-num:44px;
   }
-
-  /* B, editorial: white ground, ink, one rubric red. Type size and rules carry the order. The default */
-  :root:not([data-desk="a"],[data-desk="c"],[data-desk="none"]){
-    --bg:#ffffff; --bg2:#ffffff; --page-bg:#ffffff;
-    --panel:#ffffff; --panel-solid:#ffffff; --panel2:#f1f2f5; --stage:#e8e9ed;
-    --line:#c9ccd3; --line2:#a3a8b3; --line-strong:#14161c; --gold-line:#c9ccd3;
-    --text:#14161c; --paper-ink:#14161c; --muted:#565b66;
-    --accent:#b3121d; --accent2:#8c0d16; --on-accent:#ffffff;
-    --gold:#7a5512; --gold2:#64450d; --danger:#b3121d; --on-danger:#ffffff; --ok:#1c7a4a;
-    --nav-bg:#ffffff; --nav-on:rgba(179,18,29,.08); --glass:rgba(255,255,255,.94);
-    --shadow:0 0 0 transparent; --shadow-sm:0 0 0 transparent;
-    --r-xs:0px; --r-sm:0px; --r-md:0px; --r-lg:0px; --r-xl:0px; --r-pill:0px; --radius:0px;
-    --font-ui:"Hatoomi Naskh","Amiri","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;
-    --font-head:var(--font-ui);
-    --focus-w:3px; --primary:var(--text); --on-primary:var(--bg);
-    --desk-rule:6px; --desk-hero:112px; --desk-title:34px; --desk-nav:21px; --desk-num:74px;
-    color-scheme:light;
-  }
-  :root:not(.light,[data-theme="light"],[data-desk="a"],[data-desk="c"],[data-desk="none"]){
-    --bg:#131418; --bg2:#131418; --page-bg:#131418;
-    --panel:#131418; --panel-solid:#131418; --panel2:#1f2127; --stage:#1f2127;
-    --line:#3d4049; --line2:#5c606b; --line-strong:#f1efe8; --gold-line:#3d4049;
-    --text:#f1efe8; --paper-ink:#f1efe8; --muted:#a9adb6;
-    --accent:#ff8279; --accent2:#e0635a; --on-accent:#2a0503;
-    --gold:#dcb96a; --gold2:#c39d4c; --danger:#ff8279; --on-danger:#2a0503; --ok:#6fc894;
-    --nav-bg:#131418; --nav-on:rgba(255,130,121,.14); --glass:rgba(19,20,24,.94);
-    color-scheme:dark;
-  }
-
-  /* A, calm: white space, hairlines, one quiet green */
-  :root[data-desk="a"]{
-    --bg:#f6f8f7; --bg2:#f6f8f7; --page-bg:#ffffff;
-    --panel:#f6f8f7; --panel-solid:#ffffff; --panel2:#e7eeea; --stage:#dfe6e2;
-    --line:#dce3df; --line2:#c0cbc5; --line-strong:#74857d; --gold-line:#dce3df;
-    --text:#1c2924; --paper-ink:#1c2924; --muted:#56655e;
-    --accent:#17614c; --accent2:#114a3a; --on-accent:#ffffff;
-    --gold:#7a5a17; --gold2:#654a12; --danger:#a8351d; --on-danger:#ffffff; --ok:#1a7a54;
-    --nav-bg:#f6f8f7; --nav-on:#e7eeea; --glass:rgba(246,248,247,.94);
-    --shadow:0 20px 40px -24px rgba(0,0,0,.45); --shadow-sm:0 0 0 transparent;
-    --r-xs:6px; --r-sm:8px; --r-md:10px; --r-lg:12px; --r-xl:12px; --radius:12px;
-    --font-ui:"Segoe UI","SF Arabic","Noto Sans Arabic",system-ui,sans-serif;
-    --font-head:var(--font-ui); --head-weight:300;
-    --desk-side:220px; --desk-pad:clamp(28px,3.4vw,64px); --desk-content:1120px; --desk-gap:24px;
-    color-scheme:light;
-  }
-  :root[data-desk="a"]:where(:not(.light,[data-theme="light"])){
-    --bg:#101614; --bg2:#101614; --page-bg:#101614;
-    --panel:#101614; --panel-solid:#161e1b; --panel2:#1a2420; --stage:#0a0f0d;
-    --line:#2a3530; --line2:#41504a; --line-strong:#75877f; --gold-line:#2a3530;
-    --text:#dfe8e3; --paper-ink:#dfe8e3; --muted:#93a39b;
-    --accent:#7cc4aa; --accent2:#5fa68d; --on-accent:#0c1f18;
-    --gold:#d5b56c; --gold2:#b99a52; --danger:#ff9484; --on-danger:#2a0503; --ok:#5fc596;
-    --nav-bg:#101614; --nav-on:#1a2420; --glass:rgba(16,22,20,.94);
-    color-scheme:dark;
-  }
-
-  /* C, warm cards: white ground, cards washed with the hue of the chosen accent */
-  :root[data-desk="c"]{
-    --desk-hue:170;
-    --bg:#ffffff; --bg2:#ffffff; --page-bg:#ffffff;
-    --panel:oklch(.97 .008 var(--desk-hue)); --panel-solid:#ffffff; --panel2:oklch(.93 .034 var(--desk-hue));
-    --stage:oklch(.905 .016 var(--desk-hue));
-    --line:oklch(.905 .016 var(--desk-hue)); --line2:oklch(.83 .024 var(--desk-hue));
-    --line-strong:oklch(.6 .03 var(--desk-hue)); --gold-line:oklch(.905 .016 var(--desk-hue));
-    --text:oklch(.25 .03 var(--desk-hue)); --paper-ink:oklch(.25 .03 var(--desk-hue));
-    --muted:oklch(.49 .026 var(--desk-hue));
-    --accent:#0f6b53; --accent2:#0b5340; --on-accent:#ffffff;
-    --gold:#7a5a17; --gold2:#654a12; --danger:#a8351d; --on-danger:#ffffff; --ok:#3f7024;
-    --nav-bg:oklch(.97 .008 var(--desk-hue)); --nav-on:oklch(.93 .034 var(--desk-hue)); --glass:rgba(255,255,255,.94);
-    --shadow:0 1px 0 var(--line),0 14px 28px -20px oklch(.45 .05 var(--desk-hue)/.28); --shadow-sm:0 0 0 transparent;
-    --r-xs:10px; --r-sm:14px; --r-md:16px; --r-lg:20px; --r-xl:24px; --radius:24px;
-    --font-ui:"Dubai","SF Arabic Rounded","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
-    --font-head:var(--font-ui);
-    --focus-w:3px;
-    --desk-side:248px; --desk-pad:20px; --desk-content:1240px; --desk-gap:14px; --desk-hero:36px;
-    --desk-lamp:#ffd98f;                       /* the light in the arch */
-    color-scheme:light;
-  }
-  :root[data-desk="c"]:where(:not(.light,[data-theme="light"])){
-    --bg:oklch(.18 .02 var(--desk-hue)); --bg2:oklch(.18 .02 var(--desk-hue)); --page-bg:oklch(.18 .02 var(--desk-hue));
-    --panel:oklch(.215 .024 var(--desk-hue)); --panel-solid:oklch(.25 .027 var(--desk-hue));
-    --panel2:oklch(.3 .04 var(--desk-hue)); --stage:oklch(.15 .015 var(--desk-hue));
-    --line:oklch(.35 .032 var(--desk-hue)); --line2:oklch(.44 .036 var(--desk-hue));
-    --line-strong:oklch(.65 .035 var(--desk-hue)); --gold-line:oklch(.35 .032 var(--desk-hue));
-    --text:oklch(.95 .012 var(--desk-hue)); --paper-ink:oklch(.95 .012 var(--desk-hue));
-    --muted:oklch(.755 .03 var(--desk-hue));
-    --accent:oklch(.8 .1 var(--desk-hue)); --accent2:oklch(.7 .1 var(--desk-hue)); --on-accent:oklch(.2 .04 var(--desk-hue));
-    --gold:#dcb96a; --gold2:#c39d4c; --danger:#ff9484; --on-danger:#2a0503; --ok:#a6cf7e;
-    --nav-bg:oklch(.215 .024 var(--desk-hue)); --nav-on:oklch(.345 .05 var(--desk-hue)); --glass:oklch(.18 .02 var(--desk-hue)/.94);
-    color-scheme:dark;
-  }
-  :root[data-desk="c"][data-accent="gold"]{--desk-hue:80}
-  :root[data-desk="c"][data-accent="blue"]{--desk-hue:250}
-  :root[data-desk="c"][data-accent="violet"]{--desk-hue:290}
-
-  /* The live accents are day colours. At night the desktop uses a lighter step of the same hue */
-  :root:root[data-accent="gold"]:not(.light,[data-theme="light"],[data-desk="none"],[data-paper]){--accent:#dcb96a;--accent2:#c39d4c;--nav-on:rgba(220,185,106,.16);--on-accent:#241a04;--gold:#7cc4aa;--gold2:#5fa68d}
-  :root:root[data-accent="blue"]:not(.light,[data-theme="light"],[data-desk="none"],[data-paper]){--accent:#8cc0f0;--accent2:#6aa5dc;--nav-on:rgba(140,192,240,.16);--on-accent:#06182a;--gold:#dcb96a;--gold2:#c39d4c}
-  :root:root[data-accent="violet"]:not(.light,[data-theme="light"],[data-desk="none"],[data-paper]){--accent:#bdb0f2;--accent2:#a192e0;--nav-on:rgba(189,176,242,.16);--on-accent:#150e33;--gold:#dcb96a;--gold2:#c39d4c}
-
-  /* A paper has its own ground, so its red follows the paper and not day or night */
-  :root:root:is([data-paper="paper"],[data-paper="beige"]):not([data-desk="none"]){--danger:#a03018;--on-danger:#ffffff}
-  :root:root[data-paper="beige"]:not([data-desk="none"]){--gold:#7d5a1a;--gold2:#64450d}
-  :root:root[data-paper="night"]:not([data-desk="none"]){--danger:#ff8a7a;--on-danger:#2a0503}
 }
 
 /* Measures on a phone */
 @media (max-width:1023px){
-  :root:root:root:not([data-desk="none"]){--desk-side:0px;--desk-pad:16px;--desk-gap:12px;--desk-hero:27px;--desk-title:21px;--desk-nav:17px;--desk-num:32px}
-  :root:root:root:not([data-desk="a"],[data-desk="c"],[data-desk="none"]){--desk-rule:4px;--desk-hero:44px;
-    --font-ui:"Hatoomi Naskh","Noto Naskh Arabic","Amiri","Geeza Pro",serif} /* Noto Naskh reads better than Amiri at phone sizes */
+  :root{--desk-side:0px;--desk-pad:16px;--desk-gap:12px;--desk-rule:2px;--desk-hero:28px;--desk-title:21px;--desk-nav:16px;--desk-num:30px}
 }
 
-/* ---------- 5. Accents ---------- */
-:root[data-accent="gold"]{--accent:#8a6415;--accent2:#6f5010;--nav-on:rgba(138,100,21,.12);--gold:#0f6b53;--gold2:#0b5340;--on-accent:#ffffff}
-:root[data-accent="blue"]{--accent:#1c5d99;--accent2:#154a7a;--nav-on:rgba(28,93,153,.11);--gold:#8a6415;--gold2:#7d5a1a;--on-accent:#ffffff}
-:root[data-accent="violet"]{--accent:#5b4b9a;--accent2:#473a7a;--nav-on:rgba(91,75,154,.11);--gold:#8a6415;--gold2:#7d5a1a;--on-accent:#ffffff}
-
-/* ---------- 6. Paper ---------- */
-:root[data-paper="paper"]{
-  --bg:#f7f3ea; --bg2:#eee6d6; --panel:#fffdf8; --panel-solid:#fffdf8; --panel2:#f4eddd;
-  --line:rgba(70,55,30,.10); --line2:rgba(70,55,30,.20); --gold-line:rgba(150,110,30,.28);
-  --text:#2a2118; --muted:#6d604a; --accent:#0f6b53; --accent2:#0b5340; --gold:#8a6415; --gold2:#7d5a1a;
-  --page-bg:#fbf6e9; --nav-bg:rgba(255,253,248,.9); --nav-on:rgba(15,107,83,.10); --glass:rgba(255,253,248,.82);
-  --shadow:0 16px 40px rgba(60,45,20,.14); --shadow-sm:0 4px 14px rgba(60,45,20,.08);
-  --paper-ink:#2a2118; color-scheme:light;
-  --on-accent:#ffffff; --ok:#1c7a4a; --line-strong:#81745c; --stage:#e4dac5; --guide:#c2185b;
-}
-:root[data-paper="beige"]{
-  --bg:#f1e6d0; --bg2:#e9dcc0; --panel:#fbf3e2; --panel-solid:#fbf3e2; --panel2:#f0e4cc;
-  --line:rgba(90,70,40,.14); --line2:rgba(90,70,40,.24); --gold-line:rgba(150,110,30,.30);
-  --text:#2c2214; --muted:#6d5c41; --accent:#0f6b53; --accent2:#0b5340; --gold:#8a6415; --gold2:#7d5a1a;
-  --page-bg:#f8efd9; --nav-bg:rgba(251,243,226,.9); --nav-on:rgba(15,107,83,.10); --glass:rgba(251,243,226,.84);
-  --shadow:0 16px 40px rgba(80,60,30,.16); --shadow-sm:0 4px 14px rgba(80,60,30,.10);
-  --paper-ink:#2c2214; color-scheme:light;
-  --on-accent:#ffffff; --ok:#196b41; --line-strong:#7a6a4d; --stage:#ddcfb1; --guide:#c2185b;
-}
-:root[data-paper="night"]{
-  --bg:#050b12; --bg2:#0a1420; --panel:rgba(13,23,36,.94); --panel-solid:#0d1724; --panel2:#122033;
-  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.14); --gold-line:rgba(216,178,95,.22);
-  --text:#e7eef6; --muted:#8ea2b8; --accent:#46d0a2; --accent2:#0f7b5f; --gold:#d9b665; --gold2:#b9934a;
-  --page-bg:#060d15; --nav-bg:rgba(8,16,26,.9); --nav-on:rgba(70,208,162,.14); --glass:rgba(9,17,27,.75);
-  --shadow:0 18px 50px rgba(0,0,0,.5); --shadow-sm:0 6px 20px rgba(0,0,0,.3);
-  --paper-ink:#e7eef6; color-scheme:dark;
-  --on-accent:#04140e; --ok:#6fc894; --line-strong:#66809c; --stage:#02060a; --guide:#ff7eb0;
-}
-
-/* ---------- 7. Quran font ---------- */
+/* ---------- 4. Quran font ---------- */
 :root[data-qfont="naskh"]{--font-quran:'Noto Naskh Arabic','Amiri Quran',serif}
 :root[data-qfont="scheherazade"]{--font-quran:'Scheherazade New','Amiri Quran',serif}
 
-/* Sakkal Majalla draws small for its size. This copy is enlarged, so that a 13px label
-   of the app stays readable in B. It uses the font of the computer and downloads nothing.
-   Without it B falls back to Amiri, which the app already loads */
-@font-face{font-family:"Hatoomi Naskh";src:local("Sakkal Majalla"),local("SakkalMajalla");size-adjust:132%;ascent-override:92%;descent-override:42%;font-weight:400}
-@font-face{font-family:"Hatoomi Naskh";src:local("Sakkal Majalla Bold"),local("SakkalMajalla-Bold");size-adjust:132%;ascent-override:92%;descent-override:42%;font-weight:700}
+/* Reading size: 24 by default, the reader may set 28 or 32 */
+:root[data-rsize="24"]{--reading-size:24px}
+:root[data-rsize="28"]{--reading-size:28px}
+:root[data-rsize="32"]{--reading-size:32px}
+/* QREAD r53: قياس ومسافات القراءة المشتركة (مصدر واحد لكل أقسام القرآن) */
+:root{--read-measure:760px;--read-pad:clamp(8px,1.6vw,16px) clamp(18px,5.5vw,46px) clamp(20px,3vw,34px);--read-ayah-gap:.14em;--dock-clear:calc(150px + var(--safe));--dock-clear-scroll:calc(162px + var(--safe))}
+
+
+/* Every @font-face (IBM Plex Sans Arabic, Amiri Quran, Amiri, Noto Naskh Arabic,
+   Scheherazade New, and Hatoomi Naskh from the device's Sakkal Majalla) lives in
+   /fonts.css and /assets/fonts. Both are served by the worker and cached offline;
+   no Google Fonts request is made. */

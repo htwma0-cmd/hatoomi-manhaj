@@ -11,6 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>حتومي للكمبيوتر: عيّنة C</title>
+<link rel="stylesheet" href="/fonts.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a33d1d'/%3E%3Cpath d='M10 26V15a6 6 0 0 1 12 0v11z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 /* ---------- Tokens: one colour structure for every identity ----------
@@ -32,7 +33,7 @@
   --tile:.94 .03; --mark:.46 .091;                      /* section colours: lightness and strength. --s is the hue */
   --cast:oklch(.45 .05 var(--h)/.28);
   --ok:#4a7d2c;                                         /* sync dot */
-  --font:"Dubai","SF Arabic Rounded","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --fs-s:14px; --fs:16px; --fs-l:19px; --fs-xl:29px; --fs-hero:36px;
   --r:24px; --r-s:16px; --gap:16px; --g:12px; --block:32px; --max:640px; --tap:48px;
   --shadow:0 1px 0 var(--line),0 14px 28px -20px var(--cast);

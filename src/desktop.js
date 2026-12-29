@@ -105,7 +105,7 @@
     side.addEventListener('keydown', keys);
     box.addEventListener('input', search);
   }
-  function open(fn) { var H = window.H; if (!H || !root.classList.contains('desk')) return; shut(); box.value = ''; search(); fn(H); sync(); }
+  function open(fn) { var H = window.H; if (!H || !root.classList.contains('desk')) return; shut(1); box.value = ''; search(); fn(H); sync(); }
   /* The drawer of the phone. It is a window over the page: the page behind cannot be reached until it closes */
   function phone() { return root.classList.contains('desk-phone'); }
   function drawer() {
@@ -113,12 +113,14 @@
     back = document.activeElement; side.hidden = veil.hidden = false; root.classList.add('desk-open');
     side.setAttribute('role', 'dialog'); side.setAttribute('aria-modal', 'true'); side.setAttribute('aria-label', 'القائمة');
     document.getElementById('app').inert = true; mark(); side.scrollTop = 0; side.querySelector('.desk-shut').focus();
+    try { window.__hatDlgSync && window.__hatDlgSync(); } catch (e) {}
   }
-  function shut() {
+  function shut(quiet) {
     if (!root.classList.contains('desk-open')) return;
     root.classList.remove('desk-open'); veil.hidden = true; side.hidden = phone(); document.getElementById('app').inert = false;
     ['role', 'aria-modal', 'aria-label'].forEach(function (n) { side.removeAttribute(n); });
     if (back && back.isConnected) back.focus({ preventScroll: true }); back = null;
+    if (!quiet) { try { window.__hatDlgSync && window.__hatDlgSync(); } catch (e) {} }
   }
   /* The app draws its bars anew on every render, so the button is put back each time */
   function bars() {

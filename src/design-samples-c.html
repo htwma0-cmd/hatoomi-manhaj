@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>حتومي: عيّنة تصميم</title>
+<link rel="stylesheet" href="/fonts.css">
 <style>
 /* ---------- Tokens: one colour structure for every identity ----------
    1. White is the ground.
@@ -27,7 +28,7 @@
   --lamp:#ffd98f; --arch:var(--lamp);                   /* what the arch opens on: daylight, or the night sky below */
   --tile:.94 .03; --mark:.46 .091;                      /* section colours: lightness and strength. --s is the hue */
   --cast:oklch(.45 .05 var(--h)/.28);
-  --font:"Dubai","SF Arabic Rounded","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --fs-s:14px; --fs:16px; --fs-l:20px; --fs-xl:29px;
   --r:24px; --r-s:16px; --gap:16px; --g:10px; --block:36px; --max:640px; --tap:48px;
   --shadow:0 1px 0 var(--line),0 14px 28px -20px var(--cast);
@@ -94,7 +95,7 @@ h2{font-size:var(--fs-l);font-weight:700;line-height:1.4}
 .tasks .done label{color:var(--muted);text-decoration:line-through}
 .tasks input[type=checkbox]{appearance:none;width:46px;height:46px;margin:0;flex:none;border:10px solid transparent;border-radius:18px;
   background:padding-box;box-shadow:inset 0 0 0 2px var(--accent-ink);cursor:pointer}
-.tasks input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 7px var(--accent),inset 0 0 0 14px var(--lamp)}
+.tasks input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 7px var(--lamp),inset 0 0 0 14px var(--accent)}
 .tasks form{display:flex;gap:8px;margin-top:8px}
 .tasks form input{flex:1;min-width:0;height:var(--tap);border:0;border-radius:var(--r-s);background:var(--card);padding:0 14px}
 .tasks form input::placeholder{color:var(--muted);opacity:1}

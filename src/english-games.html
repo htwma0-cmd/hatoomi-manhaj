@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>الإنجليزية: الألعاب</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
 <style>
 /* ===== Design tokens (the only :root block) ===== */
@@ -16,9 +23,25 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
   --r1:10px; --r2:16px; --tap:48px;
   --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
-  --font:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --shell:720px;
 }
+
+/* ===== UI layer v2 — الثيم الداكن (نفس لوحة الصفحات السبع): يتبع النظام، وdata-theme="light" يوقف التتبع ===== */
+html{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#07130f; --panel:#10201a; --panel2:#182e26; --line:rgba(159,195,178,.22); --line-strong:#5f8073;
+    --text:#e9f1ec; --muted:#9bb3a9; --accent:#31c79a; --accent-dark:#6fe0bd; --accent-soft:rgba(49,199,154,.16); --on-accent:#04140e;
+    --gold:#d9b665; --gold-soft:rgba(217,182,101,.16);
+    --ok:#7fdca6; --ok-soft:rgba(127,220,166,.14); --bad:#ff9d8a; --bad-soft:rgba(255,157,138,.14);}
+}
+html[data-theme="dark"]{
+    --bg:#07130f; --panel:#10201a; --panel2:#182e26; --line:rgba(159,195,178,.22); --line-strong:#5f8073;
+    --text:#e9f1ec; --muted:#9bb3a9; --accent:#31c79a; --accent-dark:#6fe0bd; --accent-soft:rgba(49,199,154,.16); --on-accent:#04140e;
+    --gold:#d9b665; --gold-soft:rgba(217,182,101,.16);
+    --ok:#7fdca6; --ok-soft:rgba(127,220,166,.14); --bad:#ff9d8a; --bad-soft:rgba(255,157,138,.14); color-scheme:dark}
+
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-m)/1.65 var(--font);padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
@@ -52,6 +75,10 @@ svg{display:block}
 .today .primary{background:var(--on-accent);color:var(--accent-dark)}
 .today .big{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
 .notice{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r1);padding:var(--s3)}
+#voice-note{position:fixed;inset-inline:0;bottom:calc(72px + env(safe-area-inset-bottom,0px));margin:0 auto;width:calc(100% - 24px);max-width:var(--shell);z-index:20;box-shadow:0 6px 16px rgb(0 0 0 / .22);font-size:var(--fs-s);pointer-events:none}
+body.in-session #voice-note{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body.vn-open{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body.in-session.vn-open{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 
 /* Deck list */
 .decks{list-style:none;display:grid;gap:var(--s2);grid-template-columns:minmax(0,1fr)}
@@ -123,7 +150,7 @@ nav button[aria-current]{background:var(--accent-soft);color:var(--accent-dark);
 .accents{display:flex;gap:var(--s1);flex:none;direction:ltr}
 .chip2{display:inline-flex;align-items:center;gap:2px;padding:0 var(--s2);font-size:var(--fs-s);font-weight:600;border-color:var(--line)}
 .chip2 svg{width:18px;height:18px}
-.ipa{font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif;color:var(--muted);font-weight:400}
+.ipa{font-family:'IBM Plex Sans Arabic',"Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif;color:var(--muted);font-weight:400}
 .text{font-size:1.0625rem;line-height:1.8;text-align:left} .text p+p{margin-top:var(--s3)}
 .text mark{background:var(--gold-soft);color:var(--gold);border-radius:4px;padding:0 3px}
 .ltr{direction:ltr;text-align:left}
@@ -194,9 +221,27 @@ label{display:grid;gap:var(--s1)}
 .cross{display:grid;gap:3px;justify-content:center} .cross .cell{position:relative;border-width:1px;border-radius:5px;font-size:1rem} .cross b{font-weight:700} .cross i{position:absolute;top:0;left:3px;font-size:.625rem;font-style:normal;font-weight:400;color:var(--muted);line-height:1.3} .cross .good i{color:inherit} .cross .sel:not(.good){background:var(--gold-soft);border-color:var(--gold)} .cross .sel.good{outline:2px solid var(--gold)}
 .chip.letter{min-width:44px;font-size:var(--fs-l);justify-content:center} .chain{min-height:1.6em;text-align:center} .cards.two-up{grid-template-columns:repeat(2,minmax(0,1fr))} .cards.two-up button{min-height:64px}
 </style>
+<link rel="stylesheet" href="/ds.css">
+<style id="v4-page">/* Hatoomi UI layer v4 — english-games.html (2026-12-27) */
+html.ds-v4-english{--v4-page:1}
+html.ds-v4-english main{max-width:780px;margin-inline:auto;padding-inline:14px}
+html.ds-v4-english .panel{border-radius:16px}
+html.ds-v4-english .prompt{font-size:1.14em;line-height:1.75}
+html.ds-v4-english .fb{border-inline-start:4px solid var(--accent)}
+html.ds-v4-english .seg button,html.ds-v4-english .btn{min-height:44px;border-radius:12px}
+html.ds-v4-english .num,html.ds-v4-english .score{font-variant-numeric:tabular-nums}
+html.ds-v4-english nav>div{max-width:480px;margin-inline:auto}
+html.ds-v4-english .ltr{direction:ltr;text-align:start}
+html.ds-v4-english table{font-variant-numeric:tabular-nums}
+
+html.ds-v4-english body:not(.in-session){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html.ds-v4-english .build-foot{display:block;text-align:center;font-size:12px;line-height:1.6;color:var(--muted);padding:12px 12px 6px;direction:rtl}
+</style>
 </head>
 <body>
 <main id="app"></main>
+<footer class="build-foot" aria-label="رقم البناء">حتومي · بناء r23</footer>
+
 <nav id="nav" aria-label="التنقل الرئيسي" hidden></nav>
 <input id="file" type="file" accept="application/json,.json" aria-label="اختيار ملف التقدّم للاستيراد" hidden>
 
@@ -302,18 +347,31 @@ const soundBtn = (text, name) => !noVoice() && btn('استمع إلى ' + name, 
 // Two buttons: British and American
 const accentBtns = (text, name) => !noVoice() && h('div', { cls:'accents', role:'group', 'aria-label':'نطق ' + name },
   btn(`${name}، نطق بريطاني`, () => speak(text, { acc:'gb' }), 'chip2', svg(ICON.sound), 'UK'), btn(`${name}، نطق أمريكي`, () => speak(text, { acc:'us' }), 'chip2', svg(ICON.sound), 'US'));
-function voiceNotice() {
-  const text = noVoice() ? 'لا يوجد صوت إنجليزي على هذا الجهاز، لذلك يظهر النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الإنجليزية من إعدادات تحويل النص إلى كلام في جهازك.'
+function voiceNoteText() {
+  return noVoice() ? 'لا يوجد صوت إنجليزي على هذا الجهاز، لذلك يظهر النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الإنجليزية من إعدادات تحويل النص إلى كلام في جهازك.'
     : voiceState === 'unknown' && waited ? 'لم نجد قائمة أصوات على هذا الجهاز. إن لم تسمع شيئًا فاقرأ النص المكتوب، أو أضِف اللغة الإنجليزية من إعدادات تحويل النص إلى كلام.' : '';
+}
+function voiceNotice() {
+  const text = voiceNoteText();
   return h('p', { id:'voice-note', cls:'notice', role:'status', hidden:!text }, text);
 }
+// v1.6.8-r16: the notice is a fixed bottom bar outside the layout flow; it is patched in place and never inserted or redrawn after first paint.
+function paintVoiceNote() {
+  const n = document.getElementById('voice-note');
+  if (!n) { document.body.classList.remove('vn-open'); return; }
+  const text = voiceNoteText();
+  if (n.textContent !== text) n.textContent = text;
+  n.hidden = !text;
+  document.body.classList.toggle('vn-open', !!text);
+}
+
 // The computer may have only one of the two accents: say which button is using another voice
 const accentNote = () => { const miss = voiceState === 'ok' && (!voices.gb.length ? ['بريطاني', 'UK'] : !voices.us.length ? ['أمريكي', 'US'] : null); return miss && h('p', { cls:'small muted' }, `لا يوجد صوت ${miss[0]} على هذا الجهاز، فيستعمل زر `, en(miss[1]), ' صوتًا إنجليزيًا آخر.'); };
-function refreshVoice() { const before = voiceState; pickVoice(); if (voiceState !== before && typeof busy === 'function' && !busy()) render(); }
+function refreshVoice() { const before = voiceState; pickVoice(); if (voiceState !== before) paintVoiceNote(); }   // v1.6.8-r16: no full redraw on voiceschanged
 pickVoice();
 synth?.addEventListener?.('voiceschanged', refreshVoice);
-// The list can arrive late. If it is still empty after 3 seconds, say so without redrawing the page.
-setTimeout(() => { waited = true; refreshVoice(); $('voice-note')?.replaceWith(voiceNotice()); }, 3000);
+// v1.6.8-r16: after 3 seconds the fixed notice bar is filled in place (no insertion, no layout push).
+setTimeout(() => { waited = true; refreshVoice(); paintVoiceNote(); }, 3000);
 addEventListener('pagehide', stopSpeech);
 
 /* ===== Data files ===== */
@@ -962,7 +1020,7 @@ function render() {
   const hash = location.hash.slice(1), [a, b] = hash.split('/'); stopSpeech(); stopClock(); if (hash !== 'play') session = null;
   const node = a === 'stage' && (isUnit(b) || isBoss(b)) && b; if (node && node.slice(0, 2) !== LEVEL) return openLevel(node.slice(0, 2));
   const view = session ? (session.over ? resultScreen() : PLAY[session.game]()) : node ? stageScreen(node) : hash === 'today' ? todayScreen() : hash === 'all' ? allScreen() : hash === 'awards' ? awardsScreen() : hash === 'hearts' ? heartsScreen() : mapScreen();
-  $('app').replaceChildren(...view.nodes.flat(Infinity).filter(Boolean)); navBar('games', !!session);
+  $('app').replaceChildren(...view.nodes.flat(Infinity).filter(Boolean)); navBar('games', !!session); paintVoiceNote();
   scrollTo(0, 0); $('app').querySelector('h1')?.focus({ preventScroll:true });
   if (view.say) speak(view.say); view.start?.();
 }
@@ -979,5 +1037,44 @@ addEventListener('storage', e => { if (e.key === KEYS.trainer) course = get(KEYS
   state = clean(get(KEY))?.state || blank(); openLevel(state.level || (LV.includes(course?.level) ? course.level : 'a1'));
 }
 </script>
+<script id="r23-lang-dir">
+/* r23: لغة واتجاه المحتوى الأجنبي — النصوص الألمانية/الإنجليزية الخالصة تأخذ lang/dir=ltr،
+   وواجهة الصفحة العربية تبقى RTL. المحتوى داخل iframe لا يرث dir/lang من التطبيق. */
+(function(){
+  var L = /german/i.test(location.pathname) ? 'de' : 'en';
+  try{ document.documentElement.setAttribute('data-content-lang', L); }catch(e){}
+  function latinish(t){
+    var lat = (t.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+    var ar = (t.match(/[\u0600-\u06FF]/g) || []).length;
+    return lat >= 2 && lat >= ar * 2;
+  }
+  function mark(root){
+    try{
+      var all = (root || document).querySelectorAll('h1,h2,h3,h4,h5,p,li,td,th,button,label,summary,option,figcaption,strong,em,b,span,div,a');
+      for (var i = 0; i < all.length; i++){
+        var el = all[i];
+        if (el.getAttribute('lang') === L) continue;
+        if (el.getAttribute('dir') === 'rtl') continue;
+        var anc = el.closest ? el.closest('[lang="' + L + '"]') : null;
+        if (anc && anc !== el) continue;
+        var own = '';
+        for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) own += n.nodeValue;
+        own = own.replace(/\s+/g, ' ').trim();
+        if (own.length < 2 || !latinish(own)) continue;
+        el.setAttribute('lang', L);
+        el.setAttribute('dir', 'ltr');
+      }
+    }catch(e){}
+  }
+  function boot(){
+    mark(document);
+    try{ new MutationObserver(function(){ mark(document); }).observe(document.body, { childList: true, subtree: true }); }catch(e){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script src="/ds.js" defer></script>
+
+
 </body>
 </html>

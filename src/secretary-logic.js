@@ -202,9 +202,9 @@
   /* Turns free text into a structured guess. `now` is a stamp such as "2026-12-25T08:00". */
   function parseText(raw, now, opt = {}) {
     const today = now.slice(0, 10);
-    const r = { kind: 'task', title: '', date: null, time: null, dur: null, rep: null, money: null, url: null, prio: 2, guessedTime: false };
+    const r = { kind: 'task', title: '', date: null, time: null, dur: null, rep: null, money: null, url: null, prio: 2, guessedTime: false, unknown: false };
     let o = latinDigits(strip(raw)).replace(/\s+/g, ' ').trim(), s = fold(o);
-    if (!o) return r;
+    if (!o) { r.unknown = true; return r; }
     /* Cuts what was understood out of both copies and leaves one marker in its place. */
     const take = (re, fn) => {
       const m = re.exec(s);
@@ -311,6 +311,12 @@
     title = title.replace(/^(?:في|على|لـ|ل|و|،|,|-|:)\s+/, '').replace(/\s+(?:في|على|الساعة|يوم|ل|لـ|إلى|الى|و|من|كل|،|,|-|:)$/, '').trim();
     const bill = rx(B + '(?:فاتوره|قسط|ايجار|اشتراك)' + E).test(fold(title));
     r.kind = r.forced || (r.money ? (bill && r.date && r.date >= today ? 'bill' : 'money') : r.time && rx(EVENT_WORDS).test(fold(title)) ? 'event' : r.url && !r.date ? 'note' : 'task');
+    /* A bare noise string ("قققق", "؟؟؟") is not a task: no date, time, repeat, amount, link or high-priority word, and no real word. */
+    const lettersTitle = title.replace(/[^\p{L}]+/gu, '');
+    const compactTitle = title.replace(/[\s\p{P}\p{S}]+/gu, '');
+    const repeatedOne = compactTitle.length > 1 && /^(.)\1+$/u.test(compactTitle);
+    r.unknown = !!(r.kind === 'task' && !r.forced && !r.date && !r.time && !r.rep && !r.money && !r.url && r.prio !== 1 &&
+      (compactTitle.length < 2 || lettersTitle.length < 2 || repeatedOne));
     delete r.forced;
     if (r.money) r.cat = income ? 'دخل' : guessCategory(title);
     r.title = title || (r.kind === 'money' ? (income ? 'دخل' : 'مصروف') : r.url || 'بدون عنوان');

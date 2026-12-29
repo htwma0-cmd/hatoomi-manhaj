@@ -4,9 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مدرّب الألمانية B1–B2</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
 <!-- Standalone page. Data: german-b1-*.json and german-b2-*.json in the same folder (words, grammar, practice). No external libraries. -->
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('hatoomi-german.theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
+<script>/* v1.6.8-r16: start fetching this level's JSON files while the page script is still parsing; getFile() picks them up */
+(function(){try{var st=JSON.parse(localStorage.getItem('hatoomi-german-b1b2.v1')||'null');var L=st&&/^(b1|b2)$/.test(st.level)?st.level:'b1';var f=['german-'+L+'-words.json','german-'+L+'-grammar.json','german-'+L+'-practice.json'];window.__pre={};for(var i=0;i<f.length;i++){try{window.__pre[f[i]]=fetch(f[i]);}catch(e){}}}catch(e){window.__pre={};}})();
+</script>
 <style>
 /* ===== Design tokens (the only :root block, same values as german-trainer.html) ===== */
 :root{
@@ -21,7 +31,7 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
   --r1:10px; --r2:16px; --tap:48px;
   --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
-  --font:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;
+  --font:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
   --shell:720px;
 }
 /* Night values for the same tokens (colours of design-lab.html at night) */
@@ -76,6 +86,10 @@ svg{display:block}
 .today .primary{background:var(--hero-btn);border-color:var(--hero-btn);color:var(--on-hero-btn)}
 .today .big{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
 .notice{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r1);padding:var(--s3)}
+#voice-note{position:fixed;inset-inline:0;bottom:calc(72px + env(safe-area-inset-bottom,0px));margin:0 auto;width:calc(100% - 24px);max-width:var(--shell);z-index:20;box-shadow:0 6px 16px rgb(0 0 0 / .22);font-size:var(--fs-s);pointer-events:none}
+body.in-session #voice-note{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body.vn-open{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body.in-session.vn-open{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 
 /* Lists of cards */
 .decks{list-style:none;display:grid;gap:var(--s2);grid-template-columns:minmax(0,1fr)}
@@ -178,10 +192,42 @@ mark.miss{background:var(--bad-soft);color:var(--bad)}
 input.search{width:100%;min-height:var(--tap);border:1px solid var(--line-strong);border-radius:var(--r1);background:var(--panel);padding:var(--s2) var(--s4)}
 .tag{color:var(--muted);font-size:var(--fs-s)}
 @media (max-width:639px){.types>button:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* v1.6.8-r14: hover and press states (audit 14:12). Colours unchanged. */
+button{transition:background-color .15s,border-color .15s,transform .08s,filter .12s}
+button:active{transform:scale(.97);filter:brightness(.95)}
+.primary:hover{background:var(--accent-dark)}
+.primary:active{background:var(--accent-dark);transform:scale(.97)}
+.primary:disabled:active{transform:none;filter:none}
+.today .primary:hover{filter:brightness(.92)}
+.today .primary:active{filter:brightness(.88);transform:scale(.97)}
+.seg button:hover{background:var(--panel)}
+.seg button:active{transform:scale(.97)}
+.types button:hover,.umlauts button:hover,.options button:hover{background:var(--panel2)}
+nav button:hover{background:var(--accent-soft)}
+nav button:active{transform:scale(.97)}
+</style>
+<link rel="stylesheet" href="/ds.css">
+<style id="v4-page">/* Hatoomi UI layer v4 — german-b1b2.html (2026-12-27) */
+html.ds-v4-german{--v4-page:1}
+html.ds-v4-german main{max-width:780px;margin-inline:auto;padding-inline:14px}
+html.ds-v4-german .panel{border-radius:16px}
+html.ds-v4-german .prompt{font-size:1.14em;line-height:1.75}
+html.ds-v4-german .fb{border-inline-start:4px solid var(--accent)}
+html.ds-v4-german .seg button,html.ds-v4-german .btn{min-height:44px;border-radius:12px}
+html.ds-v4-german .num,html.ds-v4-german .score{font-variant-numeric:tabular-nums}
+html.ds-v4-german nav>div{max-width:480px;margin-inline:auto}
+html.ds-v4-german [lang="de"],html.ds-v4-german [dir="ltr"]{unicode-bidi:isolate}
+html.ds-v4-german table{font-variant-numeric:tabular-nums}
+
+html.ds-v4-german body:not(.in-session){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html.ds-v4-german .build-foot{display:block;text-align:center;font-size:12px;line-height:1.6;color:var(--muted);padding:12px 12px 6px;direction:rtl}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<footer class="build-foot" aria-label="رقم البناء">حتومي · بناء r23</footer>
+
 <nav id="nav" aria-label="التنقل الرئيسي"></nav>
 <noscript><p style="padding:16px">تحتاج هذه الصفحة إلى تفعيل JavaScript.</p></noscript>
 
@@ -261,6 +307,8 @@ const shelf = {
 };
 async function getFile(name) {
   if (picked[name]) return picked[name];
+  const pre = window.__pre && window.__pre[name];
+  if (pre) { delete window.__pre[name]; try { const r = await pre; if (r && r.ok) return await r.json(); } catch { /* fall through */ } }
   if (location.protocol !== 'file:') {
     try { const r = await fetch(name); if (r.ok) return await r.json(); } catch { /* offline: try the saved copy */ }
   }
@@ -383,16 +431,29 @@ const audioRow = text => h('div', { cls:'audio' },
   btn('استمع بالسرعة العادية', () => speak(text), 'with-icon', svg(ICON.sound), 'استمع'),
   btn('استمع ببطء', () => speak(text, true), '', 'ببطء'));
 const soundBtn = (text, name) => btn('استمع إلى ' + name, () => speak(text), 'icon ghost', svg(ICON.sound));
-function voiceNotice() {
-  const text = noVoice() ? 'لا يوجد صوت ألماني على هذا الجهاز، لذلك يظهر المعنى أو النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام في جهازك.'
+function voiceNoteText() {
+  return noVoice() ? 'لا يوجد صوت ألماني على هذا الجهاز، لذلك يظهر المعنى أو النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام في جهازك.'
     : voiceState === 'unknown' && waited ? 'لم نجد قائمة أصوات على هذا الجهاز. إن لم تسمع شيئًا فاستعمل زر التلميح في التمارين، أو أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام.' : '';
+}
+function voiceNotice() {
+  const text = voiceNoteText();
   return h('p', { id:'voice-note', cls:'notice', role:'status', hidden:!text }, text);
 }
-// Calls redraw() when the voice list arrives later. If it is still empty after 3 seconds, only the notice is updated.
-function watchVoices(redraw) {
-  const refresh = () => { const before = voiceState; pickVoice(); if (voiceState !== before) redraw(); };
+// v1.6.8-r16: the notice is a fixed bottom bar outside the layout flow; it is patched in place and never inserted or redrawn after first paint.
+function paintVoiceNote() {
+  const n = document.getElementById('voice-note');
+  if (!n) { document.body.classList.remove('vn-open'); return; }
+  const text = voiceNoteText();
+  if (n.textContent !== text) n.textContent = text;
+  n.hidden = !text;
+  document.body.classList.toggle('vn-open', !!text);
+}
+
+// v1.6.8-r16: the voice list never redraws the screen; it only patches the fixed notice bar in place.
+function watchVoices() {
+  const refresh = () => { const before = voiceState; pickVoice(); if (voiceState !== before) paintVoiceNote(); };
   pickVoice(); synth?.addEventListener?.('voiceschanged', refresh);
-  setTimeout(() => { waited = true; refresh(); $('voice-note')?.replaceWith(voiceNotice()); }, 3000);
+  setTimeout(() => { waited = true; refresh(); paintVoiceNote(); }, 3000);
 }
 
 /* ----- Reasons for typing mistakes ----- */
@@ -906,6 +967,27 @@ const levelSeg = () => h('div', { cls:'seg', role:'group', 'aria-label':'الم�
 const header = (title, sub) => h('header', { cls:'head' }, h('div', { cls:'grow' }, h('h1', { tabindex:-1 }, title), sub && h('p', { cls:'muted' }, sub)), themeBtn());
 const backHeader = (title, sub, to, label) => h('header', { cls:'top' }, btn(label, () => go(to), 'icon', svg(ICON.back)), h('div', { cls:'grow' }, h('h1', { tabindex:-1 }, title), sub && h('p', { cls:'muted' }, sub)));
 
+/* v1.6.8-r16: compact home index embedded in the page — [deck id, ar, de, word count] per level — so the home screen is drawn before the JSON files arrive. */
+const HOME_DECKS = {"b1":[["arbeit","العمل والمهنة","Arbeit und Beruf",100],["gesundheit","الصحة","Gesundheit",100],["umwelt","البيئة","Umwelt und Natur",100],["medien","الإعلام والتقنية","Medien und Technik",100],["gesellschaft","المجتمع","Gesellschaft",100],["studium","الدراسة","Studium und Bildung",100],["reisen","السفر","Reisen und Verkehr",100],["gefuehle","المشاعر والعلاقات","Gefühle und Beziehungen",100]],"b2":[["arbeit","العمل والمهنة","Arbeit und Beruf",100],["gesundheit","الصحة","Gesundheit",100],["umwelt","البيئة","Umwelt und Natur",100],["medien","الإعلام والتقنية","Medien und Technik",100],["gesellschaft","المجتمع","Gesellschaft",100],["studium","الدراسة","Studium und Bildung",100],["reisen","السفر","Reisen und Verkehr",100],["gefuehle","المشاعر والعلاقات","Gefühle und Beziehungen",100]]};
+function homeFromDecks(rows) {
+  const L = state.level, day = today();
+  const sum = (prefix, total) => { let learned = 0, due = 0, seen = 0, str = 0; for (const id in state.cards) { if (id.indexOf(prefix) !== 0) continue; const c = state.cards[id]; seen++; if (c && c.reps > 0) { learned++; str += Math.min(1, (c.ivl || 0) / 21); } if (c && c.due <= day) due++; } return { total, learned, due, fresh: total - seen, pct: total ? Math.round(100 * str / total) : 0 }; };
+  const total = rows.reduce((a, r) => a + r[3], 0), s = sum(L + '.', total);
+  const whenReady = fn => () => { ensure(state.level).then(ok => { if (ok) fn(); }); };
+  return { nodes:[
+    header(['مدرّب الألمانية ', de('B1–B2')], `${total} كلمة في هذا المستوى، موزعة على ${rows.length} موضوعات`), levelSeg(), storageNotice(), voiceNotice(),
+    h('section', { cls:'panel today stack' },
+      s.due ? h('div', {}, h('p', { cls:'big num' }, String(s.due)), h('p', {}, 'عدد الكلمات التي حان موعد مراجعتها')) : h('div', {}, h('h2', {}, 'لا مراجعات مستحقة الآن'), h('p', {}, s.fresh ? 'ابدأ بعشر كلمات جديدة، أو اختر موضوعًا وتمرّن.' : 'كل الكلمات بدأت. تمرّن على أي موضوع.')),
+      (s.due || s.fresh) > 0 && btn('ابدأ مراجعة اليوم', whenReady(() => startReview(null)), 'primary wide')),
+    btn('جلسة منوّعة من كل الموضوعات', whenReady(() => start('mix', null)), 'wide'),
+    h('h2', {}, 'الموضوعات'),
+    h('ul', { cls:'decks' }, rows.map(r => { const x = sum(L + '.' + r[0] + '.', r[3]); return h('li', {}, btn(`${r[1]}، تعلّمت ${x.learned} من ${x.total}، الإتقان ${x.pct} بالمئة`, () => go('deck/' + r[0]), 'deck',
+      h('span', { cls:'row' }, h('span', { cls:'grow' }, h('strong', {}, r[1]), h('br'), h('span', { cls:'muted small' }, de(r[2]))), x.due > 0 && h('span', { cls:'due num' }, `${x.due} للمراجعة`)),
+      bar(x.pct, 'نسبة الإتقان'), h('span', { cls:'small muted num' }, `تعلّمت ${x.learned} من ${x.total}، والإتقان ${x.pct}%`))); })),
+    h('a', { cls:'linkbtn', href:'german-games.html' }, 'ألعاب ومسار يومي على كلمات المستويات كلها'),
+    h('a', { cls:'linkbtn', href:'german-trainer.html' }, h('span', {}, 'المستوى ', de('A1–A2'), ' في صفحة مستقلة'))
+  ] };
+}
 function homeScreen() {
   const ws = db().words, s = summary(ws);
   return { nodes:[
@@ -1222,7 +1304,7 @@ function route(hash) {
   return homeScreen();
 }
 function show(view, tab, full) {
-  $('app').replaceChildren(...view.nodes.filter(Boolean));
+  $('app').replaceChildren(...view.nodes.filter(Boolean)); paintVoiceNote();
   document.body.classList.toggle('in-session', full); $('nav').hidden = full;
   $('nav').replaceChildren(h('div', {}, TABS.map(([to, name]) => { const b = btn(name, () => go(to)); if (to === tab) b.setAttribute('aria-current', 'page'); return b; })));
   for (const s of $('app').querySelectorAll('.scroll')) if (s.scrollWidth > s.clientWidth + 1) s.after(h('p', { cls:'small muted' }, 'مرّر الجدول أفقيًا لرؤية بقية الأعمدة.'));
@@ -1238,7 +1320,9 @@ function render() {
   if (own && own[1] !== state.level) { state.level = own[1]; save(); }      // a link to a lesson of the other level
   const L = state.level, tab = { grammar:'grammar', lesson:'grammar', reading:'reading', text:'reading', exam:'exam', progress:'progress' }[a] || '';
   if (!DB[L]) {
-    show({ nodes:[h('h1', { tabindex:-1, cls:'muted', role:'status' }, 'جارٍ تحميل المستوى…')] }, tab, false);
+    // v1.6.8-r16: draw the home screen at once from the embedded deck index (same markup as homeScreen), before the JSON arrives
+    if (a === '' && HOME_DECKS[L]) show(homeFromDecks(HOME_DECKS[L]), tab, false);
+    else show({ nodes:[h('h1', { tabindex:-1, cls:'muted', role:'status' }, 'جارٍ تحميل المستوى…')] }, tab, false);
     ensure(L).then(ok => { if (ok) { if (L === state.level) render(); } else if (L === state.level) show({ nodes:[...filesScreen(FILES(L), render), levelSeg()] }, tab, false); });
     return;
   }
@@ -1247,8 +1331,47 @@ function render() {
 addEventListener('hashchange', render);
 // Another tab changed the progress: reload it so that this tab does not overwrite it
 addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { const r = clean(JSON.parse(e.newValue)); if (r) { const L = state.level; state = r.state; state.level = L; if (!session && location.hash !== '#exam/run') render(); } } catch { /* ignore */ } } });
-watchVoices(() => { if (!session) render(); });
+watchVoices();
 render();
 </script>
+<script id="r23-lang-dir">
+/* r23: لغة واتجاه المحتوى الأجنبي — النصوص الألمانية/الإنجليزية الخالصة تأخذ lang/dir=ltr،
+   وواجهة الصفحة العربية تبقى RTL. المحتوى داخل iframe لا يرث dir/lang من التطبيق. */
+(function(){
+  var L = /german/i.test(location.pathname) ? 'de' : 'en';
+  try{ document.documentElement.setAttribute('data-content-lang', L); }catch(e){}
+  function latinish(t){
+    var lat = (t.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+    var ar = (t.match(/[\u0600-\u06FF]/g) || []).length;
+    return lat >= 2 && lat >= ar * 2;
+  }
+  function mark(root){
+    try{
+      var all = (root || document).querySelectorAll('h1,h2,h3,h4,h5,p,li,td,th,button,label,summary,option,figcaption,strong,em,b,span,div,a');
+      for (var i = 0; i < all.length; i++){
+        var el = all[i];
+        if (el.getAttribute('lang') === L) continue;
+        if (el.getAttribute('dir') === 'rtl') continue;
+        var anc = el.closest ? el.closest('[lang="' + L + '"]') : null;
+        if (anc && anc !== el) continue;
+        var own = '';
+        for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) own += n.nodeValue;
+        own = own.replace(/\s+/g, ' ').trim();
+        if (own.length < 2 || !latinish(own)) continue;
+        el.setAttribute('lang', L);
+        el.setAttribute('dir', 'ltr');
+      }
+    }catch(e){}
+  }
+  function boot(){
+    mark(document);
+    try{ new MutationObserver(function(){ mark(document); }).observe(document.body, { childList: true, subtree: true }); }catch(e){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script src="/ds.js" defer></script>
+
+
 </body>
 </html>

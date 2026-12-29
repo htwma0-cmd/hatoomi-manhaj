@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>التخطيط والنشر — حتومي</title>
+<link rel="stylesheet" href="/fonts.css">
 <meta name="description" content="مختبر التصميم ②: صفحات وشبكات وتخطيط تلقائي وأنماط ومكوّنات وملف PDF للطباعة، دون اتصال.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b53'/%3E%3Cpath d='M8 8h16v5H8zM8 16h7v8H8zM18 16h6v8h-6z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -38,7 +39,7 @@
   --sh-1:0 1px 3px light-dark(rgba(25,45,35,.16),rgba(0,0,0,.5));
   --sh-2:0 14px 40px light-dark(rgba(25,45,35,.2),rgba(0,0,0,.6));
   /* خطوط */
-  --font:'IBM Plex Sans Arabic','Segoe UI',system-ui,Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --mono:ui-monospace,Consolas,monospace;
   --fs-xs:12px; --fs-sm:13px; --fs-md:14px; --fs-lg:16px; --fs-xl:19px;
 }
@@ -184,18 +185,638 @@ summary::before{content:"+";width:20px;font-size:var(--fs-lg)}details[open]>summ
 .hd{display:flex;align-items:center;justify-content:space-between}.hd h2{margin:0}
 @media(min-width:900px){#panel .btn{white-space:normal}}
 </style>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="design-lab-pro.css">
+<link rel="stylesheet" href="/ds.css">
+<style id="v4-page">/* Hatoomi UI layer v4 — design-lab-layout.html (2026-12-27) */
+html.ds-v4-lab-layout{--v4-page:1}
+html.ds-v4-lab-layout{--v4-lab:light-dark(#176B62,#4FB6A4)}
+html.ds-v4-lab-layout #top{box-shadow:inset 0 -2px 0 var(--v4-lab)}
+html.ds-v4-lab-layout #tools [aria-pressed=true]{background:var(--v4-lab);color:var(--on-accent)}
+html.ds-v4-lab-layout .btn.main{background:var(--v4-lab);color:var(--on-accent)}
+html.ds-v4-lab-layout #tabs button{font-size:12.5px}
+html.ds-v4-lab-layout .in,html.ds-v4-lab-layout .btn{min-height:44px}
+html.ds-v4-lab-layout .body{padding-block-end:20px}
+</style>
+<style id="lab-identity">
+/* ============================================================
+   هوية محرر الصور — عقد هوية واحد (Wave 3.1 · r25)
+   كل لون وخط ومسافة وزاوية وظل ومكوّنات الواجهة تُعرَّف هنا فقط.
+   رموز الصفحة القديمة (--bg · --panel · --accent …) أسماء بديلة تقرأ من هنا،
+   فلا يبقى لون قديم حر في الصفحة. تعمل على محرر الصور وحده (صفحته المستقلة).
+   ============================================================ */
+html:root:root{
+  color-scheme:light dark;
+  /* ١) الألوان — light-dark(نهار, ليل) */
+  --lab-surface-0:light-dark(#efebe3,#0d1116);
+  --lab-surface-1:light-dark(#fbfaf7,#151b22);
+  --lab-surface-2:light-dark(#f1ede5,#1c242d);
+  --lab-surface-3:light-dark(#dcd6c9,#090c10);
+  --lab-ink:light-dark(#14181c,#eef2f5);
+  --lab-ink-2:light-dark(#59626c,#9fa9b3);
+  --lab-line:light-dark(#d8d2c5,#26303a);
+  --lab-line-strong:light-dark(#8f8b7c,#4a5966);
+  --lab-accent:light-dark(#a8481c,#f6a35c);
+  --lab-accent-ink:light-dark(#ffffff,#1a0e04);
+  --lab-accent-soft:light-dark(#f4e2d6,#3a2617);
+  --lab-info:light-dark(#0f5f8a,#7cc4f2);
+  --lab-mark:light-dark(#8a5a12,#d9b665);
+  --lab-danger:light-dark(#a8341e,#ff8d7a);
+  --lab-danger-soft:light-dark(#f6ddd7,#3a1c17);
+  --lab-guide:light-dark(#a3214f,#ff7eb0);
+  --lab-handle:#ffffff;
+  --lab-scrim:light-dark(rgba(12,16,22,.55),rgba(0,0,0,.62));
+  --lab-field-bg:light-dark(#ffffff,#111820);
+  --lab-chip-bg:light-dark(#ece7dc,#1a232c);
+  --lab-card-bg:light-dark(#ffffff,#171f27);
+  --lab-elev-1:0 1px 2px light-dark(rgba(20,28,38,.14),rgba(0,0,0,.55));
+  --lab-elev-2:0 6px 18px light-dark(rgba(20,28,38,.16),rgba(0,0,0,.55));
+  --lab-elev-3:0 18px 48px light-dark(rgba(20,28,38,.22),rgba(0,0,0,.65));
+  /* رموز الصفحة القديمة = أسماء بديلة لعقد الهوية */
+  --bg:var(--lab-surface-0); --panel:var(--lab-surface-1); --panel-2:var(--lab-surface-2); --stage:var(--lab-surface-3);
+  --line:var(--lab-line); --line-strong:var(--lab-line-strong); --text:var(--lab-ink); --muted:var(--lab-ink-2);
+  --accent:var(--lab-accent); --on-accent:var(--lab-accent-ink); --accent-soft:var(--lab-accent-soft);
+  --gold:var(--lab-mark); --danger:var(--lab-danger); --base:var(--lab-info); --select:var(--lab-accent);
+  --guide:var(--lab-guide); --handle:var(--lab-handle); --scrim:var(--lab-scrim);
+  --sh-1:var(--lab-elev-1); --sh-2:var(--lab-elev-2);
+  --field:var(--lab-field-bg); --focus:var(--lab-accent);
+}
+:root{
+  /* ٢) الخطوط والأحجام */
+  --lab-font:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
+  --lab-mono:ui-monospace,Consolas,monospace;
+  --lab-fs-xs:12px; --lab-fs-sm:13px; --lab-fs-md:14px; --lab-fs-lg:16px; --lab-fs-xl:19px;
+  /* ٣) المسافات */
+  --lab-sp-1:4px; --lab-sp-2:8px; --lab-sp-3:12px; --lab-sp-4:16px; --lab-sp-5:20px; --lab-sp-6:24px;
+  /* ٤) الحدود والزوايا */
+  --lab-r-xs:6px; --lab-r-md:14px; --lab-r-lg:20px; --lab-r-pill:999px;
+  /* ٥) الحركة */
+  --lab-dur-fast:120ms; --lab-dur-base:180ms; --lab-dur-slow:320ms; --lab-ease:cubic-bezier(.2,.7,.2,1);
+  /* ٦) المكوّنات */
+  --lab-ctl-h:44px; --lab-focus-w:2px;
+  --font:var(--lab-font); --mono:var(--lab-mono);
+  --fs-xs:var(--lab-fs-xs); --fs-sm:var(--lab-fs-sm); --fs-md:var(--lab-fs-md); --fs-lg:var(--lab-fs-lg); --fs-xl:var(--lab-fs-xl);
+  --sp-1:var(--lab-sp-1); --sp-2:var(--lab-sp-2); --sp-3:var(--lab-sp-3); --sp-4:var(--lab-sp-4); --sp-5:var(--lab-sp-5); --sp-6:var(--lab-sp-6);
+  --r-sm:8px; --r-md:var(--lab-r-md); --r-lg:var(--lab-r-lg);
+  --tap:var(--lab-ctl-h); --rul:0px;
+}
+/* ٧) مكوّنات الهوية: تستعملها الألواح الجديدة وحدها، ولا تلمس كلاسات الصفحة القديمة */
+.lab-list{display:flex;flex-direction:column;gap:var(--lab-sp-2);margin:var(--lab-sp-2) 0 0;padding:0;list-style:none}
+.lab-item{display:flex;align-items:center;gap:var(--lab-sp-2);padding:var(--lab-sp-2);border:1px solid var(--lab-line);border-radius:var(--r-sm);background:var(--lab-card-bg);min-width:0}
+.lab-thumb{width:52px;height:52px;object-fit:cover;border-radius:var(--lab-r-xs);border:1px solid var(--lab-line);background:var(--lab-surface-2);flex:none}
+.lab-ico{width:52px;height:52px;border-radius:var(--lab-r-xs);border:1px solid var(--lab-line);background:var(--lab-accent-soft);color:var(--lab-accent);display:grid;place-items:center;flex:none;font-size:var(--lab-fs-lg);font-weight:700}
+.lab-meta{flex:1;min-width:0}
+.lab-meta b{display:block;font-size:var(--lab-fs-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab-meta small{display:block;color:var(--lab-ink-2);font-size:var(--lab-fs-xs)}
+.lab-empty{color:var(--lab-ink-2);font-size:var(--lab-fs-sm);margin:var(--lab-sp-2) 0 0}
+.lab-stat{display:flex;justify-content:space-between;align-items:center;gap:var(--lab-sp-2);padding:6px 0;border-bottom:1px dashed var(--lab-line);font-size:var(--lab-fs-sm)}
+.lab-stat:last-child{border-bottom:0}
+.lab-stat b{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:600}
+.lab-seg{display:flex;flex-wrap:wrap;gap:var(--lab-sp-1)}
+.lab-chip{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border-radius:var(--lab-r-pill);border:1px solid var(--lab-line);background:var(--lab-chip-bg);color:var(--lab-ink);font-size:var(--lab-fs-xs);cursor:pointer;transition:background var(--lab-dur-fast) var(--lab-ease),border-color var(--lab-dur-fast) var(--lab-ease)}
+.lab-chip[aria-pressed=true]{background:var(--lab-accent);border-color:var(--lab-accent);color:var(--lab-accent-ink)}
+.lab-mini{min-height:40px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--lab-line);background:var(--lab-field-bg);color:var(--lab-ink);font-size:var(--lab-fs-xs);cursor:pointer;transition:border-color var(--lab-dur-fast) var(--lab-ease)}
+.lab-mini:hover{border-color:var(--lab-line-strong)}
+.lab-mini.bad{color:var(--lab-danger)}
+input.lab-search{width:100%;min-height:var(--lab-ctl-h);padding:0 var(--lab-sp-3);border:1px solid var(--lab-line-strong);border-radius:var(--r-sm);background:var(--lab-field-bg);color:var(--lab-ink)}
+.lab-crop-ratio{display:flex;gap:var(--lab-sp-1);align-items:center;flex-wrap:wrap}
+.lab-crop-ratio .in{width:64px;min-width:0}
+@media(prefers-reduced-motion:reduce){.lab-chip,.lab-mini{transition:none}}
+@media(max-width:480px){.lab-thumb,.lab-ico{width:44px;height:44px}.lab-item{padding:var(--lab-sp-1)}}
+</style>
+<style id="w33-style">
+/* Wave 3.3: مؤشر تجاوز النص وشبكة المعاينة المتعددة */
+.ovf{fill:none;stroke:var(--lab-danger,#b03a20);stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;pointer-events:none}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin:10px 0}
+.pcard{display:flex;flex-direction:column;gap:4px;align-items:stretch;padding:6px;border:1px solid var(--lab-line,#d8d2c5);border-radius:10px;background:var(--lab-card-bg,#fff);cursor:pointer;text-align:center}
+.pcard.on{border-color:var(--lab-accent,#a8481c);box-shadow:0 0 0 2px var(--lab-accent-soft,#f4e2d6)}
+.pcard img{width:100%;height:auto;border:1px solid var(--lab-line,#d8d2c5);border-radius:6px;background:#fff}
+.pcard b{font-size:12px;font-weight:600}
+.pcard small{font-size:11px;color:var(--lab-ink-2,#59626c)}
+.pcard .warn{color:var(--lab-danger,#b03a20)}
+#dPages{width:min(920px,94vw)}
+</style>
 </head>
 <body>
+<script id="lab-pipe">
+/* Wave 4.0 · r37 — مسار الأصول الموحّد بين المختبرات الستة (عبر عقود inbox:* القائمة · بلا تغيير عقد الحفظ أو HDS) */
+(()=>{
+'use strict';
+const VERSION='4.3-r49';
+const KEY='hatoomi.designlab.pipeline';
+const ORDER=['images','vector','layout','motion','video','3d','design'];
+const NAME={images:'محرر الصور', vector:'المتجهات', layout:'التخطيط والنشر', motion:'الموشن', video:'الفيديو', '3d':'ثلاثي الأبعاد', design:'معمل التصميم'};
+const PAGE={images:'design-lab-images.html', vector:'design-lab-vector.html', layout:'design-lab-layout.html', motion:'design-lab-motion.html', video:'design-lab-video.html', '3d':'design-lab-3d.html', design:'design-lab.html'};
+const KINDS={images:['image','svg','palette','doc'], vector:['image','svg','palette'], layout:['doc','palette','image','svg'], motion:['image','svg','palette','doc'], video:['image','svg','palette','doc'], '3d':['image','svg','palette','doc'], design:['image','svg','palette','doc']};
+const OP_AR={send:'إرسال', receive:'استلام', save:'حفظ', output:'إخراج', return:'رجوع للأصل', copy:'نسخ', rename:'إعادة تسمية', trash:'حذف', restore:'استرجاع', snapshot:'نسخة مشروع', update:'تحديث نسخة', open:'فتح مشروع'};
+const LOG_MAX=200, SNAP_MAX=12, SNAP_BYTES=700000, TRASH_MAX=40, NAME_MAX=60;
+const nowISO=()=>new Date().toISOString();
+const ls=()=>{try{return typeof localStorage!=='undefined'?localStorage:null;}catch(e){return null;}};
+function uid(p){return String(p||'as')+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2, 7);}
+function empty(){return {v:1, assets:{}, log:[], last:{}, projects:[], trash:[], cur:{}};}
+function norm(x){
+ const s=empty();
+ if(x&&typeof x==='object'){
+  if(x.assets&&typeof x.assets==='object'&&!Array.isArray(x.assets))s.assets=x.assets;
+  if(Array.isArray(x.log))s.log=x.log.slice(-LOG_MAX);
+  if(x.last&&typeof x.last==='object'&&!Array.isArray(x.last))s.last=x.last;
+  if(Array.isArray(x.projects))s.projects=x.projects.slice(0, SNAP_MAX);
+  if(Array.isArray(x.trash))s.trash=x.trash.slice(-TRASH_MAX);
+  if(x.cur&&typeof x.cur==='object'&&!Array.isArray(x.cur))s.cur=x.cur;
+ }
+ return s;
+}
+function read(){const l=ls();if(!l)return empty();try{return norm(JSON.parse(l.getItem(KEY)||'null'));}catch(e){return empty();}}
+function write(st){const l=ls();if(!l)return false;try{l.setItem(KEY, JSON.stringify(st));return true;}catch(e){return false;}}
+function logPush(st, e){st.log.push(e);if(st.log.length>LOG_MAX)st.log=st.log.slice(-LOG_MAX);}
+function inboxKey(to){return to==='design'?'inbox:vector':('inbox:'+String(to||''));}
+function accepts(item, lab){
+ if(!item||typeof item!=='object')return false;
+ if(!item.from||item.from===lab)return false;
+ if(item.to&&item.to!==lab)return false;
+ const ks=KINDS[lab];if(!ks)return false;
+ return ks.indexOf(item.kind)>=0;
+}
+function projInfo(p){p=p&&typeof p==='object'?p:{};return {projectId:String(p.id||''), projectName:String(p.name||'').slice(0, 80)};}
+function assetOf(st, id){
+ let a=st.assets[id];
+ if(!a){a=st.assets[id]={id, name:'', kind:'', from:'', origin:null, labs:[], ops:[], at:nowISO()};}
+ if(!Array.isArray(a.labs))a.labs=[];
+ if(!Array.isArray(a.ops))a.ops=[];
+ return a;
+}
+function setLastIn(st, lab, w){
+ const L=String(lab||'');if(!L||!w)return;
+ st.last[L]={id:String(w.id||''), name:String(w.name||'').slice(0, 80), at:String(w.at||nowISO()), kind:String(w.kind||'')};
+}
+function makeItem(from, to, kind, name, extra, project){
+ const e=extra&&typeof extra==='object'?extra:{};
+ const pj=projInfo(project);
+ const id=(typeof e.id==='string'&&e.id)?e.id:uid('as');
+ const it=Object.assign({}, e, {kind:String(kind||'image'), name:String(name||'').slice(0, 80), from:String(from||''), to:String(to||'design'), id, at:e.at||nowISO()});
+ if(!it.origin||typeof it.origin!=='object')it.origin={lab:it.from, projectId:pj.projectId, projectName:pj.projectName, assetId:id};
+ return it;
+}
+function _sent(st, item){
+ const id=String(item.id);
+ const a=assetOf(st, id);
+ a.name=String(item.name||a.name||'').slice(0, 80);
+ a.kind=String(item.kind||a.kind||'');
+ a.from=String(item.from||a.from||'');
+ if(item.origin&&typeof item.origin==='object')a.origin=Object.assign({}, item.origin);
+ if(item.to)a.sentTo=String(item.to);
+ a.at=item.at||a.at||nowISO();
+ if(a.from&&a.labs.indexOf(a.from)<0)a.labs.unshift(a.from);
+ a.ops.push({op:'send', at:a.at, to:String(item.to||'')});
+ a.updatedAt=nowISO();
+ logPush(st, {t:a.updatedAt, op:'send', id, name:a.name, from:a.from, to:String(item.to||'')});
+ setLastIn(st, a.from, {id, name:a.name, at:a.updatedAt, kind:a.kind});
+ return a;
+}
+function _got(st, item, lab){
+ const id=String((item&&item.id)||uid('as'));
+ const a=assetOf(st, id);
+ if(!a.from)a.from=String((item&&item.from)||'');
+ if(item&&item.name&&!a.name)a.name=String(item.name).slice(0, 80);
+ if(item&&item.kind&&!a.kind)a.kind=String(item.kind);
+ if(item&&item.origin&&typeof item.origin==='object'&&!a.origin)a.origin=Object.assign({}, item.origin);
+ if(a.from&&a.labs.indexOf(a.from)<0)a.labs.unshift(a.from);
+ if(lab&&a.labs.indexOf(lab)<0)a.labs.push(lab);
+ if(!a.at)a.at=(item&&item.at)||nowISO();
+ a.ops.push({op:'receive', at:nowISO(), lab:String(lab||'')});
+ a.updatedAt=nowISO();
+ logPush(st, {t:a.updatedAt, op:'receive', id, name:a.name, from:a.from, to:String(lab||'')});
+ setLastIn(st, lab, {id, name:a.name, at:a.updatedAt, kind:a.kind});
+ return a;
+}
+function _prod(st, lab, rec, project, kind){
+ const id=String((rec&&rec.id)||uid('as'));
+ const a=assetOf(st, id);
+ a.name=String((rec&&rec.name)||a.name||'أصل').slice(0, 80);
+ a.kind=String(kind||a.kind||'asset');
+ a.from=String(lab||a.from);
+ const pj=projInfo(project);
+ if(!a.origin)a.origin={lab:a.from, projectId:pj.projectId, projectName:pj.projectName, assetId:id};
+ if(rec&&rec.originId&&!a.parentId)a.parentId=String(rec.originId);
+ if(a.from&&a.labs.indexOf(a.from)<0)a.labs.unshift(a.from);
+ a.at=(rec&&rec.at)||a.at||nowISO();
+ a.ops.push({op:'output', at:a.at});
+ logPush(st, {t:a.at, op:'output', id, name:a.name, from:a.from, to:a.from});
+ setLastIn(st, a.from, {id, name:a.name, at:a.at, kind:a.kind});
+ return a;
+}
+function _saveWork(st, lab, project){
+ const p=project&&typeof project==='object'?project:{};
+ const id=String(p.id||p.createdAt||lab);
+ const name=String(p.name||'').slice(0, 80)||'مشروع بلا اسم';
+ const t=nowISO();
+ setLastIn(st, lab, {id, name, at:t, kind:'project'});
+ const lastLog=st.log[st.log.length-1];
+ if(!lastLog||lastLog.op!=='save'||lastLog.from!==lab||lastLog.name!==name||(Date.parse(t)-Date.parse(lastLog.t||0))>60000)
+  logPush(st, {t, op:'save', id, name, from:String(lab||''), to:''});
+}
+function sent(item){
+ if(!item||typeof item!=='object')return item;
+ const st=read();_sent(st, item);write(st);return item;
+}
+function decorate(item, info){
+ if(!item||typeof item!=='object')return item;
+ info=info||{};
+ if(!item.id)item.id=uid('as');
+ if(!item.at)item.at=nowISO();
+ if(!item.from&&info.lab)item.from=String(info.lab);
+ if(!item.to)item.to=String(info.to||'design');
+ if(!item.origin||typeof item.origin!=='object'){const pj=projInfo(info.project);item.origin={lab:item.from, projectId:pj.projectId, projectName:pj.projectName, assetId:item.id};}
+ return sent(item);
+}
+function received(item, lab){
+ const st=read();_got(st, item, lab);write(st);return item;
+}
+function produced(lab, rec, project, kind){
+ const st=read();const a=_prod(st, lab, rec, project, kind);write(st);return a;
+}
+function saveWork(lab, project){
+ const st=read();_saveWork(st, lab, project);write(st);
+}
+function lastList(){
+ const st=read();
+ return ORDER.filter(k=>st.last&&st.last[k]).map(k=>Object.assign({lab:k, labName:NAME[k]||k}, st.last[k])).sort((a, b)=>String(b.at).localeCompare(String(a.at)));
+}
+function assetList(){
+ const st=read();
+ return Object.keys(st.assets).map(k=>st.assets[k]).filter(a=>a&&a.id).sort((a, b)=>String(b.at||'').localeCompare(String(a.at||'')));
+}
+function pathOf(id){
+ const st=read();const a=st.assets[id];return a?{id:a.id, from:a.from, labs:(a.labs||[]).slice(), ops:(a.ops||[]).slice(), origin:a.origin||null}:null;
+}
+function returnUrl(id){
+ const st=read();const a=st.assets[id];
+ if(!a||!a.from||!PAGE[a.from])return '';
+ return PAGE[a.from]+'#pipe-return='+encodeURIComponent(id);
+}
+function trashAsset(id){
+ const st=read();const a=st.assets[id];if(!a)return null;
+ delete st.assets[id];
+ st.trash.push({kind:'asset', at:nowISO(), rec:a});
+ st.trash=st.trash.slice(-TRASH_MAX);
+ logPush(st, {t:nowISO(), op:'trash', id, name:a.name||'', from:a.from||'', to:''});
+ write(st);return a;
+}
+function projIdOf(data){
+ try{const o=typeof data==='string'?JSON.parse(data):data;const id=o&&typeof o==='object'&&typeof o.id==='string'?o.id:'';return /^pj_/.test(id)?'':id;}catch(e){return '';}
+}
+function pjKey(lab, name, data){const pid=projIdOf(data);return String(lab||'')+'::'+(pid?('id:'+pid):('name:'+String(name||'مشروع').slice(0, NAME_MAX)));}
+function keyOf(rec){return (rec&&rec.key)?String(rec.key):pjKey(rec&&rec.lab, rec&&rec.name, rec&&rec.data);}
+function bindCurrent(lab, id){const st=read();if(!st.cur||typeof st.cur!=='object')st.cur={};if(id)st.cur[String(lab||'')]=String(id);else delete st.cur[String(lab||'')];return write(st);}
+function currentOf(lab){const c=read().cur||{};return c[lab]?String(c[lab]):'';}
+function addProject(lab, name, data, opts){
+ /* r42: هوية ثابتة للمشروع — مفتاح = lab::id:<معرّف المشروع داخل الصيغة> (أو lab::name:<الاسم> إن غاب).
+    أول حفظ ينشئ pj_، والحفظ التالي يحدّث نفس السجل ويُبقي pj_ (روابط #open= تبقى صالحة). */
+ const o=opts&&typeof opts==='object'?opts:{};
+ const s=typeof data==='string'?data:JSON.stringify(data==null?{}:data);
+ if(s.length>SNAP_BYTES)return {ok:false, reason:'too_big', bytes:s.length};
+ const L=String(lab||''), nm=String(name||'مشروع').slice(0, NAME_MAX), pid=projIdOf(s), key=pjKey(L, nm, s);
+ const st=read(); if(!st.cur||typeof st.cur!=='object')st.cur={};
+ const pl=st.projects;
+ const same=(r,id)=>!!r&&r.lab===L&&String(r.id)===String(id);
+ let idx=-1;
+ if(o.pj)idx=pl.findIndex(x=>same(x, o.pj)&&(!pid||projIdOf(x.data)===pid));
+ if(idx<0&&st.cur[L])idx=pl.findIndex(x=>same(x, st.cur[L])&&(!pid||projIdOf(x.data)===pid));
+ if(idx<0)idx=pl.findIndex(x=>x.lab===L&&keyOf(x)===key);
+ if(idx<0&&!pid)idx=pl.findIndex(x=>x.lab===L&&x.name===nm);
+ if(idx>=0){
+  const old=pl[idx];
+  if(old.data===s&&(Date.parse(nowISO())-Date.parse(old.at||0))<1200)return {ok:true, rec:old, replaced:true, same:true};
+  const rec=Object.assign({}, old, {name:nm, at:nowISO(), bytes:s.length, data:s, key:old.key||key});
+  const rest=pl.filter((x, i)=>i!==idx);
+  st.projects=[rec].concat(rest).slice(0, SNAP_MAX);
+  st.cur[L]=rec.id;
+  logPush(st, {t:rec.at, op:'update', id:rec.id, name:rec.name, from:rec.lab, to:''});
+  if(!write(st))return {ok:false, reason:'write_failed'};
+  return {ok:true, rec, replaced:true};
+ }
+ if(pl.length>=SNAP_MAX)return {ok:false, reason:'full', max:SNAP_MAX};
+ const pj={id:uid('pj'), lab:L, name:nm, at:nowISO(), bytes:s.length, data:s, key};
+ st.projects=[pj].concat(pl).slice(0, SNAP_MAX);
+ st.cur[L]=pj.id;
+ logPush(st, {t:pj.at, op:'snapshot', id:pj.id, name:pj.name, from:pj.lab, to:''});
+ if(!write(st))return {ok:false, reason:'write_failed'};
+ return {ok:true, rec:pj, replaced:false};
+}
+function findProject(id){const st=read();return st.projects.find(p=>p.id===id)||null;}
+function openTarget(id, curLab){
+  const p=findProject(id);
+  if(!p)return {ok:false, reason:'not_found'};
+  if(p.lab!==curLab)return {ok:false, lab:p.lab, redirect:(PAGE[p.lab]||'')+'#open='+encodeURIComponent(id)};
+  return {ok:true, lab:curLab, project:p};
+ }
+/* r40: جسر فتح مشروع محفوظ بمعرّفه (#open=) — منطق خالص بلا DOM */
+function copyProject(id){
+ const st=read();const i=st.projects.findIndex(p=>p.id===id);if(i<0)return null;
+ if(st.projects.length>=SNAP_MAX)return null;
+ const src=st.projects[i];
+ const base=src.name.replace(/ — نسخة( \d+)?$/,'');
+ const names=new Set(st.projects.map(p=>p.name));
+ let name=base+' — نسخة', n=2;
+ while(names.has(name)&&n<50)name=base+' — نسخة '+n++;
+ const nid=uid('pj');
+ const rec=Object.assign({}, src, {id:nid, key:'pj:'+nid, name:name.slice(0, NAME_MAX), at:nowISO(), copiedFrom:src.id});
+ st.projects=[rec].concat(st.projects).slice(0, SNAP_MAX);
+ logPush(st, {t:rec.at, op:'copy', id:rec.id, name:rec.name, from:rec.lab, to:''});
+ write(st);return rec;
+}
+function renameProject(id, name){
+ const st=read();const p=st.projects.find(x=>x.id===id);if(!p)return null;
+ const n=String(name||'').trim().slice(0, NAME_MAX);if(!n)return null;
+ p.name=n;if(!p.key)p.key=pjKey(p.lab, n, p.data);
+ logPush(st, {t:nowISO(), op:'rename', id, name:n, from:p.lab, to:''});
+ write(st);return p;
+}
+function trashProject(id){
+ const st=read();const i=st.projects.findIndex(p=>p.id===id);if(i<0)return null;
+ const rec=st.projects.splice(i, 1)[0];
+ if(st.cur&&st.cur[rec.lab]===id)delete st.cur[rec.lab];
+ st.trash.push({kind:'project', at:nowISO(), rec});
+ st.trash=st.trash.slice(-TRASH_MAX);
+ logPush(st, {t:nowISO(), op:'trash', id, name:rec.name, from:rec.lab, to:''});
+ write(st);return rec;
+}
+function trashList(){return read().trash.slice().reverse();}
+function restoreTrash(id){
+ const st=read();const i=st.trash.findIndex(x=>x.rec&&x.rec.id===id);if(i<0)return false;
+ const e=st.trash.splice(i, 1)[0];
+ if(e.kind==='asset')st.assets[id]=e.rec;
+ else if(e.kind==='project'){if(st.projects.length>=SNAP_MAX){st.trash.push(e);write(st);return false;}st.projects.unshift(e.rec);}
+ logPush(st, {t:nowISO(), op:'restore', id, name:(e.rec&&e.rec.name)||'', from:(e.rec&&(e.rec.from||e.rec.lab))||'', to:''});
+ write(st);return true;
+}
+function projectList(lab){
+ const st=read();
+ return st.projects.filter(p=>!lab||p.lab===lab).slice().sort((a, b)=>String(b.at).localeCompare(String(a.at)));
+}
+function labOfPath(p){
+ const s=String(p||'').split('?')[0].split('#')[0];
+ for(const k in PAGE)if(s.endsWith('/'+PAGE[k]))return k;
+ return '';
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function ago(iso){
+ const t=Date.parse(iso);if(!isFinite(t))return '';
+ const d=Math.max(0, Date.now()-t), m=Math.floor(d/60000);
+ if(m<1)return 'الآن';
+ if(m<60)return 'قبل '+m+' د';
+ const h=Math.floor(m/60);if(h<24)return 'قبل '+h+' س';
+ return 'قبل '+Math.floor(h/24)+' ي';
+}
+function pad2(n){return (n<10?'0':'')+n;}
+function stamp(iso){const t=Date.parse(iso);if(!isFinite(t))return '';const d=new Date(t);return pad2(d.getDate())+'/'+pad2(d.getMonth()+1)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());}
+function css(){
+ return '#pipeDlg{width:min(680px,calc(100vw - 24px));max-height:min(82vh,760px);padding:0;border:1px solid var(--line,#334);border-radius:16px;background:var(--panel,#12161c);color:var(--text,#eee);overflow:hidden}'
+ +'#pipeDlg::backdrop{background:rgba(0,0,0,.55)}'
+ +'.hpipe-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line,#334)}'
+ +'.hpipe-head h2{margin:0;font-size:16px;flex:1}'
+ +'.hpipe-x{border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer;padding:4px 8px;border-radius:8px}'
+ +'.hpipe-tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line,#334);flex-wrap:wrap}'
+ +'.hpipe-tab{border:1px solid var(--line,#334);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}'
+ +'.hpipe-tab[aria-selected="true"]{background:var(--accent,#2c7);border-color:var(--accent,#2c7);color:#fff}'
+ +'.hpipe-body{padding:10px 14px 16px;overflow:auto;max-height:calc(82vh - 110px);display:grid;gap:8px}'
+ +'.hpipe-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line,#334);border-radius:12px;padding:8px 10px}'
+ +'.hpipe-main{flex:1;min-width:0}'
+ +'.hpipe-main b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+ +'.hpipe-main small{display:block;font-size:12px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+ +'.hpipe-btn{border:1px solid var(--line,#334);background:transparent;color:inherit;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;white-space:nowrap}'
+ +'.hpipe-btn.main{background:var(--accent,#2c7);border-color:var(--accent,#2c7);color:#fff}'
+ +'.hpipe-note{font-size:12px;opacity:.75;margin:2px 0 4px;line-height:1.6}'
+ +'.hpipe-empty{opacity:.7;font-size:13px;padding:10px 2px}'
+ +'.hpipe-in{flex:1;min-width:0;border:1px solid var(--line,#334);background:transparent;color:inherit;border-radius:8px;padding:5px 8px;font-size:13px}'
+ +'.hpipe-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}'
+ +'.hsave-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border:1px solid var(--line,#334);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;vertical-align:middle}'
+ +'.hsave-chip[data-state="saved"]{border-color:#1c7a4a}'
+ +'.hsave-chip[data-state="dirty"]{border-color:#b3121d;color:#b3121d}'
+ +'.hsave-chip[data-state="none"]{opacity:.75}';
+}
+function mount(){
+ if(typeof window==='undefined'||typeof document==='undefined')return null;
+ const doc=document;
+ const lab=labOfPath((typeof location!=='undefined'&&location.pathname)||'');
+ if(!lab||doc.getElementById('pipeDlg'))return null;
+ const apiOf=()=>window.HatPipeLab||{}; /* r40: قراءة حيّة — window.HatPipeLab قد يُعرَّف بعد mount (ترتيب DOMContentLoaded) */
+ const say=t=>{try{if(typeof window.toast==='function')window.toast(t);}catch(e){}};
+ let tab='last', renaming='', undoT=null;
+ if(!doc.getElementById('pipe-style')){const stl=doc.createElement('style');stl.id='pipe-style';stl.textContent=css();(doc.head||doc.documentElement).appendChild(stl);}
+ const top=doc.getElementById('top');
+ if(top&&!doc.getElementById('bPipe')){
+  const b=doc.createElement('button');b.type='button';b.className='ib';b.id='bPipe';b.title='مسار الأصول';b.setAttribute('aria-label','مسار الأصول بين المختبرات');
+  b.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 9-3 7H9l-3-7zM12 3v9M9 22h6"/></svg>';
+  const anchor=doc.getElementById('bMenu')||doc.getElementById('bTheme');
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(b, anchor);else top.appendChild(b);
+  b.onclick=()=>open();
+  /* r47: مؤشر حالة الحفظ الموحّد — يقرأ snap() والمشاريع القائمة (بلا تغيير أي عقد) */
+  try{
+   const chip=doc.createElement('button');chip.type='button';chip.className='hsave-chip';chip.id='hsaveChip';chip.title='حالة الحفظ — اضغط للمشاريع';chip.setAttribute('aria-live','polite');
+   chip.onclick=()=>open('projects');
+   top.insertBefore(chip,b.nextSibling);
+   let lastK='';
+   const hm=ts=>{try{const d=new Date(ts);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}catch(e){return '';}};
+   const tick=()=>{
+    try{
+     if(doc.hidden)return;
+     const api=apiOf();if(typeof api.snap!=='function')return;
+     const cur=api.snap()||{};
+     const id=String(cur.id||'');
+     let rec=null;
+     /* r49: match the open project by cur[lab] and the project id inside the data (projIdOf) — not only snap().id */
+     try{
+      if(id)rec=findProject(id);
+      if(!rec){
+       const st0=read(); const curId=(st0.cur&&st0.cur[lab])?String(st0.cur[lab]):'';
+       const want=id||projIdOf(cur.data);
+       if(curId){const c=st0.projects.find(p=>p.id===curId); if(c&&(want?projIdOf(c.data)===want:String(c.data||'')===String(cur.data||'')))rec=c;}
+       if(!rec&&want)rec=st0.projects.find(p=>p.lab===lab&&projIdOf(p.data)===want)||null;
+       if(!rec&&!want)rec=st0.projects.find(p=>p.lab===lab&&String(p.data||'')===String(cur.data||''))||null;
+      }
+     }catch(e){}
+     let state='none',label='غير محفوظ بعد',when='';
+     if(rec){const same=String(rec.data||'')===String(cur.data||'');state=same?'saved':'dirty';label=same?'محفوظ':'تعديلات غير محفوظة';when=rec.at?hm(rec.at):'';}
+     const k=state+'|'+when+'|'+String(cur.name||'');
+     if(k!==lastK){lastK=k;chip.setAttribute('data-state',state);chip.textContent=(state==='saved'?'● ':state==='dirty'?'● ':'○ ')+label+(when&&state==='saved'?' · '+when:'');chip.setAttribute('aria-label','حالة الحفظ: '+label+(when&&state==='saved'?' — آخر حفظ '+when:''));}
+    }catch(e){}
+   };
+   tick();setInterval(tick,1200);doc.addEventListener('visibilitychange',tick);
+  }catch(e){}
+ }
+ const dlg=doc.createElement('dialog');
+ dlg.id='pipeDlg';
+ dlg.setAttribute('aria-label','مسار الأصول بين المختبرات');
+ dlg.innerHTML='<div class="hpipe-head"><h2>مسار الأصول</h2><button type="button" class="hpipe-x" data-ha="close" aria-label="إغلاق">✕</button></div>'
+  +'<div class="hpipe-tabs" role="tablist" aria-label="أقسام المسار">'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="last" aria-selected="true">آخر عمل</button>'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="assets" aria-selected="false">الأصول</button>'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="log" aria-selected="false">السجل</button>'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="projects" aria-selected="false">المشاريع</button>'
+  +'</div><div class="hpipe-body" id="pipeBody"></div>';
+ if(doc.body)doc.body.appendChild(dlg);else return null;
+ const body=dlg.querySelector('#pipeBody');
+ function open(t){if(t)tab=t;draw();try{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}catch(e){dlg.setAttribute('open','');}}
+ function draw(){
+  if(!body)return;
+  dlg.querySelectorAll('.hpipe-tab').forEach(x=>x.setAttribute('aria-selected', String(x.getAttribute('data-ht')===tab)));
+  if(tab==='last')body.innerHTML=hLast();
+  else if(tab==='assets')body.innerHTML=hAssets();
+  else if(tab==='log')body.innerHTML=hLog();
+  else body.innerHTML=hProjects();
+ }
+ function hLast(){
+  const L=lastList();
+  let h='<p class="hpipe-note">آخر عمل في كل مختبر — يُسجَّل مع الحفظ والإرسال والإخراج. المعرّفات محفوظة عبر المختبرات.</p>';
+  if(!L.length)h+='<p class="hpipe-empty">لا عمل مسجَّل بعد. أي حفظ أو إرسال في أي مختبر يظهر هنا.</p>';
+  for(const x of L){
+   const cur=x.lab===lab;
+   h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(x.name||'بلا اسم')+'</b><small>'+esc(x.labName)+' · '+esc(ago(x.at))+' · '+esc(stamp(x.at))+'</small></div>'
+    +(cur?'<span class="hpipe-note">هنا</span>':'<button type="button" class="hpipe-btn" data-ha="open-lab" data-lab="'+esc(x.lab)+'">افتح المختبر</button>')
+    +'</div>';
+  }
+  return h;
+ }
+ function hAssets(){
+  const L=assetList();
+  let h='<p class="hpipe-note">كل أصل صادر أو وارد بين المختبرات: معرّفه ثابت، مصدره مسجَّل، وله مسار عمليات.</p>';
+  if(!L.length)return h+'<p class="hpipe-empty">لا أصول بعد. أرسل من مختبر إلى آخر ليظهر المسار.</p>';
+  for(const a of L.slice(0, 80)){
+   const path=(a.labs&&a.labs.length?a.labs:[a.from]).map(k=>NAME[k]||k).join(' ← ');
+   const src=(a.origin&&a.origin.lab)?NAME[a.origin.lab]||a.origin.lab:NAME[a.from]||a.from||'';
+   const pname=a.origin&&a.origin.projectName?(' · مشروع: '+a.origin.projectName):'';
+   h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(a.name||'أصل')+'</b><small>'+esc(path)+' · '+esc(src)+esc(pname)+' · '+esc(a.id)+'</small>'
+    +'<small>'+esc(ago(a.at))+' · عمليات: '+((a.ops&&a.ops.length)||0)+'</small></div>'
+    +'<button type="button" class="hpipe-btn" data-ha="return" data-id="'+esc(a.id)+'">ارجع للأصل</button>'
+    +'<button type="button" class="hpipe-btn" data-ha="trash-asset" data-id="'+esc(a.id)+'">حذف</button></div>';
+  }
+  return h+(undoT?undoBar():'');
+ }
+ function hLog(){
+  const st=read();
+  const L=st.log.slice().reverse();
+  let h='<p class="hpipe-note">سجل العمليات بين المختبرات (آخر '+LOG_MAX+' عملية).</p>';
+  if(!L.length)return h+'<p class="hpipe-empty">السجل فارغ.</p>';
+  for(const e of L.slice(0, 60)){
+   const op=OP_AR[e.op]||e.op;
+   const dir=e.from&&e.to&&e.from!==e.to?(' · '+(NAME[e.from]||e.from)+' ← '+(NAME[e.to]||e.to)):'';
+   h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(op)+' — '+esc(e.name||e.id||'')+'</b><small>'+esc(ago(e.t))+' · '+esc(stamp(e.t))+esc(dir)+'</small></div></div>';
+  }
+  return h;
+ }
+ function undoBar(){
+  return '<div class="hpipe-bar"><span class="hpipe-note">حُذف «'+esc(undoT.name||'')+'» — الحذف آمن ويمكن التراجع.</span><button type="button" class="hpipe-btn main" data-ha="restore" data-id="'+esc(undoT.id)+'">تراجع</button></div>';
+ }
+ function hProjects(){
+  const P=projectList();
+  const T=trashList();
+  let h='<div class="hpipe-bar"><span class="hpipe-note">مشاريع موحّدة: احفظ نسخة من مشروع هذا المختبر، ثم انسخها أو أعد تسميتها أو احذفها حذفاً آمناً.</span>'
+   +'<button type="button" class="hpipe-btn main" data-ha="snapshot">احفظ نسخة من مشروع هذا المختبر</button></div>';
+  if(!P.length)h+='<p class="hpipe-empty">لا نسخ محفوظة بعد.</p>';
+  for(const p of P){
+   const same=p.lab===lab;
+   if(renaming===p.id){
+    h+='<div class="hpipe-row"><input class="hpipe-in" id="pipeRn" aria-label="اسم المشروع" value="'+esc(p.name)+'" maxlength="60"><button type="button" class="hpipe-btn main" data-ha="rn-save" data-id="'+esc(p.id)+'">حفظ</button><button type="button" class="hpipe-btn" data-ha="rn-cancel">إلغاء</button></div>';
+   }else{
+    h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(p.name)+'</b><small>'+esc(NAME[p.lab]||p.lab)+' · '+esc(ago(p.at))+' · '+esc(Math.max(1, Math.round((p.bytes||0)/1024)))+' ك.ب</small></div>'
+     +(same&&typeof apiOf().apply==='function'?'<button type="button" class="hpipe-btn main" data-ha="proj-apply" data-id="'+esc(p.id)+'">افتح</button>':'')
+     +'<button type="button" class="hpipe-btn" data-ha="proj-open" data-lab="'+esc(p.lab)+'">المختبر</button>'
+     +'<button type="button" class="hpipe-btn" data-ha="proj-copy" data-id="'+esc(p.id)+'">نسخة</button>'
+     +'<button type="button" class="hpipe-btn" data-ha="proj-rename" data-id="'+esc(p.id)+'">تسمية</button>'
+     +'<button type="button" class="hpipe-btn" data-ha="proj-trash" data-id="'+esc(p.id)+'">حذف</button></div>';
+   }
+  }
+  if(T.length){
+   h+='<p class="hpipe-note">المحذوف (يمكن استرجاعه):</p>';
+   for(const t of T){
+    const r=t.rec||{};
+    h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(r.name||r.id||'')+'</b><small>'+esc(t.kind==='project'?'مشروع':'أصل')+' · '+esc(ago(t.at))+'</small></div><button type="button" class="hpipe-btn" data-ha="restore" data-id="'+esc(r.id||'')+'">استرجع</button></div>';
+   }
+  }
+  return h;
+ }
+ dlg.addEventListener('click', e=>{
+  const t=e.target&&e.target.closest?e.target.closest('[data-ha],[data-ht]'):null;
+  if(!t)return;
+  const ht=t.getAttribute('data-ht');
+  if(ht){tab=ht;renaming='';draw();return;}
+  const a=t.getAttribute('data-ha'), id=t.getAttribute('data-id')||'';
+  try{
+   if(a==='close'){if(dlg.close)dlg.close();else dlg.removeAttribute('open');}
+   else if(a==='open-lab'||a==='proj-open'){const l=t.getAttribute('data-lab');if(l&&PAGE[l])location.href=PAGE[l];}
+   else if(a==='return'){const u=returnUrl(id);if(u)location.href=u;}
+   else if(a==='trash-asset'){const r=trashAsset(id);if(r){undoT={id, name:r.name};draw();clearTimeout(undoT.t);undoT.t=setTimeout(()=>{undoT=null;if(tab==='assets')draw();}, 9000);}}
+   else if(a==='proj-trash'){const r=trashProject(id);if(r){undoT={id, name:r.name};draw();clearTimeout(undoT.t);undoT.t=setTimeout(()=>{undoT=null;if(tab==='projects')draw();}, 9000);}}
+   else if(a==='restore'){if(restoreTrash(id)){undoT=null;draw();say('استُرجع.');}}
+   else if(a==='snapshot'){
+    if(typeof apiOf().snap!=='function')return say('هذا المختبر لا يوفّر نسخة محفوظة.');
+    const s=apiOf().snap()||{};
+    if(s.data===undefined||s.data===null||String(s.data).length<2)return say('لا يوجد مشروع لحفظه.');
+    const r=addProject(lab, s.name||'مشروع', s.data, {pj:s.pj||''});
+    if(!r.ok)say(r.reason==='too_big'?'النسخة أكبر من الحد (700 ك.ب) — نزّل ملف المشروع بدلاً منها.':(r.reason==='full'?'امتلأت قائمة النسخ ('+SNAP_MAX+') — احذف نسخة أولاً.':(r.reason==='write_failed'?'تعذّر الحفظ: مساحة التخزين على الجهاز ممتلئة.':'تعذر حفظ النسخة.')));
+    else say(r.replaced?'حُدّثت النسخة «'+r.rec.name+'».':'حُفظت النسخة «'+r.rec.name+'».');
+    draw();
+   }
+   else if(a==='proj-copy'){const r=copyProject(id);if(r)say('نُسخت إلى «'+r.name+'».');draw();}
+   else if(a==='proj-rename'){renaming=id;draw();const el=dlg.querySelector('#pipeRn');if(el){el.focus();el.select();}}
+   else if(a==='rn-cancel'){renaming='';draw();}
+   else if(a==='rn-save'){const el=dlg.querySelector('#pipeRn');const r=el?renameProject(id, el.value):null;renaming='';if(r)say('أُعيدت التسمية.');draw();}
+   else if(a==='proj-apply'){const p=findProject(id);if(p&&typeof apiOf().apply==='function'){try{if(dlg.close)dlg.close();}catch(x){}const done=ok=>{if(ok){bindCurrent(lab, id);say('فُتح المشروع «'+(p.name||'')+'».');}else say('تعذّر فتح المشروع.');};Promise.resolve(apiOf().apply(p.data)).then(done, ()=>done(false));}}
+  }catch(err){say('تعذر إتمام العملية.');}
+ });
+ function handleReturn(){
+  try{
+   const m=String((typeof location!=='undefined'&&location.hash)||'').match(/^#pipe-return=(.+)$/);
+   if(!m)return false;
+   const id=decodeURIComponent(m[1]);
+   try{history.replaceState(null, '', (location.pathname||'')+(location.search||''));}catch(e){try{location.hash='';}catch(x){}}
+   const st=read();const a=st.assets[id];
+   if(!a){say('الأصل غير موجود في سجل المسار.');return false;}
+   let ok=false;
+   if(a.from===lab&&typeof apiOf().returnTo==='function'){try{ok=!!apiOf().returnTo(a);}catch(e){ok=false;}}
+   if(ok){logPush(st, {t:nowISO(), op:'return', id, name:a.name||'', from:a.from||'', to:a.from||''});write(st);say('رجعت إلى الأصل «'+(a.name||'')+'».');}
+   else say('الأصل «'+(a.name||'')+'» من '+(NAME[a.from]||a.from||'')+(a.origin&&a.origin.projectName?' — مشروع: '+a.origin.projectName:''));
+   return ok;
+  }catch(e){return false;}
+ }
+ function handleOpen(){
+  /* r40: فتح مشروع محفوظ بمعرّفه داخل المحرر — #open=<pj_…> (أصغر جسر: قراءة مشاريع المسار ثم apply) */
+  try{
+   const m=String((typeof location!=='undefined'&&location.hash)||'').match(/^#open=(.+)$/);
+   if(!m)return false;
+   const id=decodeURIComponent(m[1]);
+   const t=openTarget(id, lab);
+   if(!t.ok&&!t.redirect){say('المشروع غير موجود.');return false;}
+   if(t.redirect){try{location.replace(t.redirect);return true;}catch(e){return false;}}
+   try{history.replaceState(null,'',(location.pathname||'')+(location.search||''));}catch(e){try{location.hash='';}catch(x){}}
+   if(typeof apiOf().apply!=='function'){say('افتح النسخة من نافذة «مسار الأصول» ← «المشاريع».');return false;}
+   const p=t.project;
+   let r=null;try{r=apiOf().apply(p.data);}catch(e){r=false;}
+   const done=(ok)=>{try{const st=read();logPush(st, {t:nowISO(), op:'open', id, name:p.name||'', from:p.lab||'', to:lab});write(st);}catch(e){}if(ok)bindCurrent(lab, id);say(ok?('فُتح المشروع «'+(p.name||'')+'».'):'تعذّر فتح المشروع.');};
+   if(r&&typeof r.then==='function'){r.then(v=>done(!!v)).catch(()=>done(false));return true;}
+   done(!!r);return !!r;
+  }catch(e){return false;}
+ }
+ window.HatPipe=api_ref;
+ setTimeout(handleReturn, 600);
+ setTimeout(handleOpen, 650);
+ return {open, draw, close:()=>{try{dlg.close();}catch(e){}}};
+}
+const api_ref={VERSION, KEY, ORDER, NAME, PAGE, KINDS, OP_AR, LOG_MAX, SNAP_MAX, SNAP_BYTES,
+ empty, norm, read, write, uid, inboxKey, accepts, makeItem, decorate, sent, received, produced, saveWork,
+ lastList, assetList, pathOf, returnUrl, trashAsset, restoreTrash, addProject, findProject, copyProject, renameProject, pjKey, keyOf, projIdOf, bindCurrent, currentOf,
+ trashProject, trashList, projectList, labOfPath, mount, openTarget};
+if(typeof globalThis!=='undefined')globalThis.HatPipe=api_ref;
+try{
+ if(typeof document!=='undefined'&&typeof window!=='undefined'){
+  const boot=()=>{try{mount();}catch(e){}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded', boot);else setTimeout(boot, 0);
+ }
+}catch(e){}
+})();
+
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></symbol>
-<symbol id="i-path" viewBox="0 0 24 24"><path d="M12 3l6 9-3 7H9l-3-7zM12 3v9M9 22h6"/><circle cx="12" cy="13" r="1.4"/></symbol>
-<symbol id="i-start" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></symbol>
-<symbol id="i-color" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
-<symbol id="i-in" viewBox="0 0 24 24"><path d="M8 4H5v16h3M20 12h-9M14 8l-4 4 4 4"/></symbol>
-<symbol id="i-size" viewBox="0 0 24 24"><path d="M4 12v8h8v-8zM12 12l8-8M14 4h6v6"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></symbol>
 <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></symbol>
 <symbol id="i-ellipse" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="7"/></symbol>
 <symbol id="i-line" viewBox="0 0 24 24"><path d="M5 19L19 5"/></symbol>
@@ -205,6 +826,7 @@ summary::before{content:"+";width:20px;font-size:var(--fs-lg)}details[open]>summ
 <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 6l5 5-5 5M20 11H10a5 5 0 000 10h3"/></symbol>
 <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="13" width="6" height="7" rx="1"/><rect x="14" y="13" width="6" height="7" rx="1"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
 <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
@@ -235,12 +857,25 @@ summary::before{content:"+";width:20px;font-size:var(--fs-lg)}details[open]>summ
 <div id="app">
   <header id="top">
     <h1 class="sr">مختبر التصميم: التخطيط والنشر</h1>
+    <details class="ds-menu ds-labs">
+      <summary class="ds-iconbtn" aria-label="مختبرات التصميم الستة" title="المختبرات"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <nav class="ds-menu-list ds-labs-list" aria-label="المختبرات الستة">
+        <a class="ds-menu-item" href="/design-lab.html">مختبر التصميم</a>
+        <a class="ds-menu-item" href="/design-lab-images.html">محرر الصور</a>
+        <a class="ds-menu-item" href="/design-lab-layout.html" aria-current="page">التخطيط والنشر</a>
+        <a class="ds-menu-item" href="/design-lab-motion.html">الموشن</a>
+        <a class="ds-menu-item" href="/design-lab-video.html">الفيديو</a>
+        <a class="ds-menu-item" href="/design-lab-3d.html">ثلاثي الأبعاد</a>
+        <hr class="ds-menu-sep">
+        <a class="ds-menu-item" href="/">حتومي — الرئيسية</a>
+      </nav>
+    </details>
     <input id="pname" aria-label="اسم المستند" maxlength="80" autocomplete="off">
     <span id="save" role="status"></span>
     <button class="ib" id="bUndo" aria-label="تراجع" title="تراجع (Ctrl+Z)"><svg class="i"><use href="#i-undo"/></svg></button>
     <button class="ib" id="bRedo" aria-label="إعادة" title="إعادة (Ctrl+Y)"><svg class="i"><use href="#i-redo"/></svg></button>
     <button class="ib" id="bTheme" aria-label="تبديل الوضع الفاتح والداكن" title="فاتح / داكن"><svg class="i"><use href="#i-theme"/></svg></button>
-    <button class="ib" id="bMenu" aria-label="ملف وتصدير" title="ملف وتصدير" aria-haspopup="dialog"><svg class="i"><use href="#i-menu"/></svg></button>
+    <button class="ib" id="bPreview" aria-label="معاينة كل الصفحات" title="معاينة كل الصفحات"><svg class="i"><use href="#i-grid"/></svg></button><button class="ib" id="bMenu" aria-label="ملف وتصدير" title="ملف وتصدير" aria-haspopup="dialog"><svg class="i"><use href="#i-menu"/></svg></button>
   </header>
 
   <main id="stageWrap">
@@ -269,6 +904,18 @@ summary::before{content:"+";width:20px;font-size:var(--fs-lg)}details[open]>summ
     <div class="body" id="t-pages" hidden>
       <div class="grid"><select class="in" id="pgPreset" aria-label="مقاس الصفحة الجديدة"></select><button class="btn main" id="pgAdd">أضف صفحة</button></div><ul id="pgList" aria-label="الصفحات بترتيب التصدير" style="margin-top:8px"></ul>
       <div class="sec"><h2>لقطات</h2><form id="snapForm" class="row" style="flex-wrap:nowrap"><input class="in" id="snapName" aria-label="اسم اللقطة" placeholder="اسم اللقطة" maxlength="40" autocomplete="off"><button class="btn main" style="flex:none">احفظ لقطة</button></form><ul id="snapList" style="margin-top:8px"></ul><p class="note" id="snapNote" style="margin-top:8px"></p></div>
+      <div class="sec"><h2>قوالب صفحة</h2><div id="tplList" class="lab-list" role="group" aria-label="قوالب الصفحات"></div><p class="note" id="tplNote">القالب يضيف صفحة جديدة بعد الحالية، بعناصر حقيقية قابلة للتعديل.</p></div>
+      <div class="sec"><h2>رأس وتذييل</h2>
+        <label class="chk"><input type="checkbox" id="chHead"> رأس الصفحة</label>
+        <input class="in" id="chHeadText" maxlength="160" autocomplete="off" placeholder="نص الرأس — يظهر على كل الصفحات" aria-label="نص رأس الصفحة">
+        <label class="f"><span>حجم الرأس</span><input class="in" id="chHeadSize" type="number" min="6" max="72" step="1" aria-label="حجم خط الرأس"></label>
+        <label class="chk"><input type="checkbox" id="chFoot"> تذييل الصفحة</label>
+        <input class="in" id="chFootText" maxlength="160" autocomplete="off" placeholder="نص التذييل — مثل اسمك أو رقم الصفحة" aria-label="نص تذييل الصفحة">
+        <label class="f"><span>حجم التذييل</span><input class="in" id="chFootSize" type="number" min="6" max="72" step="1" aria-label="حجم خط التذييل"></label>
+        <div class="row"><button class="btn" id="chApplyAll">طبّق على كل الصفحات</button></div>
+        <p class="note" id="chNote"></p>
+      </div>
+      <div class="sec"><h2>تجاوز النص</h2><p class="note" id="ovfNote"></p><div class="row"><button class="btn" id="ovfFix">أصلح الارتفاعات</button></div></div>
     </div>
     <div class="body" id="t-styles" hidden>
       <p class="note">غيّر النمط هنا فيتغير كل ما يستخدمه. علامة الصح تطبقه على العنصر المحدد.</p>
@@ -297,23 +944,199 @@ summary::before{content:"+";width:20px;font-size:var(--fs-lg)}details[open]>summ
     <button class="btn main full" id="mPdf">تصدير PDF</button>
     <label class="f full"><span>حجم الصورة</span><select class="in" id="xScale"><option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option><option value="3.125">للطباعة 300 DPI</option><option value="4">×4</option></select></label>
     <label class="chk"><input type="checkbox" id="xClear"> خلفية شفافة</label><label class="chk"><input type="checkbox" id="xOut"> النص كمسارات (SVG)</label>
-    <button class="btn main" id="mPng">تصدير PNG</button><button class="btn main" id="mSvg">تصدير SVG</button>
+    <button class="btn main" id="mPng">تصدير PNG</button><button class="btn main" id="mJpg">تصدير JPEG</button><button class="btn main" id="mWebp">تصدير WebP</button><button class="btn main" id="mSvg">تصدير SVG</button>
     <button class="btn" id="mSave">حفظ ملف المستند</button><button class="btn" id="mOpen">فتح ملف مستند</button>
     <label class="f full"><span>مقاس المستند الجديد</span><select class="in" id="nPreset"></select></label><button class="btn bad" id="mNew">مستند جديد</button><button class="btn" id="mClose">إغلاق</button>
   </div>
 </dialog>
+<dialog id="dPages" aria-labelledby="dPagesT"><h2 id="dPagesT">معاينة كل الصفحات</h2><p class="note" id="dPagesNote"></p><div id="gridPages" class="pgrid"></div><div class="row"><button class="btn main" id="dPagesClose">إغلاق</button></div></dialog>
 <dialog id="dAsk" aria-labelledby="askT"><h2 id="askT"></h2><p id="askB"></p><div class="row"><button class="btn bad" id="askY"></button><button class="btn" id="askN">إلغاء</button></div></dialog>
 
-<script src="design-lab-pro.js"></script>
-<script src="design-lab-layout-pro.js"></script>
+<script id="w33-core">
+/* =====================================================================
+   HATOOMI WAVE 3.3 — LAYOUT LAB CORE (r33)
+   منطق خالص بلا DOM، تعتمده الصفحة نفسها ويُختبر وحده:
+   ١) رؤوس وتذييلات متكررة على كل صفحة · ٢) قياس تجاوز النص (overset)
+   ٣) مكتبة قوالب الصفحات · ٤) حساب شبكة المعاينة المتعددة · ٥) صيغ التصدير
+   ===================================================================== */
+(function(g){
+'use strict';
+const VERSION='3.3-r33';
+const clamp=(v, a, b)=>Math.min(b, Math.max(a, v));
+const r3=v=>{const n=Math.round(v*1000)/1000;return n===0?0:n;};
+const clean=s=>String(s==null?'':s).replace(/[\x00-\x08\x0b-\x1f]/g, '');
+const ALIGN=['right', 'center', 'left'];
+
+/* ── ١) رأس وتذييل: يُرسمان على كل صفحة، لا يُحدَّدان ولا يُعدَّلان كنصوص عادية ── */
+const CHROME_LIMIT=160, CHROME_MIN=6, CHROME_MAX=72;
+const chromeDefaults=()=>({head:{on:false, text:'', size:11, al:'right'}, foot:{on:false, text:'', size:10, al:'center'}});
+function chromeOf(p){
+ const src=p&&p.chrome&&typeof p.chrome==='object'?p.chrome:{}, out=chromeDefaults();
+ for(const k of ['head', 'foot']){
+  const s=src[k]&&typeof src[k]==='object'?src[k]:{}, d=out[k];
+  out[k]={on:!!s.on, text:clean(s.text).slice(0, CHROME_LIMIT), size:typeof s.size==='number'&&isFinite(s.size)?clamp(s.size, CHROME_MIN, CHROME_MAX):d.size, al:ALIGN.includes(s.al)?s.al:d.al};
+ }
+ return out;
+}
+const chromeOn=p=>{const c=chromeOf(p);return!!(c.head.on&&c.head.text.trim()||c.foot.on&&c.foot.text.trim());};
+/* ارتفاع سطر الرأس/التذييل؛ وموضعهما داخل الهامش العلوي/السفلي للصفحة */
+const chromeLine=s=>r3(s.size*1.6);
+function chromeBox(p, key){
+ const c=chromeOf(p), s=c[key], m=Array.isArray(p.margin)?p.margin:[0, 0, 0, 0], hh=chromeLine(s), band=key==='head'?m[0]:m[2];
+ const y=band>=hh?(key==='head'?m[0]-hh:p.h-m[2]):(key==='head'?0:p.h-hh);
+ return{x:r3(m[3]), y:r3(y), w:r3(Math.max(1, p.w-m[1]-m[3])), h:hh};
+}
+/* F = {mk, fill}: مصنع العناصر من المحرك */
+function chromeNodes(p, F){
+ const c=chromeOf(p), out=[];
+ for(const key of ['head', 'foot']){
+  if(!c[key].on||!c[key].text.trim())continue;
+  const b=chromeBox(p, key), n=F.mk('text', key==='head'?'رأس الصفحة':'تذييل', b.x, b.y, b.w, b.h, {});
+  Object.assign(n, {id:p.id+'-'+(key==='head'?'h':'f'), text:c[key].text, font:F.font||'ui', size:c[key].size, weight:400, lh:1.4, ls:0, al:c[key].al, sw:'fixed', sh:'fixed', fill:F.fill||'#15241e', locked:true, chrome:key});
+  out.push(n);
+ }
+ return out;
+}
+
+/* ── ٢) تجاوز النص: هل النص أطول من صندوقه؟ lineCount تُعطى من المحرك (قياس فعلي) ── */
+function oversetOf(n, lineCount){
+ if(!n||n.kind!=='text'||!clean(n.text).trim())return null;
+ const lines=Math.max(1, lineCount?lineCount(n):1), size=n.size||16, lh=n.lh||1.75, have=n.h||0;
+ if(!(have>0))return null;
+ const need=r3(lines*size*lh), over=need>have+1;
+ return{over, lines, need, have, ratio:r3(need/have)};
+}
+/* كل نصوص المستند التي يخرج نصها عن صندوقها، الأشد أولاً */
+function oversets(pages, lineCount){
+ const out=[];
+ const walk=(L, page)=>{for(const n of L||[]){
+  const q=oversetOf(n, lineCount);
+  if(q&&q.over)out.push({page:page.id, id:n.id, name:clean(n.name), need:q.need, have:q.have, ratio:q.ratio, lines:q.lines});
+  if(n.kids)walk(n.kids, page);
+ }};
+ for(const p of pages||[])walk(p.nodes, p);
+ return out.sort((a, b)=>b.ratio-a.ratio);
+}
+
+/* ── ٣) قوالب الصفحات: كل قالب يبني عناصره داخل هوامش الصفحة ── */
+const INK='#15241e', ACCENT='#0f6b53', MUTED='#59626c', MARK='#8a6415';
+const innerOf=p=>{const m=Array.isArray(p.margin)?p.margin:[0, 0, 0, 0];return{x:r3(m[3]), y:r3(m[0]), w:r3(Math.max(1, p.w-m[1]-m[3])), h:r3(Math.max(1, p.h-m[0]-m[2]))};};
+const colsOf=(box, n, gut)=>{n=clamp(Math.round(n)||1, 1, 12), gut=gut||0;const w=(box.w-gut*(n-1))/n;return Array.from({length:n}, (_, i)=>({x:r3(box.x+i*(w+gut)), w:r3(w)}));};
+const linesNeed=(text, w, size)=>Math.max(1, Math.ceil(clean(text).length/(Math.max(1, w/(size*.52)))));
+function box(F, kind, name, x, y, w, h, o){
+ const n=F.mk(kind, name, x, y, w, h, {});
+ Object.assign(n, o||{});
+ n.x=r3(x);n.y=r3(y);n.w=r3(w);n.h=r3(h);
+ return n;
+}
+function text(F, name, x, y, w, body, o={}){
+ const size=o.size||16, lh=o.lh||1.6, h=o.h||r3(Math.max(size*lh, linesNeed(body, w, size)*size*lh));
+ const n=box(F, 'text', name, x, y, w, h, {text:clean(body), font:o.font||'ui', size, weight:o.weight||400, lh, ls:0, al:o.al||'right', fill:o.fill||INK, sw:'fixed', sh:o.hug?'hug':'fixed'});
+ return n;
+}
+const TEMPLATES=[
+ {key:'cover', name:'غلاف', about:'صفحة عنوان: عنوان كبير ووصف وسطر فاصل وسطر سفلي.', build(p, F){
+  const b=innerOf(p), out=[];
+  out.push(text(F, 'العنوان', b.x, r3(b.y+b.h*.30), b.w, 'عنوان المستند', {size:Math.round(clamp(b.w*.085, 28, 72)), weight:700, al:'center', lh:1.3}));
+  out.push(text(F, 'الوصف', b.x, r3(b.y+b.h*.30+b.w*.085*1.35), b.w, 'وصف قصير يشرح المستند', {size:18, al:'center', fill:MUTED, h:r3(18*1.6*2)}));
+  out.push(box(F, 'line', 'سطر فاصل', r3(b.x+b.w*.32), r3(b.y+b.h*.62), r3(b.w*.36), 0, {stroke:ACCENT, sWidth:2, fill:'none'}));
+  out.push(text(F, 'سطر سفلي', b.x, r3(b.y+b.h+r3((p.margin[2]||0)*.15)-20), b.w, 'الاسم · التاريخ', {size:12, al:'center', fill:MUTED}));
+  return out;
+ }},
+ {key:'article', name:'مقال', about:'عنوان ومقدمة ونص المتن بعرض الصفحة.', build(p, F){
+  const b=innerOf(p), out=[], tSize=Math.round(clamp(b.w*.062, 22, 40));
+  out.push(text(F, 'العنوان', b.x, b.y, b.w, 'عنوان المقال', {size:tSize, weight:700, lh:1.4}));
+  out.push(text(F, 'المقدمة', b.x, r3(b.y+tSize*1.5), b.w, 'مقدمة في سطرين توضح الموضوع والفكرة الأساسية للقارئ.', {size:16, fill:MUTED, h:r3(16*1.6*2)}));
+  const ruleY=r3(b.y+tSize*1.5+16*1.6*2+10);
+  out.push(box(F, 'line', 'خط الفصل', b.x, ruleY, b.w, 0, {stroke:MARK, sWidth:1, fill:'none'}));
+  const bodyY=r3(ruleY+14), bodyH=r3(Math.max(40, b.y+b.h-bodyY));
+  out.push(text(F, 'المتن', b.x, bodyY, b.w, 'نص المتن. اكتب هنا ثم اسحب المقابض لتغيير المقاس، أو استخدم التخطيط التلقائي داخل إطار. النص العربي يلتف على الأسطر ويحترم اتجاه الكتابة.', {h:bodyH}));
+  return out;
+ }},
+ {key:'twocol', name:'عمودان', about:'عنوان ثم نص في عمودين متساويين.', build(p, F){
+  const b=innerOf(p), out=[], tSize=Math.round(clamp(b.w*.06, 20, 36));
+  out.push(text(F, 'العنوان', b.x, b.y, b.w, 'عنوان', {size:tSize, weight:700, lh:1.4}));
+  const top=r3(b.y+tSize*1.5+12), h=r3(Math.max(40, b.y+b.h-top)), C=colsOf(b, 2, Math.max(12, Math.round(b.w*.04)));
+  C.forEach((c, i)=>out.push(text(F, 'عمود '+(i+1), c.x, top, c.w, 'نص العمود '+(i+1)+'. عمودان متساويان بفاصل واحد، وكل عمود يلتف نصه على عرضه هو.', {h})));
+  return out;
+ }},
+ {key:'threecol', name:'ثلاثة أعمدة', about:'عنوان وثلاثة أعمدة بفواصل متساوية.', build(p, F){
+  const b=innerOf(p), out=[], tSize=Math.round(clamp(b.w*.055, 18, 32));
+  out.push(text(F, 'العنوان', b.x, b.y, b.w, 'عنوان', {size:tSize, weight:700, lh:1.4}));
+  const top=r3(b.y+tSize*1.5+12), h=r3(Math.max(40, b.y+b.h-top)), C=colsOf(b, 3, Math.max(10, Math.round(b.w*.03)));
+  C.forEach((c, i)=>out.push(text(F, 'عمود '+(i+1), c.x, top, c.w, 'عمود '+(i+1)+' — نص قصير يشرح فكرته.', {size:14, h})));
+  return out;
+ }},
+ {key:'report', name:'تقرير', about:'عنوان وأربعة أقسام مرقّمة بعناوين ومتن.', build(p, F){
+  const b=innerOf(p), out=[], tSize=Math.round(clamp(b.w*.052, 18, 32)), sec=Math.max(28, Math.round(b.h/9));
+  out.push(text(F, 'عنوان التقرير', b.x, b.y, b.w, 'تقرير', {size:tSize, weight:700, lh:1.4}));
+  out.push(box(F, 'line', 'خط الرأس', b.x, r3(b.y+tSize*1.45), b.w, 0, {stroke:ACCENT, sWidth:2, fill:'none'}));
+  let y=r3(b.y+tSize*1.45+16);
+  for(let i=1;i<=4;i++){
+   const hSize=Math.max(13, Math.round(sec*.42));
+   out.push(text(F, 'عنوان القسم '+i, b.x, y, b.w, i+'. عنوان القسم', {size:hSize, weight:700, lh:1.4}));
+   out.push(text(F, 'قسم '+i, b.x, r3(y+hSize*1.5), b.w, 'محتوى قصير للقسم '+i+' في سطر أو سطرين.', {size:13, fill:MUTED, h:r3(Math.max(20, sec-hSize*1.6))}));
+   y=r3(y+sec);
+  }
+  return out;
+ }},
+ {key:'cards', name:'شبكة بطاقات', about:'ست بطاقات في شبكة عمودين مع عناوينها.', build(p, F){
+  const b=innerOf(p), out=[], gut=Math.max(10, Math.round(b.w*.04)), C=colsOf(b, 2, gut), rows=3;
+  const cellH=r3(Math.max(50, (b.h-gut*(rows-1))/rows));
+  for(let r=0;r<rows;r++)for(let c=0;c<C.length;c++){
+   const i=r*C.length+c, x=C[c].x, y=r3(b.y+r*(cellH+gut));
+   out.push(box(F, 'rect', 'بطاقة '+(i+1), x, y, C[c].w, cellH, {fill:'#f1ece2', r:14}));
+   out.push(text(F, 'عنوان البطاقة '+(i+1), r3(x+12), r3(y+12), r3(C[c].w-24), 'بطاقة '+(i+1), {size:15, weight:700, fill:ACCENT, h:r3(15*1.5)}));
+   out.push(text(F, 'وصف البطاقة '+(i+1), r3(x+12), r3(y+12+15*1.6), r3(C[c].w-24), 'وصف قصير للبطاقة.', {size:12, fill:MUTED, h:r3(Math.max(18, cellH-15*1.6-24))}));
+  }
+  return out;
+ }}
+];
+const templateKeys=()=>TEMPLATES.map(t=>t.key);
+function buildTemplate(key, p, F){
+ const t=TEMPLATES.find(x=>x.key===key);
+ if(!t)return null;
+ const nodes=t.build(p, F);
+ nodes.forEach((n, i)=>{n.name=clean(n.name).slice(0, 60)||('عنصر '+(i+1));});
+ return{nodes, template:key, name:t.name};
+}
+/* قالب يبدأ صفحة جديدة بنفس مقاس الصفحة الحالية */
+function templatePage(key, base, F, name){
+ const p={id:F.uid?F.uid('p'):base.id+'-t', name:name||('صفحة'), preset:base.preset||'', w:base.w, h:base.h, bg:base.bg||'#ffffff', margin:[...base.margin], safe:[...base.safe], grid:{...base.grid}, chrome:chromeDefaults()};
+ const t=buildTemplate(key, p, F);
+ if(!t)return null;
+ p.nodes=t.nodes;
+ return p;
+}
+
+/* ── ٤) شبكة المعاينة المتعددة: أعمدة وأحجام دون تداخل ── */
+function gridLayout(count, opts={}){
+ const n=Math.max(1, Math.round(count)||1), gap=opts.gap||14, avail=opts.avail||1000, minCell=opts.minCell||120, ratio=opts.ratio||.72;
+ let cols=clamp(Math.round(opts.cols)||Math.min(4, n), 1, n);
+ while(cols>1&&(avail-gap*(cols-1))/cols<minCell)cols--;
+ const cellW=Math.max(40, Math.floor((avail-gap*(cols-1))/cols)), cellH=Math.max(40, Math.round(cellW*ratio)), rows=Math.ceil(n/cols);
+ const items=[];
+ for(let i=0;i<n;i++){const c=i%cols, r=Math.floor(i/cols);items.push({i, x:c*(cellW+gap), y:r*(cellH+gap), w:cellW, h:cellH});}
+ return{cols, rows, cellW, cellH, gap, width:r3(cols*cellW+(cols-1)*gap), height:r3(rows*cellH+(rows-1)*gap), items};
+}
+
+/* ── ٥) صيغ التصدير ── */
+const FORMATS=[
+ {ext:'.png', type:'image/png', about:'شفافية أو خلفية، أدق للطباعة'},
+ {ext:'.jpg', type:'image/jpeg', quality:.92, about:'أصغر حجماً للنشر، بلا شفافية'},
+ {ext:'.webp', type:'image/webp', quality:.86, about:'أصغر حجماً للويب'}
+];
+const formatOf=ext=>FORMATS.find(f=>f.ext===ext)||null;
+
+g.HatLayoutW33={VERSION, chromeDefaults, chromeOf, chromeOn, chromeBox, chromeNodes, oversetOf, oversets, TEMPLATES, templateKeys, buildTemplate, templatePage, gridLayout, FORMATS, formatOf, colsOf, innerOf};
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script>
 <script>
 (()=>{
 'use strict';
 /* === helpers === */
-/* design-lab-layout-pro.js replaces these; alone, the lab works without them */
-let hkReal=()=>project.pages, hkDrawn=b=>b.nodes, hkText=n=>n.text, hkSig=()=>0, hkShape=()=>null, hkPaint=(n, own, f)=>f, hkGrad=()=>'', hkEnds=()=>null, hkBlend=()=>null, hkPage=()=>'', hkRoot=()=>'';
-const proOf=v=>v&&v.pro&&typeof v.pro==='object'&&!Array.isArray(v.pro)?{pro:clone(v.pro)}:{};
 const NS='http://www.w3.org/2000/svg';
+const W33=globalThis.HatLayoutW33||null; /* Wave 3.3: منطق القوالب والرؤوس وتجاوز النص */
 const $=id=>document.getElementById(id);
 const $$=q=>[...document.querySelectorAll(q)];
 const clamp=(v, a, b)=>Math.min(b, Math.max(a, v));
@@ -349,7 +1172,7 @@ function ask(title, body, yes){
    All lengths are px at 96 per inch, so 1 px = 0.75 pt in the PDF. Fields show mm for print documents. */
 const MM=96/25.4, MAX_UNDO=50, MAX_SNAPS=5, MAX_PAGES=100, SNAP=6, MAX_IMG=4000;
 const FONTS={
- ui:"'IBM Plex Sans Arabic','Segoe UI',system-ui,Tahoma,sans-serif",
+ ui:"'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif",
  sans:'Tahoma,Arial,sans-serif',
  arial:'Arial,Helvetica,sans-serif',
  serif:"Amiri,'Traditional Arabic','Times New Roman',serif",
@@ -371,7 +1194,7 @@ const PRESETS={
 };
 function newPage(key='a4', name='صفحة 1'){
  const p=PRESETS[key];
- return{id:uid('p'), name, preset:key, w:r3(p.w), h:r3(p.h), bg:'#ffffff', margin:[p.m, p.m, p.m, p.m].map(r3), safe:[...p.safe], grid:{cols:p.cols, gut:r3(p.gut), rows:0, rgut:r3(p.gut), base:8, off:0}, nodes:[]};
+ return{id:uid('p'), name, preset:key, w:r3(p.w), h:r3(p.h), bg:'#ffffff', margin:[p.m, p.m, p.m, p.m].map(r3), safe:[...p.safe], grid:{cols:p.cols, gut:r3(p.gut), rows:0, rgut:r3(p.gut), base:8, off:0}, chrome:W33?W33.chromeDefaults():undefined, nodes:[]};
 }
 const newStyles=()=>({
  color:[['أساسي', '#0f6b53'], ['حبر', '#15241e'], ['ذهبي', '#d9b665'], ['ورق', '#f7f4ed']].map(([name, value])=>({id:uid('c'), name, value})),
@@ -381,7 +1204,7 @@ const newStyles=()=>({
 });
 function newProject(key='a4'){
  const n=new Date().toISOString(), p=newPage(key);
- return{format:'hatlayout', version:1, id:uid('d'), name:'مستند بلا اسم', createdAt:n, updatedAt:n, unit:PRESETS[key].unit, facing:false, rtl:true, bleed:r3(3*MM), active:p.id, pages:[p], comps:[], pro:{}, styles:newStyles(), assets:[], history:[]};
+ return{format:'hatlayout', version:1, id:uid('d'), name:'مستند بلا اسم', createdAt:n, updatedAt:n, unit:PRESETS[key].unit, facing:false, rtl:true, bleed:r3(3*MM), active:p.id, pages:[p], comps:[], styles:newStyles(), assets:[], history:[]};
 }
 /* one node; fixed key order keeps files identical after save and open */
 function mk(kind, name, x, y, w, h, o={}){
@@ -426,25 +1249,24 @@ function normProject(raw){
    Object.assign(o, {compId:n.compId, varId:typeof n.varId==='string'?n.varId:null});o.over={};
    for(const[k, v]of Object.entries(obj(n.over)).slice(0, 200)){const q={};if(v&&typeof v.text==='string')q.text=str(v.text, '', 20000);if(v&&HEX.test(v.fill))q.fill=v.fill;if(v&&typeof v.hidden==='boolean')q.hidden=v.hidden;if(v&&aIds.has(v.asset))q.asset=v.asset;if(k!=='__proto__'&&Object.keys(q).length)o.over[k.slice(0, 80)]=q;}
   }
-  Object.assign(o, proOf(n));return[o];
+  return[o];
  }
- const page=ids=>(p, i)=>{const g=obj(p.grid);return{id:ids(p.id, 'p'), name:str(p.name, 'صفحة '+(i+1), 60), preset:Object.hasOwn(PRESETS, p.preset)?p.preset:'', w:num(p.w, 390, 16, 12000), h:num(p.h, 844, 16, 12000), bg:col(p.bg, '#ffffff'), margin:four(p.margin, 0), safe:four(p.safe, 0), grid:{cols:Math.round(num(g.cols, 0, 0, 24)), gut:num(g.gut, 16, 0, 1000), rows:Math.round(num(g.rows, 0, 0, 24)), rgut:num(g.rgut, 16, 0, 1000), base:num(g.base, 8, 0, 500), off:num(g.off, 0, 0, 1000)}, ...proOf(p), nodes:arr(p.nodes).flatMap(n=>node(n, 0, ids))};};
+ const page=ids=>(p, i)=>{const g=obj(p.grid);return{id:ids(p.id, 'p'), name:str(p.name, 'صفحة '+(i+1), 60), preset:Object.hasOwn(PRESETS, p.preset)?p.preset:'', w:num(p.w, 390, 16, 12000), h:num(p.h, 844, 16, 12000), bg:col(p.bg, '#ffffff'), margin:four(p.margin, 0), safe:four(p.safe, 0), grid:{cols:Math.round(num(g.cols, 0, 0, 24)), gut:num(g.gut, 16, 0, 1000), rows:Math.round(num(g.rows, 0, 0, 24)), rgut:num(g.rgut, 16, 0, 1000), base:num(g.base, 8, 0, 500), off:num(g.off, 0, 0, 1000)}, chrome:W33?W33.chromeOf(p):undefined, nodes:arr(p.nodes).flatMap(n=>node(n, 0, ids))};};
  const comp=ids=>c=>({id:ids(c.id, 'k'), comp:true, name:str(c.name, 'مكوّن', 60), nodes:c.nodes.flatMap(n=>n&&n.kind==='frame'?node(n, 0, ids):[])});
  /* component ids come first, so instances keep pointing at them */
  const C=comps.map(comp(id)).filter(c=>c.nodes.length), P=arr(raw.pages).filter(p=>p&&typeof p==='object').slice(0, MAX_PAGES).map(page(id));
  if(!P.length)throw new Error('ليس ملف مستند hatlayout صالحاً');
- const now=new Date().toISOString(), out={format:'hatlayout', version:1, id:str(raw.id, uid('d'), 40), name:str(raw.name, 'مستند بلا اسم', 80), createdAt:str(raw.createdAt, now, 40), updatedAt:str(raw.updatedAt, now, 40), unit:one(raw.unit, ['px', 'mm'], 'px'), facing:!!raw.facing, rtl:raw.rtl!==false, bleed:num(raw.bleed, 0, 0, 200), active:raw.active, pages:P, comps:C, pro:{}, ...proOf(raw), styles, assets, history:[]};
+ const now=new Date().toISOString(), out={format:'hatlayout', version:1, id:str(raw.id, uid('d'), 40), name:str(raw.name, 'مستند بلا اسم', 80), createdAt:str(raw.createdAt, now, 40), updatedAt:str(raw.updatedAt, now, 40), unit:one(raw.unit, ['px', 'mm'], 'px'), facing:!!raw.facing, rtl:raw.rtl!==false, bleed:num(raw.bleed, 0, 0, 200), active:raw.active, pages:P, comps:C, styles, assets, history:[]};
  /* an instance whose component is gone, or a component inside itself, is removed */
  const okC=new Map(C.map(c=>[c.id, c])), reach=(cid, goal, seen=new Set())=>{if(cid===goal)return true;if(seen.has(cid))return false;seen.add(cid);let hit=false;each((okC.get(cid)||{nodes:[]}).nodes, n=>{if(n.kind==='inst'&&reach(n.compId, goal, seen))hit=true;});return hit;};
  const sweep=(L, home)=>L.filter(n=>{if(n.kids)n.kids=sweep(n.kids, home);const ok=n.kind!=='inst'||(okC.has(n.compId)&&!(home&&reach(n.compId, home)));if(!ok)dropped++;return ok;});
  for(const c of C)c.nodes=sweep(c.nodes, c.id);for(const p of P)p.nodes=sweep(p.nodes);
  if(![...P, ...C].some(b=>b.id===out.active))out.active=P[0].id;
  for(const h of arr(raw.history).slice(0, MAX_SNAPS)){try{const q=normProject({...raw, ...obj(h&&h.data), format:'hatlayout', version:1, history:[], assets:raw.assets}).project;out.history.push({id:uid('s'), name:str(h.name, 'لقطة', 40), at:str(h.at, now, 40), data:core(q)});}catch(e){ /* a broken snapshot is skipped */ }}
-  /* pictures that nothing uses any more leave the file */
- const text=JSON.stringify([P, C, out.history]);out.assets=assets.filter(a=>text.includes(a.id));return{project:out, dropped};
+ return{project:out, dropped};
 }
 /* the part of a document that undo and snapshots cover */
-const CORE=['unit', 'facing', 'rtl', 'bleed', 'active', 'pages', 'comps', 'pro', 'styles'];
+const CORE=['unit', 'facing', 'rtl', 'bleed', 'active', 'pages', 'comps', 'styles'];
 const core=p=>clone(Object.fromEntries(CORE.map(k=>[k, p[k]])));
 
 /* === state === */
@@ -456,7 +1278,7 @@ let last=null;
 function state(){
  for(const a of project.assets)bank.set(a.id, a);
  const keep=(k, L)=>L.map((b, i)=>{const s=JSON.stringify(b), old=last&&last[k].find(q=>q===s);return old||s;});
- const{unit, facing, rtl, bleed, pro, styles}=project, meta=JSON.stringify({unit, facing, rtl, bleed, pro, styles});
+ const{unit, facing, rtl, bleed, styles}=project, meta=JSON.stringify({unit, facing, rtl, bleed, styles});
  return{active:board.id, meta:last&&last.meta===meta?last.meta:meta, pages:keep('pages', project.pages), comps:keep('comps', project.comps), assets:project.assets.map(a=>a.id).join()};
 }
 const same=(a, b)=>a.meta===b.meta&&a.assets===b.assets&&['pages', 'comps'].every(k=>a[k].length===b[k].length&&a[k].every((s, i)=>s===b[k][i]));
@@ -500,13 +1322,13 @@ function unlink(n, k){
    First page stands alone. An Arabic book opens to the right: page 2 on the right, page 3 on the left. */
 const isRight=i=>project.rtl?i%2===1:i%2===0;
 function spreadAt(i){
- const P=hkReal();if(!project.facing||i===0||i>=P.length)return[project.pages[i]];
+ const P=project.pages;if(!project.facing||i===0)return[P[i]];
  const a=i%2?i:i-1, L=[P[a], P[a+1]].filter(Boolean);return project.rtl?L.reverse():L;
 }
 const place=L=>{let x=0;return L.map(b=>{const s={b, ox:x};x+=b.w||0;return s;});};
 /* boards on screen now, left to right, each with its horizontal offset */
 const shown=()=>board.comp?[{b:board, ox:0}]:place(spreadAt(project.pages.indexOf(board)));
-const spreads=()=>{const out=[];hkReal().forEach((p, i)=>{const L=spreadAt(i);if(!out.some(s=>s[0].b===L[0]))out.push(place(L));});return out;};
+const spreads=()=>{const out=[];project.pages.forEach((p, i)=>{const L=spreadAt(i);if(!out.some(s=>s[0].b===L[0]))out.push(place(L));});return out;};
 /* [top, right, bottom, left]; on facing pages "right" means the outer edge and "left" the inner one */
 function edges(p, v){return project.facing&&!p.comp&&!isRight(project.pages.indexOf(p))?[v[0], v[3], v[2], v[1]]:v;}
 
@@ -537,7 +1359,7 @@ function wrap(text, t, width){
  }
  if(lineMemo.size>3000)lineMemo.clear();lineMemo.set(key, out);return out;
 }
-const linesOf=n=>wrap(hkText(n), typeOfText(n), n.sw==='hug'?null:n.w);
+const linesOf=n=>wrap(n.text, typeOfText(n), n.sw==='hug'?null:n.w);
 /* where each line sits: x = left edge, base = baseline, ws = extra space between words when justified */
 function setLines(n){
  const t=typeOfText(n), lh=t.size*t.lh;
@@ -554,7 +1376,7 @@ function size(n, W=null, H=null, depth=0){
  if(n.kind==='inst'){const r=expand(n, depth);size(r, W??(n.sw==='fixed'?n.w:null), H??(n.sh==='fixed'?n.h:null), depth+1);n.w=r.w;n.h=r.h;return;}
  if(W!==null)n.w=r3(W);if(H!==null)n.h=r3(H);
  if(n.kind==='text'){
-  const t=typeOfText(n);if(W===null&&n.sw==='hug')n.w=r3(Math.max(t.size*.3, ...linesOf(n).map(l=>l.w)));if(H===null&&n.sh!=='fixed')n.h=r3((W!==null&&n.sw==='hug'?wrap(hkText(n), t, null):linesOf(n)).length*t.size*t.lh);
+  const t=typeOfText(n);if(W===null&&n.sw==='hug')n.w=r3(Math.max(t.size*.3, ...linesOf(n).map(l=>l.w)));if(H===null&&n.sh!=='fixed')n.h=r3((W!==null&&n.sw==='hug'?wrap(n.text, t, null):linesOf(n)).length*t.size*t.lh);
  }else if(n.kind==='frame'){if(n.dir==='none')for(const k of n.kids)size(k, null, null, depth+1);else flow(n, W, H, depth);}
  return n.w-w0;
 }
@@ -599,11 +1421,6 @@ const compOf=n=>project.comps.find(c=>c.id===n.compId), variantOf=n=>{const c=co
 const exp=new Map(); /* instance id -> its drawn copy */
 /* overrides are kept by layer name, so they survive a change of variant */
 function keyed(root){const seen={}, out=[];each([root], n=>{const c=seen[n.name]=(seen[n.name]||0)+1;out.push([c>1?n.name+'#'+c:n.name, n]);});return out;}
-/* a new layer name inside a component moves the changes that instances made to that layer */
-function rename(n, name){
- const root=board.comp&&board.nodes.find(v=>v===n||ancestors(n.id).includes(v.id)), was=root&&keyed(root).map(k=>k[0]);n.name=name;if(!root)return;
- const now=keyed(root).map(k=>k[0]), to=new Map(was.map((k, i)=>[k, now[i]]));for(const b of allBoards())each(b.nodes, q=>{if(q.kind==='inst'&&q.compId===board.id&&variantOf(q)===root)q.over=Object.fromEntries(Object.entries(q.over).map(([k, v])=>[to.get(k)||k, v]));});
-}
 function expand(inst, depth){
  const v=depth<20?variantOf(inst):null, r=v?clone(v):mk('frame', '', 0, 0, inst.w, inst.h);
  for(const[k, n]of keyed(r)){
@@ -675,39 +1492,42 @@ function lineEl(l, t, at, parent){
  e.textContent=l.s;return e;
 }
 function drawOwn(n, own, D){
- own.textContent='';const ref=k=>D.pre+k+'-'+n.id, f=fxOf(n), w=n.w, h=n.h, box={width:w, height:h, rx:r3(roundOf(n))||null}, sh=hkShape(n), bx=(a, p)=>sh?svg('path', {d:sh, 'fill-rule':'evenodd', 'clip-rule':'evenodd', ...a}, p):svg('rect', {...box, ...a}, p), fill=hkPaint(n, own, colorOf(n, 'fill'), ref('g'));
+ own.textContent='';const ref=k=>D.pre+k+'-'+n.id, f=fxOf(n), fill=colorOf(n, 'fill'), w=n.w, h=n.h, box={width:w, height:h, rx:r3(roundOf(n))||null};
  if(f&&(f.a&&(f.blur||f.x||f.y))){const p=f.blur*1.5+Math.hypot(f.x, f.y)+strokeW(n)+(n.kind==='text'?typeOfText(n).size:0)+2, F=svg('filter', {id:ref('s'), filterUnits:'userSpaceOnUse', x:r3(-p), y:r3(-p), width:r3(w+2*p), height:r3(h+2*p), 'color-interpolation-filters':'sRGB'}, own);const d=ap(inv([...matOf({...n, x:0, y:0}).slice(0, 4), 0, 0]), f.x, f.y);svg('feDropShadow', {dx:r3(d[0]), dy:r3(d[1]), stdDeviation:r3(f.blur/2), 'flood-color':f.color, 'flood-opacity':f.a}, F);}
  if(f&&f.layer){const p=f.layer*3+2, F=svg('filter', {id:ref('b'), filterUnits:'userSpaceOnUse', x:r3(-p), y:r3(-p), width:r3(w+2*p), height:r3(h+2*p), 'color-interpolation-filters':'sRGB'}, own);svg('feGaussianBlur', {stdDeviation:r3(f.layer/2)}, F);}
- if((n.kind==='frame'&&n.clip)||n.kind==='image')bx({}, svg('clipPath', {id:ref('c')}, own));
+ if((n.kind==='frame'&&n.clip)||n.kind==='image')svg('rect', box, svg('clipPath', {id:ref('c')}, own));
  const g=svg('g', {filter:f&&own.querySelector(`[id="${ref('s')}"]`)?`url(#${ref('s')})`:null}, own);
- if(n.kind==='rect'||n.kind==='frame'){const st=strokeOf(n), bare=fill==='none'&&st.stroke==='none';if(!bare)bx({fill, ...st}, g);if(D.live&&fill==='none')bx({fill:'transparent', class:bare&&n.kind==='frame'?'bare':null}, g);}
+ if(n.kind==='rect'||n.kind==='frame'){const st=strokeOf(n), bare=fill==='none'&&st.stroke==='none';if(!bare)svg('rect', {...box, fill, ...st}, g);if(D.live&&fill==='none')svg('rect', {...box, fill:'transparent', class:bare&&n.kind==='frame'?'bare':null}, g);}
  else if(n.kind==='ellipse'){svg('ellipse', {cx:r3(w/2), cy:r3(h/2), rx:r3(w/2), ry:r3(h/2), fill:fill==='none'&&D.live?'transparent':fill, ...strokeOf(n)}, g);}
- else if(n.kind==='line'){const q={x1:0, y1:n.flip?h:0, x2:w, y2:n.flip?0:h};svg('line', {...q, ...strokeOf(n)}, g);const e=hkEnds(n);if(e)svg('path', {d:e, fill:strokeOf(n).stroke}, g);if(D.live)svg('line', {...q, stroke:'transparent', 'stroke-width':26, 'vector-effect':'non-scaling-stroke'}, g);}
- else if(n.kind==='image'){const a=asset(n.assetId);if(a){const b=fitBox(n, a);svg('image', {...Object.fromEntries(Object.entries(b).map(([k, v])=>[{x:'x', y:'y', w:'width', h:'height'}[k], r3(v)])), preserveAspectRatio:'none', href:D.live?blobUrl(a):a.dataUrl}, svg('g', {'clip-path':`url(#${ref('c')})`}, g));}if(strokeOf(n).stroke!=='none'||D.live)bx({fill:'transparent', ...strokeOf(n)}, g);}
+ else if(n.kind==='line'){const q={x1:0, y1:n.flip?h:0, x2:w, y2:n.flip?0:h};svg('line', {...q, ...strokeOf(n)}, g);if(D.live)svg('line', {...q, stroke:'transparent', 'stroke-width':26, 'vector-effect':'non-scaling-stroke'}, g);}
+ else if(n.kind==='image'){const a=asset(n.assetId);if(a){const b=fitBox(n, a);svg('image', {...Object.fromEntries(Object.entries(b).map(([k, v])=>[{x:'x', y:'y', w:'width', h:'height'}[k], r3(v)])), preserveAspectRatio:'none', href:D.live?blobUrl(a):a.dataUrl}, svg('g', {'clip-path':`url(#${ref('c')})`}, g));}if(strokeOf(n).stroke!=='none'||D.live)svg('rect', {...box, fill:'transparent', ...strokeOf(n)}, g);}
  else if(n.kind==='text'){
   const t=typeOfText(n), at={fill, ...strokeOf(n)};
-  for(const l of setLines(n)){const u=l.t||t, q=l.f?{...at, fill:l.f}:at;if(l.q){svg('rect', {x:l.q[0], y:l.q[1], width:l.q[2], height:l.q[3], fill:q.fill}, g);continue;}if(!l.s.trim())continue;const p=D.outl&&D.outl.get(lineKey(l, u));if(p)svg('path', {d:subsToD(p), transform:`translate(${r3(l.x)} ${r3(l.base)})`, 'fill-rule':'evenodd', ...q}, g);else lineEl(l, u, q, g);}
+  for(const l of setLines(n))if(l.s.trim()){const p=D.outl&&D.outl.get(lineKey(l, t));if(p)svg('path', {d:subsToD(p), transform:`translate(${r3(l.x)} ${r3(l.base)})`, 'fill-rule':'evenodd', ...at}, g);else lineEl(l, t, at, g);}
   if(D.live)svg('rect', {width:w, height:h, fill:'transparent'}, g);
  }
 }
 function drawNode(n, D){
  let c=D.cache.get(n.id);if(!c){const g=svg('g', {'data-id':D.live?n.id:null});D.cache.set(n.id, c={g, own:svg('g', {}, g), box:null, sig:''});}D.seen.add(n.id);
  const f=fxOf(n), {x, y, kids, over, name, locked, hidden, opacity, ...own}=n;void[x, y, over, name];
- const sig=n.kind==='inst'?'-':JSON.stringify([own, f, colorOf(n, 'fill'), strokeOf(n), n.textId?typeOfText(n):0, n.kind==='image'&&D.live&&!!asset(n.assetId), hkSig(n)]);
+ const sig=n.kind==='inst'?'-':JSON.stringify([own, f, colorOf(n, 'fill'), strokeOf(n), n.textId?typeOfText(n):0, n.kind==='image'&&D.live&&!!asset(n.assetId)]);
  if(c.sig!==sig){c.sig=sig;if(n.kind!=='inst')drawOwn(n, c.own, D);}
- const M=matOf(n);setA(c.g, {transform:n.rot?`matrix(${M.map(v=>+v.toFixed(5)).join(' ')})`:`translate(${n.x} ${n.y})`, opacity:opacity===1?null:opacity, display:hidden?'none':null, filter:f&&f.layer?`url(#${D.pre}b-${n.id})`:null, 'pointer-events':D.live&&locked?'none':null, style:hkBlend(n)});
+ const M=matOf(n);setA(c.g, {transform:n.rot?`matrix(${M.map(v=>+v.toFixed(5)).join(' ')})`:`translate(${n.x} ${n.y})`, opacity:opacity===1?null:opacity, display:hidden?'none':null, filter:f&&f.layer?`url(#${D.pre}b-${n.id})`:null, 'pointer-events':D.live&&locked?'none':null});
  const K=kids||(n.kind==='inst'?kidsOf(n):null);if(!K)return c.g;
  if(!c.box)c.box=svg('g', {}, c.g);setA(c.box, {'clip-path':n.kind==='frame'&&n.clip?`url(#${D.pre}c-${n.id})`:null});syncKids(c.box, K, D);
  /* the border of a frame stays above what is inside it */
- const st=n.kind==='frame'&&K.length?strokeOf(n):null;if(st&&st.stroke!=='none'){if(c.top)c.top.remove();const sh=hkShape(n);c.top=svg(sh?'path':'rect', {fill:'none', 'pointer-events':'none', d:sh, width:n.w, height:n.h, rx:r3(roundOf(n))||null, ...st}, c.g);}else if(c.top){c.top.remove();c.top=null;}return c.g;
+ const st=n.kind==='frame'&&K.length?strokeOf(n):null;if(st&&st.stroke!=='none'){if(!c.top)c.top=svg('rect', {fill:'none', 'pointer-events':'none'}, c.g);setA(c.top, {width:n.w, height:n.h, rx:r3(roundOf(n))||null, ...st});}else if(c.top){c.top.remove();c.top=null;}return c.g;
 }
 /* the place is looked up after drawing, because drawing a frame can pull the next element into it */
 function syncKids(box, L, D){let last=null;const next=()=>last?last.nextElementSibling:box.firstElementChild;for(const n of L){if(!D.live&&n.hidden)continue;const g=drawNode(n, D), cur=next();if(g!==cur)box.insertBefore(g, cur);last=g;}while(next())next().remove();}
+/* Wave 3.3: ما يُرسم لصفحة = رأسها وتذييلها (غير قابلين للتحديد) ثم عناصرها */
+function drawList(b){if(b.comp||!W33)return b.nodes;const ink=(project.styles.color.find(s=>s.name==='حبر')||{}).value||'#15241e';return[...W33.chromeNodes(b, {mk, font:'ui', fill:ink}), ...b.nodes];}
+const sheetList=sheet=>sheet.S.flatMap(s=>drawList(s.b));
 const screenD=newD({live:true});
 function renderNodes(){
  const S=shown(), bgs=$('bgs'), box=$('boards');screenD.seen.clear();
  while(box.childElementCount>S.length){box.lastChild.remove();bgs.lastChild.remove();}while(box.childElementCount<S.length){svg('g', {}, box);svg('rect', {class:'paper'}, bgs);}
- S.forEach(({b, ox}, i)=>{setA(bgs.children[i], {x:ox, width:b.w, height:b.h, fill:b.bg==='none'?'#ffffff':b.bg, 'data-b':b.id});setA(box.children[i], {transform:ox?`translate(${ox} 0)`:null});syncKids(box.children[i], hkDrawn(b), screenD);});
+ S.forEach(({b, ox}, i)=>{setA(bgs.children[i], {x:ox, width:b.w, height:b.h, fill:b.bg==='none'?'#ffffff':b.bg, 'data-b':b.id});setA(box.children[i], {transform:ox?`translate(${ox} 0)`:null});syncKids(box.children[i], drawList(b), screenD);});
  for(const[id, c]of screenD.cache)if(!screenD.seen.has(id)){c.g.remove();screenD.cache.delete(id);}
 }
 
@@ -718,10 +1538,10 @@ const sheetOfSpread=L=>({S:L, x:0, w:L.reduce((v, s)=>v+s.b.w, 0), h:Math.max(..
 /* background reaches into the bleed; the neighbour's own paper covers its side of the spine */
 function papers(sheet, bleed){const S=sheet.S.filter(s=>s.b.bg!=='none');return[...(bleed?S.map(({b, ox})=>({x:ox-bleed, y:-bleed, w:b.w+2*bleed, h:b.h+2*bleed, c:b.bg})):[]), ...S.map(({b, ox})=>({x:ox, y:0, w:b.w, h:b.h, c:b.bg}))];}
 async function sheetSVG(sheet, {scale=1, clear=false, outlines=false, bleed=0}={}){
- const W=sheet.w+2*bleed, H=sheet.h+2*bleed, D=newD({outl:outlines?await outlineAll(sheet.S.flatMap(s=>hkDrawn(s.b))):null});
+ const W=sheet.w+2*bleed, H=sheet.h+2*bleed, NL=sheetList(sheet), D=newD({outl:outlines?await outlineAll(NL):null});
  const s=svg('svg', {xmlns:NS, width:r3(W*scale), height:r3(H*scale), viewBox:[sheet.x-bleed, -bleed, W, H].map(r3).join(' ')});svg('title', {}, s).textContent=project.name+' - '+sheet.name;
- const css=outlines?'':fontCss(fontsIn(sheet.S.flatMap(q=>hkDrawn(q.b))));if(css)svg('style', {}, s).textContent=css;if(!clear)for(const p of papers(sheet, bleed))svg('rect', {x:r3(p.x), y:r3(p.y), width:r3(p.w), height:r3(p.h), fill:p.c}, s);
- for(const{b, ox}of sheet.S)syncKids(svg('g', {transform:ox?`translate(${ox} 0)`:null}, s), hkDrawn(b), D);
+ const css=outlines?'':fontCss(fontsIn(NL));if(css)svg('style', {}, s).textContent=css;if(!clear)for(const p of papers(sheet, bleed))svg('rect', {x:r3(p.x), y:r3(p.y), width:r3(p.w), height:r3(p.h), fill:p.c}, s);
+ for(const{b, ox}of sheet.S)syncKids(svg('g', {transform:ox?`translate(${ox} 0)`:null}, s), drawList(b), D);
  return new XMLSerializer().serializeToString(s);
 }
 /* one node alone, cut to its own box plus the room its shadow needs */
@@ -731,10 +1551,17 @@ async function rasterize(text, W, H){
  const url=URL.createObjectURL(new Blob([text], {type:'image/svg+xml'}));
  try{const im=await loadImg(url);if(im.decode)await im.decode().catch(()=>{});const c=el('canvas', {width:W, height:H});c.getContext('2d', {willReadFrequently:true}).drawImage(im, 0, 0, W, H);return c;}finally{URL.revokeObjectURL(url);}
 }
-async function sheetPNG(sheet, o){
+/* Wave 3.3: صورة الصفحة بأي صيغة من صيغ التصدير (PNG · JPEG · WebP) */
+async function sheetRaster(sheet, o, type='image/png', quality){
  const s=o.scale, b=o.bleed||0, c=await rasterize(await sheetSVG(sheet, o), Math.max(1, Math.round((sheet.w+2*b)*s)), Math.max(1, Math.round((sheet.h+2*b)*s)));
- const blob=await new Promise((res, rej)=>c.toBlob(q=>q?res(q):rej(new Error('تعذر إنشاء الصورة. اختر دقة أقل.')), 'image/png'));return withDpi(new Uint8Array(await blob.arrayBuffer()), 96*s);
+ let cv=c;
+ if(type!=='image/png'){ /* JPEG لا يحمل شفافية: تُركَّب على أبيض */
+  cv=el('canvas', {width:c.width, height:c.height});const x=cv.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0, 0, cv.width, cv.height);x.drawImage(c, 0, 0);
+ }
+ const blob=await new Promise((res, rej)=>cv.toBlob(q=>q?res(q):rej(new Error('تعذر إنشاء الصورة. اختر دقة أقل.')), type, quality));
+ return type==='image/png'?withDpi(new Uint8Array(await blob.arrayBuffer()), 96*s):blob;
 }
+async function sheetPNG(sheet, o){return sheetRaster(sheet, o, 'image/png');}
 /* writes the real resolution into the PNG, so print programs open it at the right size */
 function withDpi(png, dpi){
  const v=Math.round(dpi/.0254), d=new Uint8Array(21), w=new DataView(d.buffer);w.setUint32(0, 9);d.set([112, 72, 89, 115], 4);w.setUint32(8, v);w.setUint32(12, v);d[16]=1;
@@ -754,7 +1581,7 @@ function idb(mode, fn){
 function status(t, err){const e=$('save');e.textContent=t;e.classList.toggle('err', !!err);}
 function queueSave(){dirty=true;status('يحفظ…');clearTimeout(saveT);saveT=setTimeout(saveNow, 400);}
 function saveNow(){
- clearTimeout(saveT);if(!dirty)return saveChain;dirty=false;project.updatedAt=new Date().toISOString();const s=serialize();
+ clearTimeout(saveT);if(!dirty)return saveChain;dirty=false;project.updatedAt=new Date().toISOString();const s=serialize();try{window.HatPipe&&window.HatPipe.saveWork('layout',project);}catch(e){}
  try{localStorage.setItem(KEY, s);localStorage.removeItem(WHERE);status('محفوظ');}
  catch(e){ /* too big for localStorage: move to IndexedDB */
   saveChain=saveChain.catch(()=>{}).then(()=>idb('readwrite', st=>st.put(s, 'layout'))).then(()=>{try{localStorage.removeItem(KEY);localStorage.setItem(WHERE, 'idb');}catch(x){ /* storage blocked */ }status('محفوظ');}).catch(()=>{status('لم يُحفظ', true);toast('تعذر الحفظ التلقائي. احفظ ملف المستند من القائمة.');});
@@ -836,6 +1663,8 @@ function renderOverlay(){
   else if(!(b.comp&&!parent&&n.sw==='hug'&&n.sh==='hug'))for(const[id, hx, hy]of HANDLES){if((!hx&&w<100)||(!hy&&h<100))continue;knob(id, (hx+1)/2*n.w, (hy+1)/2*n.h, hx, hy, hx*hy?(hx*hy>0?'nwse-resize':'nesw-resize'):hx?'ew-resize':'ns-resize');}
  }
  if(marquee){const a=scr(marquee.x, marquee.y);svg('rect', {class:'marq', x:a[0], y:a[1], width:marquee.w*view.k, height:marquee.h*view.k}, o);}
+ /* Wave 3.3: النص الذي يخرج عن صندوقه يُحدَّد بإطار أحمر متقطع */
+ if(W33)for(const{b, ox}of shown()){void ox;for(const q of W33.oversets([b], n=>linesOf(n).length)){const e=idx.get(q.id);if(!e)continue;const wb=boxPts(cornersOf(e.M, e.n)), p=scr(wb.x, wb.y);svg('rect', {class:'ovf', x:r3(p[0]-3), y:r3(p[1]-3), width:r3(wb.w*view.k+6), height:r3(wb.h*view.k+6)}, o);}}
  if(G&&G.tip){const x=clamp(G.at[0], 70, W-70), y=clamp(G.at[1]-34, 40, H-12), w=G.tip.length*7.5+16;svg('rect', {class:'tipb', x:x-w/2, y:y-16, width:w, height:23, rx:6}, o);svg('text', {class:'tip', x, y, 'text-anchor':'middle'}, o).textContent=G.tip;}
 }
 function renderView(){$('view').setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.k})`);$('zlabel').textContent=Math.round(view.k*100)+'%';renderDeco();renderOverlay();}
@@ -897,7 +1726,7 @@ function wrapSel(auto){
  const rest=list.filter(n=>!L.includes(n));rest.splice(i, 0, f);list.splice(0, list.length, ...rest);sel=[f.id];commit();
 }
 function setAuto(f, on, dir){
- if(on&&f.dir==='none'&&f.kids.length){const o=orderOf(f.kids, f.rev), B=boxPts(f.kids.flatMap(n=>[[n.x, n.y], [n.x+n.w, n.y+n.h]])), q=v=>clamp(scale4(v), 0, 400);f.kids=o.S;f.gap=o.gap;f.pad=[q(B.y), q(f.w-B.x-B.w), q(f.h-B.y-B.h), q(B.x)];f.dir=dir||o.dir;}
+ if(on&&f.dir==='none'&&f.kids.length){const o=orderOf(f.kids.filter(k=>!k.hidden).length?f.kids:[], f.rev), B=boxPts(f.kids.flatMap(n=>[[n.x, n.y], [n.x+n.w, n.y+n.h]])), q=v=>clamp(scale4(v), 0, 400);f.kids=o.S;f.gap=o.gap;f.pad=[q(B.y), q(f.w-B.x-B.w), q(f.h-B.y-B.h), q(B.x)];f.dir=dir||o.dir;}
  else f.dir=on?dir||'col':'none';if(!on){for(const k of f.kids)for(const s of['sw', 'sh'])if(k[s]==='fill')k[s]='fixed';for(const s of['sw', 'sh'])if(f[s]==='hug')f[s]='fixed';}commit();
 }
 function unwrap(){
@@ -1150,7 +1979,7 @@ const first=()=>T_SEL.first(), kindIs=(...k)=>{const n=first();return!!n&&k.incl
  const S=section('pPage', 'الصفحة', ()=>!board.comp), side=i=>()=>[['أعلى'], ['يمين', 'خارجي'], ['أسفل'], ['يسار', 'داخلي']][i][project.facing&&i%2?1:0];
  sel1(S, T_PAGE, 'المقاس', ()=>[...Object.entries(PRESETS).map(([k, p])=>[k, p.name]), ['', 'مقاس مخصص']], p=>p.preset, (p, v)=>{if(v)setPreset(p, v);else p.preset='';}, {full:true});
  num(S, T_PAGE, 'العرض', p=>p.w, (p, v)=>{p.w=v;p.preset='';}, {min:16, max:12000, after:fit});num(S, T_PAGE, 'الارتفاع', p=>p.h, (p, v)=>{p.h=v;p.preset='';}, {min:16, max:12000, after:fit});
- buttons(S, [btn('اقلب الاتجاه', ()=>{[board.w, board.h]=[board.h, board.w];board.preset='';commit();fit();}), btn('طبّق الإعداد على كل الصفحات', ()=>{for(const p of project.pages)if(p!==board)for(const k of['preset', 'w', 'h', 'margin', 'safe', 'grid'])p[k]=clone(board[k]);commit();toast('طُبّق المقاس والهوامش والشبكة على كل الصفحات.');})]);
+ buttons(S, [btn('اقلب الاتجاه', ()=>{[board.w, board.h]=[board.h, board.w];commit();fit();}), btn('طبّق الإعداد على كل الصفحات', ()=>{for(const p of project.pages)if(p!==board)for(const k of['preset', 'w', 'h', 'margin', 'safe', 'grid'])p[k]=clone(board[k]);commit();toast('طُبّق المقاس والهوامش والشبكة على كل الصفحات.');})]);
  color(S, T_PAGE, 'خلفية الصفحة', p=>[p.bg], (p, v)=>{p.bg=v;}, {none:true});
  const M=section('pPage', 'الهوامش', ()=>!board.comp);for(let i=0;i<4;i++)num(M, T_PAGE, side(i), p=>p.margin[i], (p, v)=>{p.margin[i]=v;});
  const A=section('pPage', 'المنطقة الآمنة', ()=>!board.comp);for(let i=0;i<4;i++)num(A, T_PAGE, ()=>'آمن '+side(i)(), p=>p.safe[i], (p, v)=>{p.safe[i]=v;});
@@ -1165,7 +1994,7 @@ const first=()=>T_SEL.first(), kindIs=(...k)=>{const n=first();return!!n&&k.incl
 }
 /* --- selection --- */
 {
- const N=section('pFields', '', ()=>sel.length===1), nm=named(el('input', {className:'in', maxLength:60, autocomplete:'off'}), 'الاسم');nm.onchange=()=>{const n=first();if(n){rename(n, nm.value.trim()||n.name);commit();}};field(N, 'الاسم', nm, ()=>{const n=first();if(n)put(nm, n.name);}, {full:true});
+ const N=section('pFields', '', ()=>sel.length===1), nm=named(el('input', {className:'in', maxLength:60, autocomplete:'off'}), 'الاسم');nm.onchange=()=>{const n=first();if(n){n.name=nm.value.trim()||n.name;commit();}};field(N, 'الاسم', nm, ()=>{const n=first();if(n)put(nm, n.name);}, {full:true});
  const C=section('pFields', 'المكوّن', ()=>kindIs('inst'));sel1(C, T_SEL, 'النسخة', n=>{const c=compOf(n);return c?c.nodes.map(v=>[v.id, v.name]):[];}, n=>(variantOf(n)||{}).id, (n, v)=>{n.varId=v;}, {full:true, can:n=>n.kind==='inst'});
  buttons(C, [btn('عدّل الأصل', ()=>{const n=first();if(n)showBoard(n.compId);}), btn('افصل عن المكوّن', detach), btn('أزل التعديلات', ()=>{for(const n of editable())if(n.kind==='inst')n.over={};commit();})]);C.g.append(el('div', {id:'overBox', className:'full'}));
  const X=section('pFields', 'النص', ()=>kindIs('text')), is=k=>n=>n.kind===k, tset=k=>(n, v)=>{if(n.kind!=='text')return;if(n.textId)unlink(n, 'textId');n[k]=v;}, tget=k=>n=>typeOfText(n)[k], O={can:is('text')};
@@ -1243,6 +2072,7 @@ function renderPages(){
   ul.append(el('li', {className:'lay'+(p===board?' on':'')}, nm, button('ib', 'رفع '+p.name, 'up', ()=>movePage(p, -1), p.id+'u', !i), button('ib', 'خفض '+p.name, 'down', ()=>movePage(p, 1), p.id+'d', i===P.length-1), button('ib', 'تكرار '+p.name, 'copy', ()=>copyPage(p), p.id+'c'), button('ib', 'حذف '+p.name, 'trash', ()=>dropPage(p), p.id+'x', P.length<2)));
  }));
  const H=project.history, full=H.length>=MAX_SNAPS;$('snapNote').textContent=full?'وصلت إلى 5 لقطات. احذف واحدة لتحفظ غيرها.':H.length+' من 5 لقطات. اللقطة تحفظ المستند كله داخل ملفه.';$('snapForm').lastElementChild.disabled=full;
+ syncChrome();
  fill($('snapList'), H.map(h=>h.id), ul=>{for(const h of H)ul.append(el('li', {className:'snap'}, el('div', {}, h.name, el('small', {textContent:new Date(h.at).toLocaleString('ar-EG-u-nu-latn', {dateStyle:'medium', timeStyle:'short'})+' · '+count(h.data.pages.length, 'صفحة', 'صفحتان', 'صفحات')})), named(btn('استرجع', ()=>{flush();Object.assign(project, clone(h.data));board=allBoards().find(b=>b.id===project.active)||project.pages[0];sel=[];commit();fit();toast('رجعت اللقطة «'+h.name+'». يمكنك التراجع.');}), 'استرجاع '+h.name), button('ib', 'حذف لقطة '+h.name, 'trash', ()=>{project.history=H.filter(x=>x!==h);queueSave();renderPages();}, h.id)));});
 }
 /* where a style is used, over the whole document */
@@ -1290,13 +2120,13 @@ function flat(b){const out=[];const go=(L, P, a, top, clips)=>{for(const n of L)
 function hits(q, x, y){const{n, I}=q, p=ap(I, x, y);if(p[0]<0||p[1]<0||p[0]>n.w||p[1]>n.h||q.clips.some(c=>!hits({...c, clips:[]}, x, y)))return false;return n.kind!=='ellipse'||((p[0]/n.w-.5)**2+(p[1]/n.h-.5)**2)<=.25;}
 function audit(){
  const out=[], print=project.unit==='mm', mm=v=>Math.round(v/MM*10)/10;
- hkReal().forEach((b, pi)=>{
+ project.pages.forEach((b, pi)=>{
   const F=flat(b), add=(q, lv, t, s)=>out.push({page:b.id, id:q.top||q.id, lv, b:t, s:(project.pages.length>1?b.name+' · ':'')+s}), inner=project.facing&&pi?(isRight(pi)?'l':'r'):'';
   F.forEach((q, i)=>{
    const{n, M}=q, box=boxPts(cornersOf(M, n)), name='«'+(n.kind==='text'?n.text.trim().split('\n')[0]:n.name).slice(0, 28)+'»';
    if(n.kind==='text'&&n.text.trim()){
     const t=typeOfText(n), min=print?7/.75:12, ink=colorOf(n, 'fill');if(t.size<min-.01)add(q, 'warn', print?'نص صغير: '+show2(t.size*.75)+' نقطة':'نص صغير: '+show2(t.size)+'px', name+(print?' أقل من 7 نقاط، وقد لا يُقرأ مطبوعاً.':' أقل من 12px. كبّره ليُقرأ على الهاتف.'));
-    if(n.sh==='fixed'&&!hkSig(n)&&linesOf(n).length*t.size*t.lh>n.h+1)add(q, 'bad', 'نص أطول من إطاره', name+' يخرج عن صندوقه. كبّر الارتفاع أو اجعله حسب المحتوى.');
+    if(n.sh==='fixed'&&linesOf(n).length*t.size*t.lh>n.h+1)add(q, 'bad', 'نص أطول من إطاره', name+' يخرج عن صندوقه. كبّر الارتفاع أو اجعله حسب المحتوى.');
     if(ink!=='none'&&q.a>0){
      let worst=99, photo=false;for(const u of[.1, .5, .9])for(const v of[.25, .5, .75]){const[x, y]=ap(M, u*n.w, v*n.h);if(q.clips.some(c=>!hits({...c, clips:[]}, x, y)))continue;let bg=b.bg==='none'?[255, 255, 255]:rgb(b.bg), unk=false;for(const o of F.slice(0, i)){if(['text', 'line', 'inst'].includes(o.n.kind)||!hits(o, x, y))continue;if(o.n.kind==='image'){if(o.a)unk=true;continue;}const c=colorOf(o.n, 'fill');if(c!=='none'){bg=blend(rgb(c), bg, o.a);if(o.a===1)unk=false;}}if(unk)photo=true;else worst=Math.min(worst, contrast(blend(rgb(ink), bg, q.a), bg));}
      if(worst<4.5)add(q, 'bad', 'تباين ضعيف: '+(Math.floor(worst*100)/100).toFixed(2)+':1', name+' يحتاج 4.5:1 على الأقل.');if(photo)add(q, 'warn', 'نص فوق صورة', name+' راجع وضوحه بعينك، فالتباين فوق الصور لا يُحسب آلياً.');
@@ -1454,6 +2284,7 @@ async function takeInbox(){
    if(x.kind==='doc')await importText(x.json);
    else if(x.kind==='palette'){flush();for(const c of x.colors.filter(c=>HEX.test(c.value)).slice(0, 40))if(!project.styles.color.some(s=>s.value===c.value))project.styles.color.push({id:uid('c'), name:String(c.name).slice(0, 40), value:c.value});commit();openTab('styles');toast('أُضيفت ألوان «'+x.name+'» إلى الأنماط.');}
    else if(x.kind==='image'||x.kind==='svg'){const b=x.kind==='svg'?new Blob([x.text]):new Blob([bytesOf(x.dataUrl)]);await addImages([new File([b], x.name+(x.kind==='svg'?'.svg':'.png'), {type:x.kind==='svg'?'image/svg+xml':x.dataUrl.slice(5, x.dataUrl.indexOf(';'))})]);}
+   try{if(window.HatPipe)window.HatPipe.received(x, 'layout');}catch(e2){}
   }catch(e){toast('تعذرت إضافة «'+x.name+'».');}
  }
 }
@@ -1473,7 +2304,7 @@ async function traceLine(l, t){
 }
 const walk=(L, fn)=>{for(const n of L)if(!n.hidden){fn(n);walk(kidsOf(n), fn);}};
 async function outlineAll(nodes, tick){
- const jobs=new Map(), out=new Map();walk(nodes, n=>{if(n.kind==='text'){const t=typeOfText(n);for(const l of setLines(n))if(!l.q&&l.s.trim())jobs.set(lineKey(l, l.t||t), [l, l.t||t]);}});
+ const jobs=new Map(), out=new Map();walk(nodes, n=>{if(n.kind==='text'){const t=typeOfText(n);for(const l of setLines(n))if(l.s.trim())jobs.set(lineKey(l, t), [l, t]);}});
  let i=0;for(const[k, [l, t]]of jobs){out.set(k, await traceLine(l, t));if(tick&&++i%12===0)tick(i, jobs.size);}return out;
 }
 
@@ -1508,9 +2339,9 @@ function pdfSubs(subs){
 function jpegParts(b){let i=2;while(i<b.length-9){if(b[i]!==255){i++;continue;}const m=b[i+1];if(m>=0xC0&&m<=0xCF&&![0xC4, 0xC8, 0xCC].includes(m))return b[i+9];i+=m===255?1:2+(b[i+2]<<8|b[i+3]);}return 0;}
 /* opts: {bleed, marks} in px; sheets as made by sheetOf */
 async function makePDF(sheets, {bleed=0, marks=false}={}, tick=()=>{}){
- const pdf=new PDF(), root=pdf.id(), tree=pdf.id(), res=pdf.id(), info=pdf.id(), pages=[], X=new Map(), GS=new Map(), SH=new Map(), pid=sheets.map(()=>pdf.id()), bxOf=n=>hkShape(n, 1)||pdfBox(0, 0, n.w, n.h, roundOf(n)), pics=new Map(), K=.75;let names=0;
- const outl=await outlineAll(sheets.flatMap(s=>s.S.flatMap(q=>hkDrawn(q.b))), (i, n)=>tick('نحوّل النص إلى مسارات: '+Math.round(i/n*100)+'%'));
- const alpha=(a, bm)=>{const k=pn(a)+(bm?'/BM/'+bm:'');if(!GS.has(k))GS.set(k, 'G'+GS.size);return'/'+GS.get(k)+' gs\n';}, addX=id=>{const k='X'+names++;X.set(k, id);return k;};
+ const pdf=new PDF(), root=pdf.id(), tree=pdf.id(), res=pdf.id(), info=pdf.id(), pages=[], X=new Map(), GS=new Map(), pics=new Map(), K=.75;let names=0;
+ const outl=await outlineAll(sheets.flatMap(s=>s.S.flatMap(q=>q.b.nodes)), (i, n)=>tick('نحوّل النص إلى مسارات: '+Math.round(i/n*100)+'%'));
+ const alpha=a=>{const k=pn(a);if(!GS.has(k))GS.set(k, 'G'+GS.size);return'/'+GS.get(k)+' gs\n';}, addX=id=>{const k='X'+names++;X.set(k, id);return k;};
  /* canvas to picture + transparency mask */
  async function picture(c, opaque){
   const{width:w, height:h}=c, d=c.getContext('2d').getImageData(0, 0, w, h).data, n=w*h, C=new Uint8Array(n*3), A=new Uint8Array(n);let seen=false;
@@ -1535,22 +2366,22 @@ async function makePDF(sheets, {bleed=0, marks=false}={}, tick=()=>{}){
   return effect(n, p, v=>{const g=svg('g', {}, v), c={...n, kids:[], fx:f, fxId:null};drawOwn(c, g, newD({outl}));const F=g.querySelector('feDropShadow');if(!F)return;const q=F.parentNode, a=k=>F.getAttribute(k);q.textContent='';svg('feGaussianBlur', {in:'SourceAlpha', stdDeviation:a('stdDeviation')}, q);svg('feOffset', {dx:a('dx'), dy:a('dy'), result:'o'}, q);svg('feFlood', {'flood-color':f.color, 'flood-opacity':f.a}, q);svg('feComposite', {in2:'o', operator:'in'}, q);});
  }
  async function own(n){
-  const f=fxOf(n), fill=colorOf(n, 'fill'), st=strokeOf(n), F=fill!=='none', S=st.stroke!=='none', sw=strokeW(n), dash=u=>st['stroke-dasharray']?`[${st['stroke-dasharray'].split(' ').map(v=>pn(v*u)).join(' ')}] 0 d `:'', op=F&&S?'B':F?'f':S?'S':'n', gr=F?hkGrad(n, pdf, SH):'', st8=hkShape(n)&&F?'*':'', paint=P=>gr?`q ${P}W${st8} n ${gr}Q\n`+(S?P+'S\n':''):P+op+st8+'\n';let o='';
+  const f=fxOf(n), fill=colorOf(n, 'fill'), st=strokeOf(n), F=fill!=='none', S=st.stroke!=='none', sw=strokeW(n), dash=u=>st['stroke-dasharray']?`[${st['stroke-dasharray'].split(' ').map(v=>pn(v*u)).join(' ')}] 0 d `:'', op=F&&S?'B':F?'f':S?'S':'n';let o='';
   if(n.kind==='inst')return'';if(f&&f.a&&(f.blur||f.x||f.y)&&(F||S||n.kind==='image'))o+=await shadowOf(n, f);
   if(F)o+=pc(fill)+' rg\n';if(S)o+=pc(st.stroke)+` RG ${pn(sw)} w ${st['stroke-linecap']?'1 J ':''}${dash(1)}\n`;
-  if(n.kind==='rect'||n.kind==='frame'){if(F||S)o+=paint(bxOf(n));}
-  else if(n.kind==='ellipse'){const a=n.w/2, b=n.h/2, x=a*KAP, y=b*KAP, p=(...v)=>v.map(pn).join(' ');o+=paint(`${p(a, 0)} m ${p(a+x, 0, n.w, b-y, n.w, b)} c ${p(n.w, b+y, a+x, n.h, a, n.h)} c ${p(a-x, n.h, 0, b+y, 0, b)} c ${p(0, b-y, a-x, 0, a, 0)} c h\n`);}
-  else if(n.kind==='line'){if(S)o+=`0 ${pn(n.flip?n.h:0)} m ${pn(n.w)} ${pn(n.flip?0:n.h)} l S\n`+(hkEnds(n)?pc(st.stroke)+' rg\n'+hkEnds(n, 1)+'f\n':'');}
-  else if(n.kind==='image'){const a=asset(n.assetId);if(a)o+='q '+bxOf(n)+'W n\n'+show(await assetX(a), fitBox(n, a))+'Q\n';if(S)o+=bxOf(n)+'S\n';}
-  else if(n.kind==='text'&&(F||S)){const t=typeOfText(n);for(const l of setLines(n)){const c=l.f&&F?pc(l.f)+' rg ':'';if(l.q){o+=`q ${c}${pdfBox(...l.q, 0)}f Q\n`;continue;}const p=outl.get(lineKey(l, l.t||t)), P=p&&p.length?pdfSubs(p):'';if(P)o+=`q ${c}.01 0 0 .01 ${pn(l.x)} ${pn(l.base)} cm ${S?pn(sw*100)+' w '+dash(100):''}\n`+(gr&&!l.f?`${P}W* n 100 0 0 100 ${pn(-l.x*100)} ${pn(-l.base*100)} cm ${gr}Q\n`:`${P}${F&&S?'B*':F?'f*':'S'} Q\n`);}}
+  if(n.kind==='rect'||n.kind==='frame'){if(F||S)o+=pdfBox(0, 0, n.w, n.h, roundOf(n))+op+'\n';}
+  else if(n.kind==='ellipse'){const a=n.w/2, b=n.h/2, x=a*KAP, y=b*KAP, p=(...v)=>v.map(pn).join(' ');o+=`${p(a, 0)} m ${p(a+x, 0, n.w, b-y, n.w, b)} c ${p(n.w, b+y, a+x, n.h, a, n.h)} c ${p(a-x, n.h, 0, b+y, 0, b)} c ${p(0, b-y, a-x, 0, a, 0)} c h ${op}\n`;}
+  else if(n.kind==='line'){if(S)o+=`0 ${pn(n.flip?n.h:0)} m ${pn(n.w)} ${pn(n.flip?0:n.h)} l S\n`;}
+  else if(n.kind==='image'){const a=asset(n.assetId);if(a)o+='q '+pdfBox(0, 0, n.w, n.h, roundOf(n))+'W n\n'+show(await assetX(a), fitBox(n, a))+'Q\n';if(S)o+=pdfBox(0, 0, n.w, n.h, roundOf(n))+'S\n';}
+  else if(n.kind==='text'&&(F||S)){const t=typeOfText(n);for(const l of setLines(n)){const p=outl.get(lineKey(l, t));if(p&&p.length)o+=`q .01 0 0 .01 ${pn(l.x)} ${pn(l.base)} cm ${S?pn(sw*100)+' w '+dash(100):''}\n${pdfSubs(p)}${F&&S?'B*':F?'f*':'S'} Q\n`;}}
   return o;
  }
  async function node(n){
   if(n.hidden||n.opacity===0)return'';const f=fxOf(n);let o;
   if(f&&f.layer)o=await effect(n, f.layer*3+2+(f.a?f.blur*1.5+Math.hypot(f.x, f.y):0), v=>{const c={...n, x:0, y:0, rot:0, opacity:1};if(n.kind==='inst')exp.set(c.id, exp.get(n.id));v.append(drawNode(c, newD({outl})));});
-  else{o=await own(n);const kids=kidsOf(n);if(kids.length){let k='';for(const q of kids)k+=await node(q);if(k)o+=n.kind==='frame'&&n.clip?'q '+bxOf(n)+'W n\n'+k+'Q\n':k;const st=strokeOf(n);if(n.kind==='frame'&&st.stroke!=='none'){const d=st['stroke-dasharray'];o+=`q ${pc(st.stroke)} RG ${pn(strokeW(n))} w ${st['stroke-linecap']?'1 J ':''}${d?`[${d}] 0 d `:''}\n${bxOf(n)}S Q\n`;}}}
+  else{o=await own(n);const kids=kidsOf(n);if(kids.length){let k='';for(const q of kids)k+=await node(q);if(k)o+=n.kind==='frame'&&n.clip?'q '+pdfBox(0, 0, n.w, n.h, roundOf(n))+'W n\n'+k+'Q\n':k;const st=strokeOf(n);if(n.kind==='frame'&&st.stroke!=='none'){const d=st['stroke-dasharray'];o+=`q ${pc(st.stroke)} RG ${pn(strokeW(n))} w ${st['stroke-linecap']?'1 J ':''}${d?`[${d}] 0 d `:''}\n${pdfBox(0, 0, n.w, n.h, roundOf(n))}S Q\n`;}}}
   if(!o)return'';
-  const bm=hkBlend(n, 1);if(n.opacity<1||bm){const p=2e4, k=addX(await pdf.stream(pdf.id(), `/Type/XObject/Subtype/Form/BBox[${-p} ${-p} ${p} ${p}]/Group<</S/Transparency/CS/DeviceRGB>>/Resources ${res} 0 R`, o));o=alpha(n.opacity, bm)+`/${k} Do\n`;}
+  if(n.opacity<1){const p=2e4, k=addX(await pdf.stream(pdf.id(), `/Type/XObject/Subtype/Form/BBox[${-p} ${-p} ${p} ${p}]/Group<</S/Transparency/CS/DeviceRGB>>/Resources ${res} 0 R`, o));o=alpha(n.opacity)+`/${k} Do\n`;}
   return`q ${matOf(n).map(v=>+v.toFixed(5)).join(' ')} cm\n${o}Q\n`;
  }
  /* crop marks start 3 mm outside the cut (or outside the bleed) and are 5 mm long */
@@ -1558,27 +2389,27 @@ async function makePDF(sheets, {bleed=0, marks=false}={}, tick=()=>{}){
  for(const[i, sh]of sheets.entries()){
   tick('نكتب الصفحة '+(i+1)+' من '+sheets.length);const W=sh.w+2*room, H=sh.h+2*room;let c=`q ${K} 0 0 ${-K} ${pn((room-sh.x)*K)} ${pn((sh.h+room)*K)} cm\n`;
   c+='q '+pdfBox(sh.x-bleed, -bleed, sh.w+2*bleed, sh.h+2*bleed)+'W n\n';for(const p of papers(sh, bleed))c+=pc(p.c)+' rg '+pdfBox(p.x, p.y, p.w, p.h)+'f\n';
-  for(const{b, ox}of sh.S){c+=`q 1 0 0 1 ${pn(ox)} 0 cm\n`;for(const n of hkDrawn(b))c+=await node(n);c+='Q\n';}c+='Q\n';
+  for(const{b, ox}of sh.S){c+=`q 1 0 0 1 ${pn(ox)} 0 cm\n`;for(const n of drawList(b))c+=await node(n);c+='Q\n';}c+='Q\n';
   if(marks){
    const a=off, z=off+5*MM, L=sh.x, R=sh.x+sh.w, B=sh.h, seg=(...p)=>`${pn(p[0])} ${pn(p[1])} m ${pn(p[2])} ${pn(p[3])} l S\n`, cuts=sh.S.length>1&&sh.w>sh.S[0].b.w?[sh.S[0].b.w]:[];
    c+=`/CS0 CS 1 SCN ${pn(.25/K)} w\n`;for(const x of[L, R])c+=seg(x, -a, x, -z)+seg(x, B+a, x, B+z);for(const y of[0, B])c+=seg(L-a, y, L-z, y)+seg(R+a, y, R+z, y);
    if(cuts.length)c+='[3 3] 0 d '+cuts.map(x=>seg(x, -a, x, -z)+seg(x, B+a, x, B+z)).join('')+'[] 0 d\n'; /* fold */
   }
   c+='Q\n';const body=await pdf.stream(pdf.id(), '', c), box=d=>`[${[room-d, room-d, W-room+d, H-room+d].map(v=>pn(v*K)).join(' ')}]`;
-  pages.push(pdf.obj(pid[i], `<</Type/Page${hkPage(sh, sheets, pid, room)}/Parent ${tree} 0 R/MediaBox${box(room)}/CropBox${box(room)}/BleedBox${box(bleed)}/TrimBox${box(0)}/Resources ${res} 0 R/Group<</S/Transparency/CS/DeviceRGB>>/Contents ${body} 0 R>>`));
+  pages.push(pdf.obj(pdf.id(), `<</Type/Page/Parent ${tree} 0 R/MediaBox${box(room)}/CropBox${box(room)}/BleedBox${box(bleed)}/TrimBox${box(0)}/Resources ${res} 0 R/Group<</S/Transparency/CS/DeviceRGB>>/Contents ${body} 0 R>>`));
  }
  const dict=(m, f)=>'<<'+[...m].map(f).join('')+'>>', t=new Date(), two=v=>String(v).padStart(2, '0');
- pdf.obj(res, `<</ProcSet[/PDF/ImageC/ImageB]/XObject${dict(X, ([k, v])=>`/${k} ${v} 0 R`)}/ExtGState${dict(GS, ([a, k])=>`/${k}<</ca ${a.split('/')[0]}/CA ${a}>>`)}/Shading${dict(SH, ([k, v])=>`/${k} ${v} 0 R`)}/ColorSpace<</CS0[/Separation/All/DeviceCMYK<</FunctionType 2/Domain[0 1]/C0[0 0 0 0]/C1[1 1 1 1]/N 1>>]>>>>`);
+ pdf.obj(res, `<</ProcSet[/PDF/ImageC/ImageB]/XObject${dict(X, ([k, v])=>`/${k} ${v} 0 R`)}/ExtGState${dict(GS, ([a, k])=>`/${k}<</ca ${a}/CA ${a}>>`)}/ColorSpace<</CS0[/Separation/All/DeviceCMYK<</FunctionType 2/Domain[0 1]/C0[0 0 0 0]/C1[1 1 1 1]/N 1>>]>>>>`);
  pdf.obj(tree, `<</Type/Pages/Count ${pages.length}/Kids[${pages.map(p=>p+' 0 R').join(' ')}]>>`);
  const single=sheets.every(s=>s.w===(s.S.find(q=>q.ox===s.x)||s.S[0]).b.w);
- pdf.obj(root, `<</Type/Catalog/Pages ${tree} 0 R/Lang(ar)/ViewerPreferences<</Direction/${project.rtl?'R2L':'L2R'}/DisplayDocTitle true>>${hkRoot(pdf, pid, sheets)}${project.facing&&single&&sheets.length>1?'/PageLayout/TwoPageRight':''}>>`);
+ pdf.obj(root, `<</Type/Catalog/Pages ${tree} 0 R/Lang(ar)/ViewerPreferences<</Direction/${project.rtl?'R2L':'L2R'}/DisplayDocTitle true>>${project.facing&&single&&sheets.length>1?'/PageLayout/TwoPageRight':''}>>`);
  pdf.obj(info, `<</Title${hex16(project.name)}/Producer(Hatoomi Layout Lab)/CreationDate(D:${t.getUTCFullYear()}${two(t.getUTCMonth()+1)}${two(t.getUTCDate())}${two(t.getUTCHours())}${two(t.getUTCMinutes())}${two(t.getUTCSeconds())}Z)>>`);
  return pdf.end(root, info);
 }
 
 /* === files and export === */
 const menu=$('dMenu'), safeName=s=>safe(s), notBlank=()=>project.pages.length>1||project.comps.length>0||project.pages[0].nodes.length>0;
-const pages=()=>hkReal().map(p=>sheetOf(p));
+const pages=()=>project.pages.map(p=>sheetOf(p));
 /* sheets for the chosen scope */
 function sheetsFor(v){if(v==='sel')return picked().filter(n=>!n.hidden).map(n=>nodeSheet(n.id));if(v==='all')return pages();if(v==='spreads')return spreads().map(sheetOfSpread);return[sheetOf(board.comp?project.pages[0]:board)];}
 const bleedOf=v=>$('xBleed').checked&&v!=='sel'?project.bleed:0;
@@ -1596,6 +2427,8 @@ async function saveSheets(ext, type, make){
 $('mPdf').onclick=run(async()=>{const v=$('xScope').value, S=sheetsFor(v);if(!S.length)throw new Error('لا شيء ظاهر لتصديره.');toast('نجهز ملف PDF…');const b=await makePDF(S, {bleed:bleedOf(v), marks:$('xMarks').checked&&v!=='sel'}, toast);download(b, safeName(project.name)+'.pdf');toast('جُهز ملف PDF: '+count(S.length, 'صفحة واحدة', 'صفحتان', 'صفحات')+'، '+Math.max(1, Math.round(b.size/1024))+' كيلوبايت.');});
 $('mPng').onclick=run(()=>saveSheets('.png', 'image/png', s=>sheetPNG(s, {scale:+$('xScale').value, clear:$('xClear').checked, bleed:bleedOf($('xScope').value)})));
 $('mSvg').onclick=run(()=>saveSheets('.svg', 'image/svg+xml', s=>sheetSVG(s, {scale:+$('xScale').value, clear:$('xClear').checked, outlines:$('xOut').checked, bleed:bleedOf($('xScope').value)})));
+$('mJpg').onclick=run(()=>saveSheets('.jpg', 'image/jpeg', s=>sheetRaster(s, {scale:+$('xScale').value, clear:false, bleed:bleedOf($('xScope').value)}, 'image/jpeg', .92)));
+$('mWebp').onclick=run(()=>saveSheets('.webp', 'image/webp', s=>sheetRaster(s, {scale:+$('xScale').value, clear:$('xClear').checked, bleed:bleedOf($('xScope').value)}, 'image/webp', .86)));
 $('mSave').onclick=run(()=>{flush();download(serialize(), safeName(project.name)+'.hatlayout.json', 'application/json');});
 async function importText(s){
  let r;try{r=normProject(JSON.parse(s));}catch(e){toast(e instanceof SyntaxError?'الملف تالف أو ليس JSON.':e.message);return false;}
@@ -1605,6 +2438,70 @@ async function importText(s){
 $('mOpen').onclick=()=>{menu.close();$('fileJson').click();};$('fileJson').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await importText(await f.text());};
 optionsOf($('nPreset'), Object.entries(PRESETS).map(([k, p])=>[k, p.name]));$('nPreset').value='a4';
 $('mNew').onclick=async()=>{const k=$('nPreset').value;menu.close();if(notBlank()&&!await ask('مستند جديد؟', 'سيُحذف المستند الحالي ولقطاته من هذا الجهاز.', 'احذف وابدأ'))return;useProject(newProject(k));queueSave();};
+
+/* === Wave 3.3: قوالب، رأس وتذييل، تجاوز النص، معاينة كل الصفحات === */
+const pageNow=()=>board.comp?project.pages[0]:board;
+const overList=()=>W33?W33.oversets(project.pages, n=>linesOf(n).length):[];
+function syncChrome(){
+ if(!W33)return;
+ const p=pageNow(), c=W33.chromeOf(p);
+ put($('chHead'), c.head.on);put($('chHeadText'), c.head.text);put($('chHeadSize'), c.head.size);
+ put($('chFoot'), c.foot.on);put($('chFootText'), c.foot.text);put($('chFootSize'), c.foot.size);
+ const m=p.margin||[0, 0, 0, 0], thin=Math.min(m[0], m[2])<W33.chromeBox(p, 'head').h;
+ $('chNote').textContent=board.comp?'الرأس والتذييل للصفحات لا للمكوّنات.':(thin?'الهامش العلوي/السفلي أصغر من ارتفاع النص، فسيلامس المتن — كبّر الهامش أو صغّر الحجم.':'يُرسم الرأس داخل الهامش العلوي والتذييل داخل السفلي، ولا يدخل في تحديد العناصر.');
+ const O=overList();
+ $('ovfNote').textContent=O.length?'نص خارج صندوقه في '+count(O.length, 'موضع', 'موضعين', 'مواضع')+': '+O.slice(0, 3).map(q=>(q.have?Math.round(q.have):0)+'px لصندوق يحتاج '+Math.round(q.need)+'px').join(' · ')+(O.length>3?' …':''):'لا نص متجاوز: كل نص داخل صندوقه.';
+ $('ovfFix').disabled=!O.length;
+}
+function setChrome(key, patch){
+ const p=pageNow();p.chrome=W33.chromeOf(p);p.chrome[key]={...p.chrome[key], ...patch};commit();syncChrome();
+}
+function addTemplatePage(key){
+ if(!W33)return;
+ const t=W33.TEMPLATES.find(x=>x.key===key);if(!t)return toast('القالب غير موجود.');
+ const base=pageNow(), p=W33.templatePage(key, base, {mk, uid}, t.name+' '+(project.pages.length+1));
+ if(!p)return toast('تعذر بناء القالب.');
+ enter(p, project.pages.indexOf(base)+1);
+ toast('أُضيفت صفحة «'+p.name+'» من قالب '+t.name+'. عدّل نصوصها كما تشاء.');
+}
+function fixOversets(){
+ const O=overList();if(!O.length)return toast('لا تجاوز ليُصلح.');
+ let n=0;
+ for(const q of O){const b=project.pages.find(p=>p.id===q.page);
+  const walk=L=>{for(const x of L){if(x.id===q.id){x.h=r3(Math.max(q.need, x.h));x.sh='fixed';n++;}if(x.kids)walk(x.kids);}};
+  if(b)walk(b.nodes);
+ }
+ commit();syncChrome();toast('كُبّر ارتفاع '+count(n, 'صندوق واحد', 'صندوقين', 'صناديق')+' ليحتوي نصه.');
+}
+async function openPreview(){
+ if(!W33)return;
+ const d=$('dPages'), box=$('gridPages'), list=project.pages.slice(0, 24), O=overList();
+ $('dPagesNote').textContent=list.length<project.pages.length?'أول 24 صفحة من '+project.pages.length+'. افتح أي صفحة لتحريرها.':'اضغط أي صفحة لتفتحها. '+(O.length?'وفيها '+'نص متجاوز.':'لا نص متجاوز.');
+ box.textContent='';d.showModal();
+ for(const p of list){
+  const cell=el('div', {className:'pcard'+(p===board?' on':''), role:'button', tabindex:'0', title:'افتح '+p.name});
+  const open=()=>{d.close();showBoard(p.id);};cell.onclick=open;cell.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};
+  const bad=O.filter(q=>q.page===p.id).length;
+  cell.append(el('b', {textContent:p.name}), el('small', {textContent:Math.round(p.w)+' × '+Math.round(p.h)}));
+  if(bad)cell.append(el('small', {className:'warn', textContent:'نص متجاوز: '+bad}));
+  box.append(cell);
+  try{
+   const w=Math.max(80, Math.min(240, p.w)), blob=await sheetRaster(sheetOf(p), {scale:w/p.w, clear:false, bleed:0}, 'image/png');
+   const img=el('img', {alt:'معاينة '+p.name, src:URL.createObjectURL(blob)});cell.insertBefore(img, cell.firstChild);
+  }catch(e){cell.append(el('small', {className:'warn', textContent:'تعذّرت المعاينة'}));}
+ }
+}
+$('bPreview').onclick=()=>{flush();openPreview();};
+$('dPagesClose').onclick=()=>$('dPages').close();
+if(W33){const T=$('tplList');for(const t of W33.TEMPLATES)T.append(el('div', {className:'lab-item'}, el('div', {className:'lab-meta'}, el('b', {textContent:t.name}), el('small', {textContent:t.about})), btn('أضف', ()=>addTemplatePage(t.key))));}
+$('chHead').onchange=e=>setChrome('head', {on:e.target.checked});
+$('chHeadText').onchange=e=>setChrome('head', {text:e.target.value});
+$('chHeadSize').onchange=e=>setChrome('head', {size:toNum(e.target.value)||11});
+$('chFoot').onchange=e=>setChrome('foot', {on:e.target.checked});
+$('chFootText').onchange=e=>setChrome('foot', {text:e.target.value});
+$('chFootSize').onchange=e=>setChrome('foot', {size:toNum(e.target.value)||10});
+$('chApplyAll').onclick=()=>{const c=W33.chromeOf(pageNow()), n=project.pages.length;for(const p of project.pages)p.chrome=clone(c);commit();syncChrome();toast('طُبّق الرأس والتذييل على '+count(n, 'كل صفحة', 'صفحتين', 'كل الصفحات')+'.');};
+$('ovfFix').onclick=fixOversets;
 
 /* === wiring === */
 $$('#tabs button').forEach(b=>{b.onclick=()=>openTab(tab===b.dataset.tab&&innerWidth<900?null:b.dataset.tab);});
@@ -1633,12 +2530,41 @@ new ResizeObserver(()=>{
 }).observe($('stageWrap'));
 relayout();last=state();$('pname').value=project.name;openTab(innerWidth>=900?'props':null);render();
 /* small API for tests and for the hub later */
-if(window.HatPro)HatPro.boot('layout',{$,FIELDS,FONTS,get G(){return G},HEX,ID,KIND_AR,MAX_PAGES,MM,PRESETS,SECS,TABS,T_DOC,T_PAGE,T_SEL,get addImages(){return addImages},get addNodes(){return addNodes},get addPage(){return addPage},set addPage(v){addPage=v},get align(){return align},get alignSel(){return alignSel},set alignSel(v){alignSel=v},allBoards,ap,get askFont(){return askFont},asset,at,get audit(){return audit},set audit(v){audit=v},blend,get board(){return board},set board(v){board=v},boardAt,boxAll,boxPts,btn,get button(){return button},get buttons(){return buttons},get chainOf(){return chainOf},get check(){return check},get chooseFrom(){return chooseFrom},clamp,get clip(){return clip},clone,get color(){return color},colorOf,get commit(){return commit},set commit(v){commit=v},contrast,get copyPage(){return copyPage},get copySel(){return copySel},set copySel(v){copySel=v},cornersOf,count,get detach(){return detach},get distribute(){return distribute},get download(){return download},get dropPage(){return dropPage},set dropPage(v){dropPage=v},get duplicate(){return duplicate},get each(){return each},get edges(){return edges},get editText(){return editText},editable,el,get enter(){return enter},set enter(v){enter=v},exp,get field(){return field},fit,get fitBox(){return fitBox},set fitBox(v){fitBox=v},get fitBoxIn(){return fitBoxIn},get flat(){return flat},get flush(){return flush},get fontList(){return fontList},free,get freePage(){return freePage},get fresh(){return fresh},set fresh(v){fresh=v},fxOf,hex16,get hints(){return hints},set hints(v){hints=v},get hkBlend(){return hkBlend},set hkBlend(v){hkBlend=v},get hkDrawn(){return hkDrawn},set hkDrawn(v){hkDrawn=v},get hkEnds(){return hkEnds},set hkEnds(v){hkEnds=v},get hkGrad(){return hkGrad},set hkGrad(v){hkGrad=v},get hkPage(){return hkPage},set hkPage(v){hkPage=v},get hkPaint(){return hkPaint},set hkPaint(v){hkPaint=v},get hkReal(){return hkReal},set hkReal(v){hkReal=v},get hkRoot(){return hkRoot},set hkRoot(v){hkRoot=v},get hkShape(){return hkShape},set hkShape(v){hkShape=v},get hkSig(){return hkSig},set hkSig(v){hkSig=v},get hkText(){return hkText},set hkText(v){hkText=v},get idx(){return idx},inv,isAuto,isRight,isRtl,isVariant,get last(){return last},set last(v){last=v},get layBoard(){return layBoard},get live(){return live},set live(v){live=v},lockedAt,get make(){return make},set make(v){make=v},get makeComp(){return makeComp},get makePDF(){return makePDF},get matOf(){return matOf},get mk(){return mk},get moveTo(){return moveTo},set moveTo(v){moveTo=v},get moveWorld(){return moveWorld},mul,get nameFor(){return nameFor},named,newD,get nodeSheet(){return nodeSheet},get normProject(){return normProject},set normProject(v){normProject=v},get num(){return num},get numField(){return numField},get openTab(){return openTab},set openTab(v){openTab=v},optionsOf,pages,get pasteClip(){return pasteClip},pc,picked,place,pn,pos,prefs,get project(){return project},ptr,get put(){return put},r3,get relayout(){return relayout},set relayout(v){relayout=v},get remove(){return remove},set remove(v){remove=v},get removeSel(){return removeSel},get render(){return render},set render(v){render=v},get renderCtx(){return renderCtx},set renderCtx(v){renderCtx=v},get renderDeco(){return renderDeco},set renderDeco(v){renderDeco=v},get renderOverlay(){return renderOverlay},set renderOverlay(v){renderOverlay=v},get renderView(){return renderView},set renderView(v){renderView=v},get restore(){return restore},set restore(v){restore=v},get reveal(){return reveal},rgb,roundOf,safeName,scr,screenD,get section(){return section},get sel(){return sel},set sel(v){sel=v},get sel1(){return sel1},get setAuto(){return setAuto},set setAuto(v){setAuto=v},get setLines(){return setLines},set setLines(v){setLines=v},get setPref(){return setPref},get setPreset(){return setPreset},get setTool(){return setTool},set setTool(v){setTool=v},sheetOf,get sheetPNG(){return sheetPNG},get sheetSVG(){return sheetSVG},get showBoard(){return showBoard},shown,get size(){return size},set size(v){size=v},get space(){return space},set space(v){space=v},get stageSize(){return stageSize},get state(){return state},get strokeOf(){return strokeOf},strokeW,styleOf,get svg(){return svg},get syncFields(){return syncFields},get syncKids(){return syncKids},get syncMenu(){return syncMenu},get tab(){return tab},get targets(){return targets},set targets(v){targets=v},get toBaseline(){return toBaseline},toNum,toUrl,get toast(){return toast},get tool(){return tool},set tool(v){tool=v},typeK,typeOfText,typingIn,uid,get unlink(){return unlink},get unwrap(){return unwrap},get useProject(){return useProject},set useProject(v){useProject=v},view,get widthOf(){return widthOf},world,worldBox,get wrapSel(){return wrapSel},get zip(){return zip},get zoomAt(){return zoomAt}});
 window.HatLayoutLab={
- get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get view(){return{...view};}, get selection(){return[...sel];}, get boards(){return shown().map(s=>[s.b.id, s.ox]);}, box:id=>idx.has(id)?worldBox(id):null, inside:id=>exp.has(id)?clone(exp.get(id)):null, ready:loadFonts().then(loadSaved).then(takeInbox),
+ get project(){return JSON.parse(serialize());}, get w33(){return W33?W33.VERSION:null;}, get templates(){return W33?W33.templateKeys():[];}, addTemplate:addTemplatePage, preview:openPreview, overset:overList, syncChrome, get steps(){return[undoS.length, redoS.length];}, get view(){return{...view};}, get selection(){return[...sel];}, get boards(){return shown().map(s=>[s.b.id, s.ox]);}, box:id=>idx.has(id)?worldBox(id):null, inside:id=>exp.has(id)?clone(exp.get(id)):null, ready:loadFonts().then(loadSaved).then(takeInbox),
  importText, audit, undo, redo, showBoard, saveNow, select(ids){sel=[...ids];tool='select';render();}, sheetSVG:(i, o)=>sheetSVG(pages()[i], o), sheetPNG:(i, o)=>sheetPNG(pages()[i], o), makePDF:(o={})=>makePDF(o.spreads?spreads().map(sheetOfSpread):pages(), o), addImages, setPref, addFont
 };
+window.HatPipeLab={snap:()=>({id:project.id||'', name:project.name, data:serialize()}), apply:s=>importText(s)};
 })();
 </script>
+<style>
+/* r15-a: مناطق لمس - WCAG 2.5.8 */
+input[type=checkbox],input[type=radio]{min-inline-size:24px;min-block-size:24px}
+.chk,.chk.full{min-block-size:44px}
+</style>
+<style>
+/* r15-b: حلقة تركيز للأزرار المولّدة */
+[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+/* r15-b: العناصر اللي عليها onclick بس (div/h/span) بقت أزرار حقيقية للكيبورد */
+(function(){
+  var SEL='[onclick]:not(button):not(a):not(input):not(select):not(textarea):not(summary):not([role])';
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      el.setAttribute('role','button');
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+      if(el.__kbd) return;
+      el.__kbd=1;
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<script src="/ds.js" defer></script>
 </body>
 </html>

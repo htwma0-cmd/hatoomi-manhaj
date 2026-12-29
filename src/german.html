@@ -4,13 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>اللغة الألمانية: دروس وتدريب</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
 <!-- German section: lessons and practice from A1 to B2. Data: german-lessons-*.json, german-extra.json, german-a1a2-words.json, german-b1-*.json and german-b2-*.json in the same folder. No external libraries. -->
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('hatoomi-german.theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
+<script>/* r21: only an explicit saved choice sets data-theme; with none the page follows the system dark theme */
+try{var th=localStorage.getItem('hatoomi-german.theme');if(th==='dark'||th==='light')document.documentElement.dataset.theme=th}catch(e){}</script>
+<script>/* v1.6.8-r16: start fetching this level's JSON files while the page script is still parsing; getFile() picks them up */
+(function(){try{var st=JSON.parse(localStorage.getItem('hatoomi.german.v1')||localStorage.getItem('hatoomi-german.v1')||'null');var L=st&&/^(a1|a2|b1|b2)$/.test(st.level)?st.level:'a1';var f=['german-lessons-'+L+'.json','german-extra.json'];if(L[0]==='a')f.push('german-a1a2-words.json');else f.push('german-'+L+'-words.json','german-'+L+'-grammar.json','german-'+L+'-practice.json');if(L==='b2')f.push('german-lessons-med.json');window.__pre={};for(var i=0;i<f.length;i++){try{window.__pre[f[i]]=fetch(f[i]);}catch(e){}}}catch(e){window.__pre={};}})();
+</script>
 <style>
 /* ===== Design tokens (the only :root block, same values as german-trainer.html) ===== */
+html{color-scheme:light dark}
 :root{
-  color-scheme:light;
   --bg:#f7f4ed; --panel:#ffffff; --panel2:#f1ecdf; --line:#d9d2c1; --line-strong:#8b9189;
   --text:#15241e; --muted:#53655c; --accent:#0f6b53; --accent-dark:#0b5340; --accent-soft:#e0eee8; --on-accent:#ffffff;
   --hero:#0b5340; --on-hero:#ffffff; --hero-btn:#ffffff; --on-hero-btn:#0b5340;
@@ -21,10 +32,24 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
   --r1:10px; --r2:16px; --tap:48px;
   --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
-  --font:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;
+  --font:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
   --shell:720px;
 }
-/* Night values for the same tokens (colours of design-lab.html at night) */
+/* Night values for the same tokens (colours of design-lab.html at night).
+   r21: the same palette applies from the system setting (prefers-color-scheme: dark) unless the user picked light,
+   and from the manual toggle (data-theme). */
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#07130f; --panel:#10201a; --panel2:#182e26; --line:#264035; --line-strong:#5f8073;
+  --text:#e9f1ec; --muted:#9bb3a9; --accent:#31c79a; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
+  --hero:#17392e; --on-hero:#e9f1ec; --hero-btn:#31c79a; --on-hero-btn:#04140e;
+  --gold:#d9b665; --gold-soft:#2e2410;
+  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912;
+  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
+  --shadow:0 6px 16px rgb(0 0 0 / .6);
+ }
+}
 [data-theme=dark]{
   color-scheme:dark;
   --bg:#07130f; --panel:#10201a; --panel2:#182e26; --line:#264035; --line-strong:#5f8073;
@@ -76,6 +101,10 @@ svg{display:block}
 .today .primary{background:var(--hero-btn);border-color:var(--hero-btn);color:var(--on-hero-btn)}
 .today .big{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
 .notice{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r1);padding:var(--s3)}
+#voice-note{position:fixed;inset-inline:0;bottom:calc(72px + env(safe-area-inset-bottom,0px));margin:0 auto;width:calc(100% - 24px);max-width:var(--shell);z-index:20;box-shadow:0 6px 16px rgb(0 0 0 / .22);font-size:var(--fs-s);pointer-events:none}
+body.in-session #voice-note{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body.vn-open{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body.in-session.vn-open{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 
 /* Lists of cards */
 .decks{list-style:none;display:grid;gap:var(--s2);grid-template-columns:minmax(0,1fr)}
@@ -203,6 +232,20 @@ a.deck{color:inherit;text-decoration:none;background:var(--panel);border:1px sol
 .meet .grow>p:first-child{font-size:var(--fs-l)}
 audio{width:100%} caption{text-align:start}
 .options .ltr{text-align:left}
+
+/* v1.6.8-r14: hover and press states (audit 14:12). Colours unchanged. */
+button{transition:background-color .15s,border-color .15s,transform .08s,filter .12s}
+button:active{transform:scale(.97);filter:brightness(.95)}
+.primary:hover{background:var(--accent-dark)}
+.primary:active{background:var(--accent-dark);transform:scale(.97)}
+.primary:disabled:active{transform:none;filter:none}
+.today .primary:hover{filter:brightness(.92)}
+.today .primary:active{filter:brightness(.88);transform:scale(.97)}
+.seg button:hover{background:var(--panel)}
+.seg button:active{transform:scale(.97)}
+.types button:hover,.umlauts button:hover,.options button:hover{background:var(--panel2)}
+nav button:hover{background:var(--accent-soft)}
+nav button:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -248,10 +291,15 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = (a, rnd = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const seeded = n => () => { n = (n + 0x6D2B79F5) | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-/* ----- Theme: light by default like german-trainer.html, night on request ----- */
+/* ----- Theme (r21): follows the system dark theme like the other pages; the button still switches and remembers the choice ----- */
 const THEME = 'hatoomi-german.theme';
+function currentTheme() {
+  const t = document.documentElement.dataset.theme;
+  if (t === 'dark' || t === 'light') return t;
+  try { return matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; } catch { return 'light'; }
+}
 function themeBtn() {
-  const night = document.documentElement.dataset.theme === 'dark';
+  const night = currentTheme() === 'dark';
   const b = btn(night ? 'التبديل إلى المظهر الفاتح' : 'التبديل إلى المظهر الداكن', () => {
     const next = night ? 'light' : 'dark', fresh = (document.documentElement.dataset.theme = next, themeBtn());
     try { localStorage.setItem(THEME, next); } catch { /* the choice lasts until the page is closed */ }
@@ -286,6 +334,8 @@ const shelf = {
 };
 async function getFile(name) {
   if (picked[name]) return picked[name];
+  const pre = window.__pre && window.__pre[name];
+  if (pre) { delete window.__pre[name]; try { const r = await pre; if (r && r.ok) return await r.json(); } catch { /* fall through */ } }
   if (location.protocol !== 'file:') {
     try { const r = await fetch(name); if (r.ok) return await r.json(); } catch { /* offline: try the saved copy */ }
   }
@@ -408,16 +458,29 @@ const audioRow = text => h('div', { cls:'audio' },
   btn('استمع بالسرعة العادية', () => speak(text), 'with-icon', svg(ICON.sound), 'استمع'),
   btn('استمع ببطء', () => speak(text, true), '', 'ببطء'));
 const soundBtn = (text, name) => btn('استمع إلى ' + name, () => speak(text), 'icon ghost', svg(ICON.sound));
-function voiceNotice() {
-  const text = noVoice() ? 'لا يوجد صوت ألماني على هذا الجهاز، لذلك يظهر المعنى أو النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام في جهازك.'
+function voiceNoteText() {
+  return noVoice() ? 'لا يوجد صوت ألماني على هذا الجهاز، لذلك يظهر المعنى أو النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام في جهازك.'
     : voiceState === 'unknown' && waited ? 'لم نجد قائمة أصوات على هذا الجهاز. إن لم تسمع شيئًا فاستعمل زر التلميح في التمارين، أو أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام.' : '';
+}
+function voiceNotice() {
+  const text = voiceNoteText();
   return h('p', { id:'voice-note', cls:'notice', role:'status', hidden:!text }, text);
 }
-// Calls redraw() when the voice list arrives later. If it is still empty after 3 seconds, only the notice is updated.
-function watchVoices(redraw) {
-  const refresh = () => { const before = voiceState; pickVoice(); if (voiceState !== before) redraw(); };
+// v1.6.8-r16: the notice is a fixed bottom bar outside the layout flow; it is patched in place and never inserted or redrawn after first paint.
+function paintVoiceNote() {
+  const n = document.getElementById('voice-note');
+  if (!n) { document.body.classList.remove('vn-open'); return; }
+  const text = voiceNoteText();
+  if (n.textContent !== text) n.textContent = text;
+  n.hidden = !text;
+  document.body.classList.toggle('vn-open', !!text);
+}
+
+// v1.6.8-r16: the voice list never redraws the screen; it only patches the fixed notice bar in place.
+function watchVoices() {
+  const refresh = () => { const before = voiceState; pickVoice(); if (voiceState !== before) paintVoiceNote(); };
   pickVoice(); synth?.addEventListener?.('voiceschanged', refresh);
-  setTimeout(() => { waited = true; refresh(); $('voice-note')?.replaceWith(voiceNotice()); }, 3000);
+  setTimeout(() => { waited = true; refresh(); paintVoiceNote(); }, 3000);
 }
 
 /* ----- Reasons for typing mistakes ----- */
@@ -620,7 +683,16 @@ function firstState() {
   return clean({ v:1, cards:{ ...Object.fromEntries(Object.entries(a?.cards || {}).map(([id, c]) => [id.replace(':', '.'), c])), ...b?.cards }, exams:b?.exams, drafts:b?.drafts })?.state || blank();
 }
 let storageOk = true, state = clean(stored(KEY) || stored(OLD_KEY))?.state || firstState();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; } catch { storageOk = false; } }
+/* v1.6.8-r15: the old hyphen key is dropped only after the migrated copy is really saved under the new key */
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true;
+    try { if (localStorage.getItem(OLD_KEY) !== null) localStorage.removeItem(OLD_KEY); } catch { /* storage blocked */ }
+  } catch { storageOk = false; }
+}
+try {
+  if (localStorage.getItem(KEY) === null && localStorage.getItem(OLD_KEY) !== null && clean(stored(OLD_KEY))?.state) save();
+} catch { /* storage blocked */ }
 
 /* ===== 2. Level data ===== */
 const FILES = L => [`german-lessons-${L}.json`, 'german-extra.json', ...(L[0] === 'a' ? ['german-a1a2-words.json'] : ['words', 'grammar', 'practice'].map(x => `german-${L}-${x}.json`)), ...(L === 'b2' ? ['german-lessons-med.json'] : [])];
@@ -1298,6 +1370,28 @@ const dueCount = () => Object.values(state.cards).filter(c => c.due <= today()).
 const gameNote = () => { try { const g = JSON.parse(localStorage.getItem('hatoomi-german-games.v1')), x = g?.days?.[today()]?.x; return Number.isInteger(x) && Number.isInteger(g.goal) ? `نقاط اليوم ${x} من ${g.goal}` : 'مسار ومستويات ونقاط وشارات'; } catch { return 'مسار ومستويات ونقاط وشارات'; } };
 const gamesLink = cls => h('a', { cls:'deck ' + cls, href:'german-games.html', 'aria-label':'الألعاب' }, h('strong', {}, 'الألعاب'), h('span', { cls:'small muted num' }, gameNote()));
 
+/* v1.6.8-r16: compact home index embedded in the page — [id, ar, de, minutes] per level — so the home screen is
+   drawn before the JSON files arrive. Minutes are precomputed with the same lessonMinutes() formula. */
+const HOME_INDEX = {"a1":[["a1-01","التحية والاسم والبلد","Hallo! Ich bin …",34],["a1-02","التهجئة والأرقام واللغات","Wie schreibt man das?",35],["a1-03","أيام الأسبوع والمواعيد مع الأصدقاء","Hast du am Dienstag Zeit?",34],["a1-04","المهن والعمل","Was bist du von Beruf?",38],["a1-05","أماكن في المدينة","Wo ist die Apotheke?",36],["a1-06","المواصلات والاتجاهات","Nehmen Sie den Bus!",36],["a1-07","في السوق","Auf dem Markt",36],["a1-08","الأكل والشرب","Guten Appetit!",38],["a1-09","الساعة والمواعيد","Einen Termin, bitte!",35],["a1-10","العائلة واليوم","Meine Familie und mein Tag",39],["a1-11","عيد الميلاد والدعوات","Ich lade dich ein!",36],["a1-12","في المطعم","Im Restaurant",33],["a1-13","في المكتب","Im Büro",35],["a1-14","في البنك","Auf der Bank",34],["a1-15","عند الطبيب","Beim Arzt",37],["a1-16","نصائح للصحة","Gute Besserung!",37],["a1-17","الشقة والغرف","Die Wohnung ist schön!",38],["a1-18","الأثاث والألوان","Mein Zimmer",39],["a1-19","وظيفة جديدة","Die neue Stelle",35],["a1-20","يوم أمس","Was hast du gestern gemacht?",36],["a1-21","في متجر الملابس","Kann ich das anprobieren?",37],["a1-22","الملابس تعجبني","Das steht dir gut!",36],["a1-23","إجازة وسفر","Ab in den Urlaub!",37],["a1-24","الطقس وذكريات الرحلة","Wie war das Wetter?",37]],"a2":[["a2-01","حجز طاولة وذكر السبب","Einen Tisch für zwei, bitte!",35],["a2-02","وقت الفراغ","Was machst du in der Freizeit?",35],["a2-03","ذكريات المدرسة","Als Kind wollte ich …",38],["a2-04","بعد المدرسة: دراسة أو تدريب مهني","Nach der Schule",36],["a2-05","الهاتف والإنترنت","Immer online?",36],["a2-06","رأيي في فيلم","Wie findest du den Film?",35],["a2-07","المشاعر والتهاني","Ich freue mich!",35],["a2-08","الحفلات والمناسبات","Das Fest",35],["a2-09","معاملات في المدينة","Ein neues Konto",35],["a2-10","الطلب المهذب ومقابلة العمل","Könnten Sie mir helfen?",35],["a2-11","في محطة القطار","Zweimal nach Hamburg, bitte!",34],["a2-12","مهنة الأحلام والهاتف","Mein Traumberuf",34],["a2-13","السؤال عن الطريق بأدب","Können Sie mir sagen, wo …?",35],["a2-14","أفضّل الدراجة","Lieber mit dem Rad!",35],["a2-15","نصائح للدراسة والامتحان","Du solltest mehr schlafen",35],["a2-16","عرض قصير أمام المجموعة","Mein Thema ist …",35],["a2-17","مباراة كرة القدم","Deshalb haben wir gewonnen!",35],["a2-18","التسجيل في نادٍ رياضي","Im Sportverein",34],["a2-19","مشكلة مع الجيران","Entschuldigung, es ist zu laut!",35],["a2-20","الانتقال إلى شقة جديدة","Der Umzug",35],["a2-21","أمنيات وأحلام","Was würdest du machen?",34],["a2-22","الماضي والوقت","Als ich klein war …",35],["a2-23","المهرجان والموسيقى","Das Festival",35],["a2-24","وصف صورة","Was sieht man auf dem Bild?",36]],"b1":[["b1-01","زميل جديد في الفريق","Neu im Team",38],["b1-02","العمل بين الأمس واليوم","Früher und heute im Beruf",38],["b1-03","حكاية شركة صغيرة","Eine kleine Firma erzählt",38],["b1-04","بعد زيارة الطبيب","Nachdem der Arzt kam",38],["b1-05","من الغد سأتغير","Ab morgen wird alles anders",37],["b1-06","رأيي في الأكل الصحي","Ich finde, dass …",38],["b1-07","لأنه يستحق","Weil es sich lohnt",38],["b1-08","بالرغم من المطر","Obwohl es regnet",38],["b1-09","لذلك نشارك","Deshalb machen wir mit!",39],["b1-10","زمن بلا إنترنت","Als es noch kein Internet gab",38],["b1-11","أثناء البرنامج","Während der Sendung",37],["b1-12","لأي غرض؟","Wozu brauchst du das?",38],["b1-13","من المهم أن نساعد","Es ist wichtig, zu helfen",38],["b1-14","أسئلة مهذبة في الدوائر","Wissen Sie, ob …?",38],["b1-15","أشخاص يصنعون فرقًا","Menschen, die etwas bewegen",38],["b1-16","الدورة التي أحضرها","Der Kurs, in dem ich sitze",39],["b1-17","مكتب مرتب وعقل مرتب","Ordnung auf dem Schreibtisch",37],["b1-18","عام في الجامعة","Seit einem Jahr an der Uni",39],["b1-19","الرحلة الطويلة","Die lange Reise",38],["b1-20","فندق صغير على البحيرة","Ein kleines Hotel am See",38],["b1-21","أتشوق إلى الإجازة","Ich freue mich auf den Urlaub",38],["b1-22","الناس من حولي","Mein Kollege, mein Nachbar, mein Freund",38],["b1-23","لو كنت مكانك","Wenn ich du wäre …",38],["b1-24","كيف يُحتفل عندكم؟","Wie wird bei euch gefeiert?",38]],"b2":[["b2-01","مسارات مهنية غير مستقيمة","Lebensläufe mit Umwegen",41],["b2-02","ما مستقبل أعمالنا؟","Was wird aus unserer Arbeit?",40],["b2-03","مطلوب ووجدناه","Gesucht und gefunden",40],["b2-04","يجب علاج ذلك","Das muss behandelt werden",40],["b2-05","العيادة مغلقة","Die Praxis ist geschlossen",40],["b2-06","هل يمكن تجنب التوتر؟","Ist Stress vermeidbar?",41],["b2-07","لو كنا نعرف!","Hätten wir das gewusst!",40],["b2-08","لو أن كل شخص …","Wenn jeder nur ein bisschen …",41],["b2-09","كأن شيئًا لم يكن","Als ob nichts wäre",41],["b2-10","كما كتبت الجريدة …","Wie die Zeitung schreibt …",40],["b2-11","قال إنه لم يكن يعرف","Er habe nichts gewusst",40],["b2-12","كل ما يجذب النقرات","Alles, was klickt",41],["b2-13","مجتمع يتقدم في السن","Eine alternde Gesellschaft",40],["b2-14","بين لغة الدوائر ولغة الناس","Zwischen Amt und Alltag",40],["b2-15","اتخاذ قرار","Eine Entscheidung treffen",41],["b2-16","النظرية والتطبيق معًا","Sowohl Theorie als auch Praxis",41],["b2-17","كلما قرأت أكثر …","Je mehr ich lese, desto …",40],["b2-18","بينما البعض …","Während die einen …",42],["b2-19","عواقب السفر","Folgen des Reisens",40],["b2-20","حول العالم بلا طائرة","Ohne Flugzeug um die Welt",40],["b2-21","رغم المطر","Trotz des Regens",41],["b2-22","الجميل في الحياة اليومية","Das Schöne im Alltag",40],["b2-23","بمشاعر مختلطة","Mit gemischten Gefühlen",40],["b2-24","ما يهم حقًا","Worauf es ankommt",42]]};
+function homeFromIndex(rows) {
+  const list = rows.map(r => ({ id:r[0], ar:r[1], de:r[2], min:r[3] }));
+  const fin = l => (state.lessons[l.id]?.n || 0) > 0;
+  const l = list.find(x => !fin(x)) || list[0];
+  const old = state.lessons[l.id], started = !!old && !fin(l), n = dueCount(), done = list.filter(fin).length;
+  const stepOf = id => { const d = state.lessons[id]?.did || 0; const k = STEP_NAMES.findIndex((_, i) => !(d & (1 << i))); return k < 0 ? 0 : k; };
+  const mins = m => `نحو ${m} ${m <= 10 ? 'دقائق' : 'دقيقة'}`;
+  const whenReady = fn => () => { ensure(state.level).then(ok => { if (ok) fn(); }); };
+  const s = stepOf(l.id);
+  return { nodes:[header('اللغة الألمانية', 'دروس تتعلّم منها، وتدريب تثبّت به'), levelSeg(), storageNotice(), voiceNotice(),
+    h('section', { cls:'panel today stack' }, h('p', {}, started ? `وصلت إلى خطوة ${STEP_NAMES[s][1]}` : 'درسك التالي'), h('h2', {}, l.ar), h('p', {}, de(l.de), ` · ${mins(l.min)}`), btn(started ? 'أكمل الدرس' : 'ابدأ الدرس', () => go(started ? `lesson/${l.id}/${s + 1}` : 'lesson/' + l.id), 'primary wide')),
+    state.level === 'a1' && !done && !state.lessons['a1-00'] && btn('جديد على الألمانية؟ ابدأ بالحروف والأصوات', () => go('letters'), 'wide'),
+    h('h2', {}, 'خلال اليوم'),
+    h('ul', { cls:'decks' }, h('li', {}, tile('بطاقات المراجعة', n ? `${n} مستحقة اليوم` : 'لا بطاقات مستحقة الآن', `بطاقات المراجعة، ${n} مستحقة اليوم`, () => go('cards'))),
+      h('li', {}, tile('تدريب سريع', '10 أسئلة منوّعة، نحو 5 دقائق', 'تدريب سريع، 10 أسئلة منوّعة', whenReady(startMix))), h('li', {}, gamesLink(''))),
+    h('h2', {}, 'القسمان'),
+    h('div', { cls:'two' }, tile('الدروس', `أكملت ${done} من ${list.length}`, `قسم الدروس، أكملت ${done} من ${list.length}`, () => go('lessons')), tile('التدريب', 'أسئلة وبطاقات وامتحانات وألعاب ومقاييس', 'قسم التدريب', () => go('practice')))
+  ] };
+}
 function homeScreen() {
   const l = nextLesson(), n = dueCount(), done = path().filter(finished).length, started = rec(l) && !finished(l);
   return { nodes:[header('اللغة الألمانية', 'دروس تتعلّم منها، وتدريب تثبّت به'), levelSeg(), storageNotice(), voiceNotice(),
@@ -1526,7 +1620,7 @@ function route(hash) {
   return homeScreen();
 }
 function show(view, tab, full) {
-  $('app').replaceChildren(...view.nodes.flat(Infinity).filter(Boolean));
+  $('app').replaceChildren(...view.nodes.flat(Infinity).filter(Boolean)); paintVoiceNote();
   document.body.classList.toggle('in-session', full); $('nav').hidden = full;
   $('nav').replaceChildren(h('div', {}, TABS.map(([to, name]) => { const b = btn(name, () => go(to)); if (to === tab) b.setAttribute('aria-current', 'page'); return b; })));
   view.after?.();
@@ -1544,7 +1638,9 @@ function render() {
   if (L0 && L0 !== state.level) { state.level = L0; save(); }      // a link to a lesson of another level
   const L = state.level, tab = !a ? '' : /^(lessons?|letters)$/.test(a) ? 'lessons' : 'practice', need = a === 'dict' ? Object.keys(LEVELS) : [L];
   if (need.some(x => !DB[x])) {
-    show({ nodes:[h('h1', { tabindex:-1, cls:'muted', role:'status' }, 'جارٍ التحميل…')] }, tab, false);
+    // v1.6.8-r16: draw the home screen at once from the embedded index (same markup as homeScreen), so the page paints before the JSON arrives
+    if (a === '' && HOME_INDEX[L]) show(homeFromIndex(HOME_INDEX[L]), '', false);
+    else show({ nodes:[h('h1', { tabindex:-1, cls:'muted', role:'status' }, 'جارٍ التحميل…')] }, tab, false);
     Promise.all(need.map(ensure)).then(ok => { if (location.hash.slice(1) !== hash || L !== state.level) return; if (ok.every(Boolean)) render(); else show({ nodes:[...filesScreen([...new Set(need.flatMap(FILES))], render), levelSeg()] }, tab, false); });
     return;
   }
@@ -1553,7 +1649,7 @@ function render() {
 addEventListener('hashchange', render);
 // Another tab changed the progress: reload it so that this tab does not overwrite it
 addEventListener('storage', e => { if (e.key !== KEY || !e.newValue) return; const r = clean(stored(KEY)); if (!r) return; const L = state.level; state = r.state; state.level = L; if (!session && !/^#(exam\/run|write|lesson\/.*\/)/.test(location.hash)) render(); });
-watchVoices(() => { if (!session && !/^#(write|speak|lesson\/.*\/)/.test(location.hash)) render(); });
+watchVoices();
 render();
 </script>
 </body>

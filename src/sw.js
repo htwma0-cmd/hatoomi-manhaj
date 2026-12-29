@@ -1,23 +1,62 @@
-// v0.9-38: نسخة ٠.٩-٣٨ — يخدم /api/tajweed-content و/tajweed-content.json أوفلاين من كاش الـshell (شبكة أولاً ثم الـshell)
-const SHELL_VER = 'hatoomi-shell-v1.0.0';
-const APP_VER = 'v1.0.0';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/tashmi-verify.js', '/tajweed-content.json', '/adhkar.html', '/adhkar.json'];
-const FRAME_PAGES = { '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد', '/adhkar.html': 'الأذكار', '/adhkar.json': 'الأذكار' };
+// v1.3.0: نسخة ١.٣.٠ — يضيف الإنجليزية A1–C1 والألمانية B1/B2 وعيّنات سطح المكتب والتصميم إلى الـshell (شبكة أولاً ثم الـshell)
+// v1.6.8-r20: محرك أصوات الواجهة /studio/sound.js أُضيف إلى SHELL كأصل اختياري (فشله لا يُفشل التثبيت).
+// v1.6.8-r22: نظام التصميم الجديد /ds.css و /ds.js أُضيفا إلى SHELL كأصلين اختياريين (Promise.allSettled) — بلا تغيير SHELL_VER.
+// v1.6.8-hds preview: أصول HDS (studio/hds/* · studio/store/* · studio/bridge/* · studio/tests/fixtures.js · studio/hds-selftest.html) أُضيفت إلى SHELL كأصول اختيارية (OPTIONAL_SHELL · Promise.allSettled) — Flag مقفول افتراضياً وبلا تغيير SHELL_VER.
+// مفتاح الكاش SHELL_VER كما هو (hatoomi-shell-v1.6.8) لأن بوابة الفحص الدائمة تشترط تطابقه مع APP_VER؛
+// التحديث يصل لأن بايتات sw.js تتغيّر فيُثبَّت العامل الجديد، والأصل الجديد وحده يُجلب (المخزَّن يُتخطّى)،
+// وصفحة daily-tasks (شبكة أولاً) تُحدَّث في الكاش عند أول فتحة أونلاين.
+const SHELL_VER = 'hatoomi-shell-v1.6.9';
+// v1.6.8-r13: fonts live under a cache name built from the content fingerprint of fonts.css + all woff2 files,
+// so a changed font is a new cache instead of being served stale from a fixed shell key.
+const FONTS_VER = 'hatoomi-fonts-12920cb001f13024';
+const APP_VER = 'v1.6.9';
+const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/design-lab-layout.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/fonts.css', '/assets/fonts/plex-ar-400.woff2', '/assets/fonts/plex-ar-500.woff2', '/assets/fonts/plex-ar-600.woff2', '/assets/fonts/plex-ar-700.woff2', '/assets/fonts/plex-lat-400.woff2', '/assets/fonts/plex-lat-500.woff2', '/assets/fonts/plex-lat-600.woff2', '/assets/fonts/plex-lat-700.woff2', '/assets/fonts/amiri-quran-ar-400.woff2', '/assets/fonts/amiri-ar-400.woff2', '/assets/fonts/amiri-ar-700.woff2', '/assets/fonts/amiri-lat-400.woff2', '/assets/fonts/noto-naskh-ar-400.woff2', '/assets/fonts/noto-naskh-ar-600.woff2', '/assets/fonts/noto-naskh-ar-700.woff2', '/assets/fonts/scheherazade-ar-400.woff2', '/assets/fonts/scheherazade-ar-700.woff2', '/tokens.css', '/components.css', '/components.js', '/desktop.css', '/adhkar.html', '/adhkar.json', '/makharij-3d.html', '/tashmi-verify.js', '/tajweed-content.json', '/reciter-path.json', '/secretary.html', '/secretary-logic.js', '/secretary-sw.js', '/sync-client.js', '/english-trainer.html', '/english-games.html', '/german-b1b2.html', '/desktop-sample-a.html', '/desktop-sample-b.html', '/desktop-sample-c.html', '/design-samples-a.html', '/design-samples-b.html', '/design-samples-c.html', '/sync-demo.html', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json', '/english-exam.html', '/english-exam-awl.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-practice.json', '/german-games.html', '/german-games.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-a1a2-words.json', '/german-extra.json', '/design-lab-video.html', '/design-lab-motion.html', '/design-lab-3d.html', '/design-lab-images.html', '/studio/sound.js', '/ds.css', '/ds.js', '/studio/hds/sha256.js', '/studio/hds/canonical.js', '/studio/hds/limits.js', '/studio/hds/core.js', '/studio/hds/errors.js', '/studio/hds/converters/design.js', '/studio/hds/converters/image.js', '/studio/hds/converters/common.js', '/studio/hds/converters/index.js', '/studio/hds/lab-bridge.js', '/studio/store/store.js', '/studio/store/history.js', '/studio/store/adapters.js', '/studio/store/schema.js', '/studio/bridge/dualwrite.js', '/studio/bridge/lab-bridge-impl.js', '/studio/tests/fixtures.js', '/studio/hds-selftest.html'];
+const FRAME_PAGES = { '/secretary.html': 'السكرتير', '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد', '/design-lab-layout.html': 'التخطيط والنشر', '/english-trainer.html': 'كورس الإنجليزية', '/english-games.html': 'ألعاب الإنجليزية', '/german-b1b2.html': 'الألمانية B1/B2', '/desktop-sample-a.html': 'تخطيط سطح المكتب A', '/desktop-sample-b.html': 'تخطيط سطح المكتب B', '/desktop-sample-c.html': 'تخطيط سطح المكتب C', '/design-samples-a.html': 'عيّنة تصميم A', '/design-samples-b.html': 'عيّنة تصميم B', '/design-samples-c.html': 'عيّنة تصميم C', '/sync-demo.html': 'تجربة المزامنة', '/adhkar.html': 'الأذكار', '/adhkar.json': 'الأذكار', '/english-exam.html': 'امتحانات الإنجليزية', '/german-games.html': 'ألعاب الألمانية', '/design-lab-video.html': 'الفيديو', '/design-lab-motion.html': 'الموشن', '/design-lab-3d.html': 'ثلاثي الأبعاد', '/design-lab-images.html': 'محرر الصور', '/makharij-3d.html': 'المخارج 3D' };
 const PAGES = 'hatoomi-pages-v1';
 const API = 'hatoomi-api-v1';
-const STATIC = 'hatoomi-static-v1';
 
+// v1.6.8-r16: lighter install — a small parallel pool instead of one asset after another, and assets already
+// present in this version's cache are not downloaded again (the pages themselves stay network-first).
+const INSTALL_POOL = 6;
+// v1.6.8-r20: optional shell entries — their failure is recorded but never fails the install.
+const OPTIONAL_SHELL = ['/studio/sound.js', '/ds.css', '/ds.js', '/studio/hds/sha256.js', '/studio/hds/canonical.js', '/studio/hds/limits.js', '/studio/hds/core.js', '/studio/hds/errors.js', '/studio/hds/converters/design.js', '/studio/hds/converters/image.js', '/studio/hds/converters/common.js', '/studio/hds/converters/index.js', '/studio/hds/lab-bridge.js', '/studio/store/store.js', '/studio/store/history.js', '/studio/store/adapters.js', '/studio/store/schema.js', '/studio/bridge/dualwrite.js', '/studio/bridge/lab-bridge-impl.js', '/studio/tests/fixtures.js', '/studio/hds-selftest.html'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
+    const c = await caches.open(SHELL_VER);
+    const fc = await caches.open(FONTS_VER);
+    const isFont = u => u === '/fonts.css' || u.indexOf('/assets/fonts/') === 0;
+    const missed = [];
+    let next = 0;
+    const worker = async () => {
+      while (next < SHELL.length) {
+        const u = SHELL[next++];
+        if (OPTIONAL_SHELL.indexOf(u) >= 0) continue;
+        try { if (await (isFont(u) ? fc : c).match(u)) continue; } catch (err) {}
+        let ok = false;
+        for (let attempt = 0; attempt < 2 && !ok; attempt++) {
+          try {
+            const r = await fetch(new Request(u, { cache: 'reload' }));
+            if (r && r.ok) { await (isFont(u) ? fc : c).put(u, r.clone()); ok = true; }
+          } catch (err) {}
+        }
+        if (!ok) missed.push(u);
+      }
+    };
+    await Promise.all(Array.from({ length: INSTALL_POOL }, worker));
+    // v1.6.8-r20: optional entries are best effort — Promise.allSettled swallows a 404/network failure
+    // (e.g. while the worker has no /studio/ route yet) so the shell install still completes.
     try {
-      const c = await caches.open(SHELL_VER);
-      await Promise.all(SHELL.map(async u => {
-        try {
-          const r = await fetch(new Request(u, { cache: 'reload' }));
-          if (r && r.ok) await c.put(u, r.clone());
-        } catch (err) {}
+      await Promise.allSettled(OPTIONAL_SHELL.map(async (u) => {
+        try { if (await c.match(u)) return true; } catch (err) {}
+        const r = await fetch(new Request(u, { cache: 'reload' }));
+        if (r && r.ok) { await c.put(u, r.clone()); return true; }
+        return false;
       }));
     } catch (err) {}
+    if (missed.length) {
+      try { await caches.delete(SHELL_VER); await caches.delete(FONTS_VER); } catch (err) {}
+      throw new Error('hatoomi shell install incomplete: ' + missed.join(','));
+    }
     try { await self.skipWaiting(); } catch (err) {}
   })());
 });
@@ -28,6 +67,7 @@ self.addEventListener('activate', e => {
       const keys = await caches.keys();
       await Promise.all(keys.map(k => {
         if (k.indexOf('hatoomi-shell-') === 0 && k !== SHELL_VER) return caches.delete(k);
+        if (k.indexOf('hatoomi-fonts-') === 0 && k !== FONTS_VER) return caches.delete(k);
       }));
       // v0.9-14: نظّف مفاتيح de/data/mk3d القديمة من كاش الـAPI حتى لا تتراكم نسخة لكل إصدار
       const api = await caches.open(API);
@@ -80,14 +120,16 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   // v0.9-32: مختبر التصميم صفحة مستقلة داخل iframe — شبكة أولاً ثم كاش الـshell (ولا تروح لمعالج التنقل)
-  if (url.origin === self.location.origin && url.pathname === '/design-lab.html') {
+  // v1.6.3: يشمل مختبر الصور (design-lab-images.html) معه
+  if (url.origin === self.location.origin && (url.pathname === '/design-lab.html' || url.pathname === '/design-lab-images.html')) {
+    const pth = url.pathname;
     e.respondWith((async () => {
       let hit = null;
-      try { const c0 = await caches.open(SHELL_VER); hit = await c0.match('/design-lab.html'); } catch (err) {}
+      try { const c0 = await caches.open(SHELL_VER); hit = await c0.match(pth); } catch (err) {}
       try {
         const res = await fetchT(req, 8000);
         if (res && res.ok) {
-          try { const c1 = await caches.open(SHELL_VER); c1.put('/design-lab.html', res.clone()).catch(() => {}); } catch (err) {}
+          try { const c1 = await caches.open(SHELL_VER); c1.put(pth, res.clone()).catch(() => {}); } catch (err) {}
           return res;
         }
       } catch (err) {}
@@ -115,8 +157,30 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+
+  // v1.2.0: وحدة المزامنة وملف منطق السكرتير (ES/كلاسيك) — شبكة أولاً ثم كاش الـshell
+  if (url.origin === self.location.origin && (url.pathname === '/sync-client.js' || url.pathname === '/secretary-logic.js')) {
+    const pth = url.pathname;
+    e.respondWith((async () => {
+      let hit = null;
+      try { const c0 = await caches.open(SHELL_VER); hit = await c0.match(pth); } catch (err) {}
+      try {
+        const res = await fetchT(req, 8000);
+        if (res && res.ok) {
+          try { const c1 = await caches.open(SHELL_VER); c1.put(pth, res.clone()).catch(() => {}); } catch (err) {}
+          return res;
+        }
+      } catch (err) {}
+      if (hit) return hit;
+      return new Response('/* offline */', { status: 503, headers: { 'content-type': 'text/javascript; charset=utf-8' } });
+    })());
+    return;
+  }
+
   // v0.9-34: ثلاث شاشات مستقلة داخل iframe (البطاقات · مهامي اليومية · تدقيق التجويد) — شبكة أولاً ثم كاش الـshell
-  if (url.origin === self.location.origin && FRAME_PAGES[url.pathname]) {
+  // v1.6.8-r16: JSON files listed in FRAME_PAGES (the German level data) fall through to the JSON handler below,
+  // which is cache-first with a background refresh instead of network-first.
+  if (url.origin === self.location.origin && FRAME_PAGES[url.pathname] && !/\.json$/.test(url.pathname)) {
     const pth = url.pathname;
     const pageTitle = FRAME_PAGES[pth];
     e.respondWith((async () => {
@@ -131,6 +195,36 @@ self.addEventListener('fetch', e => {
       } catch (err) {}
       if (hit) return hit;
       return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + pageTitle + '</title><body style="background:#07130f;color:#eaf2ed;font-family:system-ui,Tahoma,sans-serif;text-align:center;padding:50px 22px"><div style="font-size:20px;font-weight:700;color:#e2b866;margin-bottom:10px">' + pageTitle + '</div><div style="line-height:1.9">ما وصل ' + pageTitle + '. اتصل بالإنترنت وحاول مرة تانية.</div></body></html>', { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    })());
+    return;
+  }
+
+  // Desktop layout assets: network first, then the copy in the shell cache
+  // v1.6.8 (P1): desktop.js صار مُدمجًا في index.html (العامل الحي يخزّنه بمفتاح ثابت) — لم يعد يُطلب ولا يُخزَّن هنا
+  // v1.6.8-r22: /ds.css و /ds.js (نظام التصميم v2+v3+v4 للصفحات المستقلة) — شبكة أولاً ثم كاش الـshell
+  if (url.origin === self.location.origin && ['/tokens.css', '/components.css', '/components.js', '/desktop.css', '/ds.css', '/ds.js'].includes(url.pathname)) {
+    e.respondWith((async () => {
+      const c = await caches.open(SHELL_VER);
+      try { const r = await fetchT(req, 8000); if (r && r.ok) { c.put(url.pathname, r.clone()).catch(() => {}); return r; } } catch (err) {}
+      return (await c.match(url.pathname)) || Response.error();
+    })());
+    return;
+  }
+
+  // v1.6.8-r20: محرك أصوات الواجهة /studio/sound.js — كاش الـshell أولاً (يشتغل أوفلاين) ثم الشبكة
+  if (url.origin === self.location.origin && url.pathname === '/studio/sound.js') {
+    e.respondWith((async () => {
+      let hit = null;
+      try { const c0 = await caches.open(SHELL_VER); hit = await c0.match('/studio/sound.js'); } catch (err) {}
+      if (hit) return hit;
+      try {
+        const res = await fetchT(req, 8000);
+        if (res && res.ok) {
+          try { const c1 = await caches.open(SHELL_VER); c1.put('/studio/sound.js', res.clone()).catch(() => {}); } catch (err) {}
+          return res;
+        }
+      } catch (err) {}
+      return new Response('/* hatoomi sound engine unavailable offline */', { status: 503, headers: { 'content-type': 'text/javascript; charset=utf-8' } });
     })());
     return;
   }
@@ -167,6 +261,43 @@ self.addEventListener('fetch', e => {
         }
       } catch (err) {}
       if (hit) return hit;
+      return new Response(JSON.stringify({ code: 503, status: 'OFFLINE', message: 'لا يوجد اتصال' }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
+    })());
+    return;
+  }
+
+  // v1.1.0: مسار القارئ (٦ مراحل · ٤٨ درساً) — شبكة أولاً ثم نسخة الـshell (يشتغل أوفلاين)
+  if (url.origin === self.location.origin && (url.pathname === '/api/reciter-path' || url.pathname === '/reciter-path.json')) {
+    e.respondWith((async () => {
+      let hit = null;
+      try { const c0 = await caches.open(SHELL_VER); hit = await c0.match('/reciter-path.json'); } catch (err) {}
+      try {
+        const res = await fetchT(req, 9000);
+        if (res && res.ok) {
+          try { const c1 = await caches.open(SHELL_VER); c1.put('/reciter-path.json', res.clone()).catch(() => {}); } catch (err) {}
+          return res;
+        }
+      } catch (err) {}
+      if (hit) return hit;
+      return new Response(JSON.stringify({ code: 503, status: 'OFFLINE', message: 'لا يوجد اتصال' }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
+    })());
+    return;
+  }
+
+  // v1.3.0: بيانات الإنجليزية والألمانية B1/B2 (JSON) — v1.6.8-r16: كاش أولاً ثم تحديث في الخلفية (stale-while-revalidate)
+  // so a repeat visit paints from the cached JSON at once; a changed file is picked up on the next visit.
+  if (url.origin === self.location.origin && /^\/(english-data-(a1|a2|b1|b2|c1|ex)|german-b[12]-(words|grammar|practice)|english-exam-(ielts|toefl|awl)|english-practice|german-games|german-a1a2-words|german-lessons-(a1|a2|b1|b2|med)|german-extra|adhkar)\.json$/.test(url.pathname)) {
+    const pth = url.pathname;
+    e.respondWith((async () => {
+      let hit = null;
+      try { const c0 = await caches.open(SHELL_VER); hit = await c0.match(pth); } catch (err) {}
+      const fresh = (async () => {
+        const res = await fetchT(req, 9000);
+        if (res && res.ok) { try { const c1 = await caches.open(SHELL_VER); c1.put(pth, res.clone()).catch(() => {}); } catch (err) {} }
+        return res;
+      })();
+      if (hit) return hit;                                  // instant from cache; the network copy lands in the background
+      try { const res = await fresh; if (res && res.ok) return res; } catch (err) {}
       return new Response(JSON.stringify({ code: 503, status: 'OFFLINE', message: 'لا يوجد اتصال' }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
     })());
     return;
@@ -238,16 +369,17 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+  // v1.6.8: الخطوط المحلية (/fonts.css و/assets/fonts/*.woff2) — كاش الـshell أولاً (تشتغل أوفلاين)، ثم الشبكة. لا Google Fonts.
+  if (url.origin === self.location.origin && (url.pathname === '/fonts.css' || url.pathname.indexOf('/assets/fonts/') === 0)) {
     e.respondWith((async () => {
-      const c = await caches.open(STATIC);
-      const hit = await c.match(req);
-      const net = fetch(req).then(res => {
-        if (res && res.ok) c.put(req, res.clone()).catch(() => {});
-        return res;
-      }).catch(() => hit);
-      if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
-      return net;
+      const c = await caches.open(FONTS_VER);
+      const hit = await c.match(url.pathname).catch(() => null);
+      if (hit) return hit;
+      try {
+        const r = await fetchT(req, 8000);
+        if (r && r.ok) { c.put(url.pathname, r.clone()).catch(() => {}); return r; }
+      } catch (err) {}
+      return Response.error();
     })());
     return;
   }
@@ -258,11 +390,6 @@ self.addEventListener('message', e => {
   if (d.type === 'SKIP_WAITING') self.skipWaiting();
   if (d.type === 'CLEAR_PAGES') caches.delete(PAGES);
 });
-
-// English: three linked pages and their data, kept for offline use like the other framed pages
-for (const p of ['/english-trainer.html', '/english-exam.html', '/english-games.html', '/english-practice.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-exam-awl.json', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json']) {
-  SHELL.push(p); FRAME_PAGES[p] = 'الإنجليزية';
-}
 
 // German: the lessons and practice page, the games page and their data, kept for offline use like the other framed pages
 for (const p of ['/german.html', '/german-games.html', '/german-games.json', '/german-extra.json', '/german-a1a2-words.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json']) {

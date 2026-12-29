@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>مهامي اليومية — حتومي</title>
+<link rel="stylesheet" href="/fonts.css">
 <style>
 /* ===== Design tokens (names follow the main app) ===== */
 :root{
@@ -19,7 +20,7 @@
   --r-sm:12px; --r-md:16px; --r-pill:99px;
   --tap:46px; --navh:66px; --shell:740px;
   --safe:env(safe-area-inset-bottom,0px);
-  --font:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --fs-sm:13px; --fs-md:15px; --fs-in:16px; --fs-lg:18px; --fs-xl:23px;
   --shadow:0 12px 34px rgba(25,45,35,.16);
 }
@@ -120,6 +121,11 @@ dialog::backdrop{background:var(--scrim)}
 /* ===== Toast ===== */
 #toast{position:fixed;inset:auto var(--sp-3) calc(var(--navh) + var(--safe) + var(--sp-3));z-index:9;max-width:480px;margin:0 auto;padding:var(--sp-3) var(--sp-4);
   border-radius:var(--r-sm);background:var(--text);color:var(--bg);text-align:center;font-weight:600}
+
+/* ===== Sounds (r20: studio/sound.js) ===== */
+#sndBtn[aria-pressed="false"]{color:var(--muted)}
+#sndBtn[aria-pressed="false"] .snd-wave{opacity:0}
+@media (prefers-reduced-motion:no-preference){#sndBtn .snd-wave{transition:opacity .15s}}
 </style>
 </head>
 <body>
@@ -171,6 +177,12 @@ dialog::backdrop{background:var(--scrim)}
       <p>التذكير يشتغل والصفحة مفتوحة فقط. لو كانت مقفولة، يظهر لك التذكير الفائت أول ما تفتحها.</p>
       <p id="permState" class="muted" aria-live="polite"></p>
       <button id="permBtn" class="btn" data-act="ask-perm" aria-label="تفعيل إشعارات الجهاز">فعّل إشعارات الجهاز</button>
+    </div>
+    <div class="card stack" id="sndCard">
+      <h2>الأصوات</h2>
+      <p>أصوات قصيرة عند إنجاز المهام والتنقل. ما تشتغلش قبل أول لمسة على الصفحة، ولا لما التطبيق يكون في الخلفية.</p>
+      <div class="row"><span class="grow">أصوات الواجهة</span><button class="btn icon" id="sndBtn" type="button" aria-label="كتم أصوات الواجهة" aria-pressed="true" title="أصوات الواجهة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="snd-wave" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="snd-wave" d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
+      <label class="field"><span>مستوى الصوت</span><input id="sndVol" class="input" type="range" min="0" max="100" step="5" value="70" aria-label="مستوى صوت الواجهة"></label>
     </div>
     <div class="card stack">
       <h2>نسخة احتياطية</h2>
@@ -231,7 +243,6 @@ dialog::backdrop{background:var(--scrim)}
 <!-- Image attachment preview -->
 <dialog id="previewDlg" aria-labelledby="previewName"><div class="stack">
   <h2 id="previewName" style="overflow-wrap:anywhere"></h2>
-  <img id="previewImg" alt="">
   <div class="row">
     <button class="btn primary grow" data-act="preview-save" aria-label="تنزيل الصورة">نزّل الصورة</button>
     <button class="btn" data-act="close" aria-label="إغلاق المعاينة">إغلاق</button>
@@ -266,10 +277,12 @@ dialog::backdrop{background:var(--scrim)}
 
 <div id="toast" role="status" hidden></div>
 
+<script src="/studio/sound.js"></script>
 <script>
 'use strict';
 /* ================= Helpers ================= */
 const $ = id => document.getElementById(id);
+const sfx = n => { try { if (window.Snd && typeof window.Snd.play === 'function') window.Snd.play(n); } catch (e) {} };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
 const num = n => Number(n).toLocaleString('ar-EG');
@@ -317,11 +330,17 @@ const norm = s => String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0
    and back to the body when that dialog closes. */
 let toastTimer;
 const openDialogs = []; // in opening order
+let lastTrigger = null;   // the control that opened the dialog; on touch the tapped button does not become activeElement
 document.querySelectorAll('dialog').forEach(d => {
   const show = d.showModal.bind(d);
-  d.showModal = () => { show(); openDialogs.push(d); };
+  d.showModal = () => { d._opener = lastTrigger || document.activeElement; lastTrigger = null; show(); openDialogs.push(d); };
   d.addEventListener('close', () => {
     openDialogs.splice(openDialogs.indexOf(d), 1);
+    const o = d._opener; d._opener = null;
+    let el = o && o.isConnected ? o : null;
+    if (!el && o && o.dataset && o.dataset.key) el = document.querySelector(`[data-key="${CSS.escape(o.dataset.key)}"]`);
+    if (!el && d.id === 'taskDlg') el = document.querySelector('[data-act="new-task"]');
+    if (el && el.focus) el.focus({preventScroll: true});
     if (d.contains($('toast'))) document.body.append($('toast'));
   });
 });
@@ -368,6 +387,7 @@ async function save(stores, fn, okMsg) {
   try { await write(stores, fn); await refresh(); if (okMsg) toast(okMsg); return true; }
   catch (e) {
     toast(e && e.name === 'QuotaExceededError' ? 'لم يُحفظ: مساحة التخزين ممتلئة' : 'لم يُحفظ: تعذّر الوصول إلى التخزين');
+    sfx('error');
     return false;
   }
 }
@@ -525,7 +545,7 @@ async function submitTask(ev) {
     removed.forEach(id => s('files').delete(id));
     files.filter(f => !f.id).forEach(f => s('files').put({...f, id: newId(), taskId: t.id}));
   }, msg);
-  if (ok) { $('taskDlg').close(); tick(); }
+  if (ok) { $('taskDlg').close(); tick(); sfx('ok'); }
 }
 
 /* ================= Attachments ================= */
@@ -536,13 +556,17 @@ function download(blob, name) {
 }
 /* Images are shown in <img>, where nothing can execute. Everything else is only downloaded:
    opening an attached HTML file in a tab would run it with access to this page's data. */
-let preview = null;
+let preview = null, previewImg = null;
 function openFile(f) {
   if (!/^image\//.test(f.type)) return download(f.blob, f.name);
-  preview = f; $('previewName').textContent = f.name; $('previewImg').alt = f.name;
-  $('previewImg').src = URL.createObjectURL(f.blob); $('previewDlg').showModal();
+  preview = f; $('previewName').textContent = f.name;
+  if (previewImg) { URL.revokeObjectURL(previewImg.src); previewImg.remove(); }
+  previewImg = document.createElement('img'); previewImg.id = 'previewImg'; previewImg.alt = f.name;
+  previewImg.src = URL.createObjectURL(f.blob);
+  $('previewName').after(previewImg);
+  $('previewDlg').showModal();
 }
-$('previewDlg').addEventListener('close', () => { URL.revokeObjectURL($('previewImg').src); $('previewImg').removeAttribute('src'); preview = null; });
+$('previewDlg').addEventListener('close', () => { if (previewImg) { URL.revokeObjectURL(previewImg.src); previewImg.remove(); previewImg = null; } preview = null; });
 
 /* ================= Confirmation ================= */
 function ask(text) {
@@ -576,6 +600,10 @@ function notify(t) {
 function beep() {
   // Browsers block sound before the first tap on the page
   if (!navigator.userActivation || !navigator.userActivation.hasBeenActive) return;
+  // r21: the reminder beep follows the sound mute setting from studio/sound.js (muted or zero volume = silent); beep itself stays, no double sound
+  const snd = window.Snd;
+  if (snd && typeof snd.isEnabled === 'function' && !snd.isEnabled()) return;
+  if (snd && typeof snd.getVolume === 'function' && !(snd.getVolume() > 0)) return;
   try {
     const ctx = new AudioContext(), o = ctx.createOscillator(), g = ctx.createGain();
     o.frequency.value = 740; g.gain.setValueAtTime(.12, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .7);
@@ -696,64 +724,84 @@ async function applyImport(replace) {
     else S.files.filter(f => incoming.has(f.taskId)).forEach(f => s('files').delete(f.id));
     p.tasks.forEach(t => s('tasks').put(t)); p.notes.forEach(n => s('notes').put(n)); p.files.forEach(f => s('files').put(f));
   }, 'تم الاستيراد');
-  if (ok) { pending = null; $('importDlg').close(); tick(); }
+  if (ok) { pending = null; $('importDlg').close(); tick(); sfx('complete'); }
 }
 
 /* ================= Actions ================= */
 let noteId = null;
 const ACT = {
-  view: b => { S.view = b.dataset.view; render(); scrollTo(0, 0); },
-  filter: b => { S.filter = b.dataset.f; render(); },
+  view: b => { S.view = b.dataset.view; render(); scrollTo(0, 0); sfx('transition'); },
+  filter: b => { S.filter = b.dataset.f; render(); sfx('click'); },
   'new-task': () => openTask(null, S.filter === 'all' ? '' : today()),
   'new-on-day': () => openTask(null, S.day),
   'edit-task': b => openTask(b.dataset.id),
-  toggle: b => updateTask(b.dataset.id, t => {
-    const n = {...t, done: !t.done, doneAt: t.done ? 0 : Date.now()};
-    return remindAt(n) <= Date.now() ? acked(n) : n; // an elapsed reminder must not fire again on reopening
-  }),
+  toggle: async b => {
+    const t = taskById(b.dataset.id);
+    if (!t) return;
+    const done = !t.done;
+    await updateTask(t.id, x => {
+      const n = {...x, done, doneAt: done ? Date.now() : 0};
+      return remindAt(n) <= Date.now() ? acked(n) : n; // an elapsed reminder must not fire again on reopening
+    });
+    if (!done) return sfx('click');
+    const dayTasks = S.tasks.filter(x => x.date === t.date);
+    sfx(dayTasks.length && dayTasks.every(x => x.done) ? 'complete' : 'ok');
+  },
   'delete-task': async () => {
     const id = form.id;
     if (!(await ask('حذف المهمة ومرفقاتها نهائياً؟'))) return;
-    if (await save(['tasks', 'files'], s => { s('tasks').delete(id); filesOf(id).forEach(f => s('files').delete(f.id)); }, 'حُذفت المهمة')) { $('taskDlg').close(); checkReminders(); }
+    if (await save(['tasks', 'files'], s => { s('tasks').delete(id); filesOf(id).forEach(f => s('files').delete(f.id)); }, 'حُذفت المهمة')) { $('taskDlg').close(); checkReminders(); sfx('click'); }
   },
   'pick-files': () => $('fPick').click(),
   'open-file': b => openFile(form.files[b.dataset.i]),
   'drop-file': b => { const [f] = form.files.splice(b.dataset.i, 1); if (f.id) form.removed.push(f.id); renderFormFiles(); },
   'preview-save': () => preview && download(preview.blob, preview.name),
   close: b => b.closest('dialog').close(),
-  month: b => { const [y, m] = S.month.split('-').map(Number); S.month = ymd(new Date(y, m - 1 + Number(b.dataset.step), 1)).slice(0, 7); render(); },
-  'cal-today': () => { S.day = today(); S.month = S.day.slice(0, 7); render(); },
-  day: b => { S.day = b.dataset.date; render(); },
+  month: b => { const [y, m] = S.month.split('-').map(Number); S.month = ymd(new Date(y, m - 1 + Number(b.dataset.step), 1)).slice(0, 7); render(); sfx('click'); },
+  'cal-today': () => { S.day = today(); S.month = S.day.slice(0, 7); render(); sfx('click'); },
+  day: b => { S.day = b.dataset.date; render(); sfx('click'); },
   'add-note': async () => {
     const text = $('noteNew').value.trim();
     if (!text) { toast('اكتب الملاحظة أولاً'); return $('noteNew').focus(); }
-    if (await save(['notes'], s => s('notes').put({id: newId(), text, updatedAt: Date.now()}), 'حُفظت الملاحظة')) $('noteNew').value = '';
+    if (await save(['notes'], s => s('notes').put({id: newId(), text, updatedAt: Date.now()}), 'حُفظت الملاحظة')) { $('noteNew').value = ''; sfx('ok'); }
   },
   'edit-note': b => { const n = S.notes.find(x => x.id === b.dataset.id); if (!n) return; noteId = n.id; $('noteEdit').value = n.text; $('noteDlg').showModal(); },
   'save-note': async () => {
     const text = $('noteEdit').value.trim();
     if (!text) return toast('الملاحظة فارغة. احذفها إن لم تعد تحتاجها.');
-    if (await save(['notes'], s => s('notes').put({id: noteId, text, updatedAt: Date.now()}), 'حُفظت الملاحظة')) $('noteDlg').close();
+    if (await save(['notes'], s => s('notes').put({id: noteId, text, updatedAt: Date.now()}), 'حُفظت الملاحظة')) { $('noteDlg').close(); sfx('ok'); }
   },
   'delete-note': async () => {
-    if (await ask('حذف الملاحظة نهائياً؟') && await save(['notes'], s => s('notes').delete(noteId), 'حُذفت الملاحظة')) $('noteDlg').close();
+    if (await ask('حذف الملاحظة نهائياً؟') && await save(['notes'], s => s('notes').delete(noteId), 'حُذفت الملاحظة')) { $('noteDlg').close(); sfx('click'); }
   },
   'ask-perm': async () => { try { await Notification.requestPermission(); } catch (e) { toast('تعذّر طلب الإذن'); } renderData(); },
   export: async () => {
-    try { download(new Blob([await buildExport()], {type: 'application/json'}), 'hatoomi-tasks-' + today() + '.json'); toast('تم تجهيز ملف النسخة'); }
-    catch (e) { toast('تعذّر التصدير'); }
+    try { download(new Blob([await buildExport()], {type: 'application/json'}), 'hatoomi-tasks-' + today() + '.json'); toast('تم تجهيز ملف النسخة'); sfx('ok'); }
+    catch (e) { toast('تعذّر التصدير'); sfx('error'); }
   },
   'pick-import': () => $('importFile').click(),
   'import-merge': () => applyImport(false),
   'import-replace': () => applyImport(true),
-  'alert-done': b => updateTask(b.dataset.id, t => acked({...t, done: true, doneAt: Date.now()})),
+  'alert-done': async b => { await updateTask(b.dataset.id, t => acked({...t, done: true, doneAt: Date.now()})); sfx('ok'); },
   'alert-snooze': b => updateTask(b.dataset.id, t => ({...t, snoozeUntil: Date.now() + 600000})),
   'alert-ack': b => updateTask(b.dataset.id, acked),
   'ack-all': ackAll
 };
+/* ================= Sound controls (r20) ================= */
+function initSoundUI() {
+  const snd = window.Snd, btn = $('sndBtn'), vol = $('sndVol'), card = $('sndCard');
+  if (!snd) { if (btn) btn.hidden = true; if (card) card.hidden = true; return; }
+  if (btn) snd.bindToggle(btn, { labelOn: 'كتم أصوات الواجهة', labelOff: 'تشغيل أصوات الواجهة', title: 'أصوات الواجهة', preview: 'click' });
+  if (vol) {
+    vol.value = String(Math.round(snd.getVolume() * 100));
+    vol.addEventListener('input', () => { snd.setVolume(Number(vol.value) / 100); });
+    vol.addEventListener('change', () => sfx('click'));
+  }
+}
+initSoundUI();
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
-  if (b && db) ACT[b.dataset.act](b);
+  if (b && db) { lastTrigger = b; ACT[b.dataset.act](b); }
 });
 $('q').addEventListener('input', () => db && renderTasks());
 $('nq').addEventListener('input', () => db && renderNotes());
@@ -776,5 +824,35 @@ $('importFile').addEventListener('change', e => { if (e.target.files[0]) readImp
   document.addEventListener('visibilitychange', async () => { if (!document.hidden) { await refresh(); tick(); } });
 })();
 </script>
+<style>
+/* r15-a: الثيم الداكن - نفس لوحة الثيم الداكن في german.html */
+html{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#07130f; --bg2:#0d1b16; --panel:#10201a; --panel2:#182e26;
+  --line:#5f8073; --line2:#5f8073; --line-strong:#5f8073; --hair:#5f8073;
+  --text:#e9f1ec; --ink:#e9f1ec; --muted:#9bb3a9;
+  --accent:#31c79a; --accent2:#6fe0bd; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
+  --gold:#d9b665; --gold-soft:#2e2410; --gold-tint:#2e2410;
+  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912; --danger:#ff9d8a; --danger-soft:#3a1912; --danger-tint:#3a1912;
+  --tint:#17392e; --wash:#17392e; --hard:#e6c069; --hard-tint:#2e2410; --easy:#8db8ff; --easy-tint:#12212e;
+  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
+  --scrim:rgba(0,0,0,.6); --shadow:0 6px 16px rgb(0 0 0 / .6);
+ }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#07130f; --bg2:#0d1b16; --panel:#10201a; --panel2:#182e26;
+  --line:#5f8073; --line2:#5f8073; --line-strong:#5f8073; --hair:#5f8073;
+  --text:#e9f1ec; --ink:#e9f1ec; --muted:#9bb3a9;
+  --accent:#31c79a; --accent2:#6fe0bd; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
+  --gold:#d9b665; --gold-soft:#2e2410; --gold-tint:#2e2410;
+  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912; --danger:#ff9d8a; --danger-soft:#3a1912; --danger-tint:#3a1912;
+  --tint:#17392e; --wash:#17392e; --hard:#e6c069; --hard-tint:#2e2410; --easy:#8db8ff; --easy-tint:#12212e;
+  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
+  --scrim:rgba(0,0,0,.6); --shadow:0 6px 16px rgb(0 0 0 / .6);
+}
+</style>
 </body>
 </html>

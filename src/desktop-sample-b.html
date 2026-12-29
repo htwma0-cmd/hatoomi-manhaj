@@ -9,6 +9,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>حتومي للكمبيوتر: عيّنة B</title>
+<link rel="stylesheet" href="/fonts.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b3121d'/%3E%3Cpath d='M10 26V15a6 6 0 0 1 12 0v11z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 /* ---------- Tokens ---------- */
@@ -16,7 +17,7 @@
   /* Same names and values as the phone version, design-samples-b.html */
   --bg:#ffffff; --ink:#14161c; --muted:#565b66; --line:#14161c; --hair:#c9ccd3;
   --accent:#b3121d; /* rubric red, as in manuscript headings */
-  --font:"Sakkal Majalla","Amiri","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --fs-s:18px; --fs:21px; --fs-l:30px; --fs-xl:46px; --fs-xxl:74px;
   --gap:20px; --block:56px; --max:620px; --tap:48px;
   --safe:env(safe-area-inset-bottom,0px);
@@ -242,7 +243,7 @@ kbd{font-size:17px;color:var(--muted)}
 .cont:hover .t,.task:hover .t,.sec:hover .t,.deck:hover .t{color:var(--accent)}
 .tasklist li{border-bottom:1px solid var(--hair)}
 .tasklist input{margin-inline-start:-11px;border:11px solid transparent;background:padding-box;box-shadow:inset 0 0 0 2px var(--ink)}
-.tasklist input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 5px var(--bg)}
+.tasklist input:checked{background:var(--accent) padding-box;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 5px var(--accent)}
 .tasklist .empty{padding:14px 0;color:var(--muted)}
 .task{padding:8px 0}
 .task .t{font-size:var(--fs);font-weight:400;line-height:1.3}
@@ -1101,5 +1102,9 @@ drawLab();
 drawSync();
 show(false);
 </script>
+<style>
+/* r15-a: مناطق لمس - WCAG 2.5.8 */
+#q{min-inline-size:44px;min-block-size:44px}
+</style>
 </body>
 </html>

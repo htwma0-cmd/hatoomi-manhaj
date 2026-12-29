@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-ds-nohome>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ثلاثي الأبعاد — حتومي</title>
+<link rel="stylesheet" href="/fonts.css">
 <meta name="description" content="مختبر التصميم ⑥: مشهد ثلاثي الأبعاد بمجسمات وخامات وإضاءة وظلال وكاميرا وحركة، وتصيير PNG وWebM، دون اتصال.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b53'/%3E%3Cpath d='M16 5l10 6v10l-10 6-10-6V11zM16 16v11M16 16L6 11M16 16l10-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E">
 <style>
@@ -38,12 +39,12 @@
   --sh-1:0 1px 3px light-dark(rgba(25,45,35,.16),rgba(0,0,0,.5));
   --sh-2:0 14px 40px light-dark(rgba(25,45,35,.2),rgba(0,0,0,.6));
   /* خطوط */
-  --font:'IBM Plex Sans Arabic','Segoe UI',system-ui,Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --mono:ui-monospace,Consolas,monospace;
   --fs-xs:12px; --fs-sm:13px; --fs-md:14px; --fs-lg:16px; --fs-xl:19px;
 }
-[data-theme=light]{color-scheme:light}
-[data-theme=dark]{color-scheme:dark}
+html[data-theme=light]:root:root{color-scheme:light}
+html[data-theme=dark]:root:root{color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -133,7 +134,7 @@ ul{list-style:none;margin:0;padding:0}
 .lay.on{background:var(--accent-soft)}
 .lay>.in{flex:1;width:auto;border-color:transparent;background:transparent;font-size:var(--fs-md);font-weight:600;text-overflow:ellipsis}
 .lay>.in:hover{border-color:var(--line-strong)}
-.lay .nm small{margin-inline-start:auto;flex:none;color:var(--muted);font-size:var(--fs-xs)}
+.lay .nm small{margin-inline-start:auto;flex:none;color:var(--muted);font-size:var(--fs-sm)}
 .lay.off .nm span{opacity:.5;text-decoration:line-through}
 .lay .ib .i{width:19px;height:19px}
 .lay .ib.act{color:var(--gold)}
@@ -141,7 +142,7 @@ ul{list-style:none;margin:0;padding:0}
 .iss b{display:block}.iss.bad b{color:var(--danger)}.iss.warn b{color:var(--gold)}
 .iss small{font-size:var(--fs-sm);color:var(--muted)}
 .snap{display:flex;gap:var(--sp-1);align-items:center;border-bottom:1px solid var(--line);padding:var(--sp-1) 0}
-.snap div{flex:1;min-width:0}.snap small{color:var(--muted);font-size:var(--fs-xs);display:block}
+.snap div{flex:1;min-width:0}.snap small{color:var(--muted);font-size:var(--fs-sm);display:block}
 
 /* نوافذ */
 dialog{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);color:var(--text);padding:var(--sp-4);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:var(--sh-2)}
@@ -203,8 +204,625 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset>.sec:not([hidden]){mar
 @media(max-height:520px) and (max-width:899px){#tlBox{height:90px}[data-panel=on] #tlBox,[data-panel=on] #play{display:none}}
 @media(min-width:900px){#app{grid-template:"top top top" auto "tools stage panel" minmax(0,1fr) "tools play panel" auto "tools tl panel" auto / auto minmax(0,1fr) 350px}#tlBox{height:26dvh}#time{flex:none;width:170px;margin-inline-end:auto}}
 </style>
+<link rel="stylesheet" href="/ds.css">
+<style id="v4-page">/* Hatoomi UI layer v4 — design-lab-3d.html (2026-12-27) */
+html.ds-v4-lab-3d{--v4-page:1}
+html.ds-v4-lab-3d{--v4-lab:var(--lab-accent)}
+html.ds-v4-lab-3d #top{box-shadow:inset 0 -2px 0 var(--v4-lab)}
+html.ds-v4-lab-3d #tools [aria-pressed=true]{background:var(--v4-lab);color:var(--on-accent)}
+html.ds-v4-lab-3d .btn.main{background:var(--v4-lab);color:var(--on-accent)}
+html.ds-v4-lab-3d #tabs button{font-size:13px}
+html.ds-v4-lab-3d .in,html.ds-v4-lab-3d .btn{min-height:44px}
+html.ds-v4-lab-3d .body{padding-block-end:20px}
+</style>
+
+<style id="lab-identity">
+/* ============================================================
+   هوية محرر الصور — عقد هوية واحد (Wave 3.1 · r25)
+   كل لون وخط ومسافة وزاوية وظل ومكوّنات الواجهة تُعرَّف هنا فقط.
+   رموز الصفحة القديمة (--bg · --panel · --accent …) أسماء بديلة تقرأ من هنا،
+   فلا يبقى لون قديم حر في الصفحة. تعمل على محرر الصور وحده (صفحته المستقلة).
+   ============================================================ */
+html:root:root{
+  color-scheme:light dark;
+  /* ١) الألوان — light-dark(نهار, ليل) */
+  --lab-surface-0:light-dark(#efebe3,#0d1116);
+  --lab-surface-1:light-dark(#fbfaf7,#151b22);
+  --lab-surface-2:light-dark(#f1ede5,#1c242d);
+  --lab-surface-3:light-dark(#dcd6c9,#090c10);
+  --lab-ink:light-dark(#14181c,#eef2f5);
+  --lab-ink-2:light-dark(#59626c,#9fa9b3);
+  --lab-line:light-dark(#d8d2c5,#26303a);
+  --lab-line-strong:light-dark(#8f8b7c,#4a5966);
+  --lab-accent:light-dark(#a8481c,#f6a35c);
+  --lab-accent-ink:light-dark(#ffffff,#1a0e04);
+  --lab-accent-soft:light-dark(#f4e2d6,#3a2617);
+  --lab-info:light-dark(#0f5f8a,#7cc4f2);
+  --lab-mark:light-dark(#8a5a12,#d9b665);
+  --lab-danger:light-dark(#a8341e,#ff8d7a);
+  --lab-danger-soft:light-dark(#f6ddd7,#3a1c17);
+  --lab-guide:light-dark(#a3214f,#ff7eb0);
+  --lab-handle:#ffffff;
+  --lab-scrim:light-dark(rgba(12,16,22,.55),rgba(0,0,0,.62));
+  --lab-field-bg:light-dark(#ffffff,#111820);
+  --lab-chip-bg:light-dark(#ece7dc,#1a232c);
+  --lab-card-bg:light-dark(#ffffff,#171f27);
+  --lab-elev-1:0 1px 2px light-dark(rgba(20,28,38,.14),rgba(0,0,0,.55));
+  --lab-elev-2:0 6px 18px light-dark(rgba(20,28,38,.16),rgba(0,0,0,.55));
+  --lab-elev-3:0 18px 48px light-dark(rgba(20,28,38,.22),rgba(0,0,0,.65));
+  /* رموز الصفحة القديمة = أسماء بديلة لعقد الهوية */
+  --bg:var(--lab-surface-0); --panel:var(--lab-surface-1); --panel-2:var(--lab-surface-2); --stage:var(--lab-surface-3);
+  --line:var(--lab-line); --line-strong:var(--lab-line-strong); --text:var(--lab-ink); --muted:var(--lab-ink-2);
+  --accent:var(--lab-accent); --on-accent:var(--lab-accent-ink); --accent-soft:var(--lab-accent-soft);
+  --gold:var(--lab-mark); --danger:var(--lab-danger); --base:var(--lab-info); --select:var(--lab-accent);
+  --guide:var(--lab-guide); --handle:var(--lab-handle); --scrim:var(--lab-scrim);
+  --sh-1:var(--lab-elev-1); --sh-2:var(--lab-elev-2);
+  --field:var(--lab-field-bg); --focus:var(--lab-accent);
+}
+:root{
+  /* ٢) الخطوط والأحجام */
+  --lab-font:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
+  --lab-mono:ui-monospace,Consolas,monospace;
+  --lab-fs-xs:12px; --lab-fs-sm:13px; --lab-fs-md:14px; --lab-fs-lg:16px; --lab-fs-xl:19px;
+  /* ٣) المسافات */
+  --lab-sp-1:4px; --lab-sp-2:8px; --lab-sp-3:12px; --lab-sp-4:16px; --lab-sp-5:20px; --lab-sp-6:24px;
+  /* ٤) الحدود والزوايا */
+  --lab-r-xs:6px; --lab-r-md:14px; --lab-r-lg:20px; --lab-r-pill:999px;
+  /* ٥) الحركة */
+  --lab-dur-fast:120ms; --lab-dur-base:180ms; --lab-dur-slow:320ms; --lab-ease:cubic-bezier(.2,.7,.2,1);
+  /* ٦) المكوّنات */
+  --lab-ctl-h:44px; --lab-focus-w:2px;
+  --font:var(--lab-font); --mono:var(--lab-mono);
+  --fs-xs:var(--lab-fs-xs); --fs-sm:var(--lab-fs-sm); --fs-md:var(--lab-fs-md); --fs-lg:var(--lab-fs-lg); --fs-xl:var(--lab-fs-xl);
+  --sp-1:var(--lab-sp-1); --sp-2:var(--lab-sp-2); --sp-3:var(--lab-sp-3); --sp-4:var(--lab-sp-4); --sp-5:var(--lab-sp-5); --sp-6:var(--lab-sp-6);
+  --r-sm:8px; --r-md:var(--lab-r-md); --r-lg:var(--lab-r-lg);
+  --tap:var(--lab-ctl-h); --rul:0px;
+}
+/* ٧) مكوّنات الهوية: تستعملها الألواح الجديدة وحدها، ولا تلمس كلاسات الصفحة القديمة */
+.lab-list{display:flex;flex-direction:column;gap:var(--lab-sp-2);margin:var(--lab-sp-2) 0 0;padding:0;list-style:none}
+.lab-item{display:flex;align-items:center;gap:var(--lab-sp-2);padding:var(--lab-sp-2);border:1px solid var(--lab-line);border-radius:var(--r-sm);background:var(--lab-card-bg);min-width:0}
+.lab-thumb{width:52px;height:52px;object-fit:cover;border-radius:var(--lab-r-xs);border:1px solid var(--lab-line);background:var(--lab-surface-2);flex:none}
+.lab-ico{width:52px;height:52px;border-radius:var(--lab-r-xs);border:1px solid var(--lab-line);background:var(--lab-accent-soft);color:var(--lab-accent);display:grid;place-items:center;flex:none;font-size:var(--lab-fs-lg);font-weight:700}
+.lab-meta{flex:1;min-width:0}
+.lab-meta b{display:block;font-size:var(--lab-fs-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab-meta small{display:block;color:var(--lab-ink-2);font-size:var(--lab-fs-xs)}
+.lab-empty{color:var(--lab-ink-2);font-size:var(--lab-fs-sm);margin:var(--lab-sp-2) 0 0}
+.lab-stat{display:flex;justify-content:space-between;align-items:center;gap:var(--lab-sp-2);padding:6px 0;border-bottom:1px dashed var(--lab-line);font-size:var(--lab-fs-sm)}
+.lab-stat:last-child{border-bottom:0}
+.lab-stat b{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:600}
+.lab-seg{display:flex;flex-wrap:wrap;gap:var(--lab-sp-1)}
+.lab-chip{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border-radius:var(--lab-r-pill);border:1px solid var(--lab-line);background:var(--lab-chip-bg);color:var(--lab-ink);font-size:var(--lab-fs-xs);cursor:pointer;transition:background var(--lab-dur-fast) var(--lab-ease),border-color var(--lab-dur-fast) var(--lab-ease)}
+.lab-chip[aria-pressed=true]{background:var(--lab-accent);border-color:var(--lab-accent);color:var(--lab-accent-ink)}
+.lab-mini{min-height:40px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--lab-line);background:var(--lab-field-bg);color:var(--lab-ink);font-size:var(--lab-fs-xs);cursor:pointer;transition:border-color var(--lab-dur-fast) var(--lab-ease)}
+.lab-mini:hover{border-color:var(--lab-line-strong)}
+.lab-mini.bad{color:var(--lab-danger)}
+input.lab-search{width:100%;min-height:var(--lab-ctl-h);padding:0 var(--lab-sp-3);border:1px solid var(--lab-line-strong);border-radius:var(--r-sm);background:var(--lab-field-bg);color:var(--lab-ink)}
+.lab-crop-ratio{display:flex;gap:var(--lab-sp-1);align-items:center;flex-wrap:wrap}
+.lab-crop-ratio .in{width:64px;min-width:0}
+@media(prefers-reduced-motion:reduce){.lab-chip,.lab-mini{transition:none}}
+@media(max-width:480px){.lab-thumb,.lab-ico{width:44px;height:44px}.lab-item{padding:var(--lab-sp-1)}}
+</style>
 </head>
 <body>
+<script id="lab-pipe">
+/* Wave 4.0 · r37 — مسار الأصول الموحّد بين المختبرات الستة (عبر عقود inbox:* القائمة · بلا تغيير عقد الحفظ أو HDS) */
+(()=>{
+'use strict';
+const VERSION='4.3-r49';
+const KEY='hatoomi.designlab.pipeline';
+const ORDER=['images','vector','layout','motion','video','3d','design'];
+const NAME={images:'محرر الصور', vector:'المتجهات', layout:'التخطيط والنشر', motion:'الموشن', video:'الفيديو', '3d':'ثلاثي الأبعاد', design:'معمل التصميم'};
+const PAGE={images:'design-lab-images.html', vector:'design-lab-vector.html', layout:'design-lab-layout.html', motion:'design-lab-motion.html', video:'design-lab-video.html', '3d':'design-lab-3d.html', design:'design-lab.html'};
+const KINDS={images:['image','svg','palette','doc'], vector:['image','svg','palette'], layout:['doc','palette','image','svg'], motion:['image','svg','palette','doc'], video:['image','svg','palette','doc'], '3d':['image','svg','palette','doc'], design:['image','svg','palette','doc']};
+const OP_AR={send:'إرسال', receive:'استلام', save:'حفظ', output:'إخراج', return:'رجوع للأصل', copy:'نسخ', rename:'إعادة تسمية', trash:'حذف', restore:'استرجاع', snapshot:'نسخة مشروع', update:'تحديث نسخة', open:'فتح مشروع'};
+const LOG_MAX=200, SNAP_MAX=12, SNAP_BYTES=700000, TRASH_MAX=40, NAME_MAX=60;
+const nowISO=()=>new Date().toISOString();
+const ls=()=>{try{return typeof localStorage!=='undefined'?localStorage:null;}catch(e){return null;}};
+function uid(p){return String(p||'as')+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2, 7);}
+function empty(){return {v:1, assets:{}, log:[], last:{}, projects:[], trash:[], cur:{}};}
+function norm(x){
+ const s=empty();
+ if(x&&typeof x==='object'){
+  if(x.assets&&typeof x.assets==='object'&&!Array.isArray(x.assets))s.assets=x.assets;
+  if(Array.isArray(x.log))s.log=x.log.slice(-LOG_MAX);
+  if(x.last&&typeof x.last==='object'&&!Array.isArray(x.last))s.last=x.last;
+  if(Array.isArray(x.projects))s.projects=x.projects.slice(0, SNAP_MAX);
+  if(Array.isArray(x.trash))s.trash=x.trash.slice(-TRASH_MAX);
+  if(x.cur&&typeof x.cur==='object'&&!Array.isArray(x.cur))s.cur=x.cur;
+ }
+ return s;
+}
+function read(){const l=ls();if(!l)return empty();try{return norm(JSON.parse(l.getItem(KEY)||'null'));}catch(e){return empty();}}
+function write(st){const l=ls();if(!l)return false;try{l.setItem(KEY, JSON.stringify(st));return true;}catch(e){return false;}}
+function logPush(st, e){st.log.push(e);if(st.log.length>LOG_MAX)st.log=st.log.slice(-LOG_MAX);}
+function inboxKey(to){return to==='design'?'inbox:vector':('inbox:'+String(to||''));}
+function accepts(item, lab){
+ if(!item||typeof item!=='object')return false;
+ if(!item.from||item.from===lab)return false;
+ if(item.to&&item.to!==lab)return false;
+ const ks=KINDS[lab];if(!ks)return false;
+ return ks.indexOf(item.kind)>=0;
+}
+function projInfo(p){p=p&&typeof p==='object'?p:{};return {projectId:String(p.id||''), projectName:String(p.name||'').slice(0, 80)};}
+function assetOf(st, id){
+ let a=st.assets[id];
+ if(!a){a=st.assets[id]={id, name:'', kind:'', from:'', origin:null, labs:[], ops:[], at:nowISO()};}
+ if(!Array.isArray(a.labs))a.labs=[];
+ if(!Array.isArray(a.ops))a.ops=[];
+ return a;
+}
+function setLastIn(st, lab, w){
+ const L=String(lab||'');if(!L||!w)return;
+ st.last[L]={id:String(w.id||''), name:String(w.name||'').slice(0, 80), at:String(w.at||nowISO()), kind:String(w.kind||'')};
+}
+function makeItem(from, to, kind, name, extra, project){
+ const e=extra&&typeof extra==='object'?extra:{};
+ const pj=projInfo(project);
+ const id=(typeof e.id==='string'&&e.id)?e.id:uid('as');
+ const it=Object.assign({}, e, {kind:String(kind||'image'), name:String(name||'').slice(0, 80), from:String(from||''), to:String(to||'design'), id, at:e.at||nowISO()});
+ if(!it.origin||typeof it.origin!=='object')it.origin={lab:it.from, projectId:pj.projectId, projectName:pj.projectName, assetId:id};
+ return it;
+}
+function _sent(st, item){
+ const id=String(item.id);
+ const a=assetOf(st, id);
+ a.name=String(item.name||a.name||'').slice(0, 80);
+ a.kind=String(item.kind||a.kind||'');
+ a.from=String(item.from||a.from||'');
+ if(item.origin&&typeof item.origin==='object')a.origin=Object.assign({}, item.origin);
+ if(item.to)a.sentTo=String(item.to);
+ a.at=item.at||a.at||nowISO();
+ if(a.from&&a.labs.indexOf(a.from)<0)a.labs.unshift(a.from);
+ a.ops.push({op:'send', at:a.at, to:String(item.to||'')});
+ a.updatedAt=nowISO();
+ logPush(st, {t:a.updatedAt, op:'send', id, name:a.name, from:a.from, to:String(item.to||'')});
+ setLastIn(st, a.from, {id, name:a.name, at:a.updatedAt, kind:a.kind});
+ return a;
+}
+function _got(st, item, lab){
+ const id=String((item&&item.id)||uid('as'));
+ const a=assetOf(st, id);
+ if(!a.from)a.from=String((item&&item.from)||'');
+ if(item&&item.name&&!a.name)a.name=String(item.name).slice(0, 80);
+ if(item&&item.kind&&!a.kind)a.kind=String(item.kind);
+ if(item&&item.origin&&typeof item.origin==='object'&&!a.origin)a.origin=Object.assign({}, item.origin);
+ if(a.from&&a.labs.indexOf(a.from)<0)a.labs.unshift(a.from);
+ if(lab&&a.labs.indexOf(lab)<0)a.labs.push(lab);
+ if(!a.at)a.at=(item&&item.at)||nowISO();
+ a.ops.push({op:'receive', at:nowISO(), lab:String(lab||'')});
+ a.updatedAt=nowISO();
+ logPush(st, {t:a.updatedAt, op:'receive', id, name:a.name, from:a.from, to:String(lab||'')});
+ setLastIn(st, lab, {id, name:a.name, at:a.updatedAt, kind:a.kind});
+ return a;
+}
+function _prod(st, lab, rec, project, kind){
+ const id=String((rec&&rec.id)||uid('as'));
+ const a=assetOf(st, id);
+ a.name=String((rec&&rec.name)||a.name||'أصل').slice(0, 80);
+ a.kind=String(kind||a.kind||'asset');
+ a.from=String(lab||a.from);
+ const pj=projInfo(project);
+ if(!a.origin)a.origin={lab:a.from, projectId:pj.projectId, projectName:pj.projectName, assetId:id};
+ if(rec&&rec.originId&&!a.parentId)a.parentId=String(rec.originId);
+ if(a.from&&a.labs.indexOf(a.from)<0)a.labs.unshift(a.from);
+ a.at=(rec&&rec.at)||a.at||nowISO();
+ a.ops.push({op:'output', at:a.at});
+ logPush(st, {t:a.at, op:'output', id, name:a.name, from:a.from, to:a.from});
+ setLastIn(st, a.from, {id, name:a.name, at:a.at, kind:a.kind});
+ return a;
+}
+function _saveWork(st, lab, project){
+ const p=project&&typeof project==='object'?project:{};
+ const id=String(p.id||p.createdAt||lab);
+ const name=String(p.name||'').slice(0, 80)||'مشروع بلا اسم';
+ const t=nowISO();
+ setLastIn(st, lab, {id, name, at:t, kind:'project'});
+ const lastLog=st.log[st.log.length-1];
+ if(!lastLog||lastLog.op!=='save'||lastLog.from!==lab||lastLog.name!==name||(Date.parse(t)-Date.parse(lastLog.t||0))>60000)
+  logPush(st, {t, op:'save', id, name, from:String(lab||''), to:''});
+}
+function sent(item){
+ if(!item||typeof item!=='object')return item;
+ const st=read();_sent(st, item);write(st);return item;
+}
+function decorate(item, info){
+ if(!item||typeof item!=='object')return item;
+ info=info||{};
+ if(!item.id)item.id=uid('as');
+ if(!item.at)item.at=nowISO();
+ if(!item.from&&info.lab)item.from=String(info.lab);
+ if(!item.to)item.to=String(info.to||'design');
+ if(!item.origin||typeof item.origin!=='object'){const pj=projInfo(info.project);item.origin={lab:item.from, projectId:pj.projectId, projectName:pj.projectName, assetId:item.id};}
+ return sent(item);
+}
+function received(item, lab){
+ const st=read();_got(st, item, lab);write(st);return item;
+}
+function produced(lab, rec, project, kind){
+ const st=read();const a=_prod(st, lab, rec, project, kind);write(st);return a;
+}
+function saveWork(lab, project){
+ const st=read();_saveWork(st, lab, project);write(st);
+}
+function lastList(){
+ const st=read();
+ return ORDER.filter(k=>st.last&&st.last[k]).map(k=>Object.assign({lab:k, labName:NAME[k]||k}, st.last[k])).sort((a, b)=>String(b.at).localeCompare(String(a.at)));
+}
+function assetList(){
+ const st=read();
+ return Object.keys(st.assets).map(k=>st.assets[k]).filter(a=>a&&a.id).sort((a, b)=>String(b.at||'').localeCompare(String(a.at||'')));
+}
+function pathOf(id){
+ const st=read();const a=st.assets[id];return a?{id:a.id, from:a.from, labs:(a.labs||[]).slice(), ops:(a.ops||[]).slice(), origin:a.origin||null}:null;
+}
+function returnUrl(id){
+ const st=read();const a=st.assets[id];
+ if(!a||!a.from||!PAGE[a.from])return '';
+ return PAGE[a.from]+'#pipe-return='+encodeURIComponent(id);
+}
+function trashAsset(id){
+ const st=read();const a=st.assets[id];if(!a)return null;
+ delete st.assets[id];
+ st.trash.push({kind:'asset', at:nowISO(), rec:a});
+ st.trash=st.trash.slice(-TRASH_MAX);
+ logPush(st, {t:nowISO(), op:'trash', id, name:a.name||'', from:a.from||'', to:''});
+ write(st);return a;
+}
+function projIdOf(data){
+ try{const o=typeof data==='string'?JSON.parse(data):data;const id=o&&typeof o==='object'&&typeof o.id==='string'?o.id:'';return /^pj_/.test(id)?'':id;}catch(e){return '';}
+}
+function pjKey(lab, name, data){const pid=projIdOf(data);return String(lab||'')+'::'+(pid?('id:'+pid):('name:'+String(name||'مشروع').slice(0, NAME_MAX)));}
+function keyOf(rec){return (rec&&rec.key)?String(rec.key):pjKey(rec&&rec.lab, rec&&rec.name, rec&&rec.data);}
+function bindCurrent(lab, id){const st=read();if(!st.cur||typeof st.cur!=='object')st.cur={};if(id)st.cur[String(lab||'')]=String(id);else delete st.cur[String(lab||'')];return write(st);}
+function currentOf(lab){const c=read().cur||{};return c[lab]?String(c[lab]):'';}
+function addProject(lab, name, data, opts){
+ /* r42: هوية ثابتة للمشروع — مفتاح = lab::id:<معرّف المشروع داخل الصيغة> (أو lab::name:<الاسم> إن غاب).
+    أول حفظ ينشئ pj_، والحفظ التالي يحدّث نفس السجل ويُبقي pj_ (روابط #open= تبقى صالحة). */
+ const o=opts&&typeof opts==='object'?opts:{};
+ const s=typeof data==='string'?data:JSON.stringify(data==null?{}:data);
+ if(s.length>SNAP_BYTES)return {ok:false, reason:'too_big', bytes:s.length};
+ const L=String(lab||''), nm=String(name||'مشروع').slice(0, NAME_MAX), pid=projIdOf(s), key=pjKey(L, nm, s);
+ const st=read(); if(!st.cur||typeof st.cur!=='object')st.cur={};
+ const pl=st.projects;
+ const same=(r,id)=>!!r&&r.lab===L&&String(r.id)===String(id);
+ let idx=-1;
+ if(o.pj)idx=pl.findIndex(x=>same(x, o.pj)&&(!pid||projIdOf(x.data)===pid));
+ if(idx<0&&st.cur[L])idx=pl.findIndex(x=>same(x, st.cur[L])&&(!pid||projIdOf(x.data)===pid));
+ if(idx<0)idx=pl.findIndex(x=>x.lab===L&&keyOf(x)===key);
+ if(idx<0&&!pid)idx=pl.findIndex(x=>x.lab===L&&x.name===nm);
+ if(idx>=0){
+  const old=pl[idx];
+  if(old.data===s&&(Date.parse(nowISO())-Date.parse(old.at||0))<1200)return {ok:true, rec:old, replaced:true, same:true};
+  const rec=Object.assign({}, old, {name:nm, at:nowISO(), bytes:s.length, data:s, key:old.key||key});
+  const rest=pl.filter((x, i)=>i!==idx);
+  st.projects=[rec].concat(rest).slice(0, SNAP_MAX);
+  st.cur[L]=rec.id;
+  logPush(st, {t:rec.at, op:'update', id:rec.id, name:rec.name, from:rec.lab, to:''});
+  if(!write(st))return {ok:false, reason:'write_failed'};
+  return {ok:true, rec, replaced:true};
+ }
+ if(pl.length>=SNAP_MAX)return {ok:false, reason:'full', max:SNAP_MAX};
+ const pj={id:uid('pj'), lab:L, name:nm, at:nowISO(), bytes:s.length, data:s, key};
+ st.projects=[pj].concat(pl).slice(0, SNAP_MAX);
+ st.cur[L]=pj.id;
+ logPush(st, {t:pj.at, op:'snapshot', id:pj.id, name:pj.name, from:pj.lab, to:''});
+ if(!write(st))return {ok:false, reason:'write_failed'};
+ return {ok:true, rec:pj, replaced:false};
+}
+function findProject(id){const st=read();return st.projects.find(p=>p.id===id)||null;}
+function openTarget(id, curLab){
+  const p=findProject(id);
+  if(!p)return {ok:false, reason:'not_found'};
+  if(p.lab!==curLab)return {ok:false, lab:p.lab, redirect:(PAGE[p.lab]||'')+'#open='+encodeURIComponent(id)};
+  return {ok:true, lab:curLab, project:p};
+ }
+/* r40: جسر فتح مشروع محفوظ بمعرّفه (#open=) — منطق خالص بلا DOM */
+function copyProject(id){
+ const st=read();const i=st.projects.findIndex(p=>p.id===id);if(i<0)return null;
+ if(st.projects.length>=SNAP_MAX)return null;
+ const src=st.projects[i];
+ const base=src.name.replace(/ — نسخة( \d+)?$/,'');
+ const names=new Set(st.projects.map(p=>p.name));
+ let name=base+' — نسخة', n=2;
+ while(names.has(name)&&n<50)name=base+' — نسخة '+n++;
+ const nid=uid('pj');
+ const rec=Object.assign({}, src, {id:nid, key:'pj:'+nid, name:name.slice(0, NAME_MAX), at:nowISO(), copiedFrom:src.id});
+ st.projects=[rec].concat(st.projects).slice(0, SNAP_MAX);
+ logPush(st, {t:rec.at, op:'copy', id:rec.id, name:rec.name, from:rec.lab, to:''});
+ write(st);return rec;
+}
+function renameProject(id, name){
+ const st=read();const p=st.projects.find(x=>x.id===id);if(!p)return null;
+ const n=String(name||'').trim().slice(0, NAME_MAX);if(!n)return null;
+ p.name=n;if(!p.key)p.key=pjKey(p.lab, n, p.data);
+ logPush(st, {t:nowISO(), op:'rename', id, name:n, from:p.lab, to:''});
+ write(st);return p;
+}
+function trashProject(id){
+ const st=read();const i=st.projects.findIndex(p=>p.id===id);if(i<0)return null;
+ const rec=st.projects.splice(i, 1)[0];
+ if(st.cur&&st.cur[rec.lab]===id)delete st.cur[rec.lab];
+ st.trash.push({kind:'project', at:nowISO(), rec});
+ st.trash=st.trash.slice(-TRASH_MAX);
+ logPush(st, {t:nowISO(), op:'trash', id, name:rec.name, from:rec.lab, to:''});
+ write(st);return rec;
+}
+function trashList(){return read().trash.slice().reverse();}
+function restoreTrash(id){
+ const st=read();const i=st.trash.findIndex(x=>x.rec&&x.rec.id===id);if(i<0)return false;
+ const e=st.trash.splice(i, 1)[0];
+ if(e.kind==='asset')st.assets[id]=e.rec;
+ else if(e.kind==='project'){if(st.projects.length>=SNAP_MAX){st.trash.push(e);write(st);return false;}st.projects.unshift(e.rec);}
+ logPush(st, {t:nowISO(), op:'restore', id, name:(e.rec&&e.rec.name)||'', from:(e.rec&&(e.rec.from||e.rec.lab))||'', to:''});
+ write(st);return true;
+}
+function projectList(lab){
+ const st=read();
+ return st.projects.filter(p=>!lab||p.lab===lab).slice().sort((a, b)=>String(b.at).localeCompare(String(a.at)));
+}
+function labOfPath(p){
+ const s=String(p||'').split('?')[0].split('#')[0];
+ for(const k in PAGE)if(s.endsWith('/'+PAGE[k]))return k;
+ return '';
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function ago(iso){
+ const t=Date.parse(iso);if(!isFinite(t))return '';
+ const d=Math.max(0, Date.now()-t), m=Math.floor(d/60000);
+ if(m<1)return 'الآن';
+ if(m<60)return 'قبل '+m+' د';
+ const h=Math.floor(m/60);if(h<24)return 'قبل '+h+' س';
+ return 'قبل '+Math.floor(h/24)+' ي';
+}
+function pad2(n){return (n<10?'0':'')+n;}
+function stamp(iso){const t=Date.parse(iso);if(!isFinite(t))return '';const d=new Date(t);return pad2(d.getDate())+'/'+pad2(d.getMonth()+1)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());}
+function css(){
+ return '#pipeDlg{width:min(680px,calc(100vw - 24px));max-height:min(82vh,760px);padding:0;border:1px solid var(--line,#334);border-radius:16px;background:var(--panel,#12161c);color:var(--text,#eee);overflow:hidden}'
+ +'#pipeDlg::backdrop{background:rgba(0,0,0,.55)}'
+ +'.hpipe-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line,#334)}'
+ +'.hpipe-head h2{margin:0;font-size:16px;flex:1}'
+ +'.hpipe-x{border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer;padding:4px 8px;border-radius:8px}'
+ +'.hpipe-tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line,#334);flex-wrap:wrap}'
+ +'.hpipe-tab{border:1px solid var(--line,#334);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}'
+ +'.hpipe-tab[aria-selected="true"]{background:var(--accent,#2c7);border-color:var(--accent,#2c7);color:#fff}'
+ +'.hpipe-body{padding:10px 14px 16px;overflow:auto;max-height:calc(82vh - 110px);display:grid;gap:8px}'
+ +'.hpipe-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line,#334);border-radius:12px;padding:8px 10px}'
+ +'.hpipe-main{flex:1;min-width:0}'
+ +'.hpipe-main b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+ +'.hpipe-main small{display:block;font-size:12px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+ +'.hpipe-btn{border:1px solid var(--line,#334);background:transparent;color:inherit;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;white-space:nowrap}'
+ +'.hpipe-btn.main{background:var(--accent,#2c7);border-color:var(--accent,#2c7);color:#fff}'
+ +'.hpipe-note{font-size:12px;opacity:.75;margin:2px 0 4px;line-height:1.6}'
+ +'.hpipe-empty{opacity:.7;font-size:13px;padding:10px 2px}'
+ +'.hpipe-in{flex:1;min-width:0;border:1px solid var(--line,#334);background:transparent;color:inherit;border-radius:8px;padding:5px 8px;font-size:13px}'
+ +'.hpipe-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}'
+ +'.hsave-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border:1px solid var(--line,#334);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;vertical-align:middle}'
+ +'.hsave-chip[data-state="saved"]{border-color:#1c7a4a}'
+ +'.hsave-chip[data-state="dirty"]{border-color:#b3121d;color:#b3121d}'
+ +'.hsave-chip[data-state="none"]{opacity:.75}';
+}
+function mount(){
+ if(typeof window==='undefined'||typeof document==='undefined')return null;
+ const doc=document;
+ const lab=labOfPath((typeof location!=='undefined'&&location.pathname)||'');
+ if(!lab||doc.getElementById('pipeDlg'))return null;
+ const apiOf=()=>window.HatPipeLab||{}; /* r40: قراءة حيّة — window.HatPipeLab قد يُعرَّف بعد mount (ترتيب DOMContentLoaded) */
+ const say=t=>{try{if(typeof window.toast==='function')window.toast(t);}catch(e){}};
+ let tab='last', renaming='', undoT=null;
+ if(!doc.getElementById('pipe-style')){const stl=doc.createElement('style');stl.id='pipe-style';stl.textContent=css();(doc.head||doc.documentElement).appendChild(stl);}
+ const top=doc.getElementById('top');
+ if(top&&!doc.getElementById('bPipe')){
+  const b=doc.createElement('button');b.type='button';b.className='ib';b.id='bPipe';b.title='مسار الأصول';b.setAttribute('aria-label','مسار الأصول بين المختبرات');
+  b.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 9-3 7H9l-3-7zM12 3v9M9 22h6"/></svg>';
+  const anchor=doc.getElementById('bMenu')||doc.getElementById('bTheme');
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(b, anchor);else top.appendChild(b);
+  b.onclick=()=>open();
+  /* r47: مؤشر حالة الحفظ الموحّد — يقرأ snap() والمشاريع القائمة (بلا تغيير أي عقد) */
+  try{
+   const chip=doc.createElement('button');chip.type='button';chip.className='hsave-chip';chip.id='hsaveChip';chip.title='حالة الحفظ — اضغط للمشاريع';chip.setAttribute('aria-live','polite');
+   chip.onclick=()=>open('projects');
+   top.insertBefore(chip,b.nextSibling);
+   let lastK='';
+   const hm=ts=>{try{const d=new Date(ts);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}catch(e){return '';}};
+   const tick=()=>{
+    try{
+     if(doc.hidden)return;
+     const api=apiOf();if(typeof api.snap!=='function')return;
+     const cur=api.snap()||{};
+     const id=String(cur.id||'');
+     let rec=null;
+     /* r49: match the open project by cur[lab] and the project id inside the data (projIdOf) — not only snap().id */
+     try{
+      if(id)rec=findProject(id);
+      if(!rec){
+       const st0=read(); const curId=(st0.cur&&st0.cur[lab])?String(st0.cur[lab]):'';
+       const want=id||projIdOf(cur.data);
+       if(curId){const c=st0.projects.find(p=>p.id===curId); if(c&&(want?projIdOf(c.data)===want:String(c.data||'')===String(cur.data||'')))rec=c;}
+       if(!rec&&want)rec=st0.projects.find(p=>p.lab===lab&&projIdOf(p.data)===want)||null;
+       if(!rec&&!want)rec=st0.projects.find(p=>p.lab===lab&&String(p.data||'')===String(cur.data||''))||null;
+      }
+     }catch(e){}
+     let state='none',label='غير محفوظ بعد',when='';
+     if(rec){const same=String(rec.data||'')===String(cur.data||'');state=same?'saved':'dirty';label=same?'محفوظ':'تعديلات غير محفوظة';when=rec.at?hm(rec.at):'';}
+     const k=state+'|'+when+'|'+String(cur.name||'');
+     if(k!==lastK){lastK=k;chip.setAttribute('data-state',state);chip.textContent=(state==='saved'?'● ':state==='dirty'?'● ':'○ ')+label+(when&&state==='saved'?' · '+when:'');chip.setAttribute('aria-label','حالة الحفظ: '+label+(when&&state==='saved'?' — آخر حفظ '+when:''));}
+    }catch(e){}
+   };
+   tick();setInterval(tick,1200);doc.addEventListener('visibilitychange',tick);
+  }catch(e){}
+ }
+ const dlg=doc.createElement('dialog');
+ dlg.id='pipeDlg';
+ dlg.setAttribute('aria-label','مسار الأصول بين المختبرات');
+ dlg.innerHTML='<div class="hpipe-head"><h2>مسار الأصول</h2><button type="button" class="hpipe-x" data-ha="close" aria-label="إغلاق">✕</button></div>'
+  +'<div class="hpipe-tabs" role="tablist" aria-label="أقسام المسار">'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="last" aria-selected="true">آخر عمل</button>'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="assets" aria-selected="false">الأصول</button>'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="log" aria-selected="false">السجل</button>'
+  +'<button type="button" class="hpipe-tab" role="tab" data-ht="projects" aria-selected="false">المشاريع</button>'
+  +'</div><div class="hpipe-body" id="pipeBody"></div>';
+ if(doc.body)doc.body.appendChild(dlg);else return null;
+ const body=dlg.querySelector('#pipeBody');
+ function open(t){if(t)tab=t;draw();try{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}catch(e){dlg.setAttribute('open','');}}
+ function draw(){
+  if(!body)return;
+  dlg.querySelectorAll('.hpipe-tab').forEach(x=>x.setAttribute('aria-selected', String(x.getAttribute('data-ht')===tab)));
+  if(tab==='last')body.innerHTML=hLast();
+  else if(tab==='assets')body.innerHTML=hAssets();
+  else if(tab==='log')body.innerHTML=hLog();
+  else body.innerHTML=hProjects();
+ }
+ function hLast(){
+  const L=lastList();
+  let h='<p class="hpipe-note">آخر عمل في كل مختبر — يُسجَّل مع الحفظ والإرسال والإخراج. المعرّفات محفوظة عبر المختبرات.</p>';
+  if(!L.length)h+='<p class="hpipe-empty">لا عمل مسجَّل بعد. أي حفظ أو إرسال في أي مختبر يظهر هنا.</p>';
+  for(const x of L){
+   const cur=x.lab===lab;
+   h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(x.name||'بلا اسم')+'</b><small>'+esc(x.labName)+' · '+esc(ago(x.at))+' · '+esc(stamp(x.at))+'</small></div>'
+    +(cur?'<span class="hpipe-note">هنا</span>':'<button type="button" class="hpipe-btn" data-ha="open-lab" data-lab="'+esc(x.lab)+'">افتح المختبر</button>')
+    +'</div>';
+  }
+  return h;
+ }
+ function hAssets(){
+  const L=assetList();
+  let h='<p class="hpipe-note">كل أصل صادر أو وارد بين المختبرات: معرّفه ثابت، مصدره مسجَّل، وله مسار عمليات.</p>';
+  if(!L.length)return h+'<p class="hpipe-empty">لا أصول بعد. أرسل من مختبر إلى آخر ليظهر المسار.</p>';
+  for(const a of L.slice(0, 80)){
+   const path=(a.labs&&a.labs.length?a.labs:[a.from]).map(k=>NAME[k]||k).join(' ← ');
+   const src=(a.origin&&a.origin.lab)?NAME[a.origin.lab]||a.origin.lab:NAME[a.from]||a.from||'';
+   const pname=a.origin&&a.origin.projectName?(' · مشروع: '+a.origin.projectName):'';
+   h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(a.name||'أصل')+'</b><small>'+esc(path)+' · '+esc(src)+esc(pname)+' · '+esc(a.id)+'</small>'
+    +'<small>'+esc(ago(a.at))+' · عمليات: '+((a.ops&&a.ops.length)||0)+'</small></div>'
+    +'<button type="button" class="hpipe-btn" data-ha="return" data-id="'+esc(a.id)+'">ارجع للأصل</button>'
+    +'<button type="button" class="hpipe-btn" data-ha="trash-asset" data-id="'+esc(a.id)+'">حذف</button></div>';
+  }
+  return h+(undoT?undoBar():'');
+ }
+ function hLog(){
+  const st=read();
+  const L=st.log.slice().reverse();
+  let h='<p class="hpipe-note">سجل العمليات بين المختبرات (آخر '+LOG_MAX+' عملية).</p>';
+  if(!L.length)return h+'<p class="hpipe-empty">السجل فارغ.</p>';
+  for(const e of L.slice(0, 60)){
+   const op=OP_AR[e.op]||e.op;
+   const dir=e.from&&e.to&&e.from!==e.to?(' · '+(NAME[e.from]||e.from)+' ← '+(NAME[e.to]||e.to)):'';
+   h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(op)+' — '+esc(e.name||e.id||'')+'</b><small>'+esc(ago(e.t))+' · '+esc(stamp(e.t))+esc(dir)+'</small></div></div>';
+  }
+  return h;
+ }
+ function undoBar(){
+  return '<div class="hpipe-bar"><span class="hpipe-note">حُذف «'+esc(undoT.name||'')+'» — الحذف آمن ويمكن التراجع.</span><button type="button" class="hpipe-btn main" data-ha="restore" data-id="'+esc(undoT.id)+'">تراجع</button></div>';
+ }
+ function hProjects(){
+  const P=projectList();
+  const T=trashList();
+  let h='<div class="hpipe-bar"><span class="hpipe-note">مشاريع موحّدة: احفظ نسخة من مشروع هذا المختبر، ثم انسخها أو أعد تسميتها أو احذفها حذفاً آمناً.</span>'
+   +'<button type="button" class="hpipe-btn main" data-ha="snapshot">احفظ نسخة من مشروع هذا المختبر</button></div>';
+  if(!P.length)h+='<p class="hpipe-empty">لا نسخ محفوظة بعد.</p>';
+  for(const p of P){
+   const same=p.lab===lab;
+   if(renaming===p.id){
+    h+='<div class="hpipe-row"><input class="hpipe-in" id="pipeRn" aria-label="اسم المشروع" value="'+esc(p.name)+'" maxlength="60"><button type="button" class="hpipe-btn main" data-ha="rn-save" data-id="'+esc(p.id)+'">حفظ</button><button type="button" class="hpipe-btn" data-ha="rn-cancel">إلغاء</button></div>';
+   }else{
+    h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(p.name)+'</b><small>'+esc(NAME[p.lab]||p.lab)+' · '+esc(ago(p.at))+' · '+esc(Math.max(1, Math.round((p.bytes||0)/1024)))+' ك.ب</small></div>'
+     +(same&&typeof apiOf().apply==='function'?'<button type="button" class="hpipe-btn main" data-ha="proj-apply" data-id="'+esc(p.id)+'">افتح</button>':'')
+     +'<button type="button" class="hpipe-btn" data-ha="proj-open" data-lab="'+esc(p.lab)+'">المختبر</button>'
+     +'<button type="button" class="hpipe-btn" data-ha="proj-copy" data-id="'+esc(p.id)+'">نسخة</button>'
+     +'<button type="button" class="hpipe-btn" data-ha="proj-rename" data-id="'+esc(p.id)+'">تسمية</button>'
+     +'<button type="button" class="hpipe-btn" data-ha="proj-trash" data-id="'+esc(p.id)+'">حذف</button></div>';
+   }
+  }
+  if(T.length){
+   h+='<p class="hpipe-note">المحذوف (يمكن استرجاعه):</p>';
+   for(const t of T){
+    const r=t.rec||{};
+    h+='<div class="hpipe-row"><div class="hpipe-main"><b>'+esc(r.name||r.id||'')+'</b><small>'+esc(t.kind==='project'?'مشروع':'أصل')+' · '+esc(ago(t.at))+'</small></div><button type="button" class="hpipe-btn" data-ha="restore" data-id="'+esc(r.id||'')+'">استرجع</button></div>';
+   }
+  }
+  return h;
+ }
+ dlg.addEventListener('click', e=>{
+  const t=e.target&&e.target.closest?e.target.closest('[data-ha],[data-ht]'):null;
+  if(!t)return;
+  const ht=t.getAttribute('data-ht');
+  if(ht){tab=ht;renaming='';draw();return;}
+  const a=t.getAttribute('data-ha'), id=t.getAttribute('data-id')||'';
+  try{
+   if(a==='close'){if(dlg.close)dlg.close();else dlg.removeAttribute('open');}
+   else if(a==='open-lab'||a==='proj-open'){const l=t.getAttribute('data-lab');if(l&&PAGE[l])location.href=PAGE[l];}
+   else if(a==='return'){const u=returnUrl(id);if(u)location.href=u;}
+   else if(a==='trash-asset'){const r=trashAsset(id);if(r){undoT={id, name:r.name};draw();clearTimeout(undoT.t);undoT.t=setTimeout(()=>{undoT=null;if(tab==='assets')draw();}, 9000);}}
+   else if(a==='proj-trash'){const r=trashProject(id);if(r){undoT={id, name:r.name};draw();clearTimeout(undoT.t);undoT.t=setTimeout(()=>{undoT=null;if(tab==='projects')draw();}, 9000);}}
+   else if(a==='restore'){if(restoreTrash(id)){undoT=null;draw();say('استُرجع.');}}
+   else if(a==='snapshot'){
+    if(typeof apiOf().snap!=='function')return say('هذا المختبر لا يوفّر نسخة محفوظة.');
+    const s=apiOf().snap()||{};
+    if(s.data===undefined||s.data===null||String(s.data).length<2)return say('لا يوجد مشروع لحفظه.');
+    const r=addProject(lab, s.name||'مشروع', s.data, {pj:s.pj||''});
+    if(!r.ok)say(r.reason==='too_big'?'النسخة أكبر من الحد (700 ك.ب) — نزّل ملف المشروع بدلاً منها.':(r.reason==='full'?'امتلأت قائمة النسخ ('+SNAP_MAX+') — احذف نسخة أولاً.':(r.reason==='write_failed'?'تعذّر الحفظ: مساحة التخزين على الجهاز ممتلئة.':'تعذر حفظ النسخة.')));
+    else say(r.replaced?'حُدّثت النسخة «'+r.rec.name+'».':'حُفظت النسخة «'+r.rec.name+'».');
+    draw();
+   }
+   else if(a==='proj-copy'){const r=copyProject(id);if(r)say('نُسخت إلى «'+r.name+'».');draw();}
+   else if(a==='proj-rename'){renaming=id;draw();const el=dlg.querySelector('#pipeRn');if(el){el.focus();el.select();}}
+   else if(a==='rn-cancel'){renaming='';draw();}
+   else if(a==='rn-save'){const el=dlg.querySelector('#pipeRn');const r=el?renameProject(id, el.value):null;renaming='';if(r)say('أُعيدت التسمية.');draw();}
+   else if(a==='proj-apply'){const p=findProject(id);if(p&&typeof apiOf().apply==='function'){try{if(dlg.close)dlg.close();}catch(x){}const done=ok=>{if(ok){bindCurrent(lab, id);say('فُتح المشروع «'+(p.name||'')+'».');}else say('تعذّر فتح المشروع.');};Promise.resolve(apiOf().apply(p.data)).then(done, ()=>done(false));}}
+  }catch(err){say('تعذر إتمام العملية.');}
+ });
+ function handleReturn(){
+  try{
+   const m=String((typeof location!=='undefined'&&location.hash)||'').match(/^#pipe-return=(.+)$/);
+   if(!m)return false;
+   const id=decodeURIComponent(m[1]);
+   try{history.replaceState(null, '', (location.pathname||'')+(location.search||''));}catch(e){try{location.hash='';}catch(x){}}
+   const st=read();const a=st.assets[id];
+   if(!a){say('الأصل غير موجود في سجل المسار.');return false;}
+   let ok=false;
+   if(a.from===lab&&typeof apiOf().returnTo==='function'){try{ok=!!apiOf().returnTo(a);}catch(e){ok=false;}}
+   if(ok){logPush(st, {t:nowISO(), op:'return', id, name:a.name||'', from:a.from||'', to:a.from||''});write(st);say('رجعت إلى الأصل «'+(a.name||'')+'».');}
+   else say('الأصل «'+(a.name||'')+'» من '+(NAME[a.from]||a.from||'')+(a.origin&&a.origin.projectName?' — مشروع: '+a.origin.projectName:''));
+   return ok;
+  }catch(e){return false;}
+ }
+ function handleOpen(){
+  /* r40: فتح مشروع محفوظ بمعرّفه داخل المحرر — #open=<pj_…> (أصغر جسر: قراءة مشاريع المسار ثم apply) */
+  try{
+   const m=String((typeof location!=='undefined'&&location.hash)||'').match(/^#open=(.+)$/);
+   if(!m)return false;
+   const id=decodeURIComponent(m[1]);
+   const t=openTarget(id, lab);
+   if(!t.ok&&!t.redirect){say('المشروع غير موجود.');return false;}
+   if(t.redirect){try{location.replace(t.redirect);return true;}catch(e){return false;}}
+   try{history.replaceState(null,'',(location.pathname||'')+(location.search||''));}catch(e){try{location.hash='';}catch(x){}}
+   if(typeof apiOf().apply!=='function'){say('افتح النسخة من نافذة «مسار الأصول» ← «المشاريع».');return false;}
+   const p=t.project;
+   let r=null;try{r=apiOf().apply(p.data);}catch(e){r=false;}
+   const done=(ok)=>{try{const st=read();logPush(st, {t:nowISO(), op:'open', id, name:p.name||'', from:p.lab||'', to:lab});write(st);}catch(e){}if(ok)bindCurrent(lab, id);say(ok?('فُتح المشروع «'+(p.name||'')+'».'):'تعذّر فتح المشروع.');};
+   if(r&&typeof r.then==='function'){r.then(v=>done(!!v)).catch(()=>done(false));return true;}
+   done(!!r);return !!r;
+  }catch(e){return false;}
+ }
+ window.HatPipe=api_ref;
+ setTimeout(handleReturn, 600);
+ setTimeout(handleOpen, 650);
+ return {open, draw, close:()=>{try{dlg.close();}catch(e){}}};
+}
+const api_ref={VERSION, KEY, ORDER, NAME, PAGE, KINDS, OP_AR, LOG_MAX, SNAP_MAX, SNAP_BYTES,
+ empty, norm, read, write, uid, inboxKey, accepts, makeItem, decorate, sent, received, produced, saveWork,
+ lastList, assetList, pathOf, returnUrl, trashAsset, restoreTrash, addProject, findProject, copyProject, renameProject, pjKey, keyOf, projIdOf, bindCurrent, currentOf,
+ trashProject, trashList, projectList, labOfPath, mount, openTarget};
+if(typeof globalThis!=='undefined')globalThis.HatPipe=api_ref;
+try{
+ if(typeof document!=='undefined'&&typeof window!=='undefined'){
+  const boot=()=>{try{mount();}catch(e){}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded', boot);else setTimeout(boot, 0);
+ }
+}catch(e){}
+})();
+
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 010 10h-3"/></symbol>
 <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 6l5 5-5 5M20 11H10a5 5 0 000 10h3"/></symbol>
@@ -244,6 +862,19 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset>.sec:not([hidden]){mar
 <div id="app">
   <header id="top">
     <h1 class="sr">مختبر التصميم: ثلاثي الأبعاد</h1>
+    <details class="ds-menu ds-labs">
+      <summary class="ds-iconbtn" aria-label="مختبرات التصميم الستة" title="المختبرات"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <nav class="ds-menu-list ds-labs-list" aria-label="المختبرات الستة">
+        <a class="ds-menu-item" href="/design-lab.html">مختبر التصميم</a>
+        <a class="ds-menu-item" href="/design-lab-images.html">محرر الصور</a>
+        <a class="ds-menu-item" href="/design-lab-layout.html">التخطيط والنشر</a>
+        <a class="ds-menu-item" href="/design-lab-motion.html">الموشن</a>
+        <a class="ds-menu-item" href="/design-lab-video.html">الفيديو</a>
+        <a class="ds-menu-item" href="/design-lab-3d.html" aria-current="page">ثلاثي الأبعاد</a>
+        <hr class="ds-menu-sep">
+        <a class="ds-menu-item" href="/">حتومي — الرئيسية</a>
+      </nav>
+    </details>
     <input id="pname" aria-label="اسم المشروع" maxlength="80" autocomplete="off">
     <span id="save" role="status"></span>
     <button class="ib" id="bUndo" aria-label="تراجع" title="تراجع (Ctrl+Z)"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button>
@@ -416,7 +1047,7 @@ function idb(mode, fn){
 function status(t, err){const e=$('save');e.textContent=t;e.classList.toggle('err', !!err);}
 function queueSave(){dirty=true;status('يحفظ…');clearTimeout(saveT);saveT=setTimeout(saveNow, 400);}
 function saveNow(){
- clearTimeout(saveT);if(!dirty)return saveChain;dirty=false;project.updatedAt=new Date().toISOString();const s=serialize();
+ clearTimeout(saveT);if(!dirty)return saveChain;dirty=false;project.updatedAt=new Date().toISOString();const s=serialize();try{window.HatPipe&&window.HatPipe.saveWork('3d',project);}catch(e){}
  try{localStorage.setItem(KEY, s);localStorage.removeItem(WHERE);status('محفوظ');}
  catch(e){saveChain=saveChain.catch(()=>{}).then(()=>idb('readwrite', st=>st.put(s, LAB))).then(()=>{try{localStorage.removeItem(KEY);localStorage.setItem(WHERE, 'idb');}catch(x){ /* storage blocked */ }status('محفوظ');}).catch(()=>{status('لم يُحفظ', true);toast('تعذر الحفظ التلقائي. احفظ ملف المشروع من القائمة.');});}
  return saveChain;
@@ -442,7 +1073,7 @@ function renderSnaps(){
 function wireSnaps(){$('snapForm').onsubmit=e=>{e.preventDefault();if(project.history.length>=MAX_SNAPS)return;flush();project.history.push({id:uid('s'), name:$('snapName').value.trim()||'لقطة '+(project.history.length+1), at:new Date().toISOString(), data:clone(core(project))});$('snapName').value='';queueSave();renderSnaps();};}
 
 /* === fonts: built in + files the user adds, shared by all labs === */
-const FONTS={ui:"'IBM Plex Sans Arabic','Segoe UI',system-ui,Tahoma,sans-serif", sans:'Tahoma,Arial,sans-serif', arial:'Arial,Helvetica,sans-serif', serif:"Amiri,'Traditional Arabic','Times New Roman',serif", mono:"Consolas,'Courier New',monospace"};
+const FONTS={ui:"'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif", sans:'Tahoma,Arial,sans-serif', arial:'Arial,Helvetica,sans-serif', serif:"Amiri,'Traditional Arabic','Times New Roman',serif", mono:"Consolas,'Courier New',monospace"};
 const FONT_AR={ui:'واجهة', sans:'تاهوما', arial:'أريال', serif:'نسخ', mono:'ثابت العرض'}, faces=new Map(), FONT_FILE=/\.(ttf|otf|woff2?)$/i, lost=new Set();
 const crc=d=>{let c=-1;for(const b of d)c=CRC[(c^b)&255]^(c>>>8);return~c>>>0;};
 const toUrl=(b, type)=>new Promise((res, rej)=>{const r=new FileReader();r.onload=()=>res(r.result.replace(/^data:[^;,]*/, 'data:'+type));r.onerror=()=>rej(r.error);r.readAsDataURL(new Blob([b]));});
@@ -466,13 +1097,14 @@ $('fileFont').onchange=async e=>{const L=[...e.target.files];e.target.value='';f
 const fontField=(S, T, o)=>pickOf(S, T, 'الخط', fontList, n=>n.font, (n, v)=>{if(v==='+'){if(n===T.first())askFont(k=>{for(const q of T.list())if(!o.can||o.can(q))q.font=k;});}else n.font=v;}, o);
 
 /* === things sent from the library page: receive(item) is defined by the page === */
-async function takeInbox(){let L;const k='inbox:'+LAB;try{L=await idb('readonly', s=>s.get(k));if(!L||!L.length)return;await idb('readwrite', s=>s.delete(k));}catch(e){return;}await loadFonts();for(const x of L){try{await receive(x);}catch(e){toast('تعذرت إضافة «'+x.name+'».');}}}
+async function takeInbox(){let L;const k='inbox:'+LAB;try{L=await idb('readonly', s=>s.get(k));if(!L||!L.length)return;await idb('readwrite', s=>s.delete(k));}catch(e){return;}await loadFonts();for(const x of L){try{await receive(x);try{if(window.HatPipe)window.HatPipe.received(x, '3d');}catch(e2){}}catch(e){toast('تعذرت إضافة «'+x.name+'».');}}}
 
 /* a palette from the library becomes the ready colours of every colour field */
 const SWATCH='hatoomi.designlab.swatches', swatches=el('datalist', {id:'swatches'});document.body.append(swatches);
 function setSwatches(L){L=L.filter(c=>c&&HEX.test(c.value)).slice(0, 40);swatches.replaceChildren(...L.map(c=>el('option', {value:c.value, label:String(c.name||c.value).slice(0, 40)})));try{localStorage.setItem(SWATCH, JSON.stringify(L));}catch(e){ /* storage blocked */ }}
 try{setSwatches(JSON.parse(localStorage.getItem(SWATCH))||[]);}catch(e){ /* none saved */ }
-const itemFile=async x=>x.kind==='svg'?new File([x.text], safe(x.name)+'.svg', {type:'image/svg+xml'}):(b=>new File([b], safe(x.name)+'.'+(b.type.split('/')[1]||'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg'), {type:b.type}))(await(await fetch(x.dataUrl)).blob());
+const dataBlob=async u=>{u=String(u||'');if(u.indexOf('data:')!==0){const r=await fetch(u);return await r.blob();}const m=u.match(/^data:([^;,]*)(;base64)?,([\s\S]*)$/i);if(!m)throw new Error('bad data url');const type=m[1]||'application/octet-stream';if(m[2]){const bin=atob(m[3]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type});}return new Blob([decodeURIComponent(m[3])],{type});};
+const itemFile=async x=>x.kind==='svg'?new File([x.text], safe(x.name)+'.svg', {type:'image/svg+xml'}):(b=>new File([b], safe(x.name)+'.'+(b.type.split('/')[1]||'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg'), {type:b.type}))(await dataBlob(x.dataUrl));
 
 /* === theme and page events === */
 function startPage(){
@@ -1160,7 +1792,7 @@ const mb=n=>n<1e6?Math.max(1, Math.round(n/1024))+' ك.ب':show2(n/1048576)+' م
 async function run(title, fn, name, after){menu.close();$('expT').textContent=title;$('expB').style.width=0;$('expS').textContent='نبدأ…';dx.showModal();const at=performance.now(), say1=p=>{$('expB').style.width=p*100+'%';const s=(performance.now()-at)/1000;$('expS').textContent=Math.round(p*100)+'%'+(p>.03&&s>4?' · باقٍ نحو '+Math.max(1, Math.round(s/p-s))+' ثانية':'');};try{const b=await fn(say1);dx.close();if(!b)return toast('أُلغي التصيير.');if(after)return await after(b);download(b, safe(project.name)+name(b));toast('جُهز الملف: '+mb(b.size)+' في '+Math.max(1, Math.round((performance.now()-at)/1000))+' ثانية.');}catch(e){dx.close();toast(/[\u0600-\u06ff]/.test(e.message)?e.message:'تعذر التصيير. جرّب مقاساً أصغر أو جودة أقل.');}}
 $('expX').onclick=()=>{quit=true;};dx.addEventListener('cancel', e=>{e.preventDefault();quit=true;});const qual=s=>+$('xQual').value*(s?4:1), vidExt=b=>b.type==='video/mp4'?'.mp4':'.webm', kNow=()=>+$('xSize').value;
 $('mFrame').onclick=()=>run('نرسم الصورة', tick=>framePNG({k:kNow(), n:qual(true), tick}), ()=>' - '+fmt(T).replace(/[:.]/g, '-')+'.png');$('mVideo').onclick=()=>run('نرسم الفيديو', tick=>exportVideo({k:kNow(), n:qual(), tick}), vidExt);$('mPngs').onclick=()=>run('نرسم الإطارات', tick=>exportPngs({k:kNow(), n:qual(), tick}), ()=>' - frames.zip');
-$('mSend').onclick=()=>run('نرسم الفيديو', tick=>exportVideo({k:kNow(), n:qual(), tick}), null, async b=>{try{const k='inbox:video', L=await idb('readonly', s=>s.get(k))||[];L.push({kind:'image', name:project.name, dataUrl:await toUrl(await b.arrayBuffer(), b.type)});await idb('readwrite', s=>s.put(L, k));localStorage.setItem(PING, String(Date.now()));toast('وصل إلى معمل الفيديو. افتحه لتجده على خط الزمن.');}catch(e){toast('تعذر الإرسال. صدّر الفيديو ثم أضفه هناك.');}});
+$('mSend').onclick=()=>run('نرسم الفيديو', tick=>exportVideo({k:kNow(), n:qual(), tick}), null, async b=>{try{const k='inbox:video', L=await idb('readonly', s=>s.get(k))||[];const it={kind:'image', name:project.name, dataUrl:await toUrl(await b.arrayBuffer(), b.type)};try{if(window.HatPipe)window.HatPipe.decorate(it, {lab:'3d', to:'video', project});}catch(e2){}L.push(it);await idb('readwrite', s=>s.put(L, k));localStorage.setItem(PING, String(Date.now()));toast('وصل إلى معمل الفيديو. افتحه لتجده على خط الزمن.');}catch(e){toast('تعذر الإرسال. صدّر الفيديو ثم أضفه هناك.');}});
 $('mObj').onclick=()=>{menu.close();index();if(project.items.reduce((n, q)=>n+(q.kind==='mesh'&&geoOf(q)?geoOf(q).i.length/3*q.nc*q.nr:0), 0)>1.5e6)return toast('المشهد أكبر من مليون ونصف مثلث. قلّل النسخ أو الدقة أولاً.');download(writeOBJ(), safe(project.name)+'.obj', 'model/obj');toast('جُهز ملف OBJ. الأشكال فقط، بلا خامات.');};
 $('bMenu').onclick=()=>{flush();optionsOf($('xSize'), [...new Set([1, 2, .5, .25, 1920/Math.max(project.w, project.h), 3840/Math.max(project.w, project.h)])].filter(k=>Math.max(...evenK(k))<=Math.min(7680, GPU?GPU.most:0)).sort((a, b)=>b-a).map(k=>{const[w, h]=evenK(k);return[k, w+' × '+h+(k===1?' (الأصلي)':'')];}));if(!menu.dataset.seen){$('xSize').value=1;menu.dataset.seen=1;}const v=canEncode()||!!liveMime(), ok=!!GPU&&!!theCam();$('mVideo').disabled=$('mSend').disabled=!v||!ok;$('mFrame').disabled=$('mPngs').disabled=!ok;$('xNo').hidden=v;menu.showModal();};$('mClose').onclick=()=>menu.close();
 $('mSave').onclick=()=>{menu.close();flush();download(serialize(), safe(project.name)+'.hat3d.json', 'application/json');toast('حُفظ المشهد بمجسماته وصوره.');};let changed=false;const notBlank=()=>changed||undoS.length>0||project.name!=='مشهد بلا اسم';
@@ -1186,7 +1818,37 @@ startPage();new ResizeObserver(()=>{renderOver();touch();}).observe(wrap);new Re
 last=snap();$('pname').value=project.name;renderPlay();openTab(innerWidth>=900?'items':null);render();requestAnimationFrame(fitTime);
 window.Hat3DLab={get project(){return JSON.parse(serialize());}, get steps(){return[undoS.length, redoS.length];}, get time(){return T;}, get playing(){return playing;}, get selection(){return sel;}, get pps(){return pps;}, get head(){return HEAD;}, get frames(){return frameNo;}, get samples(){return count1;}, get calls(){return calls;}, get view(){return{...view};}, get gpu(){const x=gl&&gl.getExtension('WEBGL_debug_renderer_info');return gl?gl.getParameter(x?x.UNMASKED_RENDERER_WEBGL:gl.RENDERER):null;}, ready:loadFonts().then(loadSaved).then(()=>{changed=!!project.updatedAt&&project.updatedAt!==project.createdAt;}).then(takeInbox), importText, goT, play, stop, select:id=>{sel=[id].flat().filter(Boolean);render();}, undo, redo, saveNow, addFiles, framePNG, exportVideo, exportPngs, useScene, applyMove, applyCam, writeOBJ, setView:o=>{Object.assign(view, o);render();},
  /* a finished picture as a plain canvas, for checks */ frame:async(t=T, w=320, n=16)=>{const h=Math.max(2, Math.round(w*project.h/project.w/2)*2);return rendering(w, h, async tg=>{await shoot(tg, t, n);const c=el('canvas', {width:w, height:h});c.getContext('2d').drawImage(cv, 0, 0);return c;});}, handle:k=>{renderOver();const e=$('giz')&&[...$('giz').querySelectorAll('[data-g]')].find(q=>q.dataset.g===k), r=wrap.getBoundingClientRect();if(!e)return null;if(tool==='rotate'){const p=Q.g['r'+AX.indexOf(k)];const q=p[6];return[r.left+q[0], r.top+q[1], ...p.map(z=>[r.left+z[0], r.top+z[1]])];}const b=e.getBoundingClientRect();return[b.left+b.width/2, b.top+b.height/2];}, toPx:p=>{look();const q=toPx(p), r=wrap.getBoundingClientRect();return q&&[r.left+q[0], r.top+q[1]];}};
+window.HatPipeLab={snap:()=>({id:project.id||'', name:project.name, data:serialize()}), apply:s=>importText(s)};
 })();
 </script>
+<style>
+/* r15-a: مناطق لمس - WCAG 2.5.8 */
+input[type=checkbox],input[type=radio]{min-inline-size:24px;min-block-size:24px}
+.chk,.chk.full{min-block-size:44px}
+</style>
+<style>
+/* r15-b: حلقة تركيز للأزرار المولّدة */
+[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+/* r15-b: العناصر اللي عليها onclick بس (div/h/span) بقت أزرار حقيقية للكيبورد */
+(function(){
+  var SEL='[onclick]:not(button):not(a):not(input):not(select):not(textarea):not(summary):not([role])';
+  function fix(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      el.setAttribute('role','button');
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+      if(el.__kbd) return;
+      el.__kbd=1;
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<script src="/ds.js" defer></script>
 </body>
 </html>

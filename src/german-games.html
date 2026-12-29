@@ -4,9 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ألعاب الألمانية A1–B2</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-lat-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:,">
 <!-- Standalone page. Data in the same folder: german-a1a2-words.json (same words as german-trainer.html), german-b1/b2-words.json, german-b1/b2-practice.json and german-games.json. No external libraries. -->
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('hatoomi-german.theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
+<script>/* v1.6.8-r16: start fetching this level's JSON files while the page script is still parsing; getFile() picks them up */
+(function(){try{var st=JSON.parse(localStorage.getItem('hatoomi-german-games.v1')||'null');var L=st&&/^(a1|b1|b2)$/.test(st.level)?st.level:'a1';var f=['german-games.json'].concat(L==='a1'?['german-a1a2-words.json']:['german-'+L+'-words.json','german-'+L+'-practice.json']);window.__pre={};for(var i=0;i<f.length;i++){try{window.__pre[f[i]]=fetch(f[i]);}catch(e){}}}catch(e){window.__pre={};}})();
+</script>
 <style>
 /* ===== Design tokens (the only :root block, same values as german-trainer.html) ===== */
 :root{
@@ -21,7 +31,7 @@
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
   --r1:10px; --r2:16px; --tap:48px;
   --fs-s:.875rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:2rem;
-  --font:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;
+  --font:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
   --shell:720px;
 }
 /* Night values for the same tokens (colours of design-lab.html at night) */
@@ -76,6 +86,10 @@ svg{display:block}
 .today .primary{background:var(--hero-btn);border-color:var(--hero-btn);color:var(--on-hero-btn)}
 .today .big{font-size:var(--fs-xl);font-weight:700;line-height:1.2}
 .notice{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r1);padding:var(--s3)}
+#voice-note{position:fixed;inset-inline:0;bottom:calc(72px + env(safe-area-inset-bottom,0px));margin:0 auto;width:calc(100% - 24px);max-width:var(--shell);z-index:20;box-shadow:0 6px 16px rgb(0 0 0 / .22);font-size:var(--fs-s);pointer-events:none}
+body.in-session #voice-note{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+body.vn-open{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+body.in-session.vn-open{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 
 /* Lists of cards */
 .decks{list-style:none;display:grid;gap:var(--s2);grid-template-columns:minmax(0,1fr)}
@@ -241,10 +255,42 @@ select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (min-width:640px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}.memo{grid-template-columns:repeat(4,minmax(0,1fr))}.badges{grid-template-columns:repeat(5,minmax(0,1fr))}.cards:not(.pics){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:359px){.stat{flex-direction:column;gap:0;text-align:center;padding:var(--s2) var(--s1)}.tip{width:88px}}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .45s cubic-bezier(.3,1.6,.6,1) backwards}.pop:nth-child(2){animation-delay:.15s}.pop:nth-child(3){animation-delay:.3s}@keyframes pop{from{transform:scale(.2);opacity:0}}.node.now{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px var(--gold-soft)}}}
+
+/* v1.6.8-r14: hover and press states (audit 14:12). Colours unchanged. */
+button{transition:background-color .15s,border-color .15s,transform .08s,filter .12s}
+button:active{transform:scale(.97);filter:brightness(.95)}
+.primary:hover{background:var(--accent-dark)}
+.primary:active{background:var(--accent-dark);transform:scale(.97)}
+.primary:disabled:active{transform:none;filter:none}
+.today .primary:hover{filter:brightness(.92)}
+.today .primary:active{filter:brightness(.88);transform:scale(.97)}
+.seg button:hover{background:var(--panel)}
+.seg button:active{transform:scale(.97)}
+.types button:hover,.umlauts button:hover,.options button:hover{background:var(--panel2)}
+nav button:hover{background:var(--accent-soft)}
+nav button:active{transform:scale(.97)}
+</style>
+<link rel="stylesheet" href="/ds.css">
+<style id="v4-page">/* Hatoomi UI layer v4 — german-games.html (2026-12-27) */
+html.ds-v4-german{--v4-page:1}
+html.ds-v4-german main{max-width:780px;margin-inline:auto;padding-inline:14px}
+html.ds-v4-german .panel{border-radius:16px}
+html.ds-v4-german .prompt{font-size:1.14em;line-height:1.75}
+html.ds-v4-german .fb{border-inline-start:4px solid var(--accent)}
+html.ds-v4-german .seg button,html.ds-v4-german .btn{min-height:44px;border-radius:12px}
+html.ds-v4-german .num,html.ds-v4-german .score{font-variant-numeric:tabular-nums}
+html.ds-v4-german nav>div{max-width:480px;margin-inline:auto}
+html.ds-v4-german [lang="de"],html.ds-v4-german [dir="ltr"]{unicode-bidi:isolate}
+html.ds-v4-german table{font-variant-numeric:tabular-nums}
+
+html.ds-v4-german body:not(.in-session){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html.ds-v4-german .build-foot{display:block;text-align:center;font-size:12px;line-height:1.6;color:var(--muted);padding:12px 12px 6px;direction:rtl}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<footer class="build-foot" aria-label="رقم البناء">حتومي · بناء r23</footer>
+
 <nav id="nav" aria-label="التنقل الرئيسي"></nav>
 <noscript><p style="padding:16px">تحتاج هذه الصفحة إلى تفعيل JavaScript.</p></noscript>
 
@@ -322,6 +368,8 @@ const shelf = {
 };
 async function getFile(name) {
   if (picked[name]) return picked[name];
+  const pre = window.__pre && window.__pre[name];
+  if (pre) { delete window.__pre[name]; try { const r = await pre; if (r && r.ok) return await r.json(); } catch { /* fall through */ } }
   if (location.protocol !== 'file:') {
     try { const r = await fetch(name); if (r.ok) return await r.json(); } catch { /* offline: try the saved copy */ }
   }
@@ -427,16 +475,29 @@ const audioRow = text => h('div', { cls:'audio' },
   btn('استمع بالسرعة العادية', () => speak(text), 'with-icon', svg(ICON.sound), 'استمع'),
   btn('استمع ببطء', () => speak(text, true), '', 'ببطء'));
 const soundBtn = (text, name) => btn('استمع إلى ' + name, () => speak(text), 'icon ghost', svg(ICON.sound));
-function voiceNotice() {
-  const text = noVoice() ? 'لا يوجد صوت ألماني على هذا الجهاز، لذلك يظهر المعنى أو النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام في جهازك.'
+function voiceNoteText() {
+  return noVoice() ? 'لا يوجد صوت ألماني على هذا الجهاز، لذلك يظهر المعنى أو النص المكتوب بدل الصوت. لتشغيل النطق أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام في جهازك.'
     : voiceState === 'unknown' && waited ? 'لم نجد قائمة أصوات على هذا الجهاز. إن لم تسمع شيئًا فاستعمل زر التلميح في التمارين، أو أضِف اللغة الألمانية من إعدادات تحويل النص إلى كلام.' : '';
+}
+function voiceNotice() {
+  const text = voiceNoteText();
   return h('p', { id:'voice-note', cls:'notice', role:'status', hidden:!text }, text);
 }
-// Calls redraw() when the voice list arrives later. If it is still empty after 3 seconds, only the notice is updated.
-function watchVoices(redraw) {
-  const refresh = () => { const before = voiceState; pickVoice(); if (voiceState !== before) redraw(); };
+// v1.6.8-r16: the notice is a fixed bottom bar outside the layout flow; it is patched in place and never inserted or redrawn after first paint.
+function paintVoiceNote() {
+  const n = document.getElementById('voice-note');
+  if (!n) { document.body.classList.remove('vn-open'); return; }
+  const text = voiceNoteText();
+  if (n.textContent !== text) n.textContent = text;
+  n.hidden = !text;
+  document.body.classList.toggle('vn-open', !!text);
+}
+
+// v1.6.8-r16: the voice list never redraws the screen; it only patches the fixed notice bar in place.
+function watchVoices() {
+  const refresh = () => { const before = voiceState; pickVoice(); if (voiceState !== before) paintVoiceNote(); };
   pickVoice(); synth?.addEventListener?.('voiceschanged', refresh);
-  setTimeout(() => { waited = true; refresh(); $('voice-note')?.replaceWith(voiceNotice()); }, 3000);
+  setTimeout(() => { waited = true; refresh(); paintVoiceNote(); }, 3000);
 }
 
 /* ----- Reasons for typing mistakes ----- */
@@ -915,7 +976,7 @@ const lineText = l => l.pre + l.opts[0] + l.post;
 // i already points to the next question while the answer is shown, so leaving at any moment is safe.
 let session = null, play = null, topic = '';
 const leave = () => go(session?.back || '');
-function run(s) { session = Object.assign({ L:state.level, i:0, ok:0, no:0, xp:0, combo:0, miss:[], back:'' }, s); if (s.kind === 'station') { state.runs[state.level] = session; save(); } go('run'); }
+function run(s) { session = Object.assign({ L:state.level, i:0, ok:0, no:0, xp:0, combo:0, miss:[], back:'' }, s, { total:(s.qs || []).length }); if (s.kind === 'station') { state.runs[state.level] = session; save(); } go('run'); }
 const startStation = st => run({ kind:'station', id:st.id, title:`${st.deck.ar}، المحطة ${st.no}`, qs:stationQs(st) });
 const startPractice = () => run({ kind:'practice', title:'كلماتك الضعيفة', qs:ask(weakest(db().words, 8), shuffle(['mean', 'word', 'gap', 'hear', 'type', 'art'])) });
 const canPractise = () => db().words.filter(seen).length >= 4;
@@ -937,7 +998,7 @@ function answered(q, ok, info) {
   save();
 }
 function sessionBar() {
-  const s = session, all = s.qs.length, at = Math.min(s.i, all);
+  const s = session, all = s.total || s.qs.length, at = Math.min(s.i, all);
   return h('div', { cls:'top' }, btn(s.kind === 'station' ? 'حفظ المكان والعودة إلى المسار' : 'إنهاء والعودة', leave, 'icon', svg(ICON.close)),
     h('div', { cls:'grow' }, h('h1', { tabindex:-1, style:'font-size:1rem' }, s.title), bar(at, all, 'التقدّم')), h('span', { cls:'num muted small' }, `${Math.min(at + 1, all)} من ${all}`), s.kind === 'station' && state.energy && lives());
 }
@@ -949,7 +1010,8 @@ function feedback(ok, info) {
     !info.quiet && h('p', { cls:'muted small' }, w ? [de(w.ex), h('br'), w.tr] : info.ar));
 }
 function sessionScreen() {
-  const s = session, q = s.qs[s.i];
+  const s = session; if (!s.total) s.total = s.qs.length;
+  const q = s.qs[s.i];
   if (!q) { s.end ||= finish(s); return sessionResult(); }
   if (s.kind === 'station' && state.energy && !hearts() && !q.r && q.t !== 'study') return noHearts();
   const box = h('div', { cls:'stack' }); let over = false;
@@ -1015,6 +1077,35 @@ function road(list, now) {
       h('div', { cls:'tip ' + (roadX(i) > 50 ? 'l' : 'r'), 'aria-hidden':'true' }, h('strong', {}, s === now ? 'محطتك الآن' : `المحطة ${s.no}`), h('br'), r ? [1, 2, 3].map(k => h('span', { cls:'stars' }, k <= r.s ? '★' : h('i', {}, '☆'))) : h('span', { cls:'muted' }, what))); })));
 }
 const unitDone = d => d.stations.filter(rec).length;
+/* v1.6.8-r16: compact home index embedded in the page — [deck id, ar, de, words, has story] per level — so the home screen is drawn before the JSON files arrive. */
+const HOME_UNITS = {"a1":[["familie","العائلة والناس","Familie und Menschen",30,1],["wohnen","البيت والأثاث","Haus und Möbel",30,1],["essen","الأكل والشرب","Essen und Trinken",30,1],["stadt","المدينة والمواصلات","Stadt und Verkehr",30,1],["zeit","الوقت والتقويم","Zeit und Kalender",30,1],["koerper","الجسم والصحة","Körper und Gesundheit",30,1],["schule","الدراسة واللغة","Schule und Sprache",30,1],["arbeit","العمل والمهن","Arbeit und Berufe",30,1],["einkaufen","الملابس والتسوق","Kleidung und Einkaufen",30,1],["natur","الطبيعة والطقس والحيوان","Natur, Wetter und Tiere",30,1],["verben","أفعال أساسية","Wichtige Verben",30,1],["adjektive","صفات أساسية","Wichtige Adjektive",30,1]],"b1":[["arbeit","العمل والمهنة","Arbeit und Beruf",100,1],["gesundheit","الصحة","Gesundheit",100,1],["umwelt","البيئة","Umwelt und Natur",100,1],["medien","الإعلام والتقنية","Medien und Technik",100,1],["gesellschaft","المجتمع","Gesellschaft",100,1],["studium","الدراسة","Studium und Bildung",100,1],["reisen","السفر","Reisen und Verkehr",100,1],["gefuehle","المشاعر والعلاقات","Gefühle und Beziehungen",100,1]],"b2":[["arbeit","العمل والمهنة","Arbeit und Beruf",100,1],["gesundheit","الصحة","Gesundheit",100,1],["umwelt","البيئة","Umwelt und Natur",100,1],["medien","الإعلام والتقنية","Medien und Technik",100,1],["gesellschaft","المجتمع","Gesellschaft",100,1],["studium","الدراسة","Studium und Bildung",100,1],["reisen","السفر","Reisen und Verkehr",100,1],["gefuehle","المشاعر والعلاقات","Gefühle und Beziehungen",100,1]]};
+function homeFromUnits(rows) {
+  const L = state.level;
+  const units = rows.map(r => { const deck = { id:r[0], ar:r[1], de:r[2], stations:[] }, n = r[3]; for (let i = 0; i < n; i += STEP) deck.stations.push({ id:`${deck.id}.${i / STEP + 1}`, deck, no:i / STEP + 1, words:new Array(Math.min(STEP, n - i)).fill(null) }); deck.stations.push({ id:deck.id + '.s', deck, no:deck.stations.length + 1, ...(r[4] ? { story:true } : {}) }); return deck; });
+  const all = units.flatMap(u => u.stations), recS = st => state.path[L][st.id];
+  const r = state.runs[L] && all.some(x => x.id === state.runs[L].id) ? state.runs[L] : null;
+  let from = -1, t = -1;
+  all.forEach((st, i) => { const rr = recS(st); if (rr && rr.t > t) { t = rr.t; from = i; } });
+  const now = [...all.slice(from + 1), ...all.slice(0, from + 1)].find(st => !recS(st)) || [...all].sort((a, b) => recS(a).t - recS(b).t)[0];
+  const d = now.deck, x = dayOf(today()), n = streak(), rest = state.goal - x.x, did = all.filter(recS).length;
+  const unitDone = u => u.stations.filter(recS).length;
+  const canP = Object.keys(state.words).filter(id => id.indexOf(L + '.') === 0).length >= 4;
+  const whenReady = fn => () => { ensure(state.level).then(ok => { if (ok) fn(); }); };
+  const text = x.ok ? 'وصلت إلى هدف اليوم. أحسنت!' : n ? `بقيت ${count(rest, 'point')} لتحافظ على سلسلتك` : x.x ? `بقيت ${count(rest, 'point')} على هدف اليوم` : `هدف اليوم ${count(state.goal, 'point')}، أي نحو ${count(state.goal / 20, 'station', true)}`;
+  const stat = (name, cls, ic, value, label, to) => btn(name, () => go(to), 'stat', h('span', { cls }, icon(ic, true)), h('span', {}, h('strong', { cls:'num' }, value), h('span', { cls:'small' }, label)));
+  return { nodes:[
+    header(['ألعاب الألمانية ', de('A1–B2')], 'مسار يومي قصير وألعاب على كلماتك'), levelSeg(), storageNotice(),
+    h('div', { cls:'stats' }, stat(`السلسلة: ${count(n, 'day')}، افتح إنجازاتي`, 'fire', 'flame', String(n), 'السلسلة', 'me'), stat(state.energy ? `القلوب: ${hearts()} من ${FULL}، افتح صفحة القلوب` : 'القلوب متوقفة، افتح صفحة القلوب', 'heart', 'heart', state.energy ? de(`${hearts()}/${FULL}`) : 'بلا حد', 'القلوب', 'hearts'), stat(`مجموع النقاط: ${points()}، افتح إنجازاتي`, 'bolt', 'bolt', String(points()), 'النقاط', 'me')),
+    h('section', { cls:'panel today hero' }, bear(x.ok ? 'proud' : 'happy'), h('div', { cls:'stack' }, h('h2', {}, text), goalBar()),
+      btn(r ? 'أكمل من حيث توقفت' : did === all.length ? 'راجع أقدم محطة' : did ? 'ابدأ المحطة التالية' : 'ابدأ أول محطة', whenReady(() => { if (r) { session = r; go('run'); } else startStation(now); }), 'primary wide'),
+      h('p', { cls:'full center small num' }, `${d.ar}، المحطة ${now.no} من ${d.stations.length}، ` + (r ? `السؤال ${Math.min(r.i + 1, r.qs.length)} من ${r.qs.length}` : 'من 5 إلى 10 دقائق'))),
+    canP && btn('تدريب على كلماتك الضعيفة', whenReady(startPractice), 'wide'), voiceNotice(),
+    h('section', { cls:'panel stack' }, unitHead(d), road(d.stations, now)),
+    h('h2', {}, 'كل الموضوعات'),
+    h('ul', { cls:'decks' }, units.map(u => h('li', {}, btn(`${u.ar}، أكملت ${unitDone(u)} من ${u.stations.length} محطات`, () => go('unit/' + u.id), 'deck', h('span', { cls:'row' }, h('span', { cls:'grow' }, h('strong', {}, u.ar), h('br'), h('span', { cls:'muted small' }, de(u.de))), unitDone(u) === u.stations.length && h('span', { cls:'done' }, 'مكتمل')), bar(unitDone(u), u.stations.length, 'المحطات المكتملة'), h('span', { cls:'small muted num' }, `أكملت ${unitDone(u)} من ${u.stations.length}`))))),
+    h('div', { cls:'links' }, h('a', { cls:'linkbtn', href:'german.html' }, 'العودة إلى الدروس والتدريب'))
+  ] };
+}
 function homeScreen() {
   const r = savedRun(), now = r ? stationOf(r.id) : nextStation(), d = now.deck, x = dayOf(today()), n = streak(), rest = state.goal - x.x, all = db().stations, did = all.filter(rec).length;
   const text = x.ok ? 'وصلت إلى هدف اليوم. أحسنت!' : n ? `بقيت ${count(rest, 'point')} لتحافظ على سلسلتك` : x.x ? `بقيت ${count(rest, 'point')} على هدف اليوم` : `هدف اليوم ${count(state.goal, 'point')}، أي نحو ${count(state.goal / 20, 'station', true)}`;
@@ -1264,7 +1355,7 @@ function route(hash) {
 }
 function show(view, tab, full) {
   dispose = view.dispose || null;
-  $('app').replaceChildren(...view.nodes.flat().filter(Boolean));
+  $('app').replaceChildren(...view.nodes.flat().filter(Boolean)); paintVoiceNote();
   document.body.classList.toggle('in-session', full); $('nav').hidden = full;
   $('nav').replaceChildren(h('div', {}, TABS.map(([to, name]) => { const b = btn(name, () => go(to)); if (to === tab) b.setAttribute('aria-current', 'page'); return b; })));
   scrollTo(0, 0);
@@ -1278,7 +1369,9 @@ function render() {
   if (a !== 'play') play = null;
   if (!session && !play) news = [];
   if (!DB[L]) {
-    show({ nodes:[h('h1', { tabindex:-1, cls:'muted', role:'status' }, 'جارٍ تحميل المستوى…')] }, tab, false);
+    // v1.6.8-r16: draw the home screen at once from the embedded unit index (same markup as homeScreen), before the JSON arrives
+    if (a === '' && HOME_UNITS[L]) show(homeFromUnits(HOME_UNITS[L]), tab, false);
+    else show({ nodes:[h('h1', { tabindex:-1, cls:'muted', role:'status' }, 'جارٍ تحميل المستوى…')] }, tab, false);
     ensure(L).then(ok => { if (L !== state.level) return; if (ok) render(); else show({ nodes:[...filesScreen(FILES(L), render), levelSeg()] }, tab, false); });
     return;
   }
@@ -1290,8 +1383,47 @@ addEventListener('hashchange', render);
 addEventListener('keydown', e => { if (!/^[1-6]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return; $('app').querySelectorAll('.options button:not(:disabled), .arts button:not(:disabled)')[e.key - 1]?.click(); });
 // Another tab changed the progress: reload it so that this tab does not overwrite it
 addEventListener('storage', e => { if (e.key !== KEY || !e.newValue) return; try { const r = clean(JSON.parse(e.newValue)); if (!r) return; const L = state.level; state = r.state; state.level = L; if (session?.kind === 'station' && !session.end) state.runs[L] = session; if (!session && !play) render(); } catch { /* ignore */ } });
-watchVoices(() => { if (!session && !play) render(); });
+watchVoices();
 render();
 </script>
+<script id="r23-lang-dir">
+/* r23: لغة واتجاه المحتوى الأجنبي — النصوص الألمانية/الإنجليزية الخالصة تأخذ lang/dir=ltr،
+   وواجهة الصفحة العربية تبقى RTL. المحتوى داخل iframe لا يرث dir/lang من التطبيق. */
+(function(){
+  var L = /german/i.test(location.pathname) ? 'de' : 'en';
+  try{ document.documentElement.setAttribute('data-content-lang', L); }catch(e){}
+  function latinish(t){
+    var lat = (t.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+    var ar = (t.match(/[\u0600-\u06FF]/g) || []).length;
+    return lat >= 2 && lat >= ar * 2;
+  }
+  function mark(root){
+    try{
+      var all = (root || document).querySelectorAll('h1,h2,h3,h4,h5,p,li,td,th,button,label,summary,option,figcaption,strong,em,b,span,div,a');
+      for (var i = 0; i < all.length; i++){
+        var el = all[i];
+        if (el.getAttribute('lang') === L) continue;
+        if (el.getAttribute('dir') === 'rtl') continue;
+        var anc = el.closest ? el.closest('[lang="' + L + '"]') : null;
+        if (anc && anc !== el) continue;
+        var own = '';
+        for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) own += n.nodeValue;
+        own = own.replace(/\s+/g, ' ').trim();
+        if (own.length < 2 || !latinish(own)) continue;
+        el.setAttribute('lang', L);
+        el.setAttribute('dir', 'ltr');
+      }
+    }catch(e){}
+  }
+  function boot(){
+    mark(document);
+    try{ new MutationObserver(function(){ mark(document); }).observe(document.body, { childList: true, subtree: true }); }catch(e){}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script src="/ds.js" defer></script>
+
+
 </body>
 </html>
