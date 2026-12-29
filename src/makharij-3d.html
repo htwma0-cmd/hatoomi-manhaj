@@ -53,7 +53,10 @@ details summary{min-height:var(--tap);display:flex;align-items:center;cursor:poi
 .letters button{min-height:var(--tap);border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--panel);font-size:20px;font-weight:600;line-height:1;padding:0}
 .letters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 /* stage: always dark, like the photo's own ground */
-.stage{position:relative;background:var(--stage);color:var(--stage-text);border-radius:var(--r-md);overflow:hidden;aspect-ratio:783/715;touch-action:pan-y;cursor:grab}
+.stage{position:relative;background:var(--stage);color:var(--stage-text);border-radius:var(--r-md);overflow:hidden;aspect-ratio:783/715;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.zooms{position:absolute;bottom:var(--sp-2);inset-inline-start:var(--sp-2);display:flex;flex-direction:column;gap:6px} .zooms button{width:44px;height:44px;padding:0;border:1px solid rgba(243,238,226,.28);border-radius:var(--r-sm);background:var(--stage-chip);color:var(--stage-text);font-size:22px;line-height:1}
+.views{display:flex;flex-direction:column;gap:6px} .views .bar{flex-wrap:nowrap} .views .btn{flex:1 1 0;padding:0 6px}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .word{position:absolute;top:var(--sp-2);inset-inline-end:var(--sp-2);padding:0 10px;border-radius:var(--r-sm);background:var(--stage-chip);font-family:var(--font-quran);font-size:32px;line-height:1.75;color:var(--stage-text);pointer-events:none;text-shadow:0 1px 6px #000;font-variant-ligatures:none}
 .word b{font-weight:400;color:var(--hit)}
@@ -66,6 +69,7 @@ details summary{min-height:var(--tap);display:flex;align-items:center;cursor:poi
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-3);border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--panel);font-weight:600;font-size:14px;flex:1 1 auto}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);flex-basis:34%}
 .seg{display:flex;align-items:center;gap:6px;flex:1 1 100%} .seg>span{font-size:var(--fs-sm);color:var(--muted)}
+@media (max-width:379px){.letters{gap:4px}}
 .btn.primary:active,.letters button:active{transform:scale(.97)}
 .btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .insets{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
@@ -85,7 +89,7 @@ html.embed .top{display:none}
 }
 @media (max-width:899px){ .shell{gap:10px;padding-top:10px} .top p{display:none} .top h1{font-size:18px} .now{min-height:64px} .time{height:72px} .colA,.colB{display:contents} .picker{order:-1} .tabs{order:-2} .top{order:-3} .ds-homebar{order:-4} .main{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))} .main .btn{min-height:48px} }
 </style>
-<link rel="stylesheet" href="/ds.css?v=r63">
+<link rel="stylesheet" href="/ds.css?v=r65">
 <style id="v4-page">/* Hatoomi UI layer v4 — makharij-3d.html (2026-12-27) */
 html.ds-v4-makharij{--v4-page:1}
 html.ds-v4-makharij main,html.ds-v4-makharij .wrap{max-width:900px;margin-inline:auto}
@@ -116,11 +120,13 @@ html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-them
     <button type="button" role="tab" data-tab="letters">الحروف</button><button type="button" role="tab" data-tab="mkh">المخارج</button><button type="button" role="tab" data-tab="rules">النون والمدود</button><button type="button" role="tab" data-tab="quiz">اختبرني</button>
   </nav>
   <div class="colA">
-    <div class="stage" id="stage">
-      <canvas id="gl" aria-hidden="true"></canvas><canvas id="ov" role="img" aria-label="مقطع جانبي متحرك للفم والحلق"></canvas>
+    <div class="stage" id="stage" tabindex="0" role="group" aria-label="المجسّم: الأسهم تلف، زائد وناقص للتقريب، Home للزاوية الأصلية">
+      <canvas id="gl" aria-hidden="true"></canvas><canvas id="ov" role="img" aria-label="مجسّم متحرك للوجه والفم والحلق"></canvas>
       <div class="word" id="word"></div>
+      <div class="zooms"><button type="button" id="zin" aria-label="تقريب">+</button><button type="button" id="zout" aria-label="إبعاد">−</button></div>
       <div class="msg" id="msg" hidden></div>
     </div>
+    <div class="views"><div class="bar" role="group" aria-label="زاوية النظر"><button class="btn" type="button" data-view="side">جانبي</button><button class="btn" type="button" data-view="three">مائل</button><button class="btn" type="button" data-view="front">أمامي</button></div><div class="bar" role="group" aria-label="شكل المجسّم"><button class="btn" type="button" data-skin="cut">مقطع</button><button class="btn" type="button" data-skin="glass">جلد شفاف</button><button class="btn" type="button" data-skin="skin">بالجلد</button></div></div>
     <div class="now" id="now"><b id="nowT"></b><span id="nowS"></span></div>
     <div class="time" id="time" role="slider" tabindex="0" aria-label="موضع الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="tl"></canvas></div>
     <div class="bar main">
@@ -137,7 +143,7 @@ html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-them
       <button class="btn" type="button" id="loop" aria-pressed="false">تكرار</button>
       <button class="btn" type="button" id="zoom" aria-pressed="false">قرّب المخرج</button>
       <button class="btn" type="button" id="labels" aria-pressed="true">الأسماء</button>
-      <button class="btn" type="button" id="reset">الزاوية الأصلية</button>
+      <button class="btn" type="button" id="reset">ارجع للأصل</button>
     </div>
     <p class="small muted" id="audioNote" role="status"></p>
   </div>
@@ -151,11 +157,11 @@ html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-them
     <div class="same" id="same" role="group" aria-label="حروف من نفس المخرج" hidden></div>
     <section class="card" id="info" aria-live="polite"></section>
     <div class="card"><div class="key"><span><i style="background:var(--voice)"></i>هواء معه صوت (جهر)</span><span><i style="background:var(--breath)"></i>نَفَس بلا اهتزاز</span><span><i style="background:var(--hit)"></i>موضع المخرج</span></div>
-    <p class="small muted">اسحب المجسّم يمين وشمال عشان تلف الزاوية. التلاوة كلمة كلمة من Quran.com. شكل الحركة رسم تعليمي مبني على وصف المخارج، والزمن محدد من التسجيل نفسه. هو وسيلة شرح، ولا يغني عن السماع من معلّم.</p>
+    <p class="small muted">لف المجسّم بصباع واحد في أي اتجاه، وقرّبه أو حرّكه بصباعين. على الكمبيوتر: اسحب بالماوس، و Shift مع السحب للتحريك، ودوس على المجسّم وبعدها العجلة للتقريب. منظر الوش والأسنان واللسان من قدام رسم تعليمي مبني على نفس الحركة. التلاوة كلمة كلمة من Quran.com. شكل الحركة رسم تعليمي مبني على وصف المخارج، والزمن محدد من التسجيل نفسه. هو وسيلة شرح، ولا يغني عن السماع من معلّم.</p>
     <details><summary>المراجع</summary><p class="small muted">عدد المخارج هنا على اختيار ابن الجزري: خمسة مواضع عامة فيها سبعة عشر مخرجًا. المراجع: المقدمة الجزرية (باب مخارج الحروف)، النشر في القراءات العشر (باب مخارج الحروف)، تحفة الأطفال، المنح الفكرية شرح المقدمة الجزرية.</p></details></div>
   </div>
 </main>
-<footer class="build-foot" aria-label="رقم البناء">حتومي · بناء r59</footer>
+<footer class="build-foot" aria-label="رقم البناء">حتومي · بناء r65</footer>
 
 <script>
 'use strict';
@@ -402,27 +408,29 @@ function blurCanvas(src,r){const c=document.createElement('canvas');c.width=src.
   return cur}
 function cut(img,p,soft){const m=document.createElement('canvas');m.width=W0;m.height=H0;let g=m.getContext('2d');poly(g,p);g.fill();const s=blurCanvas(m,soft);
   const c=document.createElement('canvas');c.width=W0;c.height=H0;g=c.getContext('2d');g.drawImage(img,0,0,W0,H0);g.globalCompositeOperation='destination-in';g.drawImage(s,0,0);return c}
+/* the head without the dark ground round it */
+function ground(c){const g=c.getContext('2d'),m=document.createElement('canvas');m.width=W0;m.height=H0;const h=m.getContext('2d');poly(h,[...SILR.map(q=>[q[1]-1,q[0]]),[-9,830],[-9,292],...SILL.slice(0,-1).reverse().map(q=>[q[1]+1,q[0]]),[150,18],[205,12],[345,-5]]);h.fill();g.globalCompositeOperation='destination-in';g.drawImage(blurCanvas(m,1.5),0,0);g.globalCompositeOperation='source-over';return c}
 function makeBack(img){
   const c=document.createElement('canvas');c.width=W0;c.height=H0;const g=c.getContext('2d');g.drawImage(img,0,0,W0,H0);
   const fill=(p,paint,soft)=>{const m=document.createElement('canvas');m.width=W0;m.height=H0;const h=m.getContext('2d');poly(h,p);h.fill();const s=blurCanvas(m,soft),n=document.createElement('canvas');n.width=W0;n.height=H0;const k=n.getContext('2d');paint(k);k.globalCompositeOperation='destination-in';k.drawImage(s,0,0);g.drawImage(n,0,0)};
-  fill(NECK,k=>{k.fillStyle='#0a0f10';k.fillRect(0,0,W0,H0)},2);
+  {const m=document.createElement('canvas');m.width=W0;m.height=H0;const h=m.getContext('2d');h.fillStyle='#000';poly(h,NECK);h.fill();g.globalCompositeOperation='destination-out';g.drawImage(blurCanvas(m,2),0,0);g.globalCompositeOperation='source-over'}
   fill(TONGUE_HOLE,k=>{const a=k.createLinearGradient(200,0,600,0);a.addColorStop(0,'#401a19');a.addColorStop(.25,'#1f0a0a');a.addColorStop(1,'#120506');k.fillStyle=a;k.fillRect(0,0,W0,H0);const b=k.createLinearGradient(0,380,0,640);b.addColorStop(0,'rgba(0,0,0,.45)');b.addColorStop(1,'rgba(120,45,42,.35)');k.fillStyle=b;k.fillRect(0,0,W0,H0)},5);
   // behind the velum: stretch the wall texture beside it
   fill([[338,262],[298,264],[268,270],[242,284],[216,306],[197,338],[182,366],[173,394],[178,414],[194,422],[210,416],[220,396],[236,370],[256,349],[280,332],[308,320],[340,314]],k=>{const d=document.createElement('canvas');d.width=W0;d.height=H0;const h=d.getContext('2d');h.drawImage(img,150,190,170,60,150,250,200,190);const s=blurCanvas(d,5);k.fillStyle='#3a1514';k.fillRect(0,0,W0,H0);k.globalAlpha=.75;k.drawImage(s,0,0)},4);
-  return c;
+  return ground(c);
 }
 /* GL */
 let gl,prog,loc,TEX={},MESH={},glOK=false;
 const VS='attribute vec3 p;attribute vec2 uv;attribute float a;uniform mat4 m;varying vec2 u;varying float f;void main(){u=uv;f=a;gl_Position=m*vec4(p,1.);}';
-const FS='precision mediump float;varying vec2 u;varying float f;uniform sampler2D t;uniform float rim;void main(){vec4 c=texture2D(t,u);float a=smoothstep(0.,.035,f);if(rim>.5){float e=smoothstep(0.,.05,f)*(1.-smoothstep(.05,.2,f));c.rgb=c.rgb*(.72+.28*smoothstep(0.,.09,f))+c.a*e*vec3(.10,.055,.05);}gl_FragColor=c*a;}';
+const FS='precision mediump float;varying vec2 u;varying float f;uniform sampler2D t;uniform float rim;uniform float op;void main(){vec4 c=texture2D(t,u);float a=smoothstep(0.,.035,f);if(rim>.5){float e=smoothstep(0.,.05,f)*(1.-smoothstep(.05,.2,f));c.rgb=c.rgb*(.72+.28*smoothstep(0.,.09,f))+c.a*e*vec3(.10,.055,.05);}gl_FragColor=c*a*op;}';
 function initGL(img){
   const cv=$('gl'); gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true}); if(!gl)return false;
   const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
   prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
-  loc={p:gl.getAttribLocation(prog,'p'),uv:gl.getAttribLocation(prog,'uv'),a:gl.getAttribLocation(prog,'a'),m:gl.getUniformLocation(prog,'m'),rim:gl.getUniformLocation(prog,'rim')};
+  loc={p:gl.getAttribLocation(prog,'p'),uv:gl.getAttribLocation(prog,'uv'),a:gl.getAttribLocation(prog,'a'),m:gl.getUniformLocation(prog,'m'),rim:gl.getUniformLocation(prog,'rim'),op:gl.getUniformLocation(prog,'op')};
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   const whole=document.createElement('canvas');whole.width=W0;whole.height=H0;whole.getContext('2d').drawImage(img,0,0,W0,H0);
-  const src={back:makeBack(img),tongue:whole,velum:cut(img,VELUM,1.6),upper:cut(img,UPPER,1.6),jaw:cut(img,JAW,1.6)};
+  const src={back:makeBack(img),tongue:whole,velum:cut(img,VELUM,1.6),upper:ground(cut(img,UPPER,1.6)),jaw:ground(cut(img,JAW,1.6))};
   for(const k in src){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src[k]);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);TEX[k]=t}
   const grid=(x0,y0,x1,y1,nx,ny)=>{const r=[],uv=[],a=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const x=lerp(x0,x1,i/nx),y=lerp(y0,y1,j/ny);r.push(x,y);uv.push(x/W0,y/H0);a.push(1)}return mesh(r,uv,a,nx,ny)};
   MESH.back=grid(0,0,W0,H0,64,66);MESH.upper=grid(330,0,W0,420,44,40);MESH.jaw=grid(296,440,W0,H0,60,46);
@@ -431,6 +439,7 @@ function initGL(img){
   MESH.tongue=mesh(uv.slice(),uv,a,nu,nv);
   const vr=[],vu=[],va=[];for(let j=0;j<=10;j++)for(let i=0;i<=24;i++){const q=ribbon(SP0,i/24,(j/10-.5)*2*34);vr.push(q[0],q[1]);vu.push(q[0]/W0,q[1]/H0);va.push(1)}
   MESH.velum=mesh(vr,vu,va,24,10);
+  initSolid();
   return true;
 }
 function mesh(rest,uv,a,nx,ny){
@@ -461,22 +470,184 @@ function shape(o){
   M=MESH.velum;p=M.pos;k=0;const S=mixP(SP0,SP1,o.vel);o.sp=S;for(let j=0;j<=10;j++)for(let i=0;i<=24;i++,k++){const q=ribbon(S,i/24,(j/10-.5)*2*34*(1-.12*o.vel));p[3*k]=q[0];p[3*k+1]=q[1];p[3*k+2]=-1}
 }
 /* camera: x to the right, y down, in photo pixels around a focus point */
-const cam={yaw:0,pitch:0,z:1,fx:W0/2,fy:452,tyaw:0,tpitch:0,tz:1,tfx:W0/2,tfy:452};
+const cam={yaw:0,pitch:0,z:1,fx:W0/2,fy:452,tyaw:0,tpitch:0,tz:1,tfx:W0/2,tfy:452,fz:0,tfz:0};
 let mat=null,vw=1,vh=1;
 function camera(){const s=2/ W0*cam.z,A=vw/vh,D=1900,cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
-  const f=(x,y,z)=>{x-=cam.fx;y-=cam.fy;const x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cp-z1*sp,z2=y*sp+z1*cp;return[x1,y1,z2]};
-  const o=f(cam.fx,cam.fy,0),X=f(cam.fx+1,cam.fy,0),Y=f(cam.fx,cam.fy+1,0),Z=f(cam.fx,cam.fy,1),e=[X,Y,Z].map(q=>q.map((v,i)=>v-o[i]));
+  const f=(x,y,z)=>{x-=cam.fx;y-=cam.fy;z-=cam.fz;const x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cp-z1*sp,z2=y*sp+z1*cp;return[x1,y1,z2]};
+  const o=f(cam.fx,cam.fy,cam.fz),X=f(cam.fx+1,cam.fy,cam.fz),Y=f(cam.fx,cam.fy+1,cam.fz),Z=f(cam.fx,cam.fy,cam.fz+1),e=[X,Y,Z].map(q=>q.map((v,i)=>v-o[i]));
   // clip = [s*x, -s*A*y, 0, 1 - z/D]
-  const row=k=>[e[0][k],e[1][k],e[2][k],-(e[0][k]*cam.fx+e[1][k]*cam.fy)];
+  const row=k=>[e[0][k],e[1][k],e[2][k],-(e[0][k]*cam.fx+e[1][k]*cam.fy+e[2][k]*cam.fz)];
   const rx=row(0),ry=row(1),rz=row(2);
-  mat=new Float32Array(16);for(let c=0;c<4;c++){mat[c*4]=s*rx[c];mat[c*4+1]=-s*A*ry[c];mat[c*4+2]=0;mat[c*4+3]=(c===3?1:0)-rz[c]/D}}
+  mat=new Float32Array(16);for(let c=0;c<4;c++){mat[c*4]=s*rx[c];mat[c*4+1]=-s*A*ry[c];mat[c*4+2]=-rz[c]/1500;mat[c*4+3]=(c===3?1:0)-rz[c]/D}}
 function proj(x,y,z=0){const w=mat[3]*x+mat[7]*y+mat[11]*z+mat[15];return[(( mat[0]*x+mat[4]*y+mat[8]*z+mat[12])/w+1)/2*vw,(1-(mat[1]*x+mat[5]*y+mat[9]*z+mat[13])/w)/2*vh]}
 function drawGL(){
-  gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);gl.clearColor(0.039,.059,.063,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniformMatrix4fv(loc.m,false,mat);
+  gl.uniformMatrix4fv(loc.m,false,mat);
   for(const k of ['back','tongue','velum','jaw','upper']){const M=MESH[k];gl.bindTexture(gl.TEXTURE_2D,TEX[k]);gl.uniform1f(loc.rim,k==='tongue'?1:0);
     const at=(b,l,n,d)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);if(d)gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)};
     at(M.p,loc.p,3,M.pos);at(M.uv,loc.uv,2);at(M.a,loc.a,1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.i);gl.drawElements(gl.TRIANGLES,M.cnt,gl.UNSIGNED_SHORT,0)}
 }
+()=>''
+/* ================= 4b. The solid head: skin, teeth, tongue, palate =================
+   The photo is the cut in the middle (z = 0). These meshes stand around it and follow the same pose.
+   Skin: rows run down the midline outline of the photo, columns run round the head.
+   Row: x, y on the midline; b = face without the feature, f = half width of the feature; w,s,k = side width, side x, back x; r = how much the row rises toward the ear. */
+const SKU=[[588,40,585,30,242,215,-215,0],[634,50,592,32,248,215,-220,0],[668,100,606,36,257,215,-225,0],[698,140,615,42,263,215,-225,0],[733,180,622,52,266,215,-222,0],[744,200,626,58,267,215,-218,0],[747,219,629,62,267,215,-212,0],[743,240,632,64,266,215,-205,0],[731,257,634,64,265,215,-200,0],[706,270,636,62,264,215,-196,0],[680,281,637,56,264,214,-192,0],[660,290,638,52,263,214,-188,0],[652,304,638,60,263,213,-184,0],[651,322,638,80,262,212,-178,0],[656,342,637,100,261,211,-172,0],[665,358,637,110,260,210,-168,0],[671,374,636,112,260,210,-164,0],[668,388,636,112,260,209,-160,0],[657,400,635,112,259,208,-157,0],[641,407,635,112,259,208,-155,0],[624,407,634,112,259,207,-154,0],[611,398,633,112,259,207,-153,0],[604,378,632,112,259,207,-152,0]];
+const SKL=[[600,476,629,112,259,207,-152,0],[604,458,630,112,259,207,-152,0],[614,447,631,112,259,207,-151,0],[628,444,631,112,259,207,-150,0],[642,447,631,112,258,206,-149,0],[655,457,630,112,258,206,-147,0],[662,472,630,112,257,205,-144,4],[663,489,628,110,255,204,-140,8],[655,502,626,106,253,203,-137,12],[642,515,624,104,251,202,-134,16],[634,533,622,104,248,201,-130,22],[633,549,620,104,245,200,-127,28],[639,570,617,100,241,198,-124,36],[644,592,612,96,236,196,-121,46],[643,617,604,94,230,193,-118,58],[634,643,590,96,223,190,-115,72],[613,669,566,104,215,186,-112,88],[581,686,540,120,208,181,-110,100],[531,697,512,140,202,176,-109,106],[470,704,466,160,197,170,-108,104],[420,711,420,160,193,165,-107,96],[391,722,391,160,190,161,-107,84],[374,737,374,160,188,158,-107,70],[364,756,364,160,188,156,-108,54],[358,785,358,160,190,154,-110,34],[354,815,354,160,194,153,-114,18],[350,860,350,160,204,152,-122,0]];
+const SILL=[[40,120],[60,120],[100,112],[140,95],[180,77],[210,50],[240,34],[270,21],[290,0],[860,-4]];                 // the photo's own back edge
+const SILR=[[0,594],[50,634],[100,668],[140,698],[180,733],[200,743],[220,747],[240,743],[260,730],[270,717],[280,690],[288,664],[300,653],[320,651],[340,655],[360,667],[375,671],[390,666],[400,659],[410,645],[418,622],[430,606],[442,612],[450,645],[460,654],[470,660],[485,663],[500,656],[510,646],[530,635],[550,634],[570,640],[600,644],[620,642],[640,636],[660,624],[670,614],[680,599],[690,574],[700,520],[710,419],[720,383],[740,366],[770,359],[820,350]];
+const lut=(T,y)=>{let i=1;while(i<T.length-1&&T[i][0]<y)i++;const a=T[i-1],b=T[i];return lerp(a[1],b[1],clamp((y-a[0])/(b[0]-a[0]),0,1))};
+/* where each lip row ends at the corner of the mouth */
+const CORU=[[230,230],[290,322],[322,380],[342,410],[358,420],[374,424],[388,426],[407,428]],CORL=[[444,428],[457,430],[472,433],[489,438],[502,447],[533,494],[570,556],[620,620]],MW=112;
+const CHK=[[293,638,263,214,-186],[351,636,261,211,-170],[428,632,259,207,-153],[500,627,257,203,-138],[570,617,248,198,-124],[620,604,239,193,-118]],chk=y=>[1,2,3,4].map(k=>lut(CHK.map(q=>[q[0],q[k]]),y));
+const rows=(T,n)=>{const o=[],m=T.length-1;for(let k=0;k<=n;k++){const s=k/n*m,i=Math.min(m-1,s|0),t=s-i,a=T[Math.max(0,i-1)],b=T[i],c=T[i+1],d=T[Math.min(m,i+2)];o.push(b.map((_,j)=>j<2?.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t):lerp(b[j],c[j],t)))}return o};
+let S3=null;                                                   // solid program and meshes
+let skin='cut';                                                // cut | glass | skin
+const V3='attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute vec3 r;uniform mat4 m;uniform float fz;varying vec3 N;varying vec3 C;varying vec3 R;varying vec3 Q;void main(){vec3 q=vec3(p.xy,p.z*fz);N=vec3(n.xy,n.z*fz);C=c;R=r;Q=q;gl_Position=m*vec4(q,1.);}';
+const F3=`precision highp float;varying vec3 N;varying vec3 C;varying vec3 R;varying vec3 Q;uniform vec3 eye;uniform vec3 lt;uniform float kind;uniform float op;uniform vec2 cut;
+float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){
+ if(Q.z*cut.x>cut.y)discard;
+ vec3 v=normalize(eye-Q),n=normalize(N);bool inside=dot(n,v)<0.;if(inside)n=-n;
+ vec3 alb;float gl=.25,sh=24.,wrap=.35;
+ if(kind<.5){
+  float a=ns(R*.021),b=ns(R*.09),d=ns(R*.42);
+  vec3 g=vec3(ns(R*.42+vec3(.35,0,0))-d,ns(R*.42+vec3(0,.35,0))-d,ns(R*.42+vec3(0,0,.35))-d);
+  n=normalize(n-g*mix(.09,.30,C.x));
+  alb=mix(vec3(.70,.455,.335),vec3(.80,.56,.43),a);alb*=.94+.10*b;alb=mix(alb,vec3(.62,.27,.23)*(.9+.2*d),C.x);
+  gl=mix(.16,.42,C.x);sh=mix(18.,46.,C.x);wrap=.45;alb*=C.y;
+ }else if(kind<1.5){float d=ns(R*.33),e=ns(R*.8);alb=mix(vec3(.60,.25,.24),vec3(.74,.38,.35),d)*(.88+.2*e);gl=.5;sh=38.;n=normalize(n+(vec3(d,e,d)-.5)*.22);alb*=C.y;}
+ else if(kind<2.5){alb=mix(vec3(.70,.58,.45),vec3(.86,.82,.73),C.x);gl=.6;sh=70.;}
+ else{float d=ns(R*.10);alb=mix(vec3(.55,.20,.19),vec3(.70,.32,.30),d);gl=.45;sh=36.;alb*=C.y;}
+ float l=dot(n,lt),w=clamp((l+wrap)/(1.+wrap),0.,1.),up=.5-.5*n.y;
+ vec3 li=vec3(1.18,1.10,1.02)*w*w+vec3(.20,.09,.06)*(1.-abs(l))*(kind<.5?1.:.5)+mix(vec3(.15,.12,.12),vec3(.30,.33,.36),up);
+ float s=pow(max(dot(n,normalize(lt+v)),0.),sh)*gl,f=pow(1.-max(dot(n,v),0.),3.);
+ vec3 col=alb*li+s*vec3(1.,.95,.9)+f*vec3(.10,.12,.13)*(kind<.5?1.:.6);
+ if(kind<.5&&inside)col=vec3(.16,.045,.045)*(.5+w);
+ if(kind>.5)col*=mix(.42,1.,smoothstep(380.,590.,Q.x));
+ col=mix(vec3(.039,.059,.063),col,C.z);
+ float al=op;if(op<.99){al=clamp(op*(.5+1.2*C.x)+f*.8,0.,.92)*C.z;col+=f*vec3(.10,.09,.08);}
+ gl_FragColor=vec4(col*al,al);}`;
+function solid(rest,col,nx,ny,o={}){const n=rest.length/3,idx=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*(nx+1)+i;idx.push(k,k+1,k+nx+1,k+1,k+nx+2,k+nx+1)}
+  return Object.assign({n,nx,ny,rest:new Float32Array(rest),pos:new Float32Array(rest),nor:new Float32Array(n*3),col:new Float32Array(col),idx:new Uint16Array(idx)},o)}
+function upload(M){const b=(t,d,u)=>{const q=gl.createBuffer();gl.bindBuffer(t,q);gl.bufferData(t,d,u||gl.STATIC_DRAW);return q};M.bp=b(gl.ARRAY_BUFFER,M.pos,gl.DYNAMIC_DRAW);M.bn=b(gl.ARRAY_BUFFER,M.nor,gl.DYNAMIC_DRAW);M.bc=b(gl.ARRAY_BUFFER,M.col);M.br=b(gl.ARRAY_BUFFER,M.rest);M.bi=b(gl.ELEMENT_ARRAY_BUFFER,M.idx);return M}
+function normals(M){const p=M.pos,n=M.nor,x=M.idx;n.fill(0);for(let i=0;i<x.length;i+=3){const a=3*x[i],b=3*x[i+1],c=3*x[i+2],ux=p[b]-p[a],uy=p[b+1]-p[a+1],uz=p[b+2]-p[a+2],vx=p[c]-p[a],vy=p[c+1]-p[a+1],vz=p[c+2]-p[a+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;for(const k of [a,b,c]){n[k]+=nx;n[k+1]+=ny;n[k+2]+=nz}}
+  if(M.wrap){const w=M.nx;for(let j=0;j<=M.ny;j++){const a=3*j*(w+1),b=a+3*w;for(let k=0;k<3;k++)n[a+k]=n[b+k]=n[a+k]+n[b+k]}}
+  if(M.seam)for(let j=0;j<=M.ny;j++){n[3*j*(M.nx+1)+2]=0;n[3*(j*(M.nx+1)+M.nx)+2]=0}
+  const s=M.out||1;for(let i=0;i<n.length;i+=3){const l=s/(Math.hypot(n[i],n[i+1],n[i+2])||1);n[i]*=l;n[i+1]*=l;n[i+2]*=l}}
+/* skin at rest: one side (z >= 0), drawn a second time mirrored */
+function skinSheet(T,ny,low){const R=rows(T,ny),nf=46,nb=16,nx=nf+nb,rest=[],col=[],aux=[];
+  const jl=R.reduce((a,q,j)=>low?(q[1]<R[a][1]?j:a):(q[0]>615&&q[1]>R[a][1]?j:a),low?0:0);
+  for(let j=0;j<=ny;j++){const inn=low?j<=jl:j>=jl;let [x0,y0,b,f,w,sx,kx,r]=R[j];const snap=v=>Math.abs(v-428)<.9?428:v,cor=inn?428:snap(lut(low?CORL:CORU,y0)),mm=low?sst(640,560,y0):sst(240,300,y0),b0=b,w0=w;for(let i=0;i<=nx;i++){let x,z,y=y0;{const zz=i<=nf?(inn?259:w0)*Math.sin(Math.min(1,i/nf*(.45+.55*i/nf))*Math.PI/2):w0,q=chk(lerp(y0,cor,Math.pow(Math.min(1,zz/MW),2.3)));[b,w,sx,kx]=mm>.9999?q:[b0,w0,R[j][5],R[j][6]].map((v,k)=>lerp(v,q[k],mm))}
+    if(i<=nf){const t=i/nf,u=t*(.45+.55*t);z=w*Math.sin(Math.min(1,u)*Math.PI/2);const q=Math.sqrt(Math.max(0,1-Math.pow(z/w,2.15)));x=sx+(b-sx)*q;
+      const e=z/f,nose=!low&&y0<300,fall=nose?Math.exp(-Math.pow(e*1.12,2.6)):lerp(Math.exp(-e*e),Math.pow(Math.max(0,1-e*e),.75),sst(96,110,f)*(1-sst(114,120,f)));
+      x+=(x0-b)*fall;
+      const m=low?sst(640,560,y0):sst(240,300,y0),c=Math.pow(Math.min(1,z/MW),2.3)*m;y=c>.9999?cor:lerp(y0,cor,c);
+      if(!low){ // wings and holes of the nose, the groove over the lip, the fold beside the mouth
+        x+=26*gs(z,y0,57,238,17,24)-9*gs(z,y0,64,206,16,14);const ho=gs(z,y0,27,271,13,9);y-=20*ho;x-=5*ho;x+=2.6*gs(z,y0,13,325,7,24)-2*gs(z,y0,0,326,9,24)}
+      const fx=lerp(70,140,sst(235,440,y0)),fo=low?0:gs(z,0,fx,0,10,1)*sst(232,262,y0)*(1-sst(400,440,y0));const cz=1-sst(330,424,y);x-=3.2*fo*cz;x+=7*gs(z,y0,fx+38,330,42,70)*(low?0:cz);
+      if(low){x-=5*gs(z,y0,0,535,60,14);x+=2.2*(gs(z,y0,24,606,20,26))-1.5*gs(z,y0,0,610,8,18)}
+      y-=r*sst(.12,.95,z/w)}
+    else{const t=(i-nf)/nb*Math.PI/2;z=w*Math.cos(t);x=sx+(kx-sx)*Math.sin(t);y=(mm>.9999?cor:lerp(y0,cor,mm))-(low?r*(1-.35*Math.sin(t)):0)}
+    rest.push(x,y,z);
+    const v=low?sst(503,493,y0)*(1-Math.pow(z/MW,6)):sst(344,356,y0+9*gs(z,0,0,0,9,1)-5*gs(z,0,17,0,9,1))*(1-Math.pow(z/MW,6)),lip=i<=nf?clamp(v,0,1)*(z<MW?1:0):0;
+    let ao=1-.80*(low||i>nf?0:gs(z,y0,27,272,12,9))-.16*(low||i>nf?0:gs(z,y0,72,246,9,20));if(low&&y0>655)ao*=lerp(1,.62,sst(655,700,y0)*(1-sst(740,850,y0)));if(i<=nf&&x0<612&&(low?y0<480:y0>370))ao*=lerp(.35,1,Math.min(1,z/MW));
+    col.push(lip,ao,sst(48,118,y)*(1-sst(815,856,y)));
+    const L=i<=nf?sst(.55,1,z/MW):1,d=cor===428?0:low?Math.max(0,cor-428)*1.2:Math.max(0,428-cor)*1.2,half=.5*L*(1-sst(0,low?90:110,d));
+    aux.push(low?1-half:half, low?0:gs(x0,y0,638,388,42,46)*sst(599,612,x0)*Math.pow(Math.max(0,1-(z/MW)**2),.6)*(i<=nf&&z<MW?1:0), low?gs(x0,y0,630,462,44,44)*sst(591,603,x0)*Math.pow(Math.max(0,1-(z/MW)**2),.6)*(i<=nf&&z<MW?1:0):0, i<=nf?gs(0,y,0,428,1,72)*Math.exp(-Math.pow(z/170,4)):0, 0)}}
+  return solid(rest,col,nx,ny,{aux:new Float32Array(aux),seam:1,low,R,nf,nb,jl})}
+function ear(){const nx=26,ny=22,rest=[],col=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const u=i/nx*2-1,v=j/ny*2-1,a=u*Math.sqrt(1-v*v/2),b=v*Math.sqrt(1-u*u/2),r=Math.hypot(a,b),bk=a<.2?1:sst(.75,.2,a);
+    const lobe=sst(.45,1,b),h=16*Math.exp(-(((r-.86)/.11)**2))*bk*(1-lobe*.7)+11*Math.exp(-(((Math.hypot(a-.12,b+.02)-.50)/.12)**2))*bk-15*gs(a,b,.22,.05,.26,.30)+8*gs(a,b,.62,.05,.10,.16);
+    const x=172+a*58-b*14*(1-lobe),y=168+b*122,e=sst(1,.9,r);rest.push(x,y,262+(12+h)*e+(1-sst(-1,.75,a))*42*e-26*(1-e));col.push(0,clamp(.86+h/60-.35*gs(a,b,.25,.05,.22,.26),.3,1.05),sst(48,118,y))}
+  return solid(rest,col,nx,ny,{})}
+/* teeth: rounded blocks set along two arches */
+const ARU={cx:402,a:180,b:116,w:[38,29,34,31,31,45,42],top:356,bot:[409,404,411,403,401,399,397],d:[13,12,15,19,21,24,24]},ARL={cx:400,a:172,b:106,w:[24,27,31,31,32,48,46],top:506,bot:[457,459,457,461,463,464,465],d:[11,11,14,17,19,23,23]};
+function arch(A,len){let s=0,x=A.cx+A.a,z=0,f=0;while(s<len&&f<1.62){f+=.004;const X=A.cx+A.a*Math.cos(f),Z=A.b*Math.sin(f);s+=Math.hypot(X-x,Z-z);x=X;z=Z}const tx=-A.a*Math.sin(f),tz=A.b*Math.cos(f),l=Math.hypot(tx,tz);return[x,z,tx/l,tz/l]}
+function teeth(A){const out=[];let s=0;A.w.forEach((w,i)=>{const [x,z,tx,tz]=arch(A,s+w/2);s+=w;const nx=12,ny=9,rest=[],col=[],mol=i>4,h=Math.abs(A.top-A.bot[i]),dir=Math.sign(A.bot[i]-A.top);
+    for(let j=0;j<=ny;j++)for(let k=0;k<=nx;k++){const v=j/ny,a=k/nx*2*Math.PI,pw=(q,e)=>Math.sign(q)*Math.pow(Math.abs(q),e),cap=v>.72?Math.sqrt(Math.max(0,1-((v-.72)/.28)**2)):1,neck=lerp(.80,1,sst(0,.5,v)),e=.55;
+      const thin=mol?1:lerp(1,.42,v),L=w*.485*neck*(cap*.35+.65*(v===1?0:Math.pow(cap,.35)))*pw(Math.cos(a),e),D=A.d[i]*thin*neck*(v===1?0:Math.pow(cap,.6))*pw(Math.sin(a),e);
+      rest.push(x+tx*L-tz*D*-1,A.top+dir*(h*(v>.72?.72+.28*Math.sin((v-.72)/.28*Math.PI/2):v)) ,z+tz*L+ -tx*D);col.push(sst(-.1,.45,v),1,1)}
+    out.push(solid(rest,col,nx,ny,{wrap:1}))});return join(out)}
+function join(l){const M={rest:[],col:[],idx:[]};let o=0;for(const m of l){normals(m);M.rest.push(...m.rest);M.col.push(...m.col);M.idx.push(...Array.from(m.idx,i=>i+o));o+=m.n}
+  const n=o,r=new Float32Array(M.rest),nor=new Float32Array(l.reduce((a,m)=>(a.push(...m.nor),a),[]));return{n,rest:r,pos:new Float32Array(r),nor,fix:1,col:new Float32Array(M.col),idx:new Uint16Array(M.idx)}}
+function gum(A,y,ry,rx){const nx=10,ny=40,rest=[],col=[];const tot=A.w.reduce((a,b)=>a+b);for(let j=0;j<=ny;j++){const [x,z,tx,tz]=arch(A,j/ny*tot);for(let k=0;k<=nx;k++){const a=k/nx*2*Math.PI,D=rx*Math.cos(a)*(1+.5*j/ny);rest.push(x+tz*D,y+ry*Math.sin(a),z-tx*D);col.push(0,1,1)}}return solid(rest,col,nx,ny,{wrap:1})}
+function vault(){const nx=30,ny=30,rest=[],col=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const x=lerp(300,578,j/ny),t=i/nx*2-1,c=lut(CEIL,x),q=Math.max(0,1-((x-402)/180)**2),w=x<402?112:116*Math.sqrt(q),edge=lerp(352,350,j/ny);rest.push(x,lerp(c,Math.max(c,edge),Math.pow(Math.abs(t),2.6))+1.6*Math.sin(x*.32)*sst(470,520,x)*(1-Math.abs(t)),t*w);col.push(0,1,1)}return solid(rest,col,nx,ny,{})}
+const TNX=60,TNZ=22;
+function tongueMesh(){const N=(TNX+1)*(TNZ+1);return solid(new Array(N*3).fill(0),Array.from({length:N*3},(_,i)=>1),TNX,TNZ,{wrap:1,live:1})}
+function initSolid(){
+  const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,V3));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,F3));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const L={};for(const k of ['p','n','c','r'])L[k]=gl.getAttribLocation(p,k);for(const k of ['m','fz','eye','lt','kind','op','cut'])L[k]=gl.getUniformLocation(p,k);
+  const up=skinSheet(SKU,58,0),lo=skinSheet(SKL,62,1),v=solid(new Array(25*13*3).fill(0),new Array(25*13*3).fill(1),24,12,{live:1,wrap:0});
+  S3={p,L,up,lo,ear:ear(),tu:teeth(ARU),tl:teeth(ARL),gu:gum(ARU,352,13,12),gl:gum(ARL,511,12,11),pal:vault(),to:tongueMesh(),ve:v,sect:null};
+  for(const k of ['up','lo','ear','tu','tl','gu','gl','pal','to','ve'])upload(S3[k]);
+  // normals must look outward: test one known vertex of each
+  const flip=(M,i,f)=>{normals(M);M.out=f(M.pos,M.nor,i*3)<0?-1:1;normals(M)};flip(S3.up,8*(S3.up.nx+1)+20,(p,n,i)=>n[i]);flip(S3.lo,40*(S3.lo.nx+1)+20,(p,n,i)=>n[i]);flip(S3.ear,11*27+13,(p,n,i)=>n[i+2]);flip(S3.pal,15*31+15,(p,n,i)=>n[i+1]);
+  for(const k of ['gu','gl'])normals(S3[k]); for(const k of ['up','lo','ear','tu','tl','gu','gl','pal','to','ve'])S3[k].dirty=1;
+  for(const M of [S3.tu,S3.tl]){let s=0;for(let i=0;i<130;i++)s+=M.nor[3*i+1]*(M===S3.tu?1:-1)*(M.col[3*i]>.9?1:0);if(s<0)for(let i=0;i<M.nor.length;i++)M.nor[i]*=-1}
+}
+/* move the skin and the organs with the pose */
+function shapeSolid(o){const J=o.jaw,rd=clamp(o.pr/25,-.3,1),half=skin==='cut',lift=half?0:10*clamp(((446+jawD(630,446,J)[1]-o.ll)-(407+o.ul)-10)/24,0,1)*(1-clamp(rd,0,1));
+  for(const M of [S3.up,S3.lo]){const r=M.rest,p=M.pos,a=M.aux,w=M.nx+1;for(let i=0;i<M.n;i++){let x=r[3*i],y=r[3*i+1],z=r[3*i+2];const c=i%w;
+      if(half&&c>M.nf){const k=M.R[(i/w)|0],t=(c-M.nf)/M.nb*Math.PI/2;x=k[5]+(lut(SILL,y)-k[5])*Math.sin(t)}
+      const d=jawD(x,y,J),jw=a[5*i],u=a[5*i+1],l=a[5*i+2],m=a[5*i+3];
+      p[3*i]=x+d[0]*jw+o.pr*u+(o.pr-o.bk)*l+(rd>0?4*rd*m:0);p[3*i+1]=y+d[1]*jw+(o.ul-lift)*u-(o.ll-lift*.5)*l;p[3*i+2]=z*(1-(rd>0?.40:.30)*rd*m)}normals(M)}
+  {const A=S3.up,B=S3.lo,w=A.nx+1;for(let c=0;c<w;c++){if(c<=A.nf&&A.rest[3*(A.jl*w+c)+2]<MW*.97)continue;const n=[0,0,0],on=[];for(const M of [A,B])for(let j=0;j<=M.ny;j++){const q=3*(j*w+c);if(Math.abs(M.rest[q+1]-428)<1.6){on.push([M,q]);for(let k=0;k<3;k++)n[k]+=M.nor[q+k]}}const l=Math.hypot(...n)||1;for(const [M,q] of on)for(let k=0;k<3;k++)M.nor[q+k]=n[k]/l}}
+  for(const M of [S3.tl,S3.gl]){const r=M.rest,p=M.pos;for(let i=0;i<M.n;i++){const d=jawD(577,r[3*i+1],J),k=sst(200,577,r[3*i]);p[3*i]=r[3*i]+d[0]*k;p[3*i+1]=r[3*i+1]+d[1]*k;p[3*i+2]=r[3*i+2]}}
+  { // tongue: the outline of the pose, rounded toward both sides
+    const M=S3.to,p=M.pos,R=M.rest,T=curve(o.t,TNX-12),b=o.t[0],e=o.t[o.t.length-1],n=T.length,fl=jawD(450,600,J)[1];for(let k=1;k<=12;k++)T.push([lerp(e[0],b[0],k/12),lerp(e[1],b[1],k/12)+fl*.4]);
+    let tip=0;for(const q of T)if(q[0]>tip)tip=q[0];const cx=405,cy=505,v=o.pal;let i=0;
+    for(let j=0;j<=TNZ;j++){const s=j/TNZ*2-1,g=Math.pow(Math.max(0,1-Math.pow(Math.abs(s),2.6)),.5);for(let k=0;k<=TNX;k++,i++){const q=T[k],x=cx+(q[0]-cx)*lerp(.55,1,g),up=sst(505,430,q[1]),near=sst(tip-105,tip,q[0]),wd=lerp(100,46,near*near)*lerp(.72,1,sst(205,300,q[0]));
+        let y=cy+(q[1]-cy)*g;y+=up*(9*(v[4]||0)*Math.exp(-((s/.22)**2))-9*(v[1]||0)*Math.exp(-(((Math.abs(s)-.72)/.2)**2))+(o.q.lat?16*Math.exp(-(((Math.abs(s)-.75)/.25)**2)):0)+3.5*Math.exp(-((s/.10)**2)));
+        const zz=Math.sin(s*Math.PI/2)*wd;p[3*i]=x-(1-Math.sqrt(1-Math.min(.98,s*s)))*near*34;p[3*i+1]=y;p[3*i+2]=zz;R[3*i]=k*9;R[3*i+1]=q[1]*.2;R[3*i+2]=s*100;M.col[3*i+1]=lerp(.55,1,up)}}
+    normals(M);if(M.out==null){const c=3*(((TNZ/2)|0)*(TNX+1)+30);M.out=M.nor[c+1]*(p[c+1]-cy)<0?-1:1;normals(M)}}
+  { // velum: a flap that ends in the uvula
+    const M=S3.ve,p=M.pos,R=M.rest;let k=0;for(let j=0;j<=12;j++){const a=j/12*2*Math.PI;for(let i=0;i<=24;i++,k++){const u=i/24,q=ribbon(o.sp,u,Math.sin(a)*lerp(15,17,u)*(u>.92?Math.sqrt(1-((u-.92)/.0801)**2):1)),w=lerp(104,15,sst(.25,.86,u))*(u>.9?Math.sqrt(1-((u-.9)/.1001)**2*.98):1);p[3*k]=q[0];p[3*k+1]=q[1]+(1-sst(.3,.8,u))*Math.abs(Math.cos(a))*26;p[3*k+2]=Math.cos(a)*w;R[3*k]=q[0];R[3*k+1]=q[1];R[3*k+2]=p[3*k+2]}}
+    normals(M);if(M.out==null){const c=3*(3*25+10);M.out=1;normals(M);const a=ribbon(o.sp,10/24,0);if((p[c]-a[0])*M.nor[c]+(p[c+1]-a[1])*M.nor[c+1]<0)M.out=-1;normals(M)}}
+}
+/* camera place in model space, for light and for knowing which side we look from */
+function eyeAt(){const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),inv=(x,y,z)=>{const y0=y*cp+z*sp,z0=-y*sp+z*cp;return[x*cy-z0*sy,y0,x*sy+z0*cy]};
+  const e=inv(0,0,1900),l=inv(-.42,-.62,.66),n=Math.hypot(...l);return{e:[e[0]+cam.fx,e[1]+cam.fy,e[2]+cam.fz],l:l.map(v=>v/n)}}
+function drawSolid(M,kind,op,flip,cut){const L=S3.L,at=(b,l,d)=>{if(l<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,b);if(d)gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0)};
+  gl.uniform1f(L.kind,kind);gl.uniform1f(L.op,op);gl.uniform1f(L.fz,flip);gl.uniform2f(L.cut,cut[0],cut[1]);
+  at(M.bp,L.p,M.dirty?M.pos:null);at(M.bn,L.n,M.dirty&&!M.fix?M.nor:null);at(M.bc,L.c,M.dirty&&M.live?M.col:null);at(M.br,L.r,M.dirty&&M.live?M.rest:null);M.dirty=0;gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,M.bi);gl.drawElements(gl.TRIANGLES,M.idx.length,gl.UNSIGNED_SHORT,0)}
+const NOCUT=[0,1];
+function drawAll(){
+  const E=eyeAt(),side=E.e[2]>=0?1:-1,ob=Math.abs(Math.cos(cam.yaw)*Math.cos(cam.pitch)),L=S3.L;
+  gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);gl.clearColor(0.039,.059,.063,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const use3=()=>{gl.useProgram(S3.p);gl.uniformMatrix4fv(L.m,false,mat);gl.uniform3fv(L.eye,E.e);gl.uniform3fv(L.lt,E.l);gl.enable(gl.DEPTH_TEST);gl.depthMask(true)};
+  const photo=skin==='skin'?0:skin==='cut'?1:sst(.22,.55,ob);           // seen edge on, the cut gives way to the solid organs
+  if(!flat)use3();
+  if(!flat&&!(skin==='cut'&&side>0&&ob>.62)){const cut=skin==='skin'?NOCUT:skin==='cut'?[1,-3]:[side,lerp(200,-3,sst(.3,.62,ob))];
+    drawSolid(S3.pal,3,1,1,cut);drawSolid(S3.gu,3,1,1,cut);drawSolid(S3.gu,3,1,-1,cut);drawSolid(S3.gl,3,1,1,cut);drawSolid(S3.gl,3,1,-1,cut);drawSolid(S3.ve,3,1,1,cut);drawSolid(S3.to,1,1,1,cut);for(const f of [1,-1]){drawSolid(S3.tu,2,1,f,cut);drawSolid(S3.tl,2,1,f,cut)}}
+  const skinParts=(op,sides)=>{for(const f of sides){drawSolid(S3.up,0,op,f,NOCUT);drawSolid(S3.lo,0,op,f,NOCUT);drawSolid(S3.ear,0,op,f,NOCUT)}};
+  if(flat);else if(skin==='cut')skinParts(1,[-1]);else if(skin==='skin')skinParts(1,[1,-1]);
+  if(photo>.01&&(skin==='glass'||side>0)){gl.disable(gl.DEPTH_TEST);gl.useProgram(prog);gl.uniform1f(loc.op,photo);drawGL()}
+  if(skin==='glass'){use3();gl.clear(gl.DEPTH_BUFFER_BIT);gl.colorMask(false,false,false,false);skinParts(.3,[1,-1]);gl.colorMask(true,true,true,true);gl.depthFunc(gl.LEQUAL);skinParts(.3,[1,-1]);gl.depthFunc(gl.LESS)}
+  gl.disable(gl.DEPTH_TEST)}
+/* names for the views where the cut is not seen flat: set in two columns at the edges */
+function solidLabels(o){const out=skin==='skin',jd=jawD(590,462,o.jaw)[1],gap=(446+jawD(630,446,o.jaw)[1]-o.ll)-(407+o.ul),open=!out||gap>16&&o.pr<12;const seen=-Math.sin(cam.yaw)>-.25;let top=[0,999];for(const q of o.surf)if(out?q[0]>top[0]:q[0]>440&&q[1]<top[1])top=q;if(out)top=[top[0]-6,clamp(top[1]-6,416,436)];
+  const L=[[out?'الأنف':'الخيشوم',out?735:560,190,0,-1,1],['الثنايا العليا',600,392,22,1,open],['الشفتان',664,376+o.ul,-34,-1,1],['اللسان',top[0],top[1]+10,-26,-1,open],['اللهاة',o.sp[5][0],o.sp[5][1],0,1,!out],['الثنايا السفلى',588,470+jd,22,1,!out],['الفك',640,600+jd,20,1,1],['الحنجرة',out?356:225,770,0,-1,1]].filter(q=>q[5]&&(seen||!out)).map(q=>({t:q[0],P:proj(q[1],q[2],q[3]),s:q[4]}));
+  for(const s of [-1,1]){const c=L.filter(q=>q.s===s).sort((a,b)=>a.P[1]-b.P[1]);let y=s<0?84:14;for(const q of c){q.y=Math.max(y,q.P[1]);y=q.y+27}}
+  return L.filter(q=>q.P[1]>0&&q.P[1]<vh)}
+/* ready views, and what is seen: the cut, clear skin, or full skin */
+const VIEW={side:[0,0,1,452],three:[-.78,.10,.96,430],front:[-Math.PI/2,0,1,425]};
+const near=(a,b)=>a+2*Math.PI*Math.round((b-a)/(2*Math.PI));
+function setView(v){const q=VIEW[v];if(v==='front'&&skin==='cut')skin='skin';cam.tyaw=near(q[0],cam.tyaw);cam.tpitch=q[1];cam.tz=q[2];cam.tfx=W0/2;cam.tfy=q[3];cam.tfz=0;ui()}
+function setSkin(s){skin=s;if(s==='cut'&&Math.cos(cam.tyaw)<.5)setView('three');ui()}
+function viewNow(){for(const k in VIEW){const q=VIEW[k];if(Math.abs(near(q[0],cam.tyaw)-cam.tyaw)<.12&&Math.abs(q[1]-cam.tpitch)<.12)return k}return ''}
+function zoomBy(f,keep){const z=clamp(cam.tz*f,.7,4.5);cam.tz=z;if(z<1.02&&!keep){cam.tfx=W0/2;cam.tfz=0}ui()}
+function panBy(dx,dy){const k=W0/vw/cam.z;cam.tfx=clamp(cam.tfx-dx*k*Math.cos(cam.tyaw),60,760);cam.tfz=clamp(cam.tfz-dx*k*Math.sin(cam.tyaw),-280,280);cam.tfy=clamp(cam.tfy-dy*k,80,790);kick()}
+function spin(dx,dy){cam.tyaw+=dx/vw*3.4;cam.tpitch=clamp(cam.tpitch+dy/vh*2.2,-1.15,1.15);ui()}
+function gestures(S){const pt=new Map();let old=null,v=[0,0],t=0;S.oncontextmenu=e=>e.preventDefault();
+  const two=()=>{const [a,b]=[...pt.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
+  S.onpointerdown=e=>{if(e.target.closest('button'))return;S.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);v=[0,0];old=pt.size===2?two():null};
+  S.onpointermove=e=>{const q=pt.get(e.pointerId);if(!q)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];pt.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pt.size===2){const n=two();if(old){zoomBy(n.d/old.d,1);panBy(n.x-old.x,n.y-old.y)}old=n}else if(pt.size===1){if(e.shiftKey||e.buttons===2)panBy(dx,dy);else{spin(dx,dy);const w=e.timeStamp-t||16;v=[dx/w,dy/w]}}t=e.timeStamp};
+  S.onpointerup=S.onpointercancel=e=>{if(!pt.delete(e.pointerId))return;if(!pt.size&&!old&&e.timeStamp-t<60&&!matchMedia('(prefers-reduced-motion:reduce)').matches)spin(clamp(v[0],-2,2)*110,clamp(v[1],-1,1)*50);old=null;v=[0,0]};
+  S.addEventListener('wheel',e=>{if(!e.ctrlKey&&document.activeElement!==S)return;e.preventDefault();zoomBy(Math.exp(-e.deltaY*.0015),1)},{passive:false});
+  S.ondblclick=e=>{if(!e.target.closest('button'))setView('side')};
+  S.onkeydown=e=>{if(e.target!==S)return;const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();e.shiftKey?panBy(k[0]*24,k[1]*24):spin(k[0]*vw*.06,k[1]*vh*.06)}else if(e.key==='+'||e.key==='=')zoomBy(1.25);else if(e.key==='-')zoomBy(.8);else if(e.key==='Home'){e.preventDefault();setView('side')}}}
 
 /* ================= 5. Air: follows the real gap between the organs ================= */
 const CEIL=[[210,372],[232,345],[256,328],[300,316],[340,308],[400,300],[440,302],[478,308],[500,318],[520,336],[540,354],[556,366]];
@@ -520,18 +691,20 @@ const COL={voice:'255,198,92',breath:'143,224,255',hit:'95,240,192'};
 function drawOverlay(o,now){
   const g=ov;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,vw,vh);const k=vw/W0*cam.z;
   g.globalCompositeOperation='lighter';
-  for(const q of parts){const m=q.n?o.mn:o.mo;if(!m)continue;const c=along(m,q.s),e=along(m,Math.min(m.len,q.s+4)),dx=e[0]-c[0],dy=e[1]-c[1],l=Math.hypot(dx,dy)||1,w=Math.min(c[2],46)*.36*q.k;
-    const P=proj(c[0]-dy/l*w,c[1]+dx/l*w,-20),side=o.q.lat&&c[2]<12?.35:1,fade=q.a*clamp((m.len-q.s)/90,0,1)*.55*side,r=(q.v?3.1:3.6)*Math.max(.8,k);
+  for(const q of parts){const m=q.n?o.mn:o.mo;if(!m)continue;const c=along(m,q.s);if(skin==='skin'&&(c[0]<655||Math.sin(cam.yaw)>.25))continue;const e=along(m,Math.min(m.len,q.s+4)),dx=e[0]-c[0],dy=e[1]-c[1],l=Math.hypot(dx,dy)||1,w=Math.min(c[2],46)*.36*q.k;
+    const P=proj(c[0]-dy/l*w,c[1]+dx/l*w,skin==='cut'?-20:(q.k*7.3%1)*Math.min(c[2]+8,46)*(q.n?.5:1.1)),side=o.q.lat&&c[2]<12?.35:1,fade=q.a*clamp((m.len-q.s)/90,0,1)*.55*side,r=(q.v?3.1:3.6)*Math.max(.8,k);
     g.fillStyle='rgba('+(q.v?COL.voice:COL.breath)+','+fade*.28+')';g.beginPath();g.arc(P[0],P[1],r*2,0,7);g.fill();
     g.fillStyle='rgba('+(q.v?COL.voice:COL.breath)+','+fade+')';g.beginPath();g.arc(P[0],P[1],r*.75,0,7);g.fill()}
   g.globalCompositeOperation='source-over';
-  const at=o.q.at; if(at&&o.seg){const u=clamp((o.t_-o.seg.a)/.05,0,1)*clamp((o.seg.b-o.t_)/.05,0,1),P=proj(at[0],at[1]),burst=o.rel?clamp((o.t_-o.seg.r)/.09,0,1):0;
+  const at=o.q.at; if(at&&o.seg&&(skin!=='skin'||at[0]>585&&Math.sin(cam.yaw)<.25)){const u=clamp((o.t_-o.seg.a)/.05,0,1)*clamp((o.seg.b-o.t_)/.05,0,1),P=proj(at[0],at[1]),burst=o.rel?clamp((o.t_-o.seg.r)/.09,0,1):0;
     g.lineWidth=2.5;g.strokeStyle='rgba('+COL.hit+','+u*(1-burst*.8)+')';g.beginPath();g.arc(P[0],P[1],(13+burst*26)*Math.max(.8,k),0,7);g.stroke();g.fillStyle='rgba('+COL.hit+','+.20*u*(1-burst)+')';g.fill()}
   if(o.gl===1&&o.seg){const P=proj(222,776);if(P[1]<vh){for(let i=0;i<3;i++){const f=((now/700+i/3)%1);g.strokeStyle='rgba('+COL.voice+','+(1-f)*.7+')';g.lineWidth=1.6;g.beginPath();g.ellipse(P[0],P[1],(10+f*26)*k,(5+f*13)*k,0,0,7);g.stroke()}}}
-  if(showLabels&&!playing){
+  const turned=skin==='skin'||Math.abs(Math.cos(cam.yaw)*Math.cos(cam.pitch))<.62;
+  if(showLabels&&!playing&&turned){g.font='600 12.5px '+css('--font');g.textBaseline='middle';g.textAlign='center';for(const q of solidLabels(o)){const w=g.measureText(q.t).width+14,bx=q.s<0?6:vw-w-(q.y>vh-122?58:6);g.strokeStyle='rgba(243,238,226,.5)';g.lineWidth=1;g.beginPath();g.moveTo(...q.P);g.lineTo(q.s<0?bx+w:bx,q.y);g.stroke();g.fillStyle='#f3eee2';g.beginPath();g.arc(q.P[0],q.P[1],2.4,0,7);g.fill();g.fillStyle='rgba(12,20,20,.80)';g.beginPath();g.roundRect?g.roundRect(bx,q.y-11,w,22,11):g.rect(bx,q.y-11,w,22);g.fill();g.fillStyle='#f3eee2';g.fillText(q.t,bx+w/2,q.y+1)}}
+  if(showLabels&&!playing&&!turned){
     g.font='600 12.5px '+css('--font');g.textBaseline='middle';
     const L=[['الخيشوم',400,200,400,150],['الحنك الأعلى',420,302,420,340,1],['اللهاة',o.sp[5][0]+4,o.sp[5][1],90,430],['اللسان',380,470,380,470],['الثنايا العليا',586,385,700,330],['الثنايا السفلى',577,458+jawD(575,455,o.jaw)[1],700,560],['الشفتان',650,424,722,424],['لسان المزمار',200,570,80,590],['الحنجرة',225,770,90,722],['الفك',545,610,545,610]];
-    for(const [t,x,y,a,b,skip] of L){if(skip)continue;const P=proj(x,y),Q=proj(a,b),w=g.measureText(t).width+14;let bx=clamp(Q[0]-w/2,4,vw-w-4),by=Q[1];if(by>vh-14||by<12)continue;
+    for(const [t,x,y,a,b,skip] of L){if(skip)continue;const P=proj(x,y),Q=proj(a,b),w=g.measureText(t).width+14;const by=Q[1],bx=clamp(Q[0]-w/2,4,vw-w-(by>vh-122?56:4));if(by>vh-14||by<12)continue;
       if(a!==x||b!==y){g.strokeStyle='rgba(243,238,226,.55)';g.lineWidth=1;g.beginPath();g.moveTo(P[0],P[1]);g.lineTo(clamp(Q[0],4,vw-4),by);g.stroke();g.fillStyle='#f3eee2';g.beginPath();g.arc(P[0],P[1],2.4,0,7);g.fill()}
       g.fillStyle='rgba(12,20,20,.80)';g.beginPath();g.roundRect?g.roundRect(bx,by-11,w,22,11):g.rect(bx,by-11,w,22);g.fill();g.fillStyle='#f3eee2';g.textAlign='center';g.fillText(t,bx+w/2,by+1)}
   }
@@ -615,12 +788,12 @@ let err=0;
 function frame(ts){raf=0;try{
   const dt=last?Math.min(.1,(ts-last)/1000):.016;last=ts;let moved=0;
   if(playing){const n=clock();if(n>=win[1]){if(loop&&!document.hidden){play(win[0],win[1])}else{playing=false;stopAudio();tNow=win[1];ui()}}else{const nx=Math.max(win[0],n);moved=nx-tNow;tNow=nx}}
-  let busy=playing;for(const [a,b] of [['yaw','tyaw'],['pitch','tpitch'],['z','tz'],['fx','tfx'],['fy','tfy']]){const d=cam[b]-cam[a];cam[a]+=d*(1-Math.exp(-dt*9));if(Math.abs(d)>(a[0]==='f'?.3:.002))busy=true;else cam[a]=cam[b]}
+  let busy=playing;for(const [a,b] of [['yaw','tyaw'],['pitch','tpitch'],['z','tz'],['fx','tfx'],['fy','tfy'],['fz','tfz']]){const d=cam[b]-cam[a];cam[a]+=d*(1-Math.exp(-dt*9));if(Math.abs(d)>(a[0]==='f'?.3:.002))busy=true;else cam[a]=cam[b]}
   render(tNow,moved>0?moved:0,ts);if(busy)kick();else last=0;
 }catch(e){if(!err++){console.error(e);$('msg').hidden=false;$('msg').textContent='حصل خطأ في الرسم. أعد تحميل الصفحة.'}}}
-let nowKey='';
+let nowKey='',flat=true;
 function render(t,dt,ts){
-  const o=poseAt(K,P,t);o.t_=t;if(glOK){shape(o);camera();drawGL()}else{o.surf=curve(o.t,72);o.sp=mixP(SP0,SP1,o.vel);camera()}
+  const o=poseAt(K,P,t);o.t_=t;if(glOK){shape(o);flat=skin==='cut'&&Math.abs(Math.sin(cam.yaw))<.03&&Math.cos(cam.yaw)>0&&Math.abs(cam.pitch)<.03;if(!flat){shapeSolid(o);for(const k of ['up','lo','tl','gl','to','ve'])S3[k].dirty=1}camera();drawAll()}else{o.surf=curve(o.t,72);o.sp=mixP(SP0,SP1,o.vel);camera()}
   const n=Math.max(1,Math.min(6,Math.ceil(dt/.012)));for(let i=0;i<n;i++)stepAir(o,dt/n,envAt(t));
   if(glOK)drawOverlay(o,ts);drawPalate(o);drawLips(o);drawFolds(o,ts);drawTime(t);
   const s=o.seg,key=s?P.seg.indexOf(s)+(o.rel?'r':''):'_';if(key!==nowKey){nowKey=key;const q=o.q;const it=s&&P.seg.indexOf(s)===W[7]&&W[8]&&W[8].nm;$('nowT').textContent=hide?'أي مخرج هذا؟':it?it:!s?(t<P.start?'استعداد':'راحة'):(q.v?q.n:'حرف '+q.l)+(q.stop?(o.rel?' — الانفكاك':' — الحبس'):'');$('nowS').textContent=hide?'راقب: أين يلمس اللسان؟ أين ينحبس الهواء؟ هل خرج من الأنف؟':!s?PH._.d:(q.stop?(o.rel?q.d1:q.d0):q.d)}
@@ -632,9 +805,9 @@ function drawTime(t){const c=$('tl'),g=c.getContext('2d'),w=c.width/dpr,h=c.heig
   if(cur){g.fillStyle='rgba(255,198,92,.85)';for(let x=0;x<w;x+=2){const tt=a+(1-x/w)*(b-a),i=Math.round(tt/.005),v=cur.env[i]||0,q=v*(h-36)/2;g.fillRect(x,h/2+14-q,1.3,Math.max(1,q*2))}}
   const x=X(t);g.fillStyle='#fff';g.fillRect(x-1,0,2,h)}
 function note(){$('audioNote').textContent=cur?'':'الصوت لم يصل (تحتاج إنترنت). الحركة شغالة بنفس توقيت التلاوة لكن من غير صوت.'}
-function ui(){$('play').textContent=playing?'⏸ إيقاف':hide?'▶ أعد الحركة':'▶ شغّل الكلمة';$('focus').hidden=hide;$('prev').hidden=$('next').hidden=tab==='quiz';document.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rate===rate));$('loop').setAttribute('aria-pressed',loop);$('labels').setAttribute('aria-pressed',showLabels);$('zoom').setAttribute('aria-pressed',cam.tz>1.2);kick()}
+function ui(){$('play').textContent=playing?'⏸ إيقاف':hide?'▶ أعد الحركة':'▶ شغّل الكلمة';$('focus').hidden=hide;$('prev').hidden=$('next').hidden=tab==='quiz';document.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rate===rate));$('loop').setAttribute('aria-pressed',loop);$('labels').setAttribute('aria-pressed',showLabels);{const v=viewNow();document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));document.querySelectorAll('[data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===skin))}$('zoom').setAttribute('aria-pressed',cam.tz>1.2);kick()}
 function setRate(r){rate=r;ui()}
-function focusCam(){if(cam.tz>1.2){const s=P.seg[W[7]],p=PH[s.p].at||[430,400];cam.tfx=clamp(p[0],190,600);cam.tfy=clamp(p[1]+30,190,640)}}
+function focusCam(){if(cam.tz>1.2){const s=P.seg[W[7]],p=PH[s.p].at||[430,400];cam.tfx=clamp(p[0],190,600);cam.tfy=clamp(p[1]+30,190,640);cam.tfz=0}}
 function pick(i){pause();sel=i;W=WORDS[i];P=parse(W);K=tracks(P);parts.length=0;const s=P.seg[W[7]];tNow=s.r?(s.a+s.r)/2:(s.a+s.b)/2;nowKey='';cur=null;
   const o=W[8],wEl=$('word'),L=W[0]==='هـ'?'ه':W[0]==='ء'?'[أإء]':W[0],re=o?new RegExp(o.m+'[\\u064B-\\u0653\\u0670\\u06DF-\\u06ED]*'):new RegExp(L+'[\\u064B-\\u0652\\u0670\\u06DF-\\u06ED]*'),m=W[5].match(re);wEl.textContent='';if(m){const b=document.createElement('b');b.textContent=m[0];wEl.append(W[5].slice(0,m.index),b,W[5].slice(m.index+m[0].length))}else wEl.textContent=W[5];
   wEl.hidden=hide;card();same();paintPicker();remember();focusCam();ui();
@@ -681,9 +854,9 @@ function start(img){
   size();try{glOK=initGL(img)}catch(e){glOK=false}
   if(!glOK){$('msg').hidden=false;$('msg').textContent='المتصفح لا يدعم الرسم ثلاثي الأبعاد. الرسوم الصغيرة والصوت شغالين.'}
   $('play').onclick=()=>playing?pause():hide?playLetter():playWord();$('focus').onclick=playLetter;$('loop').onclick=()=>{loop=!loop;ui()};$('labels').onclick=()=>{showLabels=!showLabels;ui()};
-  $('zoom').onclick=()=>{if(cam.tz>1.2){cam.tz=1;cam.tfx=W0/2;cam.tfy=452}else{cam.tz=1.9;focusCam()}ui()};$('reset').onclick=()=>{cam.tyaw=cam.tpitch=0;cam.tz=1;cam.tfx=W0/2;cam.tfy=452;ui()};
+  $('zoom').onclick=()=>{if(cam.tz>1.2){cam.tz=1;cam.tfx=W0/2;cam.tfy=452;cam.tfz=0}else{cam.tz=1.9;focusCam()}ui()};$('reset').onclick=()=>{skin='cut';setView('side')};
   document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{const p=playing,w=win;setRate(+b.dataset.rate);if(p)play(...w)});
-  let d=null;const S=$('stage');S.onpointerdown=e=>{d=[e.clientX,e.clientY,cam.tyaw,cam.tpitch];S.setPointerCapture(e.pointerId)};S.onpointermove=e=>{if(!d)return;cam.tyaw=clamp(d[2]+(e.clientX-d[0])/vw*1.1,-.5,.5);cam.tpitch=clamp(d[3]+(e.clientY-d[1])/vh*.5,-.2,.2);kick()};S.onpointerup=S.onpointercancel=()=>d=null;
+  gestures($('stage'));document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));document.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>setSkin(b.dataset.skin));$('zin').onclick=()=>zoomBy(1.3);$('zout').onclick=()=>zoomBy(1/1.3);
   let sk=false;const T=$('time');T.onpointerdown=e=>{sk=true;T.setPointerCapture(e.pointerId);seek(e)};T.onpointermove=e=>sk&&seek(e);T.onpointerup=T.onpointercancel=()=>sk=false;
   T.onkeydown=e=>{const k=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(k){e.preventDefault();if(playing)pause();const[a,b]=range();tNow=clamp(tNow+k*.02,a,b);prime();kick()}else if(e.key===' '){e.preventDefault();$('play').click()}};
   addEventListener('resize',()=>{size();kick()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
@@ -716,6 +889,6 @@ function start(img){
   new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
-<script src="/ds.js?v=r63" defer></script>
+<script src="/ds.js?v=r65" defer></script>
 </body>
 </html>
