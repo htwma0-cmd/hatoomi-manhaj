@@ -944,6 +944,7 @@ try{
       <div class="sec" id="w31InfoSec"><h2>معلومات الصورة</h2><div id="w31Info" aria-live="off"></div></div>
       <div class="sec" id="w31ViewSec"><h2>العرض والسجل</h2><div class="lab-seg" role="group" aria-label="أزرار التكبير"><button type="button" class="lab-mini" id="w31Fit">ملاءمة</button><button type="button" class="lab-mini" id="w31Z50">50%</button><button type="button" class="lab-mini" id="w31Z100">100%</button><button type="button" class="lab-mini" id="w31Z200">200%</button></div><div class="lab-seg" style="margin-top:8px"><button type="button" class="lab-mini bad" id="w31ResetFx">أعد ضبط تعديلات كل الطبقات</button></div><p class="note" id="w31ResetSay" role="status" aria-live="polite"></p><p class="note" id="w31ViewNote" style="margin-top:8px">العمل يُحفظ تلقائياً على هذا الجهاز، وكل خطوة تستطيع التراجع عنها.</p></div>
       <div class="sec"><h2>لقطات</h2><form id="snapForm" class="row" style="flex-wrap:nowrap"><input class="in" id="snapName" aria-label="اسم اللقطة" placeholder="اسم اللقطة" maxlength="40" autocomplete="off"><button class="btn main" style="flex:none">احفظ لقطة</button></form><ul id="snapList" style="margin-top:8px"></ul><p class="note" id="snapNote" style="margin-top:8px"></p></div>
+    </div>
     <div class="body" id="t-lib" hidden>
       <div class="sec" id="w31AssetSec" style="margin-top:0;padding-top:0;border-top:0">
         <div class="hd"><h2>مكتبة الأصول</h2><small class="note" id="w31AssetCount" role="status"></small></div>
@@ -958,7 +959,6 @@ try{
       <div id="libList" class="lib-grid" aria-label="عناصر مكتبة التصميم"></div>
       <button class="btn" id="libMore" hidden style="margin-top:8px;width:100%">تحميل المزيد</button>
       <p class="note" style="margin-top:8px">اسحب أي عنصر إلى اللوحة أو اضغطه للإدراج. اللوحات والتدرجات والظلال تُطبَّق على المحدد (أو خلفية اللوحة). كل إضافة خطوة تراجع واحدة.</p>
-    </div>
     </div>
   </section>
 
@@ -1170,7 +1170,6 @@ function boot(key, x) {
 }
 const HatPro = window.HatPro = { lab(k, fn) { labs[k] = fn; }, boot, el, icon, sync, find, act, get commands() { return commands(); }, get spec() { return S; }, get wide() { return isWide; }, drop, closeMenu, ui, keep, run(t) { const c = commands().find(q => q.t === t); if (!c) throw new Error('no command ' + t); if (!okay(c)) return false; act(c); return true; } };
 })();
-
 </script>
 <script id="design-lab-images-pro-inline">
 /* Images lab, professional part: retouching, text and shape layers, layer styles, more adjustments and filters, menus */

@@ -928,7 +928,15 @@ function rgbToHex(r,g,b){return '#'+[r,g,b].map(v=>clamp(Math.round(v),0,255).to
 function rgbToHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);if(mx===r)h=((g-b)/d+(g<b?6:0));else if(mx===g)h=((b-r)/d+2);else h=((r-g)/d+4);h/=6;}return [Math.round(h*360),Math.round(s*100),Math.round(l*100)];}
 function hslToRgb(h,s,l){h=normAngle(h)/360;s=clamp(s/100,0,1);l=clamp(l/100,0,1);if(!s)return [Math.round(l*255),Math.round(l*255),Math.round(l*255)];const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;const f=t=>{t=(t+1)%1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;};return [Math.round(f(h+1/3)*255),Math.round(f(h)*255),Math.round(f(h-1/3)*255)];}
 function fmtColor(hex,mode){const rgb=hexToRgb(hex);if(mode==='rgb')return 'rgb('+rgb.join(', ')+')';if(mode==='hsl'){const h=rgbToHsl(...rgb);return 'hsl('+h[0]+', '+h[1]+'%, '+h[2]+'%)';}return hexNorm(hex)||hex||'#000000';}
-function color2hex(v){v=String(v||'').trim();let m;if((m=v.match(/^rgba?\(([^)]+)\)$/i))){const p=m[1].split(/[,\s\/]+/).map(parseFloat);return rgbToHex(p[0]||0,p[1]||0,p[2]||0);}if((m=v.match(/^hsla?\(([^)]+)\)$/i))){const p=m[1].split(/[,\s\/]+/);return rgbToHex(...hslToRgb(parseFloat(p[0])||0,parseFloat(p[1])||0,parseFloat(p[2])||0));}return hexNorm(v)||null;}
+function color2hex(v){v=String(v||'').trim();let m;if((m=v.match(/^rgba?\(([^)]+)\)$/i))){const p=m[1].split(/[,\s\/]+/).map(parseFloat);return rgbToHex(p[0]||0,p[1]||0,p[2]||0);}if((m=v.match(/^hsla?\(([^)]+)\)$/i))){const p=m[1].split(/[,\s\/]+/);return rgbToHex(...hslToRgb(parseFloat(p[0])||0,parseFloat(p[1])||0,parseFloat(p[2])||0));}return hexNorm(v)||cssColor(v);}
+/* الأسماء (red) وhex بشفافية وكل صيغ CSS: المتصفح نفسه يقرؤها */
+let _cssCx=null;
+function cssColor(v){
+  if(!v||/^(none|transparent|inherit|currentcolor|url\()/i.test(v)||typeof document==='undefined')return null;
+  if(!_cssCx){const c=document.createElement('canvas');_cssCx=c.getContext&&c.getContext('2d');if(!_cssCx)return null;}
+  _cssCx.fillStyle='#010203';_cssCx.fillStyle=v;const a=_cssCx.fillStyle;_cssCx.fillStyle='#030201';_cssCx.fillStyle=v;
+  return a===_cssCx.fillStyle?hexNorm(String(a).replace(/^rgba\(([^)]+),[^,)]+\)$/,'rgb($1)')):null;
+}
 
 /* ---------- المشروع والعناصر ---------- */
 function defFill(color){return {type:'solid',color:color||'#a8481c',opacity:1,stops:[{o:0,c:color||'#a8481c'},{o:1,c:'#f6a35c'}],angle:0,pattern:'dots',patternColor:'#14181c',patternBg:'',image:''};}
@@ -1499,7 +1507,20 @@ function sanitizeSvgText(text){
   const root=doc.documentElement;
   if(!root||root.localName!=='svg')throw new Error('الملف ليس SVG.');
   let count=0;
-  const walk=(node,mx)=>{
+  /* قواعد الأصناف (إليستريتور يصدّر الألوان بها) والتدرجات المعرّفة في الملف */
+  const rules=[];for(const st of Array.from(root.getElementsByTagName('style')))for(const r of String(st.textContent||'').replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{([^}]*)\}/g))for(const q of r[1].split(',')){const m=q.trim().match(/^([a-zA-Z]*)(?:\.([\w-]+))?(?:#([\w-]+))?$/);if(m&&m[0])rules.push({tag:m[1],cls:m[2],id:m[3],d:cssPairs(r[2])});}
+  const byId=id=>{for(const e of Array.from(root.getElementsByTagName('*')))if(e.getAttribute('id')===id)return e;return null;};
+  const paintOf=(ch,up)=>{const c=(ch.getAttribute('class')||'').split(/\s+/),out=Object.assign({},up),own={};
+    for(const k of SVG_INHERIT){const v=ch.getAttribute(k);if(v!==null)own[k]=v;}
+    for(const r of rules)if((!r.tag||r.tag===ch.localName)&&(!r.cls||c.includes(r.cls))&&(!r.id||r.id===ch.getAttribute('id')))Object.assign(own,r.d);
+    Object.assign(own,cssPairs(ch.getAttribute('style')||''));
+    for(const k in own)if(own[k]!=='inherit')out[k]=own[k];
+    out.opacity=num(up.opacity,1)*(own.opacity===undefined?1:num(own.opacity,1));return out;};
+  const gradOf=v=>{const m=/^url\(\s*['"]?#([^'")]+)/.exec(String(v||''));if(!m)return null;let g=byId(m[1]),n=0,st=[];const g0=g;while(g&&n++<5){st=Array.from(g.children||[]).filter(x=>x.localName==='stop');if(st.length)break;g=byId((g.getAttribute('href')||g.getAttributeNS('http://www.w3.org/1999/xlink','href')||'').slice(1));}
+    if(!g0||!st.length||!/Gradient$/.test(g0.localName))return null;const p=(k,d)=>{const x=String(g0.getAttribute(k)||'');return x?parseFloat(x)/(x.endsWith('%')?100:1):d;};
+    const stops=st.map(x=>{const q=paintOf(x,{});const o=String(x.getAttribute('offset')||'0');return{o:clamp(parseFloat(o)/(o.includes('%')?100:1)||0,0,1),c:color2hex(q['stop-color']||x.getAttribute('stop-color')||'#000000')||'#000000'};});
+    return{type:g0.localName==='radialGradient'?'radial':'linear',stops,color:stops[0].c,angle:g0.localName==='radialGradient'?0:Math.round(Math.atan2(p('y2',0)-p('y1',0),p('x2',1)-p('x1',0))*180/Math.PI)};};
+  const walk=(node,mx,up,deep=0)=>{
     const res=[];
     for(const ch of Array.from(node.children||[])){
       const tag=ch.localName;
@@ -1512,17 +1533,22 @@ function sanitizeSvgText(text){
       for(const at of Array.from(ch.attributes||[])){
         const an=at.name.toLowerCase();
         if(an.startsWith('on')||an==='style'&&/url\s*\(\s*['"]?\s*javascript:|expression\s*\(/i.test(at.value))ch.removeAttribute(at.name);
+        if(tag==='use'&&/^#/.test(at.value))continue;
         if((an==='href'||an==='xlink:href')&&!/^\s*(#|data:image\/|data:image\/svg)/i.test(at.value))ch.removeAttribute(at.name);
       }
-      if(['g','svg','a','defs','symbol','switch','clipPath','mask'].includes(tag)){
-        res.push(...walk(ch,m));continue;
+      /* ما يُعرَّف ولا يُرسم لا يُستورد إلا حين يستعمله عنصر use */
+      if(['defs','symbol','clipPath','mask','marker','pattern','linearGradient','radialGradient','filter','title','desc','metadata'].includes(tag))continue;
+      const pt=paintOf(ch,up);if(pt.display==='none'||pt.visibility==='hidden')continue;
+      if(tag==='use'){const ref=byId((ch.getAttribute('href')||ch.getAttributeNS('http://www.w3.org/1999/xlink','href')||'').slice(1));if(ref&&deep<8&&ref!==node&&!ref.contains(ch)){const um=mulTransform(m,[1,0,0,1,num(ch.getAttribute('x'),0),num(ch.getAttribute('y'),0)]);if(ref.localName==='symbol'||ref.localName==='g')res.push(...walk(ref,ref.localName==='g'&&ref.getAttribute('transform')?mulTransform(um,parseTransform(ref.getAttribute('transform'))):um,paintOf(ref,pt),deep+1));else res.push(...walk({children:[ref]},um,pt,deep+1));}continue;}
+      if(['g','svg','a','switch'].includes(tag)){
+        res.push(...walk(ch,m,pt,deep));continue;
       }
-      const el=svgNodeToEl(ch,m);
-      if(el)res.push(el);else res.push(...walk(ch,m));
+      const el=svgNodeToEl(ch,m,pt,gradOf);
+      if(el)res.push(el);else res.push(...walk(ch,m,pt,deep));
     }
     return res;
   };
-  return walk(root,[1,0,0,1,0,0]);
+  return walk(root,[1,0,0,1,0,0],paintOf(root,{}));
 }
 function parseTransform(s){
   let m=[1,0,0,1,0,0];
@@ -1542,24 +1568,30 @@ function parseTransform(s){
 }
 function mulTransform(a,b){return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];}
 function applyM(m,x,y){return [m[0]*x+m[2]*y+m[4], m[1]*x+m[3]*y+m[5]];}
-function svgNodeToEl(ch,m){
+const SVG_INHERIT=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','fill-opacity','stroke-opacity','font-size','font-family','font-weight','text-anchor','color','display','visibility','opacity'];
+function cssPairs(s){const o={};String(s).split(';').forEach(p=>{const i=p.indexOf(':');if(i>0)o[p.slice(0,i).trim().toLowerCase()]=p.slice(i+1).replace(/!important/i,'').trim();});return o;}
+function svgNodeToEl(ch,m,up,gradOf){
   const tag=ch.localName;const attr=k=>ch.getAttribute(k);
   const out={};let el=null;
-  const styleAttr=attr('style')||'';
-  const sty={};styleAttr.split(';').forEach(p=>{const i=p.indexOf(':');if(i>0)sty[p.slice(0,i).trim().toLowerCase()]=p.slice(i+1).trim();});
-  const A=k=>attr(k)!==null?attr(k):(sty[k]!==undefined?sty[k]:null);
-  const fill=color2hex(A('fill')||'')||null;const stroke=color2hex(A('stroke')||'')||null;
-  const sw=num(A('stroke-width'),1);
+  const sty=up||cssPairs(attr('style')||'');
+  const A=k=>sty[k]!==undefined?String(sty[k]):attr(k);
+  const paint=v=>/^currentcolor$/i.test(v||'')?color2hex(A('color')||'#000000'):color2hex(v||'');
+  /* بلا تعبئة مكتوبة: SVG يرسم بالأسود */
+  const fill0=A('fill')===null?'#000000':A('fill'),stroke=paint(A('stroke')),sgrad=gradOf&&gradOf(A('stroke')),fgrad=gradOf&&gradOf(fill0),fill=paint(fill0);
+  const scl=Math.sqrt(Math.abs(m[0]*m[3]-m[1]*m[2]))||1,flat=Math.abs(m[1])<1e-6&&Math.abs(m[2])<1e-6;
+  const sw=num(A('stroke-width'),1)*scl;
   if(tag==='rect'){
     const x=num(A('x')),y=num(A('y')),w=num(A('width')),h=num(A('height')),rx=num(A('rx'),0);
     const s=rx>0?'roundrect':'rect';
     const p0=applyM(m,x,y),p1=applyM(m,x+w,y),p2=applyM(m,x+w,y+h),p3=applyM(m,x,y+h);
     const bb=pointsBBox([p0,p1,p2,p3]);
-    el=makeShape(s,bb.x,bb.y,bb.w,bb.h);if(s==='roundrect')el.rx=rx;
+    if(flat){el=makeShape(s,bb.x,bb.y,bb.w,bb.h);if(s==='roundrect')el.rx=rx*scl;}
+    else{el=mkEl('path',{});el.subpaths=[{closed:true,nodes:[p0,p1,p2,p3].map(p=>node(p[0],p[1]))}];syncPathBox(el);}
   }else if(tag==='circle'||tag==='ellipse'){
     const cx=num(A('cx')),cy=num(A('cy')),rx=tag==='circle'?num(A('r')):num(A('rx')),ry=tag==='circle'?num(A('r')):num(A('ry'));
     const p0=applyM(m,cx-rx,cy-ry),p1=applyM(m,cx+rx,cy+ry);
-    el=makeShape('ellipse',Math.min(p0[0],p1[0]),Math.min(p0[1],p1[1]),Math.abs(p1[0]-p0[0]),Math.abs(p1[1]-p0[1]));
+    if(flat)el=makeShape('ellipse',Math.min(p0[0],p1[0]),Math.min(p0[1],p1[1]),Math.abs(p1[0]-p0[0]),Math.abs(p1[1]-p0[1]));
+    else{const q=.5522847498,v=(x,y)=>[m[0]*x+m[2]*y,m[1]*x+m[3]*y];el=mkEl('path',{});el.subpaths=[{closed:true,nodes:[[1,0,0,1],[0,1,-1,0],[-1,0,0,-1],[0,-1,1,0]].map(([a,b,c,d])=>{const p=applyM(m,cx+a*rx,cy+b*ry),o=v(c*rx*q,d*ry*q);return node(p[0],p[1],-o[0],-o[1],o[0],o[1]);})}];syncPathBox(el);}
   }else if(tag==='line'){
     const a=applyM(m,num(A('x1')),num(A('y1'))),b=applyM(m,num(A('x2')),num(A('y2')));
     el=makeShape('line',Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));el.pts=[a,b];
@@ -1574,10 +1606,10 @@ function svgNodeToEl(ch,m){
   }else if(tag==='text'){
     const txt=Array.from(ch.childNodes).map(n=>n.textContent||'').join('');
     if(txt.trim()){
-      const fs=num(A('font-size'),16);const p=applyM(m,num(A('x'),0),num(A('y'),fs));
+      const fs=num(A('font-size'),16)*scl;const p=applyM(m,num(A('x'),0),num(A('y'),0));
       el=makeText(p[0],p[1]-fs, txt.trim());
       el.size=fs;const ff=A('font-family');if(ff)el.font=ff.replace(/['"]/g,'').split(',')[0].trim();
-      const fw=A('font-weight');if(fw)el.weight=parseInt(fw)||400;
+      const fw=A('font-weight');if(fw)el.weight=parseInt(fw)||(/^bold/i.test(fw)?700:400);
       const ta=A('text-anchor');if(ta)el.align=ta==='middle'?'center':ta==='end'?'right':'left';
       measureTextEl(el);
     }
@@ -1590,9 +1622,13 @@ function svgNodeToEl(ch,m){
     }
   }
   if(!el)return null;
-  if(fill)el.fill=Object.assign(defFill(fill),{type:'solid',color:fill});
-  else if(A('fill')==='none')el.fill={type:'none'};
-  if(stroke&&sw>0){el.stroke=Object.assign(defStroke(),{color:stroke,width:sw});const da=A('stroke-dasharray');if(da)el.stroke.dash=da.split(/[,\s]+/).map(parseFloat).filter(x=>x>0);const lc=A('stroke-linecap');if(lc)el.stroke.cap=lc;const lj=A('stroke-linejoin');if(lj)el.stroke.join=lj;}
+  if(tag==='line')el.fill=Object.assign(defFill(),{type:'none'});
+  else if(fgrad)el.fill=Object.assign(defFill(fgrad.color),fgrad);
+  else if(fill)el.fill=Object.assign(defFill(fill),{type:'solid',color:fill});
+  else if(/^(none|transparent)$/i.test(fill0))el.fill=Object.assign(defFill(),{type:'none'});
+  else el.fill=Object.assign(defFill('#000000'),{type:'solid'});
+  if(el.fill.type!=='none')el.fill.opacity=clamp(num(A('fill-opacity'),1),0,1);
+  if((stroke||sgrad)&&sw>0){el.stroke=Object.assign(defStroke(),{color:stroke||sgrad.color,width:r2(sw),opacity:clamp(num(A('stroke-opacity'),1),0,1)});const da=A('stroke-dasharray');if(da&&da!=='none')el.stroke.dash=da.split(/[,\s]+/).map(x=>parseFloat(x)*scl).filter(x=>x>0);const lc=A('stroke-linecap');if(lc)el.stroke.cap=lc;const lj=A('stroke-linejoin');if(lj)el.stroke.join=lj;}
   else el.stroke.width=0;
   const op=A('opacity');if(op!==null&&num(op,1)<1)el.opacity=clamp(num(op,1),0,1);
   el.name=(el.name||el.type)+' (مستورد)';
