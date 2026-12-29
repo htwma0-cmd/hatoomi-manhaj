@@ -268,7 +268,7 @@
   }
   function frames() {
     document.querySelectorAll('#app iframe').forEach(function (f) {
-      if (!f.deskSeen) { f.deskSeen = true; f.addEventListener('load', function () { dress(f); try { f.contentWindow.addEventListener('keydown', shortcut); f.contentWindow.addEventListener('pagehide', function () { setTimeout(function () { follow(f); }, 0); }); } catch (e) { /* not ours */ } }); follow(f); }
+      if (!f.deskSeen) { f.deskSeen = true; f.addEventListener('load', function () { dress(f); try { f.contentWindow.addEventListener('keydown', shortcut); var place = function () { setTimeout(function () { if (window.W1 && window.W1.frame) window.W1.frame(f.contentWindow); }, 600); }; f.contentWindow.addEventListener('hashchange', place); place(); f.contentWindow.addEventListener('pagehide', function () { setTimeout(function () { follow(f); }, 0); }); } catch (e) { /* not ours */ } }); follow(f); }
       dress(f);
     });
   }

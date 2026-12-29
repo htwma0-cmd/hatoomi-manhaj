@@ -101,7 +101,7 @@ html.desk-on body:not(.chromeless) .qread{right:auto;left:0;border-right:1px sol
 /* A sheet that slides up from the bottom is a phone habit. With room it is a window in the middle */
 @media (min-width:768px){
   html.desk .sheet-bg{align-items:center;padding:24px}
-  html.desk .sheet-bg .sheet{max-width:620px;max-height:86vh;border-radius:var(--r-xl);padding:12px 24px 24px;animation:fadeIn .18s}
+  html.desk .sheet-bg .sheet{max-width:620px;max-height:86vh;border-radius:var(--r-xl);padding:12px 24px 24px;animation:fadeIn var(--dur)}
   html.desk .sheet::before{display:none}
 }
 
@@ -121,7 +121,7 @@ html.desk .shell .sec-title[hidden]{display:none}
 html.desk .panel .sec-title{margin-block-start:0;padding:0;border:0}
 html.desk .shell>[role="alert"]{margin-bottom:var(--desk-gap) !important}
 /* Doors and choices are lines of an index: a name, what it is, and a rule under them */
-html.desk :is(.s7-home-grid,.qhub-grid,.v9-set-list,.w2-gates){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 clamp(24px,3.4vw,48px);margin:0}
+html.desk :is(.s7-home-grid,.qhub-grid,.v9-set-list){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 clamp(24px,3.4vw,48px);margin:0}
 html.desk :is(.s7-hcard,.qhub-door,.v9-set-item){display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:start;gap:0 12px;width:100%;min-width:0;min-height:0;padding:15px 0;border:0;border-block-end:1px solid var(--line);border-radius:0;background:none;box-shadow:none;color:var(--text);text-align:start;cursor:pointer}
 html.desk :is(.s7-hcard .ico,.qhub-ico,.v9-set-item .ico){display:block;width:24px;height:24px;margin:3px 0 0;border-radius:0;background:none;color:var(--accent)}
 html.desk :is(.s7-hcard .ico,.qhub-ico,.v9-set-item .ico) svg{display:block;width:24px;height:24px}
