@@ -32,7 +32,8 @@ self.addEventListener('install', e => {
       while (next < SHELL.length) {
         const u = SHELL[next++];
         if (OPTIONAL_SHELL.indexOf(u) >= 0) continue;
-        try { if (await (isFont(u) ? fc : c).match(u)) continue; } catch (err) {}
+        // the start page is always taken anew, so a slow network never brings the old release back
+        try { if (u !== '/' && await (isFont(u) ? fc : c).match(u)) continue; } catch (err) {}
         let ok = false;
         for (let attempt = 0; attempt < 2 && !ok; attempt++) {
           try {

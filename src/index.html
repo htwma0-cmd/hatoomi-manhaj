@@ -2824,7 +2824,7 @@ else fallback(window.__hatoomiErrMsg || 'ما في استجابة من السك�
 }, 6000);
 try{
 if('serviceWorker' in navigator){
-var swUpdBar=null, swUpdReg=null, swUpdDismissed=false;
+var swUpdBar=null, swUpdReg=null, swUpdDismissed=false, swUpdHad=!!navigator.serviceWorker.controller, swUpdAt=Date.now();
 var swUpdDialogOpen=function(){
 try{ if(document.querySelector && document.querySelector('.sheet-bg,[data-hatdlg],dialog[open]')) return true; }catch(e){}
 try{ if(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('desk-open')) return true; }catch(e){}
@@ -2836,7 +2836,7 @@ try{
 var w=document.createElement('div'); w.id='swUpdBar';
 w.setAttribute('style','position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:85;display:none;gap:6px;align-items:center;max-width:calc(100vw - 24px);direction:rtl');
 var b=document.createElement('button'); b.id='swUpdBtn'; b.type='button'; b.textContent='تحديث جديد جاهز — اضغط للتحديث';
-b.setAttribute('style','padding:10px 16px;border-radius:999px;border:1px solid #2ec495;background:#0b1f18;color:#eaf2ed;font-family:inherit;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer');
+b.setAttribute('style','padding:10px 16px;border-radius:var(--r-md);border:1px solid var(--accent);background:var(--text);color:var(--bg);font-family:inherit;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer');
 b.onclick=function(){
 try{
 if(swUpdReg && swUpdReg.waiting){
@@ -2852,7 +2852,7 @@ return;
 try{ location.reload(); }catch(e){}
 };
 var x=document.createElement('button'); x.id='swUpdClose'; x.type='button'; x.textContent='✕'; x.setAttribute('aria-label','إغلاق إشعار التحديث');
-x.setAttribute('style','width:36px;height:36px;border-radius:999px;border:1px solid #2ec495;background:#0b1f18;color:#eaf2ed;font-family:inherit;font-size:13px;font-weight:700;flex:0 0 auto;cursor:pointer');
+x.setAttribute('style','width:36px;height:36px;border-radius:var(--r-md);border:1px solid var(--accent);background:var(--text);color:var(--bg);font-family:inherit;font-size:13px;font-weight:700;flex:0 0 auto;cursor:pointer');
 x.onclick=function(){ swUpdDismissed=true; swUpdSync(); };
 w.appendChild(b); w.appendChild(x);
 try{ document.body.appendChild(w); }catch(e){}
@@ -2862,7 +2862,7 @@ return swUpdBar;
 };
 var swUpdSync=function(){
 try{
-var waiting=!!(swUpdReg && swUpdReg.waiting && navigator.serviceWorker && navigator.serviceWorker.controller);
+var waiting=!!window.__hatoomiSwUpdated || !!(swUpdReg && swUpdReg.waiting && navigator.serviceWorker && navigator.serviceWorker.controller);
 var show=waiting && !swUpdDismissed && !swUpdDialogOpen();
 if(show){ var w=swUpdBuild(); if(w && w.style) w.style.display='flex'; }
 else if(swUpdBar && swUpdBar.style) swUpdBar.style.display='none';
@@ -2884,7 +2884,8 @@ watch();
 };
 try{
 if(navigator.serviceWorker.addEventListener){
-navigator.serviceWorker.addEventListener('controllerchange', function(){ window.__hatoomiSwUpdated=true; swUpdSync(); });
+/* a new release takes over by itself; a page that was already open then runs the old code, so it offers the reload */
+navigator.serviceWorker.addEventListener('controllerchange', function(){ if(swUpdHad){ window.__hatoomiSwUpdated=true; swUpdDismissed=false; swUpdSync(); } swUpdHad=true; });
 }
 }catch(e){}
 try{
@@ -2898,7 +2899,11 @@ navigator.serviceWorker.ready.then(function(r){ swUpdHook(r); }).catch(function(
 try{
 if(document.addEventListener){
 document.addEventListener('hatdlgchange', swUpdSync);
-document.addEventListener('visibilitychange', swUpdSync);
+document.addEventListener('visibilitychange', function(){
+swUpdSync();
+if(document.visibilityState!=='visible' || !swUpdReg || Date.now()-swUpdAt<300000) return;
+swUpdAt=Date.now(); try{ swUpdReg.update().catch(function(){}); }catch(e){}
+});
 }
 }catch(e){}
 }
