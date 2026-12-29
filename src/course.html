@@ -99,6 +99,8 @@ figure svg{width:100%;height:auto;display:block;font-family:var(--font-ui)} figu
 .big{font-size:28px;font-weight:700;margin-top:12px!important} .ver{list-style:none;padding:0!important} .ver .ok::before{content:"✓ ";color:var(--ok);font-weight:700} .ver .no::before{content:"✕ ";color:var(--danger);font-weight:700}
 .ana{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px} .anl{position:relative;text-align:center;font-size:clamp(52px,13vw,84px);line-height:1.9;overflow:hidden} .anl>i{position:absolute;inset-inline:0;border-top:1.5px dashed var(--danger)} .anl em{position:absolute;inset-inline-start:0;font:400 11.5px/1.5 var(--font-ui);color:var(--danger)}
 .pairx{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)} .pairx:last-child{border:0} .pairx small{font-weight:600}
+/* a verse, or words of one */
+.q{font-family:'Amiri Quran','Amiri','Scheherazade New','Traditional Arabic',serif;font-size:1.22em;line-height:2} .qr{color:var(--muted);font-size:.8em;white-space:nowrap} .vs{font-size:clamp(24px,6.4vw,34px);line-height:2.3;text-align:center;padding:10px 0} .vs+.qr{display:block;text-align:center}
 /* exercises and questions */
 .easy{background:var(--accent-soft);padding:14px 18px;margin-top:20px;border-radius:var(--r-m,8px)} .easy b{color:var(--accent)} .easy p{margin-top:4px;font-size:18px}
 .deep{border-top:3px solid var(--text);margin-top:36px;padding-top:12px}
@@ -144,7 +146,8 @@ function t(s) {
     if (/^[\d.,]+%?$/.test(r)) continue;
     out += esc(s.slice(at, from)) + '<bdi dir="ltr"' + (r.length < 16 ? ' class="s"' : '') + '>' + esc(r) + '</bdi>'; at = from + r.length;
   }
-  return out + esc(s.slice(at));
+  out += esc(s.slice(at));
+  return out.includes('﴿') ? out.replace(/﴿[^﴾]*﴾/g, '<span class="q">$&</span>').replace(/(﴾<\/span>) \[([^\]<]+: \d+)\]/g, '$1 <span class="qr">[$2]</span>') : out;
 }
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); };
@@ -199,6 +202,7 @@ function blocks(list) {
     h: () => `<h2>${t(b[1])}</h2>`, p: () => `<p>${t(b[1])}</p>`, l: () => `<ul>${b[1].map(x => `<li>${t(x)}</li>`).join('')}</ul>`,
     t: () => `<div class="tw"><table><thead><tr>${b[1][0].map(x => `<th scope="col">${t(x)}</th>`).join('')}</tr></thead><tbody>${b[1].slice(1).map(r => `<tr>${r.map(x => `<td>${t(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
     f: () => `<figure><div data-fig="${b[1]}"></div><figcaption>${t(b[2])}</figcaption></figure>`, n: () => `<p class="note">${t(b[1])}</p>`,
+    v: () => `<div><p class="vs">${t(b[1])}</p><span class="qr">${t(b[2])}</span></div>`,
     x: () => `<div class="mis"><p>خطأ شائع: ${t(b[1])}</p><p>${t(b[2])}</p></div>`
   })[b[0]]()).join('');
 }
@@ -258,7 +262,7 @@ const yt = 'https://www.youtube.com/';
 const videos = l => `<section><h2>شاهد الدرس بالفيديو</h2>${l.vid && l.vid.length ? `<ul class="rows vids">${l.vid.map(v => `<li><a href="${yt}watch?v=${v[2]}" target="_blank" rel="noopener"><b><bdi>${esc(v[0])}</bdi></b><span class="st">${v[3] === 'ar' ? 'عربي' : 'إنجليزي'}</span><span class="k"><bdi>${esc(v[1])}</bdi></span></a></li>`).join('')}</ul>` : ''}<div class="acts"><a class="btn q" href="${yt}results?search_query=${encodeURIComponent('شرح ' + l.t + ' ' + C.name.replace('منهج ', ''))}" target="_blank" rel="noopener">فيديوهات أكثر على يوتيوب</a></div><p class="say">تفتح على يوتيوب وتحتاج إنترنت. الدرس كامل من دونها.</p></section>`;
 const ctl = s => t(s).replace(/\[\[(.+?)\]\]/g, '<b class="ctl">$1</b>');
 const shown = (l, h) => !l.show ? '' : `<section class="show"><h2>مثال داخل ${t(C.labs[l.show.lab])}: ${t(l.show.t)}</h2><ol>${l.show.s.map(x => `<li>${ctl(x)}</li>`).join('')}</ol><p class="note">النتيجة: ${ctl(l.show.r)}</p>${l.show.x.map(x => `<div class="mis"><p>${ctl(x[0])}</p><p>${ctl(x[1])}</p></div>`).join('')}${h ? `<div class="acts"><button class="btn" id="show">نفّذ المثال داخل المعمل</button></div><p class="say">الخطوات تظهر معك في المعمل، خطوة خطوة.</p>` : ''}</section>`;
-const explain = l => `<div class="read"><div class="goal"><b>بعد هذا الدرس</b><ul>${l.goal.map(x => `<li>${t(x)}</li>`).join('')}</ul><p>تحتاج قبله: ${l.know.map(t).join('، ')}</p></div>${l.easy ? `<div class="easy"><b>ببساطة</b><p>${t(l.easy)}</p></div>` : ''}${blocks(l.body)}${l.deep ? `<div class="deep"><p class="k">بالتفصيل</p>${blocks(l.deep)}</div>` : ''}</div>${videos(l)}<div class="acts"><a class="btn" id="read" href="${url(l, 2)}">أكملت الشرح، إلى المثال</a></div>`;
+const explain = l => `<div class="read"><div class="goal"><b>بعد هذا الدرس</b><ul>${l.goal.map(x => `<li>${t(x)}</li>`).join('')}</ul><p>تحتاج قبله: ${l.know.map(t).join('، ')}</p></div>${l.easy ? `<div class="easy"><b>ببساطة</b><p>${t(l.easy)}</p></div>` : ''}${l.map ? `<h2>الدرس في نظرة</h2>${blocks(l.map)}` : ''}${blocks(l.body)}${l.deep ? `<div class="deep"><p class="k">بالتفصيل</p>${blocks(l.deep)}</div>` : ''}</div>${videos(l)}<div class="acts"><a class="btn" id="read" href="${url(l, 2)}">أكملت الشرح، إلى المثال</a></div>`;
 const practise = (l, r) => `<div class="read"><h2 style="margin-top:0">مثال محلول: ${t(l.ex.t)}</h2>${blocks(l.ex.b)}</div>
   <section><h2>جرّب بنفسك</h2><p class="say">أجب في ذهنك أو على ورقة أولاً، ثم اكشف الإجابة وقارن بصدق.</p>${l.try.map((x, i) => `<div class="try" data-i="${i}"><p>${t(x[0])}</p>${r.p && i in r.p ? answer(x, r.p[i]) : `<div class="acts"><button class="btn q" data-show>اكشف الإجابة</button></div>`}</div>`).join('')}</section><div class="acts"><a class="btn" href="${url(l, 3)}">إلى التطبيق</a></div>`;
 const answer = (x, v) => `<div class="ans"><p>${t(x[1])}</p></div>${v === undefined ? `<div class="acts"><button class="btn q" data-v="1">عرفتها</button><button class="btn q" data-v="0">لم أعرفها</button></div>` : `<p class="say">سجّلت: ${v ? 'عرفتها' : 'لم أعرفها'}. <button data-v="${v ? 0 : 1}" style="color:var(--accent);min-height:44px;text-decoration:underline">غيّر</button></p>`}`;
@@ -272,14 +276,14 @@ function bindPractice(l) {
   }));
 }
 const task = (l, r) => { const d = r.d || {}, on = d.c || [], h = host(), lab = C.labs[l.lab];
-  return `${shown(l, h)}<div class="read">${l.show ? '<h2>دورك الآن</h2>' : ''}<p style="font-size:18px">${t(l.do.t)}</p></div><section><h2>كيف تعرف أنه جيد</h2><p class="say">أنت الحكم هنا. ضع العلامة حين يتحقق الشرط فعلاً في عملك.</p>${l.do.c.map((x, i) => `<label class="tick"><input type="checkbox" value="${i}"${on.includes(i) ? ' checked' : ''}><span>${t(x)}</span></label>`).join('')}<p class="say" id="dst" role="status">${d.at ? 'اكتملت الشروط.' : ''}</p>
+  return `${shown(l, h)}<div class="read">${l.show ? '<h2>دورك الآن</h2>' : ''}<p style="font-size:18px">${t(l.do.t)}</p>${(l.do.s || []).map(x => `<h2>${t(x[0])}</h2><ol style="padding-inline-start:24px">${x[1].map(y => `<li>${t(y)}</li>`).join('')}</ol>`).join('')}</div><section><h2>كيف تعرف أنه جيد</h2><p class="say">أنت الحكم هنا. ضع العلامة حين يتحقق الشرط فعلاً في عملك.</p>${l.do.c.map((x, i) => `<label class="tick"><input type="checkbox" value="${i}"${on.includes(i) ? ' checked' : ''}><span>${t(x)}</span></label>`).join('')}<p class="say" id="dst" role="status">${d.at ? 'اكتملت الشروط.' : ''}</p>
   <label for="dn" style="display:block;margin-top:18px;font-weight:600">ملاحظاتك على عملك</label><textarea id="dn" rows="3" maxlength="2000" placeholder="ما الذي نجح؟ وما الذي ستغيره؟">${esc(d.note || '')}</textarea></section>
   <div class="acts">${h ? `<button class="btn" id="lab">افتح ${lab}</button><button class="btn q" id="todo">أضفه إلى مهامي</button>` : ''}<a class="btn q" href="${url(l, 4)}">إلى الاختبار</a></div>${h ? '<p class="say">في المعمل زر يرجعك إلى هذا الدرس.</p>' : ''}`; };
 function bindTask(l) {
   const keep = () => edit(l.id, r => { const c = [...app.querySelectorAll('.tick input:checked')].map(x => +x.value), full = c.length === l.do.c.length; r.d = { ...r.d, c, note: document.getElementById('dn').value.trim() }; if (full) r.d.at = r.d.at || Date.now(); else delete r.d.at; document.getElementById('dst').textContent = full ? 'اكتملت الشروط.' : ''; app.querySelector('.parts li:nth-child(3) a').classList.toggle('d', full); });
   app.querySelectorAll('.tick input').forEach(x => x.addEventListener('change', keep)); document.getElementById('dn').addEventListener('change', keep);
-  document.getElementById('lab')?.addEventListener('click', () => { keep(); const h = host(); if (h.H.courseLab) h.H.courseLab(l.lab, location.hash.slice(1), l.t); else h.H.p1OpenLab(l.lab, ''); });
-  document.getElementById('show')?.addEventListener('click', () => { keep(); const h = host(); h.H.courseLab(l.show.lab, location.hash.slice(1), l.t, { t: l.show.t, s: l.show.s, r: l.show.r }); });
+  document.getElementById('lab')?.addEventListener('click', () => { keep(); const h = host(); if (h.H.courseLab) h.H.courseLab(l.lab, location.hash.slice(1), l.t, l.show && l.show.a ? { a: l.show.a } : null); else h.H.p1OpenLab(l.lab, ''); });
+  document.getElementById('show')?.addEventListener('click', () => { keep(); const h = host(); h.H.courseLab(l.show.lab, location.hash.slice(1), l.t, { t: l.show.t, s: l.show.s, r: l.show.r, a: l.show.a }); });
   document.getElementById('todo')?.addEventListener('click', e => {
     const d = new Date(Date.now() + 2 * 864e5), p = x => String(x).padStart(2, '0'), name = 'تطبيق درس: ' + l.t;
     try { const h = host(), old = JSON.parse(localStorage.getItem('hatoomi.tasks') || '[]').some(x => x && x.text === name && !x.done); if (old) return msg('هذه المهمة موجودة في مهامك.');
@@ -375,7 +379,12 @@ function weakPage() { const w = lessons().filter(l => rec(l.id).w); page('نقا
 async function load(id) {
   const q = V ? '?v=' + encodeURIComponent(V) : '';
   const [j] = await Promise.all([fetch('/course-' + id + '.json' + q).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), new Promise(ok => { const s = document.createElement('script'); s.src = '/course-' + id + '.js' + q; s.onload = s.onerror = ok; document.head.append(s); })]);
-  C = j;
+  C = j; if (id === 'tajweed') oldPath();
+}
+/* the lessons ticked in the earlier reader's path were read there: they start here as read, once */
+function oldPath() {
+  if (mine(all()).path) return; let d = []; try { d = JSON.parse(localStorage.getItem('hatoomi.rpath_done')) || []; } catch (e) {}
+  save(c => { c.path = 1; if (Array.isArray(d)) lessons().filter(l => d.includes(l.n)).forEach(l => { const r = c.l[l.id] = c.l[l.id] || {}; r.o = r.o || Date.now(); r.r = r.r || Date.now(); }); });
 }
 async function route() {
   const [id, a, b, p] = decodeURIComponent(location.hash.slice(1)).split('/'), cid = /^[a-z]+$/.test(id) ? id : 'design';

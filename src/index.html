@@ -10451,7 +10451,7 @@ function mhPosSave(s, c){
     store.set('manhaj_pos', { s: s, c: c, t: Date.now() });
   }catch(e){}
 }
-var MH_STAGE_NAMES = { journey:'المسار', tuhfat:'التحفة', jaz:'الجزرية', usul:'أصول حفص', sha:'الشاطبية', plan:'الخطة', path:'مسار القارئ', cards:'البطاقات', makharij:'المخارج 3D', refs:'المراجع', colors:'الألوان', ahkam:'الأحكام العلمية', audit:'تدقيق التجويد' };
+var MH_STAGE_NAMES = { journey:'المسار', course:'منهج التجويد', tuhfat:'التحفة', jaz:'الجزرية', usul:'أصول حفص', sha:'الشاطبية', plan:'الخطة', path:'مسار القارئ', cards:'البطاقات', makharij:'المخارج 3D', refs:'المراجع', colors:'الألوان', ahkam:'الأحكام العلمية', audit:'تدقيق التجويد' };
 function mhGroupOf(st){
   if(st === 'journey' || !st) return 'journey';
   if(['tuhfat','jaz','usul','sha'].indexOf(st) >= 0) return 'matn';
@@ -10696,6 +10696,7 @@ return '<button class="tab ' + (state.mstage === x[0] ? 'on' : '') + '" aria-pre
 }).join('') + '</div>';
 }
 if(state.mstage === 'journey'){
+h += '<div class="sec-title">منهج التجويد</div>' + courseGoHtml('tajweed') + '<p class="hm-w-p"><button type="button" class="hm-a" onclick="H.courseGo(\'tajweed\')">كل المسارات والدروس</button></p>';
 h += mhJourneyHtml(d);
 } else {
 h += mhNextBarHtml(d);
@@ -10704,7 +10705,7 @@ h += '<div class="panel">' + (state.uchap != null ? usulDetail(state.uchap) : us
 } else if(state.mstage === 'ahkam'){
 h += '<div class="panel">' + ahkSectionHtml() + '</div>';
 } else if(state.mstage === 'path'){
-h += '<div class="panel">' + recPathSectionHtml() + '</div>';
+h += '<div class="sec-title">هذه الدروس بشرح مفصل وفيديوهات واختبارات</div>' + courseGoHtml('tajweed') + '<div class="panel">' + recPathSectionHtml() + '</div>';
 } else if(!MANHAJ && state.mstage !== 'makharij' && state.mstage !== 'colors' && state.mstage !== 'cards'){
 h += '<div class="panel"><div class="spin"></div><div class="muted" style="text-align:center">جاري جلب المنهج…</div></div>';
 } else if(state.mstage === 'colors'){
@@ -10771,9 +10772,10 @@ const labv = state.view === 'design' && typeof SECSTATE !== 'undefined' && SECST
 document.body.classList.toggle('dlab', labv);
 const trainv = false; // German is now one framed page (hscr)
 document.body.classList.toggle('dtrain', trainv);
-const hscrv = (state.view === 'design' && SECSTATE.design.sub === 'course') || (state.view === 'research' && state.rtab === 'course') || state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || state.view === 'secretary' || (state.view === 'english' && w2FrameOn('en')) || (state.view === 'german' && w2FrameOn('de')) || (state.view === 'quran' && state.qtab === 'manhaj' && (state.mstage === 'audit' || state.mstage === 'makharij'));
+const hscrv = (state.view === 'design' && SECSTATE.design.sub === 'course') || (state.view === 'research' && state.rtab === 'course') || state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || state.view === 'secretary' || (state.view === 'english' && w2FrameOn('en')) || (state.view === 'german' && w2FrameOn('de')) || (state.view === 'quran' && state.qtab === 'manhaj' && (state.mstage === 'audit' || state.mstage === 'makharij' || state.mstage === 'course'));
 document.body.classList.toggle('hscr-on', hscrv);
 try{ body = String(body).replace(/نسخة ١\.٦\.٩/g, 'نسخة ١.٦.٩ · بناء ' + APP_BUILD); }catch(e){}
+if(state.view === 'quran') body = courseBackHtml(body);
 app.innerHTML = mvWrap(body, reader || tshReader) + navHtml() + overlayHtml();
 document.body.classList.toggle('reader', reader || tshReader);
 document.body.classList.toggle('tsh-reader', tshReader);
@@ -14481,6 +14483,7 @@ return null;
 var prevMhRender094 = renderManhajTab;
 renderManhajTab = function(){
 if(state.mstage === 'audit') return v934AuditHtml();
+if(state.mstage === 'course'){ courseBack = null; return courseHtml('tajweed'); }
 if(state.mstage === 'makharij') return v934ScreenHtml('hmk3', 'المخارج 3D', 'الحركة على صوت القارئ', mkFrameSrc(), 'H.mkxBack()', 'رجوع إلى المكان السابق');
 var h = prevMhRender094.apply(this, arguments);
 h = h.replace('>التخطيط</button>', '>الخطة</button>');
@@ -15119,12 +15122,13 @@ if(window.__htPopRender) window.__htPopRender(); else render();
 }catch(e){}
 var _tvPrevRender = render;
 render = function(){
+if(coursePage && !(state.view === 'quran' && state.qtab === 'tashmi')){ if(state.page === coursePage.at){ state.page = coursePage.was; state.curPage = null; } coursePage = null; }
 if(state.unlocked && state.tv && state.tvStage !== 'lesson'){
 try{
 qreadApplyVisual();
 var app = $('#app');
 if(app){
-app.innerHTML = tvPageHtml() + navHtml() + overlayHtml();
+app.innerHTML = courseBackHtml(tvPageHtml()) + navHtml() + overlayHtml();
 document.body.classList.remove('reader');
 document.body.classList.remove('chromeless');
 if(typeof renderBars === 'function') renderBars();
@@ -19366,7 +19370,8 @@ mastered: list.filter(function(l){ return ok(l) && !l.r.w && l.r.m && l.r.m.s >=
 due: list.filter(function(l){ return ok(l) && l.r.m && l.r.m.due <= day; }).length,
 tracks: C.tracks.map(function(k){ var a = list.filter(function(l){ return l.id.indexOf(k[0] + '-') === 0; }); return { id: k[0], name: k[1], level: k[2], total: a.length, passed: a.filter(ok).length }; }) };
 }
-var COURSE_AT = { design: ["H.secSub('design','lessons')", 'رجوع إلى الإبداع'], research: ["H.rTab('learn')", 'رجوع إلى البحث العلمي'] };
+var COURSE_AT = { design: ["H.secSub('design','lessons')", 'رجوع إلى الإبداع'], research: ["H.rTab('learn')", 'رجوع إلى البحث العلمي'], tajweed: ["H.setMstage('journey')", 'رجوع إلى التجويد والمتون'] };
+var coursePage = null; /* the mushaf page the reader was on, while a lesson borrows the recitation screen */
 function courseHtml(id){
 id = id || 'design'; var of = function(x){ return String(x || '').split('/')[0] === id ? x : ''; };
 var want = courseWant; courseWant = '';
@@ -19378,14 +19383,23 @@ return v934ScreenHtml('hcourse', COURSES[id].name, 'دروس · تدريب · ا
 H.courseGo = function(at){
 courseWant = /^[a-z]+(\/[a-z0-9]+)*$/.test(String(at || '')) ? String(at) : 'design'; courseBack = null;
 var id = courseWant.split('/')[0]; if(!COURSES[id]) id = courseWant = 'design';
-if(id === 'research'){ state.view = 'research'; state.rtab = 'course'; } else { state.view = 'design'; SECSTATE.design.sub = 'course'; }
+try{ tvLeaveIfAny(); }catch(e){}
+if(id === 'research'){ state.view = 'research'; state.rtab = 'course'; } else if(id === 'tajweed'){ state.view = 'quran'; state.qtab = 'manhaj'; state.mstage = 'course'; state.mchap = null; state.mjchap = null; } else { state.view = 'design'; SECSTATE.design.sub = 'course'; }
 state.chromeless = false; state.menuOpen = false;
 render(); window.scrollTo(0, 0);
 };
 /* from the task of a lesson to its lab, with a way back to that lesson */
 H.courseLab = function(lab, at, title, show){
+var open = show && show.a ? String(show.a) : '', back = { at: String(at).replace(/[^a-z0-9\/]/g, ''), t: String(title || ''), lab: lab, show: show && show.s && show.s.length ? show : null, i: 0 };
+if(/^tajweed(\/|$)/.test(at)){
+  state.menuOpen = false; courseBack = back;
+  if(lab === 'ayah'){ var va = open.split(':'); H.openAyahTajweed(va[0], va[1], 0); return; }
+  if(lab === 'tasmi'){ var pg = parseInt(open, 10); if(pg && pg !== state.page){ coursePage = { was: state.page, at: pg }; state.page = pg; state.curPage = null; state.tashmiLoadErr = false; } state.qtab = 'tashmi'; }
+  else { mkLeave(); MKF.want = '?' + open.replace(/=(.*)$/, function(m, x){ return '=' + encodeURIComponent(x); }); state.mstage = 'makharij'; }
+  render(); window.scrollTo(0, 0); return;
+}
 if(/^research(\/|$)/.test(at)){ state.view = 'research'; state.menuOpen = false; state.rtab = ['pico','lit','library','papers'].indexOf(lab) >= 0 ? lab : 'tools'; if(state.rtab === 'tools') state.rtool = lab; window.scrollTo(0, 0); }
-else H.p1OpenLab(lab, ''); courseBack = { at: String(at).replace(/[^a-z0-9\/]/g, ''), t: String(title || ''), show: show && show.s && show.s.length ? show : null, i: 0 }; render(); };
+else H.p1OpenLab(lab, ''); courseBack = back; render(); };
 /* the worked example of the lesson, one step at a time above the lab. The lab itself is not drawn again */
 function courseStepHtml(){
   var w = courseBack.show, i = courseBack.i, end = i >= w.s.length;
@@ -19395,12 +19409,22 @@ function courseStepHtml(){
 }
 H.courseStep = function(d){
   var b = document.querySelector('.dlab-steps'); if(!b || !courseBack || !courseBack.show) return;
-  if(!d){ courseBack.show = null; b.remove(); return; }
+  var inn = b.querySelector('.dlab-steps-in');
+  if(!d){ courseBack.show = null; (inn || b).remove(); return; }
+  b = inn || b;
   courseBack.i = Math.max(0, Math.min(courseBack.show.s.length, courseBack.i + d)); b.innerHTML = courseStepHtml();
   var k = b.querySelectorAll('button')[d > 0 ? 1 : 0]; if(k.disabled) k = b.querySelectorAll('button')[d > 0 ? 0 : 1]; k.focus();
 };
+/* the same steps and way back, in the tools of the Quran world: the 3D makharij, a coloured verse, the recitation page */
+function courseBackQuran(h){
+var st = '<section class="dlab-steps" aria-label="' + (courseBack.show ? 'خطوات المثال' : 'العودة إلى الدرس') + '"><p class="dlab-step-b"><button type="button" onclick="H.courseGo(\'' + courseBack.at + '\')">ارجع إلى درس: ' + esc(courseBack.t) + '</button></p>' + (courseBack.show ? '<div class="dlab-steps-in">' + courseStepHtml() + '</div>' : '') + '</section>';
+return courseBack.lab === 'ayah' ? h.replace('<div class="shell tv-shell">', function(m){ return m + st; }) : courseBack.lab === 'tasmi' ? st + h : h.replace('<iframe class="hscr-frame"', function(m){ return st + m; });
+}
 function courseBackHtml(h){
-if(!courseBack || state.view !== (courseBack.at.indexOf('research') === 0 ? 'research' : 'design')) return h;
+var quran = !!courseBack && courseBack.at.indexOf('tajweed') === 0;
+if(!courseBack || state.view !== (quran ? 'quran' : courseBack.at.indexOf('research') === 0 ? 'research' : 'design')) return h;
+if(quran && !(courseBack.lab === 'ayah' ? state.tv : courseBack.lab === 'tasmi' ? state.qtab === 'tashmi' : state.qtab === 'manhaj' && state.mstage === 'makharij')) return h;
+if(quran) return courseBackQuran(h);
   if(courseBack.show){ var st = '<section class="dlab-steps" aria-label="خطوات المثال">' + courseStepHtml() + '</section>'; h = h.indexOf('<iframe class="dlab-frame"') > 0 ? h.replace('<iframe class="dlab-frame"', function(m){ return st + m; }) : h.replace(/<div class="shell( [^"]*)?">/, function(m){ return m + st; }); }
 var act = 'onclick="H.courseGo(\'' + courseBack.at + '\')" aria-label="ارجع إلى درس ' + esc(courseBack.t) + '"';
 return h.indexOf('class="dlab-back"') > 0 ? h.replace(/(<button class="dlab-back") onclick="[^"]*" aria-label="[^"]*">([\s\S]*?)<span>رجوع<\/span>/, function(m, a, ic){ return a + ' ' + act + '>' + ic + '<span>إلى الدرس</span>'; })
@@ -21113,6 +21137,7 @@ var W1 = (function(){
     ['التصميم','دروس ومختبرات التصميم', "H.go('design')"],
     ['منهج التصميم','مسارات ودروس وتدريب واختبارات', "H.courseGo('design')"],
     ['منهج البحث العلمي','من الملاحظة إلى الورقة المنشورة: دروس وتدريب واختبارات', "H.courseGo('research')"],
+    ['منهج التجويد','من مخرج الحرف إلى سورة كاملة: شرح وتدريب واختبارات', "H.courseGo('tajweed')"],
     ['مختبر التصميم','لوح متجه ومحرر صور', "H.go('design');H.secSub('design','lab')"],
     ['محرر الصور','قص وقناع وفرشاة', "H.go('design');H.secSub('design','images')"],
     ['التخطيط والنشر','مقاسات وشبكة أعمدة وتصدير', "H.go('design');H.secSub('design','layout')"],
@@ -21185,7 +21210,7 @@ var W1 = (function(){
       if(v === 'pin') return;
       var q = v === 'quran' ? (state.qtab || '') : '';
       var id = (v === 'german' && typeof DEUI !== 'undefined' && DEUI && DEUI.lesson) ? String(DEUI.lesson) : '';
-      var sub = (v === 'design' && typeof SECSTATE !== 'undefined' && SECSTATE && SECSTATE.design) ? String(SECSTATE.design.sub || '') : v === 'research' && state.rtab === 'course' ? 'course' : '';
+      var sub = (v === 'design' && typeof SECSTATE !== 'undefined' && SECSTATE && SECSTATE.design) ? String(SECSTATE.design.sub || '') : (v === 'research' && state.rtab === 'course') || (v === 'quran' && q === 'manhaj' && state.mstage === 'course') ? 'course' : '';
       if(v === 'quran' && q === 'mushaf'){ try{ store.set('q_last', { page: parseInt(state.page, 10) || 1, at: Date.now() }); }catch(e){} }
       var sig = v + '|' + q + '|' + id + '|' + sub;
       if(sig === lastSig) return;
@@ -21205,7 +21230,7 @@ var W1 = (function(){
   W1.frame = function(win){
     try{
       var u = win.location.pathname + win.location.hash, rec = sget(LAST_KEY, null);
-      if(rec && (rec.v === 'design' || rec.v === 'research') && rec.sub === 'course' && state.view === rec.v && /^\/course\.html/.test(u)){
+      if(rec && (rec.v === 'design' || rec.v === 'research' || rec.v === 'quran') && rec.sub === 'course' && state.view === rec.v && /^\/course\.html/.test(u)){
         var ch = win.document.querySelector('h1'); rec.u = win.location.hash.slice(1); rec.n = ch && /\/\d/.test(rec.u) ? String(ch.textContent || '').trim().slice(0, 80) : ''; rec.at = Date.now(); store.set(LAST_KEY, rec); return;
       }
       if(!rec || rec.v !== 'german' || state.view !== 'german' || !/^\/german(-games)?\.html/.test(u)) return;
@@ -21249,7 +21274,10 @@ var W1 = (function(){
       var lab = VIEW_LABEL[vv] || vv;
       if(vv === 'quran' && QTAB_LABEL[qq]) lab = QTAB_LABEL[qq];
       var act, go;
-      if(vv === 'quran' && QTAB_LABEL[qq]){
+      if(vv === 'quran' && lv.sub === 'course'){
+        var tu = String(lv.u || 'tajweed').replace(/[^a-z0-9\/]/g, ''); if(tu.indexOf('tajweed') !== 0) tu = 'tajweed';
+        act = "H.courseGo('" + tu + "')"; go = function(){ H.courseGo(tu); }; lab = lv.n || COURSES.tajweed.name;
+      } else if(vv === 'quran' && QTAB_LABEL[qq]){
         act = "H.nav('q:" + qq + "')"; go = function(){ H.nav('q:' + qq); };
       } else if(vv === 'german' && lv.u && lv.n){
         var gu = String(lv.u).replace(/[^\w\/.#-]/g, '');
@@ -22607,7 +22635,7 @@ function domainStats(){
     q: { read: pagesRead, totalPages: TOTAL_PAGES, todayPages: todayPages, target: w.target, days: w.keys.length, mem: hi.mem, memDue: hi.due.length, mh: mi.passed, mhTotal: mi.total, mhDays: mi.days, notes: notesN },
     de: ds, en: ei,
     r: { lv: lvDone, lvTotal: 8, plan: plDone, planTotal: 12, papers: ppDone, papersTotal: 5, refs: refs },
-    dg: dg, labs: labs, dc: courseInfo('design'), rc: courseInfo('research')
+    dg: dg, labs: labs, dc: courseInfo('design'), rc: courseInfo('research'), tc: courseInfo('tajweed')
   };
 }
 function progOverview(D){
@@ -22651,7 +22679,8 @@ function progGoals(D){
     ['الإنجليزية', D.en.done, D.en.total, 'وحدة', "H.go('english')", 'hatoomi-english-trainer.v1'],
     ['خطة البحث ١٢ أسبوعاً', D.r.plan, D.r.planTotal, 'أسبوع', "H.go('research')", 'hatoomi.r_plan12done'],
     ['منهج التصميم', D.dc.passed, D.dc.total, 'درس', "H.courseGo('design')", 'hatoomi.course.v1'],
-    ['منهج البحث العلمي', D.rc.passed, D.rc.total, 'درس', "H.courseGo('research')", 'hatoomi.course.v1']
+    ['منهج البحث العلمي', D.rc.passed, D.rc.total, 'درس', "H.courseGo('research')", 'hatoomi.course.v1'],
+    ['منهج التجويد', D.tc.passed, D.tc.total, 'درس', "H.courseGo('tajweed')", 'hatoomi.course.v1']
   ];
   derived.forEach(function(g){
     h += '<div class="w2-card"><span class="w2-ck">' + g[0] + '</span><b class="w2-cv">' + num(g[1]) + ' / ' + num(g[2]) + ' ' + g[3] + '</b>' + bar(pctOf(g[1], g[2])) +
@@ -23041,7 +23070,7 @@ function hmWorlds(){
     day: open ? hmCount(open, 'مهمة مفتوحة', 'مهمتان مفتوحتان', 'مهام مفتوحة', 'مهمة مفتوحة') : ''
   };
   var acts = { quran:"H.nav('q:hub')", learn:"H.go('learning')", research:"H.go('research')", create:"H.go('design')", day:"H.go('taskscenter')" };
-  var pick = { quran:[['المصحف',"H.nav('q:mushaf')"],['التسميع',"H.nav('q:tashmi')"],['الحفظ',"H.nav('q:hifz')"],['التجويد والمتون',"H.nav('q:manhaj')"],['التفسير',"H.nav('q:tafsir')"],['الأذكار',"H.go('adhkar')"]],
+  var pick = { quran:[['المصحف',"H.nav('q:mushaf')"],['التسميع',"H.nav('q:tashmi')"],['الحفظ',"H.nav('q:hifz')"],['منهج التجويد',"H.courseGo('tajweed')"],['التجويد والمتون',"H.nav('q:manhaj')"],['التفسير',"H.nav('q:tafsir')"],['الأذكار',"H.go('adhkar')"]],
     learn:[['الألمانية',"H.go('german')"],['الإنجليزية',"H.go('english')"],['البطاقات',"H.go('cards')"]],
     research:[['منهج البحث',"H.courseGo('research')"],['المستويات',"H.go('research');H.rTab('learn')"],['سؤال البحث',"H.go('research');H.rTab('pico')"],['المكتبة',"H.go('research');H.rTab('library')"]],
     create:[['منهج التصميم',"H.courseGo('design')"],['الاستوديو',"H.p1OpenLab('lessons')"],['مختبر التصميم',"H.p1OpenLab('lab')"],['محرر الصور',"H.p1OpenLab('images')"],['الفيديو',"H.p1OpenLab('video')"]],
@@ -23062,6 +23091,7 @@ function hmMargin(){
   if(ds.trainerDone) h += hmMeasure('تدريب الألمانية', ds.trainerDone, ds.trainerTotal, "H.go('german')");
   if(ei.done) h += hmMeasure('وحدات الإنجليزية', ei.done, ei.total, "H.go('english')");
   var ci = courseInfo('design'); if(ci.passed) h += hmMeasure('دروس التصميم', ci.passed, ci.total, "H.courseGo('design')");
+  ci = courseInfo('tajweed'); if(ci.passed) h += hmMeasure('دروس التجويد', ci.passed, ci.total, "H.courseGo('tajweed')");
   ci = courseInfo('research'); if(ci.passed) h += hmMeasure('دروس البحث', ci.passed, ci.total, "H.courseGo('research')");
   h += '</ul></section>';
   h += '<section><h2 class="hm-mh">مراجعة مستحقة</h2>' + (due.length ? '<ul class="hm-ms">' + due.map(function(d){ return hmMeasure(d.name, 0, 0, d.act, d.text); }).join('') + '</ul>' : '<p class="hm-none">لا شيء مستحق اليوم.</p>') + '</section>';
