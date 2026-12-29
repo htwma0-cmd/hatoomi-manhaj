@@ -618,6 +618,8 @@ html.light .tsh-errmsg{color:#8e2418}
 .srs-answer{font-size:16px;line-height:1.8;border-top:1px dashed var(--line);padding-top:var(--sp-2h);width:100%}
 .srs-ex{font-size:13px;color:var(--muted);direction:ltr;margin-top:var(--sp-1)}
 .srs-sub{font-size:13px;color:var(--muted)}
+/* Settings > content size: lessons, tafsir and review cards */
+.tjL-blk:not(:has(canvas)),.tafsir,.taf-text,.srs-face{zoom:var(--ui-scale)}
 .srs-flip{width:100%;margin-top:var(--sp-2h);min-height:46px;font-size:15px}
 .srs-grades{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-1h);margin-top:var(--sp-2h)}
 .srs-grades .btn{min-height:48px;font-size:13px;flex-direction:column;gap:0;line-height:1.3}
@@ -3199,6 +3201,15 @@ if(ok){ try{ localStorage.removeItem(oldKey); }catch(e){} }
 }
 };
 store.migrate();
+/* r61: clearing the tajweed plan used to leave {} where a list belongs, and every backup made after that was refused */
+function healPlan(){ try{ if(localStorage.getItem('hatoomi.manhaj_plan') === '{}') store.set('manhaj_plan', []); }catch(e){} }
+healPlan();
+/* r61: one place for two choices in Settings: touch vibration, and asking before a task or a mark goes */
+function buzz(n){ try{ if(store.get('u9_haptics', true) && navigator.vibrate) navigator.vibrate(n); }catch(e){} }
+function askDelete(title, run){
+if(!store.get('u9_confirmDel', true) || typeof HatDlg === 'undefined'){ run(); return; }
+HatDlg.confirm({ title: title, text: '', ok: 'احذف', cancel: 'إلغاء', danger: true }).then(function(ok){ if(ok) run(); });
+}
 /* v1.6.8-r15: backup key rules — what a backup may hold, and what it must never carry */
 function hbKeySecret(k){ return k === 'hatoomi.sync' || k === 'hatoomi.pinhash' || k === 'hatoomi.bio' || k === 'hatoomi.nativeBioPriv' || k === 'hatoomi._modAt'; }
 function hbKeyAllowed(k){
@@ -3877,7 +3888,7 @@ img.dataset.loading = '1';
 const seq = (__imgSeq.n = (__imgSeq.n || 0) + 1);
 loadPageImg(p, null).then(blob=>{
 const u = URL.createObjectURL(blob);
-img.onload = ()=>{ img.classList.add('ready'); img.dataset.loading = ''; try{ URL.revokeObjectURL(u); }catch(e){} };
+img.onload = ()=>{ img.classList.add('ready'); if(window.__pzApply) window.__pzApply(); img.dataset.loading = ''; try{ URL.revokeObjectURL(u); }catch(e){} };
 img.onerror = ()=>{ img.dataset.loading = ''; };
 img.src = u;
 }).catch(()=>{ img.dataset.loading = ''; });
@@ -3919,6 +3930,7 @@ try{ img.removeAttribute('src'); }catch(e){}
 const frame = document.getElementById('pframe');
 if(frame){
 frame.style.transform = ''; frame.style.opacity = '';
+if(dir && window.__pzTop) window.__pzTop(); if(window.__pzApply) window.__pzApply();
 frame.classList.remove('enter-next', 'enter-prev');
 if(dir){ void frame.offsetWidth; frame.classList.add(dir > 0 ? 'enter-next' : 'enter-prev'); }
 }
@@ -4105,7 +4117,7 @@ updatePageView(n > last ? 1 : -1);
 } else {
 render();
 }
-try{ if(navigator.vibrate) navigator.vibrate(6); }catch(e){}
+try{ buzz(6); }catch(e){}
 }
 /* ---------- word highlight & timing ---------- */
 function splitArabicWords(text){
@@ -4458,7 +4470,7 @@ delete saved[chId]; store.set('manhaj_quiz', saved);
 render();
 },
 mPlanToggle(key){
-const list = store.get('manhaj_plan', []);
+healPlan(); const list = store.get('manhaj_plan', []);
 const i = list.indexOf(key);
 if(i >= 0) list.splice(i, 1); else list.push(key);
 store.set('manhaj_plan', list);
@@ -8187,9 +8199,10 @@ Object.keys(env.ls).forEach(function(k){
 if(bad) return;
 if(hbKeySecret(k)){ blocked++; return; }
 if(!hbKeyAllowed(k)){ skipped++; return; }
-var err = checkValue(k, env.ls[k]);
+var v = (k === 'hatoomi.manhaj_plan' && env.ls[k] === '{}') ? '[]' : env.ls[k]; /* r61: files made while the plan was {} still open */
+var err = checkValue(k, v);
 if(err){ bad = err; return; }
-ls[k] = env.ls[k];
+ls[k] = v;
 });
 if(bad) return { ok:false, error: bad };
 var idb = {}, idbCount = 0;
@@ -8408,7 +8421,7 @@ else { render(); }
 } else {
 render();
 }
-try{ if(navigator.vibrate) navigator.vibrate(7); }catch(e){}
+try{ buzz(7); }catch(e){}
 },
 retryImg(){ const img = $('#pageimg'); if(img) loadImgInto(img, state.page, 0); },
 jumpToPage(n){
@@ -8454,7 +8467,8 @@ list.push({p: state.page, t: Date.now()}); store.set('bookmarks', list); state.b
 H.toast('انحفظ موضعك: صفحة '+toArabicNum(state.page));
 if(state.view==='quran' && state.qtab==='progress') render();
 },
-delBookmark(p){
+delBookmark(p, _asked){
+if(!_asked){ askDelete('حذف علامة صفحة ' + toArabicNum(p) + '؟', function(){ H.delBookmark(p, true); }); return; }
 const list = store.get('bookmarks', []).filter(b=>b.p!==p);
 store.set('bookmarks', list); state.bookmarks = list; render();
 },
@@ -8678,6 +8692,7 @@ delTask(i){ state.tasks.splice(i,1); store.set('tasks', state.tasks); render(); 
 pinKey(d){
 const inp = $('#pin'); if(!inp) return;
 if(inp.value.length < 12){ inp.value += d; renderPinDots(); }
+if($('#pinerr')) $('#pinerr').textContent = '';
 const rec0 = store.get('pinhash', null);
 if(!rec0){
 clearTimeout(_pinSetupTimer);
@@ -9655,13 +9670,6 @@ state.rcalc = state.rcalc || { mode:'ss_prop' };
 state.rtool = state.rtool || 'calc';
 state.imrad = state.imrad || store.get('r_imrad', {});
 state.pico = state.pico || store.get('r_pico', { qtype:'therapy' });
-document.addEventListener('keydown', e=>{
-if(!state.unlocked) return;
-if(state.view==='quran' && state.qtab==='mushaf' && (state.qmode==='page' || state.qmode==='text') && !state.indexOpen && !state.sheet && !state.menuOpen){
-if(e.key === 'ArrowLeft'){ H.pageBy(1); }
-else if(e.key === 'ArrowRight'){ H.pageBy(-1); }
-}
-});
 /* ---------- PWA & offline ---------- */
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); state.installEvt = e; });
 window.addEventListener('appinstalled', ()=>{ state.installEvt = null; H.toast('اتثبّت حتومي على الشاشة'); });
@@ -9726,6 +9734,7 @@ const HWEB = {
 pinKey(d){
 const inp = $('#pin'); if(!inp) return;
 if(inp.value.length < 12){ inp.value += d; renderPinDots(); }
+if($('#pinerr')) $('#pinerr').textContent = '';
 const rec0 = store.get('pinhash', null);
 if(!rec0){
 clearTimeout(_pinSetupTimer);
@@ -9748,10 +9757,16 @@ try{ res = await pinCheck(v); }catch(e){ return; }
 if(tok !== state._pinAutoTok) return;
 if(res && res.ok){
 state.unlocked = true; state.chromeless = false; render();
-} else if(v.length >= 12){
-const err = $('#pinerr'); if(err) err.textContent = 'الرقم غلط';
+} else {
+const wrong = function(){
+const el = $('#pin'); if(!el || state.unlocked || el.value !== v) return;
+const err = $('#pinerr'); if(err) err.textContent = 'الرقم غلط، اكتبه من الأول';
 const card = $('.pin-wrap'); if(card){ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
-inp.value = ''; renderPinDots();
+el.value = ''; renderPinDots();
+};
+/* a longer PIN may still be on its way: say it is wrong only once the typing stops */
+clearTimeout(_pinAutoTimer);
+if(v.length >= 12) wrong(); else _pinAutoTimer = setTimeout(wrong, 900);
 }
 },
 async bioEnable(){
@@ -11737,11 +11752,13 @@ if(e.button === 2) return;
 dragging = true; horiz = false; moved = false; longFired = false; sx = e.clientX; sy = e.clientY; dx = 0; startT = now(); lastX = sx; lastT = startT; vx = 0; pid = e.pointerId;
 if(frame) frame.style.transition = 'none';
 clearLong();
-if(state.qmode === 'page') longTimer = setTimeout(() => { if(dragging && !horiz && !moved){ longFired = true; try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){} H.pageAyahs(); } }, 450);
+if(state.qmode === 'page') longTimer = setTimeout(() => { if(dragging && !horiz && !moved){ longFired = true; try{ buzz(8); }catch(err){} H.pageAyahs(); } }, 450);
 }, { passive: true });
 stage.addEventListener('pointermove', e => {
 if(!dragging) return;
 const mx = e.clientX - sx, my = e.clientY - sy;
+/* r61: on an enlarged page the finger moves the page; it turns only when the edge is already reached */
+if(!horiz && window.__pzHolds && (Math.abs(mx) > 6 || Math.abs(my) > 6) && window.__pzHolds(mx, my)){ dragging = false; clearLong(); return; }
 if(!horiz && Math.abs(mx) > 6 && Math.abs(mx) > Math.abs(my) * 1.02){ horiz = true; clearLong(); try{ stage.setPointerCapture(pid); }catch(err){} }
 if(!horiz && Math.abs(my) > 10) moved = true;
 if(horiz){
@@ -11752,7 +11769,7 @@ if((state.page <= 1 && dx > 0) || (state.page >= TOTAL_PAGES && dx < 0)) dx *= 0
 if(frame){
 const w = window.innerWidth || 380; const p = Math.min(1, Math.abs(dx) / w);
 const rot = Math.max(-14, Math.min(14, dx / -18));
-frame.style.transform = 'perspective(1100px) translate3d(' + dx + 'px,0,' + (-p * 24) + 'px) rotateY(' + rot + 'deg) scale(' + (1 - p * 0.02) + ')';
+frame.style.transform = 'perspective(1100px) translate3d(' + dx + 'px,0,' + (-p * 24) + 'px) rotateY(' + rot + 'deg) scale(' + (1 - p * 0.02) + ') ' + ((window.__pzCss && window.__pzCss()) || '');
 frame.style.opacity = String(Math.max(.45, 1 - p * 0.45));
 }
 }
@@ -11776,7 +11793,7 @@ frame.style.opacity = '0';
 }
 setTimeout(() => { H.pageBy(dir); }, 55);
 } else {
-if(frame){ frame.style.transform = ''; frame.style.opacity = ''; }
+if(frame){ frame.style.transform = ''; frame.style.opacity = ''; if(window.__pzApply) window.__pzApply(); }
 if(!horiz && dt < 330 && Math.abs(dx) < 10 && !isText && state.qmode === 'page'){
 const w = window.innerWidth || 380; const x = e && typeof e.clientX === 'number' ? e.clientX : sx;
 if(state.chromeless && x < w * 0.28 && state.page < TOTAL_PAGES) H.pageBy(1);
@@ -11791,7 +11808,8 @@ stage.addEventListener('pointercancel', finish, { passive: true });
 if(!window.__v4KeysBound){
 window.__v4KeysBound = true;
 document.addEventListener('keydown', function(e){
-if(state.view !== 'quran' || state.qtab !== 'mushaf') return;
+if(!state.unlocked || state.view !== 'quran' || state.qtab !== 'mushaf') return;
+if(e.altKey || e.ctrlKey || e.metaKey || state.indexOpen || state.sheet || state.menuOpen || (state.qSearch && state.qSearch.open)) return;
 if(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
 if(e.key === 'ArrowLeft') H.pageBy(1); else if(e.key === 'ArrowRight') H.pageBy(-1);
 });
@@ -12031,8 +12049,9 @@ const s = parseInt(sEl && sEl.value, 10) || 1; let a = parseInt(aEl && aEl.value
 let maxA = 7; if(CHAPTERS && CHAPTERS.length){ const c = CHAPTERS.find(x => x.n === s); if(c && c.verses) maxA = c.verses; }
 if(a > maxA) a = maxA; if(a < 1) a = 1; H.gotoAyah(s, a);
 },
-toggleAyahMark(s, a){
+toggleAyahMark(s, a, _asked){
 const list = store.get('ayahMarks', []); const i = list.findIndex(m => m.s === s && m.a === a);
+if(i >= 0 && !_asked){ askDelete('حذف العلامة: ' + chapterName(s) + ' ' + toArabicNum(a) + '؟', function(){ H.toggleAyahMark(s, a, true); }); return; }
 if(i >= 0){ list.splice(i, 1); H.toast('انحذفت العلامة'); }
 else {
 let tx = '';
@@ -12236,7 +12255,7 @@ if(!el) return;
 if(el.id === 'qReadBtn') return;
 try { mvPressFx(el, e); } catch(_){}
 el.classList.add('pressing');
-if(uiGet('haptics', true)){ try { if(navigator.vibrate) navigator.vibrate(4); } catch(_){} }
+buzz(4);
 setTimeout(function(){ el.classList.remove('pressing'); }, 150);
 }, { passive: true });
 document.addEventListener('pointerup', function(e){
@@ -12651,12 +12670,12 @@ else H.toast(r.error || 'تراجع غير متاح: ' + (r.error || ''));
 });
 };
 H.uiClear = function(kind, _skipAsk){
-if(uiGet('confirmDel', true) && !_skipAsk){
+if((kind === 'all' || uiGet('confirmDel', true)) && !_skipAsk){
 HatDlg.confirm({ title:'مسح البيانات', text:'متأكد من مسح هذه البيانات؟ لا يمكن التراجع.', ok:'امسح', cancel:'إلغاء', danger:true }).then(function(ok){ if(ok) H.uiClear(kind, true); });
 return;
 }
 if(kind === 'reading'){ ['pagesRead','bookmarks','ayahMarks','wird','page','offline'].forEach(function(k){ store.set(k, k === 'page' ? 1 : (k === 'wird' ? { target: 4, days: {} } : [])); }); store.set('readDates', {}); store.remove('khatma_pos'); state.pagesRead = []; state.bookmarks = []; state.page = 1; }
-else if(kind === 'manhaj'){ ['manhaj_quiz','manhaj_plan','srs'].forEach(function(k){ store.set(k, {}); }); }
+else if(kind === 'manhaj'){ ['manhaj_quiz','srs'].forEach(function(k){ store.set(k, {}); }); store.set('manhaj_plan', []); }
 else if(kind === 'tasks'){ state.tasks = []; store.set('tasks', []); }
 else if(kind === 'all'){
 store.clearAll(['pinhash']);
@@ -14921,7 +14940,7 @@ function fire(){
 if(!lp) return;
 var num = lp.num; lp.fired = true;
 suppressUntil = Date.now() + 900;
-try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
+try{ buzz(10); }catch(e){}
 H.play(num);
 H.toast('▶ تشغيل الآية');
 }
@@ -15137,7 +15156,7 @@ try{ var rule = v4TshRuleAt(active, i); if(rule) err.rule = rule; }catch(e){}
 T.wErr.push(err);
 T.wErrAt = i;
 twStopAudio(); twStopRec(); T.on = false;
-try{ if(navigator.vibrate) navigator.vibrate(25); }catch(e){}
+try{ buzz(25); }catch(e){}
 render();
 return;
 }
@@ -15814,9 +15833,16 @@ for(let i = 0; i < q109Corpus.length; i++){
 const it = q109Corpus[i];
 let ok = true;
 for(let k = 0; k < toks.length; k++){ if(it.nt.indexOf(toks[k]) < 0){ ok = false; break; } }
-if(ok){ out.push(it); if(out.length > 80) break; }
+if(ok) out.push(it);
 }
-return out;
+/* r61: the ayah that is exactly this comes first, then the phrase as written, then whole words, then the rest; mushaf order inside each */
+const phrase = ' ' + toks.join(' ') + ' ';
+const rank = function(it){
+const t = ' ' + it.nt + ' ';
+if(t.indexOf(phrase) >= 0) return it.text.split(/\s+/).filter(function(w){ return /[\u0621-\u064A\u0671]/.test(w); }).length === toks.length ? 0 : 1;
+return toks.every(function(k){ return t.indexOf(' ' + k + ' ') >= 0; }) ? 2 : 3;
+};
+return out.map(function(it){ return [rank(it), it]; }).sort(function(x, y){ return x[0] - y[0] || x[1].g - y[1].g; }).map(function(x){ return x[1]; });
 }
 function q109ApplySearch(S, q){
 S.res = q109Search(q); S.more = S.res.length > 80;
@@ -18726,6 +18752,7 @@ qAll('.segbtn,.rbtn').forEach(function(b){
 var oc = (b.getAttribute && b.getAttribute('onclick')) || '';
 var a = onCallArgs(oc, handler);
 if(!a || a.length < args.length) return;
+if(args.length > 1 && String(a[0]) !== String(args[0])) return; /* another setting's row */
 var eq = true;
 for(var i = 0; i < args.length; i++){ if(String(a[i]) !== String(args[i])){ eq = false; break; } }
 if(b.classList){
@@ -19231,43 +19258,58 @@ var z = Number(state.pageZoom);
 if(!isFinite(z) || z <= 0) z = 1;
 return Math.max(0.8, Math.min(1.9, z));
 }
+function pzMax(){
+var z = pageZoomVal(), st = document.getElementById('stage'), im = document.getElementById('pageimg');
+if(!st || z <= 1.001) return { x: 0, y: 0 };
+var W = st.clientWidth || 380, H0 = st.clientHeight || 700;
+var w = (im && im.naturalWidth && im.naturalHeight) ? Math.min(W, H0 * im.naturalWidth / im.naturalHeight) : W;
+return { x: Math.max(0, (w * z - W) / 2), y: (z - 1) * H0 / 2 };
+}
+function pzClamp(v, m){ return Math.max(-m, Math.min(m, Number(v) || 0)); }
+function pzCss(){
+var z = pageZoomVal(); if(Math.abs(z - 1) < 0.001) return '';
+var m = pzMax(); return 'translate(' + pzClamp(state._pzX, m.x).toFixed(1) + 'px,' + pzClamp(state._pzY, m.y).toFixed(1) + 'px) scale(' + z.toFixed(3) + ')';
+}
 function applyPageZoom(){
 if(!isPageReader()) return;
 var fr = document.getElementById('pframe'); if(!fr) return;
-var z = pageZoomVal();
-var py = Number(state._pzY) || 0;
-try{
-fr.style.transformOrigin = '50% 50%';
-if(Math.abs(z - 1) < 0.001 && !py){ fr.style.transform = ''; }
-else fr.style.transform = 'translateY(' + py + 'px) scale(' + z.toFixed(3) + ')';
-}catch(e){}
+try{ fr.style.transformOrigin = '50% 50%'; fr.style.transform = pzCss(); }catch(e){}
 }
+window.__pzApply = applyPageZoom;
+window.__pzCss = function(){ return isPageReader() ? pzCss() : ''; };
+window.__pzTop = function(){ state._pzY = pzMax().y; };
+window.__pzHolds = function(mx, my){
+if(!isPageReader() || pageZoomVal() <= 1.001) return false;
+if(Math.abs(mx) <= Math.abs(my) * 1.02) return true;
+var m = pzMax().x, x = pzClamp(state._pzX, m);
+return mx > 0 ? x < m - 1 : x > -m + 1;
+};
 function attachPagePan(){
 if(!isPageReader()) return;
 var stage = document.getElementById('stage');
 if(!stage || stage._v95pz) return;
 stage._v95pz = 1;
-var id = null, sy = 0, ty0 = 0, vert = false;
+var id = null, sx = 0, sy = 0, x0 = 0, y0 = 0, on = false;
 stage.addEventListener('pointerdown', function(e){
 if(e.target && e.target.closest && e.target.closest('.rbub,.page-pill,.dockbtn,.nowbar')) return;
-if(pageZoomVal() <= 1.001){ id = null; return; }
-id = e.pointerId; sy = e.clientY; ty0 = Number(state._pzY) || 0; vert = false;
+if(id !== null) return;
+if(pageZoomVal() <= 1.001) return;
+var m = pzMax();
+id = e.pointerId; sx = e.clientX; sy = e.clientY; x0 = pzClamp(state._pzX, m.x); y0 = pzClamp(state._pzY, m.y); on = false;
 }, { passive: true });
 stage.addEventListener('pointermove', function(e){
 if(id === null || e.pointerId !== id) return;
-var dy = e.clientY - sy;
-if(Math.abs(dy) > 6) vert = true;
-if(!vert) return;
-var z = pageZoomVal();
-var maxPan = Math.max(0, (z - 1) * ((stage.clientHeight || 700) * 0.5));
-var ty = Math.max(-maxPan, Math.min(maxPan, ty0 + dy));
-state._pzY = ty;
-var fr = document.getElementById('pframe');
-if(fr){
-try{ fr.style.transformOrigin = '50% 50%'; fr.style.transform = 'translateY(' + ty + 'px) scale(' + z.toFixed(3) + ')'; }catch(err){}
+var dx = e.clientX - sx, dy = e.clientY - sy;
+if(!on){
+if(Math.abs(dx) <= 6 && Math.abs(dy) <= 6) return;
+if(!window.__pzHolds(dx, dy)){ id = null; return; }
+on = true; try{ stage.setPointerCapture(id); }catch(err){}
 }
+var m = pzMax(); state._pzX = pzClamp(x0 + dx, m.x); state._pzY = pzClamp(y0 + dy, m.y);
+var fr = document.getElementById('pframe'); if(fr) fr.style.transition = 'none';
+applyPageZoom();
 }, { passive: true });
-function endPan(){ if(id === null) return; id = null; try{ setTimeout(applyPageZoom, 0); }catch(e){} }
+function endPan(e){ if(id === null || (e && e.pointerId !== id)) return; id = null; if(!on) return; var fr = document.getElementById('pframe'); if(fr) fr.style.transition = ''; applyPageZoom(); }
 stage.addEventListener('pointerup', endPan, { passive: true });
 stage.addEventListener('pointercancel', endPan, { passive: true });
 }
@@ -19290,7 +19332,6 @@ H.fontStep = function(d){
 if(isPageReader()){
 state.pageZoom = Math.max(0.8, Math.min(1.9, Math.round(((Number(state.pageZoom) || 1) + d * 0.1) * 10) / 10));
 store.set('pagezoom', state.pageZoom);
-state._pzY = 0;
 applyPageZoom();
 H.toast('تكبير الصفحة ' + toArabicNum(Math.round(state.pageZoom * 100)) + '٪');
 return;
@@ -19312,7 +19353,7 @@ histAfterRender();
 if(lastLayout95 && y0 > 0 && lk1 === lastLayout95) restoreScroll(y0);
 }
 lastLayout95 = lk1;
-if(state.page !== lastPage95){ state._pzY = 0; lastPage95 = state.page; }
+if(state.page !== lastPage95){ window.__pzTop(); lastPage95 = state.page; }
 if(state.unlocked && isPageReader()){ attachPagePan(); applyPageZoom(); }
 if(state.unlocked && isScrollReader()){ attachScrollReader(); }
 }catch(e){}
@@ -20494,7 +20535,7 @@ var e = { kind: 'wrong', t: err.ref.raw, said: err.tok, ayah: err.ref.ayah, nInS
 try{ var rule = v4TshRuleAt(active, err.idx); if(rule) e.rule = rule; }catch(_){}
 T.wErr = T.wErr || []; T.wErr.push(e); T.wErrAt = err.idx;
 twStopAudio(); twStopRec(); T.on = false; T._errStopped = true; T._sessIdx0 = null; T._micPause = false; T._r10Scrolled = -1;
-try{ if(navigator.vibrate) navigator.vibrate(25); }catch(_){}
+try{ buzz(25); }catch(_){}
 r10TwPaintErr();
 twPaint();
 return;
@@ -24851,6 +24892,7 @@ function p1ConfirmDel(i){
     try{ H.toast('انحذفت — تقدر ترجّعها من «المحذوفة»'); }catch(e){}
     render();
   };
+  if(!store.get('u9_confirmDel', true)){ run(); return; }
   var dlg = (typeof window !== 'undefined' && window.P1_CONFIRM) ? window.P1_CONFIRM : ((typeof HatDlg !== 'undefined' && HatDlg && HatDlg.confirm) ? HatDlg.confirm : null);
   if(!dlg){ run(); return; }
   var p = dlg({

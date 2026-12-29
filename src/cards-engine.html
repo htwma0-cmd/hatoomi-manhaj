@@ -87,6 +87,7 @@ th:nth-child(2),td:nth-child(2){width:27%} th:nth-child(3),td:nth-child(3){width
 .bar span{display:block;height:100%;background:var(--accent)}
 .card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp4);text-align:center;overflow-wrap:anywhere}
 .side{width:100%;font-size:var(--fs-card);line-height:1.7;white-space:pre-wrap;font-weight:600}
+.card{zoom:var(--ui-scale,1)}
 .card hr{width:100%;border:0;border-top:1px solid var(--line2);margin:0}
 .card img,.thumb{max-width:100%;max-height:34vh;border-radius:var(--r-md);object-fit:contain}
 .gap{padding:0 10px;border-radius:var(--sp2);background:var(--gold-tint);color:var(--gold)}
@@ -152,6 +153,7 @@ html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-them
    - A note yields one card (basic), two (reverse), or one per cloze number.
    ===================================================================== */
 const KEY = 'hatoomi.cardsEngine.v1';
+const cardSize = () => { let z = 1; try { z = parseFloat(localStorage.getItem('hatoomi.u9_uifont')) || 1; } catch {} document.documentElement.style.setProperty('--ui-scale', z); }; cardSize(); addEventListener('storage', cardSize);
 const TYPES = { basic: 'عادية', reverse: 'بوجهين', cloze: 'فراغات' };
 const LIMITS = { text: 20000, image: 8e6, audio: 15e6, csv: 10e6, json: 300e6 };
 const isId = v => typeof v === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/i.test(v);
