@@ -13899,7 +13899,8 @@ rPciMode(m){ state.rpciMode = m; state.rpciOut = ''; render(); },
 rPciSet(k, v){ state.rpci = state.rpci || {}; state.rpci[k] = v; },
 rPciRun(){
 const m = state.rpciMode || 'ci2p';
-const v = state.rpci || {};
+const v = Object.assign({}, state.rpci); /* the numbers on screen count, also the ones nobody has changed */
+[['est','pc_est'],['lo','pc_lo'],['hi','pc_hi'],['scale','pc_scale'],['p','pc_p'],['est2','pc_est2'],['se','pc_se'],['z','pc_z']].forEach(function(x){ const e = document.getElementById(x[1]); if(e) v[x[0]] = e.value; });
 let out = '';
 if(m === 'ci2p'){
 const est = parseFloat(v.est), lo = parseFloat(v.lo), hi = parseFloat(v.hi);
