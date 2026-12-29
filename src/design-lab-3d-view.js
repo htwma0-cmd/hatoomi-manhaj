@@ -31,6 +31,7 @@ P.matAt = matAt; P.scaleM = scaleM;
 const pivotOf = (pts, active) => { const o = O.pivot; if (o === 'cursor') return [...P.cursor]; if (o === 'active' && active) return [...active]; if (o === 'box') { const lo = [0, 1, 2].map(a => Math.min(...pts.map(p => p[a]))), hi = [0, 1, 2].map(a => Math.max(...pts.map(p => p[a]))); return lo.map((v, a) => (v + hi[a]) / 2); } return pts.reduce((a, p) => add3(a, p), [0, 0, 0]).map(v => v / (pts.length || 1)); }; P.pivotOf = pivotOf;
 /* the three shown axes of the chosen way: global, the thing's own, or the view's */
 P.frame = (own = O.orient, W = null) => { if (own === 'view') { X.look(); return [col3(X.Q.c.m, 0), col3(X.Q.c.m, 1), col3(X.Q.c.m, 2)].map(nor3); } if (own === 'cursor' || own === 'global' || !W) return P.axes(); const n = [0, 1, 2].map(i => nor3(col3(W, i))); return P.zup ? [n[0], n[2].map(v => -v), n[1]] : n; };
+P.nFrame = n => { const x = nor3(cross(Math.abs(n[1]) < .9 ? [0, 1, 0] : [1, 0, 0], n)); return [x, cross(n, x), n]; };
 /* what the chosen things offer to a move. In edit mode P.ed gives the same offer for corners */
 function things() {
   const L = X.roots(X.freeAll()).filter(q => !X.shy(q)); if (!L.length) { if (X.sel.length) X.locked(); else X.none(); return null; } const S = L.map(q => ({ q, keep: X.clone({ ...Object.fromEntries(X.TRS.map(k => [k, q[k]])), keys: q.keys }), W: [...X.worldM(q)] })), back = () => { for (const o of S) Object.assign(o.q, X.clone(o.keep)); X.forget(); };
@@ -48,7 +49,7 @@ P.xform = (mode, o = {}) => {
   const m = {
     name: NAMES[mode], x: o.x, y: o.y, drag: o.drag, mode, cursor: mode === 'move' ? 'move' : 'crosshair', get hint() { return 'X Y Z محور · Shift+محور مستوى · اكتب رقماً · Ctrl التصاق · Shift دقة · Enter قبول · Esc رجوع'; },
     move(x, y) {
-      const F = P.frame(own, S.W), snap = X.snapOn !== !!m.ctrl; m.F = F; m.ax = ax; m.plane = plane; m.p = p; m.snapAt = null;
+      const F = own === 'normal' ? P.nFrame(S.normal) : P.frame(own, S.W), snap = X.snapOn !== !!m.ctrl; m.F = F; m.ax = ax; m.plane = plane; m.p = p; m.snapAt = null;
       if (mode === 'move') {
         let d; if (N.on) { d = [0, 0, 0]; F.forEach((a, i) => { const v = ax !== null && !plane ? (i === ax ? N.get(0) : 0) : plane && i === ax ? 0 : N.get(i); d = add3(d, a, v); }); if (!plane && ax === null && false) return; }
         else {
@@ -71,7 +72,7 @@ P.xform = (mode, o = {}) => {
       S.live(m);
     },
     key(e) {
-      if (['KeyX', 'KeyY', 'KeyZ'].includes(e.code) && !e.ctrlKey) { const i = 'XYZ'.indexOf(e.code[3]); if (ax === i && plane === e.shiftKey) { if (own === 'global' && S.W) own = O.orient === 'global' ? 'local' : 'global'; else if (own !== 'global' && O.orient === 'global') { ax = null; own = 'global'; } else { ax = null; own = O.orient; } } else { ax = i; plane = e.shiftKey; own = O.orient; } round = 0; lastA = null; m.ball = false; if (mode === 'rotate') { m.x0 = m.vx; m.y0 = m.vy; } return true; }
+      if (['KeyX', 'KeyY', 'KeyZ'].includes(e.code) && !e.ctrlKey) { const i = 'XYZ'.indexOf(e.code[3]); if (own === 'normal') { ax = i; plane = e.shiftKey; own = O.orient; } else if (ax === i && plane === e.shiftKey) { if (own === 'global' && S.W) own = O.orient === 'global' ? 'local' : 'global'; else if (own !== 'global' && O.orient === 'global') { ax = null; own = 'global'; } else { ax = null; own = O.orient; } } else { ax = i; plane = e.shiftKey; own = O.orient; } round = 0; lastA = null; m.ball = false; if (mode === 'rotate') { m.x0 = m.vx; m.y0 = m.vy; } return true; }
       if (mode === 'rotate' && e.code === 'KeyR') { m.ball = !m.ball; m.x0 = m.vx; m.y0 = m.vy; return true; } if (!o.src && ['KeyG', 'KeyR', 'KeyS'].includes(e.code) && !e.ctrlKey && !e.shiftKey) { const n = { KeyG: 'move', KeyR: 'rotate', KeyS: 'scale' }[e.code]; if (n !== mode) { P.modal = null; S.cancel(); P.xform(n); return true; } if (n === 'move' && P.ed && P.ed.slide) { P.modal = null; S.cancel(); P.ed.slide(); return true; } return true; }
       if (N.key(e)) return true; return false;
     },
@@ -165,11 +166,11 @@ function stats() { if (!O.stats || !H.wide) return; const L = []; const s = X.vi
 /* === lines and dots with the graphics card. They hide behind solid things unless x-ray is on === */
 const LVS = `#version 300 es
 precision highp float;layout(location=0) in vec3 a;layout(location=1) in vec3 b;layout(location=2) in vec4 ca;layout(location=3) in vec4 cb;uniform mat4 VP;uniform vec2 sz;uniform float wd;out vec4 c;out float e;
-void main(){vec4 p=VP*vec4(a,1),q=VP*vec4(b,1);float n=.0001;if(p.w<n&&q.w<n){gl_Position=vec4(2,2,2,1);return;}if(p.w<n)p=mix(p,q,(n-p.w)/(q.w-p.w));if(q.w<n)q=mix(q,p,(n-q.w)/(p.w-q.w));vec2 s=p.xy/p.w*sz,t=q.xy/q.w*sz,d=t-s;float l=length(d);d=l>1e-6?d/l:vec2(1,0);bool z=(gl_VertexID&1)==1;float k=(gl_VertexID&2)==2?1.:-1.;vec4 r=z?q:p;float w=wd*.5+1.;r.xy+=vec2(-d.y,d.x)*k*w*2./sz*.5*2.*r.w*.5;r.z-=.00004*r.w;gl_Position=r;c=z?cb:ca;e=k*w;}`;
+void main(){vec4 p=VP*vec4(a,1),q=VP*vec4(b,1);float n=.0001;if(p.w<n&&q.w<n){gl_Position=vec4(2,2,2,1);return;}if(p.w<n)p=mix(p,q,(n-p.w)/(q.w-p.w));if(q.w<n)q=mix(q,p,(n-q.w)/(p.w-q.w));vec2 s=p.xy/p.w*sz,t=q.xy/q.w*sz,d=t-s;float l=length(d);d=l>1e-6?d/l:vec2(1,0);bool z=(gl_VertexID&1)==1;float k=(gl_VertexID&2)==2?1.:-1.;vec4 r=z?q:p;float w=wd*.5+1.;r.xy+=vec2(-d.y,d.x)*k*w*2./sz*.5*2.*r.w*.5;r.z-=.0002*r.w;gl_Position=r;c=z?cb:ca;e=k*w;}`;
 const LFS = `#version 300 es
 precision highp float;in vec4 c;in float e;uniform sampler2D dep;uniform float wd,ray;out vec4 o;void main(){float k=clamp(wd*.5+.5-abs(e),0.,1.)*c.a;if(gl_FragCoord.z>texelFetch(dep,ivec2(gl_FragCoord.xy),0).r)k*=ray;if(k<.004)discard;o=vec4(c.rgb*k,k);}`;
 const DVS = `#version 300 es
-precision highp float;layout(location=0) in vec3 a;layout(location=1) in vec4 k;uniform mat4 VP;uniform float r;out vec4 c;void main(){gl_Position=VP*vec4(a,1);gl_Position.z-=.00007*gl_Position.w;gl_PointSize=r+1.5;c=k;}`;
+precision highp float;layout(location=0) in vec3 a;layout(location=1) in vec4 k;uniform mat4 VP;uniform float r;out vec4 c;void main(){gl_Position=VP*vec4(a,1);gl_Position.z-=.0003*gl_Position.w;gl_PointSize=r+1.5;c=k;}`;
 const DFS = `#version 300 es
 precision highp float;in vec4 c;uniform sampler2D dep;uniform float r,ray;out vec4 o;void main(){vec2 p=(gl_PointCoord-.5)*(r+1.5);float k=clamp(r*.5+.5-length(p),0.,1.)*c.a;if(gl_FragCoord.z>texelFetch(dep,ivec2(gl_FragCoord.xy),0).r)k*=ray;if(k<.004)discard;o=vec4(c.rgb*k,k);}`;
 const FVS = `#version 300 es

@@ -30,7 +30,7 @@ X.serialize = () => { const U = used(); return JSON.stringify({ ...X.project, me
 P.setMesh = (q, M, sel) => { const m = P.newMesh(M, q.name); if (sel) SEEN.set(m, sel); q.shape = 'obj'; q.mesh = m.id; if (q.pro) { delete q.pro.gen; delete q.pro.curve; delete q.pro.text; } return m; };
 
 /* === what a thing looks like after its modifiers === */
-let stamp = 0, curT = null; const frame = new Map(), store = new Map(), busyIds = new Set(), gens = new Map(), geoB = X.geoOf, NUM = { n: 0 };
+let stamp = 0, curT = null, edKey = ''; const frame = new Map(), store = new Map(), busyIds = new Set(), gens = new Map(), geoB = X.geoOf, NUM = { n: 0 };
 const f0 = X.forget; X.forget = () => { stamp++; frame.clear(); f0(); };
 const timeNow = () => curT === null ? X.T : curT;
 for (const k of ['gather', 'boxOf']) { const f = X[k]; X[k] = (a, t, ...r) => { const was = curT; if (typeof t === 'number') curT = t; try { return f(a, t, ...r); } finally { curT = was; } }; }
@@ -58,12 +58,12 @@ P.final = q => { const g = X.geoOf(q); if (!g) return null; return g.M || (g.M =
 function dropGeo(g) { const G = X.GPU, o = G && G.geo.get(g); if (!o) return; X.gl.deleteVertexArray(o.a); o.b.forEach(b => X.gl.deleteBuffer(b)); G.geo.delete(g); }
 P.dropGeo = dropGeo;
 X.geoOf = q => {
-  if (!listed(q)) return geoB(q); const tk = q.id + '@' + timeNow() + (X.busy ? 'r' : ''); let g = frame.get(tk); if (g) return g; if (busyIds.has(q.id)) return null;
-  const s = sigOf(q) + (X.busy ? '|R' : ''); g = store.get(s); if (!g) { busyIds.add(q.id); try { const M0 = P.base(q); if (!M0) return null; const L = pr(q).mods || []; let M = L.length ? K.runMods(M0, L, ctxOf(q)) : M0; if (M.F.some(f => f.h)) M = { ...M, F: M.F.filter(f => !f.h) }; g = K.toGeo(M); g.k = 'p' + ++NUM.n; g.M = M; store.set(s, g); const max = Math.max(150, X.project.items.length * 2); if (store.size > max) for (const [k, z] of store) { if (store.size <= max * .7) break; if (![...frame.values()].includes(z)) { store.delete(k); dropGeo(z); } } } finally { busyIds.delete(q.id); } } else { store.delete(s); store.set(s, g); }
+  if (P.ed && P.ed.geo && P.ed.q === q) return P.ed.geo; if (!listed(q)) return geoB(q); const tk = q.id + '@' + timeNow() + (X.busy ? 'r' : ''); let g = frame.get(tk); if (g) return g; if (busyIds.has(q.id)) return null;
+  const s = sigOf(q) + (X.busy ? '|R' : ''); g = store.get(s); if (!g) { busyIds.add(q.id); try { const M0 = P.base(q); if (!M0) return null; const L = pr(q).mods || []; let M = L.length ? K.runMods(M0, L, ctxOf(q)) : M0; if (M.F.some(f => f.h)) M = { ...M, F: M.F.filter(f => !f.h) }; g = K.toGeo(M); g.k = 'p' + ++NUM.n; g.M = M; store.set(s, g); if (s.startsWith('ed')) { if (edKey && edKey !== s) { const z = store.get(edKey); if (z) { store.delete(edKey); dropGeo(z); } } edKey = s; } const max = Math.max(150, X.project.items.length * 2); if (store.size > max) for (const [k, z] of store) { if (store.size <= max * .7) break; if (![...frame.values()].includes(z)) { store.delete(k); dropGeo(z); } } } finally { busyIds.delete(q.id); } } else { store.delete(s); store.set(s, g); }
   frame.set(tk, g); return g;
 };
 /* the picture while a mesh is being pulled: only the last few versions stay */
-P.tick = () => { if (P.ed) P.ed.n = ++NUM.n; frame.clear(); };
+P.tick = () => { if (P.ed) P.ed.n = ++NUM.n; X.forget(); };
 
 /* === surfaces. Every number: [Arabic, English, least, most, start] === */
 const MAT = { coat: ['طبقة لامعة', 'Coat Weight', 0, 1, 0], coatR: ['خشونة الطبقة', 'Coat Roughness', 0, 1, .03], trans: ['نفاذية الضوء (زجاج)', 'Transmission Weight', 0, 1, 0], ior: ['معامل الانكسار', 'IOR', 1, 3, 1.5], sheen: ['زغب القماش', 'Sheen Weight', 0, 1, 0], spec: ['شدة اللمعان', 'Specular', 0, 2, 1], nk: ['قوة خريطة البروز', 'Normal Strength', 0, 4, 1], bk: ['قوة البروز', 'Bump Strength', 0, 2, .4] };
@@ -107,7 +107,7 @@ X.ext = {
   },
   key: s => { const m = pr(s).m; return m ? '|' + JSON.stringify(m) : ''; },
   spot: q => { const s = pr(q).spot; return s && q.type === 'point' ? spotK(s) : 0; },
-  scene() {}, bind() {}
+  scene() {}, bind() {}, zc: P.zup ? [.18, .5, .05] : null
 };
 /* a slot that answers like the thing itself: shape and shadow from the thing, colours from the slot */
 const views = new WeakMap(); P.slotView = (q, i) => { const s = pr(q).mats[i - 1]; let v = views.get(s); if (!v || v.q !== q) views.set(s, v = { q }); return Object.assign(v, s, { keys: NIL, loops: NIL, pro: s.pro, flat: q.flat, cast: q.cast, shape: q.shape, id: q.id, kind: 'mesh', slot: i }); };
