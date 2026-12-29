@@ -30,6 +30,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 .shell{max-width:var(--shell);margin:0 auto;padding:var(--sp-4) var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-3)}
 .muted{color:var(--muted)} .small{font-size:var(--fs-sm)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:var(--r-md);background:var(--panel2)}
+.tabs button{min-height:var(--tap);padding:0 4px;border:0;border-radius:var(--r-sm);background:none;font-weight:600;font-size:14px;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+.picker{display:flex;flex-direction:column;gap:var(--sp-2)}
+.picker h2{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.pick{min-height:var(--tap);border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--panel);font-weight:600;font-size:14px;padding:6px 10px}
+.chips .chip{flex:1 1 auto}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.picks.three{grid-template-columns:repeat(3,1fr)}
+.pick{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.35;text-align:start}
+.picks.three .pick{align-items:center;text-align:center}
+.pick span{font-size:15px;color:var(--accent);font-weight:700}
+.chip[aria-pressed=true],.pick[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)} .pick[aria-pressed=true] span{color:inherit}
+.same{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:var(--fs-sm);color:var(--muted)}
+.same .chip{min-width:var(--tap);font-size:18px;padding:0 10px;color:var(--text)} .same .chip[aria-pressed=true]{color:var(--on-accent)}
+.quiz .pick{align-items:center;text-align:center} .quiz .ok{border:2px solid var(--ok);background:var(--success-soft)} .quiz .no{border:2px solid var(--danger);background:var(--danger-soft)}
+.quiz .pick:disabled{color:var(--text);cursor:default}
+details summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14px}
 .letters{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .letters button{min-height:var(--tap);border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--panel);font-size:20px;font-weight:600;line-height:1;padding:0}
 .letters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -43,9 +62,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:var(--sp-4)}
 .time{position:relative;background:var(--stage);border-radius:var(--r-sm);height:86px;overflow:hidden;touch-action:none;cursor:pointer}
 .time canvas{position:absolute;inset:0;width:100%;height:100%}
-.bar{display:flex;gap:6px;flex-wrap:wrap}
+.bar{display:flex;gap:6px;flex-wrap:wrap} .bar.main{flex-wrap:nowrap} .bar.main .step{flex:0 0 var(--tap);padding:0;font-size:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-3);border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--panel);font-weight:600;font-size:14px;flex:1 1 auto}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);flex-basis:42%}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);flex-basis:34%}
+.seg{display:flex;align-items:center;gap:6px;flex:1 1 100%} .seg>span{font-size:var(--fs-sm);color:var(--muted)}
 .btn.primary:active,.letters button:active{transform:scale(.97)}
 .btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .insets{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
@@ -60,10 +80,10 @@ html.embed .top{display:none}
   :root{--shell:1040px;
 }
   .shell{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:var(--sp-4)}
-  .top{grid-column:1/-1}
+  .top,.tabs,.ds-homebar{grid-column:1/-1}
   .colA,.colB{display:flex;flex-direction:column;gap:var(--sp-3)}
 }
-@media (max-width:899px){ .shell{gap:10px;padding-top:10px} .top p{display:none} .top h1{font-size:18px} .now{min-height:64px} .time{height:72px} .colA,.colB{display:contents} .lettersBox{order:-1} .top{order:-2} .main{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))} .main .btn{min-height:48px} }
+@media (max-width:899px){ .shell{gap:10px;padding-top:10px} .top p{display:none} .top h1{font-size:18px} .now{min-height:64px} .time{height:72px} .colA,.colB{display:contents} .picker{order:-1} .tabs{order:-2} .top{order:-3} .ds-homebar{order:-4} .main{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))} .main .btn{min-height:48px} }
 </style>
 <link rel="stylesheet" href="/ds.css?v=r61">
 <style id="v4-page">/* Hatoomi UI layer v4 — makharij-3d.html (2026-12-27) */
@@ -92,6 +112,9 @@ html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-them
 <body>
 <main class="shell">
   <header class="top"><h1>مجسّم المخارج المتحرك</h1><p class="muted small">الحركة ماشية على صوت القارئ نفسه: كل حرف في الكلمة ليه لحظته.</p></header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="أقسام المجسّم">
+    <button type="button" role="tab" data-tab="letters">الحروف</button><button type="button" role="tab" data-tab="mkh">المخارج</button><button type="button" role="tab" data-tab="rules">النون والمدود</button><button type="button" role="tab" data-tab="quiz">اختبرني</button>
+  </nav>
   <div class="colA">
     <div class="stage" id="stage">
       <canvas id="gl" aria-hidden="true"></canvas><canvas id="ov" role="img" aria-label="مقطع جانبي متحرك للفم والحلق"></canvas>
@@ -101,13 +124,16 @@ html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-them
     <div class="now" id="now"><b id="nowT"></b><span id="nowS"></span></div>
     <div class="time" id="time" role="slider" tabindex="0" aria-label="موضع الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="tl"></canvas></div>
     <div class="bar main">
+      <button class="btn step" id="prev" type="button" aria-label="السابق">›</button>
       <button class="btn primary" id="play" type="button">▶ شغّل الكلمة</button>
-      <button class="btn" id="focus" type="button">الحرف وحده ببطء</button>
+      <button class="btn" id="focus" type="button">الحرف ببطء</button>
+      <button class="btn step" id="next" type="button" aria-label="التالي">‹</button>
     </div>
     <div class="bar" id="opts">
-      <button class="btn" type="button" data-rate="1" aria-pressed="false">سرعة القارئ</button>
-      <button class="btn" type="button" data-rate="0.5" aria-pressed="true">نص السرعة</button>
-      <button class="btn" type="button" data-rate="0.25" aria-pressed="false">ربع السرعة</button>
+      <div class="seg" role="group" aria-label="السرعة"><span>السرعة</span>
+      <button class="btn" type="button" data-rate="1" aria-pressed="false">القارئ</button>
+      <button class="btn" type="button" data-rate="0.5" aria-pressed="true">النص</button>
+      <button class="btn" type="button" data-rate="0.25" aria-pressed="false">الربع</button></div>
       <button class="btn" type="button" id="loop" aria-pressed="false">تكرار</button>
       <button class="btn" type="button" id="zoom" aria-pressed="false">قرّب المخرج</button>
       <button class="btn" type="button" id="labels" aria-pressed="true">الأسماء</button>
@@ -116,15 +142,17 @@ html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-them
     <p class="small muted" id="audioNote" role="status"></p>
   </div>
   <div class="colB">
-    <div class="letters lettersBox" id="letters" role="group" aria-label="اختر الحرف"></div>
+    <div class="picker" id="picker"></div>
     <div class="insets">
       <div class="inset"><canvas id="inP"></canvas><b>ملامسة اللسان للحنك</b><i id="tP"></i></div>
       <div class="inset"><canvas id="inL"></canvas><b>الشفتان من الأمام</b><i id="tL"></i></div>
       <div class="inset"><canvas id="inV"></canvas><b>الحبال الصوتية من فوق</b><i id="tV"></i></div>
     </div>
+    <div class="same" id="same" role="group" aria-label="حروف من نفس المخرج" hidden></div>
     <section class="card" id="info" aria-live="polite"></section>
     <div class="card"><div class="key"><span><i style="background:var(--voice)"></i>هواء معه صوت (جهر)</span><span><i style="background:var(--breath)"></i>نَفَس بلا اهتزاز</span><span><i style="background:var(--hit)"></i>موضع المخرج</span></div>
-    <p class="small muted">اسحب المجسّم يمين وشمال عشان تلف الزاوية. التلاوة كلمة كلمة من Quran.com. شكل الحركة رسم تعليمي مبني على وصف المخارج، والزمن محدد من التسجيل نفسه.</p></div>
+    <p class="small muted">اسحب المجسّم يمين وشمال عشان تلف الزاوية. التلاوة كلمة كلمة من Quran.com. شكل الحركة رسم تعليمي مبني على وصف المخارج، والزمن محدد من التسجيل نفسه. هو وسيلة شرح، ولا يغني عن السماع من معلّم.</p>
+    <details><summary>المراجع</summary><p class="small muted">عدد المخارج هنا على اختيار ابن الجزري: خمسة مواضع عامة فيها سبعة عشر مخرجًا. المراجع: المقدمة الجزرية (باب مخارج الحروف)، النشر في القراءات العشر (باب مخارج الحروف)، تحفة الأطفال، المنح الفكرية شرح المقدمة الجزرية.</p></details></div>
   </div>
 </main>
 <footer class="build-foot" aria-label="رقم البناء">حتومي · بناء r59</footer>
@@ -167,9 +195,37 @@ const WORDS=[
 ['هـ','الهاء',112,1,2,'هُوَ','h:.02 u:.065 w:.28 a:.335 _:.52',0],
 ['و','الواو',113,3,5,'وَقَبَ','w:.12 a:.2 q:.31/.4 aa:.435 b:.64/.69 a:.695 _:.855',0],
 ['ي','الياء',1,4,2,'يَوْمِ','y:.54 a:.67 w:.79 m:.95 i:1.07 _:1.3',0]];
+/* Beyond the letters: the long vowels, the ghunna, and the rules. Same reading of times.
+   Last field: k = its key, m = the part of the word to colour, src = a stretch of a whole ayah (two words that only join in continuous recitation), nm = name of the taught sound */
+const MORE=[
+['ا','الألف المدّية',2,30,2,'قَالَ','q:.05/.085 AA:.1 l:.43 a:.49 _:.71',1,{k:'ا',m:'ا'}],
+['و','الواو المدّية',2,8,4,'يَقُولُ','y:.38 a:.46 q:.63/.74 U:.755 l:1.06 u:1.12 _:1.34',3,{k:'وو',m:'و'}],
+['ي','الياء المدّية',2,11,2,'قِيلَ','q:.38/.435 I:.45 l:.8 a:.875 _:1.06',1,{k:'يي',m:'ي'}],
+['نّ','النون المشددة',108,1,1,'إِنَّآ','ء:.07/.095 i:.1 nn:.225 A:1 _:1.43',2,{k:'نّ',m:'نَّ'}],
+['مّ','الميم المشددة',102,4,1,'ثُمَّ','th:.08 u:.205 mm:.3 a:.815 _:1',2,{k:'مّ',m:'مَّ'}],
+['','الإظهار',1,7,3,'أَنْعَمْتَ','ء:.385/.4 a:.405 n:.495 E:.7 a:.79 m:.9 t:1.13/1.19 a:1.21 _:1.42',2,{k:'izhar',m:'نْ',nm:'النون مُظهَرة',how:'إخراج النون الساكنة أو التنوين من مخرجها واضحة، من غير غنّة زائدة، إذا جاء بعدها حرف من حروف الحلق.',see:'طرف اللسان يلمس اللثة، وبعده مباشرة يضيق وسط الحلق للعين.',let:'ء هـ ع ح غ خ',ex:'مَنْ ءَامَنَ · سَمِيعٌ عَلِيمٌ'}],
+['','الإدغام بغنّة',99,7,0,'فَمَن يَعْمَلْ','f:.045 a:.08 m:.21 a:.285 Y:.42 a:1.34 E:1.46 m:1.575 a:1.765 l:1.89 _:2.1',4,{k:'idgham_gh',m:'ن يَ',src:'Alafasy/mp3/099007',nm:'النون مدغمة في الياء',how:'إدخال النون الساكنة أو التنوين في الحرف التالي مع بقاء الغنّة.',see:'طرف اللسان لا يقف على اللثة: وسط اللسان يرتفع للياء، والصوت يخرج من الفم والخيشوم معًا.',let:'ي ن م و',ex:'مَن يَقُولُ · خَيْرًۭا يَرَهُۥ'}],
+['','الإدغام بلا غنّة',112,4,0,'وَلَمْ يَكُن لَّهُۥ','w:.06 a:.13 l:.255 a:.31 m:.435 y:.66 a:.73 k:.91/1.03 u:1.04 ll:1.12 a:1.495 h:1.63 U:1.72 _:2.07',9,{k:'idgham_no',m:'ن لَّ',src:'Alafasy/mp3/112004',nm:'النون مدغمة في اللام',how:'إدخال النون الساكنة أو التنوين في اللام أو الراء إدغامًا كاملًا من غير غنّة.',see:'اللسان يذهب لمخرج اللام مباشرة، وباب الخيشوم مقفول.',let:'ل ر',ex:'مِن رَّبِّهِمْ · هُدًۭى لِّلْمُتَّقِينَ'}],
+['','الإقلاب',2,33,3,'أَنۢبِئْهُم','ء:.17/.195 a:.205 M:.3 b:.71/.755 i:.765 ء:.88/.98 h:.99 u:1.15 m:1.33 _:1.6',2,{k:'iqlab',m:'نۢ',nm:'النون مقلوبة ميمًا',how:'قلب النون الساكنة أو التنوين ميمًا مخفاة مع الغنّة عند الباء.',see:'الشفتان تتقابلان والصوت من الخيشوم، وبعدها تنفتح الشفتان بالباء.',let:'ب',ex:'مِنۢ بَعْدِ · سَمِيعٌۢ بَصِيرٌۭ'}],
+['','الإخفاء',2,23,2,'كُنتُمْ','k:.26/.31 u:.36 N:.46 t:1.16/1.235 u:1.28 m:1.43 _:1.65',2,{k:'ikhfa',m:'ن',nm:'النون مخفاة',how:'نطق النون الساكنة أو التنوين بحالة بين الإظهار والإدغام مع بقاء الغنّة.',see:'طرف اللسان قريب من مخرج الحرف التالي من غير التصاق كامل، والغنّة من الخيشوم.',let:'ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ',ex:'مِن قَبْلُ · أَنتُمْ'}],
+['','المدّ الطبيعي',2,30,2,'قَالَ','q:.05/.085 AA:.1 l:.43 a:.49 _:.71',1,{k:'tabii',m:'ا',madd:'حركتان',nm:'المدّ الطبيعي',how:'حرف مدّ ليس بعده همز ولا سكون.',see:'الصوت ممتد من الجوف من غير اعتماد على عضو.',ex:'قَالَ · يَقُولُ · قِيلَ'}],
+['','المدّ المتصل',110,1,2,'جَآءَ','j:.1/.175 A:.2 ء:1.65/1.75 a:1.77 _:1.97',1,{k:'muttasil',m:'آ',madd:'٤ أو ٥ حركات',nm:'المدّ المتصل',how:'أن يأتي بعد حرف المدّ همز في الكلمة نفسها.',see:'الصوت يمتد من الجوف، وبعده تنطبق الحبال الصوتية للهمزة.',ex:'ٱلسَّمَآءِ · جَآءَ · سُوٓءٌ'}],
+['','المدّ المنفصل',108,1,0,'إِنَّآ أَعْطَيْنَٰكَ','ء:.1/.13 i:.135 nn:.27 A:1.4 ء:3.49/3.56 a:3.57 E:3.7 T:3.86/3.995 aa:4.01 y:4.14 n:4.35 A:4.43 k:4.77/4.88 a:4.9 _:5',3,{k:'munfasil',m:'آ',src:'Alafasy/mp3/108001',madd:'٢ أو ٤ أو ٥ حركات',nm:'المدّ المنفصل',how:'أن يأتي حرف المدّ آخر كلمة، والهمز أول الكلمة التي بعدها.',see:'الصوت يمتد في آخر الكلمة الأولى، وبعده همزة الكلمة الثانية.',ex:'بِمَآ أُنزِلَ · إِنِّىٓ أَنَا۠'}],
+['','المدّ اللازم',69,1,1,'ٱلْحَآقَّةُ','ء:.1/.135 a:.14 l:.2 H:.38 A:.51 qq:2.68/3.04 aa:3.06 h:3.22 _:3.5',4,{k:'lazim',m:'آ',madd:'٦ حركات',nm:'المدّ اللازم',how:'أن يأتي بعد حرف المدّ سكون أصلي ثابت وصلًا ووقفًا.',see:'الصوت يمتد من الجوف، وبعده يلتصق أقصى اللسان للقاف المشددة.',ex:'ٱلضَّآلِّينَ · ٱلْحَآقَّةُ'}]];
+WORDS.push(...MORE); const NL=28, byKey=k=>WORDS.findIndex((w,i)=>i<NL?w[0]===k:w[8].k===k);
+/* the seventeen makharij in their five places */
+const ZONES=[['jawf','الجوف',[['jawf','الجوف (حروف المدّ)','ا وو يي']]],
+['throat','الحلق',[['aqsa','أقصى الحلق','ء هـ'],['wasat','وسط الحلق','ع ح'],['adna','أدنى الحلق','غ خ']]],
+['tongue','اللسان',[['qaf','أقصى اللسان','ق'],['kaf','أسفل من القاف','ك'],['jim','وسط اللسان','ج ش ي'],['dad','حافة اللسان','ض'],['lam','أدنى الحافة','ل'],['nun','الطرف مع اللثة','ن'],['ra','الطرف وظهره','ر'],['ta','الطرف وأصول الثنايا','ط د ت'],['sin','الطرف فوق السفلى','ص س ز'],['tha','الطرف وأطراف الثنايا','ظ ذ ث']]],
+['lips','الشفتان',[['fa','الشفة السفلى والثنايا','ف'],['ba','بين الشفتين','ب م و']]],
+['khayshum','الخيشوم',[['khayshum','الخيشوم (الغنّة)','نّ مّ']]]];
+const MKH=ZONES.flatMap(z=>z[2].map(m=>({id:m[0],z:z[0],n:m[1],zn:z[1],w:m[2].split(' ').map(byKey)})));
+const RULES=[['أحكام النون الساكنة والتنوين',['izhar','idgham_gh','idgham_no','iqlab','ikhfa']],['المدود',['tabii','muttasil','munfasil','lazim']]];
 
 /* makhraj + sifat, for the card */
 const INFO={
+'ا':['الجوف','حرف مدّ: ألف ساكنة قبلها فتح'],'وو':['الجوف','حرف مدّ: واو ساكنة قبلها ضم'],'يي':['الجوف','حرف مدّ: ياء ساكنة قبلها كسر'],
+'نّ':['الحرف من طرف اللسان، والغنّة من الخيشوم','غنّة بمقدار حركتين'],'مّ':['الحرف من بين الشفتين، والغنّة من الخيشوم','غنّة بمقدار حركتين'],
 'ء':['أقصى الحلق','الجهر، الشدة، الاستفال'],'هـ':['أقصى الحلق','الهمس، الرخاوة، الاستفال، الخفاء'],
 'ع':['وسط الحلق','الجهر، التوسط، الاستفال'],'ح':['وسط الحلق','الهمس، الرخاوة، الاستفال'],
 'غ':['أدنى الحلق','الجهر، الرخاوة، الاستعلاء'],'خ':['أدنى الحلق','الهمس، الرخاوة، الاستعلاء'],
@@ -215,6 +271,7 @@ kh:[[242,605],[206,526],[205,434],[246,314],[305,315],[372,360],[444,394],[502,4
 j:[[250,605],[228,536],[240,470],[282,406],[338,344],[400,304],[464,300],[518,340],[556,414],[536,456],[502,510],[504,600]],
 sh:[[250,605],[228,536],[240,470],[282,408],[338,356],[400,326],[464,315],[516,336],[556,404],[536,452],[502,510],[504,600]],
 t:[[248,605],[222,534],[234,470],[276,414],[334,386],[398,374],[462,372],[520,352],[559,366],[546,402],[504,506],[504,600]],
+nk:[[248,605],[222,534],[234,470],[275,414],[334,388],[398,380],[462,382],[516,374],[555,384],[544,408],[504,508],[504,600]],
 T:[[242,605],[206,528],[210,454],[252,376],[312,350],[382,370],[454,384],[518,356],[559,366],[546,402],[504,506],[504,600]],
 l:[[248,605],[222,534],[234,472],[276,418],[334,394],[398,384],[460,384],[510,368],[543,348],[541,392],[504,506],[504,600]],
 n:[[248,605],[222,534],[234,470],[276,414],[334,388],[398,378],[462,376],[514,358],[548,355],[544,396],[504,506],[504,600]],
@@ -268,12 +325,16 @@ b:{jaw:20,ul:14,ll:20,pr:0,bk:0,vel:1,gl:V,stop:1,l:'ب',at:[632,418],d0:'الش
 m:{jaw:20,ul:14,ll:20,pr:0,bk:0,vel:0,gl:V,nas:1,l:'م',at:[632,418],d:'الشفتان منطبقتان والحنك اللحمي نازل، فالصوت من الخيشوم (الغنة).'},
 w:{t:'w',jaw:16,ul:8,ll:8,pr:25,bk:0,vel:1,gl:V,rd:1,l:'و',at:[652,424],d:'تنضم الشفتان للأمام مع فرجة بينهما، ويرتفع أقصى اللسان.'}
 };
-PH.uu=Object.assign({},PH.u,{t:'u',ph:.2}); PH.AA=Object.assign({},PH.aa,{l:'ا',n:'ألف مدّ مفخّمة'});
-for(const [g,s] of [['bb','b'],['mm','m'],['ll','l'],['nn','n'],['rr','r']]) PH[g]=Object.assign({},PH[s],{l:PH[s].l+'ّ',gem:1});
+PH.uu=Object.assign({},PH.u,{t:'u',ph:.2});
+PH.I=Object.assign({},PH.i,{n:'ياء مدّ',l:'ي',d:'الجوف: وسط اللسان مرتفع من غير اعتماد، والصوت ممتد.'}); PH.U=Object.assign({},PH.u,{n:'واو مدّ',l:'و',d:'الجوف: الشفتان مضمومتان مع فرجة، والصوت ممتد.'});
+PH.N={t:'nk',jaw:12,vel:0,gl:V,nas:1,l:'ن',at:[470,205],d:'طرف اللسان قريب من غير التصاق كامل، والصوت من الخيشوم (الغنّة).'};
+PH.M=Object.assign({},PH.m,{l:'م',at:[470,205],d:'الشفتان متقابلتان والحنك اللحمي نازل، فالغنّة من الخيشوم.'});
+PH.Y=Object.assign({},PH.y,{vel:.35,nas:1,l:'يّ',at:[470,205],d:'وسط اللسان مرتفع للياء، والصوت من الفم والخيشوم معًا.'}); PH.AA=Object.assign({},PH.aa,{l:'ا',n:'ألف مدّ مفخّمة'});
+for(const [g,s] of [['bb','b'],['mm','m'],['ll','l'],['qq','q'],['nn','n'],['rr','r']]) PH[g]=Object.assign({},PH[s],{l:PH[s].l+'ّ',gem:1});
 const isC=p=>!PH[p].v&&p!=='_';
 
 /* Contact of the tongue with the palate, seen from below: front arch, sides, middle, back, groove, tip on teeth */
-const PAL={t:[1,.9,0,0],T:[1,.9,0,.55],n:[1,.9,0,0],l:[1,.12,0,0],r:[.7,.6,0,0],R:[.7,.6,0,.3],s:[.45,1,0,0,1],S:[.45,1,0,.45,1],D:[.1,1,0,.5],j:[.15,.9,1,0],sh:[.1,.95,.35,0,1],y:[0,.8,.3,0],i:[0,.6,.15,0],k:[0,.5,0,1],q:[0,.2,0,.95,0,1],kh:[0,.15,0,.4,0,1],th:[.2,.5,0,0,0,0,1],Z:[.2,.5,0,.45,0,0,1],w:[0,.1,0,.35],u:[0,.1,0,.2]};
+const PAL={nk:[.3,.75,0,0],t:[1,.9,0,0],T:[1,.9,0,.55],n:[1,.9,0,0],l:[1,.12,0,0],r:[.7,.6,0,0],R:[.7,.6,0,.3],s:[.45,1,0,0,1],S:[.45,1,0,.45,1],D:[.1,1,0,.5],j:[.15,.9,1,0],sh:[.1,.95,.35,0,1],y:[0,.8,.3,0],i:[0,.6,.15,0],k:[0,.5,0,1],q:[0,.2,0,.95,0,1],kh:[0,.15,0,.4,0,1],th:[.2,.5,0,0,0,0,1],Z:[.2,.5,0,.45,0,0,1],w:[0,.1,0,.35],u:[0,.1,0,.2]};
 
 /* ================= 3. Motion: one key list per organ, joined with smooth curves ================= */
 function parse(w){
@@ -507,12 +568,14 @@ function drawFolds(o,now){const g=inset('inV');let a=IN.a==null?.6:IN.a;const go
   $('tV').textContent=o.gl===2?'منطبقة: الهواء محبوس':o.gl===1?'تهتزّ: جهر':o.seg?'متباعدة: لا اهتزاز':'مفتوحة للتنفس'}
 
 /* ================= 8. Sound: the clip, plus slowed copies that keep the pitch ================= */
-let ac=null,clips={},cur=null,node=null,playing=false,rate=.5,loop=false,sel=0,W,P,K,tNow=0,win=null,t0=0,tok=0;
-const url=w=>'https://audio.qurancdn.com/wbw/'+[w[2],w[3],w[4]].map(n=>String(n).padStart(3,'0')).join('_')+'.mp3';
+let hide=false,ac=null,clips={},cur=null,node=null,playing=false,rate=.5,loop=false,sel=0,W,P,K,tNow=0,win=null,t0=0,tok=0;
+const url=w=>'https://audio.qurancdn.com/'+(w[8]&&w[8].src?w[8].src+'.mp3':'wbw/'+[w[2],w[3],w[4]].map(n=>String(n).padStart(3,'0')).join('_')+'.mp3');
 function AC(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}return ac}
+/* from a whole ayah keep only the taught words, with soft edges */
+function piece(x,sr,w){const p=parse(w),b=Math.min(x.length,Math.round((p.end+.03)*sr)),o=x.slice(0,Math.min(x.length,b+Math.round(.5*sr))),f=Math.round(.02*sr);for(let i=b-f;i<o.length;i++)o[i]*=i<b?(b-i)/f:0;return o}
 async function clip(w){const u=url(w);if(clips[u])return clips[u];
   const p=(async()=>{const r=await fetch(u);if(!r.ok)throw Error('http '+r.status);const b=await r.arrayBuffer();const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new O(1,48000,48000);
-    const a=await new Promise((y,n)=>{const q=c.decodeAudioData(b,y,n);if(q&&q.catch)q.catch(n)});const x=a.getChannelData(0),sr=a.sampleRate,H=Math.round(sr*.005),env=[];let mx=1e-4;for(let i=0;i<x.length;i+=H){let s=0;const e=Math.min(x.length,i+H*2);for(let j=i;j<e;j++)s+=x[j]*x[j];s=Math.sqrt(s/(e-i));env.push(s);mx=Math.max(mx,s)}
+    const a=await new Promise((y,n)=>{const q=c.decodeAudioData(b,y,n);if(q&&q.catch)q.catch(n)});const sr=a.sampleRate,x=w[8]&&w[8].src?piece(a.getChannelData(0),sr,w):a.getChannelData(0),H=Math.round(sr*.005),env=[];let mx=1e-4;for(let i=0;i<x.length;i+=H){let s=0;const e=Math.min(x.length,i+H*2);for(let j=i;j<e;j++)s+=x[j]*x[j];s=Math.sqrt(s/(e-i));env.push(s);mx=Math.max(mx,s)}
     return{x,sr,dur:x.length/sr,env:env.map(v=>v/mx),slow:{1:x}}})();
   clips[u]=p;p.catch(()=>{delete clips[u]});return p}
 /* WSOLA: overlap short frames, each slid to line up with the last one */
@@ -535,14 +598,14 @@ async function play(from,to){
   if(my!==tok)return; note();
   const off=c&&c.state==='running'&&cur;
   if(off){if(!cur.slow[rate])cur.slow[rate]=stretch(cur.x,cur.sr,rate);const d=cur.slow[rate],b=c.createBuffer(1,d.length,cur.sr);b.copyToChannel?b.copyToChannel(d,0):b.getChannelData(0).set(d);node=c.createBufferSource();node.buffer=b;const g=c.createGain();node.connect(g);g.connect(c.destination);
-    const when=c.currentTime+.06,a=Math.max(0,from),st=when+(a-from)/rate,ln=(to-a)/rate;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(1,st+.008);g.gain.setValueAtTime(1,st+Math.max(.01,ln-.02));g.gain.linearRampToValueAtTime(0,st+Math.max(.02,ln));node.start(st,a/rate,ln);
+    const when=c.currentTime+.06,a=Math.max(0,from),st=when+(a-from)/rate,ln=(to-a)/rate;g.gain.setValueAtTime(0,st);const vol=hide?0:1;g.gain.linearRampToValueAtTime(vol,st+.008);g.gain.setValueAtTime(vol,st+Math.max(.01,ln-.02));g.gain.linearRampToValueAtTime(0,st+Math.max(.02,ln));node.start(st,a/rate,ln);
     // the picture follows what leaves the speaker, not what was queued
     clock=()=>from+(c.currentTime-(c.outputLatency||c.baseLatency||0)-when)*rate}
   else{const s=performance.now();clock=()=>from+(performance.now()-s)/1000*rate}
   playing=true;tNow=from;prime();ui();kick()}
 const range=()=>[P.start-LEAD,P.end+TAIL];
 function playWord(){play(...range())}
-function playLetter(){const s=P.seg[W[7]];setRate(.25);play(s.a-.13,s.b+.13)}
+function playLetter(){const s=P.seg[W[7]];setRate(s.b-s.a>.6?.5:.25);play(s.a-.13,s.b+.13)}
 
 /* ================= 9. Loop and page ================= */
 let raf=0,last=0,dpr=1,ov,settle=0;
@@ -560,31 +623,64 @@ function render(t,dt,ts){
   const o=poseAt(K,P,t);o.t_=t;if(glOK){shape(o);camera();drawGL()}else{o.surf=curve(o.t,72);o.sp=mixP(SP0,SP1,o.vel);camera()}
   const n=Math.max(1,Math.min(6,Math.ceil(dt/.012)));for(let i=0;i<n;i++)stepAir(o,dt/n,envAt(t));
   if(glOK)drawOverlay(o,ts);drawPalate(o);drawLips(o);drawFolds(o,ts);drawTime(t);
-  const s=o.seg,key=s?P.seg.indexOf(s)+(o.rel?'r':''):'_';if(key!==nowKey){nowKey=key;const q=o.q;$('nowT').textContent=!s?(t<P.start?'استعداد':'راحة'):(q.v?q.n:'حرف '+q.l)+(q.stop?(o.rel?' — الانفكاك':' — الحبس'):'');$('nowS').textContent=!s?PH._.d:(q.stop?(o.rel?q.d1:q.d0):q.d)}
+  const s=o.seg,key=s?P.seg.indexOf(s)+(o.rel?'r':''):'_';if(key!==nowKey){nowKey=key;const q=o.q;const it=s&&P.seg.indexOf(s)===W[7]&&W[8]&&W[8].nm;$('nowT').textContent=hide?'أي مخرج هذا؟':it?it:!s?(t<P.start?'استعداد':'راحة'):(q.v?q.n:'حرف '+q.l)+(q.stop?(o.rel?' — الانفكاك':' — الحبس'):'');$('nowS').textContent=hide?'راقب: أين يلمس اللسان؟ أين ينحبس الهواء؟ هل خرج من الأنف؟':!s?PH._.d:(q.stop?(o.rel?q.d1:q.d0):q.d)}
   $('time').setAttribute('aria-valuenow',Math.round((t-range()[0])/(range()[1]-range()[0])*100));
 }
 function drawTime(t){const c=$('tl'),g=c.getContext('2d'),w=c.width/dpr,h=c.height/dpr,[a,b]=range(),X=q=>w*(1-(q-a)/(b-a));g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-  P.seg.forEach((s,i)=>{const x=X(s.b),ww=X(s.a)-x,on=t>=s.a&&t<s.b,f=i===W[7],q=PH[s.p];g.fillStyle=on?'rgba('+COL.hit+',.34)':f?'rgba('+COL.hit+',.15)':i%2?'rgba(255,255,255,.05)':'rgba(255,255,255,.09)';g.fillRect(x+.5,0,ww-1,h);if(s.r){g.fillStyle='rgba(255,255,255,.35)';g.fillRect(X(s.r),30,1,h-30)}
-    g.fillStyle=f||on?'#5ff0c0':'#f3eee2';g.textAlign='center';g.textBaseline='middle';const nm=q.v?q.n.split(' ')[0]:q.l;g.font=(q.v?'600 11.5px ':'600 19px ')+css('--font');if(!q.v||ww>g.measureText(nm).width+2)g.fillText(nm,x+ww/2,16)});
+  P.seg.forEach((s,i)=>{const x=X(s.b),ww=X(s.a)-x,on=t>=s.a&&t<s.b,f=!hide&&i===W[7],q=PH[s.p];g.fillStyle=on?'rgba('+COL.hit+',.34)':f?'rgba('+COL.hit+',.15)':i%2?'rgba(255,255,255,.05)':'rgba(255,255,255,.09)';g.fillRect(x+.5,0,ww-1,h);if(s.r){g.fillStyle='rgba(255,255,255,.35)';g.fillRect(X(s.r),30,1,h-30)}
+    g.fillStyle=f||on?'#5ff0c0':'#f3eee2';g.textAlign='center';g.textBaseline='middle';const nm=q.v?q.n.split(' ')[0]:q.l;g.font=(q.v?'600 11.5px ':'600 19px ')+css('--font');if(!hide&&(!q.v||ww>g.measureText(nm).width+2))g.fillText(nm,x+ww/2,16)});
   if(cur){g.fillStyle='rgba(255,198,92,.85)';for(let x=0;x<w;x+=2){const tt=a+(1-x/w)*(b-a),i=Math.round(tt/.005),v=cur.env[i]||0,q=v*(h-36)/2;g.fillRect(x,h/2+14-q,1.3,Math.max(1,q*2))}}
   const x=X(t);g.fillStyle='#fff';g.fillRect(x-1,0,2,h)}
 function note(){$('audioNote').textContent=cur?'':'الصوت لم يصل (تحتاج إنترنت). الحركة شغالة بنفس توقيت التلاوة لكن من غير صوت.'}
-function ui(){$('play').textContent=playing?'⏸ إيقاف':'▶ شغّل الكلمة';document.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rate===rate));$('loop').setAttribute('aria-pressed',loop);$('labels').setAttribute('aria-pressed',showLabels);$('zoom').setAttribute('aria-pressed',cam.tz>1.2);kick()}
+function ui(){$('play').textContent=playing?'⏸ إيقاف':hide?'▶ أعد الحركة':'▶ شغّل الكلمة';$('focus').hidden=hide;$('prev').hidden=$('next').hidden=tab==='quiz';document.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rate===rate));$('loop').setAttribute('aria-pressed',loop);$('labels').setAttribute('aria-pressed',showLabels);$('zoom').setAttribute('aria-pressed',cam.tz>1.2);kick()}
 function setRate(r){rate=r;ui()}
 function focusCam(){if(cam.tz>1.2){const s=P.seg[W[7]],p=PH[s.p].at||[430,400];cam.tfx=clamp(p[0],190,600);cam.tfy=clamp(p[1]+30,190,640)}}
 function pick(i){pause();sel=i;W=WORDS[i];P=parse(W);K=tracks(P);parts.length=0;const s=P.seg[W[7]];tNow=s.r?(s.a+s.r)/2:(s.a+s.b)/2;nowKey='';cur=null;
-  const wEl=$('word'),L=W[0]==='هـ'?'ه':W[0]==='ء'?'[أإء]':W[0],m=W[5].match(new RegExp(L+'[\\u064B-\\u0652\\u0670\\u06DF-\\u06ED]*'));wEl.textContent='';if(m){const b=document.createElement('b');b.textContent=m[0];wEl.append(W[5].slice(0,m.index),b,W[5].slice(m.index+m[0].length))}else wEl.textContent=W[5];
-  const f=INFO[W[0]];$('info').innerHTML='';const h=document.createElement('h2');h.textContent='حرف '+W[1]+' ('+W[0]+')';const a=document.createElement('p');a.textContent='المخرج: '+f[0]+'.';const c=document.createElement('p');c.textContent='الصفات: '+f[1]+'.';const d=document.createElement('p');d.className='small muted';d.textContent='المثال من سورة '+W[2]+' آية '+W[3]+'، بتلاوة كلمة منفردة.';$('info').append(h,a,c,d);
-  document.querySelectorAll('#letters button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));focusCam();ui();
+  const o=W[8],wEl=$('word'),L=W[0]==='هـ'?'ه':W[0]==='ء'?'[أإء]':W[0],re=o?new RegExp(o.m+'[\\u064B-\\u0653\\u0670\\u06DF-\\u06ED]*'):new RegExp(L+'[\\u064B-\\u0652\\u0670\\u06DF-\\u06ED]*'),m=W[5].match(re);wEl.textContent='';if(m){const b=document.createElement('b');b.textContent=m[0];wEl.append(W[5].slice(0,m.index),b,W[5].slice(m.index+m[0].length))}else wEl.textContent=W[5];
+  wEl.hidden=hide;card();same();paintPicker();remember();focusCam();ui();
   const w=W;clip(w).then(c=>{if(w===W){cur=c;note();kick()}},()=>{if(w===W)note()})}
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫');
+function card(){const box=$('info'),o=W[8],k=o?o.k:W[0],f=INFO[k];box.innerHTML='';box.hidden=hide;if(hide)return;
+  if(f){const m=mkhOf(sel);box.append(el('h2',(o?'':'حرف ')+W[1]+(o?'':' ('+W[0]+')')),el('p','المخرج: '+f[0]+'.'),el('p',(o?'':'الصفات: ')+f[1]+'.'));if(m)box.append(el('p','الموضع العام: '+m.zn+'.','small muted'))}
+  else{const s=P.seg[W[7]];box.append(el('h2',W[1]),el('p',o.how),el('p','في المجسّم: '+o.see));if(o.let)box.append(el('p','حروفه: '+o.let));if(o.madd)box.append(el('p','المقدار: '+o.madd+'. في هذا التسجيل امتد الصوت '+ar((s.b-s.a).toFixed(1))+' ثانية.'));box.append(el('p','أمثلة: '+o.ex))}
+  box.append(el('p','المثال من سورة '+ar(W[2])+' آية '+ar(W[3])+(o&&o.src?'، بتلاوة متصلة (مشاري العفاسي).':'، بتلاوة كلمة منفردة.'),'small muted'));
+  if(parent!==window&&parent.H&&parent.H.mkxLesson&&f){const b=el('button','درس المخارج في الجزرية','btn');b.type='button';b.onclick=()=>{pause();parent.H.mkxLesson()};box.append(b)}}
+const mkhOf=i=>MKH.find(m=>m.w.includes(i));
+/* other letters that leave from the same place: one tap to compare */
+function same(){const b=$('same'),m=mkhOf(sel);b.innerHTML='';b.hidden=hide||!m||m.w.length<2;if(b.hidden)return;b.append(el('span','من نفس المخرج، قارن:'));for(const i of m.w){const c=el('button',WORDS[i][0],'chip');c.type='button';c.setAttribute('aria-pressed',i===sel);c.setAttribute('aria-label',WORDS[i][1]);c.onclick=()=>go(i);b.append(c)}}
+let tab='letters',zone='throat',quiz={i:-1,opts:[],got:-1,ok:0,n:0};
+function go(i){pick(i);prime();playWord();const r=$('stage').getBoundingClientRect();if(innerWidth<900&&(r.top<0||r.bottom>innerHeight-70))$('stage').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function setTab(t){tab=t;hide=false;document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  if(t==='letters'&&sel>=NL)sel=1;if(t==='rules'&&!(sel>=NL&&!INFO[WORDS[sel][8].k]))sel=byKey('izhar');if(t==='mkh'){const m=mkhOf(sel)||MKH[1];zone=m.z;if(!m.w.includes(sel))sel=m.w[0]}
+  if(t==='quiz')return ask();pick(sel);prime();kick()}
+function paintPicker(){const box=$('picker');box.innerHTML='';box.className='picker'+(tab==='quiz'?' quiz':'');
+  const press=(c,on,f)=>{c.type='button';c.setAttribute('aria-pressed',!!on);c.onclick=f;return c};
+  if(tab==='letters'){const g=el('div',null,'letters');g.setAttribute('role','group');g.setAttribute('aria-label','اختر الحرف');for(let i=0;i<NL;i++){const b=press(el('button',WORDS[i][0]),i===sel,()=>go(i));b.setAttribute('aria-label','حرف '+WORDS[i][1]);g.append(b)}box.append(g)}
+  if(tab==='mkh'){const r=el('div',null,'chips');for(const z of ZONES)r.append(press(el('button',z[1]+(z[2].length>1?' '+ar(z[2].length):''),'chip'),z[0]===zone,()=>{zone=z[0];go(MKH.find(m=>m.z===zone).w[0])}));
+    const g=el('div',null,'picks');for(const m of MKH.filter(m=>m.z===zone)){const b=press(el('button',m.n,'pick'),m.w.includes(sel),()=>go(m.w[0]));b.append(el('span',m.w.map(i=>WORDS[i][0]).join('  ')));g.append(b)}box.append(r,g)}
+  if(tab==='rules')for(const [t,ks] of RULES){const g=el('div',null,ks.length%2?'picks three':'picks');for(const k of ks){const i=byKey(k);g.append(press(el('button',WORDS[i][1],'pick'),i===sel,()=>go(i)))}box.append(el('h2',t),g)}
+  if(tab==='quiz'){const g=el('div',null,'picks');quiz.opts.forEach((m,j)=>{const b=el('button',m.zn+': '+m.n,'pick');b.type='button';b.disabled=quiz.got>=0;if(quiz.got>=0){if(m===quiz.m)b.classList.add('ok');else if(j===quiz.got)b.classList.add('no')}b.onclick=()=>answer(j);g.append(b)});
+    const st=el('p',quiz.got<0?'شوف الحركة من غير صوت، واختار المخرج.':(quiz.opts[quiz.got]===quiz.m?'صح. ':'لأ. ')+'المخرج: '+quiz.m.zn+'، '+quiz.m.n+'. النتيجة '+ar(quiz.ok)+' من '+ar(quiz.n)+'.','small');st.setAttribute('role','status');box.append(st,g);
+    if(quiz.got>=0){const b=el('button','سؤال جديد','btn primary');b.type='button';b.onclick=ask;box.append(b)}}}
+function ask(){const old=quiz.m;let m;do m=MKH[Math.random()*MKH.length|0];while(m===old);const o=[m];while(o.length<4){const r=MKH[Math.random()*MKH.length|0];if(!o.includes(r))o.push(r)}o.sort(()=>Math.random()-.5);
+  quiz={...quiz,m,opts:o,got:-1};hide=true;pick(m.w[Math.random()*m.w.length|0]);prime();playLetter()}
+function answer(j){if(quiz.got>=0)return;quiz.got=j;quiz.n++;if(quiz.opts[j]===quiz.m)quiz.ok++;hide=false;const i=sel;pick(i);prime();playWord()}
+function step(d){const list=tab==='letters'?[...Array(NL).keys()]:tab==='mkh'?MKH.flatMap(m=>m.w):RULES.flatMap(r=>r[1].map(byKey));const i=list[(list.indexOf(sel)+d+list.length)%list.length];if(tab==='mkh')zone=mkhOf(i).z;go(i)}
+/* the address always names what is open, so the app can bring it back after a redraw */
+function remember(){const u=new URLSearchParams(location.search);for(const k of ['l','m','r','t'])u.delete(k);const o=WORDS[sel][8];if(tab==='quiz')u.set('t','quiz');else if(tab==='rules')u.set('r',o.k);else{if(tab==='mkh')u.set('t','mkh');u.set('l',o?o.k:WORDS[sel][0])}try{history.replaceState(null,'','?'+u)}catch(e){}}
+function fromAddress(){const q=new URLSearchParams(location.search),alias={'ه':'هـ','أ':'ء'},l=q.get('l'),m=MKH.find(x=>x.id===q.get('m')),r=q.get('r'),t=q.get('t');
+  let i=l?byKey(alias[l]||l):-1;sel=i<0?1:i;
+  if(r&&byKey(r)>=NL&&!INFO[r]){sel=byKey(r);return setTab('rules')} if(t==='noon'||t==='madd'){sel=byKey(t==='noon'?'izhar':'tabii');return setTab('rules')}
+  if(m){sel=m.w[0];return setTab('mkh')} setTab(t==='mkh'||t==='quiz'?t:sel>=NL?'mkh':'letters')}
 function seek(e){const r=$('time').getBoundingClientRect(),[a,b]=range();if(playing)pause();tNow=clamp(a+(1-(e.clientX-r.left)/r.width)*(b-a),a,b);prime();kick()}
 /* after a jump, run the air for a moment so the picture is not empty */
 function prime(){parts.length=0;if(!glOK)return;const t=tNow;for(let i=50;i>=0;i--){const q=t-i*.012,o=poseAt(K,P,q);o.t_=q;o.surf=curve(o.t,72);o.sp=mixP(SP0,SP1,o.vel);stepAir(o,.012,envAt(q))}}
 function start(img){
-  WORDS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w[0];b.setAttribute('aria-label','حرف '+w[1]);b.onclick=()=>{pick(i);prime();playWord()};$('letters').append(b)});
+  document.querySelectorAll('#tabs button').forEach((b,i,all)=>{b.onclick=()=>setTab(b.dataset.tab);b.onkeydown=e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d){const n=all[(i+d+4)%4];n.focus();n.click()}}});$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
   size();try{glOK=initGL(img)}catch(e){glOK=false}
   if(!glOK){$('msg').hidden=false;$('msg').textContent='المتصفح لا يدعم الرسم ثلاثي الأبعاد. الرسوم الصغيرة والصوت شغالين.'}
-  $('play').onclick=()=>playing?pause():playWord();$('focus').onclick=playLetter;$('loop').onclick=()=>{loop=!loop;ui()};$('labels').onclick=()=>{showLabels=!showLabels;ui()};
+  $('play').onclick=()=>playing?pause():hide?playLetter():playWord();$('focus').onclick=playLetter;$('loop').onclick=()=>{loop=!loop;ui()};$('labels').onclick=()=>{showLabels=!showLabels;ui()};
   $('zoom').onclick=()=>{if(cam.tz>1.2){cam.tz=1;cam.tfx=W0/2;cam.tfy=452}else{cam.tz=1.9;focusCam()}ui()};$('reset').onclick=()=>{cam.tyaw=cam.tpitch=0;cam.tz=1;cam.tfx=W0/2;cam.tfy=452;ui()};
   document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{const p=playing,w=win;setRate(+b.dataset.rate);if(p)play(...w)});
   let d=null;const S=$('stage');S.onpointerdown=e=>{d=[e.clientX,e.clientY,cam.tyaw,cam.tpitch];S.setPointerCapture(e.pointerId)};S.onpointermove=e=>{if(!d)return;cam.tyaw=clamp(d[2]+(e.clientX-d[0])/vw*1.1,-.5,.5);cam.tpitch=clamp(d[3]+(e.clientY-d[1])/vh*.5,-.2,.2);kick()};S.onpointerup=S.onpointercancel=()=>d=null;
@@ -592,7 +688,7 @@ function start(img){
   T.onkeydown=e=>{const k=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(k){e.preventDefault();if(playing)pause();const[a,b]=range();tNow=clamp(tNow+k*.02,a,b);prime();kick()}else if(e.key===' '){e.preventDefault();$('play').click()}};
   addEventListener('resize',()=>{size();kick()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
   if($('gl').addEventListener)$('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();$('msg').hidden=false;$('msg').textContent='توقف الرسم مؤقتًا. أعد تحميل الصفحة.';glOK=false});
-  const q=new URLSearchParams(location.search).get('l'),i=WORDS.findIndex(w=>w[0]===q||(q==='ه'&&w[0]==='هـ')||(q==='أ'&&w[0]==='ء'));pick(i<0?1:i);prime();kick()}
+  fromAddress()}
 (function(){let dark=null;try{dark=localStorage.getItem('hatoomi.theme')}catch(e){}
   if(dark&&/dark|night/.test(dark))document.documentElement.dataset.theme='dark';if(window.top!==window.self)document.documentElement.classList.add('embed');
   const im=new Image();im.onload=()=>start(im);im.onerror=()=>{$('msg').hidden=false;$('msg').textContent='صورة المجسّم لم تُحمّل.'};im.src=PHOTO})();
