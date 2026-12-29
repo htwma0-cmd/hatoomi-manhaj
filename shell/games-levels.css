@@ -1,0 +1,15 @@
+/* Shared by the two games pages; tools/shell-sync.mjs copies it there */
+.lv-list{list-style:none;margin:0;padding:0;display:grid}
+.lv-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s3);align-items:center;padding:var(--s3) 0;border-top:1px solid var(--line)}
+.lv-list li:first-child{border-top:0}
+.lv-name{display:grid;gap:2px;line-height:1.45}
+.lv-three{display:grid;grid-template-columns:repeat(3,52px);gap:6px}
+.lv-none{max-width:168px}
+.lv{min-width:0;min-height:52px;padding:2px;display:grid;place-items:center;align-content:center;gap:0;line-height:1.2}
+.lv svg{width:16px;height:16px} .lv:disabled{color:var(--muted);background:var(--panel2);border-color:var(--line)}
+.lv.past{background:var(--accent-soft);border-color:var(--accent);color:var(--text)} .lv.now{border:2px solid var(--accent)}
+.lv-stars{font-size:.6875rem;letter-spacing:0;color:var(--line-strong)} .lv-stars .on{color:var(--accent)}
+.lv-big{font-size:2.5rem;line-height:1.1;text-align:center;color:var(--line-strong)} .lv-big .on{color:var(--accent)}
+.lv-goal{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.lv-calm{display:flex;align-items:center;gap:var(--s3);min-height:var(--tap);cursor:pointer} .lv-calm input{width:22px;height:22px;flex:none;accent-color:var(--accent);margin:0}
+@media (max-width:359px){.lv-three{grid-template-columns:repeat(3,46px);gap:4px}}

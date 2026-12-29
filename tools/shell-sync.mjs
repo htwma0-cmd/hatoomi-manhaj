@@ -3,6 +3,7 @@
 //   index.html      carries copies of tokens.css, desktop.js and shell/madar.css + madar.js, so that the first paint needs no request
 //   the other pages carry <style id="ds-paper">: the same tokens, narrowed to what a page on its own needs
 //                   and written in the ink of its world
+//   the games       also carry shell/games-levels.css + games-levels.js, the ladder of levels they share
 // This writes every copy from its source. With --check it only reports whether they match.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -75,7 +76,9 @@ html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-them
 }
 for (const [world, pages] of Object.entries(WORLD)) for (const p of pages) {
   const name = p + '.html', html = read(name);
-  save(name, html, put(html, '<style id="ds-paper">', '</style>', paper(world, p.startsWith('design-lab'))));
+  let out = put(html, '<style id="ds-paper">', '</style>', paper(world, p.startsWith('design-lab')));
+  if (world === 'play') out = put(put(out, '<style id="levels-css">', '</style>', shell('games-levels.css')), '<script id="levels-inline">', '</script>', shell('games-levels.js'));
+  save(name, html, out);
 }
 
 if (check) { console.log(stale.length ? 'out of date: ' + stale.join(', ') : 'every copy matches'); process.exit(stale.length ? 1 : 0); }
