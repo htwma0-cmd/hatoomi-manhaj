@@ -17,7 +17,7 @@ function put(html, open, close, body, page) {
   const from = a + open.length; return html.slice(0, from) + '\n' + body.trim() + '\n' + html.slice(html.indexOf(close, from));
 }
 const PAGES = { images: 'design-lab-images', vector: 'design-lab', layout: 'design-lab-layout', video: 'design-lab-video', motion: 'design-lab-motion', '3d': 'design-lab-3d' };
-const PARTS = { video: ['design-lab-mp4.js'], motion: ['design-lab-mp4.js', 'design-lab-fx.js'], '3d': ['design-lab-mp4.js', 'design-lab-earcut.js', 'design-lab-3d-mesh.js', 'design-lab-3d-mods.js', 'design-lab-3d-core.js', 'design-lab-3d-view.js', 'design-lab-3d-edit.js', 'design-lab-3d-io.js'].filter(n => fs.existsSync(path.join(src, n))) };
+const PARTS = { video: ['design-lab-mp4.js'], motion: ['design-lab-mp4.js', 'design-lab-fx.js'], '3d': ['design-lab-mp4.js', 'design-lab-earcut.js', 'design-lab-3d-mesh.js', 'design-lab-3d-mods.js', 'design-lab-3d-core.js', 'design-lab-3d-view.js', 'design-lab-3d-look.js', 'design-lab-3d-edit.js', 'design-lab-3d-io.js'].filter(n => fs.existsSync(path.join(src, n))) };
 const terms = {}; new Function('HatPro', read('design-lab-terms.js'))({ terms: o => { for (const k in o) terms[k] = { ...terms[k], ...o[k] }; } });
 const termsOf = lab => `HatPro.terms(${JSON.stringify({ all: terms.all, [lab]: terms[lab] || {} })});`;
 for (const [lab, page] of Object.entries(PAGES)) {

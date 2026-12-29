@@ -3,7 +3,7 @@
 HatPro.lab('3d', (X, H) => {
 'use strict';
 const P = globalThis.HatView3(globalThis.HatCore3(X, H)), { K, opt: O, pr, PR } = P, $ = id => document.getElementById(id), { el, icon } = H, { clamp, r3 } = X;
-globalThis.Hat3P = P; if (globalThis.HatEdit3) globalThis.HatEdit3(P); if (globalThis.HatIO3) globalThis.HatIO3(P);
+globalThis.Hat3P = P; if (globalThis.HatLook3) globalThis.HatLook3(P); if (globalThis.HatEdit3) globalThis.HatEdit3(P); if (globalThis.HatIO3) globalThis.HatIO3(P);
 const IC = { sel: 'M4 4h3M10 4h4M17 4h3M4 20h3M10 20h4M17 20h3M4 7v0M4 10v4M20 10v4M9 9l8 3-3.500 1.500L12 17z', cur: 'M12 3v5M12 16v5M3 12h5M16 12h5M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z', rule: 'M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l3 3M13 6l2 2', lasso: 'M12 5c5 0 9 2 9 5s-4 5-9 5-9-2-9-5 4-5 9-5zM6 14c-1 2 0 4 2 4s2 2 1 3', mods: 'M14.500 4.500a5 5 0 0 0-6 6.500L3 16.500 7.500 21l5.500-5.500a5 5 0 0 0 6.500-6l-3 3-3.500-.5-.5-3.500z', up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6', x: 'M6 6l12 12M18 6L6 18', rnd: 'M4 7h3l2-3h6l2 3h3v12H4zM12 9.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z', eye: 'eye', wire: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', solid: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', mat: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h9', full: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 9c1-2 3-3 5-3', ray: 'M4 8h12v12H4zM8 8V4h12v12h-4' };
 const mesh1 = () => { const q = X.picked(); return q && q.kind === 'mesh' ? q : null; }, free1 = () => { const q = mesh1(); return q && !q.locked ? q : null; }, meshes = () => X.freeAll().filter(q => q.kind === 'mesh'), any = () => X.sel.length > 0, obj = () => !P.ed, objAny = () => obj() && any(), mesh = () => obj() && !!free1();
 const after = () => { X.forget(); X.commit(); };
@@ -127,7 +127,7 @@ function genPanel() {
 /* the place, turn and size fields again, in the order and with the names of the shown axes */
 { const sec = t => X.SECS.find(s => s.el.querySelector('h2') && s.el.querySelector('h2').textContent === t), A = sec('المكان والدوران'), Z = sec('الحجم'), R = sec('نسخ متكررة'), off = (S, f) => { for (const F of X.FIELDS) if (F.S === S && (!f || f(F))) F.can = () => false, F.T ||= { first: () => null }; }, isNum = F => !!F.f.querySelector && !!F.f.querySelector('input.num') && !F.f.matches('.row'), order = P.order().map(i => 'xyz'[i]);
   off(A, isNum); off(Z, isNum); for (const k of order) X.anim(A, k); for (const k of order) X.anim(A, 'r' + k); for (const k of order) X.anim(Z, 's' + k); for (const r of Z.g.querySelectorAll(':scope>.row')) Z.g.append(r); off(R, F => /المسافة [XYZ]/.test(F.f.textContent)); const first = R.g.children[1]; for (const k of order) { const f = X.fixed(R, 'mesh', 'c' + k, 'المسافة ' + P.axName('xyz'.indexOf(k)), { can: q => q.nc > 1, k: P.zup && k === 'z' ? -1 : 1, ...(P.zup && k === 'z' ? { min: X.FIX.mesh.cz[0], max: X.FIX.mesh.cz[1] } : {}) }); R.g.insertBefore(f, first); } }
-const props0 = X.TABS.props; X.TABS.props = () => { props0(); genPanel(); if (P.propsMore) P.propsMore(); }; if (P.matPanel) P.matPanel();
+const props0 = X.TABS.props; X.TABS.props = () => { props0(); genPanel(); if (P.propsMore) P.propsMore(); }; if (P.matPanel) P.matPanel(); if (P.surfacePanel) P.surfacePanel();
 
 /* === status, names === */
 const HINT = { select: 'اسحب للتحديد · زر الماوس الأوسط يدير المنظور، ومعه Shift يزيحه · العجلة تقرّب', cursor: 'اضغط حيث تريد المؤشر', measure: 'اسحب بين نقطتين', lasso: 'ارسم حول ما تريد' };
