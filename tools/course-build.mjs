@@ -1,0 +1,107 @@
+// node tools/course-build.mjs [--check]
+// Turns the written lessons (content/<course>/*.txt) into src/course-<course>.json, which src/course.html reads.
+// It refuses a lesson with a missing part, a question without exactly one right answer, or a figure nobody draws.
+//
+// A lesson file, line by line:
+//   @track id | name | level | who it is for        @desc text        @out what the learner can do after it
+//   @lesson title | minutes | lab                   @goal text        @know what is needed first
+//   body:  # heading   paragraph   - bullet   | table | row |   !fig name | caption   !note text   !x wrong => right
+//   @ex title, then body lines                      @try question => answer
+//   @do task, then + criterion lines
+//   @q question, then * right answer, - wrong answers, = why
+//   @n question => number => why                    @o question, then - items in the right order, = why
+//   @end point to keep                              @src title | https address
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), check = process.argv.includes('--check');
+const COURSES = {
+  design: { name: 'منهج التصميم', desc: 'من أول خط ترسمه إلى مجلة وتطبيق من نظام واحد. كل درس: شرح قصير، ومثال محلول، وتدريب، وتطبيق في المعمل، واختبار.', labs: { vector: 'معمل المتجهات', layout: 'معمل التخطيط', motion: 'معمل الموشن', colors: 'مختبر الألوان', type: 'مقياس الخطوط', images: 'محرر الصور', video: 'معمل الفيديو', '3d': 'المعمل ثلاثي الأبعاد', lab: 'مختبر التصميم' } }
+};
+const LEVELS = ['مبتدئ', 'متوسط', 'متقدم'];
+
+function parse(file, course, figs) {
+  const errs = [], lines = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
+  let track = null, L = null, Q = null, at = 'body', n = 0;
+  const bad = m => errs.push(`${path.basename(file)}:${n} ${m}`), two = (s, by) => { const p = s.split(by).map(x => x.trim()); return p; };
+  const block = (list, line) => {
+    const last = list[list.length - 1]; let m;
+    if (line.startsWith('# ')) list.push(['h', line.slice(2)]);
+    else if (line.startsWith('- ')) last && last[0] === 'l' ? last[1].push(line.slice(2)) : list.push(['l', [line.slice(2)]]);
+    else if (line.startsWith('|')) { const row = line.replace(/^\||\|$/g, '').split('|').map(x => x.trim()); if (last && last[0] === 't') { if (row.length !== last[1][0].length) bad('table row has ' + row.length + ' cells, not ' + last[1][0].length); last[1].push(row); } else list.push(['t', [row]]); }
+    else if ((m = /^!fig (\S+) \| (.+)$/.exec(line))) { if (!figs.has(m[1])) bad('no figure called ' + m[1]); list.push(['f', m[1], m[2]]); }
+    else if (line.startsWith('!note ')) list.push(['n', line.slice(6)]);
+    else if (line.startsWith('!x ')) { const p = two(line.slice(3), '=>'); if (p.length !== 2) bad('!x needs one =>'); list.push(['x', ...p]); }
+    else if (/^[!+*=]/.test(line)) bad('unknown line: ' + line.slice(0, 40));
+    else list.push(['p', line]);
+  };
+  for (const raw of lines) {
+    n++; const line = raw.trim(); if (!line) continue;
+    const m = /^@(\w+)\s*(.*)$/.exec(line);
+    if (m) {
+      const [, tag, rest] = m; Q = null;
+      if (tag === 'track') { const p = two(rest, '|'); if (p.length !== 4) bad('@track needs four parts'); if (!LEVELS.includes(p[2])) bad('level ' + p[2]); track = { id: p[0], name: p[1], level: p[2], who: p[3], desc: '', out: [], lessons: [] }; }
+      else if (tag === 'desc') track.desc = rest;
+      else if (tag === 'out') track.out.push(rest);
+      else if (tag === 'lesson') { const p = two(rest, '|'); if (p.length !== 3 || !(p[1] > 0)) bad('@lesson needs title | minutes | lab'); if (!course.labs[p[2]]) bad('no lab ' + p[2]); L = { id: track.id + '-' + (track.lessons.length + 1), t: p[0], min: +p[1], lab: p[2], goal: [], know: [], body: [], ex: null, try: [], do: null, q: [], end: [], src: [], line: n }; track.lessons.push(L); at = 'body'; }
+      else if (tag === 'goal') L.goal.push(rest);
+      else if (tag === 'know') L.know.push(rest);
+      else if (tag === 'ex') { L.ex = { t: rest, b: [] }; at = 'ex'; }
+      else if (tag === 'try') { const p = two(rest, '=>'); if (p.length !== 2) bad('@try needs one =>'); L.try.push(p); at = ''; }
+      else if (tag === 'do') { L.do = { t: rest, c: [] }; at = 'do'; }
+      else if (tag === 'q') { Q = { k: 'c', q: rest, o: [], c: -1, w: '' }; L.q.push(Q); at = 'q'; }
+      else if (tag === 'o') { Q = { k: 'o', q: rest, o: [], w: '' }; L.q.push(Q); at = 'q'; }
+      else if (tag === 'n') { const p = two(rest, '=>'); if (p.length !== 3 || isNaN(p[1])) bad('@n needs question => number => why'); L.q.push({ k: 'n', q: p[0], a: +p[1], w: p[2] }); at = ''; }
+      else if (tag === 'end') { L.end.push(rest); at = ''; }
+      else if (tag === 'src') { const p = two(rest, '|'); if (p.length !== 2 || !/^https:\/\//.test(p[1])) bad('@src needs title | https address'); L.src.push(p); at = ''; }
+      else bad('unknown tag @' + tag);
+      continue;
+    }
+    if (!L) { bad('text before the first lesson'); continue; }
+    if (at === 'body') block(L.body, line);
+    else if (at === 'ex') block(L.ex.b, line);
+    else if (at === 'do' && line.startsWith('+ ')) L.do.c.push(line.slice(2));
+    else if (at === 'q') {
+      if (line.startsWith('!fig ')) { const f = line.slice(5).split('|')[0].trim(); if (!figs.has(f)) bad('no figure called ' + f); Q.f = f; }
+      else if (line.startsWith('* ') && Q.k === 'c') { if (Q.c >= 0) bad('two right answers'); Q.c = Q.o.length; Q.o.push(line.slice(2)); }
+      else if (line.startsWith('- ')) Q.o.push(line.slice(2));
+      else if (line.startsWith('= ')) Q.w = line.slice(2);
+      else bad('unexpected in a question: ' + line.slice(0, 40));
+    } else bad('nothing takes this line: ' + line.slice(0, 40));
+  }
+  for (const l of track.lessons) {
+    const e = m => errs.push(`${path.basename(file)}:${l.line} «${l.t}» ${m}`);
+    if (!l.goal.length) e('has no goal'); if (!l.know.length) e('does not say what is needed first');
+    if (l.body.length < 4) e('is an outline, not a lesson'); if (!l.ex || !l.ex.b.length) e('has no worked example');
+    if (!l.try.length) e('has no exercise'); if (!l.do || l.do.c.length < 2) e('has no task with criteria');
+    if (l.q.length < 3) e('has fewer than three questions'); if (l.end.length < 2) e('has no summary');
+    l.q.forEach((q, i) => {
+      if (!q.w) e(`question ${i + 1} does not say why`);
+      if (q.k === 'c' && (q.c < 0 || q.o.length < 3)) e(`question ${i + 1} needs one right answer and two wrong ones`);
+      if (q.o && new Set(q.o).size !== q.o.length) e(`question ${i + 1} repeats an answer`);
+      if (q.k === 'o' && q.o.length < 3) e(`question ${i + 1} has too little to order`);
+    });
+    delete l.line;
+  }
+  return { track, errs };
+}
+
+let failed = 0; const names = {};
+for (const [id, c] of Object.entries(COURSES)) {
+  const dir = path.join(root, 'content', id), figs = new Set([...fs.readFileSync(path.join(root, 'src', `course-${id}.js`), 'utf8').matchAll(/^F\.(\w+)\s*=/gm)].map(m => m[1]));
+  const parts = fs.readdirSync(dir).filter(f => f.endsWith('.txt')).sort((a, b) => parseInt(a) - parseInt(b)).map(f => parse(path.join(dir, f), c, figs));
+  const errs = parts.flatMap(p => p.errs), tracks = parts.map(p => p.track); errs.forEach(e => console.log('  ' + e));
+  const used = new Set(JSON.stringify(tracks).match(/\["f","\w+"/g)?.map(x => x.slice(6, -1))); [...figs].filter(f => !used.has(f)).forEach(f => console.log('  figure drawn but not used: ' + f));
+  const all = tracks.flatMap(t => t.lessons), out = JSON.stringify({ id, name: c.name, desc: c.desc, labs: c.labs, tracks }), file = path.join(root, 'src', `course-${id}.json`);
+  console.log(`${id}: ${tracks.length} tracks, ${all.length} lessons, ${all.reduce((s, l) => s + l.q.length, 0)} questions, ${all.reduce((s, l) => s + l.try.length, 0)} exercises, ${all.reduce((s, l) => s + l.min, 0)} minutes, ${Math.round(out.length / 1024)}K characters, ${errs.length} errors`);
+  names[id] = { name: c.name, tracks: tracks.map(t => [t.id, t.name, t.level, t.lessons.map(l => l.t)]) };
+  if (errs.length) { failed = 1; continue; }
+  if (check) { if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== out) { console.log('  out of date: ' + path.basename(file)); failed = 1; } } else fs.writeFileSync(file, out);
+}
+// index.html carries the names, for search and for the learning page
+if (!failed) {
+  const f = path.join(root, 'src', 'index.html'), old = fs.readFileSync(f, 'utf8'), nl = old.includes('\r\n') ? '\r\n' : '\n', made = old.replace(/(\/\* courses:start[^\n]*\n)[\s\S]*?(\/\* courses:end \*\/)/, (m, a, b) => a + 'var COURSES = ' + JSON.stringify(names) + ';' + nl + b);
+  if (made !== old) { if (check) { console.log('  out of date: index.html'); failed = 1; } else fs.writeFileSync(f, made); }
+}
+process.exit(failed);

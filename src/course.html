@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المنهج</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="preload" href="/assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/noto-naskh-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  One page for every written course of Hatoomi. A course is a file: /course-<name>.json (its lessons, made by
+  tools/course-build.mjs from content/<name>) and /course-<name>.js (its figures).
+
+  Address   #design                      the course: where you are, what is due, the tracks
+            #design/color                a track: what you will be able to do, its lessons, its test
+            #design/color/3              a lesson. A second number is its part: #design/color/3/4 is the quiz
+            #design/test/color  #design/review  #design/place  #design/weak
+
+  Record    hatoomi.course.v1 = { v:1, last:{s,l,p,at}, s:{ design:{ l:{ 'color-3': {...} }, e:{ color:{...} }, place } } }
+            of a lesson, each thing apart, because each means something else:
+              o  opened (time)                r  the button at the end of the explanation was pressed (time)
+              p  exercises: { 0:1, 1:0 }, 1 = knew it, 0 = did not
+              d  the task: { c:[ticked criteria], note, at: all criteria ticked }
+              q  the quiz: { best, last, n, at, ok: first pass, tot }
+              m  spaced review: { s: reviews passed, due: day number, f: failed }
+              w  1 = weak: the last quiz or review failed
+            Nothing here is a guess: a lesson counts as passed only by its quiz, and as mastered only after
+            two reviews on later days.
+-->
+<style id="ds-paper">
+/* Written by tools/shell-sync.mjs from tokens.css. Never edit it here.
+   data-theme is the choice made in this page, data-app is what the app around it shows now; without both the system decides */
+html:root:root{
+  --world:#BC3A1C; --bg:#F4F5F2; --bg2:#F4F5F2; --panel:#FFFFFF; --panel2:#EAECE7; --line:#D9DDD5; --line2:#B2B9AE; --line-strong:#7F877D; --text:#15191F; --muted:#565E66; --accent:var(--world); --accent2:color-mix(in oklab,var(--world),#15191F 22%); --accent-soft:color-mix(in srgb,var(--world) 9%,#FFFFFF); --on-accent:#FFFFFF; --gold:#865808; --danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:color-mix(in srgb,var(--danger) 9%,#FFFFFF); --ok:#1C6A4F; --on-success:#FFFFFF; --success-soft:#E3EFE9; --warning-soft:#F6EDDB; --info:#1F5FA6; --info-soft:#E3EBF5; --scrim:rgba(21,25,31,.5); --guide:#c2185b; --shadow:none; --elev-1:none; --elev-2:0 6px 20px rgb(21 25 31/10%); --elev-3:0 18px 50px rgb(21 25 31/16%); --der:#1f55a5; --die:#b02a4c; --das:#7a5600;
+  --panel-2:var(--panel2); --ink:var(--text); --hair:var(--line2); --accent-dark:var(--accent2); --tint:var(--accent-soft); --wash:var(--accent-soft); --select:var(--accent); --focus:var(--accent); --v4-lab:var(--accent); --base:var(--info); --hero:var(--accent); --on-hero:var(--on-accent); --hero-btn:var(--on-accent); --on-hero-btn:var(--accent); --gold2:var(--gold); --gold-soft:var(--warning-soft); --gold-tint:var(--warning-soft); --warn-bg:var(--warning-soft); --hard:var(--gold); --hard-tint:var(--warning-soft); --easy:var(--info); --easy-tint:var(--info-soft); --bad:var(--danger); --bad-soft:var(--danger-soft); --bad-bg:var(--danger-soft); --danger-tint:var(--danger-soft); --ok-soft:var(--success-soft); --ok-bg:var(--success-soft); --shade:var(--scrim); --shadow-sm:var(--elev-1); --sh-1:var(--elev-1); --sh-2:var(--elev-2);
+  --r-sm:6px; --r-md:8px; --r-lg:10px; --r-pill:999px; --r1:6px; --r2:10px; --font-ui:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif; --font-display:'Noto Naskh Arabic','IBM Plex Sans Arabic','Amiri',serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){html:root:root:not([data-theme="light"],[data-app="light"]){
+  --world:#FF957A; --bg:#13161B; --bg2:#13161B; --panel:#1A1E25; --panel2:#242932; --line:#2E343E; --line2:#49515D; --line-strong:#77808C; --text:#ECEDEA; --muted:#A8AEB6; --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%); --accent-soft:color-mix(in srgb,var(--world) 15%,#1A1E25); --on-accent:#13161B; --gold:#E2B55F; --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#1A1E25); --ok:#74C9A5; --on-success:#0C1F17; --success-soft:#1E322A; --warning-soft:#332B1B; --info:#8DB9F2; --info-soft:#1F2B3C; --scrim:rgba(0,0,0,.62); --guide:#ff7eb0; --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --der:#8db8ff; --die:#ff9db4; --das:#e6c069; color-scheme:dark;
+}}
+html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-theme="light"]){
+  --world:#FF957A; --bg:#13161B; --bg2:#13161B; --panel:#1A1E25; --panel2:#242932; --line:#2E343E; --line2:#49515D; --line-strong:#77808C; --text:#ECEDEA; --muted:#A8AEB6; --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%); --accent-soft:color-mix(in srgb,var(--world) 15%,#1A1E25); --on-accent:#13161B; --gold:#E2B55F; --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#1A1E25); --ok:#74C9A5; --on-success:#0C1F17; --success-soft:#1E322A; --warning-soft:#332B1B; --info:#8DB9F2; --info-soft:#1F2B3C; --scrim:rgba(0,0,0,.62); --guide:#ff7eb0; --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --der:#8db8ff; --die:#ff9db4; --das:#e6c069; color-scheme:dark;
+}
+</style>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.8 var(--font-ui);padding:0 18px calc(48px + env(safe-area-inset-bottom,0px));overflow-wrap:break-word}
+main{max-width:760px;margin:0 auto;padding-top:22px;outline:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.5;text-wrap:balance}
+h1{font-size:clamp(27px,5vw,36px);outline:0} h2{font-size:clamp(20px,3.2vw,24px)} h3{font-size:18px}
+p{text-wrap:pretty}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;text-align:start}
+a{color:var(--accent);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+small{font-size:13px}
+.k{color:var(--muted);font-size:13.5px} .lead{color:var(--muted);font-size:17px;margin-top:6px;max-width:60ch}
+.crumb{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;margin-bottom:10px}
+.crumb a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+bdi.s{white-space:nowrap}
+.crumb a:not(:last-child)::after{content:"/";color:var(--line-strong);margin-inline-start:14px}
+section{margin-top:34px} section>h2{padding-bottom:8px;border-bottom:1px solid var(--text)}
+.btn{min-height:46px;padding:9px 22px;border-radius:var(--r-md);background:var(--accent);color:var(--on-accent);font-weight:600;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--accent2)} .btn.q{background:none;color:var(--accent);box-shadow:inset 0 0 0 1px var(--line-strong)} .btn.q:hover{background:var(--accent-soft)}
+.btn[disabled]{opacity:.5;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+/* the one next step */
+.go{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 20px;margin-top:24px;padding:14px 0 18px;border-block:1px solid var(--line2);text-decoration:none;color:var(--text)}
+.go b{font:700 clamp(23px,4.4vw,30px)/1.6 var(--font-display);color:var(--accent)} .go span,.go b{grid-column:1} .go span{color:var(--muted);font-size:14px} .go i{grid-column:2;grid-row:1/4;font-style:normal;font-weight:600;background:var(--accent);color:var(--on-accent);border-radius:var(--r-md);padding:9px 24px}
+.go:hover i{background:var(--accent2)}
+.sum{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;color:var(--muted);font-size:14.5px;padding:0;list-style:none} .sum b{color:var(--text);font-weight:600}
+.bar{display:block;height:3px;background:var(--line);margin-top:9px} .bar i{display:block;height:100%;background:var(--accent)}
+/* rows */
+.rows{list-style:none;padding:0} .rows>li{border-bottom:1px solid var(--line)}
+.rows a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:13px 2px;min-height:44px;color:var(--text);text-decoration:none;align-items:baseline}
+.rows a:hover b{color:var(--accent)} .rows b{font-weight:600} .rows .k{grid-column:1} .rows .st{font-size:13.5px;color:var(--muted);text-align:end;white-space:nowrap}
+.rows .bar{grid-column:1/-1;margin-top:4px} .rows .n{display:inline-block;min-width:26px;color:var(--muted);font-weight:400}
+.st.ok{color:var(--ok);font-weight:600} .st.bad{color:var(--danger);font-weight:600}
+.find{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-top:14px} .find input,.find select,textarea,.num{min-height:46px;padding:8px 12px;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--r-md);width:100%}
+@media(max-width:480px){table{font-size:14.5px}th,td{min-width:0;padding:9px 0 9px 10px}}
+@media(max-width:560px){.find{grid-template-columns:1fr 1fr}.find input{grid-column:1/-1}}
+/* parts of a lesson */
+.parts{display:flex;gap:0;list-style:none;padding:0;margin:18px 0 26px;border-bottom:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+.parts a{display:flex;align-items:center;min-height:46px;padding:0 13px;white-space:nowrap;color:var(--muted);text-decoration:none;font-size:14.5px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.parts a[aria-current]{color:var(--text);font-weight:600;border-color:var(--accent)} .parts .d::before{content:"✓";color:var(--ok);margin-inline-end:6px;font-weight:700}
+.read{font-size:17px;line-height:1.95} .read>*{margin-top:14px} .read h2{margin-top:32px} .read ul{padding-inline-start:20px} .read li{margin-top:7px} .read li::marker{color:var(--accent)}
+.goal{border-bottom:1px solid var(--line2);padding:0 0 14px;font-size:16px} .goal ul{margin-top:2px;padding-inline-start:20px} .goal p{color:var(--muted);font-size:14.5px;margin-top:8px}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.7} th,td{text-align:start;padding:9px 0 9px 16px;vertical-align:top;border-bottom:1px solid var(--line);min-width:88px} th{color:var(--muted);font-weight:600;font-size:14px;border-color:var(--text)} td:first-child{font-weight:600}
+.note{border-inline-start:3px solid var(--line-strong);padding-inline-start:14px;font-size:16px;color:var(--muted)}
+.mis{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:12px 0} .mis p:first-child{color:var(--danger);font-weight:600} .mis p+p{margin-top:4px}
+figure{margin-top:20px!important;background:var(--panel);border:1px solid var(--line);padding:16px;font-size:15px;line-height:1.7} figcaption{color:var(--muted);font-size:14px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+figure svg{width:100%;height:auto;display:block;font-family:var(--font-ui)} figure p{margin:0}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--min),100%),1fr));gap:18px} .fc{display:flex;flex-direction:column;gap:8px;min-width:0} .fc>p{color:var(--muted);font-size:13.5px;line-height:1.6} .fb{flex:1;min-width:0} .fc svg{max-width:210px}
+.fctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;margin-bottom:14px} .fs{display:grid;grid-template-columns:auto 1fr 40px;align-items:center;gap:10px;font-size:14px;min-height:44px} .fs input[type=range]{width:100%;min-height:32px;accent-color:var(--accent)} .fs output{font-variant-numeric:tabular-nums;color:var(--muted)} .fs select,.fs input[type=color]{grid-column:2/-1;min-height:44px;width:100%;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:4px 8px}
+.sw2{display:grid;grid-template-columns:1fr 1fr} .sw2>div{min-height:92px;display:grid;place-items:center;text-align:center;padding:8px;font-size:14px}
+.whl{display:grid;grid-template-columns:minmax(130px,190px) 1fr;gap:20px;align-items:center} .sws{display:grid;gap:6px;font-size:13.5px} .sws>div{display:flex;align-items:center;gap:10px} .sws i{width:34px;height:26px;border:1px solid var(--line2);flex:none} .sws.row{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:12px}
+.stack{display:grid;gap:8px} .fnote{color:var(--muted);font-size:14px;margin-top:10px!important} .spec{font-size:30px;line-height:1.9!important;white-space:nowrap}
+.big{font-size:28px;font-weight:700;margin-top:12px!important} .ver{list-style:none;padding:0!important} .ver .ok::before{content:"✓ ";color:var(--ok);font-weight:700} .ver .no::before{content:"✕ ";color:var(--danger);font-weight:700}
+.ana{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px} .anl{position:relative;text-align:center;font-size:clamp(52px,13vw,84px);line-height:1.9;overflow:hidden} .anl>i{position:absolute;inset-inline:0;border-top:1.5px dashed var(--danger)} .anl em{position:absolute;inset-inline-start:0;font:400 11.5px/1.5 var(--font-ui);color:var(--danger)}
+.pairx{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)} .pairx:last-child{border:0} .pairx small{font-weight:600}
+/* exercises and questions */
+.try{border-top:1px solid var(--line2);padding:16px 0} .try>p{font-weight:600} .ans{margin-top:10px;padding-inline-start:14px;border-inline-start:3px solid var(--accent)} .say{color:var(--muted);font-size:14px;margin-top:8px}
+textarea{line-height:1.8;resize:vertical;margin-top:10px;display:block}
+.tick{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:11px 0;min-height:46px;border-bottom:1px solid var(--line);cursor:pointer} .tick input{width:22px;height:22px;margin-top:4px;accent-color:var(--accent)}
+.qz h2{font-family:var(--font-ui);font-weight:600;font-size:19px;line-height:1.7;outline:0} .opts{list-style:none;padding:0;margin-top:16px;border-top:1px solid var(--line2)}
+.opt{display:grid;grid-template-columns:28px 1fr;gap:8px;width:100%;min-height:50px;padding:11px 6px;border-bottom:1px solid var(--line2);align-items:start} .opt:not([disabled]):hover{background:var(--accent-soft)} .opt[disabled]{cursor:default;color:var(--text)}
+.opt i{font-style:normal;color:var(--muted);font-weight:600} .opt.ok{background:var(--success-soft);font-weight:600} .opt.ok i{color:var(--ok)} .opt.no{background:var(--danger-soft)} .opt.no i{color:var(--danger)}
+.fb2{margin-top:18px;padding-inline-start:14px;border-inline-start:3px solid var(--ok)} .fb2.no{border-color:var(--danger)} .fb2 b{display:block}
+.ord{list-style:none;padding:0;margin-top:14px} .ord li{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line2);padding:4px 0} .ord button{width:44px;height:44px;text-align:center;color:var(--accent);font-size:18px} .ord button[disabled]{opacity:.3}
+.num{max-width:200px;font-size:20px;margin-top:14px}
+.score{font:700 44px/1.3 var(--font-display);margin-top:6px} .msg{position:fixed;inset-inline:18px;bottom:18px;max-width:420px;margin:auto;background:var(--text);color:var(--bg);padding:12px 16px;border-radius:var(--r-md);text-align:center;z-index:9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:no-preference){.fb2,.ans{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+@media print{.parts,.acts,.crumb{display:none}}
+</style>
+</head>
+<body>
+<main id="app" tabindex="-1"><p class="k">نفتح المنهج…</p></main>
+<script>
+'use strict';
+const KEY = 'hatoomi.course.v1', GAPS = [3, 10, 30, 90], PASS = .75, TEST_PASS = .8, app = document.getElementById('app');
+const PARTS = ['الشرح', 'مثال وتدريب', 'التطبيق', 'الاختبار', 'الخلاصة'];
+const V = new URLSearchParams(location.search).get('v') || '';
+let C = null, run = null, say = '';
+
+/* ---------- small things ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+/* A run of Latin letters, numbers or arithmetic inside Arabic keeps its own direction: 1200 − 80 = 1120 */
+const RUN = /\(?[A-Za-z0-9#√][A-Za-z0-9#%.,:()×÷+−=*\/°√_"'\- ]*[A-Za-z0-9)%°]\)?/g;
+function t(s) {
+  let out = '', at = 0; s = String(s);
+  for (const m of s.matchAll(RUN)) {
+    let r = m[0], from = m.index;
+    const open = x => (x.match(/\(/g) || []).length, shut = x => (x.match(/\)/g) || []).length;
+    while (r.endsWith(')') && shut(r) > open(r)) r = r.slice(0, -1);
+    while (r.startsWith('(') && open(r) > shut(r)) { r = r.slice(1); from++; }
+    if (/^[\d.,]+%?$/.test(r)) continue;
+    out += esc(s.slice(at, from)) + '<bdi dir="ltr"' + (r.length < 16 ? ' class="s"' : '') + '>' + esc(r) + '</bdi>'; at = from + r.length;
+  }
+  return out + esc(s.slice(at));
+}
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); };
+const inDays = n => n <= 0 ? 'اليوم' : n === 1 ? 'غداً' : n === 2 ? 'بعد يومين' : 'بعد ' + n + (n < 11 ? ' أيام' : ' يوماً');
+const count = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n + ' ' + (n % 100 > 2 && n % 100 < 11 ? few : many);
+const lessonsN = n => count(n, 'درس واحد', 'درسان', 'دروس', 'درساً');
+const digits = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫', '.').replace(/[,،٬]/g, '').trim();
+const plain = s => String(s).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
+const host = () => { try { return parent !== window && parent.H ? parent : null; } catch (e) { return null; } };
+function msg(s) { document.querySelector('.msg')?.remove(); const d = document.createElement('div'); d.className = 'msg'; d.setAttribute('role', 'status'); d.textContent = s; document.body.append(d); setTimeout(() => d.remove(), 3600); }
+
+/* ---------- the record ---------- */
+function all() { try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object' && o.s && typeof o.s === 'object') return o; } catch (e) {} return { v: 1, s: {} }; }
+const mine = o => { const c = o.s[C.id] = o.s[C.id] || {}; c.l = c.l || {}; c.e = c.e || {}; return c; };
+/* Read, change, write in one go, so a second open page is not overwritten */
+function save(change) { const o = all(); change(mine(o), o); try { localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch (e) { msg('لم يُحفظ تقدمك: مساحة المتصفح ممتلئة.'); return false; } }
+const edit = (id, change) => save(c => change(c.l[id] = c.l[id] || {}));
+const rec = id => mine(all()).l[id] || {};
+const practised = (l, r = rec(l.id)) => l.try.every((_, i) => r.p && i in r.p);
+const passed = r => !!(r.q && r.q.ok), mastered = r => passed(r) && !r.w && !!r.m && r.m.s >= 2, isDue = r => passed(r) && !!r.m && r.m.due <= today();
+function state(l) {
+  const r = rec(l.id);
+  if (r.w) return ['bad', 'يحتاج مراجعة'];
+  if (isDue(r)) return ['bad', 'حان وقت مراجعته'];
+  if (mastered(r)) return ['ok', 'أتقنته'];
+  if (passed(r)) return ['ok', 'اجتزت اختباره'];
+  if (r.r && practised(l, r)) return ['', 'تدربت عليه'];
+  if (r.r) return ['', 'قرأته'];
+  if (r.o) return ['', 'بدأته'];
+  return ['', l.min + (l.min > 10 ? ' دقيقة' : ' دقائق')];
+}
+const lessons = () => C.tracks.flatMap(k => k.lessons);
+const find = id => lessons().find(l => l.id === id);
+const trackOf = id => C.tracks.find(k => id.startsWith(k.id + '-'));
+const url = (l, part) => '#' + C.id + '/' + l.id.replace('-', '/') + (part ? '/' + part : '');
+/* the first part of a lesson not done yet */
+const nextPart = l => { const r = rec(l.id); return passed(r) ? 5 : !r.r ? 1 : !practised(l, r) ? 2 : !(r.d && r.d.at) && !r.q ? 3 : 4; };
+function nextLesson() {
+  const o = all(), here = o.last && o.last.s === C.id && find(o.last.l);
+  if (here && !passed(rec(here.id))) return here;
+  const from = here ? lessons().indexOf(here) + 1 : Math.max(0, lessons().findIndex(l => l.id.startsWith((mine(o).place?.track || C.tracks[0].id) + '-')));
+  const seq = [...lessons().slice(from), ...lessons().slice(0, from)];
+  return seq.find(l => !passed(rec(l.id)));
+}
+
+/* ---------- pieces of a page ---------- */
+const row = (l, extra = '') => { const [c, s] = state(l); return `<li><a href="${url(l, rec(l.id).o ? nextPart(l) : 0)}"><b><span class="n">${l.id.split('-')[1]}</span>${t(l.t)}</b><span class="st ${c}">${s}</span>${extra ? `<span class="k">${extra}</span>` : ''}</a></li>`; };
+const bar = (a, b) => `<span class="bar" aria-hidden="true"><i style="width:${b ? (a / b * 100).toFixed(1) : 0}%"></i></span>`;
+const crumb = (...a) => `<nav class="crumb" aria-label="موضعك">${a.map(([h, n]) => `<a href="${h}">${t(n)}</a>`).join('')}</nav>`;
+function blocks(list) {
+  return list.map(b => ({
+    h: () => `<h2>${t(b[1])}</h2>`, p: () => `<p>${t(b[1])}</p>`, l: () => `<ul>${b[1].map(x => `<li>${t(x)}</li>`).join('')}</ul>`,
+    t: () => `<div class="tw"><table><thead><tr>${b[1][0].map(x => `<th scope="col">${t(x)}</th>`).join('')}</tr></thead><tbody>${b[1].slice(1).map(r => `<tr>${r.map(x => `<td>${t(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+    f: () => `<figure><div data-fig="${b[1]}"></div><figcaption>${t(b[2])}</figcaption></figure>`, n: () => `<p class="note">${t(b[1])}</p>`,
+    x: () => `<div class="mis"><p>خطأ شائع: ${t(b[1])}</p><p>${t(b[2])}</p></div>`
+  })[b[0]]()).join('');
+}
+function show(html, title) {
+  app.innerHTML = html; document.title = title || C.name;
+  app.querySelectorAll('[data-fig]').forEach(d => { const f = window.COURSE_FIGS?.[C.id]?.[d.dataset.fig]; if (f) f(d); else d.closest('figure')?.remove(); });
+  if (say) { const s = say; say = ''; msg(s); }
+}
+
+/* ---------- the course ---------- */
+function home() {
+  const c = mine(all()), ls = lessons(), ok = ls.filter(l => passed(rec(l.id))), done = ls.filter(l => mastered(rec(l.id))), due = ls.filter(l => isDue(rec(l.id))), weak = ls.filter(l => rec(l.id).w), began = ls.some(l => rec(l.id).o), n = nextLesson();
+  show(`<h1>${t(C.name)}</h1><p class="lead">${t(C.desc)}</p>
+  <ul class="sum"><li><b>${lessonsN(ls.length)}</b> في ${count(C.tracks.length, 'مسار واحد', 'مسارين', 'مسارات', 'مساراً')}</li>${ok.length ? `<li>اجتزت <b>${ok.length}</b></li><li>أتقنت <b>${done.length}</b></li>` : ''}</ul>
+  ${n ? `<a class="go" href="${url(n, rec(n.id).o ? nextPart(n) : 0)}"><span>${rec(n.id).o ? 'تابع من حيث وقفت' : began || c.place ? 'الدرس التالي' : 'ابدأ من هنا'}</span><b>${t(n.t)}</b><span>${t(trackOf(n.id).name)}، الدرس ${n.id.split('-')[1]}${rec(n.id).o ? '، ' + PARTS[nextPart(n) - 1] : ''}</span><i>${rec(n.id).o ? 'تابع' : 'ابدأ'}</i></a>` : `<p class="go"><b>اجتزت كل الدروس المتاحة</b><span>ثبّتها بالمراجعات، وجرّب اختبارات المسارات.</span></p>`}
+  ${due.length ? `<div class="acts"><a class="btn q" href="#${C.id}/review">راجع المستحق: ${lessonsN(due.length)}</a></div>` : ''}
+  ${!began && !c.place ? `<p class="say">عندك خبرة سابقة؟ <a href="#${C.id}/place">اختبار تحديد المستوى</a> من ${C.tracks.length * 2} أسئلة يقترح عليك مساراً تبدأ منه.</p>` : ''}
+  ${weak.length ? `<section><h2>نقاط تحتاج مراجعة</h2><ul class="rows">${weak.slice(0, 5).map(l => row(l, t(trackOf(l.id).name))).join('')}</ul>${weak.length > 5 ? `<p><a href="#${C.id}/weak">كل النقاط (${weak.length})</a></p>` : ''}</section>` : ''}
+  <section><h2>المسارات</h2><ul class="rows">${C.tracks.map(k => { const p = k.lessons.filter(l => passed(rec(l.id))).length; return `<li><a href="#${C.id}/${k.id}"><b>${t(k.name)}</b><span class="st">${p ? 'اجتزت ' + p + ' من ' + k.lessons.length : lessonsN(k.lessons.length)}</span><span class="k">${k.level}. ${t(k.desc)}</span>${p ? bar(p, k.lessons.length) : ''}</a></li>`; }).join('')}</ul></section>
+  <section><h2>ابحث في الدروس</h2><div class="find"><input type="search" id="fq" aria-label="كلمة في درس" placeholder="كلمة مثل: تباين، شبكة، تشكيل"><select id="fl" aria-label="المستوى"><option value="">كل المستويات</option>${[...new Set(C.tracks.map(k => k.level))].map(x => `<option>${x}</option>`).join('')}</select><select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option value="new">لم أبدأه</option><option value="open">بدأته ولم أجتزه</option><option value="ok">اجتزته</option><option value="weak">يحتاج مراجعة</option></select></div><div id="fr" aria-live="polite"></div></section>`);
+  const go = () => {
+    const q = plain(fq.value).split(/\s+/).filter(Boolean), out = document.getElementById('fr');
+    if (!q.length && !fl.value && !fs.value) { out.innerHTML = ''; return; }
+    const hit = ls.filter(l => { const r = rec(l.id), k = trackOf(l.id); return (!fl.value || k.level === fl.value) && (!fs.value || { new: !r.o, open: r.o && !passed(r), ok: passed(r), weak: r.w || isDue(r) }[fs.value]) && q.every(w => plain(l.t + ' ' + k.name + ' ' + JSON.stringify([l.goal, l.body, l.end])).includes(w)); });
+    hit.sort((a, b) => q.length ? q.every(w => plain(b.t).includes(w)) - q.every(w => plain(a.t).includes(w)) : 0);
+    out.innerHTML = hit.length ? `<p class="say">${lessonsN(hit.length)}</p><ul class="rows">${hit.map(l => row(l, t(trackOf(l.id).name) + '. ' + t(l.goal[0]))).join('')}</ul>` : '<p class="say">لا يوجد درس بهذه الشروط. جرّب كلمة أقصر.</p>';
+  };
+  const fq = document.getElementById('fq'), fl = document.getElementById('fl'), fs = document.getElementById('fs');
+  [fq, fl, fs].forEach(x => x.addEventListener('input', go));
+}
+
+function track(k) {
+  const e = mine(all()).e[k.id], p = k.lessons.filter(l => passed(rec(l.id))).length, min = k.lessons.reduce((s, l) => s + l.min, 0), i = C.tracks.indexOf(k), nx = C.tracks[i + 1];
+  show(crumb(['#' + C.id, C.name]) + `<h1>${t(k.name)}</h1><p class="lead">${t(k.desc)}</p>
+  <ul class="sum"><li>${k.level}</li><li>${lessonsN(k.lessons.length)}</li><li>نحو ${min} دقيقة قراءة وتدريب، غير وقت التطبيق</li><li>اجتزت <b>${p}</b></li></ul>
+  <section><h2>لمن هذا المسار</h2><p style="margin-top:10px">${t(k.who)}</p></section>
+  <section><h2>بعده تستطيع أن</h2><ul style="padding-inline-start:20px;margin-top:10px">${k.out.map(x => `<li>${t(x)}</li>`).join('')}</ul></section>
+  <section><h2>الدروس</h2><ul class="rows">${k.lessons.map(l => row(l, t(l.goal[0]))).join('')}</ul></section>
+  <section><h2>اختبار المسار</h2><p style="margin-top:10px">20 سؤالاً، سؤالان من كل درس، وتنجح بـ 16. ${e ? `أفضل نتيجة لك ${e.best} من ${e.tot}${e.ok ? '، وقد اجتزته.' : '، ولم تجتزه بعد.'}` : p < k.lessons.length ? 'الأفضل أن تأخذه بعد اجتياز الدروس، ويمكنك تجربته الآن.' : 'اجتزت كل الدروس، وهذا وقته.'}</p><div class="acts"><a class="btn${p < k.lessons.length ? ' q' : ''}" href="#${C.id}/test/${k.id}">${e ? 'أعد الاختبار' : 'ابدأ الاختبار'}</a>${e && e.ok && nx ? `<a class="btn" href="#${C.id}/${nx.id}">المسار التالي: ${t(nx.name)}</a>` : ''}</div></section>`, k.name);
+}
+
+/* ---------- a lesson ---------- */
+function lesson(l, part) {
+  const k = trackOf(l.id), n = +l.id.split('-')[1], r0 = rec(l.id); part = part || 1;
+  save((c, o) => { const r = c.l[l.id] = c.l[l.id] || {}; r.o = r.o || Date.now(); o.last = { s: C.id, l: l.id, p: part, at: Date.now() }; });
+  const r = rec(l.id), done = [r.r, practised(l, r), r.d && r.d.at, passed(r), passed(r)];
+  const head = crumb(['#' + C.id, C.name], ['#' + C.id + '/' + k.id, k.name]) + `<p class="k">الدرس ${n} من ${k.lessons.length}، نحو ${l.min} ${l.min > 10 ? 'دقيقة' : 'دقائق'}</p><h1 tabindex="-1">${t(l.t)}</h1>
+  <nav aria-label="أجزاء الدرس"><ol class="parts">${PARTS.map((x, i) => `<li><a href="${url(l, i + 1)}"${i + 1 === part ? ' aria-current="step"' : ''}${done[i] ? ' class="d"' : ''}>${x}${done[i] ? '<span class="sr"> (تم)</span>' : ''}</a></li>`).join('')}</ol></nav>`;
+  const body = [null, explain, practise, task, quiz, wrap][part](l, r, k, n);
+  show(head + body, l.t);
+  app.querySelector('.parts [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  ({ 1: l => document.getElementById('read').addEventListener('click', () => edit(l.id, r => { r.r = r.r || Date.now(); })), 2: bindPractice, 3: bindTask })[part]?.(l);
+  if (part === 4) quizStart(l);
+}
+const explain = l => `<div class="read"><div class="goal"><b>بعد هذا الدرس</b><ul>${l.goal.map(x => `<li>${t(x)}</li>`).join('')}</ul><p>تحتاج قبله: ${l.know.map(t).join('، ')}</p></div>${blocks(l.body)}</div><div class="acts"><a class="btn" id="read" href="${url(l, 2)}">أكملت الشرح، إلى المثال</a></div>`;
+const practise = (l, r) => `<div class="read"><h2 style="margin-top:0">مثال محلول: ${t(l.ex.t)}</h2>${blocks(l.ex.b)}</div>
+  <section><h2>جرّب بنفسك</h2><p class="say">أجب في ذهنك أو على ورقة أولاً، ثم اكشف الإجابة وقارن بصدق.</p>${l.try.map((x, i) => `<div class="try" data-i="${i}"><p>${t(x[0])}</p>${r.p && i in r.p ? answer(x, r.p[i]) : `<div class="acts"><button class="btn q" data-show>اكشف الإجابة</button></div>`}</div>`).join('')}</section><div class="acts"><a class="btn" href="${url(l, 3)}">إلى التطبيق</a></div>`;
+const answer = (x, v) => `<div class="ans"><p>${t(x[1])}</p></div>${v === undefined ? `<div class="acts"><button class="btn q" data-v="1">عرفتها</button><button class="btn q" data-v="0">لم أعرفها</button></div>` : `<p class="say">سجّلت: ${v ? 'عرفتها' : 'لم أعرفها'}. <button data-v="${v ? 0 : 1}" style="color:var(--accent);min-height:44px;text-decoration:underline">غيّر</button></p>`}`;
+function bindPractice(l) {
+  app.querySelectorAll('.try').forEach(d => d.addEventListener('click', e => {
+    const b = e.target.closest('button'), i = +d.dataset.i; if (!b) return;
+    const q = d.querySelector('p').outerHTML;
+    if ('show' in b.dataset) { d.innerHTML = q + answer(l.try[i]); d.querySelector('button').focus(); return; }
+    const v = +b.dataset.v; edit(l.id, r => { r.p = r.p || {}; r.p[i] = v; }); d.innerHTML = q + answer(l.try[i], v); d.querySelector('button').focus();
+    if (practised(l)) app.querySelector('.parts li:nth-child(2) a').classList.add('d');
+  }));
+}
+const task = (l, r) => { const d = r.d || {}, on = d.c || [], h = host(), lab = C.labs[l.lab];
+  return `<div class="read"><p style="font-size:18px">${t(l.do.t)}</p></div><section><h2>كيف تعرف أنه جيد</h2><p class="say">أنت الحكم هنا. ضع العلامة حين يتحقق الشرط فعلاً في عملك.</p>${l.do.c.map((x, i) => `<label class="tick"><input type="checkbox" value="${i}"${on.includes(i) ? ' checked' : ''}><span>${t(x)}</span></label>`).join('')}<p class="say" id="dst" role="status">${d.at ? 'اكتملت الشروط.' : ''}</p>
+  <label for="dn" style="display:block;margin-top:18px;font-weight:600">ملاحظاتك على عملك</label><textarea id="dn" rows="3" maxlength="2000" placeholder="ما الذي نجح؟ وما الذي ستغيره؟">${esc(d.note || '')}</textarea></section>
+  <div class="acts">${h ? `<button class="btn" id="lab">افتح ${lab}</button><button class="btn q" id="todo">أضفه إلى مهامي</button>` : ''}<a class="btn q" href="${url(l, 4)}">إلى الاختبار</a></div>${h ? '<p class="say">في المعمل زر يرجعك إلى هذا الدرس.</p>' : ''}`; };
+function bindTask(l) {
+  const keep = () => edit(l.id, r => { const c = [...app.querySelectorAll('.tick input:checked')].map(x => +x.value), full = c.length === l.do.c.length; r.d = { ...r.d, c, note: document.getElementById('dn').value.trim() }; if (full) r.d.at = r.d.at || Date.now(); else delete r.d.at; document.getElementById('dst').textContent = full ? 'اكتملت الشروط.' : ''; app.querySelector('.parts li:nth-child(3) a').classList.toggle('d', full); });
+  app.querySelectorAll('.tick input').forEach(x => x.addEventListener('change', keep)); document.getElementById('dn').addEventListener('change', keep);
+  document.getElementById('lab')?.addEventListener('click', () => { keep(); const h = host(); if (h.H.courseLab) h.H.courseLab(l.lab, location.hash.slice(1), l.t); else h.H.p1OpenLab(l.lab, ''); });
+  document.getElementById('todo')?.addEventListener('click', e => {
+    const d = new Date(Date.now() + 2 * 864e5), p = x => String(x).padStart(2, '0'), name = 'تطبيق درس: ' + l.t;
+    try { const h = host(), old = JSON.parse(localStorage.getItem('hatoomi.tasks') || '[]').some(x => x && x.text === name && !x.done); if (old) return msg('هذه المهمة موجودة في مهامك.');
+      const res = h.W2.p1.add({ text: name, desc: l.do.t + '\n' + l.do.c.map(x => '• ' + x).join('\n'), due: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()), nextStep: 'افتح ' + C.labs[l.lab] }); if (!res || !res.ok) throw 0; e.target.disabled = true; msg('أضفتها إلى مهامك، وموعدها بعد يومين.'); } catch (x) { msg('لم تُضف المهمة. افتح مركز المهام وأضفها من هناك.'); }
+  });
+}
+const quiz = (l, r) => `<div id="qz">${r.q ? `<p class="say">آخر نتيجة ${r.q.last} من ${r.q.tot}، وأفضلها ${r.q.best}.</p>` : ''}</div>`;
+function quizStart(l) {
+  start({ box: document.getElementById('qz'), items: l.q.map((q, i) => ({ q, l, i })), done: (good, tot) => {
+    const ok = good / tot >= PASS, first = !passed(rec(l.id));
+    edit(l.id, r => { const q = r.q || { n: 0, best: 0 }; r.q = { ...q, n: q.n + 1, last: good, best: Math.max(q.best, good), tot, at: Date.now() }; if (ok) { r.q.ok = q.ok || Date.now(); if (!r.m) r.m = { s: 0, due: today() + GAPS[0] }; delete r.w; } else r.w = 1; });
+    return `<h2 tabindex="-1">${ok ? 'اجتزت الاختبار' : 'لم تجتزه هذه المرة'}</h2><p class="score">${good} من ${tot}</p><p>${ok ? (first ? 'سنسألك عن هذا الدرس مرة أخرى بعد ثلاثة أيام، حتى يثبت.' : 'ما زلت متمكناً منه.') : 'راجع ما أخطأت فيه، ثم أعد الاختبار. ترتيب الإجابات سيتغير.'}</p>`;
+  }, acts: ok => ok ? `<a class="btn" href="${url(l, 5)}">الخلاصة والخطوة التالية</a>` : `<button class="btn" data-again>أعد الاختبار</button><a class="btn q" href="${url(l, 1)}">ارجع إلى الشرح</a>`, pass: PASS, again: () => { lesson(l, 4); } });
+}
+const wrap = (l, r, k, n) => { const nx = k.lessons[n], tr = C.tracks[C.tracks.indexOf(k) + 1];
+  return `<div class="read"><h2 style="margin-top:0">ما تحتفظ به</h2><ul>${l.end.map(x => `<li>${t(x)}</li>`).join('')}</ul></div>
+  <section><h2>أين أنت من هذا الدرس</h2><ul class="rows">${[['الشرح والمثال', r.r ? 'قرأته' : 'لم تكمله', 1, r.r], ['التدريب', practised(l, r) ? 'تدربت' : 'لم يكتمل', 2, practised(l, r)], ['التطبيق', r.d && r.d.at ? 'اكتملت شروطه' : 'لم يكتمل', 3, r.d && r.d.at], ['الاختبار', passed(r) ? 'أفضل نتيجة ' + r.q.best + ' من ' + r.q.tot : 'لم تجتزه بعد', 4, passed(r)]].map(x => `<li><a href="${url(l, x[2])}"><b style="font-weight:400">${x[0]}</b><span class="st${x[3] ? ' ok' : ''}">${x[1]}</span></a></li>`).join('')}</ul>
+  <p class="say">${mastered(r) ? 'أتقنت هذا الدرس: اجتزت اختباره ومراجعتين بعده.' : passed(r) ? `المراجعة القادمة ${inDays(r.m.due - today())}. بعد مراجعتين ناجحتين يُحسب الدرس متقناً.` : 'يُحسب الدرس مجتازاً حين تنجح في اختباره.'}</p></section>
+  ${l.src.length ? `<section><h2>للتوسع</h2><ul style="padding-inline-start:20px;margin-top:10px">${l.src.map(x => `<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${t(x[0])}</a></li>`).join('')}</ul></section>` : ''}
+  <div class="acts">${!passed(r) ? `<a class="btn" href="${url(l, 4)}">إلى الاختبار</a>` : nx ? `<a class="btn" href="${url(nx)}">الدرس التالي: ${t(nx.t)}</a>` : `<a class="btn" href="#${C.id}/test/${k.id}">اختبار المسار</a>${tr ? `<a class="btn q" href="#${C.id}/${tr.id}">المسار التالي: ${t(tr.name)}</a>` : ''}`}<a class="btn q" href="#${C.id}/${k.id}">كل دروس المسار</a></div>`; };
+
+/* ---------- one engine for every set of questions ----------
+   items: [{q, l, i}]   done(good, total, wrong items) returns the result, after it has saved it */
+function start(o) { run = { ...o, at: 0, good: 0, wrong: [], head: o.box.innerHTML }; ask(); }
+function ask(focus) {
+  const R = run, { q, l } = R.items[R.at], n = R.items.length;
+  const top = `<p class="k" style="margin-top:4px">سؤال ${R.at + 1} من ${n}${R.name ? '، ' + t(R.name(l)) : ''}</p>${bar(R.at, n)}<h2 tabindex="-1" style="margin-top:16px">${t(q.q)}</h2>${q.f ? `<figure><div data-fig="${q.f}"></div></figure>` : ''}`;
+  let mid = '';
+  if (q.k === 'c') { R.view = shuffle(q.o.map((_, i) => i)); mid = `<ul class="opts">${R.view.map((i, j) => `<li><button class="opt" data-o="${i}"><i aria-hidden="true">${'أبجد'[j] || j + 1}</i><span>${t(q.o[i])}</span></button></li>`).join('')}</ul>`; }
+  if (q.k === 'n') mid = `<form><input class="num" inputmode="decimal" autocomplete="off" aria-label="إجابتك رقماً"><div class="acts"><button class="btn">تحقق</button></div></form>`;
+  if (q.k === 'o') { do R.view = shuffle(q.o.map((_, i) => i)); while (R.view.every((x, i) => x === i)); mid = `<ol class="ord"></ol><div class="acts"><button class="btn" data-check>تحقق من الترتيب</button></div>`; }
+  R.box.className = 'qz'; R.box.innerHTML = (R.at ? '' : R.head) + top + mid + '<div class="res" aria-live="polite"></div>';
+  R.box.querySelectorAll('[data-fig]').forEach(d => window.COURSE_FIGS?.[C.id]?.[d.dataset.fig]?.(d));
+  if (q.k === 'o') order(q);
+  R.box.onclick = e => { const b = e.target.closest('button'); if (!b || run !== R) return; if (b.dataset.o) { const i = +b.dataset.o; R.box.querySelectorAll('.opt').forEach(x => { x.disabled = true; const v = +x.dataset.o; if (v === q.c) { x.classList.add('ok'); x.firstChild.textContent = '✓'; } else if (v === i) { x.classList.add('no'); x.firstChild.textContent = '✕'; } }); mark(i === q.c); }
+    if ('check' in b.dataset) { b.parentNode.remove(); const ok = R.view.every((x, i) => q.o[x] === q.o[i]); R.box.querySelectorAll('.ord button').forEach(x => x.remove()); mark(ok, ok ? '' : `<ol style="padding-inline-start:22px">${q.o.map(x => `<li>${t(x)}</li>`).join('')}</ol>`); }
+    if ('next' in b.dataset) { R.at++; R.at < n ? ask(1) : end(); } if ('again' in b.dataset) R.again(); };
+  const f = R.box.querySelector('form'); if (f) f.onsubmit = e => { e.preventDefault(); const i = f.querySelector('input'), s = digits(i.value); if (!s || isNaN(s)) { msg('اكتب رقماً.'); i.focus(); return; } i.disabled = true; f.querySelector('.acts').remove(); const ok = Math.abs(+s - q.a) < 1e-6; mark(ok, ok ? '' : `الإجابة ${q.a}. `); };
+  if (focus) { R.box.querySelector('h2').focus({ preventScroll: true }); scrollTo(0, Math.max(0, R.box.getBoundingClientRect().top + scrollY - 14)); }
+}
+function order(q, keep) {
+  const o = run.box.querySelector('.ord'), v = run.view;
+  o.innerHTML = v.map((x, i) => `<li><span>${i + 1}. ${t(q.o[x])}</span><button data-m="${i},-1" aria-label="ارفع: ${esc(q.o[x])}"${i ? '' : ' disabled'}>↑</button><button data-m="${i},1" aria-label="أنزل: ${esc(q.o[x])}"${i < v.length - 1 ? '' : ' disabled'}>↓</button></li>`).join('');
+  o.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); const [i, d] = b.dataset.m.split(',').map(Number); [v[i], v[i + d]] = [v[i + d], v[i]]; order(q, [i + d, d]); });
+  if (keep) { const b = [...o.querySelectorAll('button')]; const w = b.find(x => x.dataset.m === keep.join()); (w.disabled ? b.find(x => x.dataset.m === keep[0] + ',' + -keep[1]) : w).focus(); }
+}
+function mark(ok, more = '') {
+  const R = run, it = R.items[R.at]; ok ? R.good++ : R.wrong.push(it);
+  R.box.querySelector('.res').innerHTML = `<div class="fb2${ok ? '' : ' no'}"><b>${ok ? 'صحيح' : 'ليست هذه'}</b>${more}${t(it.q.w)}</div><div class="acts"><button class="btn" data-next>${R.at + 1 < R.items.length ? 'السؤال التالي' : 'النتيجة'}</button></div>`;
+  R.box.querySelector('[data-next]').focus({ preventScroll: true }); R.box.querySelector('.res').scrollIntoView({ block: 'nearest' });
+}
+function end() {
+  const R = run, n = R.items.length, html = R.done(R.good, n, R.wrong), ok = R.good / n >= (R.pass || PASS);
+  const ids = [...new Set(R.wrong.map(w => w.l.id))];
+  R.box.innerHTML = html + (R.wrong.length && !R.quiet ? `<section><h2>ما أخطأت فيه</h2>${R.wrong.map(w => `<div class="try"><p>${t(w.q.q)}</p><p class="say">${w.q.k === 'c' ? 'الصحيح: ' + t(w.q.o[w.q.c]) + '. ' : w.q.k === 'n' ? 'الصحيح: ' + w.q.a + '. ' : ''}${t(w.q.w)}</p></div>`).join('')}${R.list || R.name ? `<ul class="rows">${ids.map(id => row(find(id))).join('')}</ul>` : ''}</section>` : '') + `<div class="acts">${R.acts(ok)}</div>`;
+  R.box.querySelector('h2').focus({ preventScroll: true }); scrollTo(0, 0);
+}
+const sample = (l, n) => shuffle(l.q.map((q, i) => ({ q, l, i }))).slice(0, n);
+const page = (title, lead, back) => { show(crumb(['#' + C.id, C.name], ...(back ? [back] : [])) + `<h1>${title}</h1><p class="lead">${lead}</p><div id="qz" style="margin-top:20px"></div>`, title); return document.getElementById('qz'); };
+
+/* two questions of every lesson. A lesson with a wrong answer becomes a weak point */
+function test(k) {
+  const box = page('اختبار مسار ' + t(k.name), `${k.lessons.length * 2} سؤالاً. لو خرجت قبل النهاية لا تُحفظ النتيجة.`, ['#' + C.id + '/' + k.id, k.name]);
+  start({ box, items: shuffle(k.lessons.flatMap(l => sample(l, 2))), pass: TEST_PASS, list: true, done: (good, tot, wrong) => {
+    const ok = good / tot >= TEST_PASS;
+    save(c => { const e = c.e[k.id] || { best: 0, n: 0 }; c.e[k.id] = { ...e, best: Math.max(e.best, good), tot, n: e.n + 1, at: Date.now(), ...(ok ? { ok: e.ok || Date.now() } : {}) }; new Set(wrong.map(w => w.l.id)).forEach(id => { (c.l[id] = c.l[id] || {}).w = 1; }); });
+    return `<h2 tabindex="-1">${ok ? 'اجتزت اختبار المسار' : 'لم تجتزه بعد'}</h2><p class="score">${good} من ${tot}</p><p>${wrong.length ? 'الدروس التي أخطأت فيها أصبحت في قائمة المراجعة.' : 'إجابات كاملة.'}</p>`;
+  }, acts: ok => { const nx = C.tracks[C.tracks.indexOf(k) + 1]; return (ok && nx ? `<a class="btn" href="#${C.id}/${nx.id}">المسار التالي: ${t(nx.name)}</a>` : '<button class="btn" data-again>أعد الاختبار</button>') + `<a class="btn q" href="#${C.id}/${k.id}">دروس المسار</a>`; }, again: () => test(k) });
+}
+/* What is due: up to five lessons, three questions each. One wrong answer of three still passes */
+function review(only) {
+  const list = (only || lessons().filter(l => isDue(rec(l.id)) || (rec(l.id).w && rec(l.id).q))).sort((a, b) => (rec(a.id).m?.due || 0) - (rec(b.id).m?.due || 0)).slice(0, 5);
+  if (!list.length) { const nx = lessons().map(l => rec(l.id)).filter(passed).map(r => r.m.due).sort((a, b) => a - b)[0]; page('المراجعة', nx ? `لا شيء مستحق اليوم. أقرب مراجعة ${inDays(nx - today())}.` : 'تبدأ المراجعات بعد أن تجتاز اختبار أول درس.').innerHTML = `<a class="btn" href="#${C.id}">إلى المنهج</a>`; return; }
+  const box = page('المراجعة', `${lessonsN(list.length)}، ثلاثة أسئلة من كل درس. نسأل الآن لأن الاسترجاع بعد مدة هو الذي يثبّت.`);
+  start({ box, items: list.flatMap(l => sample(l, 3)), name: l => l.t, done: (good, tot, wrong) => {
+    const res = list.map(l => ({ l, ok: wrong.filter(w => w.l === l).length <= 1 }));
+    save(c => res.forEach(({ l, ok }) => { const r = c.l[l.id]; r.m = r.m || { s: 0 }; if (ok) { if (!r.m.due || r.m.due <= today()) r.m.s++; if (passed(r)) delete r.w; r.m.due = today() + GAPS[Math.min(r.m.s, GAPS.length - 1)]; } else { r.m.s = Math.max(0, r.m.s - 1); r.m.f = (r.m.f || 0) + 1; r.m.due = today() + 1; r.w = 1; } }));
+    return `<h2 tabindex="-1">انتهت المراجعة</h2><p class="score">${good} من ${tot}</p><ul class="rows">${res.map(x => `<li><a href="${url(x.l, x.ok ? 5 : 1)}"><b>${t(x.l.t)}</b><span class="st ${x.ok ? 'ok' : 'bad'}">${x.ok ? 'ثابت، المراجعة ' + inDays(rec(x.l.id).m.due - today()) : 'أعد قراءته، ونسألك غداً'}</span></a></li>`).join('')}</ul>`;
+  }, acts: () => `<a class="btn" href="#${C.id}">إلى المنهج</a>`, again: () => review() });
+}
+/* Two questions of every track. It only suggests where to start: no lesson is counted as passed */
+function place() {
+  const box = page('تحديد المستوى', `${C.tracks.length * 2} أسئلة قصيرة. النتيجة اقتراح فقط، ولا تحسب لك أي درس.`);
+  start({ box, quiet: true, items: C.tracks.flatMap(k => shuffle(k.lessons.flatMap(l => l.q.filter(q => q.k === 'c').map(q => ({ q, l })))).slice(0, 2)), done: (good, tot, wrong) => {
+    const k = C.tracks.find(x => wrong.some(w => trackOf(w.l.id) === x)) || C.tracks[C.tracks.length - 1];
+    save(c => { c.place = { at: Date.now(), track: k.id, good, tot }; }); run.to = k;
+    return `<h2 tabindex="-1">نقترح أن تبدأ من: ${t(k.name)}</h2><p>أجبت عن ${good} من ${tot}. ${wrong.length ? 'هذا أول مسار أخطأت في أسئلته.' : 'لم تخطئ، فابدأ من آخر مسار أو خذ اختبارات المسارات لتثبت ما تعرفه.'}</p>`;
+  }, acts: () => `<a class="btn" href="#${C.id}/${run.to.id}">افتح المسار</a><a class="btn q" href="#${C.id}/${C.tracks[0].id}">أبدأ من الأول</a>` });
+}
+function weakPage() { const w = lessons().filter(l => rec(l.id).w); page('نقاط تحتاج مراجعة', w.length ? 'دروس أخطأت في آخر اختبار أو مراجعة لها.' : 'لا توجد نقاط ضعف مسجلة الآن.').innerHTML = `<ul class="rows">${w.map(l => row(l, t(trackOf(l.id).name))).join('')}</ul>`; }
+
+/* ---------- where we are ---------- */
+async function load(id) {
+  const q = V ? '?v=' + encodeURIComponent(V) : '';
+  const [j] = await Promise.all([fetch('/course-' + id + '.json' + q).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), new Promise(ok => { const s = document.createElement('script'); s.src = '/course-' + id + '.js' + q; s.onload = s.onerror = ok; document.head.append(s); })]);
+  C = j;
+}
+async function route() {
+  const [id, a, b, p] = decodeURIComponent(location.hash.slice(1)).split('/'), cid = /^[a-z]+$/.test(id) ? id : 'design';
+  if (!C || C.id !== cid) try { await load(cid); } catch (e) { app.innerHTML = '<h1>لم يُفتح المنهج</h1><p class="lead">تحقق من الاتصال ثم أعد المحاولة. تقدمك محفوظ.</p><div class="acts"><button class="btn" onclick="route()">أعد المحاولة</button></div>'; return; }
+  const now = a && b && C.tracks.find(k => k.id === a)?.lessons[b - 1]; run = null;
+  const k = C.tracks.find(x => x.id === a);
+  if (now) lesson(now, +p >= 1 && +p <= 5 ? +p : 1); else if (k) track(k); else if (a === 'test' && C.tracks.some(x => x.id === b)) test(C.tracks.find(x => x.id === b)); else if (a === 'review') review(); else if (a === 'place') place(); else if (a === 'weak') weakPage(); else home();
+}
+addEventListener('hashchange', async () => { await route(); scrollTo(0, 0); (app.querySelector('h1') || app).focus({ preventScroll: true }); });
+/* left open overnight: what is due today is counted again */
+let day0 = today(); document.addEventListener('visibilitychange', () => { if (!document.hidden && today() !== day0) { day0 = today(); if (!location.hash.includes('/')) route(); } });
+document.addEventListener('focusin', e => { if (e.target.tagName === 'H1') e.target.style.outline = 'none'; });
+route();
+</script>
+</body>
+</html>

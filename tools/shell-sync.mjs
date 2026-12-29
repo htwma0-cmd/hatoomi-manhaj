@@ -31,7 +31,7 @@ const WORLD = {
   quran: ['adhkar', 'makharij-3d', 'tajweed-audit'],
   learn: ['cards-engine', 'german', 'german-trainer', 'german-games', 'german-b1b2', 'english-trainer', 'english-exam', 'english-games'],
   day: ['daily-tasks', 'secretary'],
-  create: ['design-lab', 'design-lab-images', 'design-lab-vector', 'design-lab-layout', 'design-lab-motion', 'design-lab-video', 'design-lab-3d'],
+  create: ['course', 'design-lab', 'design-lab-images', 'design-lab-vector', 'design-lab-layout', 'design-lab-motion', 'design-lab-video', 'design-lab-3d'],
   settings: ['sync-demo']
 };
 const css = read('tokens.css').replace(/\/\*[\s\S]*?\*\//g, '');
