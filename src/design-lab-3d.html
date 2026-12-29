@@ -2150,14 +2150,15 @@ vec3 turnE(vec3 d){return vec3(envQ.x*d.x-envQ.y*d.z,d.y,envQ.y*d.x+envQ.x*d.z);
 vec3 envI(vec3 d,float r){d=turnE(d);vec2 q=vec2(atan(d.z,d.x)*.1591549+.5,acos(clamp(d.y,-1.,1.))*.3183099);return textureLod(envX,q,r*(log2(float(textureSize(envX,0).x))-2.6)).rgb*amb;}
 vec3 shOf(vec3 d,float a,float b){d=turnE(d);return max(SHc[0]*.282095+a*.488603*(SHc[1]*d.y+SHc[2]*d.z+SHc[3]*d.x)+b*(1.092548*(SHc[4]*d.x*d.y+SHc[5]*d.y*d.z+SHc[7]*d.x*d.z)+.315392*SHc[6]*(3.*d.z*d.z-1.)+.546274*SHc[8]*(d.x*d.x-d.y*d.y)),vec3(0));}
 `;
-const NOISE = `
+const NOISE = `uniform int nJ;float pw=.01;
 float h1(vec3 p){uvec3 q=uvec3(ivec3(floor(p)))*uvec3(1597334673u,3812015801u,2798796415u);uint n=(q.x^q.y^q.z)*1597334673u;n^=n>>15;n*=2246822519u;n^=n>>13;return float(n)*2.3283064e-10;}
 vec3 h3(vec3 p){return vec3(h1(p),h1(p+vec3(17,59,83)),h1(p+vec3(131,7,37)));}
 float vn(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1)),f.x),f.y),f.z);}
-float fbm(vec3 p,float dt){float a=.5,s=0.,t=0.;for(int i=0;i<9;i++){float w=clamp(dt+1.-float(i),0.,1.);if(w<=0.)break;s+=a*w*vn(p);t+=a*w;a*=.5;p=p*2.03+vec3(11.3,7.7,3.1);}return s/t;}
+float fbm(vec3 p,float dt){float a=.5,s=0.,t=0.;int n=int(min(ceil(dt)+1.,9.));for(int i=0;i<n;i++){float w=clamp(dt+1.-float(i),0.,1.);s+=a*w*vn(p);t+=a*w;a*=.5;p=p*2.03+vec3(11.3,7.7,3.1);}return s/t;}
 float pat(vec3 p,int k,float dt,float ds){
+#ifdef PATS
  if(k==8){return fract(p.x+ds*(fbm(p*1.7,dt)-.5));}
- if(ds>0.)p+=ds*(vec3(fbm(p+5.2,dt),fbm(p+31.7,dt),fbm(p+77.1,dt))-.5);
+ if(ds>0.){vec3 z=vec3(0);for(int j=0;j<nJ;j++)z[j]=fbm(p+5.2+float(j)*31.7,dt)-.5;p+=ds*z;}
  if(k==1)return smoothstep(.22,.78,fbm(p,dt));
  if(k==2){vec3 i=floor(p),f=p-i;float a=9.,b=9.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 g=vec3(x,y,z),q=g+h3(i+g)-f;float d=dot(q,q);if(d<a){b=a;a=d;}else if(d<b)b=d;}return smoothstep(0.,.35,sqrt(b)-sqrt(a));}
  if(k==3)return .5+.5*sin(6.2831853*(p.x+p.y*.35)+4.*(fbm(p,dt)-.5));
@@ -2165,9 +2166,10 @@ float pat(vec3 p,int k,float dt,float ds){
  if(k==5){float v=abs(sin(3.1416*(p.x*.7+p.y+p.z*.4)+7.*(fbm(p,max(dt,2.))-.5)));return 1.-pow(v,.32);}
  if(k==6){vec2 q=p.xy*vec2(1.,2.);float r=floor(q.y);q.x+=mod(r,2.)*.5;vec2 f=abs(fract(q)-.5);float m=smoothstep(.5,.47,f.x)*smoothstep(.5,.44,f.y);return m*(.72+.28*h1(vec3(floor(q.x),r,3.)));}
  if(k==7){vec3 c=floor(p+1e-4);return mod(c.x+c.y+c.z,2.);}
- if(k==9){vec2 f=fract(p.xy)-.5;float w=fwidth(p.x)+fwidth(p.y);return smoothstep(.3+w,.3-w,length(f));}
+ if(k==9){vec2 f=fract(p.xy)-.5;return smoothstep(.3+pw,.3-pw,length(f));}
  if(k==10){vec2 q=p.xy*4.,f=fract(q)-.5;float o=mod(floor(q.x)+floor(q.y),2.);vec2 g=o<.5?f:f.yx;return clamp((1.-3.2*g.x*g.x)*(.65+.35*cos(g.y*3.1416))-.12*vn(p*40.),0.,1.);}
  if(k==11){float s=0.;for(int i=0;i<5;i++){float a=float(i)*2.4+.3;vec2 q=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xy;vec2 c=floor(q*vec2(.8,14.));float h=h1(vec3(c,float(i)));vec2 f=fract(q*vec2(.8,14.));s=max(s,step(.78,h)*smoothstep(.12,.0,abs(f.y-.5-(f.x-.5)*.3))*smoothstep(0.,.3,f.x)*smoothstep(1.,.7,f.x));}return s;}
+#endif
  return 0.;}`;
 const PRO_HEAD = `in vec3 vL;uniform int proOn,pk;uniform vec4 pA,pB,pC,sA,sB;uniform vec3 pc2,eCol,fogC;uniform float fogD;uniform float LB[8];uniform ivec4 mapOn;uniform sampler2D nX,rX,mX,eX,bgX;uniform mat4 VPg;
 ${NOISE}
@@ -2180,8 +2182,8 @@ const PRO_SURF = `
   F0d=vec3(min(sB.z,1.));fx=sA;if(eCol.x>=0.)Em=eCol*vM.z;
   if(mapOn.y==1)Ro*=texture(rX,vU*rep).g;if(mapOn.z==1)Me*=texture(mX,vU*rep).b;if(mapOn.w==1)Em=texture(eX,vU*rep).rgb*(eCol.x>=0.?eCol:vec3(1))*max(vM.z,.0);
   if(mapOn.x==1){vec3 dp1=dFdx(vP),dp2=dFdy(vP);vec2 d1=dFdx(vU),d2=dFdy(vU);vec3 a=cross(dp2,N),b=cross(N,dp1),T=a*d1.x+b*d2.x,B=a*d1.y+b*d2.y;float m=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-20));vec3 q=texture(nX,vU*rep).xyz*2.-1.;q.xy*=sB.x;N=normalize(T*m*q.x+B*m*q.y+N*max(q.z,.05));}
-  if(pk>0){vec3 ln=normalize(cross(dFdx(vL),dFdy(vL))+1e-20),q=pq(vL,ln);float v=patC(q);K.rgb=mix(K.rgb,mix(pc2,K.rgb,v),pB.x);Ro=clamp(Ro+pB.y*(v-.5),0.,1.);
-   if(pB.z!=0.){float e=.004+.5*(length(dFdx(q))+length(dFdy(q)));vec3 dx=dFdx(vP),dy=dFdy(vP),lx=dFdx(vL),ly=dFdy(vL);float sx=length(dx),sy=length(dy),kx=e/max(length(dFdx(q)),1e-9),ky=e/max(length(dFdy(q)),1e-9);float hx=(patC(q+dFdx(q)*kx)-v)/kx,hy=(patC(q+dFdy(q)*ky)-v)/ky;float kk=pB.z*.12/pA.x*(pB.w>.5?1.:length(dx)/max(length(lx),1e-9));vec3 r1=cross(dy,N),r2=cross(N,dx);float det=dot(dx,r1);vec3 g=sign(det)*(hx*r1+hy*r2)*kk;N=normalize(abs(det)*N-g);}
+  if(pk>0){vec3 ln=normalize(cross(dFdx(vL),dFdy(vL))+1e-20),q=pq(vL,ln);vec3 qx=dFdx(q),qy=dFdy(q);pw=length(qx)+length(qy);float e=.004+.5*pw,kx=e/max(length(qx),1e-9),ky=e/max(length(qy),1e-9);vec3 hh=vec3(0);int nh1=pB.z!=0.?nJ:1;for(int j=0;j<nh1;j++)hh[j]=patC(j==0?q:j==1?q+qx*kx:q+qy*ky);float v=hh.x;K.rgb=mix(K.rgb,mix(pc2,K.rgb,v),pB.x);Ro=clamp(Ro+pB.y*(v-.5),0.,1.);
+   if(pB.z!=0.){vec3 dx=dFdx(vP),dy=dFdy(vP),lx=dFdx(vL),ly=dFdy(vL);float hx=(hh.y-v)/kx,hy=(hh.z-v)/ky;float kk=pB.z*.12/pA.x*(pB.w>.5?1.:length(dx)/max(length(lx),1e-9));vec3 r1=cross(dy,N),r2=cross(N,dx);float det=dot(dx,r1);vec3 g=sign(det)*(hx*r1+hy*r2)*kk;N=normalize(abs(det)*N-g);}
    if(eCol.x<0.)Em=K.rgb*vM.z;}
   if(dot(N,V)<0.)N=normalize(N-V*dot(N,V)*1.02);
  }
@@ -2209,9 +2211,16 @@ function sources() {
   let l = withEnv(X.LAST_FS); l = swap(l, 'p.xyz/p.w),.25))', 'p.xyz/p.w),envT>0?0.:.25))');
   return { v, f, l };
 }
-let bad = false;
-function build() { const G = X.GPU; if (!G || bad) return; try { const s = sources(), m = X.prog(s.v, s.f), l = X.prog(X.FULL_VS, s.l); gl.deleteProgram(G.main.p); gl.deleteProgram(G.last.p); G.main = m; G.last = l; G.pro = true; G.proTex = new Map(); G.envs = new Map(); G.bgT = null; const u = m.u; gl.useProgram(m.p); [['nX', 3], ['rX', 4], ['mX', 5], ['eX', 6], ['envX', 7], ['bgX', 8]].forEach(([k, i]) => { if (u[k]) gl.uniform1i(u[k], i); }); gl.useProgram(l.p); if (l.u.envX) gl.uniform1i(l.u.envX, 7); } catch (e) { bad = true; console.warn(e); X.toast('كرت الشاشة لا يدعم الخامات المتقدمة، فتظهر بشكلها البسيط.'); } }
-{ const s0 = X.startGPU; X.startGPU = () => { s0(); build(); }; build(); }
+/* the richer shaders are made only when a scene asks for them, and beside the work: until they are ready the simple look stays. 1 = surfaces and sky, 2 = also patterns */
+let bad = false, job = null; const par = gl.getExtension('KHR_parallel_shader_compile'), want = () => { const e = pr(X.project.env); let w = e.sky || e.img || e.fog ? 1 : 0; for (const q of X.project.items) { const p = q.pro; if (!p) continue; if (p.spot) w = Math.max(w, 1); for (const m of [p.m, ...(p.mats || []).map(s => s.pro && s.pro.m)]) if (m) w = Math.max(w, m.proc ? 2 : 1); if (w === 2) break; } return w; };
+const start = (vs, fs) => { const p = gl.createProgram(), S = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); return h; }); gl.linkProgram(p); return { p, S }; }, done = j => !par || gl.getProgramParameter(j.p, par.COMPLETION_STATUS_KHR);
+const finishP = j => { if (!gl.getProgramParameter(j.p, gl.LINK_STATUS)) throw new Error(j.S.map(h => gl.getShaderInfoLog(h)).join('') + gl.getProgramInfoLog(j.p)); const u = {}, n = gl.getProgramParameter(j.p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(j.p, i).name; u[a.replace('[0]', '')] = gl.getUniformLocation(j.p, a); } return { p: j.p, u }; };
+function settle() { const G = X.GPU; if (!job || !G || job.G !== G) { job = null; return; } const { m, l, w } = job; job = null; try { const M = finishP(m), L = finishP(l); gl.deleteProgram(G.main.p); gl.deleteProgram(G.last.p); G.main = M; G.last = L; if (!G.pro) { G.proTex = new Map(); G.envs = new Map(); G.bgT = null; } G.pro = w; const u = M.u; gl.useProgram(M.p); [['nX', 3], ['rX', 4], ['mX', 5], ['eX', 6], ['envX', 7], ['bgX', 8]].forEach(([k, i]) => { if (u[k]) gl.uniform1i(u[k], i); }); if (u.nJ) gl.uniform1i(u.nJ, 3); gl.useProgram(L.p); if (L.u.envX) gl.uniform1i(L.u.envX, 7); X.forget(); X.touch(); } catch (e) { bad = true; if (gl.isContextLost()) return; console.warn(e); X.toast('كرت الشاشة لا يدعم الخامات المتقدمة، فتظهر بشكلها البسيط.'); } }
+function begin(w) { const s = sources(), head = '#version 300 es\n'; job = { G: X.GPU, w, m: start(s.v, w > 1 ? s.f.replace(head, head + '#define PATS\n') : s.f), l: start(X.FULL_VS, s.l) }; const wait = () => { if (!job) return; if (done(job.m) && done(job.l)) settle(); else setTimeout(wait, 60); }; setTimeout(wait, 60); }
+const look1 = () => { const G = X.GPU; if (!G || bad || job) return; const w = want(); if (w > (G.pro || 0)) begin(w); };
+/* a picture that is being made for keeps waits for the full look */
+P.lookReady = async () => { look1(); while (job) await new Promise(r => setTimeout(r, 50)); look1(); while (job) await new Promise(r => setTimeout(r, 50)); };
+{ const s0 = X.startGPU; X.startGPU = () => { job = null; s0(); }; const q0 = X.quick; X.quick = (...a) => { look1(); return q0(...a); }; const r0 = X.rendering; X.rendering = async (...a) => { await P.lookReady(); return r0(...a); }; }
 P.lookOk = () => !!(X.GPU && X.GPU.pro); P.NOISE = NOISE;
 
 /* === pictures === */
@@ -2258,7 +2267,7 @@ X.ext.mid = (tg, S, L) => { if (!P.lookOk() || !S.clear.some(b => glassy(b.q))) 
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER, tg.ms ? tg.fMs : tg.fOne); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, o.f); gl.blitFramebuffer(0, 0, tg.w, tg.h, 0, 0, tg.w, tg.h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, o.t); gl.generateMipmap(gl.TEXTURE_2D); gl.activeTexture(gl.TEXTURE0); gl.bindFramebuffer(gl.FRAMEBUFFER, tg.ms ? tg.fMs : tg.fOne); gl.useProgram(G.main.p); const u = G.main.u; if (u.VPg) gl.uniformMatrix4fv(u.VPg, false, L.vp); if (u.gB) gl.uniform1f(u.gB, X.project.env.bgSky ? 1 : 0); };
 
 /* a finished picture on a canvas of its own; the viewport is drawn again after it */
-P.still = async (w, h, n = 24, cam = null, t = 0) => { X.forget(); const tg = X.target(w, h, X.GPU.ms, false), c = gl.canvas, o = el('canvas', { width: w, height: h }); try { for (let i = 1; i <= n; i++) { X.quick(tg, cam || X.camAt(t), { t, i: n === 1 ? 0 : i, big: true }); X.average(tg, i); if (i % 8 === 0) { gl.flush(); await new Promise(r => setTimeout(r)); } } c.width = w; c.height = h; X.show(tg); o.getContext('2d').drawImage(c, 0, 0); } finally { X.drop(tg); X.forget(); X.touch(); } return o; };
+P.still = async (w, h, n = 24, cam = null, t = 0) => { await P.lookReady(); X.forget(); const tg = X.target(w, h, X.GPU.ms, false), c = gl.canvas, o = el('canvas', { width: w, height: h }); try { for (let i = 1; i <= n; i++) { X.quick(tg, cam || X.camAt(t), { t, i: n === 1 ? 0 : i, big: true }); X.average(tg, i); if (i % 8 === 0) { gl.flush(); await new Promise(r => setTimeout(r)); } } c.width = w; c.height = h; X.show(tg); o.getContext('2d').drawImage(c, 0, 0); } finally { X.drop(tg); X.forget(); X.touch(); } return o; };
 
 /* === .hdr pictures: light far brighter than white. Kept as a normal picture of double height: the colours, then the power of each point === */
 P.readHDR = buf => { const b = new Uint8Array(buf); let p = 0; const line = () => { let s = ''; while (p < b.length && b[p] !== 10) s += String.fromCharCode(b[p++]); p++; return s; }; if (!/^#\?/.test(line())) throw new Error('hdr'); let l; while ((l = line()) !== '') if (p >= b.length) throw new Error('hdr'); const z = line().match(/^-Y (\d+) \+X (\d+)$/); if (!z) throw new Error('hdr'); const h = +z[1], w = +z[2]; if (w * h > 7e7 || w < 1 || h < 1) throw new Error('hdr'); const o = new Uint8Array(w * h * 4);
@@ -2597,7 +2606,7 @@ P.readGLB = async (buf, others = new Map(), name = 'نموذج') => {
       const step = Object.values(C).every(c => c.how === 'STEP'); for (const k of X.TRS) { if (!(k in it) || rows.length < 2 || rows.every(([, u]) => Math.abs(u[k] - rows[0][1][k]) < 1e-4)) continue; const R = rows.filter(([t, u], i) => { if (!i || i === rows.length - 1) return true; const [a, p] = rows[i - 1], [b, n1] = rows[i + 1]; return step || Math.abs(p[k] + (n1[k] - p[k]) * (t - a) / (b - a) - u[k]) > 1e-4 * Math.max(1, Math.abs(u[k])); }); it.keys[k] = R.map(([t, u]) => ({ t, v: clamp(u[k], ...X.PROPS[k]), e: step ? 'hold' : [...LIN] })); } } }
   if (last > X.project.dur) X.project.dur = X.r3(Math.min(3600, last)); X.insert(...items); X.sel = [items[0].id]; X.forget(); X.index();
   /* very big or very small models are brought to a size that can be seen */
-  const B = X.boundsOf(items.filter(q => q.kind === 'mesh')); if (B) { const s = Math.max(...X.sub3(B[1], B[0])), r = items[0]; if ((s > 60 || s < .05) && 'sx' in r && s > 0) for (const k of X.SIZE) { r[k] = X.r3(clamp(r[k] * 3 / s, ...X.PROPS[k])) || 1; delete r.keys[k]; } } X.forget(); X.commit(); return items;
+  const B = X.boundsOf(items.filter(q => q.kind === 'mesh')); if (B) { const s = Math.max(...X.sub3(B[1], B[0])), r = items[0]; if ((s > 800 || s < .01) && 'sx' in r && s > 0) for (const k of X.SIZE) { r[k] = X.r3(clamp(r[k] * 3 / s, ...X.PROPS[k])) || 1; delete r.keys[k]; } } X.forget(); X.commit(); return items;
 };
 
 /* === OBJ with materials and with its own faces === */
@@ -2792,7 +2801,7 @@ const take = t => () => { P.tool = t; X.tool = ''; if (t !== 'measure') P.ruler 
 /* leaving the camera of the picture by turning is said once, as in the page */
 return {
   app: 'Blender', menus, first: 'props', pin: 'items', pinAt: 'above', pinTitle: 'المشهد', tl: 190, bar,
-  tools: [{ id: 'v3sel', t: 'تحديد', icon: IC.sel, before: '#bMove', run: take('select'), on: () => !X.tool && P.tool === 'select' }, { id: 'v3cur', t: 'المؤشر ثلاثي الأبعاد', icon: IC.cur, before: '#bMove', run: take('cursor'), on: () => P.tool === 'cursor' }, { id: 'v3rule', t: 'قياس', icon: IC.rule, after: '#bSize', run: take('measure'), on: () => P.tool === 'measure' }, { id: 'v3las', t: 'تحديد بالرسم', icon: IC.lasso, after: '#v3sel', run: take('lasso'), on: () => P.tool === 'lasso' }, ...(P.tools || [])],
+  tools: [{ id: 'v3sel', t: 'تحديد', icon: IC.sel, before: '#bMove', run: take('select'), on: () => !X.tool && P.tool === 'select' }, { id: 'v3cur', t: 'المؤشر ثلاثي الأبعاد', icon: IC.cur, before: '#bMove', run: take('cursor'), on: () => !X.tool && P.tool === 'cursor' }, { id: 'v3rule', t: 'قياس', icon: IC.rule, after: '#bSize', run: take('measure'), on: () => !X.tool && P.tool === 'measure' }, { id: 'v3las', t: 'تحديد بالرسم', icon: IC.lasso, after: '#v3sel', run: take('lasso'), on: () => !X.tool && P.tool === 'lasso' }, ...(P.tools || [])],
   toolbox: [['#v3sel', '#v3las'], '#v3cur', '-', '#bMove', '#bTurn', '#bSize', '-', '#v3rule', '-', '#bAdd', '#bDup', '#bDel', ...(P.toolbox || [])], fly: [['#v3sel', '#v3las'], ...(P.fly || [])],
   toolName: () => '', tabKey: () => true,
   status: () => { const m = P.modal; if (m) return [m.name, m.hint]; if (P.ed) return [P.ed.hint ? P.ed.hint() : '']; return [HINT[P.tool], any() ? 'G تحريك · R تدوير · S حجم · Tab تحرير' : 'Shift+A إضافة']; },
