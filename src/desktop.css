@@ -178,11 +178,7 @@ html.desk-on .shell:has(>.hz-hero)>.hz-target{margin-top:0}
 html.desk .hz-hero{background:var(--panel);color:var(--text);border-radius:var(--radius);box-shadow:none}
 html.desk .hz-target span{color:inherit}
 html.desk .hz-target b{color:var(--accent)}
-html.desk :is(.mkx-tab.on,.mkx-btn.prim){background:var(--primary) !important;color:var(--on-primary) !important;box-shadow:none} /* forced in the app too */
-html.desk .mkx-pbeats b{color:var(--text) !important}
 html.desk .v9-merge:not(.jaz){color:color-mix(in oklab,var(--gold),var(--text) 30%)}
-/* The places of articulation keep a colour each. As text it is darkened or lightened until it can be read */
-html.desk :is(.mkx-panelhead b,.mkx-lt:not(.on),.mkx-ltx,.mkx-ilets,.mkx-item b,.mkx-ghead b,.mkx-rule span,.mkx-stepbody b){color:color-mix(in oklab,var(--mc,var(--accent)),var(--text) 55%)}
 html.desk .r10-twfloat .r10-twb.main:not(.on){background:var(--primary);color:var(--on-primary)}
 /* Reciting: the page and its bars keep clear of the shell. The dock holds the state, the words and the buttons in
    the page's own flow; with room it stands beside the page instead of under it */
