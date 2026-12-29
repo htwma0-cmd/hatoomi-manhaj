@@ -6,6 +6,7 @@
 const F = (window.COURSE_FIGS = window.COURSE_FIGS || {}).tajweed = {};
 const again = name => `<button type="button" class="btn q" data-again>${name}</button>`;
 const T = 'var(--text)', A = 'var(--accent)', M = 'var(--muted)', L = 'var(--line2)', P = 'var(--panel2)', G = 'var(--panel)', BAD = 'var(--danger)', OK = 'var(--ok)';
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const t = s => window.t ? window.t(s) : s;
 const svg = (w, h, inner, name, max) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}"${max ? ` style="max-width:${max}px;margin:auto"` : ''}>${inner}</svg>`;
 const tx = (x, y, s, size = 12, fill = M, more = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" ${more}>${s}</text>`;
