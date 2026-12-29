@@ -1,0 +1,70 @@
+name: Release changed files to v1.6.9
+
+# Runs when release/manifest.json is pushed. Every file must be live in the version the manifest expects, or nothing is changed.
+on:
+  push:
+    branches: [claude/experience-reinvention]
+    paths: [release/manifest.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-files
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace the changed assets, index.html last
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os, json, hashlib, time, mimetypes, urllib.request, urllib.parse
+          T = os.environ["GH_TOKEN"]; R = os.environ["GITHUB_REPOSITORY"]
+          API = "https://api.github.com/repos/" + R; UP = "https://uploads.github.com/repos/" + R
+          M = json.load(open("release/manifest.json"))
+          def call(method, url, data=None, ctype="application/json"):
+              for n in range(4):
+                  try:
+                      q = urllib.request.Request(url, data=data, method=method, headers={"Authorization": "Bearer " + T, "Accept": "application/vnd.github+json", "Content-Type": ctype, "User-Agent": "release-bot"})
+                      b = urllib.request.urlopen(q, timeout=120).read()
+                      return json.loads(b) if b else None
+                  except urllib.error.HTTPError as e:
+                      if e.code < 500 or n == 3: raise
+                      time.sleep(3 * (n + 1))
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+          rel = call("GET", API + "/releases/tags/" + M["tag"])
+          have, page = {}, 1
+          while True:
+              c = call("GET", API + "/releases/%d/assets?per_page=100&page=%d" % (rel["id"], page))
+              have.update({a["name"]: a for a in c})
+              if len(c) < 100: break
+              page += 1
+          def digest(name):
+              q = urllib.request.Request(have[name]["browser_download_url"], headers={"User-Agent": "release-bot"})
+              return sha(urllib.request.urlopen(q, timeout=120).read())
+          todo = []
+          for f in M["files"]:
+              if sha(open("src/" + f["name"], "rb").read()) != f["now"]: raise SystemExit("source differs from manifest: " + f["name"])
+              if f["name"] not in have: raise SystemExit("not in the release: " + f["name"])
+              d = digest(f["name"])
+              if d == f["now"]: continue
+              if d != f["was"]: raise SystemExit("live file changed since the copy, nothing replaced: " + f["name"])
+              todo.append(f)
+          # upload everything under a temporary name first, so the swap itself is short
+          for f in todo:
+              n = f["name"]; tmp = "next." + n
+              if tmp in have: call("DELETE", API + "/releases/assets/%d" % have[tmp]["id"])
+              ct = have[n].get("content_type") or mimetypes.guess_type(n)[0] or "application/octet-stream"
+              f["id"] = call("POST", UP + "/releases/%d/assets?name=%s" % (rel["id"], urllib.parse.quote(tmp)), open("src/" + n, "rb").read(), ct)["id"]
+          for f in todo:
+              call("DELETE", API + "/releases/assets/%d" % have[f["name"]]["id"])
+              call("PATCH", API + "/releases/assets/%d" % f["id"], json.dumps({"name": f["name"]}).encode())
+              print("replaced", f["name"], f["now"][:12])
+          print("replaced", len(todo), "of", len(M["files"]))
+          PY
