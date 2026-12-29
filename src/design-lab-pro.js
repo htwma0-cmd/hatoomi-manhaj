@@ -89,15 +89,17 @@ function keysDialog() {
 function topNames() { document.querySelectorAll('.mb').forEach((b, i) => { const m = S.menus[i]; if (m) b.textContent = names() === 'en' && enOf(m) || m.t; }); }
 
 /* === tools that share one place: the last used one shows, holding the button or right-clicking it opens the rest === */
-let fly = [];
+/* S.toolbox = the order of the toolbox on a wide screen: '-' draws a line, a list shares one place. Phones keep the lab's own order */
+let fly = [], kids = null; const gapOf = () => new Set((S.gaps || []).map(q => document.querySelector(q)));
+function placeTools(on) { if (!S.toolbox) return; const T = $('tools'); if (!kids) kids = [...T.children]; if (!on) { T.append(...kids); const G = gapOf(); for (const b of kids) b.classList.toggle('gap', G.has(b)); return; } let gap = false; const L = []; for (const q of S.toolbox) { if (q === '-') { gap = true; continue; } for (const s of [].concat(q)) { const b = document.querySelector(s); if (b) { b.classList.toggle('gap', gap); L.push(b); } } gap = false; } T.append(...L, ...kids.filter(b => !L.includes(b))); }
 function buildFly() {
-  fly = (S.fly || []).map(L => L.map(q => document.querySelector(q)).filter(Boolean)).filter(L => L.length > 1);
+  fly = (S.fly || (S.toolbox || []).filter(Array.isArray)).map(L => L.map(q => document.querySelector(q)).filter(Boolean)).filter(L => L.length > 1);
   for (const F of fly) {
     F.on = F[0]; const open = b => { const r = b.getBoundingClientRect(); back = b; drop(F.map(q => ({ t: q.getAttribute('aria-label'), k: (tipOf(q).match(/\(([^)]+)\)$/) || [])[1], on: () => q === F.on, run: () => { F.on = q; q.click(); flySync(); } })), root.dataset.tools === 'top' ? r.right : r.right + 220, root.dataset.tools === 'top' ? r.bottom + 2 : r.top); };
     for (const b of F) { let t = 0, held = false; b.addEventListener('pointerdown', e => { held = false; if (e.button || !isWide) return; t = setTimeout(() => { held = true; open(b); }, 380); }); for (const n of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(n, () => clearTimeout(t)); b.addEventListener('click', e => { if (held) { held = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true); b.addEventListener('contextmenu', e => { if (!isWide) return; e.preventDefault(); open(b); }); }
   }
 }
-function flySync() { for (const F of fly) { const p = F.find(b => b.getAttribute('aria-pressed') === 'true'); if (p) F.on = p; for (const b of F) { b.classList.toggle('fly-off', b !== F.on); b.classList.toggle('fly', b === F.on); } } }
+function flySync() { for (const F of fly) { const p = F.filter(b => b.getAttribute('aria-pressed') === 'true').pop(); if (p) F.on = p; for (const b of F) { b.classList.toggle('fly-off', b !== F.on); b.classList.toggle('fly', b === F.on); } } }
 
 /* === help card: Arabic name, the English name used in lessons, the shortcut and a short line === */
 const tipOf = e => e.title || e.dataset.tip || '';
@@ -172,6 +174,7 @@ function grip(cls, label, name, dir, base, lo, hi) {
 }
 function layout() {
   const w = wide.matches; if (w === isWide) return; closeMenu(); isWide = w; root.classList.toggle('pro', w); const app = $('app');
+  placeTools(w);
   if (w) {
     root.dataset.lab = S.key; root.dataset.pin = S.pinAt || 'below'; root.dataset.tl = $('tlBox') ? (S.wideTl ? 'wide' : 'in') : 'no'; if (ui.flip) root.dataset.flip = 1;
     if (pins.length) { for (const p of pins) { move($('t-' + p), dock); document.querySelector(`#tabs [data-tab=${p}]`).classList.add('pinned'); } showPin(pinOn || pins[0]); } if (S.toolsAt === 'top') { root.dataset.tools = 'top'; move($('tools'), $('obar'), $('obar').firstChild); }
