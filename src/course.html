@@ -100,7 +100,7 @@ figure svg{width:100%;height:auto;display:block;font-family:var(--font-ui)} figu
 .ana{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px} .anl{position:relative;text-align:center;font-size:clamp(52px,13vw,84px);line-height:1.9;overflow:hidden} .anl>i{position:absolute;inset-inline:0;border-top:1.5px dashed var(--danger)} .anl em{position:absolute;inset-inline-start:0;font:400 11.5px/1.5 var(--font-ui);color:var(--danger)}
 .pairx{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)} .pairx:last-child{border:0} .pairx small{font-weight:600}
 /* a verse, or words of one */
-.q{font-family:'Amiri Quran','Amiri','Scheherazade New','Traditional Arabic',serif;font-size:1.22em;line-height:2} .qr{color:var(--muted);font-size:.8em;white-space:nowrap} .vs{font-size:clamp(24px,6.4vw,34px);line-height:2.3;text-align:center;padding:10px 0} .vs+.qr{display:block;text-align:center}
+.aya{font-family:'Amiri Quran','Amiri','Scheherazade New','Traditional Arabic',serif;font-size:1.22em;line-height:2} .qr{color:var(--muted);font-size:.8em;white-space:nowrap} .vs{font-size:clamp(24px,6.4vw,34px);line-height:2.3;text-align:center;padding:10px 0} .vs+.qr{display:block;text-align:center}
 /* exercises and questions */
 .easy{background:var(--accent-soft);padding:14px 18px;margin-top:20px;border-radius:var(--r-m,8px)} .easy b{color:var(--accent)} .easy p{margin-top:4px;font-size:18px}
 .deep{border-top:3px solid var(--text);margin-top:36px;padding-top:12px}
@@ -147,7 +147,7 @@ function t(s) {
     out += esc(s.slice(at, from)) + '<bdi dir="ltr"' + (r.length < 16 ? ' class="s"' : '') + '>' + esc(r) + '</bdi>'; at = from + r.length;
   }
   out += esc(s.slice(at));
-  return out.includes('﴿') ? out.replace(/﴿[^﴾]*﴾/g, '<span class="q">$&</span>').replace(/(﴾<\/span>) \[([^\]<]+: \d+)\]/g, '$1 <span class="qr">[$2]</span>') : out;
+  return out.includes('﴿') ? out.replace(/﴿[^﴾]*﴾/g, '<span class="aya"><span class="q">$&</span></span>').replace(/(﴾<\/span>) \[([^\]<]+: \d+)\]/g, '$1 <span class="qr">[$2]</span>') : out;
 }
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); };
