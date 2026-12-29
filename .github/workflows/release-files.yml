@@ -3,7 +3,7 @@ name: Release changed files to v1.6.9
 # Runs when release/manifest.json is pushed. Every file must be live in the version the manifest expects, or nothing is changed.
 on:
   push:
-    branches: [claude/experience-reinvention]
+    branches: [claude/experience-reinvention, claude/curriculum]
     paths: [release/manifest.json]
 
 permissions:
@@ -51,7 +51,9 @@ jobs:
           todo = []
           for f in M["files"]:
               if sha(open("src/" + f["name"], "rb").read()) != f["now"]: raise SystemExit("source differs from manifest: " + f["name"])
-              if f["name"] not in have: raise SystemExit("not in the release: " + f["name"])
+              if f["name"] not in have:
+                  if f["was"]: raise SystemExit("not in the release: " + f["name"])
+                  todo.append(f); continue  # a new file
               d = digest(f["name"])
               if d == f["now"]: continue
               if d != f["was"]: raise SystemExit("live file changed since the copy, nothing replaced: " + f["name"])
@@ -60,10 +62,10 @@ jobs:
           for f in todo:
               n = f["name"]; tmp = "next." + n
               if tmp in have: call("DELETE", API + "/releases/assets/%d" % have[tmp]["id"])
-              ct = have[n].get("content_type") or mimetypes.guess_type(n)[0] or "application/octet-stream"
+              ct = have.get(n, {}).get("content_type") or mimetypes.guess_type(n)[0] or "application/octet-stream"
               f["id"] = call("POST", UP + "/releases/%d/assets?name=%s" % (rel["id"], urllib.parse.quote(tmp)), open("src/" + n, "rb").read(), ct)["id"]
           for f in todo:
-              call("DELETE", API + "/releases/assets/%d" % have[f["name"]]["id"])
+              if f["name"] in have: call("DELETE", API + "/releases/assets/%d" % have[f["name"]]["id"])
               call("PATCH", API + "/releases/assets/%d" % f["id"], json.dumps({"name": f["name"]}).encode())
               print("replaced", f["name"], f["now"][:12])
           print("replaced", len(todo), "of", len(M["files"]))

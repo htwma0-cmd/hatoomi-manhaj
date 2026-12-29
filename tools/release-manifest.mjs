@@ -3,5 +3,6 @@ import { execFileSync } from 'node:child_process'; import { createHash } from 'n
 const base=process.argv[2], sha=b=>createHash('sha256').update(b).digest('hex'), git=(...a)=>execFileSync('git',a,{maxBuffer:1<<28});
 const names=git('diff','--name-only',base,'HEAD','--','src').toString().trim().split('\n').map(x=>x.slice(4)).filter(x=>x!=='index.html'); names.push('index.html');
 const build=/hash: '(r\d+)'/.exec(fs.readFileSync('src/index.html','utf8'))[1];
-const files=names.map(n=>({ name:n, was:sha(git('show',`${base}:src/${n}`)), now:sha(git('show',`HEAD:src/${n}`)) }));
+const old=new Set(git('ls-tree','-r','--name-only',base,'src').toString().trim().split('\n').map(x=>x.slice(4)));
+const files=names.filter(n=>!/^worker\./.test(n)).map(n=>({ name:n, was:old.has(n)?sha(git('show',`${base}:src/${n}`)):'', now:sha(git('show',`HEAD:src/${n}`)) }));
 fs.mkdirSync('release',{recursive:true}); fs.writeFileSync('release/manifest.json',JSON.stringify({ tag:'v1.6.9', build, live:'https://hatoomi.htwma0.workers.dev', files },null,1)+'\n'); console.log(build,files.length);
