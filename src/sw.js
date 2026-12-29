@@ -5,7 +5,7 @@
 // مفتاح الكاش SHELL_VER كما هو (hatoomi-shell-v1.6.8) لأن بوابة الفحص الدائمة تشترط تطابقه مع APP_VER؛
 // التحديث يصل لأن بايتات sw.js تتغيّر فيُثبَّت العامل الجديد، والأصل الجديد وحده يُجلب (المخزَّن يُتخطّى)،
 // وصفحة daily-tasks (شبكة أولاً) تُحدَّث في الكاش عند أول فتحة أونلاين.
-// r58: one design for every page; the vector lab joined the offline shell. r59: the course page and the design lessons
+// r58: one design for every page; the vector lab joined the offline shell. r59, r60: the course page and the design lessons
 const SHELL_VER = 'hatoomi-shell-v1.6.9';
 // v1.6.8-r13: fonts live under a cache name built from the content fingerprint of fonts.css + all woff2 files,
 // so a changed font is a new cache instead of being served stale from a fixed shell key.
