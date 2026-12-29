@@ -27,6 +27,9 @@ jobs:
           set -euo pipefail
           was=$(jq -r .was release/worker.json); now=$(jq -r .now release/worker.json)
           cp "src/$now" worker.js; node --check --input-type=module < worker.js
+          say() { c=$(curl -sS -o why.json -w '%{http_code}' "$2" -H "Authorization: Bearer $CF_TOKEN"); echo "::notice::$1 answered $c $(head -c 300 why.json | jq -c '.errors // empty' 2>/dev/null || true)"; }
+          [ -n "$CF_TOKEN" ] || echo "::error::the token secret is empty"
+          say "token check" https://api.cloudflare.com/client/v4/user/tokens/verify; say "worker code" "$API/content/v2"; say "worker settings" "$API/settings"; say "worker versions" "$API/versions"
           curl -fsS -D head.txt -o live.bin "$API/content/v2" -H "Authorization: Bearer $CF_TOKEN"
           curl -fsS "$API/settings" -H "Authorization: Bearer $CF_TOKEN" | jq '{bindings:[.result.bindings[]|{type,name,class_name,namespace_id}],date:.result.compatibility_date,flags:.result.compatibility_flags}' | tee settings.json
           python3 - "src/$was" <<'PY'
