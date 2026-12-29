@@ -1,142 +1,107 @@
 {
  "tag": "v1.6.9",
- "build": "r63",
+ "build": "r64",
  "live": "https://hatoomi.htwma0.workers.dev",
  "files": [
   {
    "name": "adhkar.html",
-   "was": "5227695db55f3677deb345a48136175c02ea409bb0a5a733d92027993420313c",
-   "now": "ddd8b99a3e1de3ed756fb1a099f1c222772586781db95b5acaa2e487e6f70ae7"
+   "was": "ddd8b99a3e1de3ed756fb1a099f1c222772586781db95b5acaa2e487e6f70ae7",
+   "now": "c999c11350309e965fe70c40db161550ec4c708a758be327f0704cbf6877ea2b"
   },
   {
    "name": "cards-engine.html",
-   "was": "92fa4bee103f678c2a07353d8c9c2de6782ded25e63a4207a06f68d720d6ee60",
-   "now": "be7db99f37ca912c0c2027fb292ed89e560110cddef86a2231ce3b50819b9e9f"
-  },
-  {
-   "name": "course.html",
-   "was": "71d2e4c4f94d702a0357bcbb2576b3f78131218a080c6df9b6d97b4a30c37c5a",
-   "now": "7ab5762da852ddf994e250107e9aa3abad6ce2c813471cb3de5e852e7216eb14"
-  },
-  {
-   "name": "daily-tasks.html",
-   "was": "2dd6d52939d08d56e93d9e7b17388b9c47569ed929ad9c8e538a5ae4cce343b6",
-   "now": "89e6f7b1c59b2c17fe88449d06a659a534c4e4e03b9c237beac58e7ef88c8ee7"
+   "was": "be7db99f37ca912c0c2027fb292ed89e560110cddef86a2231ce3b50819b9e9f",
+   "now": "a25e4263023a3bb4de60ac25e75b23f161c92ffa18aff6416da43c7a639a3288"
   },
   {
    "name": "design-lab-3d.html",
-   "was": "16ab8e795806ab1e3ab25950425e4f8a71439a8c43f821c1ed4b5b3e10bd5080",
-   "now": "e3dd4923c90788676d8a9b84c392878f7d0b28d995fe0a3852826fe2db917960"
+   "was": "e3dd4923c90788676d8a9b84c392878f7d0b28d995fe0a3852826fe2db917960",
+   "now": "6ec5da85adfac775f3de0f6e67dada4fb2e4fb15204f18b6be566b4b89d9dc2c"
   },
   {
    "name": "design-lab-images.html",
-   "was": "29d76bb6476122788fe0072dc56618578874774667fb7f6dcf2d16ef36e2498c",
-   "now": "9f7fac0ef5975b983810ab85300561e53eceea190cf484f9ebb677bd6ab9d4f0"
+   "was": "9f7fac0ef5975b983810ab85300561e53eceea190cf484f9ebb677bd6ab9d4f0",
+   "now": "1700dc17628e3f8205dc072fbe215b0ef30b17496049b629f01414f5df46ebdf"
   },
   {
    "name": "design-lab-layout.html",
-   "was": "54ac16819535211e6f694955297f7debc4eb6ce46f223ae44f7389ef917da20f",
-   "now": "091167589c788f34049de3deb59a6c5a0c1e4ca92fa0e34f02223ad458340eeb"
+   "was": "091167589c788f34049de3deb59a6c5a0c1e4ca92fa0e34f02223ad458340eeb",
+   "now": "1138c630a2badd32d45a1e280bb28779ef6a3dabb3b9ff240da6cab0efd2a602"
   },
   {
    "name": "design-lab-motion.html",
-   "was": "34d8d3ddc0176e6ef92d0218a061e853497bbe5c3cf07924cbbfe8bf955faf58",
-   "now": "70f6b2376f79042653efcf9609d3ec39a08a7a4dae47911659317951de41062b"
+   "was": "70f6b2376f79042653efcf9609d3ec39a08a7a4dae47911659317951de41062b",
+   "now": "212b832f357ec38d005e30a72edb600b4386aeea50909e482617fd89f26bc1c4"
   },
   {
    "name": "design-lab-vector.html",
-   "was": "5513267505a939e0f5c002bd90c1a7dfce267cbd5f9432c4ca947361b22c820e",
-   "now": "13c85ef7d242e420cad13f3a2a7150aac208774b3e27e72c365f8b614149ff51"
+   "was": "13c85ef7d242e420cad13f3a2a7150aac208774b3e27e72c365f8b614149ff51",
+   "now": "e57d7b1f1b39006f7be36b454bbf3b97c1736da3ee58769c4c6632743149e02b"
   },
   {
    "name": "design-lab-video.html",
-   "was": "66faf86e1bd3877882f37069d8f7b7589d83e1f4c50e9435aa0d68918dde75ed",
-   "now": "cf16764ab454ddf92058ea32d1a8c2834f612034cfa801dd38dc5478021afe2f"
+   "was": "cf16764ab454ddf92058ea32d1a8c2834f612034cfa801dd38dc5478021afe2f",
+   "now": "2455377ee94286519fa1f2579ca600bae4867be7fee9f9d7f6a4067306100eb6"
   },
   {
    "name": "design-lab.html",
-   "was": "d74360bb37c8eb3edd6cab99e96766cf56a684974b8883b5dbfbe978bdda8949",
-   "now": "d5c3a19f30cdd913144ba50e91a112dd3ab68752d1d1cfb4c01eb5767bb1ad48"
-  },
-  {
-   "name": "desktop.css",
-   "was": "f4d52ce4b72b109c9e5705a3801f1633c4e596aa3d28f864874e3ccf6ed1cb5b",
-   "now": "bd4be4f4cdb7d867a04c9dc3c92244629364ae1f3c5ff8d2327ac8fe5673df53"
-  },
-  {
-   "name": "desktop.js",
-   "was": "382f0e1b1d4ebc4f99d420863b369c8f73be2fcf17ee6dfffbf03601a3433b72",
-   "now": "ab76a772cae17bf52c87fb54c64c4c18f5f0e478fb6213c900f1c8bbf718065b"
-  },
-  {
-   "name": "english-exam.html",
-   "was": "8190a7f7549f7b269a05c0479120232560a34d02eedb8a637e4af59918b464c3",
-   "now": "8554eaa67d6da35acf59f6d7abf449882cf2f0a9c70a2cd1fd1b38d10c89d8e8"
+   "was": "d5c3a19f30cdd913144ba50e91a112dd3ab68752d1d1cfb4c01eb5767bb1ad48",
+   "now": "fbf90f70d4c19692311f05bba717e066b7d09b17d98caff34d0c3fbd4c01a4e4"
   },
   {
    "name": "english-games.html",
-   "was": "28218f0809a358dd07b481953626370623970811e03dec39a6fc106acfdf4506",
-   "now": "0c9aeaed6f0020d01b85a11ea0aec4fb51e6d29c76b11f9331413226d16e587f"
+   "was": "0c9aeaed6f0020d01b85a11ea0aec4fb51e6d29c76b11f9331413226d16e587f",
+   "now": "37664fff8242235305780adb44ad07274b4e92b16208f78b208afaec80cb391e"
   },
   {
    "name": "english-trainer.html",
-   "was": "c278e4a2df7a4e835c85367d5a898c74c76185401b542d940fc1424a2010434c",
-   "now": "fdd10b445cf0fb8e412149e8c4c78516698761bc220c270d82cb6bb09ca5d442"
+   "was": "fdd10b445cf0fb8e412149e8c4c78516698761bc220c270d82cb6bb09ca5d442",
+   "now": "808ced122d2f88f09fb560dece97419b9ef63ebce7e2c932ae8327022ba45042"
   },
   {
    "name": "german-b1b2.html",
-   "was": "ed027add15d210da18bbc49a2403cea850a417de4b6940745bd06074a53cd3ca",
-   "now": "baadba12512fe494b1ba6bcca3b24a937cdb1d22e595c3e9f0bd7b6e9d5b8661"
+   "was": "baadba12512fe494b1ba6bcca3b24a937cdb1d22e595c3e9f0bd7b6e9d5b8661",
+   "now": "a9a516ac7231512feaf80e2da0b440732ee6feb54957abc6cfec083dde292aeb"
   },
   {
    "name": "german-games.html",
-   "was": "ba4ab4e9aa0bddf09efa97a39ff93eb40169fa20b2d84edf4ce5e30f4663c9aa",
-   "now": "8c0ae11e701e629d8aa00da2a7fb2339736b58e0278020d3afc29ec0b471a81d"
+   "was": "8c0ae11e701e629d8aa00da2a7fb2339736b58e0278020d3afc29ec0b471a81d",
+   "now": "8fe475f29c85828539bcdeefa410ee99f9deb2e495305e5c773ec0c585c5c0a0"
   },
   {
    "name": "german-trainer.html",
-   "was": "c65fe08205d464da2f35746f512888ee66e36627e916c4bc48d7fb306a79f9af",
-   "now": "c744cb684568d70685d30148463256e3de7819fe33880aed169f95a5c468e613"
-  },
-  {
-   "name": "german.html",
-   "was": "ad8ce4cc2e0565047811a205038ba0f686cb3fe8667d0991650a175174ea0ae1",
-   "now": "d1266dfd5a98d7bae50831a2424ebbebf6f9010c88c8f705be1afd519007afc2"
+   "was": "c744cb684568d70685d30148463256e3de7819fe33880aed169f95a5c468e613",
+   "now": "d86e92af1283cf403b83ac4138d374ad77e9df6d9115a9f54eaec5f1822a7f70"
   },
   {
    "name": "makharij-3d.html",
-   "was": "33fedfc1cc53c4f6a367f2e370f2d9c16917aff77574faee7abed2ee3edc25ba",
-   "now": "ac94779c29f0473ccf1f9b1661d76ec4fdef1b63a8aa179ef94438e1b6e29098"
+   "was": "ac94779c29f0473ccf1f9b1661d76ec4fdef1b63a8aa179ef94438e1b6e29098",
+   "now": "c4d4e478641c6334f0e4c0b7ac6e470fb5a65c3b890cb9f4668f3748b05cde3d"
   },
   {
    "name": "secretary.html",
-   "was": "0e167d5b29d8c09c3e3f200934c1995a6c588a6227eab50f00faf44b6fbec682",
-   "now": "781dc0f3c04278a2f13f9471490d364764edcf2f086e94451a4efb117fcc5a37"
+   "was": "781dc0f3c04278a2f13f9471490d364764edcf2f086e94451a4efb117fcc5a37",
+   "now": "769a5a6330e6c7f3a9686fb8cf35cfac9f528ec20ec9d5552bba71b839c7c24b"
   },
   {
    "name": "sw.js",
-   "was": "8a562499df036f25a09c479cec373a321cbd034854d33ecd6fdc68086dd3e8ea",
-   "now": "f3bb3ba205bbc408545e9d91b969a18d46274f8506831c8c012108878510c236"
+   "was": "f3bb3ba205bbc408545e9d91b969a18d46274f8506831c8c012108878510c236",
+   "now": "1ff28cf1eca53a8a2b0d3be863e37ee3b979569412db6a30816a691bd8dff699"
   },
   {
    "name": "sync-demo.html",
-   "was": "68dab1c4398ef0b503bb1cf501fbb8bbc5b12b9862095c3bc873e01024fd7676",
-   "now": "ccf5c84a47a3768de91ecca4c4b70c589f8a5be53a98ab9267e3884ec722edad"
+   "was": "ccf5c84a47a3768de91ecca4c4b70c589f8a5be53a98ab9267e3884ec722edad",
+   "now": "5c9c5a7d389cc8bd097fc24a59de028657282b41927f5a7023307cc89d547895"
   },
   {
    "name": "tajweed-audit.html",
-   "was": "5d3290b75fbf1d63c4e5dd92f1bfcb35bac2f074e0bac20c5fa3061a76db312e",
-   "now": "fac373c79b8bbb9ea0e8b902d78e69f3529cf7dfd614ede5c64a04ce40832bd6"
-  },
-  {
-   "name": "tokens.css",
-   "was": "1e2895364042bf6c88cf53b1e24822ecad2421c04a450a4c9b6fcab71c9981fe",
-   "now": "6ca1837e2af2a8dc988402e92e717edb55d13ee30a6de7c0408527e878b046cc"
+   "was": "fac373c79b8bbb9ea0e8b902d78e69f3529cf7dfd614ede5c64a04ce40832bd6",
+   "now": "3fffa388ba87599486db72cc951da00e45a4215ed277af373fcc7414bfe110fc"
   },
   {
    "name": "index.html",
-   "was": "7448ef024014c6a05e548ed462be7aeb03bb03f6b3014156fcff18c84535257a",
-   "now": "94c01508b2f3471eed02e220c7492cf5e4e23103b682b00e9dd8997fe4cb38cd"
+   "was": "94c01508b2f3471eed02e220c7492cf5e4e23103b682b00e9dd8997fe4cb38cd",
+   "now": "f5a838e4d078808a225cc70c600af6c7c6b3f5418846a03e1a2785010c6907fc"
   }
  ]
 }
