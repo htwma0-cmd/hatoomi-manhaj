@@ -17507,9 +17507,11 @@ return ws.length > 7 ? ws.slice(0, 4).join(' ') + ' … ' + ws.slice(-2).join(' 
 }
 function r10TwCountAr(n){ return n === 1 ? 'كلمة' : n === 2 ? 'كلمتين' : toArabicNum(n) + (n <= 10 ? ' كلمات' : ' كلمة'); }
 /* اسم الخطأ وموضعه بالكلام: ماذا حدث، وأين، وما الصحيح (hide: الصفحة مخفية فلا نكشف النص) */
+/* with the page hidden, a word may be named only after it was read */
+function r10TwMayName(i, hide){ return i >= 0 && (!hide || twS().wSt[i] === 1); }
 function r10TwIssueText(e, active, hide){
 var i = e.idx, to = e.to == null ? i : e.to, prev = active[i - 1], here = active[i];
-var after = prev && here && prev.ayah === here.ayah ? ' بعد «' + prev.raw + '»' : (here ? ' في أول آية ' + toArabicNum(here.nInSurah) : '');
+var after = prev && here && prev.ayah === here.ayah ? (r10TwMayName(i - 1, hide) ? ' بعد «' + prev.raw + '»' : ' في آية ' + toArabicNum(here.nInSurah)) : (here ? ' في أول آية ' + toArabicNum(here.nInSurah) : '');
 var right = hide ? '' : r10TwSpan(active, i, to), said = e.said || '';
 if(e.type === 'skipped'){
 var whole = here && (!prev || prev.ayah !== here.ayah) && (!active[to + 1] || active[to + 1].ayah !== active[to].ayah);
@@ -17545,10 +17547,10 @@ var T = twS(), active = twActive(), best = null;
 if(T.wErrAt >= 0 || T.wDone) return '';
 Object.keys(T.wAsk || {}).forEach(function(k){ var a = T.wAsk[k]; if(a && a.idx === +k && (!best || a.idx > best.idx)) best = a; });
 if(best && T.wIdx - best.idx <= 14){
-var p = active[best.idx - 1], from = p && p.ayah === active[best.idx].ayah ? 'ارجع من «' + p.raw + '»' : 'ارجع لأول الآية';
+var p = active[best.idx - 1], from = p && p.ayah === active[best.idx].ayah && r10TwMayName(best.idx - 1, T.hideAyah) ? 'ارجع من «' + p.raw + '»' : 'ارجع لأول الآية';
 return (best.type === 'skipped' ? 'ما سمعت ' + r10TwCountAr(best.to - best.idx + 1) + ' بوضوح' : 'سمعت «' + best.said + '» وما تأكدت منها') + '. ' + from + ' للتأكد، أو كمّل.';
 }
-if(T._stuck) return T.wIdx > 0 && active[T.wIdx - 1] ? 'ما ميّزت الكلمة. أعد من «' + active[T.wIdx - 1].raw + '».' : 'ما ميّزت الكلمة. ابدأ من أول الآية.';
+if(T._stuck) return active[T.wIdx - 1] && r10TwMayName(T.wIdx - 1, T.hideAyah) ? 'ما ميّزت الكلمة. أعد من «' + active[T.wIdx - 1].raw + '».' : 'ما ميّزت الكلمة. ابدأ من أول الآية.';
 return '';
 }
 function r10PosErrFloat(){
