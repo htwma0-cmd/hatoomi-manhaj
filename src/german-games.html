@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
+<!-- The browser must not translate the words that are being learned -->
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ألعاب الألمانية A1–B2</title>
 <link rel="stylesheet" href="/fonts.css">
@@ -223,6 +225,9 @@ select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .memo .shut{background:var(--hero);border-color:var(--hero);color:var(--on-hero)}
 .memo .open{border-color:var(--accent);background:var(--accent-soft)} .memo .good{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
 
+/* A translation stays covered until the player asks for it */
+.veil{min-height:44px;padding:var(--s1) var(--s3);font-size:var(--fs-s);border-style:dashed;background:transparent;color:var(--muted)} .unveiled:focus{outline:none}
+
 /* Week, badges, last seven days */
 .task{display:grid;gap:var(--s1);padding:var(--s2) 0} .task .row{align-items:baseline}
 .tick{color:var(--ok);font-weight:700}
@@ -313,6 +318,8 @@ const hasArabic = s => /[\u0600-\u06ff]/.test(s);
 const LATIN = /([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9 -]*[A-Za-zÄÖÜäöüß0-9]|[A-Za-zÄÖÜäöüß])/;
 const rich = s => s.split(/\{([^}]*)\}/).map((p, i) => i % 2 ? de(p, 'g') : p.split(LATIN).map((x, j) => j % 2 ? de(x) : x));
 const btn = (label, fn, cls, ...kids) => h('button', { type:'button', 'aria-label':label, cls, on:{ click:fn } }, kids.length ? kids : label);
+// A translation is never shown by itself: this button uncovers it
+const veil = (text, name = 'المعنى', then) => { const b = btn('أظهر ' + name, () => { const t = h('span', { cls:'unveiled', tabindex:-1 }, text); b.replaceWith(t); t.focus({ preventScroll:true }); then?.(); }, 'veil'); return b; };
 function svg(path) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   for (const [k, v] of Object.entries({ viewBox:'0 0 24 24', width:24, height:24, fill:'none', stroke:'currentColor', 'stroke-width':2, 'stroke-linecap':'round', 'stroke-linejoin':'round', 'aria-hidden':'true' })) s.setAttribute(k, v);
@@ -630,7 +637,7 @@ Object.assign(ICON, {
 });
 const GAMES = {
   sprint:{ ar:'سباق الكلمات', icon:'timer', short:'أكبر عدد من الكلمات في 60 ثانية', how:'تظهر كلمة وتحتها أربع إجابات. اختر الصحيحة بسرعة، فمعك 60 ثانية. عند الخطأ يتوقف الوقت لحظة لترى الصواب.', best:n => `أفضل نتيجة: ${n}` },
-  build:{ ar:'تركيب الجملة', icon:'blocks', short:'اسحب الكلمات إلى مكانها', how:'ترى معنى الجملة بالعربية وكلماتها الألمانية مبعثرة. اسحب كل كلمة إلى مكانها أو اضغطها. الجولة 6 جمل على الأكثر، ومع كل جملة سبب ترتيبها.', best:n => `أفضل نتيجة: ${n}` },
+  build:{ ar:'تركيب الجملة', icon:'blocks', short:'اسحب الكلمات إلى مكانها', how:'تسمع جملة ألمانية وترى كلماتها مبعثرة. اسحب كل كلمة إلى مكانها أو اضغطها. الجولة 6 جمل على الأكثر، ومع كل جملة سبب ترتيبها.', best:n => `أفضل نتيجة: ${n}` },
   listen:{ ar:'اسمع واختر', icon:'ear', short:'كلمات وجمل بالصوت', how:'10 أسئلة بالصوت: مرة تختار الكلمة التي سمعتها، ومرة معناها، ومرة ترجمة جملة كاملة.', best:n => `أفضل نتيجة: ${n} من 10` },
   match:{ ar:'التعريف والصورة', icon:'link', short:'صِل كل تعريف أو صورة بكلمتها', how:'ثلاث لوحات. اضغط تعريفًا أو صورة ثم الكلمة المناسبة. في كل لوحة كلمتان زائدتان.', best:n => `أفضل نتيجة: ${n}%` },
   memory:{ ar:'أزواج الذاكرة', icon:'cards', short:'اعثر على 6 أزواج', how:'12 بطاقة مقلوبة. اقلب بطاقتين في كل محاولة، وابحث عن الكلمة الألمانية ومعناها.', best:n => `أقل عدد محاولات: ${n}` },
@@ -911,11 +918,11 @@ const ASK = {
     return { say:text, body:[prompt(silent ? (m === 2 ? 'ما معنى هذه الجملة؟' : 'ما معنى هذه الكلمة؟') : ['أي كلمة سمعت؟', 'ما معنى الكلمة التي سمعتها؟', 'ما معنى الجملة التي سمعتها؟'][m]), silent ? face(h('p', { cls:m === 2 ? 'sentence' : 'word' }, m === 2 ? de(text) : headword(w))) : audioRow(text), hint,
       choices(pickFrom(q, w, x => x.tr !== w.tr), w, m === 2 ? o => o.tr : m ? arabic : german, (o, ok) => { show.hidden = true; done(ok, { w, yours:m === 2 ? '' : m ? o.ar : de(spoken(o)), why:m === 2 ? `في الجملة كلمة {${w.form}}، و{${spoken(w)}} تعني «${w.ar}». ترجمتك لجملة أخرى: {${o.ex}}` : notThat(w, o) }); }), show] };
   },
-  art(q, done) { const w = W(q.w), why = artWhy(w); return { body:[prompt('ما أداة هذا الاسم؟'), face(h('p', { cls:'word' }, de(w.w)), h('p', { cls:'muted' }, w.ar)), choices(['der', 'die', 'das'], w.art, o => de(o, o), (o, ok) => done(ok, { w, yours:de(`${o} ${w.w}`), why, rule:!why.startsWith('لا قاعدة') }), 'arts')] }; },
+  art(q, done) { const w = W(q.w), why = artWhy(w); return { body:[prompt('ما أداة هذا الاسم؟'), face(h('p', { cls:'word' }, de(w.w)), h('p', {}, veil(w.ar))), choices(['der', 'die', 'das'], w.art, o => de(o, o), (o, ok) => done(ok, { w, yours:de(`${o} ${w.w}`), why, rule:!why.startsWith('لا قاعدة') }), 'arts')] }; },
   gap(q, done) {
     const w = W(q.w), gap = h('span', { cls:'gap' }, '\u00a0'), form = o => !w.pre.trim() ? upper(o.form) : o === w || o.kind === 'noun' ? o.form : o.form.charAt(0).toLowerCase() + o.form.slice(1);
-    return { body:[prompt('اختر الكلمة الناقصة'), h('section', { cls:'panel stack' }, h('p', { cls:'sentence', lang:'de', dir:'ltr' }, w.pre, gap, w.post), h('p', { cls:'muted' }, w.tr)),
-      choices(pickFrom(q, w, x => form(x).toLowerCase() !== w.form.toLowerCase()), w, o => de(form(o)), (o, ok) => { gap.textContent = w.form; done(ok, { w, yours:de(form(o)), why:`في الترجمة معنى «${w.ar}»، وهو {${spoken(w)}}. أما {${spoken(o)}} فتعني «${o.ar}».` }); })] };
+    return { body:[prompt('اختر الكلمة الناقصة'), h('section', { cls:'panel stack' }, h('p', { cls:'sentence', lang:'de', dir:'ltr' }, w.pre, gap, w.post), h('p', {}, veil(w.tr, 'الترجمة'))),
+      choices(pickFrom(q, w, x => form(x).toLowerCase() !== w.form.toLowerCase()), w, o => de(form(o)), (o, ok) => { gap.textContent = w.form; done(ok, { w, yours:de(form(o)), why:`الجملة تحتاج {${spoken(w)}} أي «${w.ar}». أما {${spoken(o)}} فتعني «${o.ar}».` }); })] };
   },
   type(q, done) {
     const w = W(q.w), plain = w.w.replace(/^sich /, '');
@@ -934,7 +941,7 @@ const ASK = {
     const list = sorter(t, { bank, end, names:['الجملة', 'الكلمات المتاحة'], empty:'اسحب الكلمات إلى هنا أو اضغطها بالترتيب', onChange:(l, full) => { line = l; check.disabled = !full; } });
     const check = btn('تحقّق من ترتيب الجملة', () => { const got = line.map(i => t[i]).join(' '), hit = orderOk(s, got); list.lock(!!hit); check.hidden = true; done(!!hit, { de:hit || s.ok[0], ar:s.ar, yours:de(upper(got) + end), why:s.why, rule:true }); }, 'primary wide', 'تحقّق');
     check.disabled = true;
-    return { body:[prompt('ركّب الجملة: ', h('strong', {}, s.ar)), list.el, check] };
+    return { say:noVoice() ? '' : s.ok[0], body:[prompt(noVoice() ? 'رتّب الكلمات لتكوّن جملة' : 'اسمع الجملة ثم ركّبها'), !noVoice() && audioRow(s.ok[0]), h('p', {}, veil(s.ar, 'الترجمة')), list.el, check] };
   },
   // One line of a story: the lines before it stay visible
   line(q, done) {
@@ -1003,9 +1010,9 @@ function sessionBar() {
 function feedback(ok, info) {
   const s = session, w = info.w, text = w ? spoken(w) : info.de;
   return h('section', { cls:'fb ' + (ok ? 'ok' : 'no'), role:'status' }, h('h2', {}, !ok ? 'غير صحيح' : s.combo > 4 ? `صحيح، ${s.combo} على التوالي` : 'صحيح'),
-    !info.quiet && h('div', { cls:'row' }, h('p', { cls:'grow prompt', style:!w && 'text-align:left' }, w ? [headword(w), ' = ' + w.ar] : de(info.de)), !noVoice() && soundBtn(text, 'الإجابة')),
+    !info.quiet && h('div', { cls:'row' }, h('p', { cls:'grow prompt', style:!w && 'text-align:left' }, w ? [headword(w), info.open && ' = ' + w.ar] : de(info.de)), !noVoice() && soundBtn(text, 'الإجابة')),
     !ok && info.yours && h('p', {}, 'إجابتك: ', info.yours), (!ok || info.rule) && h('p', {}, h('strong', {}, ok ? 'القاعدة: ' : 'السبب: '), rich(info.why)), ok && info.note && h('p', {}, h('strong', {}, 'انتبه: '), rich(info.note)),
-    !info.quiet && h('p', { cls:'muted small' }, w ? [de(w.ex), h('br'), w.tr] : info.ar));
+    !info.quiet && w && h('p', { cls:'muted small' }, de(w.ex)), !info.quiet && !info.open && h('p', {}, veil(w ? [w.ar, h('br'), w.tr] : info.ar, w ? 'المعنى' : 'الترجمة')));
 }
 function sessionScreen() {
   const s = session; if (!s.total) s.total = s.qs.length;
@@ -1017,7 +1024,7 @@ function sessionScreen() {
     if (over) return; over = true; answered(q, ok, info);
     if (ok === null) return render();
     const next = btn(s.i < s.qs.length ? 'التالي' : 'عرض النتيجة', render, 'primary wide');
-    $('app').firstElementChild.replaceWith(sessionBar()); box.replaceChildren(feedback(ok, info), next); next.focus({ preventScroll:true }); box.scrollIntoView({ block:'nearest' });
+    $('app').firstElementChild.replaceWith(sessionBar()); info.open = ['mean', 'word', 'type'].includes(q.t) || (q.t === 'hear' && !!q.m); box.replaceChildren(feedback(ok, info), next); next.focus({ preventScroll:true }); box.scrollIntoView({ block:'nearest' });
   });
   return { nodes:[sessionBar(), storageNotice(), h('div', { cls:'stack' }, ui.body), box], focus:ui.focus, say:ui.say };
 }
@@ -1133,7 +1140,7 @@ function stationScreen(st) {
     h('section', { cls:'panel stack' }, h('p', {}, st.story ? 'قصة قصيرة بستة فراغات، ثم 8 أسئلة على أضعف كلمات الموضوع عندك.' : 'عشر كلمات: تقرؤها أولًا، ثم أسئلة قصيرة وتركيب جمل. ما تخطئ فيه يعود في آخر المحطة.'), best && h('p', {}, 'أفضل نتيجة: ', stars(best.s)),
       r && !mine && h('p', { cls:'notice' }, `عندك محطة لم تكتمل: ${r.title}. إن بدأت هذه المحطة ضاع مكانك فيها.`),
       btn(mine ? 'أكمل من حيث توقفت' : best ? 'أعد المحطة' : 'ابدأ المحطة', () => { if (mine) { session = r; go('run'); } else startStation(st); }, 'primary wide'), r && !mine && btn('أكمل المحطة السابقة أولًا', () => { session = r; go('run'); }, 'wide')),
-    st.story ? h('section', { cls:'panel' }, h('h2', { style:'text-align:left' }, de(st.story.de)), h('p', { cls:'muted' }, st.story.ar)) : h('section', { cls:'panel' }, h('h2', {}, 'كلمات المحطة'), h('ul', { cls:'study', style:'margin-top:12px' }, st.words.map(wordRow)))] };
+    st.story ? h('section', { cls:'panel' }, h('h2', { style:'text-align:left' }, de(st.story.de)), h('p', { cls:'muted' }, st.story.ar)) : h('details', { cls:'panel' }, h('summary', {}, 'راجع كلمات المحطة ومعانيها'), h('ul', { cls:'study' }, st.words.map(wordRow)))] };
 }
 function heartsScreen() {
   const n = hearts();
@@ -1230,7 +1237,7 @@ const PLAY = {
       know(w, right); if (right) { ok++; FX.ok(); } else { FX.no(); const why = artWhy(w); miss.push({ de:spoken(w), ar:w.ar, why }); stage.append(h('p', { cls:'notice', role:'status' }, o ? '' : 'انتهى الوقت. ', rich(why))); }
       hold = right ? .35 : 2.4; count3();
     };
-    const next = () => keepFocus(stage, () => { w = pool[at++ % pool.length]; limit = left = Math.max(2, 6 - ok * .13); draw(); stage.replaceChildren(face(h('p', { cls:'word' }, de(w.w)), h('p', { cls:'muted' }, w.ar)), choices(['der', 'die', 'das'], w.art, o => de(o, o), done, 'arts')); });
+    const next = () => keepFocus(stage, () => { w = pool[at++ % pool.length]; limit = left = Math.max(2, 6 - ok * .13); draw(); stage.replaceChildren(face(h('p', { cls:'word' }, de(w.w)), h('p', {}, veil(w.ar))), choices(['der', 'die', 'das'], w.art, o => de(o, o), done, 'arts')); });
     const stop = ticker(dt => {
       if (P.on || over) return;
       if (hold > 0) { hold -= dt; if (hold > 0) return; if (miss.length < 3) return next(); over = true; return endPlay(ok, Math.min(15, Math.ceil(ok / 2)), { big:String(ok), good:ok > 19, lines:['أدوات صحيحة قبل ثلاثة أخطاء'], miss }); }
@@ -1257,7 +1264,7 @@ const PLAY = {
       tries++; const [a, b] = open.map(k => cards[k]);
       if (a.w !== b.w) { status.textContent = `المحاولات: ${tries}`; timer = setTimeout(flipBack, 1300); return; }
       found.add(a.w); know(a.w, true); FX.ok(); open.forEach(k => bs[k].classList.add('good')); open = [];
-      status.replaceChildren(`المحاولات: ${tries}. `, headword(a.w), ` = ${a.w.ar}`);
+      status.replaceChildren(`المحاولات: ${tries}. زوج صحيح.`);
       if (found.size === 6) timer = setTimeout(() => endPlay(tries, tries < 11 ? 10 : tries < 15 ? 8 : 6, { lower:true, big:String(tries), good:tries < 11, lines:['عدد المحاولات حتى وجدت الأزواج الستة'] }), 900);
     }));
     bs.forEach((_, i) => shut(i));
@@ -1280,7 +1287,7 @@ const PLAY = {
         if (!sel) return;
         if (o !== sel) { if (!tried.has(sel)) miss.push({ de:spoken(sel), ar:sel.ar, why:notThat(sel, o) }); tried.add(sel); FX.no(); c.classList.add('wrong'); setTimeout(() => c.classList.remove('wrong'), 700); status.replaceChildren(...rich(`{${spoken(o)}} تعني «${o.ar}». جرّب كلمة أخرى.`)); return; }
         const { b, put } = cards.get(sel), right = !tried.has(sel); know(sel, right); if (right) first++; FX.ok();
-        put.className = 'put'; put.replaceChildren(headword(sel)); b.disabled = true; b.classList.add('good'); b.setAttribute('aria-label', `${b.getAttribute('aria-label')}، الكلمة ${spoken(sel)}`); c.remove(); status.replaceChildren(headword(sel), ` = ${sel.ar}`);
+        put.className = 'put'; put.replaceChildren(headword(sel)); b.disabled = true; b.classList.add('good'); b.setAttribute('aria-label', `${b.getAttribute('aria-label')}، الكلمة ${spoken(sel)}`); c.remove(); status.replaceChildren('صحيح: ', headword(sel));
         sel = ws.find(w => !cards.get(w).b.disabled); mark(); if (--left) return; bank.hidden = true;
         const go2 = btn(no < 2 ? 'اللوحة التالية' : 'عرض النتيجة', () => { no++; if (no < 3) { board(); scrollTo(0, 0); } else endPlay(Math.round(100 * first / all), Math.ceil(10 * first / all), { big:`${Math.round(100 * first / all)}%`, good:first === all, lines:[`من أول محاولة: ${first} من ${all}`], miss }); }, 'primary wide');
         stage.append(go2); go2.focus({ preventScroll:true }); go2.scrollIntoView({ block:'nearest' });
