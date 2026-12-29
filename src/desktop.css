@@ -180,19 +180,9 @@ html.desk .hz-target span{color:inherit}
 html.desk .hz-target b{color:var(--accent)}
 html.desk .v9-merge:not(.jaz){color:color-mix(in oklab,var(--gold),var(--text) 30%)}
 html.desk .r10-twfloat .r10-twb.main:not(.on){background:var(--primary);color:var(--on-primary)}
-/* Reciting: the page and its bars keep clear of the shell. The dock holds the state, the words and the buttons in
-   the page's own flow; with room it stands beside the page instead of under it */
+/* Reciting: the page and its bars keep clear of the shell. The page, the notes and the buttons
+   follow each other in one column */
 html.desk-on body.tsh-reader:not(.chromeless) #tshDock :is(.tsh-hud,#twDoneBox,.r10-twfloat,.tw-errbox){position:relative;left:auto;right:auto;bottom:auto;width:auto;max-width:none;margin:0}
-@media (min-width:1180px){
-  html.desk-on body.tsh-reader:not(.chromeless) :is(.tsh-hud,#twDoneBox:not(:empty),.r10-twfloat){box-shadow:none}
-  html.desk-on body.tsh-reader:not(.chromeless) .r10-twfloat{flex-wrap:wrap}
-  html.desk-on body.tsh-reader:not(.chromeless) .r10-twfloat .r10-twb{flex:1}
-  html.desk-on body.tsh-reader:not(.chromeless) .r10-twfloat .main{flex:1 0 100%}
-  html.desk-on body.tsh-reader:not(.chromeless) .tsh-hud .tw-heard{white-space:normal}
-  html.desk-on body.tsh-reader:not(.chromeless) #tshDock{position:absolute;left:24px;bottom:20px;width:320px;max-height:calc(100dvh - 90px);overflow:auto;padding:0;gap:10px}
-  html.desk-on body.tsh-reader:not(.chromeless) .tsh-reader .stage{margin-left:360px}
-  html.desk-on body.tsh-reader:not(.chromeless) .tsh-reader .page-pill{translate:180px 0}
-  html.desk-on body.tsh-reader:not(.chromeless) #tshDock .tw-strip{max-height:34dvh}}
 /* The plan of a khatma: a name over each field, and the ready plans in one row */
 html.desk .desk-field{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px}
 html.desk .kh-form .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}

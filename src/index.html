@@ -1219,10 +1219,6 @@ html.light .tw-w.hid{background:rgba(20,50,40,.09);box-shadow:inset 0 0 0 1px rg
 html.light .tw-errbox b{color:#8e2418}
 .tw-errbox .said{display:block;margin-top:3px;font-size:13.5px;color:var(--muted)}
 .tw-errbox .btns{margin-top:var(--sp-2);display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.tw-errbox.tw-errfloat{position:fixed;left:0;right:0;top:0;margin:0 auto !important;width:min(94vw,430px);max-width:min(94vw,430px);z-index:96;padding:12px 14px;border-radius:var(--r-lg);background:rgba(30,12,10,.97);box-shadow:0 16px 44px rgba(0,0,0,.5);}
-html.light .tw-errbox.tw-errfloat{background:rgba(255,247,245,.98)}
-.tw-errbox.tw-errfloat b{font-size:14.5px;line-height:1.65}
-.tw-errbox.tw-errfloat .btns .btn{flex:1 1 auto}
 .tsh-listenhint{margin:6px 2px 10px;font-size:12.5px;line-height:1.7;color:var(--muted)}
 .tw-typein{display:flex;gap:var(--sp-2);margin-top:var(--sp-2h)}
 .tw-typein input{flex:1;min-height:44px;border-radius:var(--r-sm);border:1px solid var(--edge-strong);background:var(--panel2);color:var(--text);padding:8px 12px;font-family:inherit;font-size:15px}
@@ -2272,35 +2268,42 @@ html.light .v94-act.primary{color:#fff}
 /* v1.6.1 — شاشة التسميع بنفس صفحة المصحف العادية: نفس الإطار والأبعاد وصورة الصفحة الحقيقية */
 /* v1.6.5 — الكلمات المتحركة رجعت ظاهرة فوق + زر إخفاء/إظهار الصفحة + كل الأزرار فوق وتشتغل بلمسة */
 .tsh-reader{position:relative;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-.tsh-reader .stage{position:relative;inset:auto;flex:1 1 auto;min-height:0;margin-top:calc(52px + env(safe-area-inset-top,0px));touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.tsh-reader .page-frame{position:absolute;inset:0;width:100%;height:100%;max-width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;background:var(--page-bg);overflow:hidden}
-.tsh-reader .pageimg{width:100%;height:100%;object-fit:contain}
-.tsh-cutcover{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px;background:var(--page-bg);color:var(--muted);font-family:var(--font-ui);font-size:15px;line-height:2}
-.tsh-cutcover b{color:var(--gold);font-size:17px}
-.tsh-dock{flex:0 0 auto;z-index:70;display:flex;flex-direction:column;gap:6px;padding:4px 8px calc(8px + env(safe-area-inset-bottom,0px))}
-.tsh-hud{position:relative;z-index:66;display:flex;flex-direction:column;gap:3px;margin:0;padding:8px 12px;border-radius:var(--r-lg);background:var(--glass);font-family:var(--font-ui);font-size:13px;color:var(--text)}
-.tsh-hud .tw-status{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 8px;font-size:13px;color:var(--muted)}
-.tsh-hud .hud-acts{display:inline-flex;align-items:center;gap:6px}
-.tsh-hud .tw-heard{margin:0;font-size:13.5px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tsh-hud .tsh-errmsg{margin:2px 0 0}
-.tsh-hud.tsh-loadmsg{align-items:center;text-align:center}
+/* صفحة واحدة بمقاس الشاشة، والملاحظات في مكان ثابت بين الصفحة والأزرار */
+.tsh-dock{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;width:100%;max-width:760px;margin:0 auto;padding:calc(56px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.tsh-bar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tsh-bar .tw-live-badge{margin-inline-start:auto}
+.tsh-hud{flex:0 0 auto;padding:8px 12px;border-radius:var(--r-lg);background:var(--glass);font-family:var(--font-ui);font-size:13px;color:var(--text)}
+.tsh-hud.tsh-loadmsg{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center}
 .tsh-toggle{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:var(--r-lg);border:1px solid var(--edge-strong);background:var(--panel2);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.2;cursor:pointer;white-space:nowrap}
-.tsh-toggle.on{background:var(--accent);border-color:transparent;color:#04150e}
-html.light .tsh-toggle.on{color:#fff}
-.tsh-dock .tw-strip{max-height:24dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r-lg);background:var(--glass);box-shadow:var(--shadow-sm);padding:10px 12px 12px;font-family:var(--font-quran);font-size:calc(var(--reading-size) * .875);line-height:var(--reading-lh)}
-.tsh-dock .r10-twfloat{position:relative;left:auto;right:auto;bottom:auto;margin:0;z-index:1}
-.tsh-dock #twDoneBox:not(:empty){max-height:30dvh;overflow:auto;padding:10px 12px;border-radius:var(--r-lg);background:var(--glass);box-shadow:var(--shadow)}
-.tsh-dock #twErrBox{max-height:26dvh;overflow:auto}
+.tsh-toggle.on{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.tsh-dock .tw-strip{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r-lg);background:var(--page-bg);box-shadow:var(--shadow-sm);padding:8px 10px;font-family:var(--font-quran);font-size:var(--reading-size);line-height:1.95}
+.tsh-dock .tw-strip .tw-w{margin:0;padding:0 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tsh-dock .tw-strip .tw-w.hid{cursor:default}
+.tw-w .tj{font-style:normal}
+.tsh-dock .tw-strip .tw-w.hid .tj{color:transparent !important}
+.tw-w.sel{outline:2px solid var(--gold);outline-offset:-1px}
+.tsh-surah{margin:4px 0;padding:2px;border-radius:var(--r-lg);background:var(--panel2);color:var(--gold);font-size:.8em;line-height:1.8}
+.tsh-basmala{color:var(--muted);font-size:.86em;line-height:1.9}
+.tsh-note{flex:0 0 auto;min-height:62px;max-height:92px;overflow-y:auto;padding:8px 12px;border-radius:var(--r-lg);background:var(--glass);font-family:var(--font-ui);font-size:13.5px;color:var(--text)}
+.tsh-note.full{max-height:min(44dvh,340px)}
+.tsh-note .tw-errbox{margin:0;padding:0;background:transparent}
+.tsh-note .tw-errbox .btns .btn{flex:1 1 auto}
+.tsh-note .tw-heard{margin:0;font-size:13.5px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsh-note .tw-asknote{margin:0}
+.tsh-note .tvd-box{margin:0;padding:0;background:transparent}
+.tsh-count{margin-top:2px;font-size:12.5px;color:var(--muted)}
+.tsh-word{display:flex;align-items:center;gap:8px}.tsh-word .q{flex:1;font-family:var(--font-quran);font-size:24px;line-height:1.8}
+.tsh-rule{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;line-height:1.75}
+.tsh-chip{display:inline-flex;align-items:center;gap:6px;margin-inline-end:10px;font-weight:700}.tsh-chip i{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1px var(--line2)}
+.tsh-next{line-height:1.7}
+.tsh-grp{margin-top:6px;border-radius:var(--r-lg);background:var(--panel)}
+.tsh-grp summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:4px 12px;font-size:13.5px;cursor:pointer}
+.tsh-grp em{font-style:normal;color:var(--muted)}
+.tsh-grpw{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}
+.tsh-grpw .q{min-height:44px;min-width:44px;padding:2px 10px;border:1px solid var(--edge-strong);border-radius:var(--r-lg);background:var(--panel2);color:var(--text);font-family:var(--font-quran);font-size:20px;cursor:pointer}
+.tsh-dock .r10-twfloat{flex:0 0 auto;position:relative;left:auto;right:auto;bottom:auto;margin:0;z-index:1}
 .tsh-toolsbg{z-index:95}
 .tsh-tools{max-height:86dvh;overflow:auto}
-@media (max-height:700px){.tsh-dock .tw-strip{max-height:18dvh;font-size:calc(var(--reading-size) * .8)}}
-/* r54: التسميع — وضع تركيز (شريط واحد هادئ: كلمات + حالة + مايك) ومرجع الآية في التغذية الراجعة */
-.tsh-reader.tsh-focus .stage{display:none}
-.tsh-reader.tsh-focus .tsh-dock{gap:8px;padding-top:8px}
-.tsh-reader.tsh-focus .tsh-hud{background:transparent;padding:0 2px}
-.tsh-reader.tsh-focus .tsh-dock .tw-strip{max-height:52dvh;font-size:var(--reading-size);line-height:var(--reading-lh);background:transparent;box-shadow:none}
-.tsh-reader.tsh-focus .r10-twfloat .tw-opt{display:none}
-.tsh-reader.tsh-focus .r10-twfloat .r10-twprog{display:none}
 .tw-ayref{display:block;margin:2px 0 4px;font-size:var(--fs-meta);font-weight:600;color:var(--accent)}
 </style>
 <style id="r14-button-states">
@@ -7675,7 +7678,7 @@ if(!state.dl) state.dl = { busy: false, done: 0, total: 0 };
    التسميع 2.0 — الصفحة كاملة + الأخطاء أولًا بأول + تصميم جديد
    ============================================================ */
 function tshDefaults(){
-return { on:false, rec:null, err:'', startAyah:null, finalText:'', interim:'', lastHeard:'', focus: !!store.get('tsh_focus', false),
+return { on:false, rec:null, err:'', startAyah:null, finalText:'', interim:'', lastHeard:'', taj: !!store.get('tsh_taj', state.tajweed), tjAt: null,
 st:[], errs:[], refs:[], refStart:0, cursorAi:null, summary:null, view:'text', page:null,
 startedAt:0, timer:null, refPage:null, refStartAyah:null, activeRefs:[], matched:0, imgCands:[], lastScroll:0,
 lockN:0, spUsed:0, hideAyah: !!store.get('tsh_hide', false), wordMode: !!store.get('tsh_wordmode', false) };
@@ -14998,6 +15001,23 @@ p.why = tvWhy(p, plain);
 }
 return { html: root.html, text: plain, positions: positions };
 }
+/* نفس محرّك الأحكام، مقسومًا كلمة كلمة: لون كل حرف وأحكام الكلمة (للتسميع) */
+window.HatTajWords = function(raw){
+var b = tvBuild(raw, null), code = [], out = [], re = /\S+/g, m;
+b.positions.forEach(function(p){ for(var i = p.start; i < p.end; i++) code[i] = p.c; });
+while((m = re.exec(b.text))){
+if(!tvLetters(m[0])) continue;
+var s = m.index, e = s + m[0].length, html = '', i = s;
+while(i < e){
+var c = code[i], j = i; while(j < e && code[j] === c) j++;
+var x = esc(b.text.slice(i, j));
+html += c ? '<i class="tj" data-tj="' + c + '" style="color:' + tvInfo(c).c + '">' + x + '</i>' : x;
+i = j;
+}
+out.push({ t: m[0], html: html, rules: b.positions.filter(function(p){ return p.start < e && p.end > s; }).map(function(p){ return { c: p.c, n: p.name, color: p.color, why: p.why }; }) });
+}
+return out;
+};
 function tvApply(tv){
 var built = tvBuild(tv.raw || '', tv);
 tv.html = built.html;
@@ -17579,49 +17599,109 @@ return (best.type === 'skipped' ? 'ما سمعت ' + r10TwCountAr(best.to - best
 if(T._stuck) return active[T.wIdx - 1] && r10TwMayName(T.wIdx - 1, T.hideAyah) ? 'ما ميّزت الكلمة. أعد من «' + active[T.wIdx - 1].raw + '».' : 'ما ميّزت الكلمة. ابدأ من أول الآية.';
 return '';
 }
-function r10PosErrFloat(){
-var el = r10Id('twErrBox'); if(!el || !el.classList || !el.classList.contains('tw-errfloat')) return;
-if(el.style.display === 'none') return;
-try{
-el.style.left = '0'; el.style.right = '0';
-var vh = window.innerHeight || 800;
-var h = el.offsetHeight || 150;
-var T = twS();
-var topMin = 70;
-var bar = r10Id('twFloat');
-var limitBottom = vh - 14;
-if(bar){
-var br = bar.getBoundingClientRect ? bar.getBoundingClientRect() : null;
-if(br && br.top) limitBottom = Math.min(limitBottom, br.top - 8);
-}
-if(limitBottom - h < topMin) limitBottom = vh - 12;
-var top = limitBottom - h;
-var word = null;
-try{ if(T.wErrAt >= 0) word = document.querySelector('#twStrip .tw-w[data-i="' + T.wErrAt + '"]'); }catch(e){}
-if(!word){ try{ word = document.querySelector('#twStrip .tw-w.wrong'); }catch(e){} }
-if(word && word.getBoundingClientRect){
-var r = word.getBoundingClientRect();
-var below = r.bottom + 10;
-var above = r.top - h - 10;
-if(below + h <= limitBottom) top = below;
-else if(above >= topMin) top = above;
-}
-top = Math.max(topMin, Math.min(limitBottom - h, top));
-el.style.top = Math.round(top) + 'px';
-}catch(e){}
-}
 function r10TwPaintErr(){
 var box = r10Id('twErrBox'); if(!box) return;
 var h = r10TwErrHtml();
-if(h){
-try{ box.classList.add('tw-errfloat'); box.setAttribute('role','alert'); }catch(e){}
-try{ if(box.parentNode && box.parentNode !== document.body) document.body.appendChild(box); }catch(e){}
-box.style.display = '';
-box.innerHTML = h;
-try{ r10PosErrFloat(); requestAnimationFrame(function(){ try{ r10PosErrFloat(); }catch(e){} }); }catch(e){}
-} else {
-box.style.display = 'none'; box.innerHTML = '';
+if(box._h !== h){ box._h = h; box.innerHTML = h; }
+box.style.display = h ? '' : 'none';
+if(h){ twS().tjAt = null; r10TajPaint(); }
+r10TwNote();
 }
+/* مكان الملاحظات واحد: بين الصفحة والأزرار. لا يغطي كلامًا، والصفحة تفسح له */
+function r10TwNote(){
+var n = r10Id('twNote'), T = twS(); if(!n) return;
+var full = T.wErrAt >= 0 || T.wDone || T.tjAt != null;
+n.classList.toggle('full', full);
+r10TshScroll(true);
+}
+/* ---- أحكام التجويد في التسميع: ألوان وتذكير فقط. التعرّف الصوتي يعطي كلمات، ولا يقيس مدًّا ولا غنّة ---- */
+function r10TajSk(x){ return String(x).replace(/[^\u0621-\u063A\u0641-\u064A\u0671]/g, '').replace(/[\u0621-\u0627\u0648-\u064A\u0671]/g, ''); }
+function r10TajMap(){
+var T = twS(), active = twActive(), pg = (state.tjPages || {})[state.page];
+if(!pg || !active.length || !window.HatTajWords) return null;
+if(T._tjm && T._tjm.pg === pg && T._tjm.refs === active.length && T._tjm.first === active[0].ayah) return T._tjm.map;
+var by = {}, map = {};
+active.forEach(function(r, i){ (by[r.ayah] = by[r.ayah] || []).push(i); });
+(pg.ayahs || []).forEach(function(a){
+var ix = by[a.number]; if(!ix) return;
+var ws = []; try{ ws = window.HatTajWords(a.text); }catch(e){}
+/* آية لا تطابق كلماتها كلمات التسميع تبقى بلا تلوين */
+if(ws.length !== ix.length || ix.some(function(i, k){ return r10TajSk(active[i].raw) !== r10TajSk(ws[k].t); })) return;
+ix.forEach(function(i, k){ map[i] = ws[k]; });
+});
+T._tjm = { pg: pg, refs: active.length, first: active[0].ayah, map: map };
+return map;
+}
+function r10TajLoad(){
+var T = twS(), p = state.page;
+if((state.tjPages || {})[p] || T._tjBusy === p) return;
+T._tjBusy = p; T._tjErr = false;
+v4FetchTjPage(p).then(function(){ T._tjBusy = null; if(state.page === p && r10Id('twStrip')) r10TajColor(); })
+.catch(function(){ T._tjBusy = null; T._tjErr = true; if(state.page === p && r10Id('twStrip')) r10TajPaint(); });
+}
+function r10TajColor(){
+var T = twS(), map = r10TajMap(), active = twActive();
+[].forEach.call(document.querySelectorAll('#twStrip .tw-w'), function(el){
+var i = +el.getAttribute('data-i'), on = !!(T.taj && map && map[i]);
+if((el._tj || false) !== on){ el._tj = on; if(on) el.innerHTML = map[i].html; else el.textContent = active[i].raw; }
+});
+r10TajPaint();
+if(T.wDone){ var box = r10Id('twDoneBox'); if(box) box.innerHTML = twSummaryHtml(); }
+r10TshFit();
+}
+function r10TajChip(r){ return '<span class="tsh-chip"><i style="background:' + r.color + '"></i>' + esc(r.n) + '</span>'; }
+function r10TajPaint(){
+var box = r10Id('twTaj'); if(!box) return;
+var T = twS(), active = twActive(), map = T.taj || T.tjAt != null ? r10TajMap() : null, h = '';
+if(T.wErrAt >= 0) h = '';
+else if(T.tjAt != null && active[T.tjAt] && r10TwMayName(T.tjAt, T.hideAyah)){
+var w = map && map[T.tjAt], seen = {};
+h = '<div class="tsh-word"><b class="q">' + esc(active[T.tjAt].raw) + '</b><button type="button" class="tsh-toggle" onclick="H.r10TshHearWord(' + T.tjAt + ')">اسمع القارئ</button><button type="button" class="tsh-toggle" aria-label="إغلاق" onclick="H.r10TshWordClose()">✕</button></div>';
+if(!w) h += '<div class="tvd-note">' + (T._tjBusy ? 'جاري تحميل أحكام الصفحة…' : T._tjErr ? 'تعذّر تحميل أحكام الصفحة الآن.' : 'لا توجد أحكام متاحة لهذه الكلمة.') + '</div>';
+else if(!w.rules.length) h += '<div class="tvd-note">ما في حكم ملوّن على هذه الكلمة.</div>';
+else h += w.rules.filter(function(r){ var k = r.c + r.why; if(seen[k]) return false; seen[k] = 1; return true; }).map(function(r){ return '<div class="tsh-rule">' + r10TajChip(r) + '<span>' + esc(r.why) + '</span></div>'; }).join('');
+} else if(T.taj && !T.wDone && T._tjErr) h = '<div class="tvd-note">تعذّر تحميل ألوان التجويد. <button class="btn sm" onclick="H.r10TshTajRetry()">أعد المحاولة</button></div>';
+else if(T.taj && !T.wDone && !T.hideAyah && map && map[T.wIdx]){
+var got = {}, rs = map[T.wIdx].rules.filter(function(r){ if(got[r.c] || 'hls'.indexOf(r.c) >= 0) return false; got[r.c] = 1; return true; });
+if(rs.length) h = '<div class="tsh-next">الكلمة الجاية: ' + rs.map(r10TajChip).join('') + '</div>';
+}
+if(box._h !== h){ box._h = h; box.innerHTML = h; }
+}
+/* مراجعة الأحكام بعد التسميع: قائمة يراجعها القارئ بنفسه، بلا حكم على صوته */
+function r10TajReview(){
+var T = twS(), map = r10TajMap(), active = twActive(), by = {}, order = [];
+if(!map){ r10TajLoad(); return '<div class="tvd-note">' + (T._tjErr ? 'تعذّر تحميل أحكام الصفحة الآن.' : 'جاري تحميل أحكام الصفحة…') + '</div>'; }
+Object.keys(map).forEach(function(k){
+if(!r10TwMayName(+k, T.hideAyah)) return;
+map[k].rules.forEach(function(r){ if('hls'.indexOf(r.c) >= 0) return; if(!by[r.c]){ by[r.c] = { r: r, w: [] }; order.push(r.c); } if(by[r.c].w.indexOf(+k) < 0) by[r.c].w.push(+k); });
+});
+if(!order.length) return '<div class="tvd-note">' + (T.hideAyah ? 'الأحكام تظهر للكلمات التي قرأتها، حتى لا تنكشف الصفحة.' : 'ما في أحكام ملوّنة في هذا الجزء.') + '</div>';
+return order.map(function(c){ var g = by[c];
+return '<details class="tsh-grp"><summary>' + r10TajChip(g.r) + '<em>' + toArabicNum(g.w.length) + '</em></summary><div class="tsh-grpw">' + g.w.map(function(i){ return '<button type="button" class="q" onclick="H.r10TshWordAt(' + i + ')">' + esc(active[i].raw) + '</button>'; }).join('') + '</div></details>';
+}).join('');
+}
+var R10_TAJ_LIMIT = 'التطبيق يسمع الكلمات فقط، ولا يقيس المد ولا الغنة ولا القلقلة من صوتك. اسمع القارئ وراجعها بنفسك أو مع معلم.';
+/* الصفحة بمقاس الشاشة: أكبر خط تدخل به كلها، ولا ينزل عن الحد المقروء */
+function r10TshFit(){
+var el = r10Id('twStrip'); if(!el || !el.clientHeight) return;
+var n = r10Id('twNote'), was = n && n.classList.contains('full'); if(was) n.classList.remove('full');
+var base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-size')) || 24, lo = Math.max(16, base * .66), hi = Math.max(lo, Math.min(40, base * 1.5));
+el.style.fontSize = hi + 'px';
+if(el.scrollHeight > el.clientHeight + 1){
+for(var k = 0; k < 7; k++){ var mid = (lo + hi) / 2; el.style.fontSize = mid + 'px'; if(el.scrollHeight > el.clientHeight + 1) hi = mid; else lo = mid; }
+el.style.fontSize = lo.toFixed(2) + 'px';
+}
+if(was) n.classList.add('full');
+r10TshScroll(true);
+}
+function r10TshScroll(force){
+var T = twS(), el = r10Id('twStrip'); if(!el) return;
+var at = force && T.tjAt != null ? T.tjAt : T.wErrAt >= 0 ? T.wErrAt : T.wIdx;
+if(!force && at === T._r10Scrolled) return;
+T._r10Scrolled = at;
+var w = el.querySelector('.tw-w[data-i="' + at + '"]'); if(!w || el.scrollHeight <= el.clientHeight + 4) return;
+var a = el.getBoundingClientRect(), b = w.getBoundingClientRect();
+if(b.top < a.top + 26 || b.bottom > a.bottom - 26) el.scrollTop = Math.max(0, Math.round(el.scrollTop + b.top - a.top - (el.clientHeight - b.height) / 2));
 }
 function r10TwErrMsg(){
 var T = twS();
@@ -17963,6 +18043,7 @@ else if(T.wSt[i] === 2) cls += ' wrong';
 else if(i === T.wIdx && !T.wDone) cls += ' cur';
 else if(T.wSt[i] === 3) cls += ' ask';
 if(T.hideAyah && T.wSt[i] !== 1) cls += ' hid';
+if(T.tjAt === i) cls += ' sel';
 if(el.className !== cls) el.className = cls;
 }
 var active = twActive();
@@ -17977,7 +18058,7 @@ if(bar) bar.style.width = Math.max(0, Math.min(100, Math.round((T.wIdx / tot) * 
 var hear = r10Id('twHear');
 if(hear){ var ht = T.wInterim || T.wHear || '…'; if(hear.textContent !== ht) hear.textContent = ht; }
 var ask = r10Id('twAsk');
-if(ask){ var at = r10TwAskText(); if(ask.textContent !== at) ask.textContent = at; ask.style.display = at ? '' : 'none'; }
+if(ask){ var at = r10TwAskText(), hb = r10Id('twHeardRow'); if(hb) hb.style.display = at || T.wErrAt >= 0 || T.wDone ? 'none' : ''; if(ask.textContent !== at) ask.textContent = at; ask.style.display = at ? '' : 'none'; }
 var mic = r10Id('twMicBtn');
 if(mic){
 var lbl = T.on ? 'إيقاف الاستماع' : (T.wDone ? 'أعد التسميع' : 'ابدأ التسميع');
@@ -17988,22 +18069,8 @@ if(sp && sp.textContent !== lbl) sp.textContent = lbl;
 }
 var lbl2 = r10Id('twLive');
 if(lbl2){ lbl2.style.display = T.on ? '' : 'none'; }
-/* v1.6.5: تمرير شريط الكلمات الظاهر حتى تبقى الكلمة الحالية في وسط الشريط (بدل تمرير الصفحة كاملة) */
-try{
-var cur = document.querySelector('#twStrip .tw-w.cur') || (T.wErrAt >= 0 ? document.querySelector('#twStrip .tw-w.wrong') : null);
-if(cur && T.wIdx !== T._r10Scrolled){
-T._r10Scrolled = T.wIdx;
-var stripEl = r10Id('twStrip');
-if(stripEl && cur.getBoundingClientRect && stripEl.getBoundingClientRect){
-var sr = stripEl.getBoundingClientRect();
-var cr = cur.getBoundingClientRect();
-if(cr && sr && stripEl.scrollHeight > stripEl.clientHeight + 4 && (cr.top < sr.top + 26 || cr.bottom > sr.bottom - 26)){
-var want = stripEl.scrollTop + (cr.top - sr.top) - (stripEl.clientHeight / 2 - cr.height / 2);
-try{ stripEl.scrollTop = Math.max(0, Math.round(want)); }catch(e){}
-}
-}
-}
-}catch(e){}
+r10TajPaint();
+r10TshScroll();
 };
 function tshPaintLive(){ try{ twPaint(); }catch(e){} r10TwPaintErr(); }
 function renderTashmiWordTab(){
@@ -18011,30 +18078,17 @@ var T = twS();
 var page = state.curPage && state.curPage.number === state.page ? state.curPage : null;
 var ch = (typeof chaptersForPage === 'function') ? chaptersForPage(state.page) : '';
 var active = twActive();
-var h = '<div class="reader tsh-reader' + (T.focus ? ' tsh-focus' : '') + '" id="tshRoot">';
+var h = '<div class="reader tsh-reader" id="tshRoot">';
 h += '<div class="reader-top">' +
 '<button class="rbub" onclick="H.back()" aria-label="رجوع">' + icon('back') + '</button>' +
 '<button class="page-pill" id="pagePill" onclick="H.openGo()" title="' + r50PosLabel() + '" aria-label="' + r50PosLabel() + '">صفحة ' + toArabicNum(state.page) + (ch ? ' · ' + esc(ch) : '') + '</button>' +
 '<div class="rt-actions"><button class="rbub" onclick="H.r10TshTools()" aria-label="خيارات التسميع">' + icon('menu') + '</button></div>' +
 '</div>';
-h += '<div class="stage" id="stage"><div class="page-frame" id="pframe">' +
-'<div class="page-textfallback" id="pfallback"><div class="fspin"></div><div class="fb">جاري تحميل الصفحة…</div></div>' +
-'<img class="pageimg" id="pageimg" alt="صفحة المصحف" draggable="false" decoding="async">' +
-'<div class="page-loading" id="ploading"><div class="spin"></div><div class="muted" id="ploadtxt">جاري تحميل الصفحة…</div></div>' +
-(T.hideAyah ? '<div class="tsh-cutcover"><div><b>الصفحة مخفية</b><br>سمّع من حفظك — كل كلمة تظهر في شريط الكلمات تحت لما تنطقها صح</div></div>' : '') +
-'</div></div>';
-/* v1.6.5: رصيف واحد تحت الصورة — الحالة + زر إخفاء/إظهار الصفحة + شريط الكلمات الظاهر (يتحرك معك) + شريط الأزرار */
+/* صفحة واحدة بمقاس الشاشة: أدوات، ثم الصفحة، ثم مكان ثابت للملاحظات، ثم الأزرار */
 h += '<div class="tsh-dock" id="tshDock">';
-h += '<div class="tsh-hud" id="twHud">' +
-'<div class="tw-status"><span id="twCount">' + twCountText(T, active) + '</span>' +
-'<span class="hud-acts"><button type="button" id="twHideBtn" class="tsh-toggle' + (T.hideAyah ? ' on' : '') + '" aria-pressed="' + (T.hideAyah ? 'true' : 'false') + '" onclick="H.r10TshHide()">' + (T.hideAyah ? 'إظهار الصفحة' : 'إخفاء الصفحة') + '</button>' +
-'<button type="button" id="twFocusBtn" class="tsh-toggle' + (T.focus ? ' on' : '') + '" aria-pressed="' + (T.focus ? 'true' : 'false') + '" onclick="H.r10TshFocus()">' + (T.focus ? 'خروج من التركيز' : 'تركيز') + '</button>' +
-'<span class="tw-live-badge" id="twLive"' + (T.on ? '' : ' style="display:none"') + '>جاري الاستماع</span></span></div>' +
-'<div class="tw-heard">سمعت: <b id="twHear">' + esc(T.wInterim || T.wHear || '…') + '</b></div>' +
-'<div class="tw-asknote" id="twAsk" role="status" style="display:none"></div>' +
-'<div class="tsh-errmsg" id="twErrMsg" style="' + (T.err ? '' : 'display:none') + '">' + esc(T.err || '') + '</div>' +
-(store.get('mushafEd', 'hafs') !== 'hafs' ? '<div class="tsh-listenhint">التسميع على رواية حفص، حتى لو طبعة القراءة مختلفة.</div>' : '') +
-'</div>';
+h += '<div class="tsh-bar"><button type="button" id="twHideBtn" class="tsh-toggle' + (T.hideAyah ? ' on' : '') + '" onclick="H.r10TshHide()">' + (T.hideAyah ? 'إظهار الصفحة' : 'إخفاء الصفحة') + '</button>' +
+'<button type="button" id="twTajBtn" class="tsh-toggle' + (T.taj ? ' on' : '') + '" aria-pressed="' + (T.taj ? 'true' : 'false') + '" onclick="H.r10TshTaj()">ألوان التجويد</button>' +
+'<span class="tw-live-badge" id="twLive"' + (T.on ? '' : ' style="display:none"') + '>جاري الاستماع</span></div>';
 if(!page){
 h += '<div class="tsh-hud tsh-loadmsg">' + (state.tashmiLoadErr
 ? '<div class="muted">تعذّر تحميل نص صفحة ' + toArabicNum(state.page) + ' — الصورة ظاهرة.</div><button class="btn sm" onclick="H.retryTashmi()">إعادة المحاولة</button>'
@@ -18044,10 +18098,11 @@ tshEnsureRefs();
 if(T.wPage !== state.page || T.wStartAyah !== (T.startAyah || null) || !T.wSt || T.wSt.length !== active.length || !T.wHeardIdx) twInit();
 active = twActive();
 if(tshInRange(T)) h += '<div class="tsh-hud tsh-listenhint">تسميع آيات الحلقة فقط' + (page.ayahs[page.ayahs.length - 1].number < T.rangeTo ? '، وباقيها في الصفحة التالية' : '') + '. <button class="btn sm" onclick="H.tshWholePage()">سمّع لآخر الصفحة</button></div>';
-h += '<div class="tw-strip r10-twstrip tsh-strip" id="twStrip">';
-var prevAy = 0, prevN = 0;
+h += '<div class="tw-strip r10-twstrip tsh-strip" id="twStrip" onclick="H.r10TshWordTap(event)">';
+var prevAy = 0, prevN = 0, prevS = 0;
 active.forEach(function(r, i){
 if(prevAy && r.ayah !== prevAy) h += '<span class="tw-aysep">﴿' + toArabicNum(prevN) + '﴾</span> ';
+if(r.surah !== prevS){ prevS = r.surah; if(r.nInSurah === 1) h += '<div class="tsh-surah">سورة ' + esc(surahOnly(r.surah)) + '</div>' + qBasmalaHtml(r.surah, 1, 'tsh-basmala'); }
 prevAy = r.ayah; prevN = r.nInSurah;
 var cls = 'tw-w';
 if(T.wSt[i] === 1) cls += ' ok';
@@ -18059,8 +18114,14 @@ h += '<span class="' + cls + '" data-i="' + i + '">' + esc(r.raw) + '</span> ';
 });
 if(prevAy) h += '<span class="tw-aysep">﴿' + toArabicNum(prevN) + '﴾</span>';
 h += '</div>';
-h += '<div id="twErrBox" class="tw-errbox" style="' + (T.wErrAt >= 0 ? '' : 'display:none') + '">' + r10TwErrHtml() + '</div>';
-h += '<div id="twDoneBox">' + (T.wDone ? twSummaryHtml() : '') + '</div>';
+h += '<div class="tsh-note" id="twNote">' +
+'<div id="twErrBox" class="tw-errbox" role="alert" style="' + (T.wErrAt >= 0 ? '' : 'display:none') + '">' + r10TwErrHtml() + '</div>' +
+'<div class="tw-asknote" id="twAsk" role="status" style="display:none"></div>' +
+'<div id="twTaj"></div>' +
+'<div class="tsh-errmsg" id="twErrMsg" style="' + (T.err ? '' : 'display:none') + '">' + esc(T.err || '') + '</div>' +
+'<div class="tw-heard" id="twHeardRow">سمعت: <b id="twHear">' + esc(T.wInterim || T.wHear || '…') + '</b></div>' +
+'<div id="twDoneBox">' + (T.wDone ? twSummaryHtml() : '') + '</div>' +
+'<div class="tsh-count" id="twCount">' + twCountText(T, active) + '</div></div>';
 h += '<div class="r10-twfloat" id="twFloat">' +
 '<div class="r10-twprog"><i id="twProgI" style="width:' + Math.round((T.wIdx || 0) / Math.max(1, active.length) * 100) + '%"></i></div>' +
 '<button type="button" class="r10-twb main' + (T.on ? ' on' : '') + '" id="twMicBtn" onclick="H.r10TshToggle()" aria-pressed="' + (T.on ? 'true' : 'false') + '">' + icon('mic') + '<span>' + (T.on ? 'إيقاف الاستماع' : (T.wDone ? 'أعد التسميع' : 'ابدأ التسميع')) + '</span></button>' +
@@ -18079,8 +18140,9 @@ h += '<div class="sheet-bg tsh-toolsbg" onclick="if(event.target===this)H.r10Tsh
 '<div class="tsh-pnum"><b>صفحة ' + toArabicNum(state.page) + '</b><span>' + esc(ch) + '</span></div>' +
 '<button class="btn sm" onclick="H.r10TshGo(1)"' + (state.page >= TOTAL_PAGES ? ' disabled' : '') + '>التالية</button>' +
 '</div>' +
-'<div class="tsh-listenhint">أثناء الاستماع للميكروفون لا تُشغَّل التلاوة — زر ▶ يسمّعك الكلمة لوحدها ويوقف المايك لحظتها. الصفحة المعروضة هي نفس صفحة المصحف بنفس رقمها وإطارها، وشريط الكلمات فوق شريط الأزرار يتحرّك معك كلمة بكلمة.</div>' +
+'<div class="tsh-listenhint">أثناء الاستماع للميكروفون لا تُشغَّل التلاوة. زر ▶ يسمّعك الكلمة لوحدها ويوقف المايك لحظتها. المس أي كلمة ظاهرة لتعرف حكمها.' + (store.get('mushafEd', 'hafs') !== 'hafs' ? ' التسميع على رواية حفص، حتى لو طبعة القراءة مختلفة.' : '') + '</div>' +
 '<div class="tw-typein"><input id="twType" type="text" inputmode="text" autocomplete="off" placeholder="أو اكتب الكلمة هنا واضغط Enter…" onkeydown="if(event.key===\'Enter\'){H.r10TshType(this.value);}"><button class="btn sm" onclick="var el=document.getElementById(\'twType\');if(el)H.r10TshType(el.value);">تحقّق</button></div>' +
+'<div class="tvd-rules"><div class="tvd-t">أحكام التجويد في الصفحة</div><div class="tvd-note">' + R10_TAJ_LIMIT + '</div><div id="twRev">' + r10TajReview() + '</div><button class="btn sm" style="margin-top:10px" onclick="H.r10TshTools();H.r10LegendOpen()">دليل الألوان</button></div>' +
 '</div></div>';
 }
 h += '</div>';
@@ -18096,6 +18158,7 @@ updatePagePill();
 }
 try{ window.renderTashmiWordTab = renderTashmiWordTab; }catch(e){}
 function r10TashmiAfterRender(){
+try{ var Tj = twS(); if(Tj.taj) r10TajLoad(); r10TajColor(); twPaint(); r10TwNote(); if(document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(r10TshFit); }catch(e){}
 try{ tvEnsure(); }catch(e){}
 try{
 if(state.curPage && state.curPage.number === state.page && state.curPage.ayahs){
@@ -18131,7 +18194,7 @@ var T = twS(); var active = twActive();
 if(!active.length){ H.toast('الصفحة لسه بتتحمّل'); return; }
 if(T.on){ T.on = false; T._sessIdx0 = null; T._micPause = false; T._errStopped = false; try{ twStopRec(); twStopAudio(); }catch(e){} twPaint(); return; }
 if(T.wDone || T.wIdx >= active.length){ twInit(); r10TwPaintAll(); }
-T.err = ''; T.on = true; T._errStopped = false; T._sessIdx0 = null; T._r10Scrolled = -1; T._micPause = false;
+T.err = ''; T.on = true; T.tjAt = null; T._errStopped = false; T._sessIdx0 = null; T._r10Scrolled = -1; T._micPause = false;
 r10TwErrMsg(); r10TwPaintErr();
 twPaint();
 twRecBegin();
@@ -18176,7 +18239,38 @@ r10TwPaintErr();
 r10TwRestartRec();
 twPaint();
 },
-r10TshFocus: function(){ var T = twS(); T.focus = !T.focus; try{ store.set('tsh_focus', !!T.focus); }catch(e){} render(); },
+r10TshTaj: function(){
+var T = twS(); T.taj = !T.taj; store.set('tsh_taj', T.taj);
+var b = r10Id('twTajBtn'); if(b){ b.classList.toggle('on', T.taj); b.setAttribute('aria-pressed', T.taj ? 'true' : 'false'); }
+if(T.taj) r10TajLoad();
+r10TajColor();
+},
+r10TshTajRetry: function(){ r10TajLoad(); r10TajPaint(); },
+r10TshWordTap: function(ev){
+var w = ev && ev.target && ev.target.closest ? ev.target.closest('.tw-w') : null; if(!w || w.classList.contains('hid')) return;
+var i = +w.getAttribute('data-i'); if(twS().tjAt === i) H.r10TshWordClose(); else H.r10TshWordAt(i);
+},
+r10TshWordAt: function(i){
+var T = twS(); if(T.wErrAt >= 0 || !r10TwMayName(i, T.hideAyah)) return;
+if(T.tools){ T.tools = false; T.tjAt = i; render(); }
+T.tjAt = i; r10TajLoad(); twPaint(); r10TwNote();
+var n = r10Id('twNote'); if(n) n.scrollTop = 0;
+},
+r10TshWordClose: function(){ var T = twS(); T.tjAt = null; twPaint(); r10TwNote(); },
+/* كلمة واحدة بصوت القارئ، والمايك واقف لحظتها */
+r10TshHearWord: function(i){
+var T = twS(), active = twActive(), r = active[i], a = r && twAyahByNum(r.ayah); if(!a) return;
+try{ ensureWords(state.page); ensureTimings(r.surah); }catch(e){}
+try{ twStopAudio(); }catch(e){}
+if(T.tjStop) T.tjStop();
+if(T.on){ T._micPause = true; try{ twStopRec(); }catch(e){} }
+var au = new Audio(DATA.u.audio(a.number, state.reciter)), end = 0, iv = 0, over = false;
+var stop = function(){ if(over) return; over = true; clearInterval(iv); T.tjStop = null; try{ au.pause(); }catch(e){} if(T._micPause && T.on) r10TwResumeMic(); };
+T.tjStop = stop;
+au.addEventListener('loadedmetadata', function(){ if(over) return; var b = twBounds(a, twPosInAyah(active, i), au.duration || 0); end = b.e; au.currentTime = b.s; au.playbackRate = state.speed || 1; var p = au.play(); if(p && p.catch) p.catch(stop); });
+au.addEventListener('ended', stop); au.addEventListener('error', function(){ if(!over){ stop(); H.toast('تعذّر تشغيل الصوت الآن'); } });
+var t0 = Date.now(); iv = setInterval(function(){ if((end && au.currentTime >= end - .03) || Date.now() - t0 > 12000 || !r10Id('tshRoot')) stop(); }, 40);
+},
 r10TshRetryAyah: function(){
 var T = twS(); var active = twActive(); var cur = active[T.wIdx]; if(!cur) return;
 var first = T.wIdx; while(first > 0 && active[first - 1].ayah === cur.ayah) first--;
@@ -18232,7 +18326,7 @@ r10TshTools: function(){ var T = twS(); T.tools = !T.tools; render(); },
 r10TshReset: function(){
 var T = twS();
 try{ twStopAudio(); twStopRec(); }catch(e){}
-T.on = false; T._micPause = false; T._errStopped = false;
+T.on = false; T._micPause = false; T._errStopped = false; T.tjAt = null;
 twInit(); T._sessIdx0 = null; T._r10Scrolled = -1;
 r10TwPaintAll();
 },
@@ -18252,11 +18346,9 @@ var b = r10Id('twHideBtn');
 if(b){
 b.className = 'tsh-toggle' + (T.hideAyah ? ' on' : '');
 b.textContent = T.hideAyah ? 'إظهار الصفحة' : 'إخفاء الصفحة';
-try{ b.setAttribute('aria-pressed', T.hideAyah ? 'true' : 'false'); }catch(e){}
 }
 try{ tshPaintLive(); }catch(e){}
 try{ render(); }catch(e){}
-H.toast(T.hideAyah ? 'الصفحة مخفية — سمّع من حفظك، والكلمات تظهر تحت واحدة واحدة' : 'الصفحة ظاهرة');
 },
 r10TshGo: function(d){
 var T = tshS();
@@ -18272,10 +18364,8 @@ render();
 try{ window.scrollTo(0, 0); }catch(e){}
 }
 });
-try{
-window.addEventListener('scroll', function(){ try{ r10PosErrFloat(); }catch(e){} }, { capture: true, passive: true });
-window.addEventListener('resize', function(){ try{ r10PosErrFloat(); }catch(e){} }, { passive: true });
-}catch(e){}
+var r10FitT = 0;
+try{ window.addEventListener('resize', function(){ clearTimeout(r10FitT); r10FitT = setTimeout(function(){ if(r10Id('tshRoot')) r10TshFit(); }, 120); }, { passive: true }); }catch(e){}
 /* ---------- v0.9-36: تدقيق التسميع بوحدة tashmi-verify.js (ES module) ---------- */
 var TV_STATE = 'idle';
 function tvMod(){ try{ return (typeof window !== 'undefined' && window.HatTashmiVerify && typeof window.HatTashmiVerify.verify === 'function') ? window.HatTashmiVerify : null; }catch(e){ return null; } }
@@ -18481,15 +18571,7 @@ agg.wrong.slice(0, 30).forEach(function(w){ h += '<div class="tvd-item">' + (T.h
 if(agg.wrong.length > 30) h += '<div class="tvd-note">و' + toArabicNum(agg.wrong.length - 30) + ' كلمة أخرى.</div>';
 h += '</div>';
 }
-if(agg.ruleGroups.length){
-h += '<div class="tvd-rules"><div class="tvd-t">أحكام التجويد</div>';
-agg.ruleGroups.forEach(function(g){
-var label = g.verdict === 'cannot_judge' ? 'لا يمكن الحكم' : (g.verdict === 'ok' ? 'طابق القياس' : 'مخالفة');
-h += '<div class="tvd-item">' + tvRuleKindAr(g.kind) + ': ' + label + ' (' + toArabicNum(g.count) + ' موضعًا)' + (g.names.length ? ' — ' + esc(g.names.slice(0, 4).join('، ')) : '') + '</div>';
-if(g.verdict === 'cannot_judge' && g.reason) h += '<div class="tvd-note">' + esc(g.reason) + '</div>';
-});
-h += '<div class="tvd-note">' + esc(agg.notice || 'النسبة للكلمات والحروف فقط. الأحكام التي بلا قياس صوتي لم يُحكم عليها بصواب ولا خطأ.') + '</div></div>';
-}
+h += '<div class="tvd-rules"><div class="tvd-t">راجع أحكام التجويد بنفسك</div><div class="tvd-note">' + R10_TAJ_LIMIT + '</div>' + r10TajReview() + '</div>';
 h += '</div>' + tvSummaryBtns();
 return h;
 }
@@ -18526,7 +18608,6 @@ var r10PrevSettings = renderSettings;
 renderSettings = function(){ return r10PrevSettings.apply(this, arguments); };
 var r10PrevRender = render;
 render = function(){
-try{ var staleEb = document.querySelector('body > #twErrBox'); if(staleEb && staleEb.parentNode) staleEb.parentNode.removeChild(staleEb); }catch(e){}
 r10PrevRender.apply(this, arguments);
 try{
 var tjOn = !!(state.unlocked && state.tajweed && r10IsReader());
