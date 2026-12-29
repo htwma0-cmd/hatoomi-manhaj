@@ -1,6 +1,6 @@
 // node tools/shell-sync.mjs [--check]
 // tokens.css is the one source of colour, corner and type for the whole product.
-//   index.html      carries copies of tokens.css and desktop.js, so that the first paint needs no request
+//   index.html      carries copies of tokens.css, desktop.js and shell/madar.css + madar.js, so that the first paint needs no request
 //   the other pages carry <style id="ds-paper">: the same tokens, narrowed to what a page on its own needs
 //                   and written in the ink of its world
 // This writes every copy from its source. With --check it only reports whether they match.
@@ -24,14 +24,16 @@ function put(html, open, close, body) {
 
 /* ---------- index.html ---------- */
 const index = read('index.html');
-save('index.html', index, put(put(index, '<style id="ds-tokens">', '</style>', read('tokens.css')), '<script id="desktopjs-inline">', '</script>', read('desktop.js')));
+const shell = name => read('../shell/' + name);
+save('index.html', index, [['<style id="ds-tokens">', '</style>', read('tokens.css')], ['<style id="madar-css">', '</style>', shell('madar.css')], ['<script id="desktopjs-inline">', '</script>', read('desktop.js')], ['<script id="madarjs-inline">', '</script>', shell('madar.js')]].reduce((h, x) => put(h, ...x), index));
 
 /* ---------- the pages that stand on their own ---------- */
 const WORLD = {
   quran: ['adhkar', 'makharij-3d', 'tajweed-audit'],
-  learn: ['cards-engine', 'german', 'german-trainer', 'german-games', 'german-b1b2', 'english-trainer', 'english-exam', 'english-games'],
+  learn: ['course', 'cards-engine', 'german', 'german-trainer', 'german-b1b2', 'english-trainer', 'english-exam'],
+  play: ['german-games', 'english-games'],
   day: ['daily-tasks', 'secretary'],
-  create: ['course', 'design-lab', 'design-lab-images', 'design-lab-vector', 'design-lab-layout', 'design-lab-motion', 'design-lab-video', 'design-lab-3d'],
+  create: ['design-lab', 'design-lab-images', 'design-lab-vector', 'design-lab-layout', 'design-lab-motion', 'design-lab-video', 'design-lab-3d'],
   settings: ['sync-demo']
 };
 const css = read('tokens.css').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -56,8 +58,8 @@ const own = o => Object.fromEntries(Object.entries(o).map(([k, v]) => ['--' + k,
 const refs = o => Object.fromEntries(Object.entries(o).map(([k, v]) => ['--' + k, 'var(--' + v + ')']));
 
 function paper(world, isLab) {
-  const w = '--w-' + world, names = isLab ? [...BASE, '--stage', '--handle'] : BASE;
-  const light = { '--world': day[w], ...pick(day, names), ...(isLab ? {} : own(ARTICLES[0])) }, dark = { '--world': night[w], ...pick(night, names), ...(isLab ? {} : own(ARTICLES[1])) };
+  const w = '--w-' + world, soft = w + '-soft', names = isLab ? [...BASE, '--stage', '--handle'] : BASE;
+  const light = { '--world': day[w], '--world-soft': day[soft], ...pick(day, names), ...(isLab ? {} : own(ARTICLES[0])) }, dark = { '--world': night[w], '--world-soft': night[soft], ...pick(night, names), ...(isLab ? {} : own(ARTICLES[1])) };
   const shape = isLab ? { '--lab-r-xs': day['--r-xs'], '--lab-r-md': day['--r-md'], '--lab-r-lg': day['--r-lg'] } : { ...pick(day, ['--r-sm', '--r-md', '--r-lg', '--r-pill']), '--r1': day['--r-sm'], '--r2': day['--r-lg'] };
   const nightRule = '\n  ' + list(dark) + ' color-scheme:dark;\n';
   return `/* Written by tools/shell-sync.mjs from tokens.css. Never edit it here.
