@@ -2155,10 +2155,10 @@ html.light .v94-act.primary{color:#fff}
     { id: 'learn', name: 'التعلّم', go: go('learning'), parts: [
       ['', [['learning', 'رحلة التعلّم', go('learning')]]],
       ['اللغات', [['german', 'الألمانية', go('german')], ['english', 'الإنجليزية', go('english')]]],
-      ['مهارات', [['!course', 'منهج التصميم', function (H) { H.courseGo('design'); }]]],
+      ['مهارات', [['!course', 'منهج التصميم', function (H) { H.courseGo('design'); }], ['!rcourse', 'منهج البحث العلمي', function (H) { H.courseGo('research'); }]]],
       ['تثبيت', [['cards', 'البطاقات', go('cards')]]]] },
     { id: 'research', name: 'البحث', full: 'البحث العلمي', go: go('research'), parts: [
-      ['تعلّم المنهج', [['r:learn', 'المستويات', res('learn')], ['r:papers', 'اقرأ معي', res('papers')], ['r:plan', 'خطة ١٢ أسبوع', res('plan')]]],
+      ['تعلّم المنهج', [['r:course', 'منهج البحث العلمي', function (H) { H.courseGo('research'); }], ['r:learn', 'المستويات', res('learn')], ['r:papers', 'اقرأ معي', res('papers')], ['r:plan', 'خطة ١٢ أسبوع', res('plan')]]],
       ['اعمل بحثك', [['r:pico', 'سؤال البحث PICO', res('pico')], ['r:lit', 'الأدبيات', res('lit')], ['r:tools', 'الأدوات', res('tools')], ['r:library', 'المكتبة', res('library')]]]] },
     { id: 'create', name: 'الإبداع', go: go('design'), parts: [
       ['تعلّم', [['d:lessons', 'الاستوديو والدروس', lab('lessons')], ['d:course', 'منهج التصميم', function (H) { H.courseGo('design'); }], ['d:colors', 'مختبر الألوان', lab('colors')], ['d:type', 'مقياس الخطوط', lab('type')]]],
@@ -2343,12 +2343,14 @@ html.light .v94-act.primary{color:#fff}
     var german = function () { var k = read('hatoomi.german.v1', null) ? 'hatoomi.german.v1' : (read('hatoomi-german.v1', null) ? 'hatoomi-german.v1' : ''); return k ? inPage(k) : inPage('hatoomi-german-trainer.v1') + inPage('hatoomi-german-b1b2.v1'); };
     var hifz = ((read('hatoomi.hifz', null) || {}).halaqat || []).filter(function (h) { return h && h.memorized && h.due && h.due <= day; }).length;
     var own = values((read('hatoomi.cardsEngine.v1', null) || {}).cards).filter(function (c) { return c && c.last > 0 && typeof c.due === 'string' && c.due <= day; }).length;
-    var course = values(((read('hatoomi.course.v1', null) || {}).s || {}).design && read('hatoomi.course.v1', null).s.design.l).filter(function (l) { return l && l.q && l.q.ok && l.m && l.m.due <= dn; }).length;
+    var course = function (id) { return values((((read('hatoomi.course.v1', null) || {}).s || {})[id] || {}).l).filter(function (l) { return l && l.q && l.q.ok && l.m && l.m.due <= dn; }).length; };
+    var lessons = function (n) { return n === 1 ? 'درس واحد' : n === 2 ? 'درسان' : num(n) + (n < 11 ? ' دروس' : ' درساً'); };
     return [
       ['quran', 'مراجعة الحفظ', hifz, "H.nav('q:hifz')", hifz === 1 ? 'حلقة واحدة' : hifz === 2 ? 'حلقتان' : num(hifz) + (hifz < 11 ? ' حلقات' : ' حلقة')],
       ['quran', 'بطاقات التجويد', inApp('tj'), "H.nav('q:manhaj');H.srsOpen('tj')"],
       ['learn', 'بطاقاتي', own, "H.go('cards')"],
-      ['learn', 'دروس التصميم', course, "H.courseGo('design/review')", course === 1 ? 'درس واحد' : course === 2 ? 'درسان' : num(course) + (course < 11 ? ' دروس' : ' درساً')],
+      ['learn', 'دروس التصميم', course('design'), "H.courseGo('design/review')", lessons(course('design'))],
+      ['research', 'دروس البحث العلمي', course('research'), "H.courseGo('research/review')", lessons(course('research'))],
       ['learn', 'بطاقات الألمانية', german(), "H.go('german')"],
       ['learn', 'كلمات الإنجليزية', inPage('hatoomi-english-trainer.v1') + inPage('hatoomi-english-exam.v1'), "H.go('english')"]
     ].filter(function (r) { return r[2] > 0; }).map(function (r) { return { world: r[0], name: r[1], n: r[2], act: r[3], text: r[4] || count(r[2]) }; });
@@ -13329,7 +13331,7 @@ const labv = state.view === 'design' && typeof SECSTATE !== 'undefined' && SECST
 document.body.classList.toggle('dlab', labv);
 const trainv = false; // German is now one framed page (hscr)
 document.body.classList.toggle('dtrain', trainv);
-const hscrv = (state.view === 'design' && SECSTATE.design.sub === 'course') || state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || state.view === 'secretary' || (state.view === 'english' && w2FrameOn('en')) || (state.view === 'german' && w2FrameOn('de')) || (state.view === 'quran' && state.qtab === 'manhaj' && (state.mstage === 'audit' || state.mstage === 'mk3live'));
+const hscrv = (state.view === 'design' && SECSTATE.design.sub === 'course') || (state.view === 'research' && state.rtab === 'course') || state.view === 'cards' || state.view === 'tasks' || state.view === 'adhkar' || state.view === 'secretary' || (state.view === 'english' && w2FrameOn('en')) || (state.view === 'german' && w2FrameOn('de')) || (state.view === 'quran' && state.qtab === 'manhaj' && (state.mstage === 'audit' || state.mstage === 'mk3live'));
 document.body.classList.toggle('hscr-on', hscrv);
 try{ body = String(body).replace(/نسخة ١\.٦\.٩/g, 'نسخة ١.٦.٩ · بناء ' + APP_BUILD); }catch(e){}
 app.innerHTML = mvWrap(body, reader || tshReader) + navHtml() + overlayHtml();
@@ -13481,7 +13483,7 @@ let R_CHECKLISTS = null; /* v0.9-19 */
 /* ============================================================
    v0.8-11 — البحث العلمي 2.0: الواجهة، الاختبارات، الأدوات الجديدة
    ============================================================ */
-const R_TABS_V11 = [['learn','التعلّم'],['papers','اقرأ معي'],['plan','خطة ١٢ أسبوع'],['pico','PICO'],['lit','الأدبيات'],['tools','الأدوات'],['library','المكتبة']];
+const R_TABS_V11 = [['course','المنهج'],['learn','المستويات'],['papers','اقرأ معي'],['plan','خطة ١٢ أسبوع'],['pico','PICO'],['lit','الأدبيات'],['tools','الأدوات'],['library','المكتبة']];
 function rPhi(x){
 const t = 1/(1+0.2316419*Math.abs(x));
 const d = 0.3989422804014327*Math.exp(-x*x/2);
@@ -22340,7 +22342,7 @@ renderGerman = v161GermanHtml;
 /* The written courses (course.html). COURSES holds only names, so that search and the learning page need no request;
    the lessons themselves are in course-<name>.json. The learner's record is hatoomi.course.v1, described in course.html */
 /* courses:start, written by tools/course-build.mjs */
-var COURSES = {"design":{"name":"منهج التصميم","tracks":[["base","الأساسات","مبتدئ",["عناصر التصميم","التباين","التراتب البصري","التوازن","الإيقاع والحركة","الفراغ","قوانين الجشتالت","الوحدة والتنوع","النسب والشبكات الأولى","مشروع: تكوين من ستة عناصر"]],["color","اللون","مبتدئ",["ما هو اللون","عجلة الألوان والتناسق","أنظمة كتابة اللون","المحايدات والدرجات","التباين والوصول","معاني الألوان","ألوان الواجهات","لوحة العلامة","اللون في الطباعة","مشروع: لوحة تعمل فعلاً"]],["type","الخط","متوسط",["تشريح الحرف","عائلات الخطوط","الوزن والعرض والميل","سلم الأحجام","المسافات بين السطور والحروف","السطر والعمود والمحاذاة","الجمع بين خطين","خصوصية العربية","الخط على الويب","مشروع: صفحة نصية متوازنة"]],["layout","التخطيط والشبكات","متوسط",["الشبكة","نظام المسافات","المحاذاة ونقاط الارتكاز","الالتفاف ونقاط الكسر","المقاسات من الورق إلى الهاتف","التصميم المتجاوب","أنماط صفحات المطبوع","تخطيط الواجهات","الاتساق والتكرار","مشروع: مجلة وتطبيق من نظام واحد"]],["ui","الواجهات وتجربة المستخدم","متوسط",["من المستعمل إلى المهمة","مسار المستعمل","توزيع المعلومات","الهيكل السلكي","الحالات الخمس","الأنماط والأزرار","النماذج والتحقق","التنقل","الوصولية","اختبار الاستخدام","نظام التصميم","مشروع: إصلاح شاشة معطوبة"]],["motion","الحركة والفيديو","متوسط",["مبادئ الحركة","المدة والإيقاع","منحنيات التخفيف","انتقالات الواجهة","حركة الانتظار","القص والخط الزمني","الصوت والمزج","المفاتيح بعمق","النص على الشاشة","مشروع: إعلان في 30 ثانية"]],["identity","الهوية والطباعة","متقدم",["من الفكرة إلى الرمز","أنواع الشعارات","بناء الشعار بالهندسة","المساحة الآمنة والمقاسات","دليل الهوية","القرطاسية والتطبيقات","ملف الطباعة","الورق وطرق الطباعة","التسليم للمطبعة","مشروع: هوية كاملة"]],["three","ثلاثي الأبعاد","متقدم",["المشهد والمحاور","البناء من أشكال أولية","الحواف والمعدّلات","الخامات","الإضاءة","الكاميرا والعدسة","التصيير","الحركة في الفضاء","عرض المنتج","مشروع: مشهد استوديو"]],["analysis","تحليل الأعمال","متوسط",["كيف تقرأ عملاً","تفكيك هوية","تفكيك واجهة","تفكيك فيديو","تفكيك مشهد ثلاثي الأبعاد"]],["work","سير العمل والاحتراف","متوسط",["إدارة الملفات","التسمية والنسخ","التسليم وحقوق الاستعمال","التسعير وعرض السعر","العميل والمراجعات"]],["tech","التقني للمصمم","متوسط",["الصيغ","المقاسات","قراءة مواصفات المطبعة","الأداء","أساسيات الويب للمصمم"]]]}};
+var COURSES = {"design":{"name":"منهج التصميم","tracks":[["base","الأساسات","مبتدئ",["عناصر التصميم","التباين","التراتب البصري","التوازن","الإيقاع والحركة","الفراغ","قوانين الجشتالت","الوحدة والتنوع","النسب والشبكات الأولى","مشروع: تكوين من ستة عناصر"]],["color","اللون","مبتدئ",["ما هو اللون","عجلة الألوان والتناسق","أنظمة كتابة اللون","المحايدات والدرجات","التباين والوصول","معاني الألوان","ألوان الواجهات","لوحة العلامة","اللون في الطباعة","مشروع: لوحة تعمل فعلاً"]],["type","الخط","متوسط",["تشريح الحرف","عائلات الخطوط","الوزن والعرض والميل","سلم الأحجام","المسافات بين السطور والحروف","السطر والعمود والمحاذاة","الجمع بين خطين","خصوصية العربية","الخط على الويب","مشروع: صفحة نصية متوازنة"]],["layout","التخطيط والشبكات","متوسط",["الشبكة","نظام المسافات","المحاذاة ونقاط الارتكاز","الالتفاف ونقاط الكسر","المقاسات من الورق إلى الهاتف","التصميم المتجاوب","أنماط صفحات المطبوع","تخطيط الواجهات","الاتساق والتكرار","مشروع: مجلة وتطبيق من نظام واحد"]],["ui","الواجهات وتجربة المستخدم","متوسط",["من المستعمل إلى المهمة","مسار المستعمل","توزيع المعلومات","الهيكل السلكي","الحالات الخمس","الأنماط والأزرار","النماذج والتحقق","التنقل","الوصولية","اختبار الاستخدام","نظام التصميم","مشروع: إصلاح شاشة معطوبة"]],["motion","الحركة والفيديو","متوسط",["مبادئ الحركة","المدة والإيقاع","منحنيات التخفيف","انتقالات الواجهة","حركة الانتظار","القص والخط الزمني","الصوت والمزج","المفاتيح بعمق","النص على الشاشة","مشروع: إعلان في 30 ثانية"]],["identity","الهوية والطباعة","متقدم",["من الفكرة إلى الرمز","أنواع الشعارات","بناء الشعار بالهندسة","المساحة الآمنة والمقاسات","دليل الهوية","القرطاسية والتطبيقات","ملف الطباعة","الورق وطرق الطباعة","التسليم للمطبعة","مشروع: هوية كاملة"]],["three","ثلاثي الأبعاد","متقدم",["المشهد والمحاور","البناء من أشكال أولية","الحواف والمعدّلات","الخامات","الإضاءة","الكاميرا والعدسة","التصيير","الحركة في الفضاء","عرض المنتج","مشروع: مشهد استوديو"]],["analysis","تحليل الأعمال","متوسط",["كيف تقرأ عملاً","تفكيك هوية","تفكيك واجهة","تفكيك فيديو","تفكيك مشهد ثلاثي الأبعاد"]],["work","سير العمل والاحتراف","متوسط",["إدارة الملفات","التسمية والنسخ","التسليم وحقوق الاستعمال","التسعير وعرض السعر","العميل والمراجعات"]],["tech","التقني للمصمم","متوسط",["الصيغ","المقاسات","قراءة مواصفات المطبعة","الأداء","أساسيات الويب للمصمم"]]]},"research":{"name":"منهج البحث العلمي","tracks":[["start","أساس التفكير العلمي","مبتدئ",["من ملاحظة إلى سؤال","الدليل والرأي","خريطة الدراسات","الارتباط والسبب","المصادفة والتحيز","مشروع: سؤال يستحق البحث"]],["read","قراءة الأوراق ونقدها","مبتدئ",["تشريح الورقة","خمس دقائق للقرار","قراءة الطريقة","قراءة النتائج","النقد المنظم","مشروع: نادي المجلة"]],["plan","السؤال وتصميم الدراسة","متوسط",["سؤال PICO","الأهداف والفرضيات","البحث في الأدبيات","الدراسة المقطعية والعينة","الكوهورت والحالة والشاهد","التجربة العشوائية","حجم العينة","مشروع: بروتوكول من صفحتين"]],["data","الأخلاقيات وجمع البيانات","متوسط",["المبادئ والموافقة","الخصوصية","تصميم الاستبيان","جدول البيانات وقاموسه","تنظيف البيانات","الأمانة والذكاء الاصطناعي","مشروع: حقيبة الميدان"]],["stats","الإحصاء بلا خوف","متوسط",["أنواع المتغيرات","وصف البيانات","فترة الثقة","قيمة p","اختيار الاختبار","الخطر والنسبة وNNT","دقة الاختبارات","مشروع: تقرير التحليل"]],["write","الكتابة والنشر","متقدم",["المسودة الأولى","العنوان والملخص","الجداول والأشكال","اختيار المجلة","الرد على المحكمين","مشروع: ورقة جاهزة للإرسال"]]]}};
 /* courses:end */
 var courseWant = '', courseBack = null;
 function courseInfo(id){
@@ -22355,20 +22357,26 @@ mastered: list.filter(function(l){ return ok(l) && !l.r.w && l.r.m && l.r.m.s >=
 due: list.filter(function(l){ return ok(l) && l.r.m && l.r.m.due <= day; }).length,
 tracks: C.tracks.map(function(k){ var a = list.filter(function(l){ return l.id.indexOf(k[0] + '-') === 0; }); return { id: k[0], name: k[1], level: k[2], total: a.length, passed: a.filter(ok).length }; }) };
 }
-function courseHtml(){
+var COURSE_AT = { design: ["H.secSub('design','lessons')", 'رجوع إلى الإبداع'], research: ["H.rTab('learn')", 'رجوع إلى البحث العلمي'] };
+function courseHtml(id){
+id = id || 'design'; var of = function(x){ return String(x || '').split('/')[0] === id ? x : ''; };
 var want = courseWant; courseWant = '';
-if(!want){ try{ var f = document.getElementById('hcourseFrame'), l = f.contentWindow.location; want = l.pathname === '/course.html' ? l.hash.slice(1) : String(f.getAttribute('src')).split('#')[1] || ''; }catch(e){} } /* a frame still loading keeps the address it was given */
-if(!want){ try{ var o = JSON.parse(localStorage.getItem('hatoomi.course.v1')).last; want = o.s + '/' + o.l.replace('-', '/') + '/' + o.p; }catch(e){} } /* reopened, or back from a lab: the lesson it was on */
-return v934ScreenHtml('hcourse', 'منهج التصميم', 'دروس · تدريب · اختبارات · مراجعة متباعدة', '/course.html#' + (want || 'design'), "H.secSub('design','lessons')", 'رجوع إلى الإبداع');
+if(!want){ try{ var f = document.getElementById('hcourseFrame'), l = f.contentWindow.location; want = l.pathname === '/course.html' ? l.hash.slice(1) : String(f.getAttribute('src')).split('#')[1] || ''; want = of(want); }catch(e){} } /* a frame still loading keeps the address it was given */
+if(!want){ try{ var o = JSON.parse(localStorage.getItem('hatoomi.course.v1')).last; want = of(o.s + '/' + o.l.replace('-', '/') + '/' + o.p); }catch(e){} } /* reopened, or back from a lab: the lesson it was on */
+return v934ScreenHtml('hcourse', COURSES[id].name, 'دروس · تدريب · اختبارات · مراجعة متباعدة', '/course.html#' + (want || id), COURSE_AT[id][0], COURSE_AT[id][1]);
 }
 /* open a course page at an address of its own, such as design/color/3 */
 H.courseGo = function(at){
 courseWant = /^[a-z]+(\/[a-z0-9]+)*$/.test(String(at || '')) ? String(at) : 'design'; courseBack = null;
-state.view = 'design'; state.chromeless = false; state.menuOpen = false; SECSTATE.design.sub = 'course';
+var id = courseWant.split('/')[0]; if(!COURSES[id]) id = courseWant = 'design';
+if(id === 'research'){ state.view = 'research'; state.rtab = 'course'; } else { state.view = 'design'; SECSTATE.design.sub = 'course'; }
+state.chromeless = false; state.menuOpen = false;
 render(); window.scrollTo(0, 0);
 };
 /* from the task of a lesson to its lab, with a way back to that lesson */
-H.courseLab = function(lab, at, title, show){ H.p1OpenLab(lab, ''); courseBack = { at: String(at).replace(/[^a-z0-9\/]/g, ''), t: String(title || ''), show: show && show.s && show.s.length ? show : null, i: 0 }; render(); };
+H.courseLab = function(lab, at, title, show){
+if(/^research(\/|$)/.test(at)){ state.view = 'research'; state.menuOpen = false; state.rtab = ['pico','lit','library','papers'].indexOf(lab) >= 0 ? lab : 'tools'; if(state.rtab === 'tools') state.rtool = lab; window.scrollTo(0, 0); }
+else H.p1OpenLab(lab, ''); courseBack = { at: String(at).replace(/[^a-z0-9\/]/g, ''), t: String(title || ''), show: show && show.s && show.s.length ? show : null, i: 0 }; render(); };
 /* the worked example of the lesson, one step at a time above the lab. The lab itself is not drawn again */
 function courseStepHtml(){
   var w = courseBack.show, i = courseBack.i, end = i >= w.s.length;
@@ -22383,11 +22391,11 @@ H.courseStep = function(d){
   var k = b.querySelectorAll('button')[d > 0 ? 1 : 0]; if(k.disabled) k = b.querySelectorAll('button')[d > 0 ? 0 : 1]; k.focus();
 };
 function courseBackHtml(h){
-if(!courseBack || state.view !== 'design') return h;
-  if(courseBack.show){ var st = '<section class="dlab-steps" aria-label="خطوات المثال">' + courseStepHtml() + '</section>'; h = h.indexOf('<iframe class="dlab-frame"') > 0 ? h.replace('<iframe class="dlab-frame"', function(m){ return st + m; }) : h.replace('<div class="shell">', function(m){ return m + st; }); }
+if(!courseBack || state.view !== (courseBack.at.indexOf('research') === 0 ? 'research' : 'design')) return h;
+  if(courseBack.show){ var st = '<section class="dlab-steps" aria-label="خطوات المثال">' + courseStepHtml() + '</section>'; h = h.indexOf('<iframe class="dlab-frame"') > 0 ? h.replace('<iframe class="dlab-frame"', function(m){ return st + m; }) : h.replace(/<div class="shell( [^"]*)?">/, function(m){ return m + st; }); }
 var act = 'onclick="H.courseGo(\'' + courseBack.at + '\')" aria-label="ارجع إلى درس ' + esc(courseBack.t) + '"';
 return h.indexOf('class="dlab-back"') > 0 ? h.replace(/(<button class="dlab-back") onclick="[^"]*" aria-label="[^"]*">([\s\S]*?)<span>رجوع<\/span>/, function(m, a, ic){ return a + ' ' + act + '>' + ic + '<span>إلى الدرس</span>'; })
-: h.replace('<div class="shell">', '<div class="shell"><p class="hm-w-p"><button type="button" class="hm-a" ' + act + '>ارجع إلى درس: ' + esc(courseBack.t) + '</button></p>');
+: h.replace(/<div class="shell( [^"]*)?">/, function(m){ return m + '<p class="hm-w-p"><button type="button" class="hm-a" ' + act + '>ارجع إلى درس: ' + esc(courseBack.t) + '</button></p>'; });
 }
 /* the way into the course from the pages around it */
 function courseGoHtml(id){
@@ -23782,7 +23790,7 @@ hwSync();
 /* v4 */
 (function(){
 'use strict';
-var U4_R_LEARN = ['learn','papers','plan'];
+var U4_R_LEARN = ['course','learn','papers','plan'];
 var U4_R_DO = ['pico','lit','tools','library'];
 var S7 = (typeof window !== 'undefined' && window.__HAT_S7) ? window.__HAT_S7 : null;
 var s7Esc = S7 ? S7.esc : function(x){ return String(x == null ? '' : x); };
@@ -23924,6 +23932,8 @@ function u4RdomBtn(id, key, k, t, s, on){
     '<span class="v4-rdom-k">' + k + '</span><span class="v4-rdom-t">' + t + '</span><span class="v4-rdom-s">' + s + '</span></button>';
 }
 function u4ResearchHtml(){
+  if(state.rtab === 'course'){ courseBack = null; return courseHtml('research'); } /* the course needs no data of these pages */
+  if(state.rtab === 'learn') courseBack = null;
   if(!R_LEVELS) return hDataLoading('البحث العلمي','محتوى البحث العلمي','data');
   var tab = state.rtab || 'learn';
   var t = R_TABS_V11.some(function(x){ return x[0] === tab; }) ? tab : 'learn';
@@ -23945,7 +23955,7 @@ function u4ResearchHtml(){
     tabs.map(function(x){ return '<button class="tab' + (t === x[0] ? ' on' : '') + '" role="tab" aria-selected="' + (t === x[0] ? 'true' : 'false') + '" onclick="H.rTab(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') +
   '</div>';
   h += '<div class="v4-rdom-body ' + (domain === 'do' ? 'v4-rdom-do' : 'v4-rdom-learn') + '">';
-  if(t === 'learn') h += rLearnHtml();
+  if(t === 'learn') h += '<div class="sec-title">منهج البحث العلمي</div>' + courseGoHtml('research') + '<p class="hm-w-p"><button type="button" class="hm-a" onclick="H.courseGo(\'research\')">كل المسارات والدروس</button></p>' + rLearnHtml();
   else if(t === 'papers') h += rPapersHtml();
   else if(t === 'plan') h += rPlanHtml();
   else if(t === 'pico') h += rPicoHtml();
@@ -23955,7 +23965,7 @@ function u4ResearchHtml(){
   h += '</div>';
   if(state.rs && state.rs.sheet) h += rAbstractSheetHtml();
   h += '</div>';
-  return h;
+  return courseBackHtml(h);
 }
 
 /* ---------- G) الإعدادات ---------- */
@@ -24093,6 +24103,7 @@ var W1 = (function(){
     ['البحث العلمي','مسار الباحث من الصفر', "H.go('research')"],
     ['التصميم','دروس ومختبرات التصميم', "H.go('design')"],
     ['منهج التصميم','مسارات ودروس وتدريب واختبارات', "H.courseGo('design')"],
+    ['منهج البحث العلمي','من الملاحظة إلى الورقة المنشورة: دروس وتدريب واختبارات', "H.courseGo('research')"],
     ['مختبر التصميم','لوح متجه ومحرر صور', "H.go('design');H.secSub('design','lab')"],
     ['محرر الصور','قص وقناع وفرشاة', "H.go('design');H.secSub('design','images')"],
     ['التخطيط والنشر','مقاسات وشبكة أعمدة وتصدير', "H.go('design');H.secSub('design','layout')"],
@@ -24165,7 +24176,7 @@ var W1 = (function(){
       if(v === 'pin') return;
       var q = v === 'quran' ? (state.qtab || '') : '';
       var id = (v === 'german' && typeof DEUI !== 'undefined' && DEUI && DEUI.lesson) ? String(DEUI.lesson) : '';
-      var sub = (v === 'design' && typeof SECSTATE !== 'undefined' && SECSTATE && SECSTATE.design) ? String(SECSTATE.design.sub || '') : '';
+      var sub = (v === 'design' && typeof SECSTATE !== 'undefined' && SECSTATE && SECSTATE.design) ? String(SECSTATE.design.sub || '') : v === 'research' && state.rtab === 'course' ? 'course' : '';
       if(v === 'quran' && q === 'mushaf'){ try{ store.set('q_last', { page: parseInt(state.page, 10) || 1, at: Date.now() }); }catch(e){} }
       var sig = v + '|' + q + '|' + id + '|' + sub;
       if(sig === lastSig) return;
@@ -24185,7 +24196,7 @@ var W1 = (function(){
   W1.frame = function(win){
     try{
       var u = win.location.pathname + win.location.hash, rec = sget(LAST_KEY, null);
-      if(rec && rec.v === 'design' && rec.sub === 'course' && state.view === 'design' && /^\/course\.html/.test(u)){
+      if(rec && (rec.v === 'design' || rec.v === 'research') && rec.sub === 'course' && state.view === rec.v && /^\/course\.html/.test(u)){
         var ch = win.document.querySelector('h1'); rec.u = win.location.hash.slice(1); rec.n = ch && /\/\d/.test(rec.u) ? String(ch.textContent || '').trim().slice(0, 80) : ''; rec.at = Date.now(); store.set(LAST_KEY, rec); return;
       }
       if(!rec || rec.v !== 'german' || state.view !== 'german' || !/^\/german(-games)?\.html/.test(u)) return;
@@ -24239,9 +24250,9 @@ var W1 = (function(){
         var gid = clean(lv.id);
         act = "H.go('german');H.deGoLesson('" + gid + "')"; go = function(){ H.go('german'); H.deGoLesson(gid); };
         lab = deTitle(gid) || lab + ' · ' + gid;
-      } else if(vv === 'design' && lv.sub === 'course'){
-        var cu = String(lv.u || 'design').replace(/[^a-z0-9\/]/g, '');
-        act = "H.courseGo('" + cu + "')"; go = function(){ H.courseGo(cu); }; lab = lv.n || 'منهج التصميم';
+      } else if((vv === 'design' || vv === 'research') && lv.sub === 'course'){
+        var cu = String(lv.u || vv).replace(/[^a-z0-9\/]/g, '');
+        act = "H.courseGo('" + cu + "')"; go = function(){ H.courseGo(cu); }; lab = lv.n || COURSES[vv].name;
       } else if(vv === 'design' && lv.sub){
         var dsub = clean(lv.sub); lab = labName(dsub) || lab;
         act = "H.p1OpenLab('" + dsub + "')"; go = function(){ H.p1OpenLab(dsub); };
@@ -25500,14 +25511,16 @@ function learningOverviewHtml(){
     ei.next ? { t:tt ? esc2(tt) : 'الوحدة ' + num(ei.next.idx), s:'<span dir="ltr">' + esc2(ei.next.lv.toUpperCase()) + '</span> · الوحدة ' + num(ei.next.idx) + ' من ١٢', act:"H.w2LearnOpen('en','trainer')", a:ei.started ? 'تابع' : 'ابدأ' } : { t:'التدريب', s:'للمراجعة والتثبيت', act:"H.w2LearnOpen('en','trainer')", a:'افتح' },
     EN_LEVELS.map(function(L){ var b = ei.byLvl[L[0]] || { done:0, total:12 }; return [esc2(String(L[1]).split(' / ')[0]), b.done, b.total]; }),
     [['كل الوحدات', "H.go('english')"], ['الاختبار', "H.w2LearnOpen('en','exam')"]]);
-  var ci = courseInfo('design'), cn = ci.next;
-  h += lang('التصميم', 'من المبتدئ إلى المتقدم', ci.passed ? 'اجتزت ' + num(ci.passed) + ' من ' + num(ci.total) + ' درساً' + (ci.mastered ? '، وأتقنت ' + num(ci.mastered) : '') : num(ci.total) + ' درساً', cn ? (ci.began ? 'الدرس التالي' : 'ابدأ من هنا') : 'اجتزت كل الدروس',
-    cn ? { t:esc2(cn.t), s:esc2(cn.track), act:"H.courseGo('" + cn.at + "')", a:ci.began ? 'تابع' : 'ابدأ' } : { t:'ثبّت ما تعلمته', s:'مراجعات واختبارات المسارات', act:"H.courseGo('design')", a:'افتح' },
+  [['design', 'التصميم', 'من المبتدئ إلى المتقدم', ['المعامل', "H.p1OpenLab('lessons')"]], ['research', 'البحث العلمي', 'من الملاحظة إلى النشر', ['أدوات البحث', "H.go('research');H.rTab('tools')"]]].forEach(function(c){
+  var ci = courseInfo(c[0]), cn = ci.next;
+  h += lang(c[1], c[2], ci.passed ? 'اجتزت ' + num(ci.passed) + ' من ' + num(ci.total) + ' درساً' + (ci.mastered ? '، وأتقنت ' + num(ci.mastered) : '') : num(ci.total) + ' درساً', cn ? (ci.began ? 'الدرس التالي' : 'ابدأ من هنا') : 'اجتزت كل الدروس',
+    cn ? { t:esc2(cn.t), s:esc2(cn.track), act:"H.courseGo('" + cn.at + "')", a:ci.began ? 'تابع' : 'ابدأ' } : { t:'ثبّت ما تعلمته', s:'مراجعات واختبارات المسارات', act:"H.courseGo('" + c[0] + "')", a:'افتح' },
     ci.tracks.map(function(k){ return [esc2(k.name), k.passed, k.total]; }),
-    [['كل المسارات', "H.courseGo('design')"], ['المعامل', "H.p1OpenLab('lessons')"]]);
+    [['كل المسارات', "H.courseGo('" + c[0] + "')"], c[3]]);
+  });
   var rl = typeof R_LEVELS !== 'undefined' && Array.isArray(R_LEVELS) ? R_LEVELS : null, rd = Array.isArray(state.rLvlDone) ? state.rLvlDone : (sg('r_lvldone', []) || []), rn = rl && rl.filter(function(L){ return rd.indexOf(L.id) < 0; })[0], mi = manhajInfo();
   h += '<section class="w2-lsec"><div class="w2-sh"><h2 class="w2-sh-t">مجالات في عوالمها</h2></div><ul class="hm-ms">' +
-    hmMeasure('البحث العلمي' + (rn ? '، التالي: ' + rn.title : ''), rd.length, rl ? rl.length : 8, "H.go('research');H.rTab('learn')", 'أنهيت ' + num(rd.length) + ' من ' + num(rl ? rl.length : 8) + ' مستويات') +
+    hmMeasure('مستويات البحث' + (rn ? '، التالي: ' + rn.title : ''), rd.length, rl ? rl.length : 8, "H.go('research');H.rTab('learn')", 'أنهيت ' + num(rd.length) + ' من ' + num(rl ? rl.length : 8) + ' مستويات') +
     hmMeasure('التجويد والمتون', mi.passed, mi.total, "H.nav('q:manhaj')", 'اجتزت ' + num(mi.passed) + ' من ' + num(mi.total) + ' باباً') + '</ul></section>';
   h += '<section class="w2-lsec"><div class="w2-sh"><h2 class="w2-sh-t">مراجعة مستحقة</h2></div>' + (due.length ? '<ul class="hm-ms">' + due.map(function(d){ return hmMeasure(d.name, 0, 0, d.act, d.text); }).join('') + '</ul>' : '<p class="hm-none">لا شيء مستحق اليوم.</p>') +
     '<div class="hm-w-p">' + hmLink("H.go('cards')", 'افتح البطاقات') + hmLink("H.go('progresscenter')", 'التقدّم والأهداف') + '</div></section>';
@@ -25585,7 +25598,7 @@ function domainStats(){
     q: { read: pagesRead, totalPages: TOTAL_PAGES, todayPages: todayPages, target: w.target, days: w.keys.length, mem: hi.mem, memDue: hi.due.length, mh: mi.passed, mhTotal: mi.total, mhDays: mi.days, notes: notesN },
     de: ds, en: ei,
     r: { lv: lvDone, lvTotal: 8, plan: plDone, planTotal: 12, papers: ppDone, papersTotal: 5, refs: refs },
-    dg: dg, labs: labs, dc: courseInfo('design')
+    dg: dg, labs: labs, dc: courseInfo('design'), rc: courseInfo('research')
   };
 }
 function progOverview(D){
@@ -25595,7 +25608,7 @@ function progOverview(D){
   h += '<div class="w2-card"><span class="w2-ck">التجويد والمتون</span><b class="w2-cv">' + num(D.q.mh) + ' / ' + num(D.q.mhTotal) + '</b><span class="w2-cs">أيام الخطة ' + num(D.q.mhDays) + '</span>' + w2Src('hatoomi.manhaj_quiz · hatoomi.manhaj_plan') + '</div>';
   h += '<div class="w2-card"><span class="w2-ck">الألمانية</span><b class="w2-cv">' + num(D.de.done) + ' / ' + num(D.de.total) + '</b><span class="w2-cs">متقن ' + num(D.de.mastered) + ' · مدرب ' + num(D.de.trainerDone) + '/' + num(D.de.trainerTotal) + '</span>' + w2Src('hatoomi.deProg · hatoomi-german.v1') + '</div>';
   h += '<div class="w2-card"><span class="w2-ck">الإنجليزية</span><b class="w2-cv">' + num(D.en.done) + ' / ' + num(D.en.total) + '</b><span class="w2-cs">وحدات بدأت ' + num(D.en.started) + ' · كلمات ' + num(D.en.cards) + '</span>' + w2Src('hatoomi-english-trainer.v1') + '</div>';
-  h += '<div class="w2-card"><span class="w2-ck">البحث العلمي</span><b class="w2-cv">' + num(D.r.lv) + ' / ' + num(D.r.lvTotal) + '</b><span class="w2-cs">خطة ' + num(D.r.plan) + '/' + num(D.r.planTotal) + ' · أوراق ' + num(D.r.papers) + '/' + num(D.r.papersTotal) + ' · مراجع ' + num(D.r.refs) + '</span>' + w2Src('hatoomi.r_lvldone · hatoomi.r_plan12done') + '</div>';
+  h += '<div class="w2-card"><span class="w2-ck">البحث العلمي</span><b class="w2-cv">' + num(D.r.lv) + ' / ' + num(D.r.lvTotal) + '</b><span class="w2-cs">دروس المنهج ' + num(D.rc.passed) + '/' + num(D.rc.total) + ' · خطة ' + num(D.r.plan) + '/' + num(D.r.planTotal) + ' · أوراق ' + num(D.r.papers) + '/' + num(D.r.papersTotal) + ' · مراجع ' + num(D.r.refs) + '</span>' + w2Src('hatoomi.r_lvldone · hatoomi.course.v1 · hatoomi.r_plan12done') + '</div>';
   h += '<div class="w2-card"><span class="w2-ck">التصميم</span><b class="w2-cv">' + num(D.dc.passed) + ' / ' + num(D.dc.total) + '</b><span class="w2-cs">متقن ' + num(D.dc.mastered) + ' · ملخصات ' + num(D.dg.passed) + '/' + num(D.dg.total) + ' · واجبات ' + num(D.dg.hwDone) + '/' + num(D.dg.hwTotal) + ' · مشاريع محفوظة ' + num(D.labs) + '</span>' + w2Src('hatoomi.course.v1 · hatoomi.sec_* · hatoomi.designlab.*') + '</div>';
   return h + '</div>';
 }
@@ -25605,7 +25618,7 @@ function progDomains(D){
     ['القرآن', 'bookopen', [['صفحات قرأتها', num(D.q.read) + ' / ' + num(D.q.totalPages)], ['ورد اليوم', num(D.q.todayPages) + ' / ' + num(D.q.target)], ['أيام فيها ورد', num(D.q.days)], ['آيات محفوظة', num(D.q.mem)], ['أبواب تجويد مجتازة', num(D.q.mh) + ' / ' + num(D.q.mhTotal)]], 'hatoomi.pagesRead · hatoomi.wird · hatoomi.hifz · hatoomi.manhaj_quiz'],
     ['التعلّم', 'layers', [['أبواب المنهج المجتازة', num(D.q.mh) + ' / ' + num(D.q.mhTotal)], ['أيام خطة المنهج', num(D.q.mhDays)], ['ملاحظات على الآيات', num(D.q.notes)]], 'hatoomi.manhaj_quiz · hatoomi.manhaj_plan · hatoomi.ayahNotes'],
     ['اللغة', 'globe', [['الألمانية — دروس منجزة', num(D.de.done) + ' / ' + num(D.de.total)], ['الألمانية — متقن', num(D.de.mastered)], ['الألمانية — مدرب', num(D.de.trainerDone) + ' / ' + num(D.de.trainerTotal)], ['الإنجليزية — وحدات', num(D.en.done) + ' / ' + num(D.en.total)], ['الإنجليزية — كلمات', num(D.en.cards)]], 'hatoomi.deProg · hatoomi-german.v1 · hatoomi-english-trainer.v1'],
-    ['البحث', 'flask', [['مستويات', num(D.r.lv) + ' / ' + num(D.r.lvTotal)], ['أوراق', num(D.r.papers) + ' / ' + num(D.r.papersTotal)], ['خطة ١٢ أسبوعاً', num(D.r.plan) + ' / ' + num(D.r.planTotal)], ['مراجع محفوظة', num(D.r.refs)]], 'hatoomi.r_lvldone · hatoomi.rPaperDone · hatoomi.r_plan12done · hatoomi.r_saved'],
+    ['البحث', 'flask', [['دروس المنهج المجتازة', num(D.rc.passed) + ' / ' + num(D.rc.total)], ['مستويات', num(D.r.lv) + ' / ' + num(D.r.lvTotal)], ['أوراق', num(D.r.papers) + ' / ' + num(D.r.papersTotal)], ['خطة ١٢ أسبوعاً', num(D.r.plan) + ' / ' + num(D.r.planTotal)], ['مراجع محفوظة', num(D.r.refs)]], 'hatoomi.course.v1 · hatoomi.r_lvldone · hatoomi.rPaperDone · hatoomi.r_plan12done · hatoomi.r_saved'],
     ['الإبداعي', 'palette', [['دروس المنهج المجتازة', num(D.dc.passed) + ' / ' + num(D.dc.total)], ['ملخصات التصميم المجتازة', num(D.dg.passed) + ' / ' + num(D.dg.total)], ['واجبات التصميم', num(D.dg.hwDone) + ' / ' + num(D.dg.hwTotal)], ['مشاريع مختبر محفوظة', num(D.labs)]], 'hatoomi.course.v1 · hatoomi.sec_* · hatoomi.designlab.*']
   ];
   var h = '';
@@ -25628,7 +25641,8 @@ function progGoals(D){
     ['الألمانية', D.de.done, D.de.total, 'درس', "H.go('german')", 'hatoomi.deProg'],
     ['الإنجليزية', D.en.done, D.en.total, 'وحدة', "H.go('english')", 'hatoomi-english-trainer.v1'],
     ['خطة البحث ١٢ أسبوعاً', D.r.plan, D.r.planTotal, 'أسبوع', "H.go('research')", 'hatoomi.r_plan12done'],
-    ['منهج التصميم', D.dc.passed, D.dc.total, 'درس', "H.courseGo('design')", 'hatoomi.course.v1']
+    ['منهج التصميم', D.dc.passed, D.dc.total, 'درس', "H.courseGo('design')", 'hatoomi.course.v1'],
+    ['منهج البحث العلمي', D.rc.passed, D.rc.total, 'درس', "H.courseGo('research')", 'hatoomi.course.v1']
   ];
   derived.forEach(function(g){
     h += '<div class="w2-card"><span class="w2-ck">' + g[0] + '</span><b class="w2-cv">' + num(g[1]) + ' / ' + num(g[2]) + ' ' + g[3] + '</b>' + bar(pctOf(g[1], g[2])) +
@@ -26020,7 +26034,7 @@ function hmWorlds(){
   var acts = { quran:"H.nav('q:hub')", learn:"H.go('learning')", research:"H.go('research')", create:"H.go('design')", day:"H.go('taskscenter')" };
   var pick = { quran:[['المصحف',"H.nav('q:mushaf')"],['التسميع',"H.nav('q:tashmi')"],['الحفظ',"H.nav('q:hifz')"],['التجويد والمتون',"H.nav('q:manhaj')"],['التفسير',"H.nav('q:tafsir')"],['الأذكار',"H.go('adhkar')"]],
     learn:[['الألمانية',"H.go('german')"],['الإنجليزية',"H.go('english')"],['البطاقات',"H.go('cards')"]],
-    research:[['المستويات',"H.go('research');H.rTab('learn')"],['سؤال البحث',"H.go('research');H.rTab('pico')"],['المكتبة',"H.go('research');H.rTab('library')"]],
+    research:[['منهج البحث',"H.courseGo('research')"],['المستويات',"H.go('research');H.rTab('learn')"],['سؤال البحث',"H.go('research');H.rTab('pico')"],['المكتبة',"H.go('research');H.rTab('library')"]],
     create:[['منهج التصميم',"H.courseGo('design')"],['الاستوديو',"H.p1OpenLab('lessons')"],['مختبر التصميم',"H.p1OpenLab('lab')"],['محرر الصور',"H.p1OpenLab('images')"],['الفيديو',"H.p1OpenLab('video')"]],
     day:[['المهام',"H.go('taskscenter')"],['السكرتير',"H.go('secretary')"],['التقدّم والأهداف',"H.go('progresscenter')"]] };
   return '<section class="hm-sec hm-index" aria-labelledby="hmWT"><h2 class="hm-h" id="hmWT">العوالم</h2>' + W.filter(function(w){ return acts[w.id]; }).map(function(w){
@@ -26039,6 +26053,7 @@ function hmMargin(){
   if(ds.trainerDone) h += hmMeasure('تدريب الألمانية', ds.trainerDone, ds.trainerTotal, "H.go('german')");
   if(ei.done) h += hmMeasure('وحدات الإنجليزية', ei.done, ei.total, "H.go('english')");
   var ci = courseInfo('design'); if(ci.passed) h += hmMeasure('دروس التصميم', ci.passed, ci.total, "H.courseGo('design')");
+  ci = courseInfo('research'); if(ci.passed) h += hmMeasure('دروس البحث', ci.passed, ci.total, "H.courseGo('research')");
   h += '</ul></section>';
   h += '<section><h2 class="hm-mh">مراجعة مستحقة</h2>' + (due.length ? '<ul class="hm-ms">' + due.map(function(d){ return hmMeasure(d.name, 0, 0, d.act, d.text); }).join('') + '</ul>' : '<p class="hm-none">لا شيء مستحق اليوم.</p>') + '</section>';
   var days = lastDays(7).map(function(k){ return { k:k, n:(w.days[k] || []).length }; }), top = Math.max.apply(null, days.map(function(d){ return d.n; }).concat([wt]));
@@ -26068,7 +26083,7 @@ function shellNote(world){
   if(world === 'quran'){ var pg = parseInt(sg('page', 1), 10) || 1; return pg > 1 ? { k:'وقفت عند', t:'صفحة ' + num(pg), act:"H.p1Resume('quran'," + pg + ")", pct:pg / 6.04 } : null; }
   if(world === 'learn'){ var ds = deStats(); return ds.next && ds.done ? { k:'الدرس التالي', t:String(ds.next.title || ''), act:"H.w2DeLesson('" + String(ds.next.id).replace(/[^a-z0-9_]/gi, '') + "')", pct:ds.done / ds.total * 100 } : null; }
   if(world === 'create'){ var cc = courseInfo('design'); if(cc.began && cc.next) return { k:'الدرس التالي', t:cc.next.t, act:"H.courseGo('" + cc.next.at + "')", pct:cc.passed / cc.total * 100 }; var l = W1.labs()[0]; return l ? { k:'آخر مشروع', t:l.name, act:"H.p1OpenLab('" + l.sub + "')" } : null; }
-  if(world === 'research'){ var q = resProj().question; return q ? { k:'سؤال بحثك', t:q, act:"H.go('research')" } : null; }
+  if(world === 'research'){ var rc = courseInfo('research'); if(rc.began && rc.next) return { k:'الدرس التالي', t:rc.next.t, act:"H.courseGo('" + rc.next.at + "')", pct:rc.passed / rc.total * 100 }; var q = resProj().question; return q ? { k:'سؤال بحثك', t:q, act:"H.go('research')" } : null; }
   if(world === 'day'){ var o = focusCounts().today.length; return o ? { k:'مستحق اليوم', t:hmCount(o, 'مهمة واحدة', 'مهمتان', 'مهام', 'مهمة'), act:"H.go('taskscenter');H.tcTab('focus')" } : null; }
   return null;
 }

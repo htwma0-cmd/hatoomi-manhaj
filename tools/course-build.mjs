@@ -25,7 +25,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), check = process.argv.includes('--check');
 const COURSES = {
-  design: { name: 'منهج التصميم', desc: 'من أول خط ترسمه إلى مجلة وتطبيق من نظام واحد. كل درس: شرح قصير، ومثال محلول، وتدريب، وتطبيق في المعمل، واختبار.', labs: { vector: 'معمل المتجهات', layout: 'معمل التخطيط', motion: 'معمل الموشن', colors: 'مختبر الألوان', type: 'مقياس الخطوط', images: 'محرر الصور', video: 'معمل الفيديو', '3d': 'المعمل ثلاثي الأبعاد', lab: 'مختبر التصميم' } }
+  design: { name: 'منهج التصميم', hint: 'تباين، شبكة، تشكيل', desc: 'من أول خط ترسمه إلى مجلة وتطبيق من نظام واحد. كل درس: شرح قصير، ومثال محلول، وتدريب، وتطبيق في المعمل، واختبار.', labs: { vector: 'معمل المتجهات', layout: 'معمل التخطيط', motion: 'معمل الموشن', colors: 'مختبر الألوان', type: 'مقياس الخطوط', images: 'محرر الصور', video: 'معمل الفيديو', '3d': 'المعمل ثلاثي الأبعاد', lab: 'مختبر التصميم' } },
+  research: { name: 'منهج البحث العلمي', hint: 'عينة، تحيز، فترة الثقة', desc: 'من ملاحظة في يومك إلى ورقة يقرؤها الناس. كل درس: شرح قصير، ومثال محلول، وتدريب، وتطبيق في أدوات البحث، واختبار.', labs: { pico: 'أداة PICO', lit: 'الأدبيات', papers: 'الأوراق المشروحة', library: 'المكتبة', calc: 'الحاسبات', pci: 'محوّل p↔CI', imradgen: 'مولّد IMRAD', chk: 'قوائم التحقق', cite: 'مولّد الاقتباس', templates: 'القوالب', prompts: 'البرومبتات' } }
 };
 const LEVELS = ['مبتدئ', 'متوسط', 'متقدم'];
 
@@ -133,7 +134,7 @@ for (const [id, c] of Object.entries(COURSES)) {
   const parts = fs.readdirSync(dir).filter(f => f.endsWith('.txt')).sort((a, b) => parseInt(a) - parseInt(b)).map(f => parse(path.join(dir, f), c, figs));
   const tracks = parts.map(p => p.track), errs = parts.flatMap(p => p.errs).concat(more(dir, c, tracks, figs)); errs.forEach(e => console.log('  ' + e));
   const used = new Set(JSON.stringify(tracks).match(/\["f","\w+"/g)?.map(x => x.slice(6, -1))); [...figs].filter(f => !used.has(f)).forEach(f => console.log('  figure drawn but not used: ' + f));
-  const all = tracks.flatMap(t => t.lessons), out = JSON.stringify({ id, name: c.name, desc: c.desc, labs: c.labs, tracks }), file = path.join(root, 'src', `course-${id}.json`);
+  const all = tracks.flatMap(t => t.lessons), out = JSON.stringify({ id, name: c.name, desc: c.desc, hint: c.hint, labs: c.labs, tracks }), file = path.join(root, 'src', `course-${id}.json`);
   console.log(`${id}: ${tracks.length} tracks, ${all.length} lessons, ${all.reduce((s, l) => s + l.q.length, 0)} questions, ${all.reduce((s, l) => s + l.try.length, 0)} exercises, ${all.reduce((s, l) => s + l.min, 0)} minutes, ${Math.round(out.length / 1024)}K characters, ${errs.length} errors`);
   names[id] = { name: c.name, tracks: tracks.map(t => [t.id, t.name, t.level, t.lessons.map(l => l.t)]) };
   if (errs.length) { failed = 1; continue; }
