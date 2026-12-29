@@ -1,199 +1,216 @@
 /* ============================================================
-   The three designs of Hatoomi on phone and desktop. Needs tokens.css and desktop.css. Load it in
-   <head>, without defer: the design is then on <html> before the first paint.
+   The shell of Hatoomi: where you are, what belongs here, and the way to every other place.
+   Needs tokens.css and desktop.css. index.html carries a copy of this file inside
+   <script id="desktopjs-inline">, written by tools/shell-sync.mjs. Edit this file, never the copy.
 
-   What it does
-   - Reads the design the person chose, "b" (default), "a" or "c", from the app's own settings
-     (u9_desk, stored as hatoomi.u9_desk) and writes it to <html data-desk>.
-   - Once the app is unlocked, builds one menu with every section. From 1024px it stands beside the
-     page (html.desk-on). Below that it is a drawer (html.desk-phone), opened by a button that is
-     added to the bar at the top of each page.
-   - Changes one screen of the app, the home page: what to do today and a door to every section
-     take the place of the long list. Everything else stands beside #app and calls the app's own
-     H.go and H.nav.
-   - Gives the pages that open in a frame (cards, tasks, German, English, adhkar, secretary) the
-     colours, corners and font of the app around them. Their own files stay as they are.
+   One list of worlds (WORLDS) feeds every kind of navigation:
+     rail     from 768px: the worlds, written in ink at the side where Arabic starts
+     margin   from 1024px: the places of the world you stand in, and its own "carry on" line
+     strip    below 1024px: the same places in one row under the top bar
+     map      on a phone: every world and place on one sheet, opened by "المزيد"
 
-   From outside: HDesk.theme() reads the design, HDesk.set('a') changes and saves it,
-   HDesk.menu() opens the drawer on a phone.
+   The app tells the shell where it is: HDesk.at(view, sub), on every render, before the page is
+   written. The shell puts the world on <html data-world> and the tokens give it its ink.
+
+   Also here: the order of the tabs inside the sections, the cards that are due today, and the
+   colours of the pages that open in a frame (their own files stay as they are).
    ============================================================ */
 (function () {
   'use strict';
   if (window.HDesk) return;
-  var KEY = 'hatoomi.u9_desk', THEMES = ['b', 'a', 'c'];
-  var root = document.documentElement, wide = window.matchMedia('(min-width:1024px)');
+  var root = document.documentElement;
+  var wide = window.matchMedia('(min-width:1024px)'), mid = window.matchMedia('(min-width:768px)');
+  root.dataset.desk = 'b'; /* read by the labs, which ask the app which design it wears */
 
   function read(key, fallback) { try { var v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } }
-  function theme() { var t = read(KEY, 'b'); return THEMES.indexOf(t) < 0 ? 'b' : t; }
-  function paint() { var t = theme(); if (root.dataset.desk !== t) root.dataset.desk = t; }
-  paint();
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function el(html) { var t = document.createElement('template'); t.innerHTML = html; return t.content.firstChild; }
+  function num(n) { return Number(n).toLocaleString('ar-EG'); }
 
-  /* ---------- Places ----------
-     id: how the place is recognised, view or view:quran tab. go: what a press calls */
-  var P = {
-    home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', book: 'M4 5.2A2.2 2.2 0 0 1 6.2 3H20v18H6.2A2.2 2.2 0 0 1 4 18.8zM8 3v18M12 8h4M12 12h4',
-    grid: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z', pen: 'M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4',
-    cards: 'M4 7h12v14H4zM8 7V3h12v14h-4', check: 'M4 4h16v16H4zM8 12l3 3 5-6', gear: 'M4 7h8M16 7h4M4 17h4M12 17h8M16 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM12 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
-    talk: 'M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5', letter: 'M5 19 11 5h2l6 14M7.5 14h9', flask: 'M9 3h6M10 3v6L4.5 19a1.4 1.4 0 0 0 1.2 2h12.6a1.4 1.4 0 0 0 1.2-2L14 9V3M7.5 15h9',
-    beads: 'M12 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM12 18v3M9.5 21h5', agenda: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h3M8 17h6', menu: 'M4 6h16M4 12h16M4 18h16', shut: 'M6 6l12 12M18 6 6 18',
-    find: 'M16.5 16.5 21 21M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z'
+  /* ---------- The worlds ----------
+     A place is [id, name, what a press does]. The id is the view, or the view's letter and its part:
+     q: the Quran, r: research, d: design, s: settings. A place whose id starts with ! opens a tool
+     over the page and is never "the current page" */
+  var ICON = {
+    home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+    quran: 'M12 6.5C10 5 7.500 4.500 4 4.500v13.500c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4.500c-3.500 0-6 .5-8 2zM12 6.500V20',
+    learn: 'M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5',
+    research: 'M9 3h6M10 3v6L4.500 19a1.400 1.400 0 0 0 1.200 2h12.600a1.400 1.400 0 0 0 1.200-2L14 9V3M7.500 15h9',
+    create: 'M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4',
+    day: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8.500 15.500l2.200 2 4.300-4.500',
+    settings: 'M4 7h8M16 7h4M4 17h4M12 17h8M16 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM12 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
+    more: 'M4 6h16M4 12h16M4 18h10', shut: 'M6 6l12 12M18 6 6 18'
   };
-  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + P[n] + '"/></svg>'; }
+  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICON[n] + '"/></svg>'; }
   function go(v) { return function (H) { H.go(v); }; }
   function nav(q) { return function (H) { H.nav('q:' + q); }; }
-  function set(sec) { return function (H) { H.go('settings'); H.uiSet(sec); }; }
-  /* Every section. The doors of the Quran stand under it */
-  var MENU = [
-    ['home', 'الرئيسية', 'home', go('home')], ['quran', 'القرآن', 'book', nav('hub')],
-    ['german', 'الألمانية', 'letter', go('german')], ['english', 'الإنجليزية', 'talk', go('english')], ['research', 'البحث العلمي', 'flask', go('research')], ['design', 'التصميم', 'pen', go('design')],
-    ['cards', 'البطاقات', 'cards', go('cards')], ['tasks', 'المهام', 'check', go('tasks')], ['adhkar', 'الأذكار', 'beads', go('adhkar')], ['secretary', 'السكرتير', 'agenda', go('secretary')]
+  function res(t) { return function (H) { if (here.view !== 'research') H.go('research'); H.rTab(t); }; }
+  function lab(t) { return function (H) { if (here.view !== 'design') H.go('design'); H.secSub('design', t); }; }
+  function set(s) { return function (H) { if (here.view !== 'settings') H.go('settings'); H.uiSet(s); }; }
+  var WORLDS = [
+    { id: 'home', name: 'الرئيسية', go: go('home'), parts: [] },
+    { id: 'quran', name: 'القرآن', go: nav('hub'), parts: [
+      ['', [['q:hub', 'مركز القرآن', nav('hub')]]],
+      ['قراءة', [['q:mushaf', 'المصحف', nav('mushaf')], ['!color', 'المصحف الملوّن', function (H) { H.openColoredMushaf(); }], ['q:tafsir', 'التفسير', nav('tafsir')], ['!find', 'البحث في الآيات', function (H) { H.qSearchOpen(); }]]],
+      ['حفظ وإتقان', [['q:tashmi', 'التسميع', nav('tashmi')], ['q:hifz', 'الحفظ', nav('hifz')], ['q:manhaj', 'التجويد والمتون', nav('manhaj')]]],
+      ['متابعة', [['q:khatma', 'الختمات', nav('khatma')], ['q:progress', 'تقدّمي', nav('progress')], ['adhkar', 'الأذكار', go('adhkar')]]]] },
+    { id: 'learn', name: 'التعلّم', go: go('learning'), parts: [
+      ['', [['learning', 'رحلة التعلّم', go('learning')]]],
+      ['اللغات', [['german', 'الألمانية', go('german')], ['english', 'الإنجليزية', go('english')]]],
+      ['تثبيت', [['cards', 'البطاقات', go('cards')]]]] },
+    { id: 'research', name: 'البحث', full: 'البحث العلمي', go: go('research'), parts: [
+      ['تعلّم المنهج', [['r:learn', 'المستويات', res('learn')], ['r:papers', 'اقرأ معي', res('papers')], ['r:plan', 'خطة ١٢ أسبوع', res('plan')]]],
+      ['اعمل بحثك', [['r:pico', 'سؤال البحث PICO', res('pico')], ['r:lit', 'الأدبيات', res('lit')], ['r:tools', 'الأدوات', res('tools')], ['r:library', 'المكتبة', res('library')]]]] },
+    { id: 'create', name: 'الإبداع', go: go('design'), parts: [
+      ['تعلّم', [['d:lessons', 'دروس التصميم', lab('lessons')], ['d:colors', 'مختبر الألوان', lab('colors')], ['d:type', 'مقياس الخطوط', lab('type')]]],
+      ['الاستوديو', [['d:lab', 'مختبر التصميم', lab('lab')], ['d:images', 'محرر الصور', lab('images')], ['d:vector', 'المتجهات', lab('vector')], ['d:layout', 'التخطيط والنشر', lab('layout')], ['d:motion', 'الموشن', lab('motion')], ['d:video', 'الفيديو', lab('video')], ['d:3d', 'ثلاثي الأبعاد', lab('3d')]]]] },
+    { id: 'day', name: 'يومي', go: go('taskscenter'), parts: [
+      ['', [['taskscenter', 'مركز المهام', go('taskscenter')], ['tasks', 'قائمة اليوم', go('tasks')], ['secretary', 'السكرتير', go('secretary')]]],
+      ['نظرة للخلف', [['progresscenter', 'التقدّم والأهداف', go('progresscenter')], ['usage', 'استخدام الهاتف', go('usage')]]]] },
+    { id: 'settings', name: 'الإعدادات', go: go('settings'), parts: [
+      ['', [['s:', 'كل الإعدادات', set(null)]]],
+      ['العرض', [['s:appearance', 'المظهر', set('appearance')], ['s:reading', 'القراءة', set('reading')], ['s:audio', 'الصوت', set('audio')], ['s:notify', 'الإشعارات', set('notify')]]],
+      ['بياناتك', [['s:privacy', 'الخصوصية والقفل', set('privacy')], ['s:data', 'الذاكرة والبيانات', set('data')], ['s:storage', 'التخزين دون اتصال', set('storage')], ['s:sync', 'المزامنة', set('sync')]]],
+      ['التطبيق', [['s:rules', 'القواعد', set('rules')], ['s:about', 'عن التطبيق', set('about')]]]] }
   ];
-  var QURAN = [['q:mushaf', 'المصحف', nav('mushaf')], ['q:tashmi', 'التسميع', nav('tashmi')], ['q:hifz', 'الحفظ', nav('hifz')], ['q:manhaj', 'التجويد', nav('manhaj')], ['q:tafsir', 'التفسير', nav('tafsir')], ['q:progress', 'تقدّمي', nav('progress')]];
-  var SETTINGS = ['settings', 'الإعدادات', 'gear', go('settings')];
-  /* Everything the search box can open: [label, where it lives, more words to match, call] */
-  var FIND = [
-    ['الرئيسية', '', 'البداية', go('home')], ['مركز القرآن', 'القرآن', '', nav('hub')], ['المصحف', 'القرآن', 'قراءة صفحة ورد', nav('mushaf')],
-    ['التسميع', 'القرآن', 'ميكروفون صوت', nav('tashmi')], ['الحفظ', 'القرآن', 'مراجعة حلقات', nav('hifz')],
-    ['التجويد والمتون', 'القرآن', 'منهج تحفة جزرية شاطبية مخارج احكام', nav('manhaj')], ['التفسير', 'القرآن', 'ترجمة ميسر ابن كثير', nav('tafsir')],
-    ['الختمات', 'القرآن', 'خطة ختمة', nav('khatma')], ['تقدّمي', 'القرآن', 'احصائيات علامات', nav('progress')],
-    ['البحث في الآيات', 'القرآن', 'اية سورة', function (H) { H.qSearchOpen(); }], ['الآية الملوّنة', 'القرآن', 'الوان تجويد', function (H) { H.openColoredMushaf(); }],
-    ['كل الأقسام', '', '', go('sections')], ['الألمانية', 'الأقسام', 'الماني german deutsch a1 a2 b1 b2 fsp', go('german')], ['البحث العلمي', 'الأقسام', 'pubmed اوراق احصاء', go('research')],
-    ['التصميم', 'الأقسام', 'الوان خطوط مختبر', go('design')],
-    ['البطاقات', 'الأقسام', 'مراجعة كلمات', go('cards')], ['مهامي اليومية', 'الأقسام', 'مهام تقويم', go('tasks')],
-    ['الإعدادات', '', '', go('settings')], ['المظهر', 'الإعدادات', 'ليلي فاتح داكن لون خط تخطيط الكمبيوتر', set('appearance')], ['القراءة', 'الإعدادات', 'خط تجويد', set('reading')],
-    ['الصوت', 'الإعدادات', 'قارئ سرعة تكرار', set('audio')], ['الإشعارات', 'الإعدادات', 'تنبيه تذكير', set('notify')], ['الخصوصية والقفل', 'الإعدادات', 'رمز سري بصمة', set('privacy')],
-    ['الذاكرة والبيانات', 'الإعدادات', 'نسخة احتياطية تصدير استيراد مسح', set('data')], ['التخزين والأوفلاين', 'الإعدادات', 'تنزيل', set('storage')], ['القواعد', 'الإعدادات', 'شاشة البداية', set('rules')], ['عن التطبيق', 'الإعدادات', 'اصدار تحديث', set('about')]
-  ];
-  /* Screens that came with version 1.3. An older copy of the app has no page for them, so they stay out of its search */
-  /* The English pages share one screen of the app. Until v1.6.2 the app chose the page; now the frame is sent there */
-  function english3(page) {
-    var H = window.H; if (!H) return; H.go('english'); if (H.v130EngTab) { H.v130EngTab(page); return; }
-    var f = document.querySelector('#app iframe[src*="/english-"]'), to = '/english-' + page + '.html';
-    if (f && f.getAttribute('src') !== to) f.src = to;
+  var LETTER = { quran: 'q', research: 'r', design: 'd', settings: 's' };
+  var WORLD_OF = { home: 'home', sections: 'home', quran: 'quran', adhkar: 'quran', learning: 'learn', german: 'learn', english: 'learn', cards: 'learn', research: 'research', design: 'create', taskscenter: 'day', tasks: 'day', secretary: 'day', progresscenter: 'day', usage: 'day', settings: 'settings', deskprev: 'settings' };
+  function places(w) { return w.parts.reduce(function (all, p) { return all.concat(p[1]); }, []); }
+  function world(id) { return WORLDS.filter(function (w) { return w.id === id; })[0] || WORLDS[0]; }
+  function locate(view, sub) {
+    var w = world(WORLD_OF[view]), key = LETTER[view] ? LETTER[view] + ':' + (sub || '') : view, all = places(w);
+    var p = all.filter(function (x) { return x[0] === key; })[0] || (view === 'research' ? all[0] : null);
+    return { view: view, world: w, place: p };
   }
-  var FIND13 = [
-    ['الإنجليزية', 'الأقسام', 'كورس انجليزي انقليزي english a1 a2 b1 b2 c1 ielts toefl ايلتس توفل', function () { english3('trainer'); }],
-    ['ألعاب الإنجليزية', 'الإنجليزية', 'لعبة انجليزي english games', function () { english3('games'); }],
-    ['السكرتير', 'الأقسام', 'سكرتيرك مواعيد تخطيط عادات ملاحظات تقارير secretary', go('secretary')],
-    ['المزامنة', 'الإعدادات', 'اقتران ربط جهاز كود sync', set('sync')],
-    ['الأذكار', 'الأقسام', 'اذكار مسبحة صباح مساء', go('adhkar')],
-    ['امتحانات الإنجليزية', 'الإنجليزية', 'ielts toefl awl امتحان english', function () { english3('exam'); }]
-  ];
-  function places() { return window.H && window.H.v130DeskPreview ? FIND.concat(FIND13) : FIND; }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-  /* One spelling for every way of typing the same word */
-  function plain(s) { return String(s).toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim(); }
 
-  /* ---------- The menu ---------- */
-  var side = null, box, menu, hits, found = [], veil, back = null;
-  function item(m, i) {
-    return '<li><button type="button" class="desk-item" data-place="' + m[0] + '"' + (i && i < 10 ? ' aria-keyshortcuts="Alt+' + i + '"' : '') + '>' + svg(m[2]) + '<span>' + m[1] + '</span>' + (i && i < 10 ? '<kbd aria-hidden="true">Alt ' + i + '</kbd>' : '') + '</button>' +
-      (m[0] === 'quran' ? '<ul class="desk-sub">' + QURAN.map(function (q) { return '<li><button type="button" class="desk-item" data-place="' + q[0] + '"><span>' + q[1] + '</span></button></li>'; }).join('') + '</ul>' : '') + '</li>';
+  /* ---------- Where the app is ---------- */
+  var here = locate('home', '');
+  function at(view, sub) {
+    here = locate(view, sub);
+    if (root.dataset.world !== here.world.id) root.dataset.world = here.world.id;
+  }
+  /* For the top bar: the world, and the place inside it when that is not the world's own first page */
+  function crumbs(view, sub) {
+    var h = locate(view, sub), first = places(h.world)[0], inside = h.place && (h.place !== first || h.world.id === 'research' || h.world.id === 'create');
+    return { world: h.world.full || h.world.name, id: h.world.id, place: view === 'sections' ? 'كل الأقسام' : inside ? h.place[1] : '' };
+  }
+
+  /* ---------- Rail, margin, map ---------- */
+  var side = null, margin, map, veil, back = null, painted = '';
+  function placeBtn(p) { return '<li><button type="button" class="desk-item" data-place="' + p[0] + '">' + esc(p[1]) + '</button></li>'; }
+  function partsHtml(w) {
+    return w.parts.map(function (p) { return '<li class="desk-part">' + (p[0] ? '<p class="desk-count">' + p[0] + '</p>' : '') + '<ul>' + p[1].map(placeBtn).join('') + '</ul></li>'; }).join('');
   }
   function build() {
-    side = document.createElement('div'); side.className = 'desk-side'; side.hidden = true;
-    veil = document.createElement('div'); veil.className = 'desk-veil'; veil.hidden = true; veil.addEventListener('click', shut);
-    side.innerHTML = '<a class="desk-skip" href="#app">تخطَّ إلى المحتوى</a>' +
-      '<button type="button" class="desk-brand" aria-label="حتومي، الرئيسية">حتومي</button>' +
-      '<button type="button" class="desk-shut" aria-label="إغلاق القائمة">' + svg('shut') + '</button>' +
-      '<div class="desk-find" role="search">' + svg('find') + '<input type="text" aria-label="ابحث عن باب أو قسم أو مهمة" aria-keyshortcuts="Control+K" placeholder="ابحث" autocomplete="off" spellcheck="false" enterkeyhint="go"><kbd aria-hidden="true">Ctrl K</kbd></div>' +
-      '<div class="desk-hits"><p class="desk-count" role="status"></p><ul></ul></div>' +
-      '<nav class="desk-menu" aria-label="القائمة"><ul>' + MENU.map(function (m, i) { return item(m, i + 1); }).join('') + '</ul><ul class="desk-end">' + item(SETTINGS, 0) + '</ul></nav>';
-    document.body.insertBefore(side, document.body.firstChild); document.body.insertBefore(veil, side);
-    box = side.querySelector('input'); menu = side.querySelector('nav'); hits = side.querySelector('.desk-hits'); hits.hidden = true;
-    side.addEventListener('click', click);
-    side.addEventListener('keydown', keys);
-    box.addEventListener('input', search);
+    side = el('<div class="desk-side" hidden><a class="desk-skip" href="#app">تخطَّ إلى المحتوى</a>' +
+      '<nav class="desk-rail" aria-label="العوالم"><button type="button" class="desk-brand" data-world-go="home" aria-label="حتومي، الرئيسية">ح</button><ul>' +
+      WORLDS.map(function (w, i) { return '<li' + (w.id === 'settings' ? ' class="desk-end"' : '') + '><button type="button" class="desk-world" data-world-go="' + w.id + '" aria-keyshortcuts="Alt+' + (i + 1) + '" title="' + (w.full || w.name) + ' (Alt+' + (i + 1) + ')">' + svg(w.id) + '<span>' + w.name + '</span></button></li>'; }).join('') +
+      '</ul></nav><nav class="desk-margin" aria-label="محتويات العالم"></nav></div>');
+    margin = side.querySelector('.desk-margin');
+    veil = el('<div class="desk-veil" hidden></div>');
+    map = el('<div class="desk-map" role="dialog" aria-modal="true" aria-label="خريطة حتومي" hidden></div>');
+    document.body.insertBefore(side, document.body.firstChild); document.body.appendChild(veil); document.body.appendChild(map);
+    veil.addEventListener('click', function () { shut(); });
+    [side, map].forEach(function (box) { box.addEventListener('click', click); box.addEventListener('keydown', keys); });
   }
-  function open(fn) { var H = window.H; if (!H || !root.classList.contains('desk')) return; shut(1); box.value = ''; search(); fn(H); sync(); }
-  /* The drawer of the phone. It is a window over the page: the page behind cannot be reached until it closes */
-  function phone() { return root.classList.contains('desk-phone'); }
-  function drawer() {
-    if (!side || !phone() || !side.hidden) return;
-    back = document.activeElement; side.hidden = veil.hidden = false; root.classList.add('desk-open');
-    side.setAttribute('role', 'dialog'); side.setAttribute('aria-modal', 'true'); side.setAttribute('aria-label', 'القائمة');
-    document.getElementById('app').inert = true; mark(); side.scrollTop = 0; side.querySelector('.desk-shut').focus();
-    try { window.__hatDlgSync && window.__hatDlgSync(); } catch (e) {}
-  }
-  function shut(quiet) {
-    if (!root.classList.contains('desk-open')) return;
-    root.classList.remove('desk-open'); veil.hidden = true; side.hidden = phone(); document.getElementById('app').inert = false;
-    ['role', 'aria-modal', 'aria-label'].forEach(function (n) { side.removeAttribute(n); });
-    if (back && back.isConnected) back.focus({ preventScroll: true }); back = null;
-    if (!quiet) { try { window.__hatDlgSync && window.__hatDlgSync(); } catch (e) {} }
-  }
-  /* The app draws its bars anew on every render, so the button is put back each time */
-  function bars() {
-    document.querySelectorAll('#app :is(.topbar,.hscr-bar,.dlab-bar,.dtrain-bar)').forEach(function (b) {
-      var had = b.querySelector('.desk-open-btn'); if (!phone()) { if (had) had.remove(); return; } if (had) return;
-      var n = el('<button type="button" class="desk-open-btn iconbtn" aria-label="القائمة" aria-haspopup="dialog">' + svg('menu') + '</button>'); n.addEventListener('click', drawer); b.insertBefore(n, b.firstChild);
-    });
-  }
+  function press(fn) { var H = window.H; if (!H || !root.classList.contains('desk')) return; shut(1); fn(H); }
   function click(e) {
     var b = e.target.closest('button,a'); if (!b) return;
     if (b.classList.contains('desk-skip')) { e.preventDefault(); var app = document.getElementById('app'); app.tabIndex = -1; app.focus(); return; }
     if (b.classList.contains('desk-shut')) return shut();
-    if (b.classList.contains('desk-brand')) return open(MENU[0][3]);
-    if (b.dataset.hit) return open(found[+b.dataset.hit][3]);
-    var q = QURAN.filter(function (x) { return x[0] === b.dataset.place; })[0]; if (q) return open(q[2]);
-    var m = MENU.concat([SETTINGS]).filter(function (x) { return x[0] === b.dataset.place; })[0]; if (m) open(m[3]);
+    if (b.dataset.worldGo) return press(world(b.dataset.worldGo).go);
+    if (b.dataset.note) return; /* its own onclick */
+    var id = b.dataset.place; if (id === undefined) return;
+    WORLDS.some(function (w) { return places(w).some(function (p) { if (p[0] !== id) return false; press(p[2]); return true; }); });
   }
-  function search() {
-    var q = plain(box.value), words = q.split(' ');
-    menu.hidden = !!q; hits.hidden = !q; found = [];
-    if (!q) return;
-    var tasks = read('hatoomi.tasks', []);
-    found = places().concat((Array.isArray(tasks) ? tasks : []).map(function (t) { return [String(t && t.text || ''), t && t.done ? 'مهمة منجزة' : 'مهمة', '', go('home')]; }))
-      .map(function (f) { var name = plain(f[0]), all = name + ' ' + plain(f[1]) + ' ' + plain(f[2]); return { f: f, ok: name && words.every(function (w) { return all.indexOf(w) >= 0; }), first: name.indexOf(q) === 0 ? 0 : name.indexOf(q) > 0 ? 1 : 2 }; })
-      .filter(function (x) { return x.ok; }).sort(function (a, b) { return a.first - b.first; }).slice(0, 8).map(function (x) { return x.f; });
-    hits.querySelector('p').textContent = found.length ? 'النتائج: ' + found.length.toLocaleString('ar-EG') : 'لا توجد نتيجة';
-    hits.querySelector('ul').innerHTML = found.map(function (f, i) { return '<li><button type="button" class="desk-item" data-hit="' + i + '"><span>' + esc(f[0]) + (f[1] ? '<small>' + esc(f[1]) + '</small>' : '') + '</span></button></li>'; }).join('');
-  }
-  /* The app turns the page of the mushaf on left and right, wherever the focus is. Keys pressed in the menu stay in it */
+  /* The app turns the page of the mushaf on left and right, wherever the focus is. Keys pressed in the shell stay in it */
   function keys(e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     e.stopPropagation();
-    if (e.key === 'Escape' && box.value) { box.value = ''; search(); box.focus(); return; }
     if (e.key === 'Escape') return shut();
-    if (e.key === 'Tab' && phone()) { /* round and round inside the drawer */
-      var stops = [].filter.call(side.querySelectorAll('.desk-brand,.desk-shut,input,.desk-item'), function (x) { return x.offsetParent; }), first = stops[0], last = stops[stops.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    var box = e.currentTarget, all = [].filter.call(box.querySelectorAll('button'), function (b) { return b.offsetParent; }), i = all.indexOf(document.activeElement);
+    if (e.key === 'Tab' && box === map) { /* round and round inside the map */
+      if (e.shiftKey && i === 0) { e.preventDefault(); all[all.length - 1].focus(); } else if (!e.shiftKey && i === all.length - 1) { e.preventDefault(); all[0].focus(); }
       return;
     }
-    if (e.key === 'Enter' && e.target === box) { if (found.length) { e.preventDefault(); open(found[0][3]); } return; }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    var all = [box].concat([].filter.call(side.querySelectorAll('.desk-item'), function (b) { return b.offsetParent; }));
-    var i = all.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
-    if (i >= 0 && i < all.length) { e.preventDefault(); all[i].focus(); }
+    i += e.key === 'ArrowDown' ? 1 : -1; if (all[i]) { e.preventDefault(); all[i].focus(); }
   }
+  /* Alt and a number open a world. Ctrl+K belongs to the command center; a page in a frame passes it on */
   function shortcut(e) {
-    if (e.defaultPrevented || !root.classList.contains('desk-on') || side.hidden || e.shiftKey || document.querySelector('.sheet-bg,dialog[open],[aria-modal="true"]')) return;
-    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK') { e.preventDefault(); window.focus(); box.focus(); box.select(); return; }
-    var n = e.altKey && !e.ctrlKey && !e.metaKey && /^Digit([1-9])$/.exec(e.code);
-    if (n) { e.preventDefault(); open(MENU[n[1] - 1][3]); }
+    if (e.defaultPrevented || !root.classList.contains('desk') || e.shiftKey || document.querySelector('.sheet-bg,dialog[open],[aria-modal="true"]:not([hidden])')) return;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK' && e.view !== window && window.W1) { e.preventDefault(); window.focus(); window.W1.open(); return; }
+    var n = e.altKey && !e.ctrlKey && !e.metaKey && /^Digit([1-9])$/.exec(e.code), w = n && WORLDS[n[1] - 1];
+    if (w) { e.preventDefault(); press(w.go); }
   }
   window.addEventListener('keydown', shortcut, true);
 
-  /* ---------- Following the app ---------- */
-  function place() { var s = window.history.state && window.history.state.s; return s ? s.v : ''; }
-  function sync() {
-    paint();
-    if (!side) return;
-    /* The lock screen has no bottom bar, so it gets no menu either */
-    var ready = !!document.querySelector('#app .bottomnav'), on = ready && wide.matches;
-    if (!ready || on) shut();
-    root.classList.toggle('desk', ready); root.classList.toggle('desk-on', on); root.classList.toggle('desk-phone', ready && !on);
-    side.hidden = !on && !root.classList.contains('desk-open'); frames(); bars();
-    if (!ready) return;
-    today(); arrange(); mark();
+  function openMap() {
+    if (!map || !map.hidden || !root.classList.contains('desk')) return;
+    back = document.activeElement;
+    map.innerHTML = '<div class="desk-map-head"><h2>خريطة حتومي</h2><button type="button" class="desk-shut" aria-label="إغلاق">' + svg('shut') + '</button></div>' +
+      WORLDS.map(function (w) {
+        return '<section class="desk-map-w" data-w="' + w.id + '"><button type="button" class="desk-map-t" data-world-go="' + w.id + '">' + svg(w.id) + '<span>' + (w.full || w.name) + '</span></button>' +
+          (w.parts.length ? '<ul>' + places(w).slice(w.parts[0][0] ? 0 : (w.id === 'day' ? 0 : 1)).map(placeBtn).join('') + '</ul>' : '') + '</section>';
+      }).join('');
+    mark(map); map.hidden = veil.hidden = false; root.classList.add('desk-open'); map.scrollTop = 0;
+    document.getElementById('app').inert = true; map.querySelector('.desk-shut').focus();
+    try { window.__hatDlgSync && window.__hatDlgSync(); } catch (e) {}
   }
-  /* ---------- The order inside the sections ----------
-     The app adds new tabs at the end of a row. Here each row starts with what is studied, then practice,
+  function shut(quiet) {
+    if (!root.classList.contains('desk-open')) return;
+    root.classList.remove('desk-open'); map.hidden = veil.hidden = true; document.getElementById('app').inert = false;
+    if (back && back.isConnected) back.focus({ preventScroll: true }); back = null;
+    if (!quiet) { try { window.__hatDlgSync && window.__hatDlgSync(); } catch (e) {} }
+  }
+  function mark(box) {
+    box.querySelectorAll('[data-place]').forEach(function (b) { if (here.place && b.dataset.place === here.place[0]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    box.querySelectorAll('[data-world-go]').forEach(function (b) { if (b.dataset.worldGo === here.world.id && !b.classList.contains('desk-brand')) b.setAttribute('aria-current', here.place && here.world.parts.length ? 'true' : 'page'); else b.removeAttribute('aria-current'); });
+  }
+  /* The margin is written again only when the world or its "carry on" line changes, so focus stays put */
+  function paintMargin() {
+    var w = here.world, note = null; try { note = window.HDesk.note ? window.HDesk.note(w.id) : null; } catch (e) {}
+    var html = '<h2 class="desk-title">' + (w.full || w.name) + '</h2><ul class="desk-menu">' + partsHtml(w) + '</ul>' +
+      (note ? '<button type="button" class="desk-note" data-note="1" onclick="' + esc(note.act) + '"><span class="desk-count">' + esc(note.k) + '</span><b>' + esc(note.t) + '</b>' + (note.pct == null ? '' : bar(note.pct)) + '</button>' : '');
+    if (html !== painted) { painted = html; margin.innerHTML = html; }
+  }
+  function bar(p) { return '<span class="desk-bar" aria-hidden="true"><i style="width:' + Math.min(100, Math.max(0, p)).toFixed(1) + '%"></i></span>'; }
+
+  /* ---------- What the shell adds to a page: the strip of places, and the map button of a framed page ---------- */
+  function dressPage() {
+    var small = !wide.matches, w = here.world, old = document.querySelector('#app .desk-strip'), top = document.querySelector('#app .topbar');
+    var want = small && top && w.parts.length && w.id !== 'settings' && !document.body.classList.contains('reader');
+    if (old && !want) old.remove();
+    if (want && !old) {
+      var strip = el('<nav class="desk-strip" aria-label="' + (w.full || w.name) + '"><ul>' + places(w).map(placeBtn).join('') + '</ul></nav>');
+      strip.addEventListener('click', click); mark(strip); top.after(strip);
+      var on = strip.querySelector('[aria-current]'); if (on) { var r = on.getBoundingClientRect(), s = strip.getBoundingClientRect(); strip.scrollLeft += r.left + r.width / 2 - s.left - s.width / 2; }
+    }
+    document.querySelectorAll('#app :is(.hscr-bar,.dlab-bar,.dtrain-bar)').forEach(function (b) {
+      var had = b.querySelector('.desk-open-btn'); if (mid.matches) { if (had) had.remove(); return; } if (had) return;
+      var n = el('<button type="button" class="desk-open-btn iconbtn" aria-label="خريطة حتومي" aria-haspopup="dialog">' + svg('more') + '</button>'); n.addEventListener('click', openMap); b.appendChild(n);
+    });
+  }
+
+  /* ---------- Following the app ---------- */
+  function sync() {
+    if (!side) return;
+    /* The lock screen has no bottom bar, so it gets no shell either */
+    var ready = !!document.querySelector('#app .bottomnav'), on = ready && wide.matches, rail = ready && mid.matches;
+    if (!ready || rail) shut();
+    if (!ready) delete root.dataset.world;
+    var whole = !here.world.parts.length || (here.view === 'design' && document.body.classList.contains('dlab'));
+    root.classList.toggle('desk', ready); root.classList.toggle('desk-on', on); root.classList.toggle('desk-phone', ready && !on); root.classList.toggle('desk-tab', rail && !on); root.classList.toggle('desk-whole', whole);
+    side.hidden = !rail; margin.hidden = !on || whole;
+    if (ready) { if (!margin.hidden) paintMargin(); mark(side); dressPage(); arrange(); }
+    frames();
+  }
+  /* The app adds new tabs at the end of a row. Here each row starts with what is studied, then practice,
      then plans and references. The buttons themselves are moved, so the keyboard follows the same order.
      A button this list does not know stays, after the others. */
   var ORDER = [
     ['.mh-tabs', 'setMstage', ['tuhfat', 'jaz', 'usul', 'sha', 'ahkam', 'makharij', 'colors', 'cards', 'path', 'plan', 'audit', 'refs']],
-    ['.tabs', "secSub('design'", ['lessons', 'colors', 'type', 'lab', 'layout', 'images', 'video', 'motion', '3d']]
+    ['.tabs', "secSub('design'", ['lessons', 'colors', 'type', 'lab', 'layout', 'images', 'video', 'motion', '3d', 'vector']]
   ];
   function arrange() {
     ORDER.forEach(function (o) {
@@ -212,24 +229,13 @@
     if (t) document.querySelectorAll('#app .shell .sec-title').forEach(function (s) { if (s.textContent.trim() === t.textContent.trim()) s.hidden = true; });
     document.querySelectorAll('#app .kh-row>input').forEach(function (i) { var l = document.createElement('label'); l.className = 'desk-field'; l.textContent = i.getAttribute('aria-label'); i.before(l); l.appendChild(i); });
   }
-  function mark() {
-    if (['home', 'quran', 'sections', ''].indexOf(place()) < 0) document.querySelectorAll('#app .bottomnav .navbtn').forEach(function (b) { b.classList.toggle('on', /'sections'/.test(b.getAttribute('onclick'))); });
-    var s = window.history.state && window.history.state.s, now = place(), tab = now === 'quran' && s ? 'q:' + s.q : '';
-    if (now === 'deskprev') now = 'settings'; /* the preview of a desktop sample, opened from the settings */
-    side.querySelectorAll('[data-place]').forEach(function (b) {
-      var p = b.dataset.place; if (p === tab) b.setAttribute('aria-current', 'page'); else if (p === now) b.setAttribute('aria-current', QURAN.some(function (q) { return q[0] === tab; }) ? 'true' : 'page'); else b.removeAttribute('aria-current');
-    });
-  }
-  /* ---------- Home: today ----------
-     The app writes its home as text on every render, so what is added here goes with the old page
-     and sync() adds it again. The app's own list of sections and its "carry on" rows stay in the
-     page, hidden by desktop.css. */
-  function num(n) { return n.toLocaleString('ar-EG'); }
-  function count(n) { return n === 1 ? 'بطاقة واحدة' : n === 2 ? 'بطاقتان' : num(n) + (n % 100 > 2 && n % 100 < 11 ? ' بطاقات' : ' بطاقة'); }
+
+  /* ---------- Due today ----------
+     Cards already studied once and due by today. Each engine keeps its own record; this only reads them */
   function dayText() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
   function dayNumber() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); }
   function values(o) { return o && typeof o === 'object' ? Object.keys(o).map(function (k) { return o[k]; }) : []; }
-  /* Cards already studied once and due by today. Each engine keeps its own record; this only reads them */
+  function count(n) { return n === 1 ? 'بطاقة واحدة' : n === 2 ? 'بطاقتان' : num(n) + (n % 100 > 2 && n % 100 < 11 ? ' بطاقات' : ' بطاقة'); }
   function due() {
     var day = dayText(), dn = dayNumber(), now = Date.now(), srs = read('hatoomi.srs', {}) || {};
     var inPage = function (key) { return values((read(key, null) || {}).cards).filter(function (c) { return c && typeof c.due === 'number' && c.due <= dn; }).length; };
@@ -239,74 +245,22 @@
     var hifz = ((read('hatoomi.hifz', null) || {}).halaqat || []).filter(function (h) { return h && h.memorized && h.due && h.due <= day; }).length;
     var own = values((read('hatoomi.cardsEngine.v1', null) || {}).cards).filter(function (c) { return c && c.last > 0 && typeof c.due === 'string' && c.due <= day; }).length;
     return [
-      ['مراجعة الحفظ', hifz, "H.nav('q:hifz')", 'book', hifz === 1 ? 'حلقة واحدة' : hifz === 2 ? 'حلقتان' : num(hifz) + (hifz < 11 ? ' حلقات' : ' حلقة')],
-      ['بطاقات التجويد', inApp('tj'), "H.nav('q:manhaj');H.srsOpen('tj')", 'cards'],
-      ['بطاقاتي', own, "H.go('cards')", 'cards'],
-      ['بطاقات الألمانية', german(), "H.go('german')", 'cards'],
-      ['كلمات الإنجليزية', inPage('hatoomi-english-trainer.v1') + inPage('hatoomi-english-exam.v1'), "H.go('english')", 'cards']
-    ].filter(function (r) { return r[1] > 0; });
+      ['quran', 'مراجعة الحفظ', hifz, "H.nav('q:hifz')", hifz === 1 ? 'حلقة واحدة' : hifz === 2 ? 'حلقتان' : num(hifz) + (hifz < 11 ? ' حلقات' : ' حلقة')],
+      ['quran', 'بطاقات التجويد', inApp('tj'), "H.nav('q:manhaj');H.srsOpen('tj')"],
+      ['learn', 'بطاقاتي', own, "H.go('cards')"],
+      ['learn', 'بطاقات الألمانية', german(), "H.go('german')"],
+      ['learn', 'كلمات الإنجليزية', inPage('hatoomi-english-trainer.v1') + inPage('hatoomi-english-exam.v1'), "H.go('english')"]
+    ].filter(function (r) { return r[2] > 0; }).map(function (r) { return { world: r[0], name: r[1], n: r[2], act: r[3], text: r[4] || count(r[2]) }; });
   }
-  /* The next English lesson, by the course's own rule: the first unfinished one from the chosen level up */
-  var LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'ex'], course = {};
-  function english(done) {
-    var s = read('hatoomi-english-trainer.v1', null), units = s && s.units || {}, cards = s && s.cards || {}, from = Math.max(0, LEVELS.indexOf(s && s.level));
-    if (!s || !(Object.keys(units).length || Object.keys(cards).length)) return done('ابدأ الكورس من مستوى A1', 0);
-    (function level(i) {
-      if (i >= LEVELS.length) return done('أكملت دروس الكورس', 100);
-      var L = LEVELS[i], use = function (data) {
-        course[L] = data;
-        for (var k = 0; k < data.length; k++) {
-          var u = units[data[k].id] || {};
-          if (!(u.g && u.l && u.r && u.s && u.p && u.q >= 75 && data[k].words.every(function (w) { return cards[w[0]]; }))) return done('التالي: ' + data[k].ar + ' (' + (L === 'ex' ? 'IELTS/TOEFL' : L.toUpperCase()) + ') · الدرس ' + num(k + 1) + ' من ' + num(data.length), k / data.length * 100);
-        }
-        level(i + 1);
-      };
-      if (course[L]) return use(course[L]);
-      fetch('/english-data-' + L + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { use(j.units); }).catch(function () { done('كمّل من مكانك في الكورس', 0); });
-    })(from);
-  }
-  function el(html) { var t = document.createElement('template'); t.innerHTML = html; return t.content.firstChild; }
-  function bar(p) { return '<span class="desk-bar" aria-hidden="true"><i style="width:' + Math.min(100, Math.max(0, p)).toFixed(1) + '%"></i></span>'; }
-  function card(cls, act, ico, name, text, p) { return el('<button type="button" class="s7-hcard desk-today ' + cls + '" onclick="' + esc(act) + '"><span class="ico">' + ico + '</span><h3>' + esc(name) + '</h3><p>' + esc(text) + '</p>' + bar(p) + '</button>'); }
-  function row(act, ico, name, text) { return el('<button type="button" class="s7-cont desk-today" onclick="' + esc(act) + '"><span class="ico">' + svg(ico) + '</span><span class="txt"><b>' + esc(name) + '</b><span class="sub">' + esc(text) + '</span></span></button>'); }
-  function title(text) { return el('<h2 class="sec-title desk-today">' + text + '</h2>'); }
-  function today() {
-    var home = document.querySelector('#app .shell'), grid = home && home.querySelector(':scope > .hello-row ~ .s7-home-grid'); if (!grid || home.querySelector('.desk-today')) return;
-    var conts = home.querySelectorAll(':scope > .s7-cont'), H = window.H; if (!conts.length) return;
-    var page = Math.min(604, Math.max(1, parseInt(read('hatoomi.page', 1), 10) || 1)), put = document.createDocumentFragment();
-    put.appendChild(card('desk-now', "H.nav('q:mushaf')", svg('book'), page > 1 ? 'نكمل من صفحة ' + num(page) : 'نبدأ القراءة', 'المصحف · ' + num(page) + ' من ' + num(604), page / 6.04));
-    /* Next lessons: the app has worked them out for its own rows */
-    [].forEach.call(conts, function (c, i) {
-      var b = c.querySelector('b'), sub = c.querySelector('.sub'), fill = c.querySelector('.pbar [style*="width"]'), ico = c.querySelector('.ico');
-      put.appendChild(card('desk-next', c.getAttribute('onclick'), ico ? ico.innerHTML : '', b ? b.textContent : '', sub ? sub.textContent : '', fill ? parseFloat(fill.style.width) || 0 : 0));
-      if (i || !H || !H.v130DeskPreview) return;
-      var en = card('desk-next', "H.go('english')", ico ? ico.innerHTML : '', 'الإنجليزية', '…', 0); put.appendChild(en);
-      english(function (text, p) { en.querySelector('p').textContent = text; en.querySelector('.desk-bar i').style.width = p.toFixed(1) + '%'; });
-    });
-    /* Sections that neither the menu nor the lesson cards open. Phone usage works in the Android app only */
-    /* A door to every section */
-    var doors = el('<nav class="desk-doors desk-today" aria-label="الأقسام"></nav>');
-    [["H.nav('q:hub')", MENU[1]]].concat(MENU.slice(2).map(function (m) { return ["H.go('" + m[0] + "')", m]; }), [["H.go('settings')", SETTINGS]]).forEach(function (x) { doors.appendChild(el('<button type="button" onclick="' + esc(x[0]) + '">' + svg(x[1][2]) + '<span>' + x[1][1] + '</span></button>')); });
-    put.insertBefore(doors, put.children[1] || null);
-    home.insertBefore(title('نكمل من هنا'), grid); grid.insertBefore(put, grid.firstChild);
-    /* Due cards stand where the app's "carry on" rows were */
-    var list = due(), at = conts[0].previousElementSibling, side = document.createDocumentFragment();
-    side.appendChild(title('مراجعة اليوم'));
-    list.forEach(function (r) { side.appendChild(row(r[2], r[3], r[0], r[4] || count(r[1]))); });
-    if (!list.length) side.appendChild(row("H.go('cards')", 'check', 'لا مراجعة مستحقة اليوم', 'افتح البطاقات لمراجعة إضافية'));
-    home.insertBefore(side, at);
-  }
+
   /* ---------- Pages in a frame ----------
-     Each keeps its colours in variables on :root. Those are set to what the app shows now, whatever the
-     design, accent, paper, day or night.
+     Each keeps its colours in variables on :root. Those are set to what the app shows now: the world, day or night.
      The secretary has a theme and an accent of its own, and German a day and night button: one chosen there stays */
-  var FRAMED = /\/(cards-engine|daily-tasks|english-(trainer|exam|games)|german(-games)?|adhkar|secretary)\.html$/, NASKH = null;
-  function soft(v, n) { return 'color-mix(in srgb,' + v + ' ' + n + '%,' + this.panel + ')'; }
+  var FRAMED = /\/(cards-engine|daily-tasks|english-(trainer|exam|games)|german(-games)?|adhkar|secretary)\.html$/;
   function palette(own) {
     var s = getComputedStyle(root), g = function (n) { return s.getPropertyValue(n).trim(); };
-    var night = !root.classList.contains('light'), paper = root.dataset.paper; if (paper) night = paper === 'night';
-    var solid = g('--panel-solid'), panel = /^rgba/.test(g('--panel')) ? solid : g('--panel'), mix = soft.bind({ panel: solid });
-    var a = g('--accent'), gold = g('--gold'), bad = g('--danger'), ok = g('--ok'), easy = night ? '#8cc0f0' : '#1c5d99';
+    var night = !root.classList.contains('light'), panel = g('--panel-solid'), mix = function (v, n) { return 'color-mix(in srgb,' + v + ' ' + n + '%,' + panel + ')'; };
+    var a = g('--accent'), gold = g('--gold'), bad = g('--danger'), ok = g('--ok'), easy = g('--info');
     var v = {
       '--bg': g('--bg'), '--bg2': g('--bg2'), '--panel': panel, '--panel2': g('--panel2'), '--panel-2': g('--panel2'), '--text': g('--text'), '--muted': g('--muted'),
       '--line': g('--line'), '--line2': g('--line2'), '--line-strong': g('--line-strong'),
@@ -318,14 +272,8 @@
     /* der, die, das: the German page's own day and night colours */
     v['--der'] = night ? '#8db8ff' : '#1f55a5'; v['--die'] = night ? '#ff9db4' : '#b02a4c'; v['--das'] = night ? '#e6c069' : '#7a5600';
     /* In the cards "good" wears the accent. Where that is red it would look like "again", so it is green everywhere */
-    var good = '.rates .r4{background:' + mix(ok, 8) + ';color:' + ok + '}.stats .ok b{color:' + ok + '}';
-    return { vars: v, scheme: night ? 'dark' : 'light', ink: good + (theme() === 'b' && !own ? '.btn.primary,.primary,.btn.pri{background:' + g('--primary') + ';border-color:' + g('--primary') + ';color:' + g('--on-primary') + '}' : '') };
-  }
-  /* The serif of design B is a font rule of the app's own style sheets, and a frame has to be given it */
-  function naskh() {
-    if (NASKH !== null) return NASKH; NASKH = '';
-    [].forEach.call(document.styleSheets, function (s) { try { [].forEach.call(s.cssRules, function (r) { if (r.type === 5 && /Hatoomi Naskh/.test(r.cssText)) NASKH += r.cssText; }); } catch (e) { /* a sheet from another site */ } });
-    return NASKH;
+    var ink = '.rates .r4{background:' + mix(ok, 8) + ';color:' + ok + '}.stats .ok b{color:' + ok + '}';
+    return { vars: v, scheme: night ? 'dark' : 'light', ink: ink + (own ? '' : '.btn.primary,.primary,.btn.pri{background:' + a + ';border-color:' + a + ';color:' + g('--on-accent') + '}') };
   }
   function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function dress(f) {
@@ -338,7 +286,7 @@
     var p = palette(r.dataset.accent && r.dataset.accent !== 'emerald'); f.deskVars = Object.keys(p.vars).filter(function (n) { return p.vars[n]; });
     f.deskVars.forEach(function (n) { r.style.setProperty(n, p.vars[n]); }); r.style.colorScheme = p.scheme;
     if (!st) { st = doc.createElement('style'); st.id = 'desk-look'; doc.head.appendChild(st); }
-    if (st.textContent !== naskh() + p.ink) st.textContent = naskh() + p.ink;
+    if (st.textContent !== p.ink) st.textContent = p.ink;
     if (f.deskDoc !== doc) { f.deskDoc = doc; new MutationObserver(function () { dress(f); }).observe(r, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] }); }
   }
   /* Dress a page as soon as it has a head, so that it is not first seen in its own colours */
@@ -352,24 +300,21 @@
       dress(f);
     });
   }
+
   function start() {
     var app = document.getElementById('app'); if (!app) return;
     build(); sync();
     /* Every render of the app replaces the children of #app. This runs before the next paint */
     new MutationObserver(sync).observe(app, { childList: true });
-    /* Day, night, accent, paper and design are attributes of <html>, and some change without a render */
-    new MutationObserver(frames).observe(root, { attributes: true, attributeFilter: ['class', 'data-desk', 'data-accent', 'data-paper'] });
-    if (wide.addEventListener) wide.addEventListener('change', sync); else wide.addListener(sync);
+    /* Day, night and the world are attributes of <html>, and some change without a render */
+    new MutationObserver(frames).observe(root, { attributes: true, attributeFilter: ['class', 'data-world'] });
+    [wide, mid].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', sync); else m.addListener(sync); });
     /* A slow computer can report the change above late, so the window's own events are heard too */
     window.addEventListener('resize', function () { if (wide.matches !== root.classList.contains('desk-on')) sync(); });
     window.addEventListener('load', sync);
-    window.addEventListener('popstate', function () { shut(); setTimeout(sync, 0); });
-    window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) sync(); });
+    window.addEventListener('popstate', function () { shut(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.HDesk = {
-    theme: theme, menu: drawer,
-    set: function (t) { if (THEMES.indexOf(t) < 0) return false; try { localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) { return false; } sync(); return true; }
-  };
+  window.HDesk = { at: at, crumbs: crumbs, menu: openMap, go: function (id) { press(world(id).go); }, due: due, worlds: WORLDS, world: function () { return here.world.id; }, note: null };
 })();
