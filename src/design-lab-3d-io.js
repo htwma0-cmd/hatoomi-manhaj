@@ -84,7 +84,7 @@ P.readGLB = async (buf, others = new Map(), name = 'نموذج') => {
       const step = Object.values(C).every(c => c.how === 'STEP'); for (const k of X.TRS) { if (!(k in it) || rows.length < 2 || rows.every(([, u]) => Math.abs(u[k] - rows[0][1][k]) < 1e-4)) continue; const R = rows.filter(([t, u], i) => { if (!i || i === rows.length - 1) return true; const [a, p] = rows[i - 1], [b, n1] = rows[i + 1]; return step || Math.abs(p[k] + (n1[k] - p[k]) * (t - a) / (b - a) - u[k]) > 1e-4 * Math.max(1, Math.abs(u[k])); }); it.keys[k] = R.map(([t, u]) => ({ t, v: clamp(u[k], ...X.PROPS[k]), e: step ? 'hold' : [...LIN] })); } } }
   if (last > X.project.dur) X.project.dur = X.r3(Math.min(3600, last)); X.insert(...items); X.sel = [items[0].id]; X.forget(); X.index();
   /* very big or very small models are brought to a size that can be seen */
-  const B = X.boundsOf(items.filter(q => q.kind === 'mesh')); if (B) { const s = Math.max(...X.sub3(B[1], B[0])), r = items[0]; if ((s > 60 || s < .05) && 'sx' in r && s > 0) for (const k of X.SIZE) { r[k] = X.r3(clamp(r[k] * 3 / s, ...X.PROPS[k])) || 1; delete r.keys[k]; } } X.forget(); X.commit(); return items;
+  const B = X.boundsOf(items.filter(q => q.kind === 'mesh')); if (B) { const s = Math.max(...X.sub3(B[1], B[0])), r = items[0]; if ((s > 800 || s < .01) && 'sx' in r && s > 0) for (const k of X.SIZE) { r[k] = X.r3(clamp(r[k] * 3 / s, ...X.PROPS[k])) || 1; delete r.keys[k]; } } X.forget(); X.commit(); return items;
 };
 
 /* === OBJ with materials and with its own faces === */
