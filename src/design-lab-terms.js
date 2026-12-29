@@ -1,0 +1,1 @@
+HatPro.terms({ all: {} });
