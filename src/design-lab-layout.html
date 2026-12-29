@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-ds-nohome>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,41 +10,18 @@
 <style>
 /* رموز التصميم: كل الألوان والمسافات والزوايا والظلال والأحجام هنا فقط */
 :root{
-  color-scheme:light dark;
-  /* ألوان: light-dark(فاتح, داكن) */
-  --bg:light-dark(#f7f4ed,#07130f);
-  --panel:light-dark(#ffffff,#10201a);
-  --panel-2:light-dark(#f1ecdf,#182e26);
-  --stage:light-dark(#e3ddcd,#040b09);
-  --line:light-dark(#d9d2c0,#26403580);
-  --line-strong:light-dark(#8b8a78,#5f8073);
-  --text:light-dark(#15241e,#e9f1ec);
-  --muted:light-dark(#566860,#9bb3a9);
-  --accent:light-dark(#0f6b53,#31c79a);
-  --on-accent:light-dark(#ffffff,#04140e);
-  --accent-soft:light-dark(#dcebe4,#17392e);
-  --gold:light-dark(#8a6415,#d9b665);
-  --danger:light-dark(#b03a20,#ff8a7a);
-  --handle:#ffffff;
-  --select:light-dark(#0f6b53,#31c79a);
-  --guide:light-dark(#c2185b,#ff7eb0);
-  --base:light-dark(#2a6fb0,#79b8ff);
-  --scrim:rgba(4,14,10,.55);
   /* مسافات */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
   --tap:44px; --rul:0px;
   /* زوايا */
   --r-sm:8px; --r-md:12px; --r-lg:18px;
-  /* ظلال */
-  --sh-1:0 1px 3px light-dark(rgba(25,45,35,.16),rgba(0,0,0,.5));
-  --sh-2:0 14px 40px light-dark(rgba(25,45,35,.2),rgba(0,0,0,.6));
   /* خطوط */
   --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --mono:ui-monospace,Consolas,monospace;
   --fs-xs:12px; --fs-sm:13px; --fs-md:14px; --fs-lg:16px; --fs-xl:19px;
 }
-[data-theme=light]{color-scheme:light}
-[data-theme=dark]{color-scheme:dark}
+
+
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -204,40 +181,7 @@ html.ds-v4-lab-layout .body{padding-block-end:20px}
    فلا يبقى لون قديم حر في الصفحة. تعمل على محرر الصور وحده (صفحته المستقلة).
    ============================================================ */
 html:root:root{
-  color-scheme:light dark;
-  /* ١) الألوان — light-dark(نهار, ليل) */
-  --lab-surface-0:light-dark(#efebe3,#0d1116);
-  --lab-surface-1:light-dark(#fbfaf7,#151b22);
-  --lab-surface-2:light-dark(#f1ede5,#1c242d);
-  --lab-surface-3:light-dark(#dcd6c9,#090c10);
-  --lab-ink:light-dark(#14181c,#eef2f5);
-  --lab-ink-2:light-dark(#59626c,#9fa9b3);
-  --lab-line:light-dark(#d8d2c5,#26303a);
-  --lab-line-strong:light-dark(#8f8b7c,#4a5966);
-  --lab-accent:light-dark(#a8481c,#f6a35c);
-  --lab-accent-ink:light-dark(#ffffff,#1a0e04);
-  --lab-accent-soft:light-dark(#f4e2d6,#3a2617);
-  --lab-info:light-dark(#0f5f8a,#7cc4f2);
-  --lab-mark:light-dark(#8a5a12,#d9b665);
-  --lab-danger:light-dark(#a8341e,#ff8d7a);
-  --lab-danger-soft:light-dark(#f6ddd7,#3a1c17);
-  --lab-guide:light-dark(#a3214f,#ff7eb0);
-  --lab-handle:#ffffff;
-  --lab-scrim:light-dark(rgba(12,16,22,.55),rgba(0,0,0,.62));
-  --lab-field-bg:light-dark(#ffffff,#111820);
-  --lab-chip-bg:light-dark(#ece7dc,#1a232c);
-  --lab-card-bg:light-dark(#ffffff,#171f27);
-  --lab-elev-1:0 1px 2px light-dark(rgba(20,28,38,.14),rgba(0,0,0,.55));
-  --lab-elev-2:0 6px 18px light-dark(rgba(20,28,38,.16),rgba(0,0,0,.55));
-  --lab-elev-3:0 18px 48px light-dark(rgba(20,28,38,.22),rgba(0,0,0,.65));
-  /* رموز الصفحة القديمة = أسماء بديلة لعقد الهوية */
-  --bg:var(--lab-surface-0); --panel:var(--lab-surface-1); --panel-2:var(--lab-surface-2); --stage:var(--lab-surface-3);
-  --line:var(--lab-line); --line-strong:var(--lab-line-strong); --text:var(--lab-ink); --muted:var(--lab-ink-2);
-  --accent:var(--lab-accent); --on-accent:var(--lab-accent-ink); --accent-soft:var(--lab-accent-soft);
-  --gold:var(--lab-mark); --danger:var(--lab-danger); --base:var(--lab-info); --select:var(--lab-accent);
-  --guide:var(--lab-guide); --handle:var(--lab-handle); --scrim:var(--lab-scrim);
-  --sh-1:var(--lab-elev-1); --sh-2:var(--lab-elev-2);
-  --field:var(--lab-field-bg); --focus:var(--lab-accent);
+  --field:var(--lab-field-bg);
 }
 :root{
   /* ٢) الخطوط والأحجام */
@@ -245,9 +189,7 @@ html:root:root{
   --lab-mono:ui-monospace,Consolas,monospace;
   --lab-fs-xs:12px; --lab-fs-sm:13px; --lab-fs-md:14px; --lab-fs-lg:16px; --lab-fs-xl:19px;
   /* ٣) المسافات */
-  --lab-sp-1:4px; --lab-sp-2:8px; --lab-sp-3:12px; --lab-sp-4:16px; --lab-sp-5:20px; --lab-sp-6:24px;
-  /* ٤) الحدود والزوايا */
-  --lab-r-xs:6px; --lab-r-md:14px; --lab-r-lg:20px; --lab-r-pill:999px;
+  --lab-sp-1:4px; --lab-sp-2:8px; --lab-sp-3:12px; --lab-sp-4:16px; --lab-sp-5:20px; --lab-sp-6:24px; --lab-r-pill:999px;
   /* ٥) الحركة */
   --lab-dur-fast:120ms; --lab-dur-base:180ms; --lab-dur-slow:320ms; --lab-ease:cubic-bezier(.2,.7,.2,1);
   /* ٦) المكوّنات */
@@ -293,6 +235,22 @@ input.lab-search{width:100%;min-height:var(--lab-ctl-h);padding:0 var(--lab-sp-3
 .pcard small{font-size:11px;color:var(--lab-ink-2,#59626c)}
 .pcard .warn{color:var(--lab-danger,#b03a20)}
 #dPages{width:min(920px,94vw)}
+</style>
+<style id="ds-paper">
+/* Written by tools/shell-sync.mjs from tokens.css. Never edit it here.
+   data-theme is the choice made in this page, data-app is what the app around it shows now; without both the system decides */
+html:root:root{
+  --world:#BC3A1C; --bg:#F4F5F2; --bg2:#F4F5F2; --panel:#FFFFFF; --panel2:#EAECE7; --line:#D9DDD5; --line2:#B2B9AE; --line-strong:#7F877D; --text:#15191F; --muted:#565E66; --accent:var(--world); --accent2:color-mix(in oklab,var(--world),#15191F 22%); --accent-soft:color-mix(in srgb,var(--world) 9%,#FFFFFF); --on-accent:#FFFFFF; --gold:#865808; --danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:color-mix(in srgb,var(--danger) 9%,#FFFFFF); --ok:#1C6A4F; --on-success:#FFFFFF; --success-soft:#E3EFE9; --warning-soft:#F6EDDB; --info:#1F5FA6; --info-soft:#E3EBF5; --scrim:rgba(21,25,31,.5); --guide:#c2185b; --shadow:none; --elev-1:none; --elev-2:0 6px 20px rgb(21 25 31/10%); --elev-3:0 18px 50px rgb(21 25 31/16%); --stage:#E3E6DF; --handle:#ffffff;
+  --panel-2:var(--panel2); --ink:var(--text); --hair:var(--line2); --accent-dark:var(--accent2); --tint:var(--accent-soft); --wash:var(--accent-soft); --select:var(--accent); --focus:var(--accent); --v4-lab:var(--accent); --base:var(--info); --hero:var(--accent); --on-hero:var(--on-accent); --hero-btn:var(--on-accent); --on-hero-btn:var(--accent); --gold2:var(--gold); --gold-soft:var(--warning-soft); --gold-tint:var(--warning-soft); --warn-bg:var(--warning-soft); --hard:var(--gold); --hard-tint:var(--warning-soft); --easy:var(--info); --easy-tint:var(--info-soft); --bad:var(--danger); --bad-soft:var(--danger-soft); --bad-bg:var(--danger-soft); --danger-tint:var(--danger-soft); --ok-soft:var(--success-soft); --ok-bg:var(--success-soft); --shade:var(--scrim); --shadow-sm:var(--elev-1); --sh-1:var(--elev-1); --sh-2:var(--elev-2);
+  --lab-surface-0:var(--bg); --lab-surface-1:var(--panel); --lab-surface-2:var(--panel2); --lab-surface-3:var(--stage); --lab-ink:var(--text); --lab-ink-2:var(--muted); --lab-line:var(--line); --lab-line-strong:var(--line-strong); --lab-accent:var(--accent); --lab-accent-ink:var(--on-accent); --lab-accent-soft:var(--accent-soft); --lab-info:var(--info); --lab-mark:var(--gold); --lab-danger:var(--danger); --lab-danger-soft:var(--danger-soft); --lab-guide:var(--guide); --lab-handle:var(--handle); --lab-scrim:var(--scrim); --lab-field-bg:var(--panel); --lab-chip-bg:var(--panel2); --lab-card-bg:var(--panel); --lab-elev-1:var(--elev-1); --lab-elev-2:var(--elev-2); --lab-elev-3:var(--elev-3);
+  --lab-r-xs:4px; --lab-r-md:8px; --lab-r-lg:10px; --font-ui:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif; --font-display:'Noto Naskh Arabic','IBM Plex Sans Arabic','Amiri',serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){html:root:root:not([data-theme="light"],[data-app="light"]){
+  --world:#FF957A; --bg:#13161B; --bg2:#13161B; --panel:#1A1E25; --panel2:#242932; --line:#2E343E; --line2:#49515D; --line-strong:#77808C; --text:#ECEDEA; --muted:#A8AEB6; --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%); --accent-soft:color-mix(in srgb,var(--world) 15%,#1A1E25); --on-accent:#13161B; --gold:#E2B55F; --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#1A1E25); --ok:#74C9A5; --on-success:#0C1F17; --success-soft:#1E322A; --warning-soft:#332B1B; --info:#8DB9F2; --info-soft:#1F2B3C; --scrim:rgba(0,0,0,.62); --guide:#ff7eb0; --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --stage:#0E1014; color-scheme:dark;
+}}
+html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-theme="light"]){
+  --world:#FF957A; --bg:#13161B; --bg2:#13161B; --panel:#1A1E25; --panel2:#242932; --line:#2E343E; --line2:#49515D; --line-strong:#77808C; --text:#ECEDEA; --muted:#A8AEB6; --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%); --accent-soft:color-mix(in srgb,var(--world) 15%,#1A1E25); --on-accent:#13161B; --gold:#E2B55F; --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#1A1E25); --ok:#74C9A5; --on-success:#0C1F17; --success-soft:#1E322A; --warning-soft:#332B1B; --info:#8DB9F2; --info-soft:#1F2B3C; --scrim:rgba(0,0,0,.62); --guide:#ff7eb0; --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --stage:#0E1014; color-scheme:dark;
+}
 </style>
 </head>
 <body>
@@ -2517,8 +2475,8 @@ $('coMake').onclick=makeComp;$('coBack').onclick=()=>showBoard(project.pages[0].
 $('snapForm').onsubmit=e=>{e.preventDefault();if(project.history.length>=MAX_SNAPS)return;flush();project.history.push({id:uid('s'), name:$('snapName').value.trim()||'لقطة '+(project.history.length+1), at:new Date().toISOString(), data:core(project)});$('snapName').value='';queueSave();renderPages();};
 
 /* === start === */
-const dark=matchMedia('(prefers-color-scheme: dark)');try{const t=localStorage.getItem(THEME);if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){ /* storage blocked */ }
-$('bTheme').onclick=()=>{const d=document.documentElement, cur=d.dataset.theme||(dark.matches?'dark':'light');d.dataset.theme=cur==='dark'?'light':'dark';try{localStorage.setItem(THEME, d.dataset.theme);}catch(e){ /* storage blocked */ }};
+try{const t=localStorage.getItem(THEME);if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){ /* storage blocked */ }
+$('bTheme').onclick=()=>{const d=document.documentElement, cur=(getComputedStyle(d).colorScheme.includes('dark')?'dark':'light');d.dataset.theme=cur==='dark'?'light':'dark';try{localStorage.setItem(THEME, d.dataset.theme);}catch(e){ /* storage blocked */ }};
 const saveAll=()=>{flush();saveNow();};addEventListener('pagehide', saveAll);document.addEventListener('visibilitychange', ()=>{if(document.hidden)saveAll();});
 addEventListener('storage', e=>{if(e.key===KEY&&e.newValue)toast('المستند مفتوح في نافذة أخرى. أغلق إحداهما حتى لا يضيع عملك.');});
 /* a panel that opens keeps the selection in view, and gives the place back when it closes */

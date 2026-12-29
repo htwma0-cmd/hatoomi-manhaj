@@ -131,7 +131,6 @@ html.desk .qhub-ico{grid-row:1/3}
 html.desk .s7-hcard .ico{grid-row:1/3}
 html.desk .v9-set-item .val{grid-column:3;align-self:center}
 html.desk .v9-set-item .chev{display:none}
-html.desk .v4-mode-tag{display:none}
 html.desk :is(.s7-hcard:hover h3,.qhub-door:hover .qhub-t,.v9-set-item:hover .txt b){color:var(--accent)}
 html.desk .v9-set-list+.set-group{margin-top:calc(var(--desk-gap)*1.6)}
 html.desk .set-group{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
@@ -141,15 +140,13 @@ html.desk .s7-cont .pbar{grid-column:1/-1;width:100%}
 html.desk :is(.s7-bar,.progress){height:4px;margin:0;border-radius:0;background:var(--line)}
 html.desk .shell>:is(.s7-bar,.progress){margin-bottom:12px}
 html.desk :is(.progress,.de-bar,.dlbar,.tsh-prog) span{border-radius:0;background:var(--accent)}
-html.desk .qhub-back{display:inline-flex;align-items:center;width:auto;gap:6px;min-height:44px;white-space:nowrap}
-html.desk .qhub-back svg{flex:none;width:20px;height:20px}
 html.desk .btn.primary{background:var(--primary);color:var(--on-primary);box-shadow:none}
-/* The app forces its accent on every chosen segment, so this has to be forced too */
-html.desk .segbtn.on.on{background:var(--primary) !important;color:var(--on-primary) !important;box-shadow:none !important}
 /* The margin and the strip name these places already, so the rows of tabs that repeat them step back */
 html.desk .v4-research :is(.v4-rdomains,.v4-rtabs),html.desk .tabs:has(>[onclick*="secSub('design'"]){display:none !important}
 
 /* ---------- 3. Quran ---------- */
+/* The top bar, the strip and the margin already name the world and lead back to its center */
+html.desk .qhub-back,html.desk[data-world="quran"] .shell>:is(.qhead,.qhub-head) :is(.qkicker,.qhub-kicker){display:none}
 /* Reading: a page as wide as a page, with its tools under it */
 html.desk-on .reader-dock.rd2{max-width:var(--desk-text) !important;margin-inline:auto !important}
 html.desk-on :is(.r10-scroller,.v94-scroller){max-width:var(--desk-text);margin-inline:auto}
@@ -174,6 +171,7 @@ html.desk-on .shell:has(>.hz-hero)>.sec-title{break-after:avoid;margin-top:0}
 html.desk-on .shell:has(>.hz-hero)>.hz-target{margin-top:0}
 html.desk .hz-hero{background:var(--panel);color:var(--text);border-radius:var(--radius);box-shadow:none}
 html.desk .hz-target span{color:inherit}
+html.desk .hz-target b{color:var(--accent)}
 html.desk :is(.mkx-tab.on,.mkx-btn.prim){background:var(--primary) !important;color:var(--on-primary) !important;box-shadow:none} /* forced in the app too */
 html.desk .mkx-pbeats b{color:var(--text) !important}
 html.desk .v9-merge:not(.jaz){color:color-mix(in oklab,var(--gold),var(--text) 30%)}

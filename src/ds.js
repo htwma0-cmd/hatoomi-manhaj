@@ -103,9 +103,6 @@
    Hatoomi UI layer v3 — سكربت مساعد (فوق ds.js v2 بلا تعديل دواله)
 
    يضيف:
-   - فئة html.ds-v3 (تربط متغيّرات الصفحة برموز DS الجديدة) مع
-     ds-v3-autodark للصفحات التي تتبع نظام الجهاز أصلاً. إيقافها:
-     data-ds-nov3 على <html>.
    - زر تبديل الثيم داخل شريط «حتومي» العلوي (خارج التطبيق).
    - DS.tabs: تبويبات ARIA بلوحة المفاتيح (RTL/LTR).
    - DS.dialog / DS.confirm: حوار موحّد، والتركيز الافتراضي على «إلغاء».
@@ -124,14 +121,6 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  /* ---------- 1) ربط رموز DS بالصفحة ---------- */
-  var AUTODARK = /^\/(adhkar|secretary|cards-engine|german-trainer|english-trainer|english-games|tajweed-audit|sync-demo|design-lab-layout|design-lab-motion|design-lab-video|design-lab-3d)\.html$/;
-  function applyThemeLayer() {
-    if (root.hasAttribute('data-ds-nov3')) return;
-    root.classList.add('ds-v3');
-    var p = (location.pathname || '/').toLowerCase();
-    if (AUTODARK.test(p)) root.classList.add('ds-v3-autodark');
-  }
 
   /* ---------- 2) تبديل الثيم في الشريط العلوي ---------- */
   var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
@@ -323,9 +312,7 @@
   }
 
   /* ---------- التهيئة ---------- */
-  applyThemeLayer();
   function boot() {
-    applyThemeLayer();
     enhanceBar();
     initTabs(document);
     initConfirm();
@@ -338,7 +325,7 @@
   DS.dialog = openDialog;
   DS.confirm = function (opts) { return openDialog(Object.assign({ title: 'تأكيد' }, opts || {})); };
   DS.tabs = initTabs;
-  DS.v3 = { version: '3.0', themeLayer: applyThemeLayer, toast: toastKind };
+  DS.v3 = { version: '3.0', toast: toastKind };
 })();
 
 /* ============================================================

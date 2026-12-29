@@ -56,7 +56,7 @@
 
   /* Type. Naskh names things, Plex works them, the Quran keeps its own faces */
   --font-ui:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif;
-  --font-display:'Noto Naskh Arabic','Amiri',serif;
+  --font-display:'Noto Naskh Arabic','IBM Plex Sans Arabic','Amiri',serif;
   --font-head:var(--font-ui);
   --font-quran:"Amiri Quran","Amiri",serif;
   --font-reading:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;
@@ -97,7 +97,6 @@
   --rule-h:1px; --rule-w:3px; --orbit:var(--line); --orbit-dot:var(--accent); --arc:var(--accent); --arc-w:2px;
   --sheen:none; --sheen-soft:none; --hero-wash:none;
   --select:var(--accent); --field:var(--panel-solid);
-  --world-command:var(--accent); --world-learning:var(--accent); --world-creative:var(--accent); --world-personal:var(--accent);
   --rul:22px; --stage:#E3E6DF; --handle:#ffffff; --guide:#c2185b;
 
   /* Shell */

@@ -9,25 +9,17 @@
 <style>
 /* ===== Design tokens (names follow the main app) ===== */
 :root{
-  --bg:#f7f4ed; --bg2:#efe9dc; --panel:#ffffff; --panel2:#f4efe4;
-  --line:rgba(18,48,36,.10); --line2:rgba(18,48,36,.22);
-  --text:#15241e; --muted:#55675e;
-  --accent:#0f6b53; --accent2:#0b5340; --on-accent:#ffffff; --accent-soft:#e2eee8;
-  --gold:#7d5a1a; --gold-soft:#f5ecd6;
-  --danger:#a63419; --danger-soft:#f9e6e0;
-  --scrim:rgba(12,28,21,.5);
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px;
-  --r-sm:12px; --r-md:16px; --r-pill:99px;
   --tap:46px; --navh:66px; --shell:740px;
   --safe:env(safe-area-inset-bottom,0px);
   --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --fs-sm:13px; --fs-md:15px; --fs-in:16px; --fs-lg:18px; --fs-xl:23px;
-  --shadow:0 12px 34px rgba(25,45,35,.16);
 }
 
 /* ===== Base ===== */
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;
+}
 body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-md)/1.65 var(--font);
   padding-bottom:calc(var(--navh) + var(--safe) + var(--sp-6))}
 h1,h2,h3,p{margin:0}
@@ -126,6 +118,21 @@ dialog::backdrop{background:var(--scrim)}
 #sndBtn[aria-pressed="false"]{color:var(--muted)}
 #sndBtn[aria-pressed="false"] .snd-wave{opacity:0}
 @media (prefers-reduced-motion:no-preference){#sndBtn .snd-wave{transition:opacity .15s}}
+</style>
+<style id="ds-paper">
+/* Written by tools/shell-sync.mjs from tokens.css. Never edit it here.
+   data-theme is the choice made in this page, data-app is what the app around it shows now; without both the system decides */
+html:root:root{
+  --world:#865808; --bg:#F4F5F2; --bg2:#F4F5F2; --panel:#FFFFFF; --panel2:#EAECE7; --line:#D9DDD5; --line2:#B2B9AE; --line-strong:#7F877D; --text:#15191F; --muted:#565E66; --accent:var(--world); --accent2:color-mix(in oklab,var(--world),#15191F 22%); --accent-soft:color-mix(in srgb,var(--world) 9%,#FFFFFF); --on-accent:#FFFFFF; --gold:#865808; --danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:color-mix(in srgb,var(--danger) 9%,#FFFFFF); --ok:#1C6A4F; --on-success:#FFFFFF; --success-soft:#E3EFE9; --warning-soft:#F6EDDB; --info:#1F5FA6; --info-soft:#E3EBF5; --scrim:rgba(21,25,31,.5); --guide:#c2185b; --shadow:none; --elev-1:none; --elev-2:0 6px 20px rgb(21 25 31/10%); --elev-3:0 18px 50px rgb(21 25 31/16%); --der:#1f55a5; --die:#b02a4c; --das:#7a5600;
+  --panel-2:var(--panel2); --ink:var(--text); --hair:var(--line2); --accent-dark:var(--accent2); --tint:var(--accent-soft); --wash:var(--accent-soft); --select:var(--accent); --focus:var(--accent); --v4-lab:var(--accent); --base:var(--info); --hero:var(--accent); --on-hero:var(--on-accent); --hero-btn:var(--on-accent); --on-hero-btn:var(--accent); --gold2:var(--gold); --gold-soft:var(--warning-soft); --gold-tint:var(--warning-soft); --warn-bg:var(--warning-soft); --hard:var(--gold); --hard-tint:var(--warning-soft); --easy:var(--info); --easy-tint:var(--info-soft); --bad:var(--danger); --bad-soft:var(--danger-soft); --bad-bg:var(--danger-soft); --danger-tint:var(--danger-soft); --ok-soft:var(--success-soft); --ok-bg:var(--success-soft); --shade:var(--scrim); --shadow-sm:var(--elev-1); --sh-1:var(--elev-1); --sh-2:var(--elev-2);
+  --r-sm:6px; --r-md:8px; --r-lg:10px; --r-pill:999px; --r1:6px; --r2:10px; --font-ui:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif; --font-display:'Noto Naskh Arabic','IBM Plex Sans Arabic','Amiri',serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){html:root:root:not([data-theme="light"],[data-app="light"]){
+  --world:#E2B55F; --bg:#13161B; --bg2:#13161B; --panel:#1A1E25; --panel2:#242932; --line:#2E343E; --line2:#49515D; --line-strong:#77808C; --text:#ECEDEA; --muted:#A8AEB6; --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%); --accent-soft:color-mix(in srgb,var(--world) 15%,#1A1E25); --on-accent:#13161B; --gold:#E2B55F; --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#1A1E25); --ok:#74C9A5; --on-success:#0C1F17; --success-soft:#1E322A; --warning-soft:#332B1B; --info:#8DB9F2; --info-soft:#1F2B3C; --scrim:rgba(0,0,0,.62); --guide:#ff7eb0; --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --der:#8db8ff; --die:#ff9db4; --das:#e6c069; color-scheme:dark;
+}}
+html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-theme="light"]){
+  --world:#E2B55F; --bg:#13161B; --bg2:#13161B; --panel:#1A1E25; --panel2:#242932; --line:#2E343E; --line2:#49515D; --line-strong:#77808C; --text:#ECEDEA; --muted:#A8AEB6; --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%); --accent-soft:color-mix(in srgb,var(--world) 15%,#1A1E25); --on-accent:#13161B; --gold:#E2B55F; --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#1A1E25); --ok:#74C9A5; --on-success:#0C1F17; --success-soft:#1E322A; --warning-soft:#332B1B; --info:#8DB9F2; --info-soft:#1F2B3C; --scrim:rgba(0,0,0,.62); --guide:#ff7eb0; --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --der:#8db8ff; --die:#ff9db4; --das:#e6c069; color-scheme:dark;
+}
 </style>
 </head>
 <body>
@@ -824,35 +831,5 @@ $('importFile').addEventListener('change', e => { if (e.target.files[0]) readImp
   document.addEventListener('visibilitychange', async () => { if (!document.hidden) { await refresh(); tick(); } });
 })();
 </script>
-<style>
-/* r15-a: الثيم الداكن - نفس لوحة الثيم الداكن في german.html */
-html{color-scheme:light dark}
-@media (prefers-color-scheme:dark){
- :root:not([data-theme="light"]){
-  color-scheme:dark;
-  --bg:#07130f; --bg2:#0d1b16; --panel:#10201a; --panel2:#182e26;
-  --line:#5f8073; --line2:#5f8073; --line-strong:#5f8073; --hair:#5f8073;
-  --text:#e9f1ec; --ink:#e9f1ec; --muted:#9bb3a9;
-  --accent:#31c79a; --accent2:#6fe0bd; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
-  --gold:#d9b665; --gold-soft:#2e2410; --gold-tint:#2e2410;
-  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912; --danger:#ff9d8a; --danger-soft:#3a1912; --danger-tint:#3a1912;
-  --tint:#17392e; --wash:#17392e; --hard:#e6c069; --hard-tint:#2e2410; --easy:#8db8ff; --easy-tint:#12212e;
-  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
-  --scrim:rgba(0,0,0,.6); --shadow:0 6px 16px rgb(0 0 0 / .6);
- }
-}
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#07130f; --bg2:#0d1b16; --panel:#10201a; --panel2:#182e26;
-  --line:#5f8073; --line2:#5f8073; --line-strong:#5f8073; --hair:#5f8073;
-  --text:#e9f1ec; --ink:#e9f1ec; --muted:#9bb3a9;
-  --accent:#31c79a; --accent2:#6fe0bd; --accent-dark:#6fe0bd; --accent-soft:#17392e; --on-accent:#04140e;
-  --gold:#d9b665; --gold-soft:#2e2410; --gold-tint:#2e2410;
-  --ok:#7fdca6; --ok-soft:#12301f; --bad:#ff9d8a; --bad-soft:#3a1912; --danger:#ff9d8a; --danger-soft:#3a1912; --danger-tint:#3a1912;
-  --tint:#17392e; --wash:#17392e; --hard:#e6c069; --hard-tint:#2e2410; --easy:#8db8ff; --easy-tint:#12212e;
-  --der:#8db8ff; --die:#ff9db4; --das:#e6c069;
-  --scrim:rgba(0,0,0,.6); --shadow:0 6px 16px rgb(0 0 0 / .6);
-}
-</style>
 </body>
 </html>

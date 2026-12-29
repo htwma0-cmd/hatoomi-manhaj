@@ -11,65 +11,48 @@
      tools/tests/test_v1680_ui_ds.mjs).
    ============================================================ */
 
-/* ---------- 1. الرموز: فاتح (افتراضي) ---------- */
+/* ---------- 1. الرموز ----------
+   أسماء فقط. الألوان والزوايا والخط من كتلة ds-paper التي يكتبها tools/shell-sync.mjs في كل صفحة من tokens.css،
+   فالنهار والليل ولون العالم تتبدّل هناك مرة واحدة. */
 :root{
-  --ds-bg:#f7f4ed;
-  --ds-surface:#ffffff;
-  --ds-surface-2:#f1ecdf;
-  --ds-border:#d9d2c1;
-  --ds-border-strong:#707871;
-  --ds-text:#15241e;
-  --ds-muted:#53655c;
-  --ds-accent:#0f6b53;
-  --ds-accent-2:#0b5340;
-  --ds-on-accent:#ffffff;
-  --ds-accent-soft:#e0eee8;
-  --ds-danger:#a3301a;
-  --ds-ok:#17663a;
-  --ds-warn:#7d5a1a;
-  --ds-focus:#0f6b53;
-  --ds-shadow:0 8px 24px rgba(25,45,35,.12);
-  --ds-shadow-sm:0 2px 10px rgba(25,45,35,.07);
-  --ds-radius-sm:12px;
-  --ds-radius:16px;
-  --ds-radius-pill:999px;
-  --ds-tap:44px;
-  --ds-shell:740px;
-  --ds-font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
-  --ds-space-1:4px; --ds-space-2:8px; --ds-space-3:12px;
-  --ds-space-4:16px; --ds-space-5:24px; --ds-space-6:32px;
-  --ds-z-home:60;
-  --ds-z-toast:120;
-}
+  --ds-primary:var(--accent); --ds-primary-dark:var(--accent2); --ds-primary-soft:var(--accent-soft); --ds-on-primary:var(--on-accent);
+  --ds-accent:var(--accent); --ds-accent-2:var(--accent2); --ds-accent-soft:var(--accent-soft); --ds-on-accent:var(--on-accent);
+  --ds-gold:var(--gold); --ds-gold-ink:var(--gold); --ds-gold-soft:var(--warning-soft); --ds-on-gold:var(--on-accent);
+  --ds-bg:var(--bg); --ds-surface:var(--panel); --ds-surface-2:var(--panel2);
+  --ds-text:var(--text); --ds-muted:var(--muted); --ds-secondary:var(--muted);
+  --ds-border:var(--line); --ds-border-strong:var(--line-strong);
+  --ds-success:var(--ok); --ds-success-ink:var(--ok); --ds-success-soft:var(--success-soft); --ds-ok:var(--ok);
+  --ds-warning:var(--gold); --ds-warning-ink:var(--gold); --ds-warning-soft:var(--warning-soft); --ds-warn:var(--gold);
+  --ds-danger-base:var(--danger); --ds-danger-ink:var(--danger); --ds-danger-soft:var(--danger-soft); --ds-danger:var(--danger);
+  --ds-info:var(--info); --ds-info-ink:var(--info); --ds-info-soft:var(--info-soft);
+  --ds-on-success:var(--on-success); --ds-on-warning:var(--on-accent); --ds-on-info:var(--on-accent); --ds-on-danger:var(--on-danger);
 
-/* ---------- 2. الرموز: داكن ---------- */
-/* يُطبَّق مع النظام (إن لم يختر المستخدم الفاتح) أو مع data-theme="dark" */
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --ds-bg:#07130f; --ds-surface:#10201a; --ds-surface-2:#182e26;
-    --ds-border:#52766a; --ds-border-strong:#5f8073;
-    --ds-text:#e9f1ec; --ds-muted:#9bb3a9;
-    --ds-accent:#31c79a; --ds-accent-2:#6fe0bd; --ds-on-accent:#04140e;
-    --ds-accent-soft:rgba(49,199,154,.16);
-    --ds-danger:#ff9d8a; --ds-ok:#7fdca6; --ds-warn:#d9b665;
-    --ds-focus:#6fe0bd;
-    --ds-shadow:0 10px 28px rgba(0,0,0,.42);
-    --ds-shadow-sm:0 2px 10px rgba(0,0,0,.32);
-  }
+  --ds-space-0:0px; --ds-space-1:4px; --ds-space-2:8px; --ds-space-3:12px; --ds-space-4:16px; --ds-space-5:24px; --ds-space-6:32px; --ds-space-7:40px; --ds-space-8:48px;
+  --ds-radius-xs:4px; --ds-radius-sm:6px; --ds-radius-md:8px; --ds-radius:8px; --ds-radius-lg:10px; --ds-radius-xl:12px; --ds-radius-pill:999px; --ds-radius-full:999px;
+  --ds-tap:44px; --ds-shell:740px;
+
+  --ds-elev-0:none; --ds-elev-1:var(--elev-1); --ds-elev-2:var(--elev-2); --ds-elev-3:var(--elev-3); --ds-elev-4:var(--elev-3);
+  --ds-shadow:var(--elev-2); --ds-shadow-sm:var(--elev-1); --ds-shadow-lg:var(--elev-3);
+
+  --ds-font:var(--font-ui); --ds-font-ui:var(--font-ui); --ds-font-display:var(--font-display);
+  --ds-font-serif:"Hatoomi Naskh","Amiri","Noto Naskh Arabic",serif;
+  --ds-font-quran:"Amiri Quran","Amiri",serif;
+  --ds-font-mono:ui-monospace,Consolas,monospace;
+  --ds-text-2xs:12px; --ds-text-xs:12.5px; --ds-text-sm:13.5px; --ds-text-md:15px; --ds-text-lg:17px; --ds-text-xl:20px; --ds-text-2xl:26px; --ds-text-3xl:32px;
+  --ds-leading-tight:1.3; --ds-leading:1.6; --ds-leading-loose:1.8;
+  --ds-weight-regular:400; --ds-weight-medium:600; --ds-weight-bold:700;
+
+  --ds-disabled-opacity:.5;
+  --ds-hover-overlay:color-mix(in srgb,var(--accent) 7%,transparent); --ds-active-overlay:color-mix(in srgb,var(--accent) 14%,transparent);
+  --ds-selected-overlay:color-mix(in srgb,var(--accent) 12%,transparent); --ds-pressed-overlay:color-mix(in srgb,var(--accent) 20%,transparent);
+  --ds-focus:var(--accent); --ds-ring-width:2px; --ds-ring-offset:2px; --ds-focus-ring:0 0 0 3px color-mix(in srgb,var(--accent) 32%,transparent);
+
+  --ds-container-sm:640px; --ds-container-md:960px; --ds-container-lg:1200px; --ds-container-xl:1360px;
+  --ds-side-w:248px; --ds-side-w-collapsed:68px; --ds-header-h:56px; --ds-foot-h:60px; --ds-measure:66ch;
+  --ds-dur-0:0ms; --ds-dur-1:120ms; --ds-dur-2:180ms; --ds-dur-3:280ms;
+  --ds-ease:cubic-bezier(.2,.7,.2,1); --ds-ease-standard:var(--ds-ease); --ds-ease-in:cubic-bezier(.4,0,1,1); --ds-ease-out:var(--ds-ease); --ds-ease-spring:var(--ds-ease);
+  --ds-z-shell:40; --ds-z-side:41; --ds-z-home:60; --ds-z-drawer:70; --ds-z-dialog:110; --ds-z-toast:120; --ds-z-tip:130;
 }
-html[data-theme="dark"]{
-  --ds-bg:#07130f; --ds-surface:#10201a; --ds-surface-2:#182e26;
-  --ds-border:#52766a; --ds-border-strong:#5f8073;
-  --ds-text:#e9f1ec; --ds-muted:#9bb3a9;
-  --ds-accent:#31c79a; --ds-accent-2:#6fe0bd; --ds-on-accent:#04140e;
-  --ds-accent-soft:rgba(49,199,154,.16);
-  --ds-danger:#ff9d8a; --ds-ok:#7fdca6; --ds-warn:#d9b665;
-  --ds-focus:#6fe0bd;
-  --ds-shadow:0 10px 28px rgba(0,0,0,.42);
-  --ds-shadow-sm:0 2px 10px rgba(0,0,0,.32);
-  color-scheme:dark;
-}
-html[data-theme="light"]{color-scheme:light}
 
 /* ---------- 3. أساس ---------- */
 :where(.ds-page,.ds-appbar,.ds-card,.ds-panel,.ds-btn,.ds-chip,.ds-row,.ds-field,.ds-empty,.ds-toast,.ds-tabbar,.ds-homebar){box-sizing:border-box}
@@ -77,10 +60,12 @@ html[data-theme="light"]{color-scheme:light}
 
 /* ---------- 4. شريط العودة إلى التطبيق (للصفحات المستقلة) ----------
    يضيفه ds.js فقط حين تُفتح الصفحة خارج iframe. */
-.ds-homebar{display:flex;justify-content:flex-start;padding:var(--ds-space-2) var(--ds-space-4) 0;max-width:var(--ds-shell);margin:0 auto;font-family:var(--ds-font)}
+.ds-homebar{inline-size:100%;display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;padding:var(--ds-space-2) var(--ds-space-4) 0;max-width:var(--ds-shell);margin:0 auto;font-family:var(--ds-font)}
 .ds-homebar a.ds-home{display:inline-flex;align-items:center;gap:6px;min-height:var(--ds-tap);padding:0 14px;border-radius:var(--ds-radius-pill);
   background:var(--ds-surface);color:var(--ds-text);border:1px solid var(--ds-border-strong);box-shadow:var(--ds-shadow-sm);
   text-decoration:none;font:600 13px/1 var(--ds-font)}
+.ds-homebar .ds-theme-toggle{display:inline-flex;align-items:center;gap:6px;min-height:var(--ds-tap);padding:0 12px;border:0;background:none;color:var(--ds-muted);font:600 13px/1 var(--ds-font);cursor:pointer}
+.ds-homebar .ds-theme-toggle svg{inline-size:18px;block-size:18px;flex:none}
 .ds-homebar a.ds-home:hover{border-color:var(--ds-accent);color:var(--ds-accent)}
 .ds-homebar a.ds-home:focus-visible{outline:2px solid var(--ds-focus);outline-offset:2px}
 .ds-homebar a.ds-home svg{inline-size:16px;block-size:16px;flex:none}
@@ -190,234 +175,11 @@ html[dir="rtl"] .ds-row .ds-chev{transform:rotate(-135deg)}
   .ds-btn:active{transform:none}
 }
 @media (prefers-contrast:more){
-  :root{--ds-border:#5f6a63;--ds-border-strong:#3f4a44}
-  html[data-theme="dark"]{--ds-border:#7fa294;--ds-border-strong:#9bb3a9}
+  :root{--ds-border:var(--muted);--ds-border-strong:var(--text)}
 }
 @media print{
   .ds-homebar,.ds-toast,.ds-tabbar{display:none !important}
   .ds-page{max-width:none;padding:0}
-}
-
-/* ============================================================
-   Hatoomi UI layer v3 — 2026-12-27 (فوق v2 بلا تعديل أي قاعدة منه)
-
-   ماذا هنا:
-   14. رموز v3 باللوحة المعتمدة (Primary #176B62 · Accent #D5A84B …)
-       وتُعيد ضبط أسماء --ds-* التي تستعملها مكوّنات v2 فتنتقل تلقائياً.
-   15. خريطة متغيّرات الصفحات المستقلة (--bg --panel --accent …) إلى رموز DS
-       تُفعَّل بإضافة ds.js للفئة html.ds-v3 (يمكن إيقافها بـdata-ds-nov3).
-   16. Application Shell: رأس · شريط جانبي قابل للطي · محتوى · تنقّل سفلي.
-   17. قوالب الأنواع الثمانية (Dashboard · Learning · Reading · Tasks ·
-       Research · Workspace · Editor · Settings).
-   18. مكوّنات: أيقونات أزرار · تبويبات · حوار · تلميح · قائمة منسدلة ·
-       تنبيهات · شارات · مفتاح · تقدّم · جدول · شريط أدوات · آية · مختبرات.
-   19. استثناءات الوسائط والطباعة.
-
-   قواعد الملف كما في v2: كل محدّد يبدأ بـ.ds- أو :root/html[…] · خصائص منطقية
-   · أهداف 44px · تركيز ظاهر · تقليل الحركة · بلا موارد خارجية.
-   ============================================================ */
-
-/* ---------- 14. رموز v3: فاتح (افتراضي) ---------- */
-:root{
-  /* اللوحة المعتمدة (قيم الأساس) */
-  --ds-primary:#176B62;
-  --ds-primary-dark:#104D48;
-  --ds-primary-soft:#E4F0EE;
-  --ds-on-primary:#FFFFFF;
-  --ds-gold:#D5A84B;
-  --ds-gold-ink:#7A5B14;
-  --ds-gold-soft:#FAF3E2;
-  --ds-on-gold:#1D1607;
-  --ds-bg:#F5F7F6;
-  --ds-surface:#FFFFFF;
-  --ds-surface-2:#ECF1EF;
-  --ds-text:#202A27;
-  --ds-muted:#58645F;
-  --ds-secondary:#75817C;
-  --ds-border:#E1E8E4;
-  --ds-border-strong:#6E7B76;
-  --ds-success:#25865D;
-  --ds-success-ink:#1E7A54;
-  --ds-success-soft:#E2F2EA;
-  --ds-warning:#C68A32;
-  --ds-warning-ink:#7F5A1C;
-  --ds-warning-soft:#FAF0DE;
-  --ds-danger-base:#C65353;
-  --ds-danger-ink:#AD4040;
-  --ds-danger-soft:#FBEAEA;
-  --ds-info:#4284A8;
-  --ds-info-ink:#2F6E8F;
-  --ds-info-soft:#E7F1F7;
-
-  /* إعادة ضبط أسماء v2 (فتتبع مكوّنات v2 اللوحة الجديدة) */
-  --ds-accent:var(--ds-primary);
-  --ds-accent-2:var(--ds-primary-dark);
-  --ds-on-accent:var(--ds-on-primary);
-  --ds-accent-soft:var(--ds-primary-soft);
-  --ds-ok:var(--ds-success-ink);
-  --ds-warn:var(--ds-warning-ink);
-  --ds-danger:var(--ds-danger-ink);
-  --ds-focus:var(--ds-primary);
-
-  /* مقاسات ومسافات */
-  --ds-space-0:0px;
-  --ds-space-7:40px;
-  --ds-space-8:48px;
-  --ds-radius-xs:8px;
-  --ds-radius-md:16px;
-  --ds-radius-lg:20px;
-  --ds-radius-xl:24px;
-  --ds-radius-full:999px;
-
-  /* ظلال (ارتفاعات) */
-  --ds-elev-0:none;
-  --ds-elev-1:0 1px 2px rgba(16,40,35,.06),0 2px 10px rgba(16,40,35,.05);
-  --ds-elev-2:0 2px 6px rgba(16,40,35,.07),0 8px 24px rgba(16,40,35,.09);
-  --ds-elev-3:0 4px 12px rgba(16,40,35,.10),0 18px 46px rgba(16,40,35,.16);
-  --ds-shadow:var(--ds-elev-2);
-  --ds-shadow-sm:var(--ds-elev-1);
-  --ds-shadow-lg:var(--ds-elev-3);
-
-  /* خطوط: عائلات موجودة في fonts.css فقط */
-  --ds-font-ui:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
-  --ds-font-serif:"Hatoomi Naskh","Amiri","Noto Naskh Arabic",serif;
-  --ds-font-quran:"Amiri Quran","Amiri",serif;
-  --ds-font-mono:ui-monospace,Consolas,monospace;
-  --ds-text-2xs:11.5px; --ds-text-xs:12.5px; --ds-text-sm:13.5px; --ds-text-md:15px;
-  --ds-text-lg:17px; --ds-text-xl:20px; --ds-text-2xl:26px; --ds-text-3xl:32px;
-  --ds-leading-tight:1.3; --ds-leading:1.6; --ds-leading-loose:1.8;
-  --ds-weight-regular:400; --ds-weight-medium:600; --ds-weight-bold:700;
-
-  /* حالات */
-  --ds-disabled-opacity:.5;
-  --ds-hover-overlay:rgba(23,107,98,.07);
-  --ds-active-overlay:rgba(23,107,98,.14);
-  --ds-ring-width:2px;
-  --ds-ring-offset:2px;
-
-  /* إطار الشل */
-  --ds-container-sm:640px; --ds-container-md:960px; --ds-container-lg:1200px; --ds-container-xl:1360px;
-  --ds-side-w:248px; --ds-side-w-collapsed:68px;
-  --ds-header-h:56px; --ds-foot-h:60px;
-  --ds-measure:66ch;
-  --ds-dur-1:120ms; --ds-dur-2:200ms; --ds-dur-3:320ms;
-  --ds-ease:cubic-bezier(.2,.8,.2,1);
-  --ds-z-shell:40; --ds-z-side:41; --ds-z-drawer:70; --ds-z-dialog:110; --ds-z-tip:130;
-  /* Wave 1 — الحالات والارتفاع والتركيز والحركة (2026-12-28) */
-  --ds-elev-4:0 6px 18px rgba(16,40,35,.12),0 30px 80px rgba(16,40,35,.20);
-  --ds-selected-overlay:rgba(23,107,98,.12);
-  --ds-pressed-overlay:rgba(23,107,98,.20);
-  --ds-focus-ring:0 0 0 3px rgba(23,107,98,.30);
-  --ds-dur-0:0ms; --ds-ease-standard:var(--ds-ease);
-  --ds-ease-in:cubic-bezier(.4,0,1,1); --ds-ease-out:cubic-bezier(0,0,.2,1);
-  --ds-ease-spring:cubic-bezier(.2,1.25,.35,1);
-  --ds-on-success:#FFFFFF; --ds-on-warning:#FFFFFF; --ds-on-info:#FFFFFF; --ds-on-danger:#FFFFFF;
-}
-
-/* ---------- 15. رموز v3: داكن ---------- */
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --ds-primary:#4FB6A4; --ds-primary-dark:#3A9A8A; --ds-primary-soft:#16302B; --ds-on-primary:#06201B;
-    --ds-gold:#D5A84B; --ds-gold-ink:#E4BE72; --ds-gold-soft:#332A14; --ds-on-gold:#1D1607;
-    --ds-bg:#111715; --ds-surface:#19221F; --ds-surface-2:#212D29;
-    --ds-text:#E8EFEC; --ds-muted:#9AA9A3; --ds-secondary:#93A19C;
-    --ds-border:#2E3B37; --ds-border-strong:#667A72;
-    --ds-success:#3DA377; --ds-success-ink:#7FD3AF; --ds-success-soft:#123128;
-    --ds-warning:#D09A48; --ds-warning-ink:#E6BE75; --ds-warning-soft:#33270F;
-    --ds-danger-base:#D46B6B; --ds-danger-ink:#F2A0A0; --ds-danger-soft:#331B1B;
-    --ds-info:#5A9CC0; --ds-info-ink:#8FC6E4; --ds-info-soft:#152B36;
-    --ds-elev-1:0 1px 2px rgba(0,0,0,.35),0 2px 10px rgba(0,0,0,.25);
-    --ds-elev-2:0 2px 6px rgba(0,0,0,.4),0 10px 26px rgba(0,0,0,.34);
-    --ds-elev-3:0 4px 14px rgba(0,0,0,.45),0 20px 50px rgba(0,0,0,.5);
-    --ds-hover-overlay:rgba(79,182,164,.10);
-    --ds-active-overlay:rgba(79,182,164,.18);
-
-    --ds-elev-4:0 6px 20px rgba(0,0,0,.50),0 34px 90px rgba(0,0,0,.62);
-    --ds-selected-overlay:rgba(79,182,164,.16);
-    --ds-pressed-overlay:rgba(79,182,164,.26);
-    --ds-focus-ring:0 0 0 3px rgba(79,182,164,.42);
-    --ds-on-success:#06201B; --ds-on-warning:#2A1C05; --ds-on-info:#05202E; --ds-on-danger:#2A0503;
-  }
-}
-html[data-theme="dark"]{
-  --ds-primary:#4FB6A4; --ds-primary-dark:#3A9A8A; --ds-primary-soft:#16302B; --ds-on-primary:#06201B;
-  --ds-gold:#D5A84B; --ds-gold-ink:#E4BE72; --ds-gold-soft:#332A14; --ds-on-gold:#1D1607;
-  --ds-bg:#111715; --ds-surface:#19221F; --ds-surface-2:#212D29;
-  --ds-text:#E8EFEC; --ds-muted:#9AA9A3; --ds-secondary:#93A19C;
-  --ds-border:#2E3B37; --ds-border-strong:#667A72;
-  --ds-success:#3DA377; --ds-success-ink:#7FD3AF; --ds-success-soft:#123128;
-  --ds-warning:#D09A48; --ds-warning-ink:#E6BE75; --ds-warning-soft:#33270F;
-  --ds-danger-base:#D46B6B; --ds-danger-ink:#F2A0A0; --ds-danger-soft:#331B1B;
-  --ds-info:#5A9CC0; --ds-info-ink:#8FC6E4; --ds-info-soft:#152B36;
-  --ds-accent:var(--ds-primary); --ds-accent-2:var(--ds-primary-dark);
-  --ds-on-accent:var(--ds-on-primary); --ds-accent-soft:var(--ds-primary-soft);
-  --ds-ok:var(--ds-success-ink); --ds-warn:var(--ds-warning-ink); --ds-danger:var(--ds-danger-ink);
-  --ds-focus:var(--ds-primary);
-  --ds-elev-1:0 1px 2px rgba(0,0,0,.35),0 2px 10px rgba(0,0,0,.25);
-  --ds-elev-2:0 2px 6px rgba(0,0,0,.4),0 10px 26px rgba(0,0,0,.34);
-  --ds-elev-3:0 4px 14px rgba(0,0,0,.45),0 20px 50px rgba(0,0,0,.5);
-  --ds-hover-overlay:rgba(79,182,164,.10);
-  --ds-active-overlay:rgba(79,182,164,.18);
-
-  --ds-elev-4:0 6px 20px rgba(0,0,0,.50),0 34px 90px rgba(0,0,0,.62);
-  --ds-selected-overlay:rgba(79,182,164,.16);
-  --ds-pressed-overlay:rgba(79,182,164,.26);
-  --ds-focus-ring:0 0 0 3px rgba(79,182,164,.42);
-  --ds-on-success:#06201B; --ds-on-warning:#2A1C05; --ds-on-info:#05202E; --ds-on-danger:#2A0503;
-  color-scheme:dark;
-}
-
-/* ---------- 15ب. ربط الصفحات المستقلة برموز DS ----------
-   يضيف ds.js الفئة ds-v3 على <html> (ما لم تحمل data-ds-nov3).
-   ds-v3-autodark يُضاف فقط للصفحات التي تتبع نظام الجهاز أصلاً. */
-html.ds-v3{
-  --bg:var(--ds-bg); --bg2:var(--ds-surface-2);
-  --panel:var(--ds-surface); --panel-solid:var(--ds-surface); --panel2:var(--ds-surface-2); --panel-2:var(--ds-surface-2);
-  --line:var(--ds-border); --line2:var(--ds-border-strong); --line-strong:var(--ds-border-strong);
-  --text:var(--ds-text); --muted:var(--ds-muted);
-  --accent:var(--ds-primary); --accent2:var(--ds-primary-dark); --accent-dark:var(--ds-primary-dark);
-  --on-accent:var(--ds-on-primary); --accent-soft:var(--ds-primary-soft);
-  --gold:var(--ds-gold-ink); --gold2:var(--ds-gold-ink); --gold-soft:var(--ds-gold-soft);
-  --danger:var(--ds-danger-ink); --ok:var(--ds-success-ink); --bad:var(--ds-danger-ink);
-  --ok-soft:var(--ds-success-soft); --bad-soft:var(--ds-danger-soft);
-  --shadow:var(--ds-elev-2); --shadow-sm:var(--ds-elev-1); --sh-1:var(--ds-elev-1); --sh-2:var(--ds-elev-2);
-  --tap:var(--ds-tap); --focus:var(--ds-focus); --focus-w:var(--ds-ring-width);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  html.ds-v3.ds-v3-autodark:not([data-theme="light"]){
-    --bg:var(--ds-bg); --bg2:var(--ds-surface-2);
-    --panel:var(--ds-surface); --panel-solid:var(--ds-surface); --panel2:var(--ds-surface-2); --panel-2:var(--ds-surface-2);
-    --line:var(--ds-border); --line2:var(--ds-border-strong); --line-strong:var(--ds-border-strong);
-    --text:var(--ds-text); --muted:var(--ds-muted);
-    --accent:var(--ds-primary); --accent2:var(--ds-primary-dark); --accent-dark:var(--ds-primary-dark);
-    --on-accent:var(--ds-on-primary); --accent-soft:var(--ds-primary-soft);
-    --gold:var(--ds-gold-ink); --gold2:var(--ds-gold-ink); --gold-soft:var(--ds-gold-soft);
-    --danger:var(--ds-danger-ink); --ok:var(--ds-success-ink); --bad:var(--ds-danger-ink);
-    --ok-soft:var(--ds-success-soft); --bad-soft:var(--ds-danger-soft);
-    --shadow:var(--ds-elev-2); --shadow-sm:var(--ds-elev-1); --sh-1:var(--ds-elev-1); --sh-2:var(--ds-elev-2);
-    color-scheme:dark;
-  }
-}
-html.ds-v3[data-theme="dark"]{
-  --bg:var(--ds-bg); --bg2:var(--ds-surface-2);
-  --panel:var(--ds-surface); --panel-solid:var(--ds-surface); --panel2:var(--ds-surface-2); --panel-2:var(--ds-surface-2);
-  --line:var(--ds-border); --line2:var(--ds-border-strong); --line-strong:var(--ds-border-strong);
-  --text:var(--ds-text); --muted:var(--ds-muted);
-  --accent:var(--ds-primary); --accent2:var(--ds-primary-dark); --accent-dark:var(--ds-primary-dark);
-  --on-accent:var(--ds-on-primary); --accent-soft:var(--ds-primary-soft);
-  --gold:var(--ds-gold-ink); --gold2:var(--ds-gold-ink); --gold-soft:var(--ds-gold-soft);
-  --danger:var(--ds-danger-ink); --ok:var(--ds-success-ink); --bad:var(--ds-danger-ink);
-  --ok-soft:var(--ds-success-soft); --bad-soft:var(--ds-danger-soft);
-  --shadow:var(--ds-elev-2); --shadow-sm:var(--ds-elev-1); --sh-1:var(--ds-elev-1); --sh-2:var(--ds-elev-2);
-  color-scheme:dark;
-}
-html.ds-v3[data-theme="light"]{
-  --bg:var(--ds-bg); --panel:var(--ds-surface); --panel2:var(--ds-surface-2);
-  --text:var(--ds-text); --muted:var(--ds-muted); --line:var(--ds-border); --line-strong:var(--ds-border-strong);
-  --accent:var(--ds-primary); --accent2:var(--ds-primary-dark); --on-accent:var(--ds-on-primary);
-  --gold:var(--ds-gold-ink); --danger:var(--ds-danger-ink); --ok:var(--ds-success-ink);
-  color-scheme:light;
 }
 
 /* ---------- 16. Application Shell ---------- */
@@ -448,7 +210,7 @@ html.ds-v3[data-theme="light"]{
 
 /* الشريط الجانبي: درج منزلق على الهاتف، عمود ثابت على ≥1024 */
 .ds-scrim{display:none;position:fixed;inset:0;z-index:calc(var(--ds-z-drawer) - 1);
-  background:rgba(6,16,13,.5);border:0;padding:0;cursor:pointer}
+  background:var(--scrim);border:0;padding:0;cursor:pointer}
 .ds-shell[data-nav="open"] .ds-scrim{display:block}
 .ds-shell-side{grid-area:side;display:none;min-inline-size:0;background:var(--ds-surface);color:var(--ds-text);
   padding-block:var(--ds-space-3);padding-block-end:calc(var(--ds-space-4) + env(safe-area-inset-bottom,0px));
@@ -616,7 +378,7 @@ html.ds-v3[data-theme="light"]{
 .ds-dialog{inline-size:min(94vw,520px);max-block-size:min(86dvh,640px);overflow:auto;padding:0;border:1px solid var(--ds-border);
   border-radius:var(--ds-radius-md);background:var(--ds-surface);color:var(--ds-text);font-family:var(--ds-font);
   box-shadow:var(--ds-elev-3)}
-.ds-dialog::backdrop{background:rgba(6,16,13,.55)}
+.ds-dialog::backdrop{background:var(--scrim)}
 .ds-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-3);
   padding:var(--ds-space-4) var(--ds-space-4) var(--ds-space-2)}
 .ds-dialog-title{margin:0;font-size:var(--ds-text-lg);font-weight:var(--ds-weight-bold);line-height:var(--ds-leading-tight)}
@@ -782,7 +544,7 @@ html[dir="rtl"] .ds-switch input:checked::after{transform:translateX(-18px)}
   --ds-v4-measure:66ch;
   --ds-v4-gap:14px;
   --ds-v4-ring:2px;
-  --ds-v4-radius:14px;
+  --ds-v4-radius:10px;
 }
 
 /* 20. أساس الصفحة والقراءة المريحة */
@@ -796,12 +558,14 @@ html[dir="rtl"] .ds-switch input:checked::after{transform:translateX(-18px)}
 /* شريط العودة (ds-homebar من v2) — أوضح وأثبت على الهاتف */
 .ds-v4 .ds-homebar{
   position:sticky;inset-block-start:0;z-index:40;
-  background:color-mix(in srgb, var(--ds-surface) 88%, transparent);
-  backdrop-filter:blur(8px);
+  background:var(--ds-bg);
   border-block-end:1px solid var(--ds-border);
   padding-block-start:env(safe-area-inset-top,0px);
 }
 .ds-v4 .ds-homebar .ds-home{min-block-size:44px}
+
+/* العناوين باسم الصفحة بخط النسخ كما في التطبيق */
+.ds-v4:not(.ds-v4-lab) :is(h1,h2){font-family:var(--ds-font-display);line-height:1.5}
 
 /* 21. أهداف اللمس الموحّدة (خارج المختبرات كي لا تزحم أدواتها) */
 .ds-v4:not(.ds-v4-lab) .btn,
@@ -809,7 +573,7 @@ html[dir="rtl"] .ds-switch input:checked::after{transform:translateX(-18px)}
 .ds-v4:not(.ds-v4-lab) nav button{
   min-block-size:44px;
 }
-.ds-v4:not(.ds-v4-lab) .btn{border-radius:12px;font-weight:600}
+.ds-v4:not(.ds-v4-lab) .btn{border-radius:var(--ds-radius-md);font-weight:600}
 .ds-v4:not(.ds-v4-lab) .card{border-radius:var(--ds-v4-radius)}
 .ds-v4:not(.ds-v4-lab) .panel{border-radius:var(--ds-v4-radius)}
 
@@ -829,34 +593,34 @@ html[dir="rtl"] .ds-switch input:checked::after{transform:translateX(-18px)}
 
 /* 23. الأذكار: مساحة قراءة هادئة بلا زخرفة مشتّتة */
 .ds-v4-adhkar main{max-inline-size:min(100%, 760px);margin-inline:auto;padding-inline:14px}
-.ds-v4-adhkar .card{padding:14px 16px;border-radius:16px}
+.ds-v4-adhkar .card{padding:14px 16px;border-radius:var(--ds-radius-lg)}
 .ds-v4-adhkar .card .big,
 .ds-v4-adhkar .card .text{line-height:2;letter-spacing:0}
-.ds-v4-adhkar .card .btn{border-radius:12px}
+.ds-v4-adhkar .card .btn{border-radius:var(--ds-radius-md)}
 .ds-v4-adhkar .chips{gap:8px}
 .ds-v4-adhkar .chip{border-radius:999px;padding-inline:14px}
 
 /* 24. السكرتير: فصل المعلومات عن الإجراءات وتخفيف الازدحام */
 .ds-v4-secretary main{max-inline-size:min(100%, 820px);margin-inline:auto}
-.ds-v4-secretary .card{padding:14px 16px;border-radius:16px;row-gap:8px}
+.ds-v4-secretary .card{padding:14px 16px;border-radius:var(--ds-radius-lg);row-gap:8px}
 .ds-v4-secretary .sec{margin-block-start:16px}
 .ds-v4-secretary .row{gap:8px}
 .ds-v4-secretary .small{line-height:1.7}
-.ds-v4-secretary .btn{border-radius:12px}
+.ds-v4-secretary .btn{border-radius:var(--ds-radius-md)}
 
 /* 25. البطاقات: إبراز المحتوى وأدوات منظّمة */
 .ds-v4-cards main{max-inline-size:min(100%, 780px);margin-inline:auto}
-.ds-v4-cards .card{border-radius:16px;padding:16px}
-.ds-v4-cards .panel{padding:14px 16px;border-radius:16px}
-.ds-v4-cards .btn{border-radius:12px}
+.ds-v4-cards .card{border-radius:var(--ds-radius-lg);padding:16px}
+.ds-v4-cards .panel{padding:14px 16px;border-radius:var(--ds-radius-lg)}
+.ds-v4-cards .btn{border-radius:var(--ds-radius-md)}
 .ds-v4-cards .seg{gap:6px;flex-wrap:wrap}
 .ds-v4-cards .seg .btn{min-block-size:44px}
 
 /* 26. المدرّبات والألعاب: تعلّم/تدرّب/اختبر واضحة والتقدّم مقروء */
 .ds-v4-german .card,
-.ds-v4-english .card{border-radius:16px}
+.ds-v4-english .card{border-radius:var(--ds-radius-lg)}
 .ds-v4-german .seg button,
-.ds-v4-english .seg button{min-block-size:44px;border-radius:12px}
+.ds-v4-english .seg button{min-block-size:44px;border-radius:var(--ds-radius-md)}
 .ds-v4-german table{font-variant-numeric:tabular-nums}
 .ds-v4-english table{font-variant-numeric:tabular-nums}
 .ds-v4-english [lang="en"],.ds-v4-english [dir="ltr"]{text-align:start}
@@ -870,7 +634,7 @@ html[dir="rtl"] .ds-switch input:checked::after{transform:translateX(-18px)}
 }
 .ds-v4-lab #top .ib,.ds-v4-lab #tools .ib{
   min-inline-size:44px;min-block-size:44px;
-  border-radius:12px;
+  border-radius:var(--ds-radius-md);
 }
 .ds-v4-lab #panel{
   background:var(--panel, var(--ds-surface));
@@ -887,7 +651,7 @@ html[dir="rtl"] .ds-switch input:checked::after{transform:translateX(-18px)}
 }
 .ds-v4-lab .btn{
   min-block-size:44px;
-  border-radius:12px;
+  border-radius:var(--ds-radius-md);
 }
 .ds-v4-lab .num,.ds-v4-lab #zlabel,
 .ds-v4-lab .note{font-variant-numeric:tabular-nums}

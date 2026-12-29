@@ -74,7 +74,7 @@
       ['التطبيق', [['s:rules', 'القواعد', set('rules')], ['s:about', 'عن التطبيق', set('about')]]]] }
   ];
   var LETTER = { quran: 'q', research: 'r', design: 'd', settings: 's' };
-  var WORLD_OF = { home: 'home', sections: 'home', quran: 'quran', adhkar: 'quran', learning: 'learn', german: 'learn', english: 'learn', cards: 'learn', research: 'research', design: 'create', taskscenter: 'day', tasks: 'day', secretary: 'day', progresscenter: 'day', usage: 'day', settings: 'settings', deskprev: 'settings' };
+  var WORLD_OF = { home: 'home', sections: 'home', quran: 'quran', adhkar: 'quran', learning: 'learn', german: 'learn', english: 'learn', cards: 'learn', research: 'research', design: 'create', taskscenter: 'day', tasks: 'day', secretary: 'day', progresscenter: 'day', usage: 'day', settings: 'settings' };
   function places(w) { return w.parts.reduce(function (all, p) { return all.concat(p[1]); }, []); }
   function world(id) { return WORLDS.filter(function (w) { return w.id === id; })[0] || WORLDS[0]; }
   function locate(view, sub) {
@@ -254,45 +254,17 @@
   }
 
   /* ---------- Pages in a frame ----------
-     Each keeps its colours in variables on :root. Those are set to what the app shows now: the world, day or night.
-     The secretary has a theme and an accent of its own, and German a day and night button: one chosen there stays */
-  var FRAMED = /\/(cards-engine|daily-tasks|english-(trainer|exam|games)|german(-games)?|adhkar|secretary)\.html$/;
-  function palette(own) {
-    var s = getComputedStyle(root), g = function (n) { return s.getPropertyValue(n).trim(); };
-    var night = !root.classList.contains('light'), panel = g('--panel-solid'), mix = function (v, n) { return 'color-mix(in srgb,' + v + ' ' + n + '%,' + panel + ')'; };
-    var a = g('--accent'), gold = g('--gold'), bad = g('--danger'), ok = g('--ok'), easy = g('--info');
-    var v = {
-      '--bg': g('--bg'), '--bg2': g('--bg2'), '--panel': panel, '--panel2': g('--panel2'), '--panel-2': g('--panel2'), '--text': g('--text'), '--muted': g('--muted'),
-      '--line': g('--line'), '--line2': g('--line2'), '--line-strong': g('--line-strong'),
-      '--gold': gold, '--gold-soft': mix(gold, 14), '--gold-tint': mix(gold, 14), '--hard': gold, '--hard-tint': mix(gold, 14), '--easy': easy, '--easy-tint': mix(easy, 14),
-      '--danger': bad, '--danger-soft': mix(bad, 12), '--danger-tint': mix(bad, 12), '--bad': bad, '--bad-soft': mix(bad, 12), '--ok': ok, '--ok-soft': mix(ok, 8),
-      '--r-sm': g('--r-sm'), '--r-md': g('--r-md'), '--r-lg': g('--r-lg'), '--r-pill': g('--r-pill'), '--r1': g('--r-sm'), '--r2': g('--r-lg'), '--font': g('--font-ui')
-    };
-    if (!own) { v['--accent'] = a; v['--accent2'] = v['--accent-dark'] = night ? a : g('--accent2'); v['--on-accent'] = g('--on-accent'); v['--accent-soft'] = v['--tint'] = mix(a, 12); v['--hero'] = v['--on-hero-btn'] = v['--accent-dark']; v['--on-hero'] = v['--hero-btn'] = v['--on-accent']; }
-    /* der, die, das: the German page's own day and night colours */
-    v['--der'] = night ? '#8db8ff' : '#1f55a5'; v['--die'] = night ? '#ff9db4' : '#b02a4c'; v['--das'] = night ? '#e6c069' : '#7a5600';
-    /* In the cards "good" wears the accent. Where that is red it would look like "again", so it is green everywhere */
-    var ink = '.rates .r4{background:' + mix(ok, 8) + ';color:' + ok + '}.stats .ok b{color:' + ok + '}';
-    return { vars: v, scheme: night ? 'dark' : 'light', ink: ink + (own ? '' : '.btn.primary,.primary,.btn.pri{background:' + a + ';border-color:' + a + ';color:' + g('--on-accent') + '}') };
-  }
-  function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+     Each carries the tokens in its own ink (style ds-paper), so all it has to be told is day or night.
+     A page where the reader chose a theme says so in data-theme, and that choice stays */
   function dress(f) {
-    var doc; try { doc = f.contentDocument; if (!doc || !FRAMED.test(f.contentWindow.location.pathname)) return; } catch (e) { return; }
-    var r = doc.documentElement, st = doc.getElementById('desk-look'); if (!r || !doc.head) return;
-    /* The German pages always name a theme, so there only a stored one counts as chosen */
-    var chosen = /german/.test(doc.location.pathname) ? !!raw('hatoomi-german.theme') : r.dataset.theme === 'light' || r.dataset.theme === 'dark', on = root.classList.contains('desk') && !chosen;
-    (f.deskVars || []).forEach(function (n) { r.style.removeProperty(n); }); f.deskVars = null; r.style.removeProperty('color-scheme');
-    if (!on) { if (st) st.remove(); return; }
-    var p = palette(r.dataset.accent && r.dataset.accent !== 'emerald'); f.deskVars = Object.keys(p.vars).filter(function (n) { return p.vars[n]; });
-    f.deskVars.forEach(function (n) { r.style.setProperty(n, p.vars[n]); }); r.style.colorScheme = p.scheme;
-    if (!st) { st = doc.createElement('style'); st.id = 'desk-look'; doc.head.appendChild(st); }
-    if (st.textContent !== p.ink) st.textContent = p.ink;
-    if (f.deskDoc !== doc) { f.deskDoc = doc; new MutationObserver(function () { dress(f); }).observe(r, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] }); }
+    var r; try { r = f.contentDocument && f.contentDocument.documentElement; } catch (e) { return; } if (!r) return;
+    var now = root.classList.contains('light') ? 'light' : 'dark'; f.deskDoc = f.contentDocument;
+    if (r.dataset.app !== now) r.dataset.app = now;
   }
   /* Dress a page as soon as it has a head, so that it is not first seen in its own colours */
   function follow(f) {
     var old = f.deskDoc, n = 0;
-    (function look() { var doc; try { doc = f.contentDocument; } catch (e) { return; } if (doc && doc !== old && doc.body && FRAMED.test(doc.location.pathname)) { dress(f); return; } if (f.isConnected && n++ < 300) requestAnimationFrame(look); })();
+    (function look() { var doc; try { doc = f.contentDocument; } catch (e) { return; } if (doc && doc !== old && doc.body) { dress(f); return; } if (f.isConnected && n++ < 300) requestAnimationFrame(look); })();
   }
   function frames() {
     document.querySelectorAll('#app iframe').forEach(function (f) {
@@ -306,8 +278,8 @@
     build(); sync();
     /* Every render of the app replaces the children of #app. This runs before the next paint */
     new MutationObserver(sync).observe(app, { childList: true });
-    /* Day, night and the world are attributes of <html>, and some change without a render */
-    new MutationObserver(frames).observe(root, { attributes: true, attributeFilter: ['class', 'data-world'] });
+    /* Day and night are a class of <html>, and may change without a render */
+    new MutationObserver(frames).observe(root, { attributes: true, attributeFilter: ['class'] });
     [wide, mid].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', sync); else m.addListener(sync); });
     /* A slow computer can report the change above late, so the window's own events are heard too */
     window.addEventListener('resize', function () { if (wide.matches !== root.classList.contains('desk-on')) sync(); });

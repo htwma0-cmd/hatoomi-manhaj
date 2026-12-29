@@ -12,37 +12,22 @@
 <style>
 /* ===== Design tokens: same names and values as design-lab.html ===== */
 :root{
-  color-scheme:light dark;
-  --bg:light-dark(#f7f4ed,#07130f);
-  --panel:light-dark(#ffffff,#10201a);
-  --panel-2:light-dark(#f1ecdf,#182e26);
-  --line:light-dark(#d9d2c0,#26403580);
-  --line-strong:light-dark(#8b8a78,#5f8073);
-  --text:light-dark(#15241e,#e9f1ec);
-  --muted:light-dark(#566860,#9bb3a9);
-  --accent:light-dark(#0f6b53,#31c79a);
-  --on-accent:light-dark(#ffffff,#04140e);
-  --accent-soft:light-dark(#dcebe4,#17392e);
-  --gold:light-dark(#8a6415,#d9b665);
-  --gold-soft:light-dark(#f5ecd6,#2b2714);
-  --danger:light-dark(#b03a20,#ff8a7a);
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
   --tap:44px; --navh:62px; --shell:960px; --ring:216px;
   --safe:env(safe-area-inset-bottom,0px);
-  --r-sm:8px; --r-md:12px; --r-lg:18px;
-  --sh-2:0 14px 40px light-dark(rgba(25,45,35,.2),rgba(0,0,0,.6));
   --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
   --font-text:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;
   --fs-xs:12px; --fs-sm:13px; --fs-md:15px; --fs-lg:17px; --fs-xl:22px; --fs-num:54px;
   --fs-text:26px;
 }
-[data-theme=light]{color-scheme:light}
-[data-theme=dark]{color-scheme:dark}
+
+
 
 /* ===== Base ===== */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;
+}
 body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-md)/1.65 var(--font);
   padding-bottom:calc(var(--navh) + var(--safe) + var(--sp-6));-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,ul{margin:0;padding:0}
@@ -152,6 +137,21 @@ html.ds-v4-adhkar .small{line-height:1.75}
 
 html.ds-v4-adhkar body{padding-bottom:calc(var(--navh) + 24px + env(safe-area-inset-bottom,0px))}
 html.ds-v4-adhkar .build-foot{display:block;text-align:center;font-size:12px;line-height:1.6;color:var(--muted);padding:12px 12px 6px;direction:rtl}
+</style>
+<style id="ds-paper">
+/* Written by tools/shell-sync.mjs from tokens.css. Never edit it here.
+   data-theme is the choice made in this page, data-app is what the app around it shows now; without both the system decides */
+html:root:root{
+  --world:#1C6A4F; --bg:#F4F5F2; --bg2:#F4F5F2; --panel:#FFFFFF; --panel2:#EAECE7; --line:#D9DDD5; --line2:#B2B9AE; --line-strong:#7F877D; --text:#15191F; --muted:#565E66; --accent:var(--world); --accent2:color-mix(in oklab,var(--world),#15191F 22%); --accent-soft:color-mix(in srgb,var(--world) 9%,#FFFFFF); --on-accent:#FFFFFF; --gold:#865808; --danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:color-mix(in srgb,var(--danger) 9%,#FFFFFF); --ok:#1C6A4F; --on-success:#FFFFFF; --success-soft:#E3EFE9; --warning-soft:#F6EDDB; --info:#1F5FA6; --info-soft:#E3EBF5; --scrim:rgba(21,25,31,.5); --guide:#c2185b; --shadow:none; --elev-1:none; --elev-2:0 6px 20px rgb(21 25 31/10%); --elev-3:0 18px 50px rgb(21 25 31/16%); --der:#1f55a5; --die:#b02a4c; --das:#7a5600;
+  --panel-2:var(--panel2); --ink:var(--text); --hair:var(--line2); --accent-dark:var(--accent2); --tint:var(--accent-soft); --wash:var(--accent-soft); --select:var(--accent); --focus:var(--accent); --v4-lab:var(--accent); --base:var(--info); --hero:var(--accent); --on-hero:var(--on-accent); --hero-btn:var(--on-accent); --on-hero-btn:var(--accent); --gold2:var(--gold); --gold-soft:var(--warning-soft); --gold-tint:var(--warning-soft); --warn-bg:var(--warning-soft); --hard:var(--gold); --hard-tint:var(--warning-soft); --easy:var(--info); --easy-tint:var(--info-soft); --bad:var(--danger); --bad-soft:var(--danger-soft); --bad-bg:var(--danger-soft); --danger-tint:var(--danger-soft); --ok-soft:var(--success-soft); --ok-bg:var(--success-soft); --shade:var(--scrim); --shadow-sm:var(--elev-1); --sh-1:var(--elev-1); --sh-2:var(--elev-2);
+  --r-sm:6px; --r-md:8px; --r-lg:10px; --r-pill:999px; --r1:6px; --r2:10px; --font-ui:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif; --font-display:'Noto Naskh Arabic','IBM Plex Sans Arabic','Amiri',serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){html:root:root:not([data-theme="light"],[data-app="light"]){
+  --world:#74C9A5; --bg:#13161B; --bg2:#13161B; --panel:#1A1E25; --panel2:#242932; --line:#2E343E; --line2:#49515D; --line-strong:#77808C; --text:#ECEDEA; --muted:#A8AEB6; --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%); --accent-soft:color-mix(in srgb,var(--world) 15%,#1A1E25); --on-accent:#13161B; --gold:#E2B55F; --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#1A1E25); --ok:#74C9A5; --on-success:#0C1F17; --success-soft:#1E322A; --warning-soft:#332B1B; --info:#8DB9F2; --info-soft:#1F2B3C; --scrim:rgba(0,0,0,.62); --guide:#ff7eb0; --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --der:#8db8ff; --die:#ff9db4; --das:#e6c069; color-scheme:dark;
+}}
+html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-theme="light"]){
+  --world:#74C9A5; --bg:#13161B; --bg2:#13161B; --panel:#1A1E25; --panel2:#242932; --line:#2E343E; --line2:#49515D; --line-strong:#77808C; --text:#ECEDEA; --muted:#A8AEB6; --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%); --accent-soft:color-mix(in srgb,var(--world) 15%,#1A1E25); --on-accent:#13161B; --gold:#E2B55F; --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#1A1E25); --ok:#74C9A5; --on-success:#0C1F17; --success-soft:#1E322A; --warning-soft:#332B1B; --info:#8DB9F2; --info-soft:#1F2B3C; --scrim:rgba(0,0,0,.62); --guide:#ff7eb0; --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --der:#8db8ff; --die:#ff9db4; --das:#e6c069; color-scheme:dark;
+}
 </style>
 </head>
 <body>
