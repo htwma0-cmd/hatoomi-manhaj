@@ -19577,6 +19577,11 @@ function v934AuditHtml(){ return v934ScreenHtml('haudit', 'تدقيق التجو
 /* German: one page with two parts, lessons and practice (german.html), plus the games page. It replaces the old in-app German screens.
    When the app redraws, the frame opens again where the learner was. deWant holds a lesson asked for by voice. */
 var deWant = '';
+/* german:start, written by tools/shell-sync.mjs */
+var DE_NAMES = {"a1":[["التحية والاسم والبلد","Hallo! Ich bin …"],["التهجئة والأرقام واللغات","Wie schreibt man das?"],["أيام الأسبوع والمواعيد مع الأصدقاء","Hast du am Dienstag Zeit?"],["المهن والعمل","Was bist du von Beruf?"],["أماكن في المدينة","Wo ist die Apotheke?"],["المواصلات والاتجاهات","Nehmen Sie den Bus!"],["في السوق","Auf dem Markt"],["الأكل والشرب","Guten Appetit!"],["الساعة والمواعيد","Einen Termin, bitte!"],["العائلة واليوم","Meine Familie und mein Tag"],["عيد الميلاد والدعوات","Ich lade dich ein!"],["في المطعم","Im Restaurant"],["في المكتب","Im Büro"],["في البنك","Auf der Bank"],["عند الطبيب","Beim Arzt"],["نصائح للصحة","Gute Besserung!"],["الشقة والغرف","Die Wohnung ist schön!"],["الأثاث والألوان","Mein Zimmer"],["وظيفة جديدة","Die neue Stelle"],["يوم أمس","Was hast du gestern gemacht?"],["في متجر الملابس","Kann ich das anprobieren?"],["الملابس تعجبني","Das steht dir gut!"],["إجازة وسفر","Ab in den Urlaub!"],["الطقس وذكريات الرحلة","Wie war das Wetter?"]],"a2":[["حجز طاولة وذكر السبب","Einen Tisch für zwei, bitte!"],["وقت الفراغ","Was machst du in der Freizeit?"],["ذكريات المدرسة","Als Kind wollte ich …"],["بعد المدرسة: دراسة أو تدريب مهني","Nach der Schule"],["الهاتف والإنترنت","Immer online?"],["رأيي في فيلم","Wie findest du den Film?"],["المشاعر والتهاني","Ich freue mich!"],["الحفلات والمناسبات","Das Fest"],["معاملات في المدينة","Ein neues Konto"],["الطلب المهذب ومقابلة العمل","Könnten Sie mir helfen?"],["في محطة القطار","Zweimal nach Hamburg, bitte!"],["مهنة الأحلام والهاتف","Mein Traumberuf"],["السؤال عن الطريق بأدب","Können Sie mir sagen, wo …?"],["أفضّل الدراجة","Lieber mit dem Rad!"],["نصائح للدراسة والامتحان","Du solltest mehr schlafen"],["عرض قصير أمام المجموعة","Mein Thema ist …"],["مباراة كرة القدم","Deshalb haben wir gewonnen!"],["التسجيل في نادٍ رياضي","Im Sportverein"],["مشكلة مع الجيران","Entschuldigung, es ist zu laut!"],["الانتقال إلى شقة جديدة","Der Umzug"],["أمنيات وأحلام","Was würdest du machen?"],["الماضي والوقت","Als ich klein war …"],["المهرجان والموسيقى","Das Festival"],["وصف صورة","Was sieht man auf dem Bild?"]],"b1":[["زميل جديد في الفريق","Neu im Team"],["العمل بين الأمس واليوم","Früher und heute im Beruf"],["حكاية شركة صغيرة","Eine kleine Firma erzählt"],["بعد زيارة الطبيب","Nachdem der Arzt kam"],["من الغد سأتغير","Ab morgen wird alles anders"],["رأيي في الأكل الصحي","Ich finde, dass …"],["لأنه يستحق","Weil es sich lohnt"],["بالرغم من المطر","Obwohl es regnet"],["لذلك نشارك","Deshalb machen wir mit!"],["زمن بلا إنترنت","Als es noch kein Internet gab"],["أثناء البرنامج","Während der Sendung"],["لأي غرض؟","Wozu brauchst du das?"],["من المهم أن نساعد","Es ist wichtig, zu helfen"],["أسئلة مهذبة في الدوائر","Wissen Sie, ob …?"],["أشخاص يصنعون فرقًا","Menschen, die etwas bewegen"],["الدورة التي أحضرها","Der Kurs, in dem ich sitze"],["مكتب مرتب وعقل مرتب","Ordnung auf dem Schreibtisch"],["عام في الجامعة","Seit einem Jahr an der Uni"],["الرحلة الطويلة","Die lange Reise"],["فندق صغير على البحيرة","Ein kleines Hotel am See"],["أتشوق إلى الإجازة","Ich freue mich auf den Urlaub"],["الناس من حولي","Mein Kollege, mein Nachbar, mein Freund"],["لو كنت مكانك","Wenn ich du wäre …"],["كيف يُحتفل عندكم؟","Wie wird bei euch gefeiert?"]],"b2":[["مسارات مهنية غير مستقيمة","Lebensläufe mit Umwegen"],["ما مستقبل أعمالنا؟","Was wird aus unserer Arbeit?"],["مطلوب ووجدناه","Gesucht und gefunden"],["يجب علاج ذلك","Das muss behandelt werden"],["العيادة مغلقة","Die Praxis ist geschlossen"],["هل يمكن تجنب التوتر؟","Ist Stress vermeidbar?"],["لو كنا نعرف!","Hätten wir das gewusst!"],["لو أن كل شخص …","Wenn jeder nur ein bisschen …"],["كأن شيئًا لم يكن","Als ob nichts wäre"],["كما كتبت الجريدة …","Wie die Zeitung schreibt …"],["قال إنه لم يكن يعرف","Er habe nichts gewusst"],["كل ما يجذب النقرات","Alles, was klickt"],["مجتمع يتقدم في السن","Eine alternde Gesellschaft"],["بين لغة الدوائر ولغة الناس","Zwischen Amt und Alltag"],["اتخاذ قرار","Eine Entscheidung treffen"],["النظرية والتطبيق معًا","Sowohl Theorie als auch Praxis"],["كلما قرأت أكثر …","Je mehr ich lese, desto …"],["بينما البعض …","Während die einen …"],["عواقب السفر","Folgen des Reisens"],["حول العالم بلا طائرة","Ohne Flugzeug um die Welt"],["رغم المطر","Trotz des Regens"],["الجميل في الحياة اليومية","Das Schöne im Alltag"],["بمشاعر مختلطة","Mit gemischten Gefühlen"],["ما يهم حقًا","Worauf es ankommt"]]};
+/* german:end */
+var DE_PATH = [];
+Object.keys(DE_NAMES).forEach(function(l){ DE_NAMES[l].forEach(function(x, i){ DE_PATH.push({ id: l + '_' + (i + 1), key: l + '-' + (i < 9 ? '0' : '') + (i + 1), level: l.toUpperCase(), n: i + 1, title: x[0], de: x[1] }); }); });
 function deFrameAt(){ try{ var l = document.getElementById('hgermanFrame').contentWindow.location; if(/^\/german(-games)?\.html$/.test(l.pathname)) return l.pathname + l.hash; }catch(e){}
   /* a frame still loading: the address it was given */
   try{ var m = /^(\/german(?:-games)?\.html)[^#]*(#.*)?$/.exec(document.getElementById('hgermanFrame').getAttribute('src')); return m ? m[1] + (m[2] || '') : ''; }catch(e){ return ''; } }
@@ -19640,8 +19645,7 @@ state.view = 'german'; state.chromeless = false; state.menuOpen = false;
 render(); window.scrollTo(0, 0);
 };
 H.deGoLesson = function(id){
-var _L = deLesson(id);
-if(_L && !dePrereqOk(_L)){ H.toast('🔒 أكمل الدرس السابق أولاً (' + dePrereqNames(_L) + ')'); return; }
+/* no locks: they read marks that the German page does not write, and every lesson there is open */
 var m = /^(a1|a2|b1|b2)_(\d{1,2})$/.exec(String(id || '')), n = m ? Number(m[2]) : 0;
 if(n >= 1 && n <= 24) deWant = 'lesson/' + m[1] + '-' + (n < 10 ? '0' : '') + n;
 state.view = 'german'; state.chromeless = false; state.menuOpen = false;
@@ -21306,7 +21310,7 @@ var W1 = (function(){
     ['vector','vector','المتجهات']
   ];
   var VIEW_LABEL = { quran:'القرآن', german:'الألمانية', english:'الإنجليزية', research:'البحث العلمي', design:'أبدع', play:'العب', tasks:'قائمة اليوم', cards:'البطاقات', adhkar:'الأذكار', secretary:'السكرتير', settings:'الإعدادات', sections:'الأقسام', usage:'استخدام الهاتف', home:'الرئيسية', learning:'تعلّم', taskscenter:'مركز المهام', progresscenter:'التقدّم والأهداف' };
-  function deTitle(id){ try{ var L = DE.lessons.filter(function(x){ return x && x.id === id; })[0]; return L ? L.title : ''; }catch(e){ return ''; } }
+  function deTitle(id){ try{ var L = DE_PATH.filter(function(x){ return x && x.id === id; })[0]; return L ? L.title : ''; }catch(e){ return ''; } }
   function labName(sub){ var d = LABS.filter(function(x){ return x[1] === sub; })[0]; return d ? d[2] : ''; }
   var QTAB_LABEL = { hub:'مركز القرآن', mushaf:'المصحف', tashmi:'التسميع', hifz:'الحفظ', manhaj:'التجويد والمتون', tafsir:'التفسير', progress:'تقدّمي', khatma:'الختمات' };
   var CAT_LABEL = { sections:'أقسام وأبواب', tasks:'المهام', lessons:'الدروس', research:'الأبحاث والخطة', labs:'مشاريع المختبرات', titles:'العناوين والعلامات' };
@@ -21511,12 +21515,13 @@ var W1 = (function(){
       try{ var P0 = (typeof window !== 'undefined' && window.W2 && window.W2.p1) ? window.W2.p1 : null; if(P0) stLab0 = P0.ST[P0.status(t0)] || stLab0; }catch(e){}
       out.push({ k:'آخر مهمة', t: String(t0 && t0.text || ''), s: stLab0, act:"H.p1OpenTask(0)", go:function(){ H.p1OpenTask(0); }, src:'hatoomi.tasks' });
     }
-    var dp = sget('deProg', {}), lastDe = '';
-    if(dp && typeof dp === 'object'){ Object.keys(dp).forEach(function(k){ if(k !== '__v3') lastDe = k; }); }
+    var dp = sget('german.v1', {}), lastDe = '', lastL = null;
+    dp = (dp && dp.lessons) || {};
+    DE_PATH.forEach(function(x){ var e = dp[x.key]; if(e && e.n > 0 && (!lastL || e.last >= dp[lastL.key].last)) lastL = x; });
+    if(lastL) lastDe = lastL.id;
     if(lastDe){
-      var ttl = lastDe;
-      try{ if(typeof DE !== 'undefined' && DE && Array.isArray(DE.lessons)){ var L = DE.lessons.filter(function(x){ return x && x.id === lastDe; })[0]; if(L) ttl = L.title + ' · ' + L.level; } }catch(e){}
-      out.push({ k:'آخر درس ألماني', t: ttl, act:"H.go('german');H.deGoLesson('" + clean(lastDe) + "')", go:function(){ H.go('german'); H.deGoLesson(lastDe); }, src:'hatoomi.deProg' });
+      var ttl = lastL.title + ' · ' + lastL.level;
+      out.push({ k:'آخر درس ألماني', t: ttl, act:"H.go('german');H.deGoLesson('" + clean(lastDe) + "')", go:function(){ H.go('german'); H.deGoLesson(lastDe); }, src:'hatoomi.german.v1' });
     }
     var labs = W1.labs();
     if(labs.length){
@@ -21546,7 +21551,7 @@ var W1 = (function(){
       var upL = tk.updatedAt ? when(tk.updatedAt) : '';
       out.push({ cat:'tasks', idx: ti, t:String(tk.text), s: stL, status: stL, src:'المهام · hatoomi.tasks', at: upL, act:'H.p1OpenTask(' + ti + ')', go:(function(k){ return function(){ H.p1OpenTask(k); }; })(ti) });
     }); }catch(e){}
-    try{ if(typeof DE !== 'undefined' && DE && Array.isArray(DE.lessons)) DE.lessons.forEach(function(L){ if(L && L.id) out.push({ cat:'lessons', t: L.title + ' · ' + (L.de || ''), s: 'ألمانية ' + (L.level || ''), act:"H.go('german');H.deGoLesson('" + clean(L.id) + "')", go:function(){ H.go('german'); H.deGoLesson(L.id); } }); }); }catch(e){}
+    try{ DE_PATH.forEach(function(L){ if(L && L.id) out.push({ cat:'lessons', t: L.title + ' · ' + (L.de || ''), s: 'ألمانية ' + (L.level || ''), act:"H.go('german');H.deGoLesson('" + clean(L.id) + "')", go:function(){ H.go('german'); H.deGoLesson(L.id); } }); }); }catch(e){}
     try{ Object.keys(COURSES).forEach(function(cid){ courseInfo(cid).list.forEach(function(l){ out.push({ cat:'lessons', t: l.t, s: COURSES[cid].name + ' · ' + l.track, src:'المنهج · hatoomi.course.v1', act:"H.courseGo('" + l.at + "')", go:function(){ H.courseGo(l.at); } }); }); }); }catch(e){}
     try{ if(typeof DESIGN_LESSONS !== 'undefined' && Array.isArray(DESIGN_LESSONS)) DESIGN_LESSONS.forEach(function(L, i){ if(L) out.push({ cat:'lessons', t: L.title || L.id, s:'ملخص تصميم', act:"H.go('design');H.secSub('design','lessons');H.secSel('design'," + i + ")", go:function(){ H.go('design'); H.secSub('design', 'lessons'); H.secSel('design', i); } }); }); }catch(e){}
     try{ if(typeof MANHAJ !== 'undefined' && MANHAJ){ [['tuhfat_al_atfal','tuhfat','تحفة الأطفال'],['jazariyya','jaz','الجزرية']].forEach(function(m){ var st = MANHAJ[m[0]]; if(st && Array.isArray(st.chapters)) st.chapters.forEach(function(c, i){ if(c && c.title) out.push({ cat:'lessons', t: c.title, s:'تجويد · ' + m[2], act:"H.nav('q:manhaj');H.setMstage('" + m[1] + "');H.openChap(" + i + ")", go:function(){ H.nav('q:manhaj'); H.setMstage(m[1]); H.openChap(i); } }); }); }); } }catch(e){}
@@ -22540,26 +22545,20 @@ function quranHubPatch(h){
 
 /* ================= (٥) التعلّم: رحلة الألمانية/الإنجليزية ================= */
 function deProgObj(){ try{ return deProg(); }catch(e){ return sg('deProg', {}) || {}; } }
-function trainerDeDone(){
-  var done = 0;
-  try{
-    var raw = rawLS(['hatoomi', '-german.v1']) || rawLS(['hatoomi', '-german-trainer.v1']) || rawLS(['hatoomi', '-german-b1b2.v1']);
-    var o = raw ? JSON.parse(raw) : null;
-    var ls = (o && o.lessons) || {};
-    Object.keys(ls).forEach(function(k){ if(/^(a1|a2|b1|b2)-(0[1-9]|1\d|2[0-4])$/.test(k) && ls[k] && ls[k].n > 0) done++; });
-  }catch(e){}
-  return done;
-}
+/* the 96 lessons of german.html and its own record. Marks from the lessons that came before it stay saved and are counted apart, in old */
 function deStats(){
-  var L = (typeof DE !== 'undefined' && DE && Array.isArray(DE.lessons)) ? DE.lessons : [];
-  var p = deProgObj(); var done = 0, mastered = 0;
+  var L = DE_PATH, p = {}, o = null, done = 0, mastered = 0, was = deProgObj();
+  [['hatoomi', '.german.v1'], ['hatoomi', '-german.v1'], ['hatoomi', '-german-trainer.v1'], ['hatoomi', '-german-b1b2.v1']].forEach(function(k){ if(!o) try{ o = JSON.parse(rawLS(k)); }catch(e){} });
+  var rec = (o && o.lessons) || {};
   L.forEach(function(x){
-    var e = p[x.id];
-    if(e && e.done){ done++; if(e.quiz && e.quiz.total && e.quiz.score >= Math.ceil(e.quiz.total * 0.8)) mastered++; }
+    var e = rec[x.key];
+    if(!e || !(e.n > 0)) return;
+    done++; if(e.best >= 80) mastered++;
+    p[x.id] = { done: true, quiz: { score: Number(e.best) || 0, total: 100 } };
   });
-  var next = null;
-  L.forEach(function(x){ if(!next){ var e = p[x.id]; if(!(e && e.done)) next = x; } });
-  return { total: L.length || 33, done: done, mastered: mastered, lessons: L, prog: p, next: next, trainerDone: trainerDeDone(), trainerTotal: 96 };
+  /* the same next lesson as its page: the first open one of the level chosen there */
+  var open = L.filter(function(x){ return !p[x.id]; }), from = L.findIndex(function(x){ return o && x.level === String(o.level).toUpperCase(); });
+  return { total: L.length, done: done, mastered: mastered, lessons: L, prog: p, next: open.filter(function(x){ return L.indexOf(x) >= from; })[0] || open[0] || null, old: Object.keys(was).filter(function(k){ return was[k] && was[k].done; }).length };
 }
 var EN_DATA = {}, EN_ASKED = {};
 function enStore(){
@@ -22624,7 +22623,7 @@ function hubDeHtml(){
   h += '<div class="shell w2-page">';
   h += '<div class="v9-hello"><div><h1>الألمانية A1–B2</h1><div class="sub">دروس المستويات الأربعة، والمدرب والاختبارات.</div></div></div>';
   /* المسار */
-  h += '<section class="w2-lsec" aria-label="مسار الألمانية"><div class="w2-sh"><h2 class="w2-sh-t">المسار</h2><span class="w2-sh-s">' + num(ds.done) + ' / ' + num(ds.total) + ' درساً في التطبيق · في المدرب ' + num(ds.trainerDone) + ' / ' + num(ds.trainerTotal) + '</span></div><div class="w2-path">';
+  h += '<section class="w2-lsec" aria-label="مسار الألمانية"><div class="w2-sh"><h2 class="w2-sh-t">المسار</h2><span class="w2-sh-s">' + num(ds.done) + ' / ' + num(ds.total) + ' درساً' + (ds.old ? ' · من الدروس السابقة ' + num(ds.old) : '') + '</span></div><div class="w2-path">';
   var lvIds = [];
   try{ if(DE && Array.isArray(DE.levels)) lvIds = DE.levels.map(function(x){ return x.id; }); }catch(e){}
   if(!lvIds.length) lvIds = ['A1', 'A2', 'B1', 'B2'];
@@ -22756,7 +22755,7 @@ function learningOverviewHtml(){
   var rl = typeof R_LEVELS !== 'undefined' && Array.isArray(R_LEVELS) ? R_LEVELS : [], rd = Array.isArray(state.rLvlDone) ? state.rLvlDone : (sg('r_lvldone', []) || []), rn = rl.filter(function(L){ return rd.indexOf(L.id) < 0; })[0], mi = manhajInfo();
   var all = [
     { id:'german', name:'الألمانية', say:ds.next ? (ds.done ? 'الدرس التالي: ' : 'أول درس: ') : '', next:ds.next ? ds.next.title : 'أكملت كل الدروس', go:ds.next ? (ds.done ? 'تابع' : 'ابدأ') : 'راجع', act:ds.next ? "H.w2DeLesson('" + String(ds.next.id).replace(/[^a-z0-9_]/gi, '') + "')" : "H.w2LearnOpen('de','')", now:deN, groups:deG,
-      count:(ds.done ? 'أنهيت ' + num(ds.done) + ' من ' + num(ds.total) : num(ds.total) + ' درساً') + (ds.trainerDone ? '، وفي المدرب ' + num(ds.trainerDone) + ' من ' + num(ds.trainerTotal) : ''), links:[['كل الدروس', "H.go('german')"], ['المدرب والاختبارات', "H.w2LearnOpen('de','')"]] },
+      count:(ds.done ? 'أنهيت ' + num(ds.done) + ' من ' + num(ds.total) : num(ds.total) + ' درساً'), links:[['كل الدروس', "H.go('german')"], ['المدرب والاختبارات', "H.w2LearnOpen('de','')"]] },
     { id:'english', name:'الإنجليزية', say:ei.next ? (ei.started ? 'الوحدة التالية: ' : 'أول وحدة: ') : '', next:ei.next ? tt || 'الوحدة ' + num(ei.next.idx) : 'أكملت كل الوحدات', go:ei.next ? (ei.started ? 'تابع' : 'ابدأ') : 'راجع', act:"H.w2LearnOpen('en','trainer')", now:ei.next && [ei.next.lv, ei.next.idx - 1],
       groups:EN_LEVELS.map(function(L){ var on = []; for(var k = 1; k <= 12; k++){ var u = ei.units[L[0] + '-' + pad2(k)] || {}; on.push(!!(u.g && u.l && u.r && u.s && u.p && (Number(u.q) || 0) >= 75)); } return { k:L[0], name:String(L[1]).split(' / ')[0], on:on }; }),
       count:(ei.done ? 'أنهيت ' + num(ei.done) + ' من ' : '') + num(ei.total) + ' وحدة', links:[['كل الوحدات', "H.go('english')"], ['الاختبار', "H.w2LearnOpen('en','exam')"]] },
@@ -22855,7 +22854,7 @@ function progOverview(D){
   h += '<div class="w2-card"><span class="w2-ck">المهام</span><b class="w2-cv">' + num(D.t.done) + ' / ' + num(D.t.total) + '</b><span class="w2-cs">مفتوحة ' + num(D.t.open) + ' · متأخرة ' + num(D.t.over) + ' · اليوم ' + num(D.t.doneToday) + '</span>' + w2Src('hatoomi.tasks') + '</div>';
   h += '<div class="w2-card"><span class="w2-ck">المصحف</span><b class="w2-cv">' + num(D.q.read) + ' / ' + num(D.q.totalPages) + '</b><span class="w2-cs">ورد اليوم ' + num(D.q.todayPages) + ' / ' + num(D.q.target) + ' · أيام ورد ' + num(D.q.days) + '</span>' + w2Src('hatoomi.pagesRead · hatoomi.wird') + '</div>';
   h += '<div class="w2-card"><span class="w2-ck">التجويد والمتون</span><b class="w2-cv">' + num(D.q.mh) + ' / ' + num(D.q.mhTotal) + '</b><span class="w2-cs">أيام الخطة ' + num(D.q.mhDays) + '</span>' + w2Src('hatoomi.manhaj_quiz · hatoomi.manhaj_plan') + '</div>';
-  h += '<div class="w2-card"><span class="w2-ck">الألمانية</span><b class="w2-cv">' + num(D.de.done) + ' / ' + num(D.de.total) + '</b><span class="w2-cs">متقن ' + num(D.de.mastered) + ' · مدرب ' + num(D.de.trainerDone) + '/' + num(D.de.trainerTotal) + '</span>' + w2Src('hatoomi.deProg · hatoomi-german.v1') + '</div>';
+  h += '<div class="w2-card"><span class="w2-ck">الألمانية</span><b class="w2-cv">' + num(D.de.done) + ' / ' + num(D.de.total) + '</b><span class="w2-cs">متقن ' + num(D.de.mastered) + (D.de.old ? ' · من الدروس السابقة ' + num(D.de.old) : '') + '</span>' + w2Src('hatoomi.german.v1') + '</div>';
   h += '<div class="w2-card"><span class="w2-ck">الإنجليزية</span><b class="w2-cv">' + num(D.en.done) + ' / ' + num(D.en.total) + '</b><span class="w2-cs">وحدات بدأت ' + num(D.en.started) + ' · كلمات ' + num(D.en.cards) + '</span>' + w2Src('hatoomi-english-trainer.v1') + '</div>';
   h += '<div class="w2-card"><span class="w2-ck">البحث العلمي</span><b class="w2-cv">' + num(D.r.lv) + ' / ' + num(D.r.lvTotal) + '</b><span class="w2-cs">خطة ' + num(D.r.plan) + '/' + num(D.r.planTotal) + ' · أوراق ' + num(D.r.papers) + '/' + num(D.r.papersTotal) + ' · مراجع ' + num(D.r.refs) + '</span>' + w2Src('hatoomi.r_lvldone · hatoomi.r_plan12done') + '</div>';
   h += '<div class="w2-card"><span class="w2-ck">التصميم</span><b class="w2-cv">' + num(D.dc.passed) + ' / ' + num(D.dc.total) + '</b><span class="w2-cs">متقن ' + num(D.dc.mastered) + ' · ملخصات ' + num(D.dg.passed) + '/' + num(D.dg.total) + ' · واجبات ' + num(D.dg.hwDone) + '/' + num(D.dg.hwTotal) + ' · مشاريع محفوظة ' + num(D.labs) + '</span>' + w2Src('hatoomi.course.v1 · hatoomi.sec_* · hatoomi.designlab.*') + '</div>';
@@ -22866,7 +22865,7 @@ function progDomains(D){
     ['الإنتاجية', 'check', [['المهام المنجزة', num(D.t.done) + ' / ' + num(D.t.total)], ['مفتوحة', num(D.t.open)], ['متأخرة', num(D.t.over)], ['أُنجزت اليوم', num(D.t.doneToday)]], 'hatoomi.tasks'],
     ['القرآن', 'bookopen', [['صفحات قرأتها', num(D.q.read) + ' / ' + num(D.q.totalPages)], ['ورد اليوم', num(D.q.todayPages) + ' / ' + num(D.q.target)], ['أيام فيها ورد', num(D.q.days)], ['آيات محفوظة', num(D.q.mem)], ['أبواب تجويد مجتازة', num(D.q.mh) + ' / ' + num(D.q.mhTotal)]], 'hatoomi.pagesRead · hatoomi.wird · hatoomi.hifz · hatoomi.manhaj_quiz'],
     ['التعلّم', 'layers', [['أبواب المنهج المجتازة', num(D.q.mh) + ' / ' + num(D.q.mhTotal)], ['أيام خطة المنهج', num(D.q.mhDays)], ['ملاحظات على الآيات', num(D.q.notes)]], 'hatoomi.manhaj_quiz · hatoomi.manhaj_plan · hatoomi.ayahNotes'],
-    ['اللغة', 'globe', [['الألمانية — دروس منجزة', num(D.de.done) + ' / ' + num(D.de.total)], ['الألمانية — متقن', num(D.de.mastered)], ['الألمانية — مدرب', num(D.de.trainerDone) + ' / ' + num(D.de.trainerTotal)], ['الإنجليزية — وحدات', num(D.en.done) + ' / ' + num(D.en.total)], ['الإنجليزية — كلمات', num(D.en.cards)]], 'hatoomi.deProg · hatoomi-german.v1 · hatoomi-english-trainer.v1'],
+    ['اللغة', 'globe', [['الألمانية — دروس منجزة', num(D.de.done) + ' / ' + num(D.de.total)], ['الألمانية — متقن', num(D.de.mastered)], ['الألمانية — دروس سابقة', num(D.de.old)], ['الإنجليزية — وحدات', num(D.en.done) + ' / ' + num(D.en.total)], ['الإنجليزية — كلمات', num(D.en.cards)]], 'hatoomi.german.v1 · hatoomi-english-trainer.v1'],
     ['البحث', 'flask', [['مستويات', num(D.r.lv) + ' / ' + num(D.r.lvTotal)], ['أوراق', num(D.r.papers) + ' / ' + num(D.r.papersTotal)], ['خطة ١٢ أسبوعاً', num(D.r.plan) + ' / ' + num(D.r.planTotal)], ['مراجع محفوظة', num(D.r.refs)]], 'hatoomi.r_lvldone · hatoomi.rPaperDone · hatoomi.r_plan12done · hatoomi.r_saved'],
     ['الإبداعي', 'palette', [['دروس المنهج المجتازة', num(D.dc.passed) + ' / ' + num(D.dc.total)], ['ملخصات التصميم المجتازة', num(D.dg.passed) + ' / ' + num(D.dg.total)], ['واجبات التصميم', num(D.dg.hwDone) + ' / ' + num(D.dg.hwTotal)], ['مشاريع مختبر محفوظة', num(D.labs)]], 'hatoomi.course.v1 · hatoomi.sec_* · hatoomi.designlab.*']
   ];
@@ -22887,7 +22886,7 @@ function progGoals(D){
     ['ختم المصحف', D.q.read, D.q.totalPages, 'صفحة', "H.nav('q:mushaf')", 'hatoomi.pagesRead'],
     ['ورد القرآن اليومي', D.q.todayPages, D.q.target, 'صفحة', "H.nav('q:mushaf')", 'hatoomi.wird'],
     ['ورد الحفظ اليومي', Math.min(5, D.q.mem > 0 ? 5 : 0), 5, 'آية', "H.nav('q:hifz')", 'hatoomi.hifz'],
-    ['الألمانية', D.de.done, D.de.total, 'درس', "H.go('german')", 'hatoomi.deProg'],
+    ['الألمانية', D.de.done, D.de.total, 'درس', "H.go('german')", 'hatoomi.german.v1'],
     ['الإنجليزية', D.en.done, D.en.total, 'وحدة', "H.go('english')", 'hatoomi-english-trainer.v1'],
     ['خطة البحث ١٢ أسبوعاً', D.r.plan, D.r.planTotal, 'أسبوع', "H.go('research')", 'hatoomi.r_plan12done'],
     ['منهج التصميم', D.dc.passed, D.dc.total, 'درس', "H.courseGo('design')", 'hatoomi.course.v1']
@@ -23172,7 +23171,7 @@ function p1NextSteps(){
   }
   if(out.length < 2 && ds && ds.next){
     var lid = String(ds.next.id || '').replace(/[^a-z0-9_]/gi, '');
-    out.push({ title:'درس الألمانية التالي: ' + esc2(ds.next.title || lid), why:'أول درس غير منجز في مسار الألمانية', src:'hatoomi.deProg', act:"H.w2DeLesson('" + lid + "')", actLabel:'افتح الدرس' });
+    out.push({ title:'درس الألمانية التالي: ' + esc2(ds.next.title || lid), why:'أول درس غير منجز في مسار الألمانية', src:'hatoomi.german.v1', act:"H.w2DeLesson('" + lid + "')", actLabel:'افتح الدرس' });
   }
   if(!out.length) out.push({ title:'أضف أول مهمة', why:'ما في شي مستحق اليوم — سجّل اللي عليك عشان يظهر هنا', src:'hatoomi.tasks', act:'H.p1FocusAdd()', actLabel:'مهمة جديدة' });
   return out.slice(0, 3);
@@ -23320,7 +23319,6 @@ function hmMargin(){
   try{ due = window.HDesk.due(); }catch(e){}
   var h = '<aside class="hm-margin" aria-label="هامش اليوم"><section><h2 class="hm-mh">القياس</h2><ul class="hm-ms">' + hmMeasure('ورد اليوم', wn, wt, "H.nav('q:progress')");
   if(ds.done) h += hmMeasure('دروس الألمانية', ds.done, ds.total, "H.go('german')");
-  if(ds.trainerDone) h += hmMeasure('تدريب الألمانية', ds.trainerDone, ds.trainerTotal, "H.go('german')");
   if(ei.done) h += hmMeasure('وحدات الإنجليزية', ei.done, ei.total, "H.go('english')");
   var ci = courseInfo('design'); if(ci.passed) h += hmMeasure('دروس التصميم', ci.passed, ci.total, "H.courseGo('design')");
   h += '</ul></section>';
@@ -23575,9 +23573,6 @@ Object.assign(H, {
   w2DeLesson: function(id){
     state.w2Frame = state.w2Frame || {};
     state.w2Frame.de = true;
-    /* the page offers this lesson as the next one, so it opens. The locks of the old engine read marks that the German pages no longer write */
-    var m = /^(a1|a2|b1|b2)_(\d{1,2})$/.exec(String(id || ''));
-    if(m && +m[2] >= 1 && +m[2] <= 24) return H.deBack('/german.html#lesson/' + m[1] + '-' + pad2(+m[2]));
     origDeGoLesson(id);
   },
   w2LearnOpen: function(kind, tab){
