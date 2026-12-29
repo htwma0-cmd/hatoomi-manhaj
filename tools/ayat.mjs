@@ -5,6 +5,7 @@
 // This tool reads the names used in content/tajweed and src/course-tajweed.js, takes the missing verses from the Tanzil Uthmani text
 // (api.alquran.cloud, edition quran-uthmani) and keeps them in content/tajweed/ayat.json. The build itself needs no network.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -27,7 +28,7 @@ export function expander(bad) {
   return line => line.replace(REF, (m, s, a, star, w) => { const v = D.ayat[s + ':' + a]; if (!v) { bad('no verse ' + s + ':' + a + ' yet, run node tools/ayat.mjs'); return m; } const got = words(v, w); if (!got) { bad(`${m} is not in the verse: ${v}`); return m; } return '﴿' + got + '﴾' + (star ? '' : ' [' + D.names[s - 1] + ': ' + a + ']'); });
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const D = load(), need = new Set(), wait = ms => new Promise(ok => setTimeout(ok, ms)), get = async u => { const r = await fetch('https://api.alquran.cloud/v1/' + u); if (!r.ok) throw new Error(u + ' ' + r.status + (r.status === 429 ? ': asked too often, run this again in a minute' : '')); return (await r.json()).data; };
+  const D = load(), need = new Set(), get = async u => { const r = await fetch('https://api.alquran.cloud/v1/' + u); if (!r.ok) throw new Error(u + ' ' + r.status + (r.status === 429 ? ': asked too often, run this again in a minute' : '')); return (await r.json()).data; };
   const add = (s, a) => { if (!D.ayat[s + ':' + a]) need.add(s + ':' + a); };
   if (D.names.length !== 114) D.names = (await get('surah')).map(x => x.name.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/\u0671/g, 'ا').replace(/^سورة /, '').replace(/^ال عمران/, 'آل عمران'));
   const files = [path.join(root, 'src', 'course-tajweed.js'), ...fs.readdirSync(path.join(dir, 'more')).map(f => path.join(dir, 'more', f))].filter(f => fs.existsSync(f));
@@ -37,8 +38,12 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (lost.size) console.log('surah names not known: ' + [...lost].join('، '));
   const bySurah = {}; for (const k of need) { const [s, a] = k.split(':').map(Number); (bySurah[s] = bySurah[s] || []).push(a); }
   const save = () => fs.writeFileSync(store, JSON.stringify(D, null, 1) + '\n');
-  // one surah at a time, kept as it arrives: the service limits how often it is asked
-  for (const [s, list] of Object.entries(bySurah)) { const d = await get('surah/' + s + '/quran-uthmani'); for (const a of list) { const v = d.ayahs[a - 1]; if (!v) throw new Error('no verse ' + s + ':' + a); D.ayat[s + ':' + a] = clean(+s, a, v.text); } save(); await wait(900); }
+  // the whole text comes in one request and waits in the temp folder: the service limits how often it is asked
+  if (need.size) {
+    const kept = path.join(os.tmpdir(), 'quran-uthmani.json'); if (!fs.existsSync(kept)) fs.writeFileSync(kept, JSON.stringify((await get('quran/quran-uthmani')).surahs.map(s => s.ayahs.map(a => a.text))));
+    const all = JSON.parse(fs.readFileSync(kept, 'utf8')); if (all.length !== 114 || all.flat().length !== 6236) throw new Error('the text in ' + kept + ' is not whole');
+    for (const [s, list] of Object.entries(bySurah)) for (const a of list) { const v = all[s - 1][a - 1]; if (!v) throw new Error('no verse ' + s + ':' + a); D.ayat[s + ':' + a] = clean(+s, a, v); }
+  }
   D.ayat = Object.fromEntries(Object.entries(D.ayat).sort((x, y) => { const [a, b] = x[0].split(':'), [c, d] = y[0].split(':'); return a - c || b - d; }));
   save();
   // the quotations already in the path are checked against the same text
