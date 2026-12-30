@@ -1,0 +1,73 @@
+name: Build Hatoomi Windows desktop
+
+on:
+  push:
+    branches: [desktop-windows]
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/desktop-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hatoomi-desktop-windows
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch the approved app icon (v11) and check it
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build | Out-Null
+          curl.exe -L --fail -sS -o build/icon.ico "https://github.com/htwma0-cmd/hatoomi-manhaj/releases/download/v1.6.9/hatoomi-desktop-icon.ico"
+          Get-Item build/icon.ico | Select-Object Name, Length
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build NSIS installer and portable exe
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run dist
+
+      - name: List outputs
+        shell: bash
+        run: ls -la dist
+
+      - name: Publish GitHub release v1.0.0
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="v1.0.0"
+          NOTES="تطبيق حتومي لسطح المكتب (ويندوز x64): مثبّت NSIS ونسخة محمولة. يفتح حتومي في نافذة مستقلة، ويدعم الأوفلاين بعد تنزيل الأجزاء من الإعدادات ← التخزين والأوفلاين، ويتذكر حجم النافذة وموضعها."
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.exe --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" dist/*.exe --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "حتومي لسطح المكتب v1.0.0 — ويندوز" --notes "$NOTES"
+          fi
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hatoomi-windows-v1.0.0
+          path: desktop/dist/*.exe
+          if-no-files-found: error

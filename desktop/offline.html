@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حتومي — بدون إنترنت</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0D1424;color:#EAF0FF;font-family:"Segoe UI",Tahoma,system-ui,sans-serif;padding:24px}
+.card{max-width:440px;width:100%;background:#151F35;border:1px solid #24314F;border-radius:22px;padding:28px 24px;text-align:center}
+.mark{width:64px;height:64px;border-radius:18px;background:#3559D8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin:0 auto 16px}
+h1{font-size:21px;margin:0 0 8px}
+p{font-size:14px;line-height:1.9;color:#A3B0C8;margin:0 0 16px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:700;background:#8EA7FF;color:#0D1424;cursor:pointer;font-family:inherit;min-height:44px}
+.btn:active{transform:scale(.98)}
+.hint{font-size:12.5px;color:#7F8DB0;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="mark">ح</div>
+  <h1>ما في اتصال بالإنترنت</h1>
+  <p>جهازك مش واصل للشبكة دلوقتي. لو كنت نزّلت الأجزاء من «الإعدادات ← التخزين والأوفلاين» في حتومي، اضغط «إعادة المحاولة» والتطبيق يشتغل من الكاش بدون إنترنت.</p>
+  <button class="btn" id="retry" type="button">إعادة المحاولة</button>
+  <div class="hint">هيحاول تلقائيًا أول ما الاتصال يرجع.</div>
+</div>
+<script>
+(function(){
+  var busy = false;
+  function retry(){
+    if (busy) return;
+    busy = true;
+    if (window.hatoomiDesktop && window.hatoomiDesktop.retry) window.hatoomiDesktop.retry();
+    else location.href = 'https://hatoomi.htwma0.workers.dev';
+  }
+  var b = document.getElementById('retry');
+  if (b) b.addEventListener('click', retry);
+  window.addEventListener('online', retry);
+  setInterval(function(){
+    if (navigator.onLine === false) return;
+    try {
+      var ctl = new AbortController();
+      var t = setTimeout(function(){ try { ctl.abort(); } catch(e){} }, 2500);
+      fetch('https://hatoomi.htwma0.workers.dev/api/version', { mode: 'no-cors', cache: 'no-store', signal: ctl.signal })
+        .then(function(){ clearTimeout(t); retry(); })
+        .catch(function(){ clearTimeout(t); });
+    } catch (e) {}
+  }, 6000);
+})();
+</script>
+</body>
+</html>
