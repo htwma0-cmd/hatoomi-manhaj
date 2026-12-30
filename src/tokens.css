@@ -21,7 +21,7 @@
   --w-home:#3559D8; --w-learn:#3559D8; --w-create:#A93A63; --w-play:#8D4F00; --w-day:#086E6A; --w-quran:#17233D; --w-settings:#54617D;
   --w-research:var(--w-learn);                 /* older name: research is now split between learning and organising */
   /* The ground of each world: the band at the top of its first page */
-  --w-home-soft:#DDE5FC; --w-learn-soft:#DDE5FC; --w-create-soft:#F8E0E8; --w-play-soft:#FBE7C6; --w-day-soft:#D2EEEB; --w-quran-soft:#EAF0FA; --w-settings-soft:#EAF0FA;
+  --w-home-soft:#DDE5FC; --w-learn-soft:#DDE5FC; --w-create-soft:#F8E0E8; --w-play-soft:#FBE7C6; --w-day-soft:#D2EEEB; --w-quran-soft:#D6DCEC; --w-settings-soft:#EAF0FA;
   --world:var(--w-home); --world-soft:var(--w-home-soft);
 
   /* Ground and ink */
@@ -109,7 +109,7 @@
 /* ---------- 2. Night ---------- */
 html:not(.light):where(:not([data-theme="light"])){
   --w-home:#8EA7FF; --w-learn:#8EA7FF; --w-create:#F29AB6; --w-play:#F0B45E; --w-day:#50D6C8; --w-quran:#EAF0FF; --w-settings:#A3B0CC;
-  --w-home-soft:#202F5C; --w-learn-soft:#202F5C; --w-create-soft:#452339; --w-play-soft:#47331A; --w-day-soft:#123F44; --w-quran-soft:#1C2942; --w-settings-soft:#1C2942;
+  --w-home-soft:#202F5C; --w-learn-soft:#202F5C; --w-create-soft:#452339; --w-play-soft:#47331A; --w-day-soft:#123F44; --w-quran-soft:#26304A; --w-settings-soft:#1C2942;
   --bg:#0D1424; --bg2:#0D1424;
   --panel:#151F35; --panel-solid:#151F35; --panel2:#1C2942; --surface-raised:#1C2942;
   --line:#2B3A59; --line2:#43557A; --line-strong:#7D8DAE; --gold-line:#2B3A59;

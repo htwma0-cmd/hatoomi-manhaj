@@ -68,7 +68,7 @@
       ['بحثك', [['r:pico', 'سؤال البحث', res('pico')], ['r:lit', 'الأدبيات', res('lit')], ['r:tools', 'أدوات البحث', res('tools')], ['r:library', 'مكتبة البحث', res('library')]]],
       ['متابعة', [['progresscenter', 'التقدّم والأهداف', go('progresscenter')], ['usage', 'استخدام الهاتف', go('usage')]]]] },
     { id: 'quran', name: 'القرآن', go: nav('hub'), parts: [
-      ['', [['q:hub', 'مركز القرآن', nav('hub')]]],
+      ['', [['q:hub', 'كل الأبواب', nav('hub')]]],
       ['قراءة', [['q:mushaf', 'المصحف', nav('mushaf')], ['!color', 'المصحف الملوّن', function (H) { H.openColoredMushaf(); }], ['q:tafsir', 'التفسير', nav('tafsir')], ['!find', 'البحث في الآيات', function (H) { H.qSearchOpen(); }], ['!notes', 'ملاحظات الآيات', function (H) { H.qNotesOpen(); }]]],
       ['حفظ وإتقان', [['q:tashmi', 'التسميع', nav('tashmi')], ['q:hifz', 'الحفظ', nav('hifz')], ['q:course', 'منهج التجويد', function (H) { H.courseGo('tajweed'); }], ['q:manhaj', 'التجويد والمتون', nav('manhaj')]]],
       ['متابعة', [['q:khatma', 'الختمات', nav('khatma')], ['q:progress', 'تقدّمي', nav('progress')], ['adhkar', 'الأذكار', go('adhkar')]]]] },
@@ -78,7 +78,7 @@
       ['بياناتك', [['s:privacy', 'الخصوصية والقفل', set('privacy')], ['s:data', 'الذاكرة والبيانات', set('data')], ['s:storage', 'التخزين دون اتصال', set('storage')], ['s:sync', 'المزامنة', set('sync')]]],
       ['التطبيق', [['s:rules', 'القواعد', set('rules')], ['s:about', 'عن التطبيق', set('about')]]]] }
   ];
-  var RAIL = ['home', 'learn', 'create', 'play', 'day', 'quran'], TABS = RAIL.slice(0, 5);
+  var RAIL = ['home', 'quran', 'learn', 'create', 'play', 'day'], TABS = RAIL;
   /* Alt and a number, as they were before the worlds were put in this order. 4 still opens research */
   var ALT = ['home', 'quran', 'learn', 'research', 'create', 'day', 'settings', 'play'];
   function altOf(id) { return ALT.indexOf(id) + 1; }

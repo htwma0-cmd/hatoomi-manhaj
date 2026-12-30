@@ -72,6 +72,7 @@ html.reduce-motion .mad-dot::before{animation:none}
 .topbar .tb-back{margin-inline-start:-10px}
 .tb-back:not(.is-root)+.tb-ring{display:none}
 .tb-back.is-root+.tb-ring{margin-inline-start:-10px} /* the first page of a world keeps its ring, the way to the map */
+@media (max-width:359px){.tb-back.is-root+.tb-ring{display:none}}
 .tb-here{display:grid;gap:0;line-height:1.3}
 .tb-here .tb-w{min-height:24px;justify-self:start;font-size:13px;line-height:1.3}
 .tb-here b{font-size:17px;font-weight:600}
@@ -149,6 +150,16 @@ html.desk.mad-top .qhead:first-child>*{margin-block:0}
 .pl-g small{grid-column:1/-1;color:var(--muted);font-size:14px;line-height:1.7}
 .pl-g em{color:var(--accent);font-style:normal;font-weight:600}
 @media (min-width:768px){.pl-now{grid-template-columns:minmax(0,1fr) minmax(0,360px)}}
+
+/* the Quran: the mushaf as its thirty parts, each filled by the pages read in it */
+.juz>span{display:flex;gap:3px;height:76px}
+.juz i{position:relative;flex:1;border-radius:3px;background:var(--world-soft);overflow:hidden}
+.juz u{position:absolute;inset-inline:0;inset-block-end:0;background:color-mix(in oklab,var(--accent),var(--bg) 34%)}
+.juz .n{outline:2px solid var(--accent);outline-offset:1px}.juz .n u{background:var(--accent)}
+.pl-now .juz-n{display:flex;justify-content:space-between;margin:10px 0 0;color:var(--muted);font-size:14px}
+.qr-aim{display:flex;align-items:center;gap:12px;margin-block-start:36px}
+.qr-aim p{flex:1;margin:0}.qr-aim b{display:block;font-size:18px;font-weight:600}.qr-aim span{color:var(--muted);font-size:14px}.qr-aim .btn{min-width:48px;justify-content:center;font-size:20px}
+.brief .w2-frow{margin-block-end:12px}
 
 /* organise: the week in the heading, today first, goals beside it */
 .week{display:flex;gap:9px;align-items:flex-end}

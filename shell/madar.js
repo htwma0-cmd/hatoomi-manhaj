@@ -56,7 +56,7 @@
       var R = wide ? Math.min((end - top) / 1.28, c.w * .44) : (end - top) / 1.12;
       return { mode: 'home', k: 0, cx: wide ? x + c.w * .31 : x + c.w / 2, R: R, y: top + R - E[1] * R, f: E.map(function (_, i) { return mix(L.o, L.i, i / 4); }), sky: L.sky, ed: [1, 1, 1, 1, 1], st: 1, L: L, need: end + 70, court: court };
     }
-    var D = window.HDesk, w = D ? D.world() : 'home', own = RING[w] !== undefined && w !== 'home' && w !== 'settings' && w !== 'quran';
+    var D = window.HDesk, w = D ? D.world() : 'home', own = RING[w] !== undefined && w !== 'home' && w !== 'settings';
     var hd = own && D.landing && D.landing() ? $('#app .shell>:is(.v9-hello,.rhero,.qhead,.v4-hello)') : null, k = RING[w] || 0;
     var band = own ? read('--w-' + w + '-soft') : read('--panel2'), bg = read('--bg');
     var strip = $('#app .desk-strip'), base = (strip || bar).getBoundingClientRect().bottom + window.pageYOffset;

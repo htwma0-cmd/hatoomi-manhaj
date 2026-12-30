@@ -13,8 +13,8 @@
 <title>حتومي</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style id="w25-gate-css">#app>.pin-wrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px 20px}</style>
-<link rel="stylesheet" href="/fonts.css?v=r71" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
-<link rel="stylesheet" href="/components.css?v=r71" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
+<link rel="stylesheet" href="/fonts.css?v=r72" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
+<link rel="stylesheet" href="/components.css?v=r72" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
 <style id="ds-tokens">
 /* ============================================================
    Hatoomi design tokens. Values only: no element or page is styled here.
@@ -39,7 +39,7 @@
   --w-home:#3559D8; --w-learn:#3559D8; --w-create:#A93A63; --w-play:#8D4F00; --w-day:#086E6A; --w-quran:#17233D; --w-settings:#54617D;
   --w-research:var(--w-learn);                 /* older name: research is now split between learning and organising */
   /* The ground of each world: the band at the top of its first page */
-  --w-home-soft:#DDE5FC; --w-learn-soft:#DDE5FC; --w-create-soft:#F8E0E8; --w-play-soft:#FBE7C6; --w-day-soft:#D2EEEB; --w-quran-soft:#EAF0FA; --w-settings-soft:#EAF0FA;
+  --w-home-soft:#DDE5FC; --w-learn-soft:#DDE5FC; --w-create-soft:#F8E0E8; --w-play-soft:#FBE7C6; --w-day-soft:#D2EEEB; --w-quran-soft:#D6DCEC; --w-settings-soft:#EAF0FA;
   --world:var(--w-home); --world-soft:var(--w-home-soft);
 
   /* Ground and ink */
@@ -127,7 +127,7 @@
 /* ---------- 2. Night ---------- */
 html:not(.light):where(:not([data-theme="light"])){
   --w-home:#8EA7FF; --w-learn:#8EA7FF; --w-create:#F29AB6; --w-play:#F0B45E; --w-day:#50D6C8; --w-quran:#EAF0FF; --w-settings:#A3B0CC;
-  --w-home-soft:#202F5C; --w-learn-soft:#202F5C; --w-create-soft:#452339; --w-play-soft:#47331A; --w-day-soft:#123F44; --w-quran-soft:#1C2942; --w-settings-soft:#1C2942;
+  --w-home-soft:#202F5C; --w-learn-soft:#202F5C; --w-create-soft:#452339; --w-play-soft:#47331A; --w-day-soft:#123F44; --w-quran-soft:#26304A; --w-settings-soft:#1C2942;
   --bg:#0D1424; --bg2:#0D1424;
   --panel:#151F35; --panel-solid:#151F35; --panel2:#1C2942; --surface-raised:#1C2942;
   --line:#2B3A59; --line2:#43557A; --line-strong:#7D8DAE; --gold-line:#2B3A59;
@@ -836,7 +836,7 @@ button{transition:transform var(--dur-fast) var(--ease), background var(--dur), 
 .iconbtn{border-radius:var(--r-sm);background:none;border:1px solid transparent}
 .iconbtn svg{width:19px;height:19px}
 .bottomnav{position:fixed;inset:auto 0 0;z-index:var(--z-nav);padding-block-end:var(--safe);border-block-start:1px solid var(--line);background:var(--bg);transition:opacity var(--dur),transform var(--dur)}
-.bottomnav .inner{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;height:var(--navh);margin:0 auto}
+.bottomnav .inner{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:560px;height:var(--navh);margin:0 auto}
 .navbtn svg{width:21px;height:21px}
 .navbtn.on{color:var(--accent);font-weight:700}
 .navbtn.on svg{stroke-width:2.1}
@@ -1765,7 +1765,7 @@ html.desk-on .qread.on{color:var(--on-primary,#fff)}
 html:not(.light) .qread.on{color:#04150e}
 .qed-note{font-family:var(--font-ui,inherit);font-size:13px;line-height:1.7;text-align:center;margin:0 0 12px}
 html.light .v94-act.primary{color:#fff}
-</style><link rel="stylesheet" href="/desktop.css?v=r71" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
+</style><link rel="stylesheet" href="/desktop.css?v=r72" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
 /* ============================================================
    The shell of Hatoomi: where you are, what belongs here, and the way to every other place.
    Needs tokens.css and desktop.css. index.html carries a copy of this file inside
@@ -1836,7 +1836,7 @@ html.light .v94-act.primary{color:#fff}
       ['بحثك', [['r:pico', 'سؤال البحث', res('pico')], ['r:lit', 'الأدبيات', res('lit')], ['r:tools', 'أدوات البحث', res('tools')], ['r:library', 'مكتبة البحث', res('library')]]],
       ['متابعة', [['progresscenter', 'التقدّم والأهداف', go('progresscenter')], ['usage', 'استخدام الهاتف', go('usage')]]]] },
     { id: 'quran', name: 'القرآن', go: nav('hub'), parts: [
-      ['', [['q:hub', 'مركز القرآن', nav('hub')]]],
+      ['', [['q:hub', 'كل الأبواب', nav('hub')]]],
       ['قراءة', [['q:mushaf', 'المصحف', nav('mushaf')], ['!color', 'المصحف الملوّن', function (H) { H.openColoredMushaf(); }], ['q:tafsir', 'التفسير', nav('tafsir')], ['!find', 'البحث في الآيات', function (H) { H.qSearchOpen(); }], ['!notes', 'ملاحظات الآيات', function (H) { H.qNotesOpen(); }]]],
       ['حفظ وإتقان', [['q:tashmi', 'التسميع', nav('tashmi')], ['q:hifz', 'الحفظ', nav('hifz')], ['q:course', 'منهج التجويد', function (H) { H.courseGo('tajweed'); }], ['q:manhaj', 'التجويد والمتون', nav('manhaj')]]],
       ['متابعة', [['q:khatma', 'الختمات', nav('khatma')], ['q:progress', 'تقدّمي', nav('progress')], ['adhkar', 'الأذكار', go('adhkar')]]]] },
@@ -1846,7 +1846,7 @@ html.light .v94-act.primary{color:#fff}
       ['بياناتك', [['s:privacy', 'الخصوصية والقفل', set('privacy')], ['s:data', 'الذاكرة والبيانات', set('data')], ['s:storage', 'التخزين دون اتصال', set('storage')], ['s:sync', 'المزامنة', set('sync')]]],
       ['التطبيق', [['s:rules', 'القواعد', set('rules')], ['s:about', 'عن التطبيق', set('about')]]]] }
   ];
-  var RAIL = ['home', 'learn', 'create', 'play', 'day', 'quran'], TABS = RAIL.slice(0, 5);
+  var RAIL = ['home', 'quran', 'learn', 'create', 'play', 'day'], TABS = RAIL;
   /* Alt and a number, as they were before the worlds were put in this order. 4 still opens research */
   var ALT = ['home', 'quran', 'learn', 'research', 'create', 'day', 'settings', 'play'];
   function altOf(id) { return ALT.indexOf(id) + 1; }
@@ -2144,7 +2144,7 @@ html.light .v94-act.primary{color:#fff}
       var R = wide ? Math.min((end - top) / 1.28, c.w * .44) : (end - top) / 1.12;
       return { mode: 'home', k: 0, cx: wide ? x + c.w * .31 : x + c.w / 2, R: R, y: top + R - E[1] * R, f: E.map(function (_, i) { return mix(L.o, L.i, i / 4); }), sky: L.sky, ed: [1, 1, 1, 1, 1], st: 1, L: L, need: end + 70, court: court };
     }
-    var D = window.HDesk, w = D ? D.world() : 'home', own = RING[w] !== undefined && w !== 'home' && w !== 'settings' && w !== 'quran';
+    var D = window.HDesk, w = D ? D.world() : 'home', own = RING[w] !== undefined && w !== 'home' && w !== 'settings';
     var hd = own && D.landing && D.landing() ? $('#app .shell>:is(.v9-hello,.rhero,.qhead,.v4-hello)') : null, k = RING[w] || 0;
     var band = own ? read('--w-' + w + '-soft') : read('--panel2'), bg = read('--bg');
     var strip = $('#app .desk-strip'), base = (strip || bar).getBoundingClientRect().bottom + window.pageYOffset;
@@ -2268,7 +2268,7 @@ html.light .v94-act.primary{color:#fff}
   function scrolled() { var d = window.pageYOffset > 8; if (d !== wasDown) { wasDown = d; root.classList.toggle('mad-down', d); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.Madar = { sync: sync, hour: hour, state: function () { return { mode: mode, slow: slow, moving: !!to, dpr: cv && W ? cv.width / W : 0 }; } };
-})();</script><script src="/components.js?v=r71" defer></script>
+})();</script><script src="/components.js?v=r72" defer></script>
 <style id="v161-tsh">
 /* v1.6.1 — شاشة التسميع بنفس صفحة المصحف العادية: نفس الإطار والأبعاد وصورة الصفحة الحقيقية */
 /* v1.6.5 — الكلمات المتحركة رجعت ظاهرة فوق + زر إخفاء/إظهار الصفحة + كل الأزرار فوق وتشتغل بلمسة */
@@ -2958,7 +2958,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
    ============================================================ */
 const APP_VERSION = 'v1.6.9';
 /* Wave 2.5: مصدر واحد لرقم البناء (SemVer + هاش + تاريخ) — يظهر في التذييل والإعدادات */
-const HATOOMI_BUILD = { version: '1.6.9', hash: 'r71', date: '2026-12-30' };
+const HATOOMI_BUILD = { version: '1.6.9', hash: 'r72', date: '2026-12-30' };
 window.HATOOMI_BUILD = HATOOMI_BUILD;
 const APP_BUILD = HATOOMI_BUILD.hash; /* رقم البناء الحالي — يظهر في تذييل الصفحات (r23) */
 /* a framed page is asked for with this build's number, so a release never mixes an old page with new styles */
@@ -3479,7 +3479,7 @@ return '<div class="topbar">' +
 '</div>';
 }
 /* r57: زر الرجوع الموحّد إلى مركز القرآن — نفس العنصر في كل شاشات القرآن (ختمات · تفسير · حفظ · منهج · تقدّمي) */
-function qBackLink(){ return '<button class="qhub-back" onclick="H.nav(\'q:hub\')">' + icon('back') + ' مركز القرآن</button>'; }
+function qBackLink(){ return '<button class="qhub-back" onclick="H.nav(\'q:hub\')">' + icon('back') + ' القرآن</button>'; }
 /* ---------- home ---------- */
 function renderHome(){
 const d = new Date();
@@ -10261,7 +10261,7 @@ h += '<div class="set-group">' +
 h += '<div class="set-group">' +
 '<div class="set-row"><div class="grow"><b>تنزيل التحديث</b><span id="updStat">' + updStatusText() + '</span></div><button class="btn sm primary" id="updBtn" onclick="H.uiDownloadUpdate()" ' + (UPD.busy ? 'disabled' : '') + '>' + (UPD.busy ? 'جارٍ التنزيل…' : 'تنزيل التحديث') + '</button></div>' +
 '<div class="set-row"><div class="grow"><b>التحقق من التحديث</b><span>يسأل الخادم عن أحدث نسخة منشورة</span></div><button class="btn sm" onclick="H.uiCheckUpdate()">تحقق</button></div>' +
-'<div class="set-row"><div class="grow"><b>ما الجديد في ١.٦.٩</b><span>بناء r71: التاريخ يظهر بالعربية في كل خانات المهام، والصفحات البطيئة تقول «جارٍ الفتح» بدل شاشة فارغة، وعناوين الإعدادات بلا تكرار. بناء r70: زر الرجوع يعيدك إلى المكان الذي جئت منه في كل الشاشات، حتى بعد إعادة الفتح، والخريطة تفتح من البحث. بناء r69: لكل درس إنجليزي ألعابه، ولكل لعبة ثلاثة مستويات بنجوم، والترجمة لا تظهر إلا عند طلبها</span></div></div>' +
+'<div class="set-row"><div class="grow"><b>ما الجديد في ١.٦.٩</b><span>بناء r72: القرآن عالم قائم بذاته، له مدخله في الشريط السفلي وصفحة أولى فيها موضعك وأسبوع قراءتك وكل أبوابه. بناء r71: التاريخ يظهر بالعربية في كل خانات المهام، والصفحات البطيئة تقول «جارٍ الفتح» بدل شاشة فارغة، وعناوين الإعدادات بلا تكرار. بناء r70: زر الرجوع يعيدك إلى المكان الذي جئت منه في كل الشاشات، حتى بعد إعادة الفتح، والخريطة تفتح من البحث. بناء r69: لكل درس إنجليزي ألعابه، ولكل لعبة ثلاثة مستويات بنجوم، والترجمة لا تظهر إلا عند طلبها</span></div></div>' +
 '</div>';
 h += '<div class="set-note">تطبيق حتومي بيئة شخصية للقرآن والتعلّم والمهام اليومية. كل بياناتك على جهازك، والنسخة الاحتياطية بيدك.</div>';
 }
@@ -16398,7 +16398,7 @@ if(sb) sb.textContent = toArabicNum(n) + ' / ' + toArabicNum(w.target) + ' صف�
 }
 });
 }catch(e){}
-} else if(state.view === 'home' || state.qtab === 'progress' || state.qtab === 'hifz'){
+} else if(state.view === 'home' || (state.view === 'quran' && ['hub', 'progress', 'hifz', 'khatma'].indexOf(state.qtab) >= 0)){
 render();
 }
 H.toast('ورد القراءة: ' + toArabicNum(w.target) + ' صفحة');
@@ -17132,7 +17132,7 @@ h += '<section class="s7-cat" aria-label="أدواتي اليومية">';
 h += '<div class="s7-cat-head"><h2 class="s7-cat-h">أدواتي اليومية</h2><span class="s7-cat-sub">ما أراجعه كل يوم</span></div>';
 h += '<div class="s7-home-grid">';
 h += s7HomeSecCard('bookmark', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', "H.go('cards')");
-h += s7HomeSecCard('check', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', "H.go('tasks')");
+h += s7HomeSecCard('check', 'قائمة اليوم', 'مهام اليوم · تقويم · متابعة الإنجاز', "H.go('tasks')");
 h += s7HomeSecCard('bookmark', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', "H.go('adhkar')");
 h += s7HomeSecCard('list', 'السكرتير', 'سكرتيرك الشخصي — مهام · تخطيط · عادات · ملاحظات · تقارير', "H.go('secretary')");
 h += s7HomeSecCard('chart', 'استخدام الهاتف', 'إحصاءات استخدام التطبيقات من إذن Usage Access (داخل تطبيق أندرويد)', "H.go('usage')");
@@ -19703,7 +19703,7 @@ return '<div class="hscr" id="' + id + '">' +
 '</div>';
 }
 function v934CardsHtml(){ return v934ScreenHtml('hcards', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', '/cards-engine.html', "H.back()", 'رجوع'); }
-function v934TasksHtml(){ return v934ScreenHtml('htasks', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.back()", 'رجوع'); }
+function v934TasksHtml(){ return v934ScreenHtml('htasks', 'قائمة اليوم', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.back()", 'رجوع'); }
 function v934AdhkarHtml(){ return v934ScreenHtml('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.back()", 'رجوع'); }
 function v934AuditHtml(){ return v934ScreenHtml('haudit', 'تدقيق التجويد', 'مدقّق أحكام التجويد — تحقّق من تطبيق الأحكام', '/tajweed-audit.html', "H.setMstage('tuhfat')", 'رجوع إلى باب التجويد والمتون'); }
 /* German: one page with two parts, lessons and practice (german.html), plus the games page. It replaces the old in-app German screens.
@@ -21266,7 +21266,7 @@ function u4SectionsHtml(){
     u4DirCard('palette', 'التصميم', '٨ دروس · مختبر التصميم · التخطيط والنشر', "H.go('design')"));
   h += u4DirGroup('daily', 'list', 'أدواتي اليومية', 'ما أراجعه كل يوم',
     u4DirCard('bookmark', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', "H.go('cards')") +
-    u4DirCard('check', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', "H.go('tasks')") +
+    u4DirCard('check', 'قائمة اليوم', 'مهام اليوم · تقويم · متابعة الإنجاز', "H.go('tasks')") +
     u4DirCard('bookmark', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', "H.go('adhkar')") +
     u4DirCard('list', 'السكرتير', 'سكرتيرك الشخصي — مهام · تخطيط · عادات · ملاحظات · تقارير', "H.go('secretary')") +
     u4DirCard('chart', 'استخدام الهاتف', 'إحصاءات استخدام التطبيقات من إذن Usage Access (داخل تطبيق أندرويد)', "H.go('usage')"));
@@ -21281,44 +21281,6 @@ function u4SectionsHtml(){
   return h;
 }
 
-/* ---------- B) مركز القرآن: تمييز الأوضاع + ورد اليوم ≠ التقدّم ---------- */
-function u4QDoor(icoName, title, sub, act, tag, main){
-  return '<button class="qhub-door' + (main ? ' qhub-main' : '') + '" onclick="' + act + '">' +
-    '<span class="qhub-ico">' + icon(icoName) + '</span>' +
-    '<span class="v4-mode-tag">' + s7Esc(tag) + '</span>' +
-    '<span class="qhub-t">' + s7Esc(title) + '</span>' +
-    '<span class="qhub-s">' + s7Esc(sub) + '</span></button>';
-}
-function u4QHubHtml(){
-  var page = Math.max(1, Math.min(TOTAL_PAGES, state.page || 1));
-  var D = u4Data();
-  var h = topbar();
-  h += '<div class="shell qhub v4-qhub">';
-  h += '<div class="qhub-head"><h1 class="qhub-title">مركز القرآن</h1><p class="qhub-sub">اقرأ واستمع، وسمّع واحفظ</p></div>';
-  h += '<div class="v4-qnow" aria-label="وضعك الآن">';
-  h += '<div class="v4-qnow-col"><span class="v4-qnow-k">ورد اليوم</span><b class="v4-qnow-v">' + s7Num(D.wirdToday) + ' / ' + s7Num(D.wirdTarget) + '</b><div class="v4-qnow-bar">' + s7Bar(s7Pct(D.wirdToday, D.wirdTarget)) + '</div><span class="v4-qnow-cap">صفحات قرأتها اليوم</span></div>';
-  h += '<div class="v4-qnow-col"><span class="v4-qnow-k">تقدّمك في المصحف</span><b class="v4-qnow-v">' + s7Num(D.pagesRead) + ' / ' + s7Num(TOTAL_PAGES) + '</b><div class="v4-qnow-bar">' + s7Bar(s7Pct(D.pagesRead, TOTAL_PAGES)) + '</div><span class="v4-qnow-cap">آخر موضع: صفحة ' + s7Num(page) + '</span></div>';
-  h += '</div>';
-  h += '<button class="btn primary v4-qgo" onclick="H.nav(\'q:mushaf\')">تابع من صفحة ' + toArabicNum(page) + ' ' + icon('next') + '</button>';
-  h += '<div class="sec-title">قراءة واستماع</div><div class="qhub-grid" role="group" aria-label="قراءة واستماع">';
-  h += u4QDoor('book', 'المصحف', 'تابع القراءة من صفحة ' + toArabicNum(page) + ' · ' + toArabicNum(TOTAL_PAGES) + ' صفحة', "H.nav('q:mushaf')", 'قراءة · استماع', true);
-  h += u4QDoor('palette', 'المصحف الملوّن', 'صفحات المصحف بألوان أحكام التجويد', 'H.openColoredMushaf()', 'قراءة', false);
-  h += u4QDoor('bookopen', 'التفسير', '٢٩ تفسيرًا/ترجمة · الميسّر وابن كثير', "H.nav('q:tafsir')", 'فهم', false);
-  h += u4QDoor('search', 'البحث والانتقال', 'ابحث في كل آيات المصحف واقفز لنتيجة', 'H.qSearchOpen()', 'بحث', false);
-  h += '</div>';
-  h += '<div class="sec-title">تسميع وحفظ وتدريب</div><div class="qhub-grid" role="group" aria-label="تسميع وحفظ وتدريب">';
-  h += u4QDoor('mic', 'التسميع', 'تسميع كلمة بكلمة مع الصوت', "H.nav('q:tashmi')", 'تسميع', false);
-  h += u4QDoor('bookmark', 'الحفظ', 'حلقات مراجعة وورد يومي', "H.nav('q:hifz')", 'حفظ', false);
-  h += u4QDoor('layers', 'التجويد والمتون', 'تحفة · جزرية · شاطبية · مخارج · خطة', "H.nav('q:manhaj')", 'تدريب', false);
-  h += u4QDoor('check', 'الختمات', 'خطط ختمة بمدة · متابعة · تذكير يومي', "H.nav('q:khatma')", 'خطة', false);
-  h += '</div>';
-  h += '<div class="sec-title">ورد وتنظيم</div><div class="qhub-grid" role="group" aria-label="ورد وتنظيم">';
-  h += u4QDoor('bookmark', 'الأذكار', 'صباح ومساء · بعد الصلاة · نوم · رقية · مسبحة', "H.go('adhkar')", 'قراءة', false);
-  h += u4QDoor('settings', 'إعدادات القرآن', 'الورق · الخط · الطبعة · نطق الكلمة', "H.v94Settings('reading')", 'ضبط', false);
-  h += '</div>';
-  h += '<div class="v9-foot">حتومي · نسخة ١.٦.٩</div></div>';
-  return h;
-}
 var u4PrevProgress = renderProgressTab;
 function u4ProgressHtml(){
   var h = u4PrevProgress.apply(this, arguments);
@@ -21453,7 +21415,7 @@ renderResearch = u4ResearchHtml;
 renderSettings = u4SettingsHtml;
 var u4PrevQuran = renderQuran;
 renderQuran = function(){
-  if(state.qtab === 'hub') return u4QHubHtml();
+  if(state.qtab === 'hub') return w2Disp('quran');
   return u4PrevQuran.apply(this, arguments);
 };
 v934CardsHtml = function(){ return u4Embed('hcards', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', '/cards-engine.html', "H.back()", 'رجوع'); };
@@ -21487,12 +21449,12 @@ var W1 = (function(){
   var VIEW_LABEL = { quran:'القرآن', german:'الألمانية', english:'الإنجليزية', research:'البحث العلمي', design:'أبدع', play:'العب', tasks:'قائمة اليوم', cards:'البطاقات', adhkar:'الأذكار', secretary:'السكرتير', settings:'الإعدادات', sections:'الأقسام', usage:'استخدام الهاتف', home:'الرئيسية', learning:'تعلّم', taskscenter:'مركز المهام', progresscenter:'التقدّم والأهداف' };
   function deTitle(id){ try{ var L = DE_PATH.filter(function(x){ return x && x.id === id; })[0]; return L ? L.title : ''; }catch(e){ return ''; } }
   function labName(sub){ var d = LABS.filter(function(x){ return x[1] === sub; })[0]; return d ? d[2] : ''; }
-  var QTAB_LABEL = { hub:'مركز القرآن', mushaf:'المصحف', tashmi:'التسميع', hifz:'الحفظ', manhaj:'التجويد والمتون', tafsir:'التفسير', progress:'تقدّمي', khatma:'الختمات' };
+  var QTAB_LABEL = { hub:'القرآن', mushaf:'المصحف', tashmi:'التسميع', hifz:'الحفظ', manhaj:'التجويد والمتون', tafsir:'التفسير', progress:'تقدّمي', khatma:'الختمات' };
   var CAT_LABEL = { sections:'أقسام وأبواب', tasks:'المهام', lessons:'الدروس', research:'الأبحاث والخطة', labs:'مشاريع المختبرات', titles:'العناوين والعلامات' };
   var CAT_ORDER = ['sections','tasks','lessons','research','labs','titles'];
   var DOORS = [
     ['الرئيسية','أهداف اليوم واختصارات', "H.go('home')"],
-    ['مركز القرآن','أبواب القراءة والاستماع والتسميع', "H.nav('q:hub')"],
+    ['القرآن','كل أبواب القراءة والاستماع والتسميع', "H.nav('q:hub')"],
     ['المصحف','اقرأ واستمع صفحة صفحة', "H.nav('q:mushaf')"],
     ['المصحف الملوّن','صفحات بألوان أحكام التجويد', 'H.openColoredMushaf()'],
     ['التسميع','تسميع كلمة بكلمة مع الصوت', "H.nav('q:tashmi')"],
@@ -22596,7 +22558,6 @@ function tasksCenterHtml(){
   return h;
 }
 
-/* ================= (٤) مركز القرآن — إضافات محافظة على ١٠ أبواب و٣ مجموعات ================= */
 function wirdLog(){
   var w = v4Wird(); var days = (w && w.days) || {};
   var keys = Object.keys(days).sort();
@@ -22636,95 +22597,59 @@ function manhajChapters(){
   }catch(e){}
   return out;
 }
-function quranHubAdditions(){
-  var h = '';
-  var page = Math.max(1, Math.min(TOTAL_PAGES, state.page || 1));
-  var ch = ''; try{ ch = chaptersForPage(page) || ''; }catch(e){}
-  var w = wirdLog(); var today = v4WirdToday().length;
-  var tdy = ymd();
-  var days = lastDays(7).map(function(k){ return { k: k, n: (w.days[k] || []).length }; });
-  var maxN = 1; days.forEach(function(d){ if(d.n > maxN) maxN = d.n; });
-  /* متابعة القراءة + الانتقال لسورة/آية */
-  h += '<section class="w2-qsec" aria-label="تابع القراءة">' +
-    '<div class="w2-sh"><h2 class="w2-sh-t">تابع القراءة</h2><span class="w2-sh-s">محفوظ عندك: صفحة ' + num(page) + (ch ? ' · ' + esc2(ch) : '') + '</span></div>' +
-    '<div class="w2-frow">' +
-      '<button class="btn primary w2-btn" onclick="H.nav(\'q:mushaf\')">افتح المصحف من صفحة ' + num(page) + '</button>' +
-      '<button class="btn w2-btn" onclick="H.bookmark()">احفظ موضعي</button>' +
-    '</div>' +
-    '<div class="w2-frow">' +
-      '<input id="w2gPage" class="w2-in" type="number" min="1" max="' + TOTAL_PAGES + '" placeholder="رقم الصفحة (١–' + num(TOTAL_PAGES) + ')" aria-label="رقم الصفحة">' +
-      '<button class="btn w2-btn" onclick="H.w2GoPage()">انتقل للصفحة</button>' +
-    '</div>' +
-    '<div class="w2-frow">' +
-      '<input id="w2goS" class="w2-in" type="number" min="1" max="114" placeholder="رقم السورة" aria-label="رقم السورة">' +
-      '<input id="w2goA" class="w2-in" type="number" min="1" max="286" placeholder="رقم الآية" aria-label="رقم الآية">' +
-      '<button class="btn w2-btn" onclick="H.w2GoAyah()">اذهب للسورة/الآية</button>' +
-    '</div>' +
-  '</section>';
-  /* ورد القرآن وسجل الأيام */
-  h += '<section class="w2-qsec" aria-label="ورد القرآن وسجل الأيام">' +
-    '<div class="w2-sh"><h2 class="w2-sh-t">ورد القرآن وسجل الأيام</h2><span class="w2-sh-s">اليوم ' + num(today) + ' / ' + num(w.target) + ' صفحة</span></div>' +
-    bar(pctOf(today, w.target)) +
-    '<div class="w2-frow">' +
-      '<button class="btn sm w2-btn" onclick="H.setWird(-1)">− صفحة للهدف</button>' +
-      '<button class="btn sm w2-btn" onclick="H.setWird(1)">+ صفحة للهدف</button>' +
-      '<button class="btn sm w2-btn" onclick="H.go(\'progresscenter\')">مركز التقدّم</button>' +
-    '</div>' +
-    '<div class="w2-days">' +
-      days.map(function(d){
-        var p = Math.round(d.n / maxN * 100);
-        return '<div class="w2-day"><span class="w2-dayk">' + esc2(relDate(d.k)) + '</span><span class="w2-daybar"><i style="width:' + p + '%"></i></span><span class="w2-dayn">' + num(d.n) + '</span></div>';
-      }).join('') +
-    '</div>' +
-    '<div class="w2-src">أيام محفوظة: ' + num(w.keys.length) + ' (آخر ٧ أيام)</div>' +
-  '</section>';
-  /* المنهج: الأبواب الحقيقية بوسومها ومجموعاتها */
-  var mh = manhajChapters(), mi = manhajInfo();
-  h += '<section class="w2-qsec" aria-label="المنهج والأبواب">' +
-    '<div class="w2-sh"><h2 class="w2-sh-t">المنهج — الأبواب</h2><span class="w2-sh-s">مجتاز ' + num(mi.passed) + ' / ' + num(mi.total) + ' · أيام الخطة ' + num(mi.days) + '</span></div>';
-  var groups = [['تحفة الأطفال', 'نظم · تحفة', mh.tuhfat, 'tuhfat'], ['الجزرية', 'نظم · جزرية', mh.jaz, 'jaz']];
-  groups.forEach(function(g){
-    h += '<div class="w2-mgroup"><div class="w2-mgh"><b>' + g[0] + '</b><span class="w2-chip">' + g[1] + '</span></div>';
-    if(!g[2].length) h += '<div class="muted">بيانات هذا المتن غير محمّلة الآن.</div>';
-    g[2].forEach(function(c){
-      var q = mi.quiz[c.id];
-      var ok = !!(q && q.total && (q.score / q.total) >= 0.8);
-      var act = g[3] === 'tuhfat' ? ("H.openChap(" + c.i + ")") : ("H.openJChap(" + c.i + ")");
-      h += '<button class="w2-chap" onclick="' + act + '">' +
-        '<span class="w2-chapt">' + esc2(c.title) + '</span>' +
-        '<span class="w2-chaps">' + esc2(c.sub) + '</span>' +
-        (ok ? '<span class="w2-chip w2-ok">مجتاز</span>' : (q ? '<span class="w2-chip">محاولة</span>' : '')) +
-      '</button>';
-    });
-    h += '</div>';
-  });
-  h += '<div class="w2-frow"><button class="btn sm w2-btn" onclick="H.nav(\'q:manhaj\')">افتح التجويد والمتون</button></div>' +
-    '</section>';
-  /* التسميع: مراجعة وملاحظات — بما تدعمه الوظائف القائمة */
-  var hi = hifzInfo();
-  var notesN = 0; try{ notesN = Object.keys(sg('ayahNotes', {}) || {}).length; }catch(e){}
-  h += '<section class="w2-qsec" aria-label="التسميع والمراجعة">' +
-    '<div class="w2-sh"><h2 class="w2-sh-t">التسميع والمراجعة</h2><span class="w2-sh-s">محفوظ ' + num(hi.mem) + ' آية · مراجعة مستحقة ' + num(hi.due.length) + '</span></div>' +
-    '<div class="w2-frow">' +
-      '<button class="btn primary w2-btn" onclick="H.nav(\'q:tashmi\')">افتح التسميع</button>' +
-      '<button class="btn w2-btn" onclick="H.nav(\'q:hifz\')">حلقات الحفظ والمراجعة</button>' +
-      '<button class="btn w2-btn" onclick="H.qNotesOpen()">ملاحظات الآيات (' + num(notesN) + ')</button>' +
-    '</div>' +
-    (hi.due.length ? '<div class="w2-frow w2-duelist">' + hi.due.slice(0, 5).map(function(x){ return '<span class="w2-chip w2-chip-warn">' + esc2(x.title || 'حلقة') + (x.due ? ' · ' + esc2(relDate(x.due)) : '') + '</span>'; }).join('') + '</div>' : '<div class="muted">ما في حلقات مراجعة مستحقة اليوم.</div>') +
-    
-  '</section>';
-  return h;
+/* ================= (٤) القرآن: الصفحة الأولى لعالمه ================= */
+/* أسبوع القراءة: لكل يوم أربعة مربعات تمتلئ بقدر ما قُرئ من ورده */
+function quranWeekHtml(w){
+  var t0 = ymd(), wd = (new Date().getDay() + 1) % 7, say = [];
+  return '<div class="week" role="img" aria-label="' + ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'].map(function(n, i){
+    var k = ymdAdd(t0, i - wd), r = (w.days[k] || []).length, q = r ? Math.max(1, Math.min(4, Math.floor(r / w.target * 4))) : 0, sq = '';
+    if(r) say.push(n + ' ' + num(r)); for(var j = 0; j < 4; j++) sq += '<i class="' + (j < q ? 'd' : '') + '"></i>';
+    return '<span' + (k === t0 ? ' class="now"' : '') + '><span>' + sq + '</span><b>' + 'سحنثرخج'.charAt(i) + '</b></span>';
+  }).join('').replace(/^/, function(){ return 'صفحات قرأتها هذا الأسبوع: ' + (say.join('، ') || 'لا شيء') + '">'; }) + '</div>';
 }
-function quranHubPatch(h){
-  try{
-    if(typeof h !== 'string' || h.indexOf('w2-qsec') >= 0) return h;
-    var anchor = '<div class="sec-title">قراءة واستماع</div>';
-    var add = quranHubAdditions();
-    if(h.indexOf(anchor) >= 0) h = h.replace(anchor, add + anchor);
-    else if(h.indexOf('<div class="v9-foot">') >= 0) h = h.replace('<div class="v9-foot">', add + '<div class="v9-foot">');
-    else h += add;
-  }catch(e){}
-  return h;
+/* المصحف ثلاثون جزءاً، يمتلئ كل جزء بقدر ما قُرئ من صفحاته */
+function quranJuzHtml(page){
+  var P = QURAN_IX.juzPages, read = {}, at = 0, n = 0;
+  (state.pagesRead || []).forEach(function(p){ if(p >= 1 && p <= TOTAL_PAGES && !read[p]){ read[p] = 1; n++; } });
+  P.forEach(function(p, i){ if(p <= page) at = i; });
+  return { at: at, html: '<div class="juz" role="img" aria-label="قرأت ' + num(n) + ' من ' + num(TOTAL_PAGES) + ' صفحة، وموضعك في الجزء ' + num(at + 1) + '"><span>' + P.map(function(from, i){
+    var to = P[i + 1] || TOTAL_PAGES + 1, r = 0; for(var p = from; p < to; p++) if(read[p]) r++;
+    return '<i' + (i === at ? ' class="n"' : '') + '><u style="height:' + Math.round(r / (to - from) * 100) + '%"></u></i>';
+  }).join('') + '</span></div><p class="juz-n"><span>قرأت ' + num(n) + ' من ' + num(TOTAL_PAGES) + ' صفحة</span><span>٣٠ جزءاً</span></p>' };
+}
+function quranHtml(){
+  var page = Math.max(1, Math.min(TOTAL_PAGES, state.page || 1)), known = page > 1 || (state.pagesRead || []).length > 0, w = wirdLog(), today = v4WirdToday().length;
+  var J = quranJuzHtml(page), hi = hifzInfo(), mi = manhajInfo(), ci = courseInfo('tajweed'), sura = '', notes = 0;
+  try{ sura = chaptersForPage(page) || ''; }catch(e){}
+  try{ notes = Object.keys(sg('ayahNotes', {}) || {}).length; }catch(e){}
+  var row = function(name, tag, say, act){ return '<li><button type="button" class="pl-g" onclick="' + p1EscQ(act) + '"><b>' + name + '</b><span>' + tag + '</span><small>' + say + '</small></button></li>'; };
+  var group = function(id, name, rows){ return '<section class="pl" aria-labelledby="qr-' + id + '"><h2 id="qr-' + id + '">' + name + '</h2><ul>' + rows.join('') + '</ul></section>'; };
+  return topbar() + '<div class="shell w2-page"><div class="v9-hello"><div><h1>القرآن</h1><div class="sub">اقرأ واستمع، وسمّع واحفظ.</div></div>' + quranWeekHtml(w) + '</div>' +
+    '<section class="pl-now qr-now"><div><h2>' + (known ? 'وقفت عند صفحة ' + num(page) : 'ابدأ من أول المصحف') + '</h2><p>' + (sura ? esc2(sura) + '، ' : '') + 'الجزء ' + num(J.at + 1) + '. ' + (today >= w.target ? 'أتممت ورد اليوم.' : today ? 'قرأت اليوم ' + num(today) + ' من ' + num(w.target) + '.' : 'ورد اليوم ' + hmCount(w.target, 'صفحة واحدة', 'صفحتان', 'صفحات', 'صفحة') + '.') + '</p>' +
+      '<button type="button" class="btn primary" onclick="H.nav(\'q:mushaf\')">' + (known ? 'تابع القراءة' : 'ابدأ القراءة') + '</button></div><div>' + J.html + '</div></section>' +
+    '<details class="brief"><summary>انتقل إلى موضع آخر<small>برقم الصفحة، أو برقم السورة والآية</small></summary><div class="w2-frow">' +
+      '<input id="w2gPage" class="w2-in" type="number" min="1" max="' + TOTAL_PAGES + '" placeholder="رقم الصفحة (١–' + num(TOTAL_PAGES) + ')" aria-label="رقم الصفحة"><button type="button" class="btn w2-btn" onclick="H.w2GoPage()">انتقل للصفحة</button></div><div class="w2-frow">' +
+      '<input id="w2goS" class="w2-in" type="number" min="1" max="114" placeholder="رقم السورة" aria-label="رقم السورة"><input id="w2goA" class="w2-in" type="number" min="1" max="286" placeholder="رقم الآية" aria-label="رقم الآية"><button type="button" class="btn w2-btn" onclick="H.w2GoAyah()">اذهب للآية</button></div>' +
+      '<div class="w2-frow"><button type="button" class="btn w2-btn" onclick="H.bookmark()">احفظ موضعي</button></div></details>' +
+    group('read', 'اقرأ وافهم', [
+      row('المصحف', 'صفحة ' + num(page), 'قراءة واستماع بصوت القارئ الذي تختاره', "H.nav('q:mushaf')"),
+      row('المصحف الملوّن', '', 'أحكام التجويد بألوانها على الصفحة', 'H.openColoredMushaf()'),
+      row('التفسير', '', 'الميسّر وابن كثير وتفاسير وترجمات أخرى', "H.nav('q:tafsir')"),
+      row('البحث في الآيات', '', 'ابحث في المصحف كله وانتقل إلى النتيجة', 'H.qSearchOpen()'),
+      row('ملاحظات الآيات', notes ? hmCount(notes, 'ملاحظة', 'ملاحظتان', 'ملاحظات', 'ملاحظة') : '', 'ما كتبته على الآيات', 'H.qNotesOpen()')]) +
+    group('learn', 'سمّع وأتقن', [
+      row('التسميع', '', 'اقرأ من حفظك ويتابعك التطبيق كلمة بكلمة', "H.nav('q:tashmi')"),
+      row('الحفظ', hi.due.length ? '<em>' + hmCount(hi.due.length, 'حلقة للمراجعة', 'حلقتان للمراجعة', 'حلقات للمراجعة', 'حلقة للمراجعة') + '</em>' : hi.mem ? 'حفظت ' + hmCount(hi.mem, 'آية', 'آيتين', 'آيات', 'آية') : '', 'حلقات الحفظ ومواعيد مراجعتها', "H.nav('q:hifz')"),
+      row('منهج التجويد', ci.passed ? num(ci.passed) + ' من ' + num(ci.total) : num(ci.total) + ' درساً', ci.next ? (ci.began ? 'الدرس التالي: ' : 'أول درس: ') + esc2(ci.next.t) : 'اجتزت كل الدروس', "H.courseGo('" + (ci.next ? ci.next.at : 'tajweed') + "')"),
+      row('المخارج ثلاثية الأبعاد', '', 'موضع كل حرف وحركته على صوت القارئ', "H.nav('q:manhaj');H.setMstage('makharij')"),
+      row('التجويد والمتون', mi.passed ? 'اجتزت ' + num(mi.passed) + ' من ' + num(mi.total) : '', 'تحفة الأطفال والجزرية والشاطبية', "H.nav('q:manhaj')")]) +
+    group('keep', 'داوم على وردك', [
+      row('الختمات', '', 'خطة ختمة بمدة تختارها ومتابعتها', "H.nav('q:khatma')"),
+      row('الأذكار', '', 'الصباح والمساء وبعد الصلاة والنوم', "H.go('adhkar')"),
+      row('تقدّمي', '', 'سجل قراءتك وأيامك', "H.nav('q:progress')"),
+      row('إعدادات القراءة', '', 'الورق والخط والطبعة', "H.v94Settings('reading')")]) +
+    '<div class="qr-aim"><p><b>هدف الورد</b><span>' + hmCount(w.target, 'صفحة واحدة', 'صفحتان', 'صفحات', 'صفحة') + ' في اليوم</span></p><button type="button" class="btn" onclick="H.setWird(-1)" aria-label="صفحة أقل">−</button><button type="button" class="btn" onclick="H.setWird(1)" aria-label="صفحة أكثر">+</button></div>' +
+    '<div class="v9-foot">حتومي · نسخة ١.٦.٩</div></div>';
 }
 
 /* ================= (٥) التعلّم: رحلة الألمانية/الإنجليزية ================= */
@@ -23793,12 +23718,12 @@ var W2 = {
     if(view === 'progresscenter') return progressHtml();
     if(view === 'learning') return learningOverviewHtml();
     if(view === 'play') return playHtml();
+    if(view === 'quran') return quranHtml();
     return '';
   },
   frameOn: function(k){ return !!(state && state.w2Frame && state.w2Frame[k]); },
   hubDe: hubDeHtml,
   hubEn: hubEnHtml,
-  quranHubPatch: quranHubPatch,
   researchPatch: researchPatch,
   settingsPatch: settingsPatch,
   tasksCenter: tasksCenterHtml,
@@ -23813,12 +23738,6 @@ return W2;
 function w2Disp(view){ try{ return (typeof W2 !== 'undefined' && W2 && W2.disp) ? W2.disp(view) : ''; }catch(e){ return ''; } }
 function w2FrameOn(k){ try{ return !!(typeof W2 !== 'undefined' && W2 && W2.frameOn && W2.frameOn(k)); }catch(e){ return false; } }
 renderHome = W2.home;
-var _w2PrevQuran = renderQuran;
-renderQuran = function(){
-  var h = _w2PrevQuran.apply(this, arguments);
-  try{ if(state.qtab === 'hub' && typeof h === 'string') h = W2.quranHubPatch(h); }catch(e){}
-  return h;
-};
 var _w2PrevGerman = renderGerman;
 renderGerman = function(){
   if(W2.frameOn('de')){
@@ -23952,7 +23871,7 @@ var W25 = (function(){
     }catch(e){}
   };
 
-  /* —— الشريط السفلي: الرئيسية والعوالم الأربعة، من قائمة الشِل نفسها. القرآن زره في أعلى كل شاشة —— */
+  /* —— الشريط السفلي: الرئيسية والعوالم الخمسة، من قائمة الشِل نفسها. وزر المصحف يبقى في أعلى كل شاشة —— */
   try{
     navHtml = function(){
       var cur = 'home', D = window.HDesk; try{ cur = D.world(); }catch(e){}
@@ -24147,8 +24066,6 @@ body:has(>#app>.pin-wrap){padding-bottom:0}
 .v4-filter{flex:1;min-width:0;min-height:44px;padding:8px 12px;border-radius:var(--r-sm);background:var(--panel);color:var(--text);font-family:inherit;font-size:14px}
 .v4-filter-note{font-size:12.5px;color:var(--muted);min-height:18px}
 .v4-count{display:inline-flex;align-items:center;min-height:32px;padding:2px 10px;border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-weight:600;white-space:nowrap;flex:none}
-.v4-qhub{gap:12px}
-.v4-qgo{align-self:flex-start;display:inline-flex;align-items:center;gap:6px}
 .v4-settings{display:block}
 .v4-embed-modes{flex:none;display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
 .v4-embed-mode{flex:1;min-height:44px;padding:0 10px;border-radius:var(--r-sm);background:var(--panel);color:var(--text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
@@ -24716,6 +24633,7 @@ html.reduce-motion .mad-dot::before{animation:none}
 .topbar .tb-back{margin-inline-start:-10px}
 .tb-back:not(.is-root)+.tb-ring{display:none}
 .tb-back.is-root+.tb-ring{margin-inline-start:-10px} /* the first page of a world keeps its ring, the way to the map */
+@media (max-width:359px){.tb-back.is-root+.tb-ring{display:none}}
 .tb-here{display:grid;gap:0;line-height:1.3}
 .tb-here .tb-w{min-height:24px;justify-self:start;font-size:13px;line-height:1.3}
 .tb-here b{font-size:17px;font-weight:600}
@@ -24793,6 +24711,16 @@ html.desk.mad-top .qhead:first-child>*{margin-block:0}
 .pl-g small{grid-column:1/-1;color:var(--muted);font-size:14px;line-height:1.7}
 .pl-g em{color:var(--accent);font-style:normal;font-weight:600}
 @media (min-width:768px){.pl-now{grid-template-columns:minmax(0,1fr) minmax(0,360px)}}
+
+/* the Quran: the mushaf as its thirty parts, each filled by the pages read in it */
+.juz>span{display:flex;gap:3px;height:76px}
+.juz i{position:relative;flex:1;border-radius:3px;background:var(--world-soft);overflow:hidden}
+.juz u{position:absolute;inset-inline:0;inset-block-end:0;background:color-mix(in oklab,var(--accent),var(--bg) 34%)}
+.juz .n{outline:2px solid var(--accent);outline-offset:1px}.juz .n u{background:var(--accent)}
+.pl-now .juz-n{display:flex;justify-content:space-between;margin:10px 0 0;color:var(--muted);font-size:14px}
+.qr-aim{display:flex;align-items:center;gap:12px;margin-block-start:36px}
+.qr-aim p{flex:1;margin:0}.qr-aim b{display:block;font-size:18px;font-weight:600}.qr-aim span{color:var(--muted);font-size:14px}.qr-aim .btn{min-width:48px;justify-content:center;font-size:20px}
+.brief .w2-frow{margin-block-end:12px}
 
 /* organise: the week in the heading, today first, goals beside it */
 .week{display:flex;gap:9px;align-items:flex-end}
