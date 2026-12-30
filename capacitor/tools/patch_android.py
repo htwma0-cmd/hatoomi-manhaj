@@ -12,8 +12,8 @@ from PIL import Image, ImageDraw
 
 ANDROID = sys.argv[1]
 ICON = sys.argv[2]
-VERSION_NAME = sys.argv[3] if len(sys.argv) > 3 else "1.6.0"
-VERSION_CODE = sys.argv[4] if len(sys.argv) > 4 else "1600"
+VERSION_NAME = sys.argv[3] if len(sys.argv) > 3 else "0.9.24"
+VERSION_CODE = sys.argv[4] if len(sys.argv) > 4 else "924"
 
 APP = os.path.join(ANDROID, "app")
 SRC = os.path.join(APP, "src", "main")
@@ -36,8 +36,9 @@ for d, scale in DENSITIES.items():
     rr.save(os.path.join(folder, "ic_launcher_round.png"))
 
     c = int(108 * scale)
-    ic = int(round(c * 0.62))
-    fg = Image.new("RGBA", (c, c), (0, 0, 0, 0))
+    ic = int(round(c * 0.77))  # v11 maskable geometry: design fits the 66dp safe zone
+    # Opaque #3559D8 canvas: seamless with the adaptive background color (v11 maskable)
+    fg = Image.new("RGBA", (c, c), (53, 89, 216, 255))
     small = src.resize((ic, ic), Image.LANCZOS)
     fg.paste(small, ((c - ic) // 2, (c - ic) // 2), small)
     fg.save(os.path.join(folder, "ic_launcher_foreground.png"))
@@ -59,14 +60,14 @@ values = os.path.join(RES, "values")
 os.makedirs(values, exist_ok=True)
 with open(os.path.join(values, "ic_launcher_background.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="utf-8"?>\n'
-            '<resources><color name="ic_launcher_background">#07130F</color></resources>\n')
+            '<resources><color name="ic_launcher_background">#3559D8</color></resources>\n')
 with open(os.path.join(values, "colors.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="utf-8"?>\n'
             '<resources>\n'
-            '    <color name="colorPrimary">#08120F</color>\n'
-            '    <color name="colorPrimaryDark">#07130F</color>\n'
-            '    <color name="colorAccent">#2EC495</color>\n'
-            '    <color name="splash_bg">#07130F</color>\n'
+            '    <color name="colorPrimary">#3559D8</color>\n'
+            '    <color name="colorPrimaryDark">#2A47B0</color>\n'
+            '    <color name="colorAccent">#C7E85A</color>\n'
+            '    <color name="splash_bg">#3559D8</color>\n'
             '</resources>\n')
 with open(os.path.join(values, "strings.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="utf-8"?>\n'
