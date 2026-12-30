@@ -54,7 +54,7 @@
     { id: 'learn', name: 'تعلّم', go: go('learning'), parts: [
       ['', [['learning', 'كل المجالات', go('learning')]]],
       ['اللغات', [['german', 'الألمانية', go('german')], ['english', 'الإنجليزية', english('trainer')]]],
-      ['المناهج', [['d:course', 'منهج التصميم', function (H) { H.courseGo('design'); }], ['r:learn', 'مستويات البحث', res('learn')], ['r:papers', 'اقرأ معي', res('papers')], ['r:plan', 'خطة ١٢ أسبوع', res('plan')]]],
+      ['المناهج', [['d:course', 'منهج التصميم', function (H) { H.courseGo('design'); }], ['r:course', 'منهج البحث العلمي', function (H) { H.courseGo('research'); }], ['r:learn', 'مستويات البحث', res('learn')], ['r:papers', 'اقرأ معي', res('papers')], ['r:plan', 'خطة ١٢ أسبوع', res('plan')]]],
       ['تثبيت', [['cards', 'البطاقات', go('cards')]]]] },
     { id: 'create', name: 'أبدع', go: lab('lessons'), parts: [
       ['', [['d:lessons', 'الاستوديو والدروس', lab('lessons')]]],
@@ -70,7 +70,7 @@
     { id: 'quran', name: 'القرآن', go: nav('hub'), parts: [
       ['', [['q:hub', 'مركز القرآن', nav('hub')]]],
       ['قراءة', [['q:mushaf', 'المصحف', nav('mushaf')], ['!color', 'المصحف الملوّن', function (H) { H.openColoredMushaf(); }], ['q:tafsir', 'التفسير', nav('tafsir')], ['!find', 'البحث في الآيات', function (H) { H.qSearchOpen(); }], ['!notes', 'ملاحظات الآيات', function (H) { H.qNotesOpen(); }]]],
-      ['حفظ وإتقان', [['q:tashmi', 'التسميع', nav('tashmi')], ['q:hifz', 'الحفظ', nav('hifz')], ['q:manhaj', 'التجويد والمتون', nav('manhaj')]]],
+      ['حفظ وإتقان', [['q:tashmi', 'التسميع', nav('tashmi')], ['q:hifz', 'الحفظ', nav('hifz')], ['q:course', 'منهج التجويد', function (H) { H.courseGo('tajweed'); }], ['q:manhaj', 'التجويد والمتون', nav('manhaj')]]],
       ['متابعة', [['q:khatma', 'الختمات', nav('khatma')], ['q:progress', 'تقدّمي', nav('progress')], ['adhkar', 'الأذكار', go('adhkar')]]]] },
     { id: 'settings', name: 'الإعدادات', go: function (H) { if (here.view !== 'settings') H.go('settings'); H.uiSet(null); }, parts: [
       ['', [['s:', 'كل الإعدادات', set(null)]]],
@@ -260,12 +260,15 @@
     var german = function () { var k = read('hatoomi.german.v1', null) ? 'hatoomi.german.v1' : (read('hatoomi-german.v1', null) ? 'hatoomi-german.v1' : ''); return k ? inPage(k) : inPage('hatoomi-german-trainer.v1') + inPage('hatoomi-german-b1b2.v1'); };
     var hifz = ((read('hatoomi.hifz', null) || {}).halaqat || []).filter(function (h) { return h && h.memorized && h.due && h.due <= day; }).length;
     var own = values((read('hatoomi.cardsEngine.v1', null) || {}).cards).filter(function (c) { return c && c.last > 0 && typeof c.due === 'string' && c.due <= day; }).length;
-    var course = values(((read('hatoomi.course.v1', null) || {}).s || {}).design && read('hatoomi.course.v1', null).s.design.l).filter(function (l) { return l && l.q && l.q.ok && l.m && l.m.due <= dn; }).length;
+    var course = function (id) { return values((((read('hatoomi.course.v1', null) || {}).s || {})[id] || {}).l).filter(function (l) { return l && l.q && l.q.ok && l.m && l.m.due <= dn; }).length; };
+    var lessons = function (n) { return n === 1 ? 'درس واحد' : n === 2 ? 'درسان' : num(n) + (n < 11 ? ' دروس' : ' درساً'); };
     return [
       ['quran', 'مراجعة الحفظ', hifz, "H.nav('q:hifz')", hifz === 1 ? 'حلقة واحدة' : hifz === 2 ? 'حلقتان' : num(hifz) + (hifz < 11 ? ' حلقات' : ' حلقة')],
       ['quran', 'بطاقات التجويد', inApp('tj'), "H.nav('q:manhaj');H.srsOpen('tj')"],
       ['learn', 'بطاقاتي', own, "H.go('cards')"],
-      ['learn', 'دروس التصميم', course, "H.courseGo('design/review')", course === 1 ? 'درس واحد' : course === 2 ? 'درسان' : num(course) + (course < 11 ? ' دروس' : ' درساً')],
+      ['learn', 'دروس التصميم', course('design'), "H.courseGo('design/review')", lessons(course('design'))],
+      ['learn', 'دروس البحث العلمي', course('research'), "H.courseGo('research/review')", lessons(course('research'))],
+      ['quran', 'دروس التجويد', course('tajweed'), "H.courseGo('tajweed/review')", lessons(course('tajweed'))],
       ['learn', 'بطاقات الألمانية', german(), "H.go('german')"],
       ['learn', 'كلمات الإنجليزية', inPage('hatoomi-english-trainer.v1') + inPage('hatoomi-english-exam.v1'), "H.go('english')"]
     ].filter(function (r) { return r[2] > 0; }).map(function (r) { return { world: r[0], name: r[1], n: r[2], act: r[3], text: r[4] || count(r[2]) }; });
