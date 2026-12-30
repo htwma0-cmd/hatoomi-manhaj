@@ -170,8 +170,10 @@ jobs:
           echo "$BADGING" | grep -q "PACKAGE_USAGE_STATS" || { echo "PACKAGE_USAGE_STATS permission missing"; exit 1; }
           unzip -l "$REL_APK" | grep -q "assets/hatnative_bridge.js" || { echo "hatnative_bridge.js asset missing"; exit 1; }
           unzip -l "$REL_APK" | grep -q "assets/capacitor.config.json" || { echo "capacitor.config.json asset missing"; exit 1; }
-          unzip -l "$REL_APK" | grep -q "ic_launcher.xml" || { echo "adaptive ic_launcher.xml missing"; exit 1; }
-          unzip -l "$REL_APK" | grep -q "ic_launcher_foreground.png" || { echo "ic_launcher_foreground.png missing"; exit 1; }
+          echo "$BADGING" | grep -q "application-icon-" || { echo "launcher icons missing"; exit 1; }
+          "$BT/aapt" dump resources "$REL_APK" | grep -i "3559d8" >/dev/null || { echo "adaptive icon background #3559D8 missing"; exit 1; }
+          "$BT/aapt" dump resources "$REL_APK" | grep -i "ic_launcher_foreground" >/dev/null || { echo "adaptive foreground resource missing"; exit 1; }
+          "$BT/aapt" dump resources "$REL_APK" | grep -i "ic_launcher_round" >/dev/null || { echo "round icon resource missing"; exit 1; }
           echo "APK checks passed"
 
       - name: Publish release
