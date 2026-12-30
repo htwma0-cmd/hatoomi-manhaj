@@ -25,7 +25,9 @@ function put(html, open, close, body) {
 /* ---------- index.html ---------- */
 const index = read('index.html');
 const shell = name => read('../shell/' + name);
-save('index.html', index, [['<style id="ds-tokens">', '</style>', read('tokens.css')], ['<style id="madar-css">', '</style>', shell('madar.css')], ['<script id="desktopjs-inline">', '</script>', read('desktop.js')], ['<script id="madarjs-inline">', '</script>', shell('madar.js')]].reduce((h, x) => put(h, ...x), index));
+/* the names of the German lessons, so that the learning page needs no request; german.html holds them */
+const names = JSON.parse(/const HOME_INDEX = (\{.*\});/.exec(read('german.html'))[1]), german = 'var DE_NAMES = ' + JSON.stringify(Object.fromEntries(Object.entries(names).map(([l, x]) => [l, x.map(y => [y[1], y[2]])]))) + ';\n';
+save('index.html', index, [['/* german:start, written by tools/shell-sync.mjs */', '/* german:end */', german], ['<style id="ds-tokens">', '</style>', read('tokens.css')], ['<style id="madar-css">', '</style>', shell('madar.css')], ['<script id="desktopjs-inline">', '</script>', read('desktop.js')], ['<script id="madarjs-inline">', '</script>', shell('madar.js')]].reduce((h, x) => put(h, ...x), index));
 
 /* ---------- the pages that stand on their own ---------- */
 const WORLD = {
