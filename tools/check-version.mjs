@@ -34,12 +34,12 @@ export function checkVersion(dir) {
   }
   if (/\?v=r\d/i.test(idx)) push('index carries an rNN token (?v=r…)');
 
-  // footer: every «نسخة ١.٦.٩» renders through APP_STAMP as «نسخة ١.٦.٩.NN · بناء NN»
-  if (!idx.includes("const APP_STAMP = 'نسخة ' + String(HATOOMI_BUILD.version).replace(/\\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }) + ' · بناء ' + String(HATOOMI_BUILD.build);")) {
-    push('APP_STAMP rule missing (نسخة ١.٦.٩.NN · بناء NN from HATOOMI_BUILD)');
-  }
+  // footer: every «نسخة ١.٦.٩» renders through APP_STAMP as «نسخة ١.٦.٩.NN» (no «· بناء»)
+  const STAMP_DECL = String.raw`const APP_STAMP = 'نسخة ' + String(HATOOMI_BUILD.version).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });`;
+  if (!idx.includes(STAMP_DECL)) push('APP_STAMP rule missing (نسخة ١.٦.٩.NN from HATOOMI_BUILD.version)');
+  if (idx.includes("' · بناء '")) push('footer must not carry «· بناء NN»: the last number is the build');
   if (!idx.includes(String.raw`body).replace(/نسخة ١\.٦\.٩(?!\.\d)/g, APP_STAMP)`)) push('footer replace rule missing (uses APP_STAMP)');
-  if (/بناء r\d{2}/.test(idx) || /بناء 0\.0\.\d+/.test(idx)) push('old-format build stamp in index (use 1.6.9.NN)');
+  if (/بناء\s*r\d{2}/.test(idx) || /بناء\s*(0\.0|1\.6\.)\d/.test(idx)) push('old «بناء NN» stamp in index (footer is «نسخة ١.٦.٩.NN» alone)');
   const foots = idx.match(/<div class="v9-foot">[^<]*<\/div>/g) || [];
   if (foots.length && !foots.every(f => f.includes('نسخة ١.٦.٩'))) push('a v9-foot does not carry نسخة ١.٦.٩');
   const hmFoot = idx.match(/<footer class="hm-foot">[\s\S]*?<\/footer>/);
