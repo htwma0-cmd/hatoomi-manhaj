@@ -304,7 +304,7 @@
     /* A slow computer can report the change above late, so the window's own events are heard too */
     window.addEventListener('resize', function () { if (wide.matches !== root.classList.contains('desk-on')) sync(); });
     window.addEventListener('load', sync);
-    window.addEventListener('popstate', function () { shut(); });
+    window.addEventListener('popstate', function () { if (!(window.__hatSelfPop && window.__hatSelfPop())) shut(); }); /* a window that closed steps back by itself, and must not take the map with it */
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 

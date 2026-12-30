@@ -2073,7 +2073,7 @@ html.light .v94-act.primary{color:#fff}
     /* A slow computer can report the change above late, so the window's own events are heard too */
     window.addEventListener('resize', function () { if (wide.matches !== root.classList.contains('desk-on')) sync(); });
     window.addEventListener('load', sync);
-    window.addEventListener('popstate', function () { shut(); });
+    window.addEventListener('popstate', function () { if (!(window.__hatSelfPop && window.__hatSelfPop())) shut(); }); /* a window that closed steps back by itself, and must not take the map with it */
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
@@ -3462,7 +3462,7 @@ function topbar(){
 var D = typeof window !== 'undefined' ? window.HDesk : null, c = D && D.crumbs ? D.crumbs(state.view || 'home', shellSub()) : { id:'home', world:'حتومي', place:'' };
 var p = 0; try{ p = H.courtOf(c.id); }catch(e){}
 return '<div class="topbar">' +
-(c.place ? '<button class="iconbtn tb-back" onclick="H.back()" aria-label="رجوع">' + icon('back') + '</button>' : '') +
+(c.place || c.id !== 'home' ? '<button class="iconbtn tb-back' + (c.place ? '' : ' is-root') + '" onclick="H.back()" aria-label="رجوع">' + icon('back') + '</button>' : '') +
 '<button class="tb-ring" onclick="HDesk.menu()" aria-label="خريطة حتومي" aria-haspopup="dialog"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11"/>' + (p > 0 ? '<circle cx="14" cy="14" r="11" pathLength="100" stroke-dasharray="' + Math.max(3, Math.min(100, p * 100)).toFixed(1) + ' 100" transform="rotate(-90 14 14)"/>' : '') + '</svg></button>' +
 '<div class="tb-here">' + (c.place ? '<button class="tb-w" onclick="HDesk.go(\'' + c.id + '\')">' + c.world + '</button><b>' + c.place + '</b>' : '<b>' + (c.id === 'home' ? 'حتومي' : c.world) + '</b>') + '</div>' +
 '<div class="sp"></div>' +
@@ -8760,7 +8760,7 @@ if(state.unlocked) render();
 (function(){
 function snap(){
 return {
-v: state.view, q: state.qtab, m: state.qmode, p: state.page,
+v: state.view, q: state.view === 'quran' ? state.qtab : '', m: state.qmode, p: state.page,
 c: state.chromeless ? 1 : 0,
 /* ١.٧.٠ (F4): النوافذ تُدار من مدير النوافذ الموحّد (history خاص لكل نافذة) — لا تُخزَّن في لقطة المسار */
 o: {}
@@ -8772,7 +8772,7 @@ function applySnap(s, noRender){
 if(!s) return;
 const pv = state.view, pq = state.qtab, pm = state.qmode, pp = state.page;
 state.view = s.v || 'home';
-state.qtab = s.q || 'mushaf';
+if(s.q) state.qtab = s.q;
 state.qmode = s.m || 'page';
 if(s.p && s.p >= 1 && s.p <= TOTAL_PAGES) state.page = s.p;
 state.chromeless = !!s.c;
@@ -8887,11 +8887,23 @@ return r;
 });
 const _lock = H.lock;
 H.lock = function(){ if(H._pinOff && H._pinOff()){ try{ H.toast('الرمز السري موقوف — شغّله من الإعدادات › الخصوصية والقفل'); }catch(e){} return; } const r = _lock.apply(H, arguments); resetHist(); return r; };
+/* a page in a frame leaves its own steps in the browser's history. The button leaves the whole page in one press */
+function stepBack(){
+var f = document.querySelector('#app iframe');
+if(!f){ history.back(); return; }
+try{
+var n = window.navigation, e = n.entries()[n.currentEntry.index - 1];
+if(e && e.sameDocument){ var q = n.traverseTo(e.key); q.committed.catch(function(){}); q.finished.catch(function(){}); return; }
+}catch(x){}
+var left = 50, t = 0, done = function(){ clearTimeout(t); window.removeEventListener('popstate', done, true); };
+var step = function(){ if(left-- < 1){ done(); if(H.htUp) H.htUp(); return; } history.back(); t = setTimeout(step, 250); };
+f.style.visibility = 'hidden'; window.addEventListener('popstate', done, true); step();
+}
 H.back = function(){
 try{
-if(history.state && history.state.__ht && (history.state.d || 0) > 0){ history.back(); return; }
+if(history.state && history.state.__ht && (history.state.d || 0) > 0){ stepBack(); return; }
 }catch(e){}
-if(state.view && state.view !== 'home') H.go('home');
+if(state.view && state.view !== 'home'){ if(H.htUp) H.htUp(); else H.go('home'); }
 };
 function htPopRender(){
 if(window.__htPopPending) return;
@@ -9101,7 +9113,7 @@ return '<nav class="dlab-labs" aria-label="المختبرات">' + L.map(x => '<
 function v932LabHtml(){
 return '<div class="dlab" id="dlab">' +
 '<div class="dlab-bar">' +
-'<button class="dlab-back" onclick="H.secSub(\'design\',\'lessons\')" aria-label="رجوع إلى قسم التصميم">' + icon('back') + '<span>رجوع</span></button>' +
+'<button class="dlab-back" onclick="H.back()" aria-label="رجوع">' + icon('back') + '<span>رجوع</span></button>' +
 '<div class="dlab-ttl"><b>مختبر التصميم</b><span>لوح متجه ومحرر صور — يعمل دون اتصال</span></div>' +
 '</div>' +
  dlabNavHtml('lab') +
@@ -9111,7 +9123,7 @@ return '<div class="dlab" id="dlab">' +
 function v110LayoutHtml(){
 return '<div class="dlab" id="dlayout">' +
 '<div class="dlab-bar">' +
-'<button class="dlab-back" onclick="H.secSub(\'design\',\'lab\')" aria-label="رجوع إلى مختبر التصميم">' + icon('back') + '<span>رجوع</span></button>' +
+'<button class="dlab-back" onclick="H.back()" aria-label="رجوع">' + icon('back') + '<span>رجوع</span></button>' +
 '<div class="dlab-ttl"><b>التخطيط والنشر</b><span>مقاسات الصفحات وشبكة الأعمدة والمكوّنات وتصدير PDF/PNG/SVG</span></div>' +
 '</div>' +
  dlabNavHtml('layout') +
@@ -9121,7 +9133,7 @@ return '<div class="dlab" id="dlayout">' +
 function v4LabPageHtml(sub, title, note, src){
 return '<div class="dlab" id="dlab">' +
 '<div class="dlab-bar">' +
-'<button class="dlab-back" onclick="H.secSub(\'design\',\'lab\')" aria-label="رجوع إلى مختبر التصميم">' + icon('back') + '<span>رجوع</span></button>' +
+'<button class="dlab-back" onclick="H.back()" aria-label="رجوع">' + icon('back') + '<span>رجوع</span></button>' +
 '<div class="dlab-ttl"><b>' + title + '</b><span>' + note + '</span></div>' +
 '</div>' +
  dlabNavHtml(sub) +
@@ -15949,9 +15961,16 @@ return { view: DEUI.view, level: DEUI.level, lesson: DEUI.lesson, tab: DEUI.tab,
 glossar: DEUI.glossar || '', examLevel: DEUI.examLevel || 'A1', planLevel: DEUI.planLevel || 'A1' };
 }catch(e){ return null; }
 }
+/* german and english have a first page and a page in a frame: which of the two, and where in it */
+function frameSnap(){
+var f = state.w2Frame || {};
+if(state.view === 'german' && f.de) return deWant ? (deWant.charAt(0) === '/' ? deWant : '/german.html#' + deWant) : deFrameAt() || '/german.html';
+return state.view === 'english' && f.en ? ENGUI.tab : '';
+}
 function routeSnap(){
 var r = {
-v: state.view, q: state.qtab, m: state.qmode, p: state.page, c: state.chromeless ? 1 : 0,
+v: state.view, q: state.view === 'quran' ? state.qtab : '', m: state.qmode, p: state.page, c: state.chromeless ? 1 : 0,
+fr: frameSnap(),
 sec: state.uiSec || '', ms: state.mstage || '',
 mc: (typeof state.mchap === 'number' ? state.mchap : null),
 mj: (typeof state.mjchap === 'number' ? state.mjchap : null),
@@ -15965,10 +15984,11 @@ return r;
 }
 function routeKeyOf(r){
 if(!r) return '';
-var d = r.de || {};
-return [r.v, r.q, r.sec || '', r.ms || '', r.mc == null ? '' : r.mc, r.mj == null ? '' : r.mj,
-r.ds || '', r.rt || '', r.rc || '', r.rs || '', r.so || '', r.ut || '', r.uc == null ? '' : r.uc,
-d.view || '', d.level || '', d.lesson || '', d.glossar || ''].join('|');
+/* only what this view shows: a leftover of another view must not make one screen look like two */
+if(r.v === 'quran') return [r.v, r.q, r.ms || '', r.mc == null ? '' : r.mc, r.mj == null ? '' : r.mj, r.ut || '', r.uc == null ? '' : r.uc].join('|');
+if(r.v === 'german') return r.v + '|' + (r.fr ? (/^\/german-games/.test(r.fr) ? 'games' : 'page') : '');
+if(r.v === 'english') return r.v + '|' + (r.fr || '');
+return [r.v, r.v === 'settings' ? r.sec || '' : '', r.ds || '', r.v === 'research' ? [r.rt, r.rc, r.rs].join('|') : '', r.so || ''].join('|');
 }
 function applyRoute(r, extrasOnly){
 if(!r || typeof r !== 'object') return false;
@@ -15983,6 +16003,8 @@ if(typeof r.p === 'number' && r.p >= 1 && r.p <= TOTAL_PAGES) setVal(state, 'pag
 setVal(state, 'chromeless', !!r.c);
 }
 setVal(state, 'uiSec', UI_SECS.indexOf(r.sec) >= 0 ? r.sec : null);
+if(r.v === 'german' && typeof r.fr === 'string'){ state.w2Frame = state.w2Frame || {}; if(/^\/german(-games)?\.html(#[\w\/.-]*)?$/.test(r.fr)){ state.w2Frame.de = true; deWant = r.fr; } else delete state.w2Frame.de; }
+if(r.v === 'english' && typeof r.fr === 'string'){ state.w2Frame = state.w2Frame || {}; if(/^(trainer|exam|games)$/.test(r.fr)){ state.w2Frame.en = true; ENGUI.tab = r.fr; } else delete state.w2Frame.en; }
 if(typeof r.ms === 'string' && r.ms) setVal(state, 'mstage', r.ms);
 setVal(state, 'mchap', typeof r.mc === 'number' ? r.mc : null);
 setVal(state, 'mjchap', typeof r.mj === 'number' ? r.mj : null);
@@ -16007,6 +16029,21 @@ if(typeof d.planLevel === 'string' && d.planLevel) setVal(DEUI, 'planLevel', d.p
 }
 return changed;
 }
+/* the first page of the world the learner is in, or home from there */
+var FIRST = { learn: { v: 'learning' }, create: { v: 'design', ds: 'lessons' }, play: { v: 'play' }, day: { v: 'taskscenter' }, quran: { v: 'quran', q: 'hub' } };
+function routeUp(home){
+var up = { v: 'home' };
+try{ var c = window.HDesk.crumbs(state.view, shellSub()); if(home !== 'home' && c.place && FIRST[c.id]) up = FIRST[c.id]; }catch(e){}
+return mergeObj(routeSnap(), { v: up.v, q: up.q || '', ds: up.ds || '', c: 0, fr: '', sec: '', so: '', y: 0 });
+}
+function htEntry(r, d){ return { __ht: 1, d: d, s: { v: r.v, q: r.q, m: r.m, p: r.p, c: 0, o: {} }, r: r, rk: routeKeyOf(r), y: 0 }; }
+/* no page before this one: go up, in place of it, so that the browser's back does not come round again */
+H.htUp = function(){
+var r = routeUp();
+applyRoute(r, false);
+if(hasHist) origReplace(htEntry(r, 0), '', urlNow());
+state._hdepth = 0; state.menuOpen = false; render(); restoreScroll(0);
+};
 function saveRouteNow(){
 if(!state.unlocked) return;
 try{ store.set(ROUTE_KEY, routeSnap()); }catch(e){}
@@ -16063,7 +16100,7 @@ return origPush(st, t, u);
 }catch(e){ hasHist = false; }
 function htSnap(){
 return {
-v: state.view, q: state.qtab, m: state.qmode, p: state.page,
+v: state.view, q: state.view === 'quran' ? state.qtab : '', m: state.qmode, p: state.page,
 c: state.chromeless ? 1 : 0,
 /* ١.٧.٠ (F4): النوافذ تُدار من مدير النوافذ الموحّد (history خاص لكل نافذة) */
 o: {}
@@ -16082,7 +16119,7 @@ var s = htSnap();
 var r = routeSnap();
 var key = routeKeyOf(r);
 var cur = history.state;
-if(!cur || !cur.__ht){
+if(!cur || !cur.__ht || !cur.r){ /* the lock screen holds no place of its own: what opens after it takes its entry */
 origReplace({ __ht: 1, d: (state._hdepth || 0), s: s, r: r, rk: key, y: curY() }, '', urlNow());
 return;
 }
@@ -16095,7 +16132,9 @@ origReplace(mergeObj(cur, { s: s, r: r, rk: key, y: closingOv ? (typeof cur.y ==
 return;
 }
 var closingOv2 = cur.s && hasOv(cur.s) && !hasOv(s);
-if(closingOv2){
+if(cur.__hdlg && window.__hatWinMgr && !window.__hatWinMgr.list().length){ /* opened from a window that has closed: the page takes the window's step */
+origReplace({ __ht: 1, d: (typeof cur.d === 'number' ? cur.d : 0) + 1, s: s, r: r, rk: key, y: 0 }, '', urlNow()); state._hdepth = history.state.d;
+} else if(closingOv2){
 origReplace(mergeObj(cur, { s: s, r: r, rk: key, y: (typeof cur.y === 'number' ? cur.y : curY()) }), '', urlNow());
 } else {
 var d = (typeof cur.d === 'number' ? cur.d : 0) + 1;
@@ -16173,9 +16212,10 @@ state._hdepth = bootHist.d || 0;
 var by = (typeof bootHist.y === 'number') ? bootHist.y : bootY;
 if(by > 0) restoreScroll(by);
 } else if(bootRestored && state.view !== 'home'){
-var rNow = routeSnap(); rNow.y = bootY;
-origReplace({ __ht: 1, d: 1, s: htSnap(), r: rNow, rk: routeKeyOf(rNow), y: bootY }, '', urlNow());
-state._hdepth = 1;
+var rNow = routeSnap(), sNow = htSnap(), under = [routeUp('home'), routeUp()].filter(function(r, i, a){ return routeKeyOf(r) !== routeKeyOf(rNow) && (!i || routeKeyOf(r) !== routeKeyOf(a[0])); }); rNow.y = bootY;
+under.forEach(function(r, i){ (i ? origPush : origReplace)(htEntry(r, i), '', urlNow()); });
+origPush({ __ht: 1, d: under.length, s: sNow, r: rNow, rk: routeKeyOf(rNow), y: bootY }, '', urlNow());
+state._hdepth = under.length;
 if(bootY > 0) restoreScroll(bootY);
 } else {
 origReplace({ __ht: 1, d: 0, s: htSnap(), r: routeSnap(), rk: routeKeyOf(routeSnap()), y: curY() }, '', urlNow());
@@ -19651,9 +19691,9 @@ return '<div class="hscr" id="' + id + '">' +
 '<iframe class="hscr-frame" id="' + id + 'Frame" src="' + framePage(src) + '" title="' + title + '" loading="eager"></iframe>' +
 '</div>';
 }
-function v934CardsHtml(){ return v934ScreenHtml('hcards', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', '/cards-engine.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
-function v934TasksHtml(){ return v934ScreenHtml('htasks', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
-function v934AdhkarHtml(){ return v934ScreenHtml('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
+function v934CardsHtml(){ return v934ScreenHtml('hcards', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', '/cards-engine.html', "H.back()", 'رجوع'); }
+function v934TasksHtml(){ return v934ScreenHtml('htasks', 'مهامي اليومية', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.back()", 'رجوع'); }
+function v934AdhkarHtml(){ return v934ScreenHtml('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.back()", 'رجوع'); }
 function v934AuditHtml(){ return v934ScreenHtml('haudit', 'تدقيق التجويد', 'مدقّق أحكام التجويد — تحقّق من تطبيق الأحكام', '/tajweed-audit.html', "H.setMstage('tuhfat')", 'رجوع إلى باب التجويد والمتون'); }
 /* German: one page with two parts, lessons and practice (german.html), plus the games page. It replaces the old in-app German screens.
    When the app redraws, the frame opens again where the learner was. deWant holds a lesson asked for by voice. */
@@ -19671,7 +19711,7 @@ var want = deWant; deWant = '';
 if(want) return want.charAt(0) === '/' ? want : '/german.html#' + want;
 return deFrameAt() || '/german.html';
 }
-function v161GermanHtml(){ return v934ScreenHtml('hgerman', 'الألمانية A1–B2', 'الدروس · التدريب والامتحانات · الألعاب', deFrameSrc(), "H.go('home')", 'رجوع إلى الرئيسية'); }
+function v161GermanHtml(){ return v934ScreenHtml('hgerman', 'الألمانية A1–B2', 'الدروس · التدريب والامتحانات · الألعاب', deFrameSrc(), "H.back()", 'رجوع'); }
 renderGerman = v161GermanHtml;
 /* The written courses (course.html). COURSES holds only names, so that search and the learning page need no request;
    the lessons themselves are in course-<name>.json. The learner's record is hatoomi.course.v1, described in course.html */
@@ -19695,7 +19735,7 @@ function courseHtml(){
 var want = courseWant; courseWant = '';
 if(!want){ try{ var f = document.getElementById('hcourseFrame'), l = f.contentWindow.location; want = l.pathname === '/course.html' ? l.hash.slice(1) : String(f.getAttribute('src')).split('#')[1] || ''; }catch(e){} } /* a frame still loading keeps the address it was given */
 if(!want){ try{ var o = JSON.parse(localStorage.getItem('hatoomi.course.v1')).last; want = o.s + '/' + o.l.replace('-', '/') + '/' + o.p; }catch(e){} } /* reopened, or back from a lab: the lesson it was on */
-return v934ScreenHtml('hcourse', 'منهج التصميم', 'دروس · تدريب · اختبارات · مراجعة متباعدة', '/course.html#' + (want || 'design'), "H.secSub('design','lessons')", 'رجوع إلى أبدع');
+return v934ScreenHtml('hcourse', 'منهج التصميم', 'دروس · تدريب · اختبارات · مراجعة متباعدة', '/course.html#' + (want || 'design'), "H.back()", 'رجوع');
 }
 /* the shell asks where the app is after a page in a frame has moved */
 H.shellAt = function(){ try{ if(window.HDesk) window.HDesk.at(state.view, shellSub()); }catch(e){} };
@@ -19732,7 +19772,7 @@ if(n >= 1 && n <= 24) deWant = 'lesson/' + m[1] + '-' + (n < 10 ? '0' : '') + n;
 state.view = 'german'; state.chromeless = false; state.menuOpen = false;
 render(); window.scrollTo(0, 0);
 };
-function v934SecretaryHtml(){ return v934ScreenHtml('hsecretary', 'السكرتير', 'سكرتيرك الشخصي — مهام · تخطيط · عادات · ملاحظات · تقارير', '/secretary.html', "H.go('home')", 'رجوع إلى الرئيسية'); }
+function v934SecretaryHtml(){ return v934ScreenHtml('hsecretary', 'السكرتير', 'سكرتيرك الشخصي — مهام · تخطيط · عادات · ملاحظات · تقارير', '/secretary.html', "H.back()", 'رجوع'); }
 /* ---------- v1.6.1: شاشة استخدام الهاتف (Usage Access من تطبيق أندرويد) ---------- */
 function usageFmt(ms){
 ms = Math.max(0, Number(ms) || 0);
@@ -20776,7 +20816,7 @@ var ENGUI = { tab: 'trainer' }, engWant = '';
 function v130EnglishHtml(){
 var tab = ENGUI.tab === 'games' ? 'games' : (ENGUI.tab === 'exam' ? 'exam' : 'trainer');
 var src = tab === 'games' ? '/english-games.html' : (tab === 'exam' ? '/english-exam.html' : '/english-trainer.html');
-return v934ScreenHtml('heng', 'الإنجليزية A1–C1', 'الدروس · التدريب والامتحانات · الألعاب', src, "H.go('home')", 'رجوع إلى الرئيسية');
+return v934ScreenHtml('heng', 'الإنجليزية A1–C1', 'الدروس · التدريب والامتحانات · الألعاب', src, "H.back()", 'رجوع');
 }
 function de26GamesHtml(){
 return '<div class="dtrain" id="dtrain">' +
@@ -20818,6 +20858,7 @@ var hwWins=[
 { id:'legend', on:function(){ return !!state.r10Legend; }, close:function(){ H.r10LegendClose(); } },
 { id:'pm', on:function(){ return !!(state.rs && state.rs.sheet); }, close:function(){ H.rCloseSheet(); } },
 { id:'drawer', on:function(){ try{ return !!(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('desk-open')); }catch(e){ return false; } }, close:function(){ try{ var b=document.querySelector('.desk-shut'); if(b && b.click) b.click(); }catch(e){} } },
+{ id:'find', on:function(){ return !!document.querySelector('.w1-cc'); }, close:function(){ window.W1.close(); } },
 { id:'hatdlg', on:function(){ try{ return !!document.querySelector('[data-hatdlg]'); }catch(e){ return false; } }, close:function(){ try{ HatDlg.close(); }catch(e){} } }
 ];
 function hwList(){
@@ -21026,6 +21067,7 @@ return h;
 }catch(e){ return h; }
 }
 window.__hatDlgSync=hwSync;
+window.__hatSelfPop=function(){ return hwSelfPop>0; };
 window.__hatDlgPopGuard=function(e){
 try{
 if(hwSelfPop>0) return true;
@@ -21310,7 +21352,7 @@ function u4EnglishHtml(){
     u4EngMode('games', 'تدرّب', tab === 'games') +
     u4EngMode('exam', 'اختبر', tab === 'exam') +
   '</div>';
-  return u4Embed('heng', 'الإنجليزية A1–C1', 'كورس A1–C1 · ٦ مستويات · ١١٥٢ كلمة', src, "H.go('home')", 'رجوع إلى الرئيسية', modes);
+  return u4Embed('heng', 'الإنجليزية A1–C1', 'كورس A1–C1 · ٦ مستويات · ١١٥٢ كلمة', src, "H.back()", 'رجوع', modes);
 }
 H.v130EngTab = function(tab){
   ENGUI.tab = (tab === 'games' || tab === 'exam') ? tab : 'trainer';
@@ -21362,12 +21404,12 @@ renderQuran = function(){
   if(state.qtab === 'hub') return u4QHubHtml();
   return u4PrevQuran.apply(this, arguments);
 };
-v934CardsHtml = function(){ return u4Embed('hcards', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', '/cards-engine.html', "H.go('home')", 'رجوع إلى الرئيسية'); };
-v934TasksHtml = function(){ return u4Embed('htasks', 'قائمة اليوم', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.go('home')", 'رجوع إلى الرئيسية'); };
-v934AdhkarHtml = function(){ return u4Embed('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.go('home')", 'رجوع إلى الرئيسية'); };
-v934SecretaryHtml = function(){ return u4Embed('hsecretary', 'السكرتير', 'سكرتيرك الشخصي — مهام · تخطيط · عادات · ملاحظات · تقارير', '/secretary.html', "H.go('home')", 'رجوع إلى الرئيسية'); };
+v934CardsHtml = function(){ return u4Embed('hcards', 'البطاقات', 'محرّك بطاقات المراجعة — إنشاء ومراجعة بتباعد', '/cards-engine.html', "H.back()", 'رجوع'); };
+v934TasksHtml = function(){ return u4Embed('htasks', 'قائمة اليوم', 'مهام اليوم · تقويم · متابعة الإنجاز', '/daily-tasks.html', "H.back()", 'رجوع'); };
+v934AdhkarHtml = function(){ return u4Embed('hadhkar', 'الأذكار', 'أذكار بمصادرها · مسبحة · تذكيرات', '/adhkar.html', "H.back()", 'رجوع'); };
+v934SecretaryHtml = function(){ return u4Embed('hsecretary', 'السكرتير', 'سكرتيرك الشخصي — مهام · تخطيط · عادات · ملاحظات · تقارير', '/secretary.html', "H.back()", 'رجوع'); };
 v130EnglishHtml = u4EnglishHtml;
-renderGerman = function(){ return u4Embed('hgerman', 'الألمانية A1–B2', 'A1–B2 · ' + s7Num(s7GermanProg().done) + '/' + s7Num(s7GermanProg().total) + ' درساً · تدريب وألعاب', deFrameSrc(), "H.go('home')", 'رجوع إلى الرئيسية'); };
+renderGerman = function(){ return u4Embed('hgerman', 'الألمانية A1–B2', 'A1–B2 · ' + s7Num(s7GermanProg().done) + '/' + s7Num(s7GermanProg().total) + ' درساً · تدريب وألعاب', deFrameSrc(), "H.back()", 'رجوع'); };
 })();
 
 /* ============================================================
@@ -21624,7 +21666,7 @@ var W1 = (function(){
 
   W1.index = function(){
     var out = [];
-    DOORS.forEach(function(d){ out.push({ cat:'sections', t: d[0], s: d[1], act: d[2], go: function(){ try{ d[2].split(';').forEach(function(c){ var m = /^H\.(\w+)\((.*)\)$/.exec(c); if(m && typeof H[m[1]] === 'function') H[m[1]].apply(H, m[2] ? m[2].replace(/'/g, '').split(',') : []); }); }catch(e){} } }); });
+    DOORS.forEach(function(d){ out.push({ cat:'sections', t: d[0], s: d[1], act: d[2], go: function(){ if(d[2] === 'HDesk.menu()'){ setTimeout(function(){ HDesk.menu(); }, 0); return; } try{ d[2].split(';').forEach(function(c){ var m = /^H\.(\w+)\((.*)\)$/.exec(c); if(m && typeof H[m[1]] === 'function') H[m[1]].apply(H, m[2] ? m[2].replace(/'/g, '').split(',') : []); }); }catch(e){} } }); });
     try{ (sget('tasks', []) || []).forEach(function(tk, ti){
       if(!tk || !tk.text) return;
       var stL = 'مفتوحة';
@@ -21731,8 +21773,9 @@ var W1 = (function(){
   }
   function run(i){
     var it = D[i]; if(!it) return;
-    close();
+    close(true);
     try{ if(typeof it.go === 'function') it.go(); }catch(e){ try{ H.toast('تعذّر الفتح'); }catch(x){} }
+    setTimeout(function(){ if(window.__hatDlgSync) window.__hatDlgSync(); }, 60);
   }
   function paintCur(){
     if(!el) return;
@@ -21908,12 +21951,15 @@ var W1 = (function(){
       var inp = el.querySelector('#w1-cc-q');
       if(inp) try{ inp.focus(); }catch(e){}
       W1.log('فتح', 'مركز الأوامر');
+      if(window.__hatDlgSync) window.__hatDlgSync();
     }catch(e){}
   }
-  function close(){
+  /* quiet: a page opens next, and takes over this window's step in the history */
+  function close(quiet){
     if(!el) return;
     try{ if(el.parentNode) el.parentNode.removeChild(el); }catch(e){}
     el = null; D = []; cur = -1;
+    if(quiet !== true && window.__hatDlgSync) window.__hatDlgSync();
   }
 
   W1.open = open;
@@ -23715,7 +23761,7 @@ var _w2PrevGerman = renderGerman;
 renderGerman = function(){
   if(W2.frameOn('de')){
     var h = _w2PrevGerman.apply(this, arguments);
-    return String(h).replace('onclick="H.go(\'home\')"', shellSub() === 'games' ? 'onclick="H.go(\'play\')"' : 'onclick="H.w2DeBack()"');
+    return h;
   }
   return W2.hubDe();
 };
@@ -23723,7 +23769,7 @@ var _w2PrevEnglish = v130EnglishHtml;
 v130EnglishHtml = function(){
   if(W2.frameOn('en')){
     var h = _w2PrevEnglish.apply(this, arguments);
-    return String(h).replace('onclick="H.go(\'home\')"', shellSub() === 'games' ? 'onclick="H.go(\'play\')"' : 'onclick="H.w2EnBack()"');
+    return h;
   }
   return W2.hubEn();
 };
@@ -24571,7 +24617,8 @@ html.reduce-motion .mad-dot::before{animation:none}
 .tb-ring circle{fill:none;stroke-width:2.6;stroke:var(--line2)}
 .tb-ring circle+circle{stroke:var(--accent);stroke-linecap:round}
 .topbar .tb-back{margin-inline-start:-10px}
-.tb-back+.tb-ring{display:none}
+.tb-back:not(.is-root)+.tb-ring{display:none}
+.tb-back.is-root+.tb-ring{margin-inline-start:-10px} /* the first page of a world keeps its ring, the way to the map */
 .tb-here{display:grid;gap:0;line-height:1.3}
 .tb-here .tb-w{min-height:24px;justify-self:start;font-size:13px;line-height:1.3}
 .tb-here b{font-size:17px;font-weight:600}

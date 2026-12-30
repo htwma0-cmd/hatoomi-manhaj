@@ -29,6 +29,10 @@ const shell = name => read('../shell/' + name);
 const names = JSON.parse(/const HOME_INDEX = (\{.*\});/.exec(read('german.html'))[1]), german = 'var DE_NAMES = ' + JSON.stringify(Object.fromEntries(Object.entries(names).map(([l, x]) => [l, x.map(y => [y[1], y[2]])]))) + ';\n';
 save('index.html', index, [['/* german:start, written by tools/shell-sync.mjs */', '/* german:end */', german], ['<style id="ds-tokens">', '</style>', read('tokens.css')], ['<style id="madar-css">', '</style>', shell('madar.css')], ['<script id="desktopjs-inline">', '</script>', read('desktop.js')], ['<script id="madarjs-inline">', '</script>', shell('madar.js')]].reduce((h, x) => put(h, ...x), index));
 
+/* the build number under every page is the one the app asks for its files with */
+const build = /\?v=(r\d+)/.exec(index)[1];
+for (const name of fs.readdirSync(src).filter(f => f.endsWith('.html') && f !== 'index.html')) { const html = read(name); save(name, html, html.replace(/(aria-label="رقم البناء">[^<]*?بناء )r\d+/g, '$1' + build)); }
+
 /* ---------- the pages that stand on their own ---------- */
 const WORLD = {
   quran: ['adhkar', 'makharij-3d', 'tajweed-audit'],
