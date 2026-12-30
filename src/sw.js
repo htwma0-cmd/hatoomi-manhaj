@@ -5,7 +5,7 @@
 // مفتاح الكاش SHELL_VER كما هو (hatoomi-shell-v1.6.8) لأن بوابة الفحص الدائمة تشترط تطابقه مع APP_VER؛
 // التحديث يصل لأن بايتات sw.js تتغيّر فيُثبَّت العامل الجديد، والأصل الجديد وحده يُجلب (المخزَّن يُتخطّى)،
 // وصفحة daily-tasks (شبكة أولاً) تُحدَّث في الكاش عند أول فتحة أونلاين.
-// r58: one design for every page; the vector lab joined the offline shell. r59, r60: the course page and the design lessons. r61: settings and Quran fixes. r70: back returns to where you came from. r67: the first page of each world. r68: the design, research and tajweed courses. r66: the professional design labs. r65: the recitation page. r64: the makharij front view and skin. r63: the MADAR home and navigation. r62: one 3D makharij model, recitation following r69: game levels for each English lesson.
+// r58: one design for every page; the vector lab joined the offline shell. r59, r60: the course page and the design lessons. r61: settings and Quran fixes. r70: back returns to where you came from. r67: the first page of each world. r68: the design, research and tajweed courses. r66: the professional design labs. r65: the recitation page. r64: the makharij front view and skin. r63: the MADAR home and navigation. r62: one 3D makharij model, recitation following r69: game levels for each English lesson.
 const SHELL_VER = 'hatoomi-shell-v1.6.9';
 // v1.6.8-r13: fonts live under a cache name built from the content fingerprint of fonts.css + all woff2 files,
 // so a changed font is a new cache instead of being served stale from a fixed shell key.
