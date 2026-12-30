@@ -16,7 +16,7 @@ on:
         required: true
         default: "v1.6.0-capacitor-apk"
       icon_sha256:
-        description: "SHA-256 of the live 512 icon that must be used (v11 = d9142558...)"
+        description: "SHA-256 of the approved 512 icon (v11 = d9142558...)"
         required: false
         default: "d9142558d26772858c279df0e79922c7e439a6546e28ff5117b0848ad334751f"
 
@@ -75,11 +75,11 @@ jobs:
           set -euo pipefail
           python3 -m pip install --quiet pillow
           ICON=/tmp/hatoomi-icon.png
-          # Prefer the repo-pinned v11 icon; otherwise fetch the live icon and verify its SHA-256
+          # Prefer the repo-pinned v11 icon; otherwise fetch the pinned v1.6.9 release asset and verify its SHA-256
           if [ -f capacitor/assets/v11-icon-512.png ]; then
             cp capacitor/assets/v11-icon-512.png "$ICON"
           else
-            curl -fsSL "https://hatoomi.htwma0.workers.dev/icons/icon-512.png" -o "$ICON"
+            curl -fsSL "https://github.com/htwma0-cmd/hatoomi-manhaj/releases/download/v1.6.9/icon-512.png" -o "$ICON"
           fi
           echo "${{ inputs.icon_sha256 }}  $ICON" | sha256sum -c -
           python3 capacitor/tools/patch_android.py capacitor/android "$ICON" "${{ inputs.version_name }}" "${{ inputs.version_code }}"
