@@ -1,112 +1,107 @@
 {
  "tag": "v1.6.9",
- "build": "r67",
+ "build": "r69",
  "live": "https://hatoomi.htwma0.workers.dev",
  "files": [
   {
    "name": "adhkar.html",
-   "was": "ad54e81768b46d15bf4bbe9050e06774030bd5e7d10b7288553c00923852f1bc",
-   "now": "e54ad01b3a6d30134e9162ea0ec4624b66013223caba822559be9affd084fd82"
+   "was": "fe2a870232159425a14fe503a224557ceb7247ca02c5fab2367da7e672d1fce6",
+   "now": "d7cbc97c1a02635d2411773494e2f3c2017e756f92edae170ba01cfe74de53f7"
   },
   {
    "name": "cards-engine.html",
-   "was": "0aff5ec78f4c5d95bca8c4ae58c7291e686a96bcf17b34c781a49b5d8a50feee",
-   "now": "5381030a63e3b59a188efc238e42c9d8b0d5fe67c542813b56334c1b22295688"
+   "was": "113a1530c5bd4dd3e927b204e53a98d59c64238b0a4e9daec30cf83d7e82e8a1",
+   "now": "76ecdc902493cebd42fbef5eb474c4c5068920893a808056ad6f7169ffdbdaf5"
   },
   {
    "name": "design-lab-3d.html",
-   "was": "c3d8ae05280dfd4ad286fcc6ea9fbdc14f3a210e620e5a833356928d2a86a2a8",
-   "now": "68ea3140c43a94913c150182d6c1d004fd06eeb36ea45cd1939d4dcf6dc688f0"
+   "was": "e0926b1cb8e9c4fb77d09e1a9c37ead4d9276874cdec5651eb08cbc3bbaa5fa7",
+   "now": "9f34966bbc1400eeb2d518da22e17d89c9c507542c22893487b078f3c6bceff1"
   },
   {
    "name": "design-lab-images.html",
-   "was": "7d02709f5d57e56a3abff8dac4ba1713281ded205ab2da0e289859bd67394b00",
-   "now": "071ee580257ff2670ee0d78977b1a362504d918c44261cf30b361d8b4495e468"
+   "was": "ecdf44ae26664a6e8e533f9e8232c2df2dd840697397df6446c8d4b9b21d806e",
+   "now": "d960de1fe977dbf14d2608f5ecc0690cc2cbbab2b9b93f5ef77509a997284858"
   },
   {
    "name": "design-lab-layout.html",
-   "was": "9595eb700077a77465a48218b0a086df47886d5122798f75cb3a638384ae85e0",
-   "now": "04041b8bb86e3ba7dae54525d4a213efdfd4ca164982a53e05a9db72dc1986ed"
+   "was": "1ac46a34dcbbf4c4a2ba3c8668b6decff9a8aa929f15e9e0ed8446ba7559e106",
+   "now": "cf3fc072b4d85cc806ab6f02cb3ce77903e108c4f271e47a0869f3dc99d6baac"
   },
   {
    "name": "design-lab-motion.html",
-   "was": "d3736a71398087012d59c9c91a8b9ae12bc5d4beda81d2dd515465a575a7a984",
-   "now": "0307f1ead8a90147df9abb99d200097cd25c42b7933fa8c7d65544c5a3c7b546"
+   "was": "eaa83cd9e5df9f84a04d4fe7810bcf76eb3bf0eb914539a4bf959fc39fce14e9",
+   "now": "0a8c31e257903937aefa65a053f27bf64a8fadf0926e215d2c84e5ed7b55b2ef"
   },
   {
    "name": "design-lab-vector.html",
-   "was": "a0ecba184b2f92d3bf6b137f085a67c8a7684608126652eae83baa731d0ecc62",
-   "now": "ff412e2026bef92ed14ac0fba8fcb22ba051dbe39518c529ece1377077b96396"
+   "was": "13276c5216ffa4e176293303db7d554e021fa34c455e1aed5b9f3839c5f2764c",
+   "now": "5a89389480cb035bef6803fcc2fc40031489e52727f3945b1e2a3fe5e8d5b48d"
   },
   {
    "name": "design-lab-video.html",
-   "was": "b87aae19573ec610a00509a698672d7b9218064ba403eeeafa61c325cfe4926b",
-   "now": "06dd4ecde1c24c359aa09d8680089e8168818d4b115ef489c505014c9bf2578a"
+   "was": "9248ede99253aed3648baa7b840fba50e0b1c41f5d0e4f528ca110fd721f1764",
+   "now": "7f02d3318bbd7fe16469e7bea54c9bc4005bf1f8204cd016a2119756151551e9"
   },
   {
    "name": "design-lab.html",
-   "was": "23832be9972b96f300be38e3390f3a6a534a3f287153e80e295c45032f1848e6",
-   "now": "a19512e058005d4259d3918bbdbc92ee73361c57b0400aa917abe0ca990e4a91"
-  },
-  {
-   "name": "desktop.css",
-   "was": "87f35c5cbe08c076fb7672ab8a9e765be2bb5c01ce41f73827058ff2d4b3836a",
-   "now": "818b080b004d6e79ed9860d93ac92f365e13c9ec236347e65d9a787532884b42"
+   "was": "fdd9b0effb8e734a6e145292914edad20c8cbb74424324effe1ddcadc4123638",
+   "now": "5085351dbc917ea40fa00abba89ff99684f58aa56257f49bd62cb21af89f26d7"
   },
   {
    "name": "english-games.html",
-   "was": "111fdff45b1dd215057c2451b4224fa802f324cdb4d347f900a38e69ca5a2219",
-   "now": "b1cb54e7162d8bec02788e8d78219a4ef71daf753b7ba1fc76110824b52f871f"
+   "was": "56ee20c8eb4c4ba459d3516fb7de576c6e16d59dd324d53873d3d142000c97a2",
+   "now": "bf7d9e96e06dba9dc9b8240b4500d4a3dd28a3c6b3b8ee9fae83a6d59a29a05d"
   },
   {
    "name": "english-trainer.html",
-   "was": "829534d6a150a5f2a47947925d73ec46d77719d2a06b9b8b044d375ee348309c",
-   "now": "260112f6b304217bb7e839b0ff9d6109441658db8baaa798725c1cd1f14acd50"
+   "was": "1e9fcefe7c075a9f0a873cba588df15272aa6b7cc79d9dfb27bfe374a78f448d",
+   "now": "a38ab6c9b211b4bbc3ce16ba2cd93c7aa9461327e60816c2bac5b287b9720ff9"
   },
   {
    "name": "german-b1b2.html",
-   "was": "c6db91913a98e2055e257e90c823a6a3291e29f59e6d2a1c5a6b205561f4881c",
-   "now": "2f749498a99aacff6c7056222f240ee2c6d723d1ebd04f553d07f2d0a5683a9d"
+   "was": "e46d6b9326bf017d1d5c378500f490c610f8c53cf67bd92e40f8f663ab872620",
+   "now": "cdf08502dbeec53f2d14631fc4aabf01843c5b1a5ec43ef76773225c832f532c"
   },
   {
    "name": "german-games.html",
-   "was": "451d64e7fc15829cf8a66b71d8c143f1e88a4c6d8237ba55ed63251d547b1c93",
-   "now": "6ef90dbcc382fe2bb7621f4b9fcb288440278322532149d5fe54ae48040fd2f6"
+   "was": "0c7ed220427c5f27ac1a88101301b16639c2842fafa13bffa2808ef3cc6c7cf5",
+   "now": "c2b1ac1f2cb6dcafeadfe43ac88b81863985501d48991b85c5f060292945b72a"
   },
   {
    "name": "german-trainer.html",
-   "was": "bc09dce3a043e52ac2fa21ff86392536ab54a810506c91d93693b7687a8998b6",
-   "now": "656c3fecb19ea002588acdf9a76076bfebd7b4f4f3ed90c1a7051d0c0b285576"
+   "was": "634f163f1e1de6ae30caae4ceef3b4126d12ed475c8b15404514d6601291abe0",
+   "now": "9b1dce387b5bd09a91ad996f852362dc160d31ddf847ebb9cfd61c6a669fe9a4"
   },
   {
    "name": "makharij-3d.html",
-   "was": "5bbfe3c6d4596a7bbc2678aa5f0297c03d31f63cdfc3e1bbaca64edb4a0ff72f",
-   "now": "739cdfa7483abb36f01ce3659db6398e83809df928a9b7cee5f66e25d8d6742e"
+   "was": "0ae7574975092b62c49b15a00cec382a037f01be6ca9402df57216018a43934b",
+   "now": "30eb96ac20a42194b28052721d8cae0fe5edba7f2b7d7ca24533772d8fa71392"
   },
   {
    "name": "secretary.html",
-   "was": "598006180e935544b8b3313552fed691ecb1a2dc57d559e7d2022dc35a2f6f06",
-   "now": "c72dfa27374f662d4edd93fb85c152cf5130a54132ac8b30f340e87bba0b7a0b"
+   "was": "743d3d945a89cb88097f186d8191015119384b8ff3e88307b5b847db574319e2",
+   "now": "98991a58f6139d2422837fdcfbde9b15f392043f3bcb2d581ca1792e6ffc8885"
   },
   {
    "name": "sw.js",
-   "was": "3cf5fe6d3450d06b4df1f7cdd1815b85692bab1fbcef2c23a651b17e6244b576",
-   "now": "fa505846a8c220f4436e7fff29138f64f80eaf2064ddc95cc218d21aa9f96dd8"
+   "was": "751ac0c47d3589b0256acbf217a0da6b9b0fea99d25d0c15c2c9ad420c651ec9",
+   "now": "00d0c27d11485f79e0d15ed0114aa9c0672d80bc8fd571eeb92e75d4d0bdf4ce"
   },
   {
    "name": "sync-demo.html",
-   "was": "73b4b060bb1f7b60690f5bd327845483c1f8ec1629150320c1a15b660118da65",
-   "now": "1ef576d1eb4cfa2d916353e3782e48d22330f5ac7e4f745550d78b6758702666"
+   "was": "1a75e79bc86d4f84e06d35cfdf570e2eeb7f7dcf58659f6d0b9c93762d0fd789",
+   "now": "ff292261ac29ec7cdd674f75e9fab08931d1596e6bbf21b348970139d4ac6800"
   },
   {
    "name": "tajweed-audit.html",
-   "was": "974510c65916f482fea16455ab27af118a9b4486871cf0e8334fb1729c91aa4e",
-   "now": "1f1688ee8028b294928a552fedd20eca439b2d36b59ed48fcd2d53afc3464245"
+   "was": "16ae8c46b19faaa7322a09f8a84d57f81a72207be9f63efe48ca21ec021fc8f7",
+   "now": "3bee2fed567bcf74d82b15d99cfccfb2af48effc807bd6deae7dbafef474bec6"
   },
   {
    "name": "index.html",
-   "was": "df5e6c160a6e2447508ea779017f93a67effca7c653df2105a0314872305315c",
-   "now": "34a25a5755b9c622de5885a006da316a553366f69786e46cad155eb4c2500f4b"
+   "was": "ac30153b4dd6127426681601a8cd2405622ce8bd3858205460f1afc0d748b297",
+   "now": "139a2f50aba1b1c2b3d12d869573f67f7e0804b9d06e90920f23d752661860ce"
   }
  ]
 }

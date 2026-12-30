@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
+<!-- The browser must not translate the words that are being learned -->
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ألعاب الألمانية A1–B2</title>
 <link rel="stylesheet" href="/fonts.css">
@@ -223,6 +225,9 @@ select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .memo .shut{background:var(--hero);border-color:var(--hero);color:var(--on-hero)}
 .memo .open{border-color:var(--accent);background:var(--accent-soft)} .memo .good{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
 
+/* A translation stays covered until the player asks for it */
+.veil{min-height:44px;padding:var(--s1) var(--s3);font-size:var(--fs-s);border-style:dashed;background:transparent;color:var(--muted)} .unveiled:focus{outline:none}
+
 /* Week, badges, last seven days */
 .task{display:grid;gap:var(--s1);padding:var(--s2) 0} .task .row{align-items:baseline}
 .tick{color:var(--ok);font-weight:700}
@@ -253,7 +258,24 @@ button:active{transform:scale(.97);filter:brightness(.95)}
 nav button:hover{background:var(--accent-soft)}
 nav button:active{transform:scale(.97)}
 </style>
-<link rel="stylesheet" href="/ds.css?v=r67">
+<style id="levels-css">
+/* Shared by the two games pages; tools/shell-sync.mjs copies it there */
+.lv-list{list-style:none;margin:0;padding:0;display:grid}
+.lv-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s3);align-items:center;padding:var(--s3) 0;border-top:1px solid var(--line)}
+.lv-list li:first-child{border-top:0}
+.lv-name{display:grid;gap:2px;line-height:1.45}
+.lv-three{display:grid;grid-template-columns:repeat(3,52px);gap:6px}
+.lv-none{max-width:168px}
+.lv{min-width:0;min-height:52px;padding:2px;display:grid;place-items:center;align-content:center;gap:0;line-height:1.2}
+.lv svg{width:16px;height:16px} .lv:disabled{color:var(--muted);background:var(--panel2);border-color:var(--line)}
+.lv.past{background:var(--accent-soft);border-color:var(--accent);color:var(--text)} .lv.now{border:2px solid var(--accent)}
+.lv-stars{font-size:.6875rem;letter-spacing:0;color:var(--line-strong)} .lv-stars .on{color:var(--accent)}
+.lv-big{font-size:2.5rem;line-height:1.1;text-align:center;color:var(--line-strong)} .lv-big .on{color:var(--accent)}
+.lv-goal{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.lv-calm{display:flex;align-items:center;gap:var(--s3);min-height:var(--tap);cursor:pointer} .lv-calm input{width:22px;height:22px;flex:none;accent-color:var(--accent);margin:0}
+@media (max-width:359px){.lv-three{grid-template-columns:repeat(3,46px);gap:4px}}
+</style>
+<link rel="stylesheet" href="/ds.css?v=r70">
 <style id="v4-page">/* Hatoomi UI layer v4 — german-games.html (2026-12-27) */
 html.ds-v4-german{--v4-page:1}
 html.ds-v4-german main{max-width:780px;margin-inline:auto;padding-inline:14px}
@@ -287,11 +309,75 @@ html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-them
 </head>
 <body>
 <main id="app"></main>
-<footer class="build-foot" aria-label="رقم البناء">حتومي · بناء r67</footer>
+<footer class="build-foot" aria-label="رقم البناء">حتومي · بناء r70</footer>
 
 <nav id="nav" aria-label="التنقل الرئيسي"></nav>
 <noscript><p style="padding:16px">تحتاج هذه الصفحة إلى تفعيل JavaScript.</p></noscript>
 
+<script id="levels-inline">
+/* The ladder of the games: every lesson has its own games, and every game has three levels in every lesson.
+   Shared by english-games.html and german-games.html; tools/shell-sync.mjs copies it there. It uses h, btn, svg and go of the page.
+   Kept in a record of its own (hatoomi-…-games.levels.v1), so a level never touches the lessons or the older games record.
+   record: { v:1, calm, last:{ l lesson, g game, n level }, s:{ lesson:{ game:{ s:[stars of each level], f:[rounds lost in a row], n rounds, t day } } } } */
+const Ladder = (() => {
+  const NAMES = ['تعرّف', 'تذكّر', 'أتقن'], LOCK = 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z', STAR = ['بلا نجوم', 'نجمة', 'نجمتان', 'ثلاث نجوم'];
+  let key = '', data = null, gamesOf = () => [];
+  const blank = () => ({ v:1, calm:false, last:null, s:{} }), num = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
+  const okLesson = x => typeof x === 'string' && /^[a-z0-9]{2,3}-\d{2}$/.test(x), okGame = x => typeof x === 'string' && /^[a-z]{3,10}$/.test(x);
+  const three = (a, max) => [0, 1, 2].map(i => Array.isArray(a) && num(a[i], max) ? a[i] : 0);
+  function clean(raw) {
+    const out = blank(); if (!raw || typeof raw !== 'object' || raw.v !== 1) return out;
+    out.calm = raw.calm === true;
+    for (const [l, gs] of Object.entries(raw.s || {})) if (okLesson(l) && gs && typeof gs === 'object') for (const [g, e] of Object.entries(gs)) if (okGame(g) && e && typeof e === 'object') (out.s[l] ||= {})[g] = { s:three(e.s, 3), f:three(e.f, 99), n:num(e.n, 1e6) ? e.n : 0, t:num(e.t, 1e6) ? e.t : 0 };
+    if (raw.last && okLesson(raw.last.l) && okGame(raw.last.g) && [1, 2, 3].includes(raw.last.n)) out.last = { l:raw.last.l, g:raw.last.g, n:raw.last.n };
+    return out;
+  }
+  function read() { try { const t = localStorage.getItem(key); if (t !== null || !data) data = clean(JSON.parse(t)); } catch { data ||= blank(); } return data; }
+  const write = () => { try { localStorage.setItem(key, JSON.stringify(data)); } catch { /* kept until the page is closed */ } };
+  const entry = (l, g) => data.s[l]?.[g], stars = (l, g, n) => entry(l, g)?.s[n - 1] || 0;
+  const open = (l, g, n) => n === 1 || stars(l, g, n - 1) > 0 || stars(l, g, n) > 0;
+  const hash = (l, g, n) => `level/${l}/${g}/${n}`;
+  const total = l => { const gs = gamesOf(l); return { done:gs.reduce((a, g) => a + (entry(l, g)?.s.filter(Boolean).length || 0), 0), of:gs.length * 3 }; };
+  const totalOf = (g, ls) => ({ done:ls.reduce((a, l) => a + (entry(l, g)?.s.filter(Boolean).length || 0), 0), of:ls.length * 3 });
+  // Where a game goes on: after the lesson played last, from its first level without a star, else from the lesson given
+  function next(g, ls, from) {
+    const played = ls.filter(l => entry(l, g)).sort((a, b) => entry(b, g).t - entry(a, g).t || ls.indexOf(b) - ls.indexOf(a))[0], at = Math.max(0, ls.indexOf(played || from));
+    for (const l of [...ls.slice(at), ...ls.slice(0, at)]) for (const n of [1, 2, 3]) if (!stars(l, g, n)) return { l, g, n };
+    return ls.length ? { l:ls[at], g, n:3 } : null;
+  }
+  // The next step inside one lesson: the first level of a game not passed yet, then the second levels, then the third
+  function nextIn(l, after) {
+    const gs = gamesOf(l), i = gs.indexOf(after) + 1, order = [...gs.slice(i), ...gs.slice(0, i)];
+    for (const n of [1, 2, 3]) for (const g of order) if (!stars(l, g, n)) return { l, g, n };
+    return null;
+  }
+  const row3 = n => h('span', { cls:'lv-stars', 'aria-hidden':'true' }, [0, 1, 2].map(i => h('span', { cls:i < n && 'on' }, '★')));
+  function levelButtons(l, g, name, now) {
+    return h('div', { cls:'lv-three' }, [1, 2, 3].map(n => {
+      const s = stars(l, g, n), ok = open(l, g, n), isNow = !!now && now.l === l && now.g === g && now.n === n;
+      const b = btn(`${name}، المستوى ${n} ${NAMES[n - 1]}، ${s ? STAR[s] : ok ? 'لم تجتزه بعد' : 'مقفل حتى تجتاز المستوى السابق'}`, () => go(hash(l, g, n)), 'lv' + (s ? ' past' : '') + (isNow ? ' now' : ''), h('b', {}, String(n)), ok ? row3(s) : svg(LOCK));
+      b.disabled = !ok; return b;
+    }));
+  }
+  // rows: [{ id, title, sub }], one for each lesson
+  const lessonList = (g, rows, now) => h('ol', { cls:'lv-list' }, rows.map((r, i) => h('li', {}, h('div', { cls:'lv-name' }, h('strong', {}, `${i + 1}. ${r.title}`), r.sub && h('span', { cls:'small muted' }, r.sub)), gamesOf(r.id).includes(g) ? levelButtons(r.id, g, r.title, now) : h('span', { cls:'small muted lv-none' }, 'كلمات هذا الدرس لا تناسب اللعبة'))));
+  // games: [{ id, title, sub }], one for each game of the lesson
+  const gameList = (l, games, now) => h('ul', { cls:'lv-list' }, games.filter(g => gamesOf(l).includes(g.id)).map(g => h('li', {}, h('div', { cls:'lv-name' }, h('strong', {}, g.title), g.sub && h('span', { cls:'small muted' }, g.sub)), levelButtons(l, g.id, g.title, now))));
+  return {
+    NAMES, stars, open, hash, total, totalOf, next, nextIn, lessonList, gameList, read,
+    init(o) { key = o.key; gamesOf = o.gamesOf; read(); addEventListener('storage', e => { if (e.key === key) read(); }); },
+    last:() => data.last, remember(l, g, n) { read(); data.last = { l, g, n }; write(); },
+    calm:() => data.calm, setCalm(on) { read(); data.calm = !!on; write(); },
+    // Two lost rounds in a row on one level: the next round of that level comes with help
+    help:(l, g, n) => (entry(l, g)?.f[n - 1] || 0) >= 2,
+    finish(l, g, n, got, day) {
+      read(); const e = (data.s[l] ||= {})[g] ||= { s:[0, 0, 0], f:[0, 0, 0], n:0, t:0 }, old = e.s[n - 1];
+      e.n++; e.t = day; e.s[n - 1] = Math.max(old, got); e.f[n - 1] = got ? 0 : Math.min(99, e.f[n - 1] + 1); data.last = { l, g, n }; write();
+      return { old, better:got > old, opened:!old && got > 0 && n < 3, helpNext:e.f[n - 1] >= 2 };
+    }
+  };
+})();
+</script>
 <script>
 'use strict';
 /* ===== Shared helpers: DOM, data files, SM-2, speech, typing reasons, ordering ===== */
@@ -313,6 +399,8 @@ const hasArabic = s => /[\u0600-\u06ff]/.test(s);
 const LATIN = /([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9 -]*[A-Za-zÄÖÜäöüß0-9]|[A-Za-zÄÖÜäöüß])/;
 const rich = s => s.split(/\{([^}]*)\}/).map((p, i) => i % 2 ? de(p, 'g') : p.split(LATIN).map((x, j) => j % 2 ? de(x) : x));
 const btn = (label, fn, cls, ...kids) => h('button', { type:'button', 'aria-label':label, cls, on:{ click:fn } }, kids.length ? kids : label);
+// A translation is never shown by itself: this button uncovers it
+const veil = (text, name = 'المعنى', then) => { const b = btn('أظهر ' + name, () => { const t = h('span', { cls:'unveiled', tabindex:-1 }, text); b.replaceWith(t); t.focus({ preventScroll:true }); then?.(); }, 'veil'); return b; };
 function svg(path) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   for (const [k, v] of Object.entries({ viewBox:'0 0 24 24', width:24, height:24, fill:'none', stroke:'currentColor', 'stroke-width':2, 'stroke-linecap':'round', 'stroke-linejoin':'round', 'aria-hidden':'true' })) s.setAttribute(k, v);
@@ -630,7 +718,7 @@ Object.assign(ICON, {
 });
 const GAMES = {
   sprint:{ ar:'سباق الكلمات', icon:'timer', short:'أكبر عدد من الكلمات في 60 ثانية', how:'تظهر كلمة وتحتها أربع إجابات. اختر الصحيحة بسرعة، فمعك 60 ثانية. عند الخطأ يتوقف الوقت لحظة لترى الصواب.', best:n => `أفضل نتيجة: ${n}` },
-  build:{ ar:'تركيب الجملة', icon:'blocks', short:'اسحب الكلمات إلى مكانها', how:'ترى معنى الجملة بالعربية وكلماتها الألمانية مبعثرة. اسحب كل كلمة إلى مكانها أو اضغطها. الجولة 6 جمل على الأكثر، ومع كل جملة سبب ترتيبها.', best:n => `أفضل نتيجة: ${n}` },
+  build:{ ar:'تركيب الجملة', icon:'blocks', short:'اسحب الكلمات إلى مكانها', how:'تسمع جملة ألمانية وترى كلماتها مبعثرة. اسحب كل كلمة إلى مكانها أو اضغطها. الجولة 6 جمل على الأكثر، ومع كل جملة سبب ترتيبها.', best:n => `أفضل نتيجة: ${n}` },
   listen:{ ar:'اسمع واختر', icon:'ear', short:'كلمات وجمل بالصوت', how:'10 أسئلة بالصوت: مرة تختار الكلمة التي سمعتها، ومرة معناها، ومرة ترجمة جملة كاملة.', best:n => `أفضل نتيجة: ${n} من 10` },
   match:{ ar:'التعريف والصورة', icon:'link', short:'صِل كل تعريف أو صورة بكلمتها', how:'ثلاث لوحات. اضغط تعريفًا أو صورة ثم الكلمة المناسبة. في كل لوحة كلمتان زائدتان.', best:n => `أفضل نتيجة: ${n}%` },
   memory:{ ar:'أزواج الذاكرة', icon:'cards', short:'اعثر على 6 أزواج', how:'12 بطاقة مقلوبة. اقلب بطاقتين في كل محاولة، وابحث عن الكلمة الألمانية ومعناها.', best:n => `أقل عدد محاولات: ${n}` },
@@ -911,11 +999,11 @@ const ASK = {
     return { say:text, body:[prompt(silent ? (m === 2 ? 'ما معنى هذه الجملة؟' : 'ما معنى هذه الكلمة؟') : ['أي كلمة سمعت؟', 'ما معنى الكلمة التي سمعتها؟', 'ما معنى الجملة التي سمعتها؟'][m]), silent ? face(h('p', { cls:m === 2 ? 'sentence' : 'word' }, m === 2 ? de(text) : headword(w))) : audioRow(text), hint,
       choices(pickFrom(q, w, x => x.tr !== w.tr), w, m === 2 ? o => o.tr : m ? arabic : german, (o, ok) => { show.hidden = true; done(ok, { w, yours:m === 2 ? '' : m ? o.ar : de(spoken(o)), why:m === 2 ? `في الجملة كلمة {${w.form}}، و{${spoken(w)}} تعني «${w.ar}». ترجمتك لجملة أخرى: {${o.ex}}` : notThat(w, o) }); }), show] };
   },
-  art(q, done) { const w = W(q.w), why = artWhy(w); return { body:[prompt('ما أداة هذا الاسم؟'), face(h('p', { cls:'word' }, de(w.w)), h('p', { cls:'muted' }, w.ar)), choices(['der', 'die', 'das'], w.art, o => de(o, o), (o, ok) => done(ok, { w, yours:de(`${o} ${w.w}`), why, rule:!why.startsWith('لا قاعدة') }), 'arts')] }; },
+  art(q, done) { const w = W(q.w), why = artWhy(w); return { body:[prompt('ما أداة هذا الاسم؟'), face(h('p', { cls:'word' }, de(w.w)), h('p', {}, veil(w.ar))), choices(['der', 'die', 'das'], w.art, o => de(o, o), (o, ok) => done(ok, { w, yours:de(`${o} ${w.w}`), why, rule:!why.startsWith('لا قاعدة') }), 'arts')] }; },
   gap(q, done) {
     const w = W(q.w), gap = h('span', { cls:'gap' }, '\u00a0'), form = o => !w.pre.trim() ? upper(o.form) : o === w || o.kind === 'noun' ? o.form : o.form.charAt(0).toLowerCase() + o.form.slice(1);
-    return { body:[prompt('اختر الكلمة الناقصة'), h('section', { cls:'panel stack' }, h('p', { cls:'sentence', lang:'de', dir:'ltr' }, w.pre, gap, w.post), h('p', { cls:'muted' }, w.tr)),
-      choices(pickFrom(q, w, x => form(x).toLowerCase() !== w.form.toLowerCase()), w, o => de(form(o)), (o, ok) => { gap.textContent = w.form; done(ok, { w, yours:de(form(o)), why:`في الترجمة معنى «${w.ar}»، وهو {${spoken(w)}}. أما {${spoken(o)}} فتعني «${o.ar}».` }); })] };
+    return { body:[prompt('اختر الكلمة الناقصة'), h('section', { cls:'panel stack' }, h('p', { cls:'sentence', lang:'de', dir:'ltr' }, w.pre, gap, w.post), h('p', {}, veil(w.tr, 'الترجمة'))),
+      choices(pickFrom(q, w, x => form(x).toLowerCase() !== w.form.toLowerCase()), w, o => de(form(o)), (o, ok) => { gap.textContent = w.form; done(ok, { w, yours:de(form(o)), why:`الجملة تحتاج {${spoken(w)}} أي «${w.ar}». أما {${spoken(o)}} فتعني «${o.ar}».` }); })] };
   },
   type(q, done) {
     const w = W(q.w), plain = w.w.replace(/^sich /, '');
@@ -934,7 +1022,7 @@ const ASK = {
     const list = sorter(t, { bank, end, names:['الجملة', 'الكلمات المتاحة'], empty:'اسحب الكلمات إلى هنا أو اضغطها بالترتيب', onChange:(l, full) => { line = l; check.disabled = !full; } });
     const check = btn('تحقّق من ترتيب الجملة', () => { const got = line.map(i => t[i]).join(' '), hit = orderOk(s, got); list.lock(!!hit); check.hidden = true; done(!!hit, { de:hit || s.ok[0], ar:s.ar, yours:de(upper(got) + end), why:s.why, rule:true }); }, 'primary wide', 'تحقّق');
     check.disabled = true;
-    return { body:[prompt('ركّب الجملة: ', h('strong', {}, s.ar)), list.el, check] };
+    return { say:noVoice() ? '' : s.ok[0], body:[prompt(noVoice() ? 'رتّب الكلمات لتكوّن جملة' : 'اسمع الجملة ثم ركّبها'), !noVoice() && audioRow(s.ok[0]), h('p', {}, veil(s.ar, 'الترجمة')), list.el, check] };
   },
   // One line of a story: the lines before it stay visible
   line(q, done) {
@@ -1003,9 +1091,9 @@ function sessionBar() {
 function feedback(ok, info) {
   const s = session, w = info.w, text = w ? spoken(w) : info.de;
   return h('section', { cls:'fb ' + (ok ? 'ok' : 'no'), role:'status' }, h('h2', {}, !ok ? 'غير صحيح' : s.combo > 4 ? `صحيح، ${s.combo} على التوالي` : 'صحيح'),
-    !info.quiet && h('div', { cls:'row' }, h('p', { cls:'grow prompt', style:!w && 'text-align:left' }, w ? [headword(w), ' = ' + w.ar] : de(info.de)), !noVoice() && soundBtn(text, 'الإجابة')),
+    !info.quiet && h('div', { cls:'row' }, h('p', { cls:'grow prompt', style:!w && 'text-align:left' }, w ? [headword(w), info.open && ' = ' + w.ar] : de(info.de)), !noVoice() && soundBtn(text, 'الإجابة')),
     !ok && info.yours && h('p', {}, 'إجابتك: ', info.yours), (!ok || info.rule) && h('p', {}, h('strong', {}, ok ? 'القاعدة: ' : 'السبب: '), rich(info.why)), ok && info.note && h('p', {}, h('strong', {}, 'انتبه: '), rich(info.note)),
-    !info.quiet && h('p', { cls:'muted small' }, w ? [de(w.ex), h('br'), w.tr] : info.ar));
+    !info.quiet && w && h('p', { cls:'muted small' }, de(w.ex)), !info.quiet && !info.open && h('p', {}, veil(w ? [w.ar, h('br'), w.tr] : info.ar, w ? 'المعنى' : 'الترجمة')));
 }
 function sessionScreen() {
   const s = session; if (!s.total) s.total = s.qs.length;
@@ -1017,7 +1105,7 @@ function sessionScreen() {
     if (over) return; over = true; answered(q, ok, info);
     if (ok === null) return render();
     const next = btn(s.i < s.qs.length ? 'التالي' : 'عرض النتيجة', render, 'primary wide');
-    $('app').firstElementChild.replaceWith(sessionBar()); box.replaceChildren(feedback(ok, info), next); next.focus({ preventScroll:true }); box.scrollIntoView({ block:'nearest' });
+    $('app').firstElementChild.replaceWith(sessionBar()); info.open = ['mean', 'word', 'type'].includes(q.t) || (q.t === 'hear' && !!q.m); box.replaceChildren(feedback(ok, info), next); next.focus({ preventScroll:true }); box.scrollIntoView({ block:'nearest' });
   });
   return { nodes:[sessionBar(), storageNotice(), h('div', { cls:'stack' }, ui.body), box], focus:ui.focus, say:ui.say };
 }
@@ -1133,7 +1221,7 @@ function stationScreen(st) {
     h('section', { cls:'panel stack' }, h('p', {}, st.story ? 'قصة قصيرة بستة فراغات، ثم 8 أسئلة على أضعف كلمات الموضوع عندك.' : 'عشر كلمات: تقرؤها أولًا، ثم أسئلة قصيرة وتركيب جمل. ما تخطئ فيه يعود في آخر المحطة.'), best && h('p', {}, 'أفضل نتيجة: ', stars(best.s)),
       r && !mine && h('p', { cls:'notice' }, `عندك محطة لم تكتمل: ${r.title}. إن بدأت هذه المحطة ضاع مكانك فيها.`),
       btn(mine ? 'أكمل من حيث توقفت' : best ? 'أعد المحطة' : 'ابدأ المحطة', () => { if (mine) { session = r; go('run'); } else startStation(st); }, 'primary wide'), r && !mine && btn('أكمل المحطة السابقة أولًا', () => { session = r; go('run'); }, 'wide')),
-    st.story ? h('section', { cls:'panel' }, h('h2', { style:'text-align:left' }, de(st.story.de)), h('p', { cls:'muted' }, st.story.ar)) : h('section', { cls:'panel' }, h('h2', {}, 'كلمات المحطة'), h('ul', { cls:'study', style:'margin-top:12px' }, st.words.map(wordRow)))] };
+    st.story ? h('section', { cls:'panel' }, h('h2', { style:'text-align:left' }, de(st.story.de)), h('p', { cls:'muted' }, st.story.ar)) : h('details', { cls:'panel' }, h('summary', {}, 'راجع كلمات المحطة ومعانيها'), h('ul', { cls:'study' }, st.words.map(wordRow)))] };
 }
 function heartsScreen() {
   const n = hearts();
@@ -1230,7 +1318,7 @@ const PLAY = {
       know(w, right); if (right) { ok++; FX.ok(); } else { FX.no(); const why = artWhy(w); miss.push({ de:spoken(w), ar:w.ar, why }); stage.append(h('p', { cls:'notice', role:'status' }, o ? '' : 'انتهى الوقت. ', rich(why))); }
       hold = right ? .35 : 2.4; count3();
     };
-    const next = () => keepFocus(stage, () => { w = pool[at++ % pool.length]; limit = left = Math.max(2, 6 - ok * .13); draw(); stage.replaceChildren(face(h('p', { cls:'word' }, de(w.w)), h('p', { cls:'muted' }, w.ar)), choices(['der', 'die', 'das'], w.art, o => de(o, o), done, 'arts')); });
+    const next = () => keepFocus(stage, () => { w = pool[at++ % pool.length]; limit = left = Math.max(2, 6 - ok * .13); draw(); stage.replaceChildren(face(h('p', { cls:'word' }, de(w.w)), h('p', {}, veil(w.ar))), choices(['der', 'die', 'das'], w.art, o => de(o, o), done, 'arts')); });
     const stop = ticker(dt => {
       if (P.on || over) return;
       if (hold > 0) { hold -= dt; if (hold > 0) return; if (miss.length < 3) return next(); over = true; return endPlay(ok, Math.min(15, Math.ceil(ok / 2)), { big:String(ok), good:ok > 19, lines:['أدوات صحيحة قبل ثلاثة أخطاء'], miss }); }
@@ -1257,7 +1345,7 @@ const PLAY = {
       tries++; const [a, b] = open.map(k => cards[k]);
       if (a.w !== b.w) { status.textContent = `المحاولات: ${tries}`; timer = setTimeout(flipBack, 1300); return; }
       found.add(a.w); know(a.w, true); FX.ok(); open.forEach(k => bs[k].classList.add('good')); open = [];
-      status.replaceChildren(`المحاولات: ${tries}. `, headword(a.w), ` = ${a.w.ar}`);
+      status.replaceChildren(`المحاولات: ${tries}. زوج صحيح.`);
       if (found.size === 6) timer = setTimeout(() => endPlay(tries, tries < 11 ? 10 : tries < 15 ? 8 : 6, { lower:true, big:String(tries), good:tries < 11, lines:['عدد المحاولات حتى وجدت الأزواج الستة'] }), 900);
     }));
     bs.forEach((_, i) => shut(i));
@@ -1280,7 +1368,7 @@ const PLAY = {
         if (!sel) return;
         if (o !== sel) { if (!tried.has(sel)) miss.push({ de:spoken(sel), ar:sel.ar, why:notThat(sel, o) }); tried.add(sel); FX.no(); c.classList.add('wrong'); setTimeout(() => c.classList.remove('wrong'), 700); status.replaceChildren(...rich(`{${spoken(o)}} تعني «${o.ar}». جرّب كلمة أخرى.`)); return; }
         const { b, put } = cards.get(sel), right = !tried.has(sel); know(sel, right); if (right) first++; FX.ok();
-        put.className = 'put'; put.replaceChildren(headword(sel)); b.disabled = true; b.classList.add('good'); b.setAttribute('aria-label', `${b.getAttribute('aria-label')}، الكلمة ${spoken(sel)}`); c.remove(); status.replaceChildren(headword(sel), ` = ${sel.ar}`);
+        put.className = 'put'; put.replaceChildren(headword(sel)); b.disabled = true; b.classList.add('good'); b.setAttribute('aria-label', `${b.getAttribute('aria-label')}، الكلمة ${spoken(sel)}`); c.remove(); status.replaceChildren('صحيح: ', headword(sel));
         sel = ws.find(w => !cards.get(w).b.disabled); mark(); if (--left) return; bank.hidden = true;
         const go2 = btn(no < 2 ? 'اللوحة التالية' : 'عرض النتيجة', () => { no++; if (no < 3) { board(); scrollTo(0, 0); } else endPlay(Math.round(100 * first / all), Math.ceil(10 * first / all), { big:`${Math.round(100 * first / all)}%`, good:first === all, lines:[`من أول محاولة: ${first} من ${all}`], miss }); }, 'primary wide');
         stage.append(go2); go2.focus({ preventScroll:true }); go2.scrollIntoView({ block:'nearest' });
@@ -1420,7 +1508,7 @@ render();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
-<script src="/ds.js?v=r67" defer></script>
+<script src="/ds.js?v=r70" defer></script>
 
 
 </body>
