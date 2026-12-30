@@ -15413,6 +15413,7 @@ function tvLeaveIfAny(){
 try{ if(window.__matnStop) window.__matnStop(); }catch(e){}
 if(state.tv){ tvStopAudio(); state.tv = null; state.tvStage = null; state.tvOrig = null; }
 }
+H.tvLeave = tvLeaveIfAny;
 var _tvPrevGo = H.go;
 H.go = function(){ tvLeaveIfAny(); return _tvPrevGo.apply(H, arguments); };
 var _tvPrevNav = H.nav;
@@ -19602,7 +19603,7 @@ H.shellAt = function(){ try{ if(window.HDesk) window.HDesk.at(state.view, shellS
 H.courseGo = function(at){
 courseWant = /^[a-z]+(\/[a-z0-9]+)*$/.test(String(at || '')) ? String(at) : 'design'; courseBack = null;
 var id = courseWant.split('/')[0]; if(!COURSES[id]) id = courseWant = 'design';
-try{ tvLeaveIfAny(); }catch(e){}
+if(H.tvLeave) H.tvLeave();
 if(id === 'research'){ state.view = 'research'; state.rtab = 'course'; } else if(id === 'tajweed'){ state.view = 'quran'; state.qtab = 'manhaj'; state.mstage = 'course'; state.mchap = null; state.mjchap = null; } else { state.view = 'design'; SECSTATE.design.sub = 'course'; }
 state.chromeless = false; state.menuOpen = false;
 render(); window.scrollTo(0, 0);
