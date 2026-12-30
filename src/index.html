@@ -13,8 +13,8 @@
 <title>حتومي</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style id="w25-gate-css">#app>.pin-wrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px 20px}</style>
-<link rel="stylesheet" href="/fonts.css?v=r67" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
-<link rel="stylesheet" href="/components.css?v=r67" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
+<link rel="stylesheet" href="/fonts.css?v=r68" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
+<link rel="stylesheet" href="/components.css?v=r68" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
 <style id="ds-tokens">
 /* ============================================================
    Hatoomi design tokens. Values only: no element or page is styled here.
@@ -1766,7 +1766,7 @@ html.desk-on .qread.on{color:var(--on-primary,#fff)}
 html:not(.light) .qread.on{color:#04150e}
 .qed-note{font-family:var(--font-ui,inherit);font-size:13px;line-height:1.7;text-align:center;margin:0 0 12px}
 html.light .v94-act.primary{color:#fff}
-</style><link rel="stylesheet" href="/desktop.css?v=r67" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
+</style><link rel="stylesheet" href="/desktop.css?v=r68" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
 /* ============================================================
    The shell of Hatoomi: where you are, what belongs here, and the way to every other place.
    Needs tokens.css and desktop.css. index.html carries a copy of this file inside
@@ -2266,7 +2266,7 @@ html.light .v94-act.primary{color:#fff}
   function scrolled() { var d = window.pageYOffset > 8; if (d !== wasDown) { wasDown = d; root.classList.toggle('mad-down', d); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.Madar = { sync: sync, hour: hour, state: function () { return { mode: mode, slow: slow, moving: !!to, dpr: cv && W ? cv.width / W : 0 }; } };
-})();</script><script src="/components.js?v=r67" defer></script>
+})();</script><script src="/components.js?v=r68" defer></script>
 <style id="v161-tsh">
 /* v1.6.1 — شاشة التسميع بنفس صفحة المصحف العادية: نفس الإطار والأبعاد وصورة الصفحة الحقيقية */
 /* v1.6.5 — الكلمات المتحركة رجعت ظاهرة فوق + زر إخفاء/إظهار الصفحة + كل الأزرار فوق وتشتغل بلمسة */
@@ -2956,7 +2956,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
    ============================================================ */
 const APP_VERSION = 'v1.6.9';
 /* Wave 2.5: مصدر واحد لرقم البناء (SemVer + هاش + تاريخ) — يظهر في التذييل والإعدادات */
-const HATOOMI_BUILD = { version: '1.6.9', hash: 'r67', date: '2026-12-30' };
+const HATOOMI_BUILD = { version: '1.6.9', hash: 'r68', date: '2026-12-30' };
 window.HATOOMI_BUILD = HATOOMI_BUILD;
 const APP_BUILD = HATOOMI_BUILD.hash; /* رقم البناء الحالي — يظهر في تذييل الصفحات (r23) */
 /* a framed page is asked for with this build's number, so a release never mixes an old page with new styles */
@@ -10247,7 +10247,7 @@ h += '<div class="set-group">' +
 h += '<div class="set-group">' +
 '<div class="set-row"><div class="grow"><b>تنزيل التحديث</b><span id="updStat">' + updStatusText() + '</span></div><button class="btn sm primary" id="updBtn" onclick="H.uiDownloadUpdate()" ' + (UPD.busy ? 'disabled' : '') + '>' + (UPD.busy ? 'جارٍ التنزيل…' : 'تنزيل التحديث') + '</button></div>' +
 '<div class="set-row"><div class="grow"><b>التحقق من التحديث</b><span>يسأل الخادم عن أحدث نسخة منشورة</span></div><button class="btn sm" onclick="H.uiCheckUpdate()">تحقق</button></div>' +
-'<div class="set-row"><div class="grow"><b>ما الجديد في ١.٦.٩</b><span>بناء r67: الصفحة الأولى في تعلّم وأبدع والعب ونظّم بشكل جديد، كل مجال بعلامة لكل درس، وتقدّم الألمانية يُحسب من دروسها الـ٩٦. بناء r66: مختبرات التصميم الستة بشكل البرامج العالمية وأدواتها واختصاراتها، ومختبر 3D صار فيه نمذجة ونحت وخامات زجاج وسماء ونص مجسم وملفات GLB، والحركة والفيديو يخرجان MP4. بناء r65: التسميع في صفحة واحدة بمقاس الشاشة، وملاحظاته في مكان ثابت، وألوان التجويد اختيارية، ولمس الكلمة يعرض حكمها. بناء r64: مجسّم المخارج صار له منظر أمامي ومنظر بالجلد وجلد شفاف، وتلفّه وتقرّبه وتنقله بحرية. بناء r63: رئيسية جديدة، حلقات عوالمك حول القرآن بتقدّمك الحقيقي وضوء يتغيّر مع وقت اليوم، وخريطة واحدة لكل الأماكن، وعالم «العب» يجمع الألعاب السبع عشرة. وقبله في r59: منهج التصميم — ٩٧ درساً في أحد عشر مساراً، في كل درس شرح ومثال وتدريب وتطبيق واختبار، ومراجعة على فترات. وقبله في r58: تصميم جديد لحتومي كله — صفحة رئيسية ترجعك لمكانك بالضبط، وستة عوالم لكل منها لونه وقائمته، وشكل واحد للمختبرات واللغات والأدوات في النهار والليل. ١.٦.٩: إصدار مستقل بمسار كاش محدّث — كل ملف يُطلب برقم بنائه (?v=) فلا تظهر نسخة قديمة بعد النشر، وصفحة البداية تتحدّث خلال دقيقة، مع مساحة حتومي الجديدة وقارئ المصحف (حجم النص ٢٤/٢٨/٣٢ وعلامة نهاية السورة). وقبلها في ١.٦.٨: زر «تحديث جديد جاهز» ما يظهر إلا عند وجود تحديث فعلي ولا يطفو فوق النوافذ، والنوافذ تتقفل بـEscape وزر الرجوع في أندرويد مع role=dialog وحبس التركيز. وقبلها في ١.٦.٧: رجوع الإنجليزية للرئيسية ولبحث القائمة، وترتيب جديد جوه التجويد والتصميم والإعدادات. وقبلها في ١.٦.٦: ثلاثة أشكال للتطبيق على الجوال والكمبيوتر (تحريري · هادئ · بطاقات) من الإعدادات ثم المظهر؛ قائمة جانبية فيها كل الأقسام؛ مزامنة بتخزين دائم. وقبلها في ١.٦.٥: شاشة التسميع رجع لها محرّك الكلمات المتحركة: شريط الكلمات يظهر فوق شريط الأزرار والكلمة الحالية تتحرك وتتلوّن (أخضر صحيح · أحمر خطأ) وتنتقل تلقائيًا مع تسميعك، وزر «إخفاء الصفحة / إظهار الصفحة» ظاهر فوق مع زر التشغيل/الإيقاف وكل أزرار التسميع.</span></div></div>' +
+'<div class="set-row"><div class="grow"><b>ما الجديد في ١.٦.٩</b><span>بناء r68: ثلاثة مناهج كاملة: التصميم (٩٧ درساً) والبحث العلمي (٤١) والتجويد (٤٨)، في كل درس شرح مبسط وشرح مفصل ومثال تطبقه داخل الأداة وفيديوهات تختار منها. r67: الصفحة الأولى في تعلّم وأبدع والعب ونظّم بشكل جديد، كل مجال بعلامة لكل درس، وتقدّم الألمانية يُحسب من دروسها الـ٩٦. بناء r66: مختبرات التصميم الستة بشكل البرامج العالمية وأدواتها واختصاراتها، ومختبر 3D صار فيه نمذجة ونحت وخامات زجاج وسماء ونص مجسم وملفات GLB، والحركة والفيديو يخرجان MP4. بناء r65: التسميع في صفحة واحدة بمقاس الشاشة، وملاحظاته في مكان ثابت، وألوان التجويد اختيارية، ولمس الكلمة يعرض حكمها. بناء r64: مجسّم المخارج صار له منظر أمامي ومنظر بالجلد وجلد شفاف، وتلفّه وتقرّبه وتنقله بحرية. بناء r63: رئيسية جديدة، حلقات عوالمك حول القرآن بتقدّمك الحقيقي وضوء يتغيّر مع وقت اليوم، وخريطة واحدة لكل الأماكن، وعالم «العب» يجمع الألعاب السبع عشرة. وقبله في r59: منهج التصميم — ٩٧ درساً في أحد عشر مساراً، في كل درس شرح ومثال وتدريب وتطبيق واختبار، ومراجعة على فترات. وقبله في r58: تصميم جديد لحتومي كله — صفحة رئيسية ترجعك لمكانك بالضبط، وستة عوالم لكل منها لونه وقائمته، وشكل واحد للمختبرات واللغات والأدوات في النهار والليل. ١.٦.٩: إصدار مستقل بمسار كاش محدّث — كل ملف يُطلب برقم بنائه (?v=) فلا تظهر نسخة قديمة بعد النشر، وصفحة البداية تتحدّث خلال دقيقة، مع مساحة حتومي الجديدة وقارئ المصحف (حجم النص ٢٤/٢٨/٣٢ وعلامة نهاية السورة). وقبلها في ١.٦.٨: زر «تحديث جديد جاهز» ما يظهر إلا عند وجود تحديث فعلي ولا يطفو فوق النوافذ، والنوافذ تتقفل بـEscape وزر الرجوع في أندرويد مع role=dialog وحبس التركيز. وقبلها في ١.٦.٧: رجوع الإنجليزية للرئيسية ولبحث القائمة، وترتيب جديد جوه التجويد والتصميم والإعدادات. وقبلها في ١.٦.٦: ثلاثة أشكال للتطبيق على الجوال والكمبيوتر (تحريري · هادئ · بطاقات) من الإعدادات ثم المظهر؛ قائمة جانبية فيها كل الأقسام؛ مزامنة بتخزين دائم. وقبلها في ١.٦.٥: شاشة التسميع رجع لها محرّك الكلمات المتحركة: شريط الكلمات يظهر فوق شريط الأزرار والكلمة الحالية تتحرك وتتلوّن (أخضر صحيح · أحمر خطأ) وتنتقل تلقائيًا مع تسميعك، وزر «إخفاء الصفحة / إظهار الصفحة» ظاهر فوق مع زر التشغيل/الإيقاف وكل أزرار التسميع.</span></div></div>' +
 '</div>';
 h += '<div class="set-note">تطبيق حتومي بيئة شخصية للقرآن والتعلّم والمهام اليومية. كل بياناتك على جهازك، والنسخة الاحتياطية بيدك.</div>';
 }
