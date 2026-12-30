@@ -15,6 +15,10 @@ on:
         description: "GitHub release tag for the APK"
         required: true
         default: "v1.6.0-capacitor-apk"
+      icon_sha256:
+        description: "SHA-256 of the live 512 icon that must be used (v11 = d9142558...)"
+        required: false
+        default: "d9142558d26772858c279df0e79922c7e439a6546e28ff5117b0848ad334751f"
 
 permissions:
   contents: write
@@ -71,8 +75,23 @@ jobs:
           set -euo pipefail
           python3 -m pip install --quiet pillow
           ICON=/tmp/hatoomi-icon.png
-          curl -fsSL "https://hatoomi.htwma0.workers.dev/icons/icon-512.png" -o "$ICON"
+          # Prefer the repo-pinned v11 icon; otherwise fetch the live icon and verify its SHA-256
+          if [ -f capacitor/assets/v11-icon-512.png ]; then
+            cp capacitor/assets/v11-icon-512.png "$ICON"
+          else
+            curl -fsSL "https://hatoomi.htwma0.workers.dev/icons/icon-512.png" -o "$ICON"
+          fi
+          echo "${{ inputs.icon_sha256 }}  $ICON" | sha256sum -c -
           python3 capacitor/tools/patch_android.py capacitor/android "$ICON" "${{ inputs.version_name }}" "${{ inputs.version_code }}"
+          echo "--- icon outputs"
+          grep -q '#3559D8' capacitor/android/app/src/main/res/values/ic_launcher_background.xml
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            for f in ic_launcher.png ic_launcher_round.png ic_launcher_foreground.png; do
+              test -s "capacitor/android/app/src/main/res/mipmap-$d/$f" || { echo "missing mipmap-$d/$f"; exit 1; }
+            done
+          done
+          ls -la capacitor/android/app/src/main/res/mipmap-*/ic_launcher*.png
+          cat capacitor/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           mkdir -p capacitor/android/app/src/main/java/app/htwma0/hatoomi
           cp capacitor/native/MainActivity.java capacitor/android/app/src/main/java/app/htwma0/hatoomi/MainActivity.java
           mkdir -p capacitor/android/app/src/main/assets
@@ -151,6 +170,8 @@ jobs:
           echo "$BADGING" | grep -q "PACKAGE_USAGE_STATS" || { echo "PACKAGE_USAGE_STATS permission missing"; exit 1; }
           unzip -l "$REL_APK" | grep -q "assets/hatnative_bridge.js" || { echo "hatnative_bridge.js asset missing"; exit 1; }
           unzip -l "$REL_APK" | grep -q "assets/capacitor.config.json" || { echo "capacitor.config.json asset missing"; exit 1; }
+          unzip -l "$REL_APK" | grep -q "ic_launcher.xml" || { echo "adaptive ic_launcher.xml missing"; exit 1; }
+          unzip -l "$REL_APK" | grep -q "ic_launcher_foreground.png" || { echo "ic_launcher_foreground.png missing"; exit 1; }
           echo "APK checks passed"
 
       - name: Publish release
@@ -164,22 +185,30 @@ jobs:
           mkdir -p dist
           REL_APK=capacitor/android/app/build/outputs/apk/release/app-release.apk
           DEBUG_APK=capacitor/android/app/build/outputs/apk/debug/app-debug.apk
-          cp "$REL_APK" "dist/hatoomi-${VERSION_NAME}.apk"
+          cp "$REL_APK" "dist/Hatoomi-${VERSION_NAME}.apk"
           cp "$REL_APK" dist/hatoomi.apk
-          cp "$DEBUG_APK" "dist/hatoomi-${VERSION_NAME}-debug.apk"
+          cp "$DEBUG_APK" "dist/Hatoomi-${VERSION_NAME}-debug.apk"
+          APK_SIZE="$(stat -c %s "dist/Hatoomi-${VERSION_NAME}.apk")"
+          APK_SHA="$(sha256sum "dist/Hatoomi-${VERSION_NAME}.apk" | cut -d' ' -f1)"
+          echo "APK_SIZE=$APK_SIZE"
+          echo "APK_SHA=$APK_SHA"
           NOTES="تطبيق حتومي ${VERSION_NAME} (Capacitor 7 WebView) يفتح https://hatoomi.htwma0.workers.dev بملء الشاشة بلا شريط متصفح.
+          - أيقونة v11: mipmaps 48/72/96/144/192 + ic_launcher_round + adaptive (foreground من v11 + خلفية #3559D8).
           - بصمة أصلية (androidx.biometric BiometricPrompt) بدل WebAuthn — التفعيل والدخول بالبصمة.
           - تسميع وأوامر صوتية عبر SpeechRecognizer الأصلي (window.HatNative + جسر JS) بدل Web Speech.
           - Usage Access: HatNativeBridge.usageAccessGranted() / openUsageAccessSettings() / usageStats(days) — إحصاءات استخدام التطبيقات بعد منح الإذن.
           - الأذونات: INTERNET · RECORD_AUDIO · PACKAGE_USAGE_STATS.
+          - versionName: ${VERSION_NAME}
           - versionCode: ${VERSION_CODE}
           - package: app.htwma0.hatoomi
-          - SHA-256: ${SHA256_FINGERPRINT}
-          - hatoomi-${VERSION_NAME}-debug.apk = نسخة debug موقّعة بمفتاح debug (للتجربة فقط)."
+          - الحجم: ${APK_SIZE} بايت
+          - SHA-256 للملف: ${APK_SHA}
+          - SHA-256 لشهادة التوقيع: ${SHA256_FINGERPRINT}
+          - Hatoomi-${VERSION_NAME}-debug.apk = نسخة debug موقّعة بمفتاح debug (للتجربة فقط)."
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" "dist/hatoomi-${VERSION_NAME}.apk" dist/hatoomi.apk "dist/hatoomi-${VERSION_NAME}-debug.apk" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release upload "$TAG" "dist/Hatoomi-${VERSION_NAME}.apk" dist/hatoomi.apk "dist/Hatoomi-${VERSION_NAME}-debug.apk" --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create "$TAG" "dist/hatoomi-${VERSION_NAME}.apk" dist/hatoomi.apk "dist/hatoomi-${VERSION_NAME}-debug.apk" --repo "$GITHUB_REPOSITORY" --title "حتومي APK ${VERSION_NAME} (Capacitor 7)" --notes "$NOTES"
+            gh release create "$TAG" "dist/Hatoomi-${VERSION_NAME}.apk" dist/hatoomi.apk "dist/Hatoomi-${VERSION_NAME}-debug.apk" --repo "$GITHUB_REPOSITORY" --title "حتومي APK ${VERSION_NAME} (Capacitor 7)" --notes "$NOTES"
           fi
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets
 
@@ -188,7 +217,7 @@ jobs:
         with:
           name: hatoomi-capacitor-apk-${{ inputs.version_name }}
           path: |
-            dist/hatoomi-${{ inputs.version_name }}.apk
+            dist/Hatoomi-${{ inputs.version_name }}.apk
             dist/hatoomi.apk
-            dist/hatoomi-${{ inputs.version_name }}-debug.apk
+            dist/Hatoomi-${{ inputs.version_name }}-debug.apk
           if-no-files-found: error
