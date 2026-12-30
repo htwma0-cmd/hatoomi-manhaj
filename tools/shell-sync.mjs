@@ -28,7 +28,7 @@ const index = read('index.html');
 const shell = name => read('../shell/' + name);
 /* the names of the German lessons, so that the learning page needs no request; german.html holds them */
 const names = JSON.parse(/const HOME_INDEX = (\{.*\});/.exec(read('german.html'))[1]), german = 'var DE_NAMES = ' + JSON.stringify(Object.fromEntries(Object.entries(names).map(([l, x]) => [l, x.map(y => [y[1], y[2]])]))) + ';\n';
-save('index.html', index, [['/* german:start, written by tools/shell-sync.mjs */', '/* german:end */', german], ['<style id="ds-tokens">', '</style>', read('tokens.css')], ['<style id="madar-css">', '</style>', shell('madar.css')], ['<script id="desktopjs-inline">', '</script>', read('desktop.js')], ['<script id="madarjs-inline">', '</script>', shell('madar.js')]].reduce((h, x) => put(h, ...x), index));
+save('index.html', index, [['/* german:start, written by tools/shell-sync.mjs */', '/* german:end */', german], ['<script id="date-ar">', '</script>', shell('date-ar.js')], ['<style id="ds-tokens">', '</style>', read('tokens.css')], ['<style id="madar-css">', '</style>', shell('madar.css')], ['<script id="desktopjs-inline">', '</script>', read('desktop.js')], ['<script id="madarjs-inline">', '</script>', shell('madar.js')]].reduce((h, x) => put(h, ...x), index));
 
 /* the build number under every page is the one the app asks for its files with */
 const build = /\?v=(r\d+)/.exec(index)[1];
@@ -84,6 +84,7 @@ for (const [world, pages] of Object.entries(WORLD)) for (const p of pages) {
   const name = p + '.html', html = read(name);
   let out = put(html, '<style id="ds-paper">', '</style>', paper(world, p.startsWith('design-lab')));
   if (world === 'play') out = put(put(out, '<style id="levels-css">', '</style>', shell('games-levels.css')), '<script id="levels-inline">', '</script>', shell('games-levels.js'));
+  if (p === 'daily-tasks') out = put(out, '<script id="date-ar">', '</script>', shell('date-ar.js'));
   save(name, html, out);
 }
 

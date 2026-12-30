@@ -198,6 +198,9 @@
       var strip = el('<nav class="desk-strip" aria-label="' + (w.full || w.name) + '"><ul>' + places(w).map(placeBtn).join('') + '</ul></nav>');
       strip.addEventListener('click', click); mark(strip); top.after(strip);
       var on = strip.querySelector('[aria-current]'); if (on) { var r = on.getBoundingClientRect(), s = strip.getBoundingClientRect(); strip.scrollLeft += r.left + r.width / 2 - s.left - s.width / 2; }
+      /* a side with more names behind it fades out */
+      var edge = function () { var x = Math.abs(strip.scrollLeft), m = strip.scrollWidth - strip.clientWidth, v = (x > 4 ? 'a' : '') + (x < m - 4 ? 'z' : ''); if (v) strip.dataset.more = v; else delete strip.dataset.more; };
+      strip.addEventListener('scroll', edge, { passive: true }); if (window.ResizeObserver) new ResizeObserver(edge).observe(strip); edge();
     }
     document.querySelectorAll('#app :is(.hscr-bar,.dlab-bar,.dtrain-bar)').forEach(function (b) {
       var had = b.querySelector('.desk-open-btn'); if (mid.matches) { if (had) { had.remove(); var hq = b.querySelector('.desk-quran-btn'); if (hq) hq.remove(); } return; } if (had) return;

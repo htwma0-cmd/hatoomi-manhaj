@@ -13,8 +13,8 @@
 <title>حتومي</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style id="w25-gate-css">#app>.pin-wrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px 20px}</style>
-<link rel="stylesheet" href="/fonts.css?v=r70" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
-<link rel="stylesheet" href="/components.css?v=r70" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
+<link rel="stylesheet" href="/fonts.css?v=r71" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
+<link rel="stylesheet" href="/components.css?v=r71" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
 <style id="ds-tokens">
 /* ============================================================
    Hatoomi design tokens. Values only: no element or page is styled here.
@@ -753,7 +753,8 @@ details.de-obj summary{cursor:pointer;font-weight:600;font-size:13px}
 .vc-topmic .vci{width:17px;height:17px;vertical-align:-3px}
 .vc-rtmic .vci{width:17px;height:17px;vertical-align:-3px}
 .vc-openbtn .vci{width:17px;height:17px;vertical-align:-3px}
-.vc-rtmic{display:inline-flex;align-items:center;gap:var(--sp-1)}
+@media (max-width:480px){.vc-rtmic span{display:none}}
+.vc-rtmic{white-space:nowrap;justify-content:center;min-width:44px;display:inline-flex;align-items:center;gap:var(--sp-1)}
 .vc-topmic{color:var(--accent);border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
 .vc-bg{z-index:120}
 .vc-sheet{padding-bottom:calc(20px + var(--safe))}
@@ -892,9 +893,8 @@ button{transition:transform var(--dur-fast) var(--ease), background var(--dur), 
 .v9-set-item .txt span{display:block;font-size:13px;color:var(--muted)}
 .v9-set-item .val{font-size:13px;color:var(--accent);font-weight:600;white-space:nowrap}
 .v9-set-item .chev{color:var(--muted);font-size:16px}
-.set-head{display:flex;align-items:center;gap:var(--sp-2h);margin:8px 0 18px}
-.set-head h2{margin:0;font-family:var(--font-head);font-size:23px;font-weight:var(--head-weight)}
-.set-back{width:40px;height:40px;border-radius:var(--r-md);background:var(--panel);display:grid;place-items:center}
+.set-name+*{margin-block-start:14px}
+.set-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .set-group{background:var(--panel);border-radius:var(--r-lg);padding:8px 16px;margin-bottom:var(--sp-3)}
 .set-row{display:flex;align-items:center;gap:var(--sp-3);padding:12px 2px;border-bottom:1px solid var(--line)}
 .set-row:last-child{border-bottom:0}
@@ -1103,7 +1103,6 @@ body.has-player .reader-dock.rd2{bottom:0 !important}
 .nbx{min-width:40px;padding:6px 8px}
 .navbtn{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;transition:transform var(--dur-fast) var(--ease), background var(--dur), border-color var(--dur), box-shadow var(--dur), color var(--dur);touch-action:manipulation;border-radius:var(--r-lg);gap:3px;font-size:13px;font-weight:600;color:var(--muted);position:relative;min-height:44px}
 .de-back{width:44px;height:44px}
-.set-back{min-width:44px;min-height:44px}
 input[type=time]{min-height:44px}
 .de-shell{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px)) !important}
 .de-mini{font-size:13.5px !important;line-height:1.5 !important}
@@ -1766,7 +1765,7 @@ html.desk-on .qread.on{color:var(--on-primary,#fff)}
 html:not(.light) .qread.on{color:#04150e}
 .qed-note{font-family:var(--font-ui,inherit);font-size:13px;line-height:1.7;text-align:center;margin:0 0 12px}
 html.light .v94-act.primary{color:#fff}
-</style><link rel="stylesheet" href="/desktop.css?v=r70" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
+</style><link rel="stylesheet" href="/desktop.css?v=r71" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
 /* ============================================================
    The shell of Hatoomi: where you are, what belongs here, and the way to every other place.
    Needs tokens.css and desktop.css. index.html carries a copy of this file inside
@@ -1967,6 +1966,9 @@ html.light .v94-act.primary{color:#fff}
       var strip = el('<nav class="desk-strip" aria-label="' + (w.full || w.name) + '"><ul>' + places(w).map(placeBtn).join('') + '</ul></nav>');
       strip.addEventListener('click', click); mark(strip); top.after(strip);
       var on = strip.querySelector('[aria-current]'); if (on) { var r = on.getBoundingClientRect(), s = strip.getBoundingClientRect(); strip.scrollLeft += r.left + r.width / 2 - s.left - s.width / 2; }
+      /* a side with more names behind it fades out */
+      var edge = function () { var x = Math.abs(strip.scrollLeft), m = strip.scrollWidth - strip.clientWidth, v = (x > 4 ? 'a' : '') + (x < m - 4 ? 'z' : ''); if (v) strip.dataset.more = v; else delete strip.dataset.more; };
+      strip.addEventListener('scroll', edge, { passive: true }); if (window.ResizeObserver) new ResizeObserver(edge).observe(strip); edge();
     }
     document.querySelectorAll('#app :is(.hscr-bar,.dlab-bar,.dtrain-bar)').forEach(function (b) {
       var had = b.querySelector('.desk-open-btn'); if (mid.matches) { if (had) { had.remove(); var hq = b.querySelector('.desk-quran-btn'); if (hq) hq.remove(); } return; } if (had) return;
@@ -2266,7 +2268,7 @@ html.light .v94-act.primary{color:#fff}
   function scrolled() { var d = window.pageYOffset > 8; if (d !== wasDown) { wasDown = d; root.classList.toggle('mad-down', d); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.Madar = { sync: sync, hour: hour, state: function () { return { mode: mode, slow: slow, moving: !!to, dpr: cv && W ? cv.width / W : 0 }; } };
-})();</script><script src="/components.js?v=r70" defer></script>
+})();</script><script src="/components.js?v=r71" defer></script>
 <style id="v161-tsh">
 /* v1.6.1 — شاشة التسميع بنفس صفحة المصحف العادية: نفس الإطار والأبعاد وصورة الصفحة الحقيقية */
 /* v1.6.5 — الكلمات المتحركة رجعت ظاهرة فوق + زر إخفاء/إظهار الصفحة + كل الأزرار فوق وتشتغل بلمسة */
@@ -2736,7 +2738,7 @@ return;
 try{ location.reload(); }catch(e){}
 };
 var x=document.createElement('button'); x.id='swUpdClose'; x.type='button'; x.textContent='✕'; x.setAttribute('aria-label','إغلاق إشعار التحديث');
-x.setAttribute('style','width:36px;height:36px;border-radius:var(--r-md);border:1px solid var(--accent);background:var(--text);color:var(--bg);font-family:inherit;font-size:13px;font-weight:700;flex:0 0 auto;cursor:pointer');
+x.setAttribute('style','width:44px;height:44px;border-radius:var(--r-md);border:1px solid var(--accent);background:var(--text);color:var(--bg);font-family:inherit;font-size:13px;font-weight:700;flex:0 0 auto;cursor:pointer');
 x.onclick=function(){ swUpdDismissed=true; swUpdSync(); };
 w.appendChild(b); w.appendChild(x);
 try{ document.body.appendChild(w); }catch(e){}
@@ -2956,7 +2958,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
    ============================================================ */
 const APP_VERSION = 'v1.6.9';
 /* Wave 2.5: مصدر واحد لرقم البناء (SemVer + هاش + تاريخ) — يظهر في التذييل والإعدادات */
-const HATOOMI_BUILD = { version: '1.6.9', hash: 'r70', date: '2026-12-30' };
+const HATOOMI_BUILD = { version: '1.6.9', hash: 'r71', date: '2026-12-30' };
 window.HATOOMI_BUILD = HATOOMI_BUILD;
 const APP_BUILD = HATOOMI_BUILD.hash; /* رقم البناء الحالي — يظهر في تذييل الصفحات (r23) */
 /* a framed page is asked for with this build's number, so a release never mixes an old page with new styles */
@@ -10114,7 +10116,7 @@ return '<button class="segbtn' + (String(cur) === String(o[0]) ? ' on' : '') + '
 function v9SettingsBody(){
 const sec = state.uiSec;
 const titleOf = { appearance: 'المظهر', reading: 'القراءة', audio: 'الصوت', notify: 'الإشعارات', privacy: 'الخصوصية والقفل', data: 'الذاكرة والبيانات', storage: 'التخزين والأوفلاين', rules: 'القواعد', sync: 'المزامنة', about: 'عن التطبيق' };
-let h = '<div class="set-head"><button class="set-back" onclick="H.uiBack()" aria-label="رجوع">' + icon('back') + '</button><h2>' + (titleOf[sec] || 'الإعدادات') + '</h2></div>';
+let h = '<h2 class="set-name">' + (titleOf[sec] || 'الإعدادات') + '</h2>'; /* the top bar shows this name and the way back */
 if(sec === 'appearance'){
 h += '<div class="set-group">' +
 v9SetRow('المظهر', 'فاتح، داكن، أو تلقائي حسب النظام', v9Seg([['light','فاتح'],['dark','داكن'],['auto','تلقائي']], uiGet('theme','auto'), 'H.uiKey(\'theme\',\'__V__\')')) +
@@ -10259,7 +10261,7 @@ h += '<div class="set-group">' +
 h += '<div class="set-group">' +
 '<div class="set-row"><div class="grow"><b>تنزيل التحديث</b><span id="updStat">' + updStatusText() + '</span></div><button class="btn sm primary" id="updBtn" onclick="H.uiDownloadUpdate()" ' + (UPD.busy ? 'disabled' : '') + '>' + (UPD.busy ? 'جارٍ التنزيل…' : 'تنزيل التحديث') + '</button></div>' +
 '<div class="set-row"><div class="grow"><b>التحقق من التحديث</b><span>يسأل الخادم عن أحدث نسخة منشورة</span></div><button class="btn sm" onclick="H.uiCheckUpdate()">تحقق</button></div>' +
-'<div class="set-row"><div class="grow"><b>ما الجديد في ١.٦.٩</b><span>بناء r70: زر الرجوع يعيدك إلى المكان الذي جئت منه في كل الشاشات، حتى بعد إعادة الفتح، والخريطة تفتح من البحث. بناء r69: لكل درس إنجليزي ألعابه، ولكل لعبة ثلاثة مستويات بنجوم، والترجمة لا تظهر إلا عند طلبها</span></div></div>' +
+'<div class="set-row"><div class="grow"><b>ما الجديد في ١.٦.٩</b><span>بناء r71: التاريخ يظهر بالعربية في كل خانات المهام، والصفحات البطيئة تقول «جارٍ الفتح» بدل شاشة فارغة، وعناوين الإعدادات بلا تكرار. بناء r70: زر الرجوع يعيدك إلى المكان الذي جئت منه في كل الشاشات، حتى بعد إعادة الفتح، والخريطة تفتح من البحث. بناء r69: لكل درس إنجليزي ألعابه، ولكل لعبة ثلاثة مستويات بنجوم، والترجمة لا تظهر إلا عند طلبها</span></div></div>' +
 '</div>';
 h += '<div class="set-note">تطبيق حتومي بيئة شخصية للقرآن والتعلّم والمهام اليومية. كل بياناتك على جهازك، والنسخة الاحتياطية بيدك.</div>';
 }
@@ -20626,7 +20628,7 @@ function sySettingsHtml(){
 var st = syStatus();
 var h = topbar();
 h += '<div class="shell">';
-h += '<div class="set-head"><button class="set-back" onclick="H.uiBack()" aria-label="رجوع">' + icon('back') + '</button><h2>المزامنة</h2></div>';
+h += '<h2 class="set-name">المزامنة</h2>';
 h += '<div class="set-note">مزامنة بين التلفون والكمبيوتر: البيانات (القرآن والمنهج والألمانية والإنجليزية والبطاقات والمهام والسكرتير والإعدادات) تُشفَّر على جهازك بمفتاح مشتق من سرّ رابط الاقتران، فالخادم لا يرى إلا نصاً مشفّراً. الكود HAT-XXXXXX عنوان فقط، والسر الطويل في الجزء الذي بعد «#» من الرابط. الرقم السري والبصمة والصور والمرفقات والتسجيلات وملفات الأوفلاين لا تنتقل، وتبقى على كل جهاز.</div>';
 if(!st.connected){
 h += '<div class="set-group">' +
@@ -24018,7 +24020,7 @@ body.dlab .topbar{display:none !important}
 .dlab-step-n{font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin:0} .dlab-step-n span{color:var(--text);font-weight:600}
 .dlab-step-t{font-size:16px;line-height:1.8;margin:4px 0 8px;max-width:80ch} .dlab-step-t b{color:var(--accent)}
 .dlab-step-b{display:flex;gap:8px;flex-wrap:wrap} .dlab-step-b button{min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-pill);font-weight:600;font-size:14px;color:var(--text)} .dlab-step-b button:disabled{opacity:.45}
-.dlab-frame{flex:1;width:100%;min-height:0;border:0;display:block;background:var(--panel)}
+.dlab-frame{flex:1;width:100%;min-height:0;border:0;display:block}
 /* v3: شريط تنقل موحد للمختبرات الستة داخل التطبيق (2026-12-27) */
 .dlab-labs{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--panel);-webkit-overflow-scrolling:touch}
 .dlab-labs::-webkit-scrollbar{display:none}
@@ -24038,7 +24040,16 @@ body.hscr-on .topbar{display:none !important}
 .hscr-ttl{display:flex;flex-direction:column;min-width:0;line-height:1.35}
 .hscr-ttl b{font-family:var(--font-head);font-size:19px;font-weight:700;color:var(--text);line-height:1.3}
 .hscr-ttl span{font-size:var(--fs-meta);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hscr-frame{flex:1;width:100%;min-height:0;border:0;display:block;background:var(--panel)}</style>
+.hscr-frame{flex:1;width:100%;min-height:0;border:0;display:block;position:relative}
+/* a page in a frame that has not arrived yet: the words wait behind the frame, which is clear until its page paints over them */
+:is(.hscr,.dlab,.dtrain){position:relative}
+:is(.hscr,.dlab,.dtrain)::before,:is(.hscr,.dlab,.dtrain)::after{position:absolute;inset-inline:0;inset-block-start:46%;animation:frame-wait .3s .35s backwards}
+:is(.hscr,.dlab,.dtrain)::before{content:"جارٍ الفتح" / "";text-align:center;color:var(--muted);font-size:15px}
+:is(.hscr,.dlab,.dtrain)::after{content:"" / "";width:26px;height:26px;margin:38px auto 0;box-sizing:border-box;border:3px solid var(--line2);border-block-start-color:var(--accent);border-radius:50%;animation:frame-wait .3s .35s backwards,frame-turn 1s linear infinite}
+:is(.hscr-frame,.dlab-frame,.dtrain-frame){position:relative}
+@keyframes frame-wait{from{opacity:0}}
+@keyframes frame-turn{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){:is(.hscr,.dlab,.dtrain)::after{animation:none}}</style>
 <style id="v933-trainer-css">body.dtrain{overflow:hidden}
 body.dtrain .bottomnav{display:none !important}
 body.dtrain .topbar{display:none !important}
@@ -24050,7 +24061,7 @@ body.dtrain .topbar{display:none !important}
 .dtrain-ttl{display:flex;flex-direction:column;min-width:0;line-height:1.35}
 .dtrain-ttl b{font-size:15px;font-weight:700;color:var(--text)}
 .dtrain-ttl span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dtrain-frame{flex:1;width:100%;min-height:0;border:0;display:block;background:var(--panel)}</style>
+.dtrain-frame{flex:1;width:100%;min-height:0;border:0;display:block}</style>
 <style id="v935-tv-css">.tvd-box{margin-top:12px;padding:12px;border-radius:var(--r-lg);background:var(--panel2)}
 .tvd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;color:var(--text)}
 .tvd-pct{font-size:22px;font-weight:800;color:var(--gold)}
@@ -24130,6 +24141,7 @@ select#dztyperatio{min-block-size:44px}
 /* r23: مساحة أمان أسفل المحتوى — الشريط السفلي الثابت (64px + 10px) لا يغطي آخر بطاقة */
 body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 body.reader,body.tsh-reader,body.hscr-on,body.dlab,body.dtrain{padding-bottom:0}
+body:has(>#app>.pin-wrap){padding-bottom:0}
 .v4-sections,.qhub{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 
 .v4-filter{flex:1;min-width:0;min-height:44px;padding:8px 12px;border-radius:var(--r-sm);background:var(--panel);color:var(--text);font-family:inherit;font-size:14px}
@@ -24145,7 +24157,6 @@ body.reader,body.tsh-reader,body.hscr-on,body.dlab,body.dtrain{padding-bottom:0}
 .dlab .dlab-bar{background:var(--panel);border-bottom:1px solid var(--line)}
 .dlab .dlab-labs{gap:8px;padding:8px 12px}
 .dlab .dlab-lab{min-height:44px;border-radius:var(--r-pill)}
-.dlab .dlab-frame{background:var(--panel)}
 
 </style>
 <script>
@@ -24608,6 +24619,28 @@ html.desk .v9-hello+.w2-set-groups>.w2-set-g:first-child{padding-block-start:0;b
   .hm-margin{padding-inline-start:36px}
 }
 </style>
+<script id="date-ar">
+/* A date field shows its date in the language of the browser. This writes it in Arabic over the closed field,
+   and leaves the field itself, its value and its calendar as they are. While the field is in use its own digits show */
+(function () {
+  var F; try { F = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); } catch (e) { return; }
+  var css = document.createElement('style');
+  css.textContent = '@supports selector(::-webkit-datetime-edit){input[type=date][data-ar]:not(:focus){position:relative}' +
+    'input[type=date][data-ar]:not(:focus)::-webkit-datetime-edit{opacity:0}' +
+    'input[type=date][data-ar]:not(:focus)::before{content:attr(data-ar);position:absolute;inset-inline:12px 40px;inset-block-start:50%;transform:translateY(-50%);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}';
+  document.head.appendChild(css);
+  function put(i) {
+    var d = i.value ? new Date(i.value + 'T00:00:00Z') : null, t = d && !isNaN(d) ? F.format(d) : 'اختر التاريخ';
+    if (d && d.getUTCFullYear() !== new Date().getFullYear()) t += ' ' + String(d.getUTCFullYear()).replace(/\d/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[c]; });
+    if (i.getAttribute('data-ar') !== t) i.setAttribute('data-ar', t);
+  }
+  var due = 0;
+  function all() { if (due) return; due = setTimeout(function () { due = 0; document.querySelectorAll('input[type=date]').forEach(put); }, 0); }
+  new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
+  ['input', 'change', 'click', 'focusout'].forEach(function (n) { document.addEventListener(n, all, true); });
+  all();
+})();
+</script>
 <style id="madar-css">
 /* ============================================================
    MADAR: the home page and the light behind every page. index.html carries a copy inside <style id="madar-css">,

@@ -67,7 +67,10 @@ html:is(.desk-on,.desk-tab) .topbar .brand{display:none}
 .desk-strip{position:sticky;top:var(--topbar-h);z-index:44;overflow-x:auto;scrollbar-width:none;border-block-end:1px solid var(--line);background:var(--bg)}
 .desk-strip::-webkit-scrollbar{display:none}
 .desk-strip ul{display:flex;gap:20px;width:max-content;padding-inline:var(--desk-pad)}
-.desk-strip .desk-item{position:relative;min-height:46px;padding:0;color:var(--muted);font-family:var(--font-ui);font-size:14.5px;white-space:nowrap}
+.desk-strip[data-more]{--a:0px;--z:0px;mask-image:linear-gradient(to left,transparent,#000 var(--a),#000 calc(100% - var(--z)),transparent)}
+.desk-strip[data-more*="a"]{--a:44px}
+.desk-strip[data-more*="z"]{--z:44px}
+.desk-strip .desk-item{position:relative;min-width:44px;text-align:center;min-height:46px;padding:0;color:var(--muted);font-family:var(--font-ui);font-size:14.5px;white-space:nowrap}
 .desk-strip .desk-item[aria-current]{color:var(--text);font-weight:700}
 .desk-strip .desk-item[aria-current]::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;height:3px;background:var(--accent)}
 
