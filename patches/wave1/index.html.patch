@@ -7,17 +7,17 @@
 -<link rel="icon" href="/favicon.ico?v=1.6.9.110" sizes="any">
 -<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=1.6.9.110">
 -<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=1.6.9.110">
-+<link rel="icon" href="/favicon.ico?v=1.6.9.113" sizes="any">
-+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=1.6.9.113">
-+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=1.6.9.113">
++<link rel="icon" href="/favicon.ico?v=1.6.9.114" sizes="any">
++<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=1.6.9.114">
++<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=1.6.9.114">
  <title>حتومي</title>
  <script id="r105-sw-msg-early">(function(){try{if(!('serviceWorker' in navigator))return;navigator.serviceWorker.addEventListener('message',function(e){try{if(e&&e.data&&e.data.type==='HATOOMI_DOC_UPDATED'){window.__hatoomiDocUpdated=true;window.__hatoomiSwUpdated=true;if(e.data.tag)window.__hatoomiDocTag=String(e.data.tag);if(typeof window.__hatSwUpdSync==='function')window.__hatSwUpdSync();}}catch(_){}});}catch(_){}})();</script>
  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
  <style id="w25-gate-css">#app>.pin-wrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px 20px}</style>
 -<link rel="stylesheet" href="/fonts.css?v=1.6.9.110" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
 -<link rel="stylesheet" href="/components.css?v=1.6.9.110" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
-+<link rel="stylesheet" href="/fonts.css?v=1.6.9.113" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
-+<link rel="stylesheet" href="/components.css?v=1.6.9.113" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
++<link rel="stylesheet" href="/fonts.css?v=1.6.9.114" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
++<link rel="stylesheet" href="/components.css?v=1.6.9.114" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
  <style id="ds-tokens">
  /* ============================================================
     Hatoomi design tokens. Values only: no element or page is styled here.
@@ -26,7 +26,7 @@
  .qed-note{font-family:var(--font-ui,inherit);font-size:13px;line-height:1.7;text-align:center;margin:0 0 12px}
  html.light .v94-act.primary{color:#fff}
 -</style><link rel="stylesheet" href="/desktop.css?v=1.6.9.110" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
-+</style><link rel="stylesheet" href="/desktop.css?v=1.6.9.113" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
++</style><link rel="stylesheet" href="/desktop.css?v=1.6.9.114" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
  /* ============================================================
     The shell of Hatoomi: where you are, what belongs here, and the way to every other place.
     Needs tokens.css and desktop.css. index.html carries a copy of this file inside
@@ -35,7 +35,7 @@
    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
    window.Madar = { sync: sync, hour: hour, state: function () { return { mode: mode, slow: slow, moving: !!to, dpr: cv && W ? cv.width / W : 0 }; } };
 -})();</script><script src="/components.js?v=1.6.9.110" defer></script>
-+})();</script><script src="/components.js?v=1.6.9.113" defer></script>
++})();</script><script src="/components.js?v=1.6.9.114" defer></script>
  <style id="v161-tsh">
  /* v1.6.1 — شاشة التسميع بنفس صفحة المصحف العادية: نفس الإطار والأبعاد وصورة الصفحة الحقيقية */
  /* v1.6.5 — الكلمات المتحركة رجعت ظاهرة فوق + زر إخفاء/إظهار الصفحة + كل الأزرار فوق وتشتغل بلمسة */
@@ -55,7 +55,7 @@
  const APP_VERSION = 'v1.6.9';
  /* Wave 2.5: مصدر واحد لرقم البناء (SemVer + هاش + تاريخ) — يظهر في التذييل والإعدادات */
 -const HATOOMI_BUILD = { version: '1.6.9.110', build: 110, hash: '1.6.9.110', date: '2026-12-31' };
-+const HATOOMI_BUILD = { version: '1.6.9.113', build: 113, hash: '1.6.9.113', date: '2026-12-31' };
++const HATOOMI_BUILD = { version: '1.6.9.114', build: 114, hash: '1.6.9.114', date: '2026-12-31' };
  const APP_STAMP = 'نسخة ' + String(HATOOMI_BUILD.version).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
  window.HATOOMI_BUILD = HATOOMI_BUILD;
  const APP_BUILD = HATOOMI_BUILD.hash; /* رقم البناء الحالي — يظهر في تذييل الصفحات (r23) */
@@ -68,7 +68,15 @@
  _v9PrevKey = _pkey;
  };
  function v9Polish(){
-@@ -17230,15 +17234,35 @@
+@@ -17226,19 +17230,45 @@
+ });
+ }catch(e){}
+ var bootY = 0, bootHist = null, bootRestored = false;
++/* 1.6.9.114: الرابط المباشر يتقرأ هنا قبل أي رسم — أول رسم بيكتب المسار المحفوظ في الـURL
++   فبعد كده الهاش الأصلي بيضيع. اللي يتقرأ هنا هو اللي يتحكّم. */
++var __dlRoute = null;
++try{ __dlRoute = hashToRoute(); }catch(e){ __dlRoute = null; }
+ try{
  try{ if(hasHist && history.state && history.state.__ht) bootHist = mergeObj({}, history.state); }catch(e){}
  var rawR = store.get(ROUTE_KEY, null);
  if(rawR && typeof rawR === 'object' && uGet('autosave', true) !== false){
@@ -88,9 +96,11 @@
 +   (٢) المسار المحفوظ من آخر جلسة بيغلب الرابط. الاتنين بيتحلّوا هنا: الرابط هو الحاكم. */
 +function dlApply(){
 +try{
-+var r = hashToRoute();
++var r = __dlRoute || hashToRoute();
 +if(!r) return false;
-+if(!applyRoute(r, false)) return false;
++var changed = applyRoute(r, false);
++__dlRoute = null;
++if(!changed) return false;
 +try{ render(); }catch(e){}
 +return true;
 +}catch(e){ return false; }
@@ -104,7 +114,7 @@
  if(!hasHist) { if(bootY > 0) restoreScroll(bootY); saveRouteNow(); return; }
  try{
  var cur = history.state;
-@@ -25572,6 +25596,10 @@
+@@ -25572,6 +25602,10 @@
    if(OFL.all){ OFL.all.cancel = true; }
    Object.keys(OFL.runs).forEach(function(id){ oflCancel(id); });
  }
