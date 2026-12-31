@@ -6,7 +6,7 @@ chk(){ if grep -q "$2" "$1"; then echo "OK   $1 :: $3"; ok=$((ok+1)); else echo 
 chk index.html "function uiEsc(s){ return String(s == null" "uiEsc محلية في وحدة الأوفلاين"
 chk index.html "var pinOn=function()" "حارس شاشة القفل للشريط"
 chk index.html "if(typeof window.__hatSwUpdSync === 'function') window.__hatSwUpdSync()" "إعادة تقييم الشريط بعد الرسم"
-chk index.html "version: '1.6.9.111'" "رقم البناء 1.6.9.111"
+chk index.html "version: '1.6.9.112'" "رقم البناء 1.6.9.112"
 chk sw.js "if-none-match" "طلب المستند بشرط ETag"
 chk sw.js "res.status === 304" "معالجة 304"
 chk index.html "function dlApply()" "الرابط المباشر يحكم المسار"
