@@ -62,8 +62,8 @@
 @end رتب الفاتح والغامق أولاً
 @end احكم على اللون بين جيرانه
 @src CSS Color 4 — فضاءات اللون وOKLCH | https://www.w3.org/TR/css-color-4/
-@src Material Design 3 — نظام اللون | https://m3.material.io/styles/color/overview
 
+@src IxDF — نظرية اللون | https://www.interaction-design.org/literature/topics/color-theory
 @lesson عجلة الألوان والتناسق | 8 | colors
 @goal تبني لوحة من علاقة على العجلة
 @goal توزع الألوان بنسب غير متساوية
@@ -117,9 +117,8 @@
 @end العلاقة مسافة على العجلة
 @end المساحة تصنع النجاح أكثر من الصبغة
 @end هدئ أحد المتقابلين
-@src CSS Color 4 — فضاءات اللون وOKLCH | https://www.w3.org/TR/css-color-4/
-@src Material Design 3 — نظام اللون | https://m3.material.io/styles/color/overview
 
+@src Smashing — بناء لوحات لونية | https://www.smashingmagazine.com/2010/02/color-theory-for-designer-part-3-creating-your-own-color-palettes/
 @lesson أنظمة كتابة اللون | 8 | colors
 @goal تقرأ HEX وRGB وHSL وتختار المناسب
 @goal تعرف لماذا CMYK عالم آخر
@@ -173,7 +172,6 @@
 @end HEX كتابة أخرى لـ RGB
 @end المدى يحدد ما يمكن طباعته
 @src قيمة اللون في CSS (شبكة مطوري موزيلا) | https://developer.mozilla.org/en-US/docs/Web/CSS/color_value
-@src CSS Color 4 — فضاءات اللون وOKLCH | https://www.w3.org/TR/css-color-4/
 
 @lesson المحايدات والدرجات | 7 | colors
 @goal تبني سلم رمادي دافئاً أو بارداً
@@ -235,7 +233,6 @@
 @end قليل من الصبغة يوحد اللوحة
 @end أدر الصبغة عند التغميق
 @src CSS Color 4 — فضاءات اللون وOKLCH | https://www.w3.org/TR/css-color-4/
-@src Material Design 3 — نظام اللون | https://m3.material.io/styles/color/overview
 
 @lesson التباين والوصول | 9 | colors
 @goal تعرف حدود WCAG الثلاثة المهمة
@@ -352,9 +349,8 @@ AA هو الحد العملي الذي تطلبه أغلب الجهات. وAAA �
 @end السياق يصنع المعنى
 @end انظر إلى عشرة منافسين أولاً
 @end التجربة الواحدة ليست قانوناً
-@src CSS Color 4 — فضاءات اللون وOKLCH | https://www.w3.org/TR/css-color-4/
-@src Material Design 3 — نظام اللون | https://m3.material.io/styles/color/overview
 
+@src Smashing — معنى اللون | https://www.smashingmagazine.com/2010/01/color-theory-for-designers-part-1-the-meaning-of-color/
 @lesson ألوان الواجهات | 8 | colors
 @goal تعطي كل لون وظيفة بدل اسم
 @goal تبني وضعاً ليلياً صحيحاً
@@ -418,7 +414,6 @@ AA هو الحد العملي الذي تطلبه أغلب الجهات. وAAA �
 @end لكل زر خمس حالات
 @end الليل لوحة مستقلة تُفحص وحدها
 @src أدوار اللون (ماتيريال 3) | https://m3.material.io/styles/color/roles
-@src Material Design 3 — نظام اللون | https://m3.material.io/styles/color/overview
 
 @lesson لوحة العلامة | 7 | colors
 @goal تبني لوحة صغيرة تكفي سنوات
@@ -476,7 +471,6 @@ AA هو الحد العملي الذي تطلبه أغلب الجهات. وAAA �
 @end القواعد جزء من اللوحة
 @end اختبر بالأسود وحده
 @src CSS Color 4 — فضاءات اللون وOKLCH | https://www.w3.org/TR/css-color-4/
-@src Material Design 3 — نظام اللون | https://m3.material.io/styles/color/overview
 
 @lesson اللون في الطباعة | 8 | layout
 @goal تجهز ألوان ملف للمطبعة دون مفاجآت
@@ -531,7 +525,6 @@ AA هو الحد العملي الذي تطلبه أغلب الجهات. وAAA �
 @end K100 للنص الصغير
 @end اسأل عن حد الحبر وملف التعريف
 @end البروفة هي الحكم
-@src أدوبي — إنتاج PDF جاهز للمطبعة | https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html
 @src Affinity Publisher — الدليل الرسمي | https://affinity.help/publisher2/English.lproj/index.html
 
 @lesson مشروع: لوحة تعمل فعلاً | 12 | colors
@@ -589,5 +582,4 @@ AA هو الحد العملي الذي تطلبه أغلب الجهات. وAAA �
 @end كل لون له سبب ورقم
 @end النهار والليل والرمادي ثلاثة اختبارات
 @end المسار التالي: الخط
-@src WCAG 2.2 — إرشادات الوصول | https://www.w3.org/TR/WCAG22/
 @src Material Design 3 — نظام اللون | https://m3.material.io/styles/color/overview

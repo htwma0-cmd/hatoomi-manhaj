@@ -58,8 +58,8 @@
 @end راجع من جهتين
 @end مقاس حقيقي واسم وتبعية
 @src Blender — الدليل الرسمي | https://docs.blender.org/manual/en/latest/
-@src Blackmagic — تدريب DaVinci Resolve | https://www.blackmagicdesign.com/products/davinciresolve/training
 
+@src Blender — التحويل والمحاور | https://docs.blender.org/manual/en/latest/scene_layout/object/editing/transform/index.html
 @lesson البناء من أشكال أولية | 8 | 3d
 @goal تفكك أي منتج إلى أشكال بسيطة
 @goal تعرف كم تفصيلاً يكفي
@@ -117,9 +117,8 @@
 @end فكك إلى أشكال بسيطة
 @end الكبير قبل الصغير
 @end التفصيل حيث تنظر الكاميرا
-@src Blender — الدليل الرسمي | https://docs.blender.org/manual/en/latest/
-@src Blackmagic — تدريب DaVinci Resolve | https://www.blackmagicdesign.com/products/davinciresolve/training
 
+@src Blender — الشبكات (Meshes) | https://docs.blender.org/manual/en/latest/modeling/meshes/index.html
 @lesson الحواف والمعدّلات | 7 | 3d
 @goal تجعل الحواف تلتقط الضوء
 @goal تفهم التعديل الذي يمكن الرجوع عنه
@@ -171,8 +170,8 @@
 @end الاستدارة حسب المادة
 @end رقم تغيره أفضل من شكل محفور
 @src معدّل استدارة الحواف في دليل Blender | https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html
-@src Blender — الدليل الرسمي | https://docs.blender.org/manual/en/latest/
 
+@src Blender — المعدّلات | https://docs.blender.org/manual/en/latest/modeling/modifiers/index.html
 @lesson الخامات | 9 | 3d
 @goal تصنع خامة مقنعة من لون وخشونة ومعدنية
 @goal تفرق بين المعدن وغيره في الضوء
@@ -237,8 +236,8 @@
 @end المعدن نعم أو لا
 @end المعدن يحتاج شيئاً يعكسه
 @src التصيير المبني على الفيزياء (ويكيبيديا) | https://en.wikipedia.org/wiki/Physically_based_rendering
-@src Blender — الدليل الرسمي | https://docs.blender.org/manual/en/latest/
 
+@src Blender — الخامات | https://docs.blender.org/manual/en/latest/render/materials/index.html
 @lesson الإضاءة | 9 | 3d
 @goal تختار نوع الضوء وحجمه ومكانه
 @goal تبني إضاءة من ثلاثة أضواء وتعرف عمل كل واحد
@@ -351,9 +350,8 @@
 @end المسافة تصنع المنظور
 @end زاوية ضيقة وبعد للمنتج
 @end ركز على أهم جزء
-@src Blender — الدليل الرسمي | https://docs.blender.org/manual/en/latest/
-@src Magnum — ابدأ في التصوير | https://www.magnumphotos.com/theory-and-practice/get-started-in-photography/
 
+@src Blender — الكاميرات | https://docs.blender.org/manual/en/latest/render/cameras.html
 @lesson التصيير | 8 | 3d
 @goal تختار المقاس والجودة حسب الاستعمال
 @goal تكتشف أخطاء المشهد قبل التصيير الطويل
@@ -415,6 +413,7 @@
 @src تتبع المسارات (ويكيبيديا) | https://en.wikipedia.org/wiki/Path_tracing
 @src Blender — الدليل الرسمي | https://docs.blender.org/manual/en/latest/
 
+@src Blender — محرك Cycles | https://docs.blender.org/manual/en/latest/render/cycles/index.html
 @lesson الحركة في الفضاء | 8 | 3d
 @goal تحرك المنتج والكاميرا بمفاتيح قليلة
 @goal تصنع لفة تتكرر بلا قفزة
@@ -467,9 +466,8 @@
 @end حرك المنتج أو الكاميرا
 @end محور في المركز
 @end سرعة ثابتة للتكرار
-@src Blender — الدليل الرسمي | https://docs.blender.org/manual/en/latest/
-@src أدوبي — المفاتيح في أفتر إفكتس | https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-keyframes/setting-selecting-deleting-keyframes.html
 
+@src Blender — التحريك والربط | https://docs.blender.org/manual/en/latest/animation/index.html
 @lesson عرض المنتج | 8 | 3d
 @goal تختار اللقطات التي يحتاجها المشتري
 @goal تعرض المنتج بصدق
@@ -595,4 +593,3 @@
 @end الرمادي يكشف الضوء
 @end القائمة قبل التسليم
 @src أنواع الأضواء في دليل Blender | https://docs.blender.org/manual/en/latest/render/lights/light_object.html
-@src Blender — الدليل الرسمي | https://docs.blender.org/manual/en/latest/

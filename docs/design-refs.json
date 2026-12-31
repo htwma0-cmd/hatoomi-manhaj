@@ -3,9 +3,9 @@
  "built_from": "course-design.json",
  "counts": {
   "lessons": 104,
-  "refs_distinct": 127,
-  "refs_total": 239,
-  "lessons_with_less_than_two": 0
+  "refs_distinct": 147,
+  "refs_total": 183,
+  "lessons_with_less_than_two": 55
  },
  "lessons": {
   "base-1": {
@@ -20,14 +20,9 @@
    ],
    "refs": [
     {
-     "title": "Refactoring UI — مبادئ الواجهة البصرية",
-     "url": "https://refactoringui.com/",
-     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
-    },
-    {
-     "title": "Material Design 3 — الأساسات",
-     "url": "https://m3.material.io/",
-     "scope": "نظام التصميم والرموز والمكوّنات والأسطح"
+     "title": "Smashing — أساسيات التصميم للمبتدئين",
+     "url": "https://www.smashingmagazine.com/2023/05/practical-design-tips-guidelines-beginner-designers/",
+     "scope": "قواعد ومبادئ التصميم للمبتدئ"
     }
    ]
   },
@@ -90,14 +85,9 @@
    ],
    "refs": [
     {
-     "title": "Refactoring UI — مبادئ الواجهة البصرية",
-     "url": "https://refactoringui.com/",
-     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
-    },
-    {
-     "title": "Material Design 3 — الأساسات",
-     "url": "https://m3.material.io/",
-     "scope": "نظام التصميم والرموز والمكوّنات والأسطح"
+     "title": "Smashing — التوازن المتماثل وغير المتماثل",
+     "url": "https://www.smashingmagazine.com/2015/06/design-principles-compositional-balance-symmetry-asymmetry/",
+     "scope": "التوازن البصري المتماثل وغير المتماثل"
     }
    ]
   },
@@ -117,11 +107,6 @@
      "title": "Apple HIG — الحركة",
      "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
      "scope": "مدد الحركة ومنحنياتها وانتقالات الواجهة"
-    },
-    {
-     "title": "Refactoring UI — مبادئ الواجهة البصرية",
-     "url": "https://refactoringui.com/",
-     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
     }
    ]
   },
@@ -140,11 +125,6 @@
      "title": "Refactoring UI — مبادئ الواجهة البصرية",
      "url": "https://refactoringui.com/",
      "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
-    },
-    {
-     "title": "Material Design 3 — الأساسات",
-     "url": "https://m3.material.io/",
-     "scope": "نظام التصميم والرموز والمكوّنات والأسطح"
     }
    ]
   },
@@ -184,14 +164,9 @@
    ],
    "refs": [
     {
-     "title": "Refactoring UI — مبادئ الواجهة البصرية",
-     "url": "https://refactoringui.com/",
-     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
-    },
-    {
-     "title": "Material Design 3 — الأساسات",
-     "url": "https://m3.material.io/",
-     "scope": "نظام التصميم والرموز والمكوّنات والأسطح"
+     "title": "Smashing — الوصل والفصل بالتشابه والتباين",
+     "url": "https://www.smashingmagazine.com/2014/09/design-principles-connecting-and-separating-elements-through-contrast-and-similarity/",
+     "scope": "التشابه والتباين كأدوات وصل وفصل"
     }
    ]
   },
@@ -211,11 +186,6 @@
      "title": "التخطيط والمسافات (ماتيريال 3)",
      "url": "https://m3.material.io/foundations/layout/understanding-layout/spacing",
      "scope": "الشبكة والمسافات في الواجهات"
-    },
-    {
-     "title": "web.dev — تعلّم التصميم",
-     "url": "https://web.dev/learn/design/",
-     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
     }
    ]
   },
@@ -231,14 +201,9 @@
    ],
    "refs": [
     {
-     "title": "Refactoring UI — مبادئ الواجهة البصرية",
-     "url": "https://refactoringui.com/",
-     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
-    },
-    {
-     "title": "Material Design 3 — الأساسات",
-     "url": "https://m3.material.io/",
-     "scope": "نظام التصميم والرموز والمكوّنات والأسطح"
+     "title": "Smashing — أساسيات التصميم للمبتدئين",
+     "url": "https://www.smashingmagazine.com/2023/05/practical-design-tips-guidelines-beginner-designers/",
+     "scope": "قواعد ومبادئ التصميم للمبتدئ"
     }
    ]
   },
@@ -259,9 +224,9 @@
      "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
     },
     {
-     "title": "Material Design 3 — نظام اللون",
-     "url": "https://m3.material.io/styles/color/overview",
-     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
+     "title": "IxDF — نظرية اللون",
+     "url": "https://www.interaction-design.org/literature/topics/color-theory",
+     "scope": "أساسيات نظرية اللون والعجلة"
     }
    ]
   },
@@ -277,14 +242,9 @@
    ],
    "refs": [
     {
-     "title": "CSS Color 4 — فضاءات اللون وOKLCH",
-     "url": "https://www.w3.org/TR/css-color-4/",
-     "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
-    },
-    {
-     "title": "Material Design 3 — نظام اللون",
-     "url": "https://m3.material.io/styles/color/overview",
-     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
+     "title": "Smashing — بناء لوحات لونية",
+     "url": "https://www.smashingmagazine.com/2010/02/color-theory-for-designer-part-3-creating-your-own-color-palettes/",
+     "scope": "بناء لوحة ألوان وتناسقها"
     }
    ]
   },
@@ -303,11 +263,6 @@
      "title": "قيمة اللون في CSS (شبكة مطوري موزيلا)",
      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value",
      "scope": "قيمة اللون وتمثيله في CSS"
-    },
-    {
-     "title": "CSS Color 4 — فضاءات اللون وOKLCH",
-     "url": "https://www.w3.org/TR/css-color-4/",
-     "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
     }
    ]
   },
@@ -327,11 +282,6 @@
      "title": "CSS Color 4 — فضاءات اللون وOKLCH",
      "url": "https://www.w3.org/TR/css-color-4/",
      "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
-    },
-    {
-     "title": "Material Design 3 — نظام اللون",
-     "url": "https://m3.material.io/styles/color/overview",
-     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
     }
    ]
   },
@@ -382,14 +332,9 @@
    ],
    "refs": [
     {
-     "title": "CSS Color 4 — فضاءات اللون وOKLCH",
-     "url": "https://www.w3.org/TR/css-color-4/",
-     "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
-    },
-    {
-     "title": "Material Design 3 — نظام اللون",
-     "url": "https://m3.material.io/styles/color/overview",
-     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
+     "title": "Smashing — معنى اللون",
+     "url": "https://www.smashingmagazine.com/2010/01/color-theory-for-designers-part-1-the-meaning-of-color/",
+     "scope": "دلالة الألوان ومعانيها"
     }
    ]
   },
@@ -408,11 +353,6 @@
      "title": "أدوار اللون (ماتيريال 3)",
      "url": "https://m3.material.io/styles/color/roles",
      "scope": "أدوار اللون الوظيفية"
-    },
-    {
-     "title": "Material Design 3 — نظام اللون",
-     "url": "https://m3.material.io/styles/color/overview",
-     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
     }
    ]
   },
@@ -431,11 +371,6 @@
      "title": "CSS Color 4 — فضاءات اللون وOKLCH",
      "url": "https://www.w3.org/TR/css-color-4/",
      "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
-    },
-    {
-     "title": "Material Design 3 — نظام اللون",
-     "url": "https://m3.material.io/styles/color/overview",
-     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
     }
    ]
   },
@@ -451,11 +386,6 @@
     "ملف التعريف اللوني"
    ],
    "refs": [
-    {
-     "title": "أدوبي — إنتاج PDF جاهز للمطبعة",
-     "url": "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
-     "scope": "PDF/X والنزف والألوان"
-    },
     {
      "title": "Affinity Publisher — الدليل الرسمي",
      "url": "https://affinity.help/publisher2/English.lproj/index.html",
@@ -473,11 +403,6 @@
     "الخطوات"
    ],
    "refs": [
-    {
-     "title": "WCAG 2.2 — إرشادات الوصول",
-     "url": "https://www.w3.org/TR/WCAG22/",
-     "scope": "الوصولية كمرجع شامل: التباين والنص والحركة واللمس"
-    },
     {
      "title": "Material Design 3 — نظام اللون",
      "url": "https://m3.material.io/styles/color/overview",
@@ -498,11 +423,6 @@
    ],
    "refs": [
     {
-     "title": "Practical Typography — بترتون",
-     "url": "https://practicaltypography.com/",
-     "scope": "اختيار الخطوط والمسافات وطول السطر والمحاذاة"
-    },
-    {
      "title": "W3C — متطلبات تخطيط النص العربي",
      "url": "https://www.w3.org/TR/alreq/",
      "scope": "اتجاه النص العربي والأرقام والتشكيل والمزج مع اللاتيني"
@@ -520,11 +440,6 @@
     "خمسة أسئلة قبل الاختيار"
    ],
    "refs": [
-    {
-     "title": "Practical Typography — بترتون",
-     "url": "https://practicaltypography.com/",
-     "scope": "اختيار الخطوط والمسافات وطول السطر والمحاذاة"
-    },
     {
      "title": "Material Design 3 — الطباعة",
      "url": "https://m3.material.io/styles/typography/overview",
@@ -544,11 +459,6 @@
     "لا تصطنع"
    ],
    "refs": [
-    {
-     "title": "Material Design 3 — الطباعة",
-     "url": "https://m3.material.io/styles/typography/overview",
-     "scope": "سلم الأحجام والأوزان في الواجهات"
-    },
     {
      "title": "Practical Typography — بترتون",
      "url": "https://practicaltypography.com/",
@@ -709,11 +619,6 @@
    ],
    "refs": [
     {
-     "title": "Practical Typography — بترتون",
-     "url": "https://practicaltypography.com/",
-     "scope": "اختيار الخطوط والمسافات وطول السطر والمحاذاة"
-    },
-    {
      "title": "W3C — متطلبات تخطيط النص العربي",
      "url": "https://www.w3.org/TR/alreq/",
      "scope": "اتجاه النص العربي والأرقام والتشكيل والمزج مع اللاتيني"
@@ -735,11 +640,6 @@
      "title": "web.dev — تعلّم التصميم",
      "url": "https://web.dev/learn/design/",
      "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
-    },
-    {
-     "title": "MDN — شبكة CSS",
-     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
-     "scope": "بناء الشبكات بالأعمدة والصفوف والفراغات"
     }
    ]
   },
@@ -758,11 +658,6 @@
      "title": "web.dev — تعلّم التصميم",
      "url": "https://web.dev/learn/design/",
      "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
-    },
-    {
-     "title": "Material Design 3 — البنية والتخطيط",
-     "url": "https://m3.material.io/foundations/designing/structure",
-     "scope": "بنية الشاشات والتجميع والمسافات"
     }
    ]
   },
@@ -781,11 +676,6 @@
      "title": "web.dev — تعلّم التصميم",
      "url": "https://web.dev/learn/design/",
      "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
-    },
-    {
-     "title": "Refactoring UI — مبادئ الواجهة البصرية",
-     "url": "https://refactoringui.com/",
-     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
     }
    ]
   },
@@ -828,11 +718,6 @@
      "title": "أدوبي — إنتاج PDF جاهز للمطبعة",
      "url": "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
      "scope": "PDF/X والنزف والألوان"
-    },
-    {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
     }
    ]
   },
@@ -873,14 +758,9 @@
    ],
    "refs": [
     {
-     "title": "Scribus — المساعدة الرسمية",
-     "url": "https://wiki.scribus.net/canvas/Help:TOC",
-     "scope": "الصفحات الرئيسية والهوامش والتصدير على برنامج مفتوح المصدر"
-    },
-    {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+     "title": "Scribus — الصفحات الرئيسية والهوامش",
+     "url": "https://wiki.scribus.net/canvas/Help:Manual_Masterpages",
+     "scope": "الصفحات الرئيسية والهوامش في Scribus"
     }
    ]
   },
@@ -895,11 +775,6 @@
     "لا تنس الحالات"
    ],
    "refs": [
-    {
-     "title": "Apple HIG — التخطيط",
-     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
-     "scope": "تخطيط الشاشة والتنقل والأزرار والحالات والمناطق الآمنة"
-    },
     {
      "title": "Material Design 3 — البنية والتخطيط",
      "url": "https://m3.material.io/foundations/designing/structure",
@@ -939,18 +814,7 @@
     "المطلوب",
     "الخطوات"
    ],
-   "refs": [
-    {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
-    },
-    {
-     "title": "Apple HIG — التخطيط",
-     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
-     "scope": "تخطيط الشاشة والتنقل والأزرار والحالات والمناطق الآمنة"
-    }
-   ]
+   "refs": []
   },
   "ui-1": {
    "track": "ui",
@@ -968,11 +832,6 @@
      "title": "مقابلات المستعملين (مجموعة نيلسن نورمان)",
      "url": "https://www.nngroup.com/articles/user-interviews/",
      "scope": "أسئلة المقابلة وأسلوبها"
-    },
-    {
-     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
-     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
-     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
     }
    ]
   },
@@ -992,11 +851,6 @@
      "title": "رسم مسارات المستعمل (مجموعة نيلسن نورمان)",
      "url": "https://www.nngroup.com/articles/user-journeys-vs-user-flows/",
      "scope": "رسم مسار المهمة"
-    },
-    {
-     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
-     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
-     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
     }
    ]
   },
@@ -1016,11 +870,6 @@
      "title": "فرز البطاقات (مجموعة نيلسن نورمان)",
      "url": "https://www.nngroup.com/articles/card-sorting-definition/",
      "scope": "تجميع المحتوى بفرز البطاقات"
-    },
-    {
-     "title": "Material Design 3 — البنية والتخطيط",
-     "url": "https://m3.material.io/foundations/designing/structure",
-     "scope": "بنية الشاشات والتجميع والمسافات"
     }
    ]
   },
@@ -1037,14 +886,9 @@
    ],
    "refs": [
     {
-     "title": "web.dev — تعلّم التصميم",
-     "url": "https://web.dev/learn/design/",
-     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
-    },
-    {
-     "title": "Apple HIG — التخطيط",
-     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
-     "scope": "تخطيط الشاشة والتنقل والأزرار والحالات والمناطق الآمنة"
+     "title": "Nielsen Norman — كيف ترسم إطارًا سلكيًا",
+     "url": "https://www.nngroup.com/articles/draw-wireframe-even-if-you-cant-draw/",
+     "scope": "رسم الإطارات السلكية"
     }
    ]
   },
@@ -1138,11 +982,6 @@
      "title": "القوائم المخفية وأثرها (مجموعة نيلسن نورمان)",
      "url": "https://www.nngroup.com/articles/hamburger-menus/",
      "scope": "مشكلة القوائم المخفية"
-    },
-    {
-     "title": "Apple HIG — التخطيط",
-     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
-     "scope": "تخطيط الشاشة والتنقل والأزرار والحالات والمناطق الآمنة"
     }
    ]
   },
@@ -1218,11 +1057,6 @@
      "title": "رموز التصميم (ماتيريال 3)",
      "url": "https://m3.material.io/foundations/design-tokens/overview",
      "scope": "رموز التصميم والمتغيرات"
-    },
-    {
-     "title": "Material Design 3 — البنية والتخطيط",
-     "url": "https://m3.material.io/foundations/designing/structure",
-     "scope": "بنية الشاشات والتجميع والمسافات"
     }
    ]
   },
@@ -1238,11 +1072,6 @@
     "كيف تعرض عملك"
    ],
    "refs": [
-    {
-     "title": "WCAG 2.2 — إرشادات الوصول",
-     "url": "https://www.w3.org/TR/WCAG22/",
-     "scope": "الوصولية كمرجع شامل: التباين والنص والحركة واللمس"
-    },
     {
      "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
@@ -1389,11 +1218,6 @@
    ],
    "refs": [
     {
-     "title": "Kdenlive — الدليل",
-     "url": "https://docs.kdenlive.org/",
-     "scope": "القص والخط الزمني ومزج الصوت"
-    },
-    {
      "title": "Shotcut — دروس رسمية",
      "url": "https://shotcut.org/tutorials/",
      "scope": "القص والتصدير بإعدادات واضحة"
@@ -1538,14 +1362,9 @@
    ],
    "refs": [
     {
-     "title": "أدوبي — لوحة Pathfinder",
-     "url": "https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html",
-     "scope": "الدمج والطرح والتقاطع بين الأشكال"
-    },
-    {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+     "title": "Creative Bloq — خمسة أنواع للشعار",
+     "url": "https://www.creativebloq.com/features/the-5-basic-types-of-logo-and-how-to-use-them",
+     "scope": "أنواع الشعارات واستخدام كل نوع"
     }
    ]
   },
@@ -1561,11 +1380,6 @@
     "العين تحكم"
    ],
    "refs": [
-    {
-     "title": "أدوبي — أداة القلم في إلستريتور",
-     "url": "https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html",
-     "scope": "الرسم بالمسار والنقاط والمقابض"
-    },
     {
      "title": "أدوبي — لوحة Pathfinder",
      "url": "https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html",
@@ -1589,11 +1403,6 @@
      "title": "أدوبي — لوحة Pathfinder",
      "url": "https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html",
      "scope": "الدمج والطرح والتقاطع بين الأشكال"
-    },
-    {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
     }
    ]
   },
@@ -1611,14 +1420,9 @@
    ],
    "refs": [
     {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
-    },
-    {
-     "title": "Scribus — المساعدة الرسمية",
-     "url": "https://wiki.scribus.net/canvas/Help:TOC",
-     "scope": "الصفحات الرئيسية والهوامش والتصدير على برنامج مفتوح المصدر"
+     "title": "Canva — دليل العلامة: إيه اللي يتضمنه",
+     "url": "https://www.canva.com/docs/brand-guidelines/",
+     "scope": "محتويات دليل العلامة"
     }
    ]
   },
@@ -1634,11 +1438,6 @@
     "الأشياء ذات الأبعاد"
    ],
    "refs": [
-    {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
-    },
     {
      "title": "Scribus — المساعدة الرسمية",
      "url": "https://wiki.scribus.net/canvas/Help:TOC",
@@ -1685,11 +1484,6 @@
      "title": "Affinity Publisher — الدليل الرسمي",
      "url": "https://affinity.help/publisher2/English.lproj/index.html",
      "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
-    },
-    {
-     "title": "Scribus — المساعدة الرسمية",
-     "url": "https://wiki.scribus.net/canvas/Help:TOC",
-     "scope": "الصفحات الرئيسية والهوامش والتصدير على برنامج مفتوح المصدر"
     }
    ]
   },
@@ -1709,11 +1503,6 @@
      "title": "PDF/X (ويكيبيديا)",
      "url": "https://en.wikipedia.org/wiki/PDF/X",
      "scope": "معيار PDF للطباعة"
-    },
-    {
-     "title": "أدوبي — حزمة التسليم للمطبعة",
-     "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
-     "scope": "تجميع الملف والخطوط والصور للتسليم"
     }
    ]
   },
@@ -1759,9 +1548,9 @@
      "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
     },
     {
-     "title": "Blackmagic — تدريب DaVinci Resolve",
-     "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
-     "scope": "التصيير والإضاءة والكاميرا في برنامج مجاني"
+     "title": "Blender — التحويل والمحاور",
+     "url": "https://docs.blender.org/manual/en/latest/scene_layout/object/editing/transform/index.html",
+     "scope": "التحويل والمحاور في Blender"
     }
    ]
   },
@@ -1778,14 +1567,9 @@
    ],
    "refs": [
     {
-     "title": "Blender — الدليل الرسمي",
-     "url": "https://docs.blender.org/manual/en/latest/",
-     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
-    },
-    {
-     "title": "Blackmagic — تدريب DaVinci Resolve",
-     "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
-     "scope": "التصيير والإضاءة والكاميرا في برنامج مجاني"
+     "title": "Blender — الشبكات (Meshes)",
+     "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/index.html",
+     "scope": "بناء الشبكات والأشكال"
     }
    ]
   },
@@ -1807,9 +1591,9 @@
      "scope": "استدارة الحواف في Blender"
     },
     {
-     "title": "Blender — الدليل الرسمي",
-     "url": "https://docs.blender.org/manual/en/latest/",
-     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+     "title": "Blender — المعدّلات",
+     "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/index.html",
+     "scope": "المعدّلات غير المتلفة"
     }
    ]
   },
@@ -1832,9 +1616,9 @@
      "scope": "التصيير الفيزيائي والخامات"
     },
     {
-     "title": "Blender — الدليل الرسمي",
-     "url": "https://docs.blender.org/manual/en/latest/",
-     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+     "title": "Blender — الخامات",
+     "url": "https://docs.blender.org/manual/en/latest/render/materials/index.html",
+     "scope": "الخامات وخصائصها"
     }
    ]
   },
@@ -1876,14 +1660,9 @@
    ],
    "refs": [
     {
-     "title": "Blender — الدليل الرسمي",
-     "url": "https://docs.blender.org/manual/en/latest/",
-     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
-    },
-    {
-     "title": "Magnum — ابدأ في التصوير",
-     "url": "https://www.magnumphotos.com/theory-and-practice/get-started-in-photography/",
-     "scope": "التكوين والضوء والكاميرا"
+     "title": "Blender — الكاميرات",
+     "url": "https://docs.blender.org/manual/en/latest/render/cameras.html",
+     "scope": "الكاميرا والعدسة في Blender"
     }
    ]
   },
@@ -1909,6 +1688,11 @@
      "title": "Blender — الدليل الرسمي",
      "url": "https://docs.blender.org/manual/en/latest/",
      "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+    },
+    {
+     "title": "Blender — محرك Cycles",
+     "url": "https://docs.blender.org/manual/en/latest/render/cycles/index.html",
+     "scope": "التصيير بمحرك Cycles"
     }
    ]
   },
@@ -1926,14 +1710,9 @@
    ],
    "refs": [
     {
-     "title": "Blender — الدليل الرسمي",
-     "url": "https://docs.blender.org/manual/en/latest/",
-     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
-    },
-    {
-     "title": "أدوبي — المفاتيح في أفتر إفكتس",
-     "url": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-keyframes/setting-selecting-deleting-keyframes.html",
-     "scope": "إنشاء المفاتيح وتحديدها وتحريرها"
+     "title": "Blender — التحريك والربط",
+     "url": "https://docs.blender.org/manual/en/latest/animation/index.html",
+     "scope": "التحريك والمفاتيح في Blender"
     }
    ]
   },
@@ -1977,11 +1756,6 @@
      "title": "أنواع الأضواء في دليل Blender",
      "url": "https://docs.blender.org/manual/en/latest/render/lights/light_object.html",
      "scope": "أنواع الأضواء في Blender"
-    },
-    {
-     "title": "Blender — الدليل الرسمي",
-     "url": "https://docs.blender.org/manual/en/latest/",
-     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
     }
    ]
   },
@@ -1998,14 +1772,9 @@
    ],
    "refs": [
     {
-     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
-     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
-     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
-    },
-    {
-     "title": "Refactoring UI — مبادئ الواجهة البصرية",
-     "url": "https://refactoringui.com/",
-     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+     "title": "IxDF — التراتب البصري",
+     "url": "https://www.interaction-design.org/literature/topics/visual-hierarchy",
+     "scope": "التراتب البصري وقراءة العمل"
     }
    ]
   },
@@ -2020,18 +1789,7 @@
     "الاختبار الحاسم",
     "ابحث عن الكسر"
    ],
-   "refs": [
-    {
-     "title": "أدوبي — لوحة Pathfinder",
-     "url": "https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html",
-     "scope": "الدمج والطرح والتقاطع بين الأشكال"
-    },
-    {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
-    }
-   ]
+   "refs": []
   },
   "analysis-3": {
    "track": "analysis",
@@ -2045,11 +1803,6 @@
     "ملاحظة تُنفَّذ"
    ],
    "refs": [
-    {
-     "title": "Apple HIG — التخطيط",
-     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
-     "scope": "تخطيط الشاشة والتنقل والأزرار والحالات والمناطق الآمنة"
-    },
     {
      "title": "WCAG 2.2 — إرشادات الوصول",
      "url": "https://www.w3.org/TR/WCAG22/",
@@ -2099,9 +1852,9 @@
      "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
     },
     {
-     "title": "Blackmagic — تدريب DaVinci Resolve",
-     "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
-     "scope": "التصيير والإضاءة والكاميرا في برنامج مجاني"
+     "title": "Blender — الخامات",
+     "url": "https://docs.blender.org/manual/en/latest/render/materials/index.html",
+     "scope": "الخامات وخصائصها"
     }
    ]
   },
@@ -2120,11 +1873,6 @@
      "title": "أدوبي — حزمة التسليم للمطبعة",
      "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
      "scope": "تجميع الملف والخطوط والصور للتسليم"
-    },
-    {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
     }
    ]
   },
@@ -2141,14 +1889,9 @@
    ],
    "refs": [
     {
-     "title": "أدوبي — حزمة التسليم للمطبعة",
-     "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
-     "scope": "تجميع الملف والخطوط والصور للتسليم"
-    },
-    {
-     "title": "web.dev — تعلّم التصميم",
-     "url": "https://web.dev/learn/design/",
-     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
+     "title": "فيجما — تنظيم الملفات والمجلدات",
+     "url": "https://www.figma.com/best-practices/team-file-organization/",
+     "scope": "تنظيم ملفات الفريق وتسميتها"
     }
    ]
   },
@@ -2188,14 +1931,9 @@
    ],
    "refs": [
     {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
-    },
-    {
-     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
-     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
-     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
+     "title": "AIGA — نماذج التسعير",
+     "url": "https://www.aiga.org/resources/pricing-models-for-design-firms-and-agencies",
+     "scope": "نماذج تسعير العمل التصميمي"
     }
    ]
   },
@@ -2213,14 +1951,9 @@
    ],
    "refs": [
     {
-     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
-     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
-     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
-    },
-    {
-     "title": "Affinity Publisher — الدليل الرسمي",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+     "title": "Nielsen Norman — نقد التصميم",
+     "url": "https://www.nngroup.com/articles/design-critiques/",
+     "scope": "تقديم النقد واستقباله"
     }
    ]
   },
@@ -2261,14 +1994,9 @@
    ],
    "refs": [
     {
-     "title": "أدوبي — إنتاج PDF جاهز للمطبعة",
-     "url": "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
-     "scope": "PDF/X والنزف والألوان"
-    },
-    {
-     "title": "web.dev — تعلّم التصميم",
-     "url": "https://web.dev/learn/design/",
-     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
+     "title": "web.dev — كثافة البكسل وواصفات الكثافة",
+     "url": "https://web.dev/articles/codelab-density-descriptors",
+     "scope": "بكسل الجهاز وكثافته"
     }
    ]
   },
@@ -2289,11 +2017,6 @@
      "title": "أدوبي — فحص Preflight في إنديزاين",
      "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/configure-and-use-the-preflight-panel.html",
      "scope": "فحص الملف قبل الطبع وتصحيح الأخطاء"
-    },
-    {
-     "title": "Scribus — المساعدة الرسمية",
-     "url": "https://wiki.scribus.net/canvas/Help:TOC",
-     "scope": "الصفحات الرئيسية والهوامش والتصدير على برنامج مفتوح المصدر"
     }
    ]
   },
@@ -2314,11 +2037,6 @@
      "title": "مؤشرات الويب الأساسية (web.dev)",
      "url": "https://web.dev/articles/vitals",
      "scope": "مؤشرات أداء الصفحة"
-    },
-    {
-     "title": "web.dev — تعلّم التصميم",
-     "url": "https://web.dev/learn/design/",
-     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
     }
    ]
   },
@@ -2562,19 +2280,19 @@
      "scope": "التصدير والإعدادات"
     },
     {
-     "title": "Blackmagic — تدريب DaVinci Resolve (البديل المجاني)",
+     "title": "Blackmagic — تدريب DaVinci Resolve (مسار مجاني للتحريك، مش مكافئ لأفتر)",
      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
-     "scope": "بديل مجاني للموشن والتصيير"
+     "scope": "التحريك والمنحنيات في Resolve/Fusion مع حدود التكافؤ"
     },
     {
-     "title": "Blender — الدليل الرسمي (موشن و3D مجاني)",
+     "title": "Blender — الدليل الرسمي (موشن ثلاثي الأبعاد، مش بديل لأفتر)",
      "url": "https://docs.blender.org/manual/en/latest/",
-     "scope": "بديل مجاني للموشن و3D"
+     "scope": "الموشن ثلاثي الأبعاد في Blender"
     },
     {
-     "title": "Natron — التوثيق (بديل مفتوح المصدر للأفتر)",
+     "title": "Natron — التوثيق (تركيب بالعُقد، مش بديل مطابق)",
      "url": "https://natrongithub.github.io/",
-     "scope": "بديل مفتوح المصدر للموشن"
+     "scope": "التركيب بالعُقد في Natron"
     }
    ]
   },
@@ -2601,9 +2319,9 @@
      "scope": "القص والترجمة والنص"
     },
     {
-     "title": "كاب كات — المفاتيح في نسخة الكمبيوتر",
+     "title": "كاب كات — المفاتيح (مرجع نسخة الكمبيوتر: أسماء الهاتف بتختلف)",
      "url": "https://www.capcut.com/help/keyframes-in-capcut-pc",
-     "scope": "المفاتيح في المونتاج"
+     "scope": "المفاتيح في كاب كات مع اختلاف أسماء نسخة الهاتف"
     },
     {
      "title": "Kdenlive — الدليل (بديل مجاني مفتوح المصدر)",

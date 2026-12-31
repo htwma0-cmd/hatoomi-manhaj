@@ -123,9 +123,8 @@
 @end الورق طول ودقة، والشاشة بكسلات
 @end ضعف الكثافة يكفي غالباً
 @end رتب من جديد ولا تمط
-@src أدوبي — إنتاج PDF جاهز للمطبعة | https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html
-@src web.dev — تعلّم التصميم | https://web.dev/learn/design/
 
+@src web.dev — كثافة البكسل وواصفات الكثافة | https://web.dev/articles/codelab-density-descriptors
 @lesson قراءة مواصفات المطبعة | 8 | layout
 @goal تفهم علامات الطباعة وترتيب الصفحات
 @goal تحول ورقة مواصفات إلى ملف صحيح
@@ -187,7 +186,6 @@
 @end اجمع الأحبار الأربعة
 @end صفحات مفردة وعلامات عند الطلب
 @src أدوبي — فحص Preflight في إنديزاين | https://helpx.adobe.com/indesign/desktop/print/preflight/configure-and-use-the-preflight-panel.html
-@src Scribus — المساعدة الرسمية | https://wiki.scribus.net/canvas/Help:TOC
 
 @lesson الأداء | 8 | images
 @goal تضع حداً لوزن الصفحة وتلتزم به
@@ -248,7 +246,6 @@
 @end المقاس الصحيح قبل الضغط
 @end قِس ثم أصلح الأثقل
 @src مؤشرات الويب الأساسية (web.dev) | https://web.dev/articles/vitals
-@src web.dev — تعلّم التصميم | https://web.dev/learn/design/
 
 @lesson أساسيات الويب للمصمم | 9 | lab
 @goal تقرأ صفحة HTML وCSS بسيطة وتعدلها

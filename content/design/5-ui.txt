@@ -64,7 +64,6 @@
 @end اسأل عن آخر مرة
 @end مهمة أولى واحدة لكل شاشة
 @src مقابلات المستعملين (مجموعة نيلسن نورمان) | https://www.nngroup.com/articles/user-interviews/
-@src Nielsen Norman — عشرة مبادئ للاستخدام | https://www.nngroup.com/articles/ten-usability-heuristics/
 
 @lesson مسار المستعمل | 8 | layout
 @goal ترسم مسار مهمة من بدايتها إلى نهايتها
@@ -128,7 +127,6 @@
 @end كل خطوة تُسأل: ماذا لو فشلت؟
 @end اطلب المعلومة وقت فائدتها
 @src رسم مسارات المستعمل (مجموعة نيلسن نورمان) | https://www.nngroup.com/articles/user-journeys-vs-user-flows/
-@src Nielsen Norman — عشرة مبادئ للاستخدام | https://www.nngroup.com/articles/ten-usability-heuristics/
 
 @lesson توزيع المعلومات | 8 | layout
 @goal تجمع المحتوى في أقسام يتوقعها الناس
@@ -191,7 +189,6 @@
 @end البطاقات تكشف الترتيب والأسماء
 @end الاسم الواضح أهم من عدد العناصر
 @src فرز البطاقات (مجموعة نيلسن نورمان) | https://www.nngroup.com/articles/card-sorting-definition/
-@src Material Design 3 — البنية والتخطيط | https://m3.material.io/foundations/designing/structure
 
 @lesson الهيكل السلكي | 7 | layout
 @goal ترسم شاشة بمستطيلات قبل الألوان والخطوط
@@ -245,9 +242,8 @@
 @end ورقة ثم رمادي ثم نموذج يُضغط
 @end الدقة على قدر السؤال
 @end نص حقيقي من أول رسم
-@src web.dev — تعلّم التصميم | https://web.dev/learn/design/
-@src Apple HIG — التخطيط | https://developer.apple.com/design/human-interface-guidelines/layout
 
+@src Nielsen Norman — كيف ترسم إطارًا سلكيًا | https://www.nngroup.com/articles/draw-wireframe-even-if-you-cant-draw/
 @lesson الحالات الخمس | 8 | layout
 @goal تصمم الشاشة وهي فارغة وتحمّل ومخطئة
 @goal تكتب رسالة خطأ تنقذ المستعمل
@@ -513,7 +509,6 @@
 @end اليومي ظاهر والنادر مخفي
 @end الرجوع إلى المكان نفسه
 @src القوائم المخفية وأثرها (مجموعة نيلسن نورمان) | https://www.nngroup.com/articles/hamburger-menus/
-@src Apple HIG — التخطيط | https://developer.apple.com/design/human-interface-guidelines/layout
 
 @lesson الوصولية | 9 | layout
 @goal تفحص شاشة بلوحة المفاتيح وقارئ الشاشة
@@ -716,7 +711,6 @@
 @end الاسم يصف العمل لا الشكل
 @end ابدأ مما تكرر
 @src رموز التصميم (ماتيريال 3) | https://m3.material.io/foundations/design-tokens/overview
-@src Material Design 3 — البنية والتخطيط | https://m3.material.io/foundations/designing/structure
 
 @lesson مشروع: إصلاح شاشة معطوبة | 12 | layout
 @goal تطبق المسار كله على شاشة واحدة من الفحص إلى الاختبار
@@ -785,5 +779,4 @@
 @end ابدأ بالمهمة لا بالألوان
 @end مشكلة وتغيير ودليل
 @end لا رقم لم تقسه
-@src WCAG 2.2 — إرشادات الوصول | https://www.w3.org/TR/WCAG22/
 @src Nielsen Norman — عشرة مبادئ للاستخدام | https://www.nngroup.com/articles/ten-usability-heuristics/

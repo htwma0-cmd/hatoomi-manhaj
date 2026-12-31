@@ -62,7 +62,6 @@
 @end احسب مرة وارتح في كل الصفحة
 @end اكسرها مرة واحدة لسبب
 @src web.dev — تعلّم التصميم | https://web.dev/learn/design/
-@src MDN — شبكة CSS | https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
 
 @lesson نظام المسافات | 7 | layout
 @goal تستعمل سلم مسافات بدل أرقام عشوائية
@@ -123,7 +122,6 @@
 @end الداخل أصغر من الخارج
 @end علاقة واحدة تعني مسافة واحدة
 @src web.dev — تعلّم التصميم | https://web.dev/learn/design/
-@src Material Design 3 — البنية والتخطيط | https://m3.material.io/foundations/designing/structure
 
 @lesson المحاذاة ونقاط الارتكاز | 7 | layout
 @goal تقلل خطوط المحاذاة في الصفحة
@@ -181,7 +179,6 @@
 @end خط ارتكاز واحد يحمل الصفحة
 @end عدّل بالعين بعد الحساب
 @src web.dev — تعلّم التصميم | https://web.dev/learn/design/
-@src Refactoring UI — مبادئ الواجهة البصرية | https://refactoringui.com/
 
 @lesson الالتفاف ونقاط الكسر | 8 | layout
 @goal تقرر متى تتغير الصفحة حسب المحتوى
@@ -296,7 +293,6 @@
 @end بكسلات = مم ÷ 25.4 × الكثافة
 @end أعد الترتيب ولا تمط
 @src أدوبي — إنتاج PDF جاهز للمطبعة | https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html
-@src Affinity Publisher — الدليل الرسمي | https://affinity.help/publisher2/English.lproj/index.html
 
 @lesson التصميم المتجاوب | 8 | layout
 @goal تبدأ من الشاشة الصغيرة والمحتوى الأهم
@@ -419,9 +415,8 @@
 @end الصفحتان وحدة واحدة
 @end إيقاع: قوي، كثيف، هادئ
 @end المدبس يقبل القسمة على 4
-@src Scribus — المساعدة الرسمية | https://wiki.scribus.net/canvas/Help:TOC
-@src Affinity Publisher — الدليل الرسمي | https://affinity.help/publisher2/English.lproj/index.html
 
+@src Scribus — الصفحات الرئيسية والهوامش | https://wiki.scribus.net/canvas/Help:Manual_Masterpages
 @lesson تخطيط الواجهات | 8 | layout
 @goal تختار نمط شاشة حسب المهمة
 @goal ترتب الشاشة حول فعل واحد رئيسي
@@ -480,7 +475,6 @@
 @end جملة واحدة تصف عمل الشاشة
 @end فعل رئيسي واحد
 @end أربع حالات لا حالة
-@src Apple HIG — التخطيط | https://developer.apple.com/design/human-interface-guidelines/layout
 @src Material Design 3 — البنية والتخطيط | https://m3.material.io/foundations/designing/structure
 
 @lesson الاتساق والتكرار | 7 | layout
@@ -597,5 +591,3 @@
 @end نظام واحد ووسيطان
 @end السبب المكتوب نصف العمل
 @end انتهت المسارات الأربعة الأولى. عملك هذا أول قطعة في معرضك
-@src Affinity Publisher — الدليل الرسمي | https://affinity.help/publisher2/English.lproj/index.html
-@src Apple HIG — التخطيط | https://developer.apple.com/design/human-interface-guidelines/layout
