@@ -10,15 +10,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="حتومي">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/favicon.ico?v=1.6.9.115" sizes="any">
-<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=1.6.9.115">
-<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=1.6.9.115">
+<link rel="icon" href="/favicon.ico?v=1.6.9.116" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=1.6.9.116">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=1.6.9.116">
 <title>حتومي</title>
 <script id="r105-sw-msg-early">(function(){try{if(!('serviceWorker' in navigator))return;navigator.serviceWorker.addEventListener('message',function(e){try{if(e&&e.data&&e.data.type==='HATOOMI_DOC_UPDATED'){window.__hatoomiDocUpdated=true;window.__hatoomiSwUpdated=true;if(e.data.tag)window.__hatoomiDocTag=String(e.data.tag);if(typeof window.__hatSwUpdSync==='function')window.__hatSwUpdSync();}}catch(_){}});}catch(_){}})();</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style id="w25-gate-css">#app>.pin-wrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px 20px}</style>
-<link rel="stylesheet" href="/fonts.css?v=1.6.9.115" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
-<link rel="stylesheet" href="/components.css?v=1.6.9.115" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
+<link rel="stylesheet" href="/fonts.css?v=1.6.9.116" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
+<link rel="stylesheet" href="/components.css?v=1.6.9.116" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
 <style id="ds-tokens">
 /* ============================================================
    Hatoomi design tokens. Values only: no element or page is styled here.
@@ -1769,7 +1769,7 @@ html.desk-on .qread.on{color:var(--on-primary,#fff)}
 html:not(.light) .qread.on{color:#04150e}
 .qed-note{font-family:var(--font-ui,inherit);font-size:13px;line-height:1.7;text-align:center;margin:0 0 12px}
 html.light .v94-act.primary{color:#fff}
-</style><link rel="stylesheet" href="/desktop.css?v=1.6.9.115" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
+</style><link rel="stylesheet" href="/desktop.css?v=1.6.9.116" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
 /* ============================================================
    The shell of Hatoomi: where you are, what belongs here, and the way to every other place.
    Needs tokens.css and desktop.css. index.html carries a copy of this file inside
@@ -1826,7 +1826,7 @@ html.light .v94-act.primary{color:#fff}
     { id: 'learn', name: 'تعلّم', go: go('learning'), parts: [
       ['', [['learning', 'كل المجالات', go('learning')]]],
       ['اللغات', [['german', 'الألمانية', go('german')], ['english', 'الإنجليزية', english('trainer')]]],
-      ['المناهج', [['d:course', 'منهج التصميم', function (H) { H.courseGo('design'); }], ['r:course', 'منهج البحث العلمي', function (H) { H.courseGo('research'); }], ['r:learn', 'مستويات البحث', res('learn')], ['r:papers', 'اقرأ معي', res('papers')], ['r:plan', 'خطة ١٢ أسبوع', res('plan')]]],
+      ['المناهج', [['d:course', 'منهج التصميم', function (H) { H.courseGo('design'); }], ['r:course', 'منهج البحث العلمي', function (H) { H.courseGo('research'); }], ['r:plan', 'خطة ١٢ أسبوع', res('plan')]]],
       ['تثبيت', [['cards', 'البطاقات', go('cards')]]]] },
     { id: 'create', name: 'أبدع', go: lab('lessons'), parts: [
       ['', [['d:lessons', 'الاستوديو والدروس', lab('lessons')]]],
@@ -1859,7 +1859,15 @@ html.light .v94-act.primary{color:#fff}
   function places(w) { return w.parts.reduce(function (all, p) { return all.concat(p[1]); }, []); }
   /* 1.6.9.74: the strip under the top bar holds the main tabs only (fewer, no duplicates); the rest stays in the map and the hub */
   var STRIP_PLACES = { quran: ['q:hub', 'q:mushaf', 'q:tashmi', 'q:hifz', 'q:manhaj', 'q:progress'] };
+  /* 1.6.9.116: جوه صفحة لغة، الشريط يعرض اللغات بس — ما يطلّعش المتعلّم من الألمانية لبند مش لغوي */
+  var STRIP_BY_VIEW = { german: ['german', 'english'], english: ['english', 'german'] };
   function stripPlaces(w) {
+    var lv = null;
+    try { lv = STRIP_BY_VIEW[here.view]; } catch (e) { lv = null; }
+    if (lv) {
+      var only = places(w).filter(function (p) { return lv.indexOf(p[0]) >= 0; });
+      if (only.length) return only;
+    }
     var ids = STRIP_PLACES[w.id]; if (!ids) return places(w);
     var all = places(w), out = [];
     ids.forEach(function (id) { var f = all.filter(function (p) { return p[0] === id; })[0]; if (f) out.push(f); });
@@ -2299,7 +2307,7 @@ html.light .v94-act.primary{color:#fff}
   function scrolled() { var d = window.pageYOffset > 8; if (d !== wasDown) { wasDown = d; root.classList.toggle('mad-down', d); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.Madar = { sync: sync, hour: hour, state: function () { return { mode: mode, slow: slow, moving: !!to, dpr: cv && W ? cv.width / W : 0 }; } };
-})();</script><script src="/components.js?v=1.6.9.115" defer></script>
+})();</script><script src="/components.js?v=1.6.9.116" defer></script>
 <style id="v161-tsh">
 /* v1.6.1 — شاشة التسميع بنفس صفحة المصحف العادية: نفس الإطار والأبعاد وصورة الصفحة الحقيقية */
 /* v1.6.5 — الكلمات المتحركة رجعت ظاهرة فوق + زر إخفاء/إظهار الصفحة + كل الأزرار فوق وتشتغل بلمسة */
@@ -3489,7 +3497,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
    ============================================================ */
 const APP_VERSION = 'v1.6.9';
 /* Wave 2.5: مصدر واحد لرقم البناء (SemVer + هاش + تاريخ) — يظهر في التذييل والإعدادات */
-const HATOOMI_BUILD = { version: '1.6.9.115', build: 115, hash: '1.6.9.115', date: '2026-12-31' };
+const HATOOMI_BUILD = { version: '1.6.9.116', build: 116, hash: '1.6.9.116', date: '2026-12-31' };
 const APP_STAMP = 'نسخة ' + String(HATOOMI_BUILD.version).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
 window.HATOOMI_BUILD = HATOOMI_BUILD;
 const APP_BUILD = HATOOMI_BUILD.hash; /* رقم البناء الحالي — يظهر في تذييل الصفحات (r23) */
@@ -16860,13 +16868,18 @@ else if(v === 'design' && r.ds) seg.push(r.ds);
 else if(v === 'research'){ if(r.rt) seg.push(r.rt); if(r.rc) seg.push(r.rc); if(r.rs) seg.push(r.rs); }
 var q = [];
 var add = function(k, val){ if(val === undefined || val === null || val === '') return; q.push(k + '=' + encodeURIComponent(String(val))); };
+/* 1.6.9.116: البارامتر يظهر في الرابط في شاشته بس — كان الصفحة والتجويد والألمانية بيتكرّروا على كل مسار */
+if(v === 'quran'){
 if(r.m && r.m !== 'page') add('m', r.m);
 if(r.p && r.p !== 1) add('p', r.p);
-if(v === 'quran'){ add('ms', r.ms); if(r.mc != null && r.mc !== '') add('mc', r.mc); if(r.mj != null && r.mj !== '') add('mj', r.mj); }
-add('ut', r.ut); if(r.uc != null && r.uc !== '') add('uc', r.uc); add('tjt', r.tjt); add('so', r.so);
+add('ms', r.ms); if(r.mc != null && r.mc !== '') add('mc', r.mc); if(r.mj != null && r.mj !== '') add('mj', r.mj);
+add('tjt', r.tjt);
+}
+if(v === 'usage'){ add('ut', r.ut); if(r.uc != null && r.uc !== '') add('uc', r.uc); }
+add('so', r.so);
 if(r.fr) add('fr', r.fr);
 if(r.c) add('c', 1);
-if(r.de && typeof r.de === 'object'){ add('dv', r.de.view); add('dl', r.de.level); add('dh', r.de.lesson); add('dt', r.de.tab); }
+if(v === 'german' && r.de && typeof r.de === 'object'){ add('dv', r.de.view); add('dl', r.de.level); add('dh', r.de.lesson); add('dt', r.de.tab); }
 return '#/' + seg.filter(function(x){ return x !== ''; }).map(function(x){ return encodeURIComponent(x); }).join('/') + (q.length ? '?' + q.join('&') : '');
 }catch(e){ return ''; }
 }
