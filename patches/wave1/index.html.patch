@@ -1,45 +1,53 @@
 --- a/index.html
 +++ b/index.html
-@@ -9,15 +9,15 @@
+@@ -2,6 +2,7 @@
+ <html lang="ar" dir="rtl">
+ <head>
+ <meta charset="utf-8">
++<script id="r115-deeplink-early">try{var _hdl=String(location.hash||"");if(_hdl.indexOf("#/")===0)window.__hatDeepLink=_hdl;}catch(e){}</script>
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+ <meta name="theme-color" content="#3559D8">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+@@ -9,15 +10,15 @@
  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
  <meta name="apple-mobile-web-app-title" content="حتومي">
  <link rel="manifest" href="/manifest.webmanifest">
 -<link rel="icon" href="/favicon.ico?v=1.6.9.110" sizes="any">
 -<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=1.6.9.110">
 -<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=1.6.9.110">
-+<link rel="icon" href="/favicon.ico?v=1.6.9.114" sizes="any">
-+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=1.6.9.114">
-+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=1.6.9.114">
++<link rel="icon" href="/favicon.ico?v=1.6.9.115" sizes="any">
++<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=1.6.9.115">
++<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=1.6.9.115">
  <title>حتومي</title>
  <script id="r105-sw-msg-early">(function(){try{if(!('serviceWorker' in navigator))return;navigator.serviceWorker.addEventListener('message',function(e){try{if(e&&e.data&&e.data.type==='HATOOMI_DOC_UPDATED'){window.__hatoomiDocUpdated=true;window.__hatoomiSwUpdated=true;if(e.data.tag)window.__hatoomiDocTag=String(e.data.tag);if(typeof window.__hatSwUpdSync==='function')window.__hatSwUpdSync();}}catch(_){}});}catch(_){}})();</script>
  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
  <style id="w25-gate-css">#app>.pin-wrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px 20px}</style>
 -<link rel="stylesheet" href="/fonts.css?v=1.6.9.110" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
 -<link rel="stylesheet" href="/components.css?v=1.6.9.110" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
-+<link rel="stylesheet" href="/fonts.css?v=1.6.9.114" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
-+<link rel="stylesheet" href="/components.css?v=1.6.9.114" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
++<link rel="stylesheet" href="/fonts.css?v=1.6.9.115" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
++<link rel="stylesheet" href="/components.css?v=1.6.9.115" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()">
  <style id="ds-tokens">
  /* ============================================================
     Hatoomi design tokens. Values only: no element or page is styled here.
-@@ -1768,7 +1768,7 @@
+@@ -1768,7 +1769,7 @@
  html:not(.light) .qread.on{color:#04150e}
  .qed-note{font-family:var(--font-ui,inherit);font-size:13px;line-height:1.7;text-align:center;margin:0 0 12px}
  html.light .v94-act.primary{color:#fff}
 -</style><link rel="stylesheet" href="/desktop.css?v=1.6.9.110" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
-+</style><link rel="stylesheet" href="/desktop.css?v=1.6.9.114" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
++</style><link rel="stylesheet" href="/desktop.css?v=1.6.9.115" media="print" onload="this.media='all';window.__w25Css&&window.__w25Css()"><script id="desktopjs-inline">
  /* ============================================================
     The shell of Hatoomi: where you are, what belongs here, and the way to every other place.
     Needs tokens.css and desktop.css. index.html carries a copy of this file inside
-@@ -2298,7 +2298,7 @@
+@@ -2298,7 +2299,7 @@
    function scrolled() { var d = window.pageYOffset > 8; if (d !== wasDown) { wasDown = d; root.classList.toggle('mad-down', d); } }
    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
    window.Madar = { sync: sync, hour: hour, state: function () { return { mode: mode, slow: slow, moving: !!to, dpr: cv && W ? cv.width / W : 0 }; } };
 -})();</script><script src="/components.js?v=1.6.9.110" defer></script>
-+})();</script><script src="/components.js?v=1.6.9.114" defer></script>
++})();</script><script src="/components.js?v=1.6.9.115" defer></script>
  <style id="v161-tsh">
  /* v1.6.1 — شاشة التسميع بنفس صفحة المصحف العادية: نفس الإطار والأبعاد وصورة الصفحة الحقيقية */
  /* v1.6.5 — الكلمات المتحركة رجعت ظاهرة فوق + زر إخفاء/إظهار الصفحة + كل الأزرار فوق وتشتغل بلمسة */
-@@ -3128,7 +3128,9 @@
+@@ -3128,7 +3129,9 @@
  var swUpdSync=function(){
  try{
  var waiting=!!window.__hatoomiSwUpdated || !!(swUpdReg && swUpdReg.waiting && navigator.serviceWorker && navigator.serviceWorker.controller);
@@ -50,16 +58,16 @@
  if(show){ var w=swUpdBuild(); if(w && w.style) w.style.display='flex'; }
  else if(swUpdBar && swUpdBar.style) swUpdBar.style.display='none';
  }catch(e){}
-@@ -3486,7 +3488,7 @@
+@@ -3486,7 +3489,7 @@
     ============================================================ */
  const APP_VERSION = 'v1.6.9';
  /* Wave 2.5: مصدر واحد لرقم البناء (SemVer + هاش + تاريخ) — يظهر في التذييل والإعدادات */
 -const HATOOMI_BUILD = { version: '1.6.9.110', build: 110, hash: '1.6.9.110', date: '2026-12-31' };
-+const HATOOMI_BUILD = { version: '1.6.9.114', build: 114, hash: '1.6.9.114', date: '2026-12-31' };
++const HATOOMI_BUILD = { version: '1.6.9.115', build: 115, hash: '1.6.9.115', date: '2026-12-31' };
  const APP_STAMP = 'نسخة ' + String(HATOOMI_BUILD.version).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
  window.HATOOMI_BUILD = HATOOMI_BUILD;
  const APP_BUILD = HATOOMI_BUILD.hash; /* رقم البناء الحالي — يظهر في تذييل الصفحات (r23) */
-@@ -12017,6 +12019,8 @@
+@@ -12017,6 +12020,8 @@
  else if(tshReader){ ensureTashmiPage(); if(typeof mountTashmiPage === 'function') mountTashmiPage(); }
  v9AfterRender();
  mvAfterRender(reader);
@@ -68,7 +76,19 @@
  _v9PrevKey = _pkey;
  };
  function v9Polish(){
-@@ -17226,19 +17230,45 @@
+@@ -16865,9 +16870,9 @@
+ return '#/' + seg.filter(function(x){ return x !== ''; }).map(function(x){ return encodeURIComponent(x); }).join('/') + (q.length ? '?' + q.join('&') : '');
+ }catch(e){ return ''; }
+ }
+-function hashToRoute(){
++function hashToRoute(hIn){
+ try{
+-var h = String((typeof location !== 'undefined' && location && location.hash) || '');
++var h = (typeof hIn === 'string' && hIn) ? hIn : String((typeof location !== 'undefined' && location && location.hash) || '');
+ if(h.indexOf('#/') !== 0) return null;
+ var body = h.slice(2), qi = body.indexOf('?');
+ var path = qi >= 0 ? body.slice(0, qi) : body, qs = qi >= 0 ? body.slice(qi + 1) : '';
+@@ -17226,19 +17231,47 @@
  });
  }catch(e){}
  var bootY = 0, bootHist = null, bootRestored = false;
@@ -96,7 +116,9 @@
 +   (٢) المسار المحفوظ من آخر جلسة بيغلب الرابط. الاتنين بيتحلّوا هنا: الرابط هو الحاكم. */
 +function dlApply(){
 +try{
-+var r = __dlRoute || hashToRoute();
++var r = null;
++try{ if(window.__hatDeepLink){ r = hashToRoute(window.__hatDeepLink); window.__hatDeepLink = ''; } }catch(e){ r = null; }
++if(!r) r = __dlRoute || hashToRoute();
 +if(!r) return false;
 +var changed = applyRoute(r, false);
 +__dlRoute = null;
@@ -114,7 +136,7 @@
  if(!hasHist) { if(bootY > 0) restoreScroll(bootY); saveRouteNow(); return; }
  try{
  var cur = history.state;
-@@ -25572,6 +25602,10 @@
+@@ -25572,6 +25605,10 @@
    if(OFL.all){ OFL.all.cancel = true; }
    Object.keys(OFL.runs).forEach(function(id){ oflCancel(id); });
  }
