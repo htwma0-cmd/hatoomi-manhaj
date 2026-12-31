@@ -3,8 +3,8 @@
  "built_from": "course-design.json",
  "counts": {
   "lessons": 104,
-  "refs_distinct": 125,
-  "refs_total": 237,
+  "refs_distinct": 127,
+  "refs_total": 239,
   "lessons_with_less_than_two": 0
  },
  "lessons": {
@@ -2513,9 +2513,19 @@
      "scope": "PDF/X والنزف والألوان"
     },
     {
-     "title": "Affinity Publisher — الدليل الرسمي (البديل المجاني)",
-     "url": "https://affinity.help/publisher2/English.lproj/index.html",
-     "scope": "بديل مجاني للمطبوعات"
+     "title": "Affinity by Canva — الدليل الرسمي للتطبيق الحالي",
+     "url": "https://affinity.help/",
+     "scope": "واجهة التطبيق الموحد للصور والفيكتور والتخطيط"
+    },
+    {
+     "title": "Canva — إعلان Affinity الجديد: مجاني للجميع (أكتوبر 2025)",
+     "url": "https://www.canva.com/newsroom/news/all-new-affinity/",
+     "scope": "حالة ترخيص Affinity بعد إطلاق Canva"
+    },
+    {
+     "title": "Scribus — الصفحات الرئيسية (دليل رسمي)",
+     "url": "https://wiki.scribus.net/canvas/Help:Manual_Masterpages",
+     "scope": "إنشاء الصفحات الرئيسية وتطبيقها في Scribus"
     },
     {
      "title": "Scribus — المساعدة (بديل مفتوح المصدر)",
