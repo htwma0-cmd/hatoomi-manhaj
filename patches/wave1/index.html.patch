@@ -68,7 +68,29 @@
  _v9PrevKey = _pkey;
  };
  function v9Polish(){
-@@ -25572,6 +25576,10 @@
+@@ -17238,7 +17242,21 @@
+ }
+ try{ var _hashR = hashToRoute(); if(_hashR && applyRoute(_hashR, false)){ bootRestored = true; bootY = 0; if(state.view !== 'quran') state.chromeless = false; } }catch(e){}
+ }catch(e){}
++/* 1.6.9.111: الرابط المباشر (#/settings/storage وأمثاله) لازم يفتح شاشته فعلاً.
++   كان فيه حالتين بيودّوا لشاشة تانية: (١) التطبيق مفتوح بالفعل فتغيير الهاش ما كانش بيعمل حاجة،
++   (٢) المسار المحفوظ من آخر جلسة بيغلب الرابط. الاتنين بيتحلّوا هنا: الرابط هو الحاكم. */
++function dlApply(){
++try{
++var r = hashToRoute();
++if(!r) return false;
++if(!applyRoute(r, false)) return false;
++try{ render(); }catch(e){}
++return true;
++}catch(e){ return false; }
++}
++try{ window.addEventListener('hashchange', function(){ try{ if(state.unlocked) dlApply(); }catch(e){} }); }catch(e){}
+ function afterUnlock(){
++try{ dlApply(); }catch(e){}
+ if(!hasHist) { if(bootY > 0) restoreScroll(bootY); saveRouteNow(); return; }
+ try{
+ var cur = history.state;
+@@ -25572,6 +25590,10 @@
    if(OFL.all){ OFL.all.cancel = true; }
    Object.keys(OFL.runs).forEach(function(id){ oflCancel(id); });
  }
