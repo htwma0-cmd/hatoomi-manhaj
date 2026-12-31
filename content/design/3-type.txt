@@ -64,6 +64,8 @@
 @end القاعدة والصواعد والكؤوس
 @end الحجم رقم الصندوق
 @end الفراغ الداخلي يحمي الحجم الصغير
+@src Practical Typography — بترتون | https://practicaltypography.com/
+@src W3C — متطلبات تخطيط النص العربي | https://www.w3.org/TR/alreq/
 
 @lesson عائلات الخطوط | 8 | layout
 @goal تفرق بين أساليب الخط العربي واللاتيني
@@ -131,6 +133,8 @@
 @end النبرة تصل قبل الكلمة
 @end اختر للوظيفة ثم للجمال
 @end الرخصة والأوزان والأرقام قبل كل شيء
+@src Practical Typography — بترتون | https://practicaltypography.com/
+@src Material Design 3 — الطباعة | https://m3.material.io/styles/typography/overview
 
 @lesson الوزن والعرض والميل | 6 | layout
 @goal تستخدم الوزن للتمييز بدل الحجم واللون
@@ -186,6 +190,8 @@
 @end اقفز درجتين في الوزن
 @end لا ميل مصطنع في العربية
 @end حمّل الأوزان التي تستعملها
+@src Material Design 3 — الطباعة | https://m3.material.io/styles/typography/overview
+@src Practical Typography — بترتون | https://practicaltypography.com/
 
 @lesson سلم الأحجام | 8 | type
 @goal تبني سلماً من حجم أساسي ونسبة
@@ -243,6 +249,7 @@
 @end ست درجات بوظائف تكفي
 @end صغّر العناوين على الهاتف لا النص
 @src مقياس الخطوط في ماتيريال 3 | https://m3.material.io/styles/typography/type-scale-tokens
+@src MDN — حجم الخط في CSS | https://developer.mozilla.org/en-US/docs/Web/CSS/font-size
 
 @lesson المسافات بين السطور والحروف | 8 | layout
 @goal تضبط ارتفاع السطر حسب الحجم والعرض واللغة
@@ -296,6 +303,7 @@
 @end العنوان الكبير نسبته أقل
 @end تباعد الحروف العربية صفر
 @src متطلبات تخطيط النص العربي (W3C) | https://www.w3.org/TR/alreq/
+@src Practical Typography — بترتون | https://practicaltypography.com/
 
 @lesson السطر والعمود والمحاذاة | 7 | layout
 @goal تختار عرض عمود مريحاً
@@ -355,6 +363,8 @@
 @end 45 إلى 75 حرفاً نقطة بداية
 @end حاذِ النص الطويل إلى البداية
 @end اكسر العنوان عند المعنى
+@src Practical Typography — بترتون | https://practicaltypography.com/
+@src W3C — متطلبات تخطيط النص العربي | https://www.w3.org/TR/alreq/
 
 @lesson الجمع بين خطين | 7 | layout
 @goal تجمع خطين بينهما فرق واضح وصفة مشتركة
@@ -415,6 +425,8 @@
 @end خط واحد أولاً
 @end فرق واضح وصلة واحدة
 @end ساوِ المظهر لا الرقم
+@src Practical Typography — بترتون | https://practicaltypography.com/
+@src Material Design 3 — الطباعة | https://m3.material.io/styles/typography/overview
 
 @lesson خصوصية العربية | 9 | layout
 @goal تتجنب أشهر ستة أخطاء في النص العربي
@@ -592,3 +604,5 @@ clamp تعطي حداً أدنى وقيمة مرنة وحداً أعلى: clamp(
 @end النص قُرئ قبل أن يُصمم
 @end أرقامك مكتوبة ويمكن مراجعتها
 @end المسار التالي: التخطيط والشبكات
+@src Practical Typography — بترتون | https://practicaltypography.com/
+@src W3C — متطلبات تخطيط النص العربي | https://www.w3.org/TR/alreq/

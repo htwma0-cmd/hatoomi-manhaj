@@ -62,6 +62,8 @@
 @end سؤال وقرار وأثر
 @end اكتب «أظن» أمام التخمين
 @end اعكس القرار لتختبره
+@src Nielsen Norman — عشرة مبادئ للاستخدام | https://www.nngroup.com/articles/ten-usability-heuristics/
+@src Refactoring UI — مبادئ الواجهة البصرية | https://refactoringui.com/
 
 @lesson تفكيك هوية | 8 | vector
 @goal تستخرج نظام هوية من قطعها المنشورة
@@ -118,6 +120,8 @@
 @end عشر قطع لا شعار واحد
 @end غطِّ الشعار واختبر
 @end خذ القاعدة واترك الشكل
+@src أدوبي — لوحة Pathfinder | https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html
+@src Affinity Publisher — الدليل الرسمي | https://affinity.help/publisher2/English.lproj/index.html
 
 @lesson تفكيك واجهة | 8 | layout
 @goal تقرأ شاشة من ترتيبها وحالاتها ونماذجها
@@ -174,6 +178,8 @@
 @end مهمة ثم شاشة
 @end ملاحظة فيها رقم أو مكان
 @end رتب حسب الأثر
+@src Apple HIG — التخطيط | https://developer.apple.com/design/human-interface-guidelines/layout
+@src WCAG 2.2 — إرشادات الوصول | https://www.w3.org/TR/WCAG22/
 
 @lesson تفكيك فيديو | 8 | video
 @goal تكتب جدول لقطات لفيديو قصير
@@ -229,6 +235,8 @@
 @end ثلاث مشاهدات
 @end جدول وفيه «العمل»
 @end ابحث عن التوقف
+@src Kdenlive — الدليل | https://docs.kdenlive.org/
+@src CapCut — دروس ومصادر | https://www.capcut.com/resource
 
 @lesson تفكيك مشهد ثلاثي الأبعاد | 8 | 3d
 @goal تستنتج مكان الأضواء والكاميرا من صورة
@@ -284,3 +292,5 @@
 @end الظل واللمعة أدلة
 @end مخطط من فوق
 @end أعد البناء لتتأكد
+@src Blender — الدليل الرسمي | https://docs.blender.org/manual/en/latest/
+@src Blackmagic — تدريب DaVinci Resolve | https://www.blackmagicdesign.com/products/davinciresolve/training

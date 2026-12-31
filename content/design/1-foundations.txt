@@ -63,6 +63,8 @@
 @end العناصر ستة: نقطة، خط، شكل، كتلة، فراغ، ملمس
 @end النص يُرى كتلة قبل أن يُقرأ
 @end الفراغ عنصر نشط، لا بقايا
+@src Refactoring UI — مبادئ الواجهة البصرية | https://refactoringui.com/
+@src Material Design 3 — الأساسات | https://m3.material.io/
 
 @lesson التباين | 8 | vector
 @goal تستخدم سبعة أنواع من التباين لا نوعاً واحداً
@@ -123,6 +125,8 @@
 @end اجعل الفرق واضحاً أو ألغه
 @end سبعة أنواع: حجم، وزن، لون، شكل، موضع، حركة، ملمس
 @end التباين ميزانية، فاصرفها على الأهم
+@src Refactoring UI — مبادئ الواجهة البصرية | https://refactoringui.com/
+@src WCAG 2.2 — الحد الأدنى للتباين | https://www.w3.org/TR/WCAG22/#contrast-minimum
 
 @lesson التراتب البصري | 8 | layout
 @goal ترتب المعلومات في ثلاث درجات واضحة قبل أن تلمس الألوان
@@ -240,6 +244,8 @@
 @end ثلاث طرق: متماثل، غير متماثل، شعاعي
 @end الثقل من المساحة والقتامة، والأثر من البعد
 @end صدّق عينك قبل زر التوسيط
+@src Refactoring UI — مبادئ الواجهة البصرية | https://refactoringui.com/
+@src Material Design 3 — الأساسات | https://m3.material.io/
 
 @lesson الإيقاع والحركة | 7 | motion
 @goal تصنع إيقاعاً بالتكرار والتدرج والتناوب
@@ -297,6 +303,8 @@
 @end تكرار ومسافة ثابتة يصنعان التوقع
 @end كسر واحد يصنع الانتباه
 @end النظرات والاتجاهات تقود العين
+@src Apple HIG — الحركة | https://developer.apple.com/design/human-interface-guidelines/motion
+@src Refactoring UI — مبادئ الواجهة البصرية | https://refactoringui.com/
 
 @lesson الفراغ | 7 | layout
 @goal تجمع وتفصل بالمسافات بدل الخطوط والإطارات
@@ -345,6 +353,8 @@
 @end داخل المجموعة أقل، وبين المجموعات أكثر بوضوح
 @end جرب المسافة قبل الخط والإطار
 @end الفراغ يخدم الرسالة ولا يضيع الصفحة
+@src Refactoring UI — مبادئ الواجهة البصرية | https://refactoringui.com/
+@src Material Design 3 — الأساسات | https://m3.material.io/
 
 @lesson قوانين الجشتالت | 9 | vector
 @goal تسمي خمسة قوانين تجمع بها العين الأشياء
@@ -465,6 +475,8 @@
 @end خمس قواعد مكتوبة خير من ذوق متقلب
 @end نوّع داخل النظام
 @end الاستثناء يحتاج معنى
+@src Refactoring UI — مبادئ الواجهة البصرية | https://refactoringui.com/
+@src Material Design 3 — الأساسات | https://m3.material.io/
 
 @lesson النسب والشبكات الأولى | 8 | layout
 @goal تستخدم الأثلاث ونظام 8 لتضع العناصر بثقة
@@ -515,6 +527,7 @@
 @end نظام 8 للمسافات، ومعه 4 للدقيق
 @end النسبة أداة وليست حجة
 @src التخطيط والمسافات (ماتيريال 3) | https://m3.material.io/foundations/layout/understanding-layout/spacing
+@src web.dev — تعلّم التصميم | https://web.dev/learn/design/
 
 @lesson مشروع: تكوين من ستة عناصر | 12 | vector
 @goal تطبق كل ما في المسار في عمل واحد
@@ -573,3 +586,5 @@
 @end وصلت من تسمية العناصر إلى عمل كامل
 @end النقد: وصف وسبب واقتراح
 @end المسار التالي: اللون
+@src Refactoring UI — مبادئ الواجهة البصرية | https://refactoringui.com/
+@src Material Design 3 — الأساسات | https://m3.material.io/

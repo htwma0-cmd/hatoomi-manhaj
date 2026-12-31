@@ -61,6 +61,8 @@
 @end التوقيت يصنع الوزن
 @end شيء واحد يبرز في كل لحظة
 @end اختر من المبادئ ولا تجمعها
+@src Apple HIG — الحركة | https://developer.apple.com/design/human-interface-guidelines/motion
+@src WCAG 2.2 — الحركة من التفاعل | https://www.w3.org/TR/WCAG22/#animation-from-interactions
 
 @lesson المدة والإيقاع | 8 | motion
 @goal تختار مدة الحركة حسب المسافة والسياق
@@ -114,6 +116,7 @@
 @end الواجهة تحت نصف ثانية
 @end الخروج أقصر من الدخول
 @src مدة الحركة في الواجهات (مجموعة نيلسن نورمان) | https://www.nngroup.com/articles/animation-duration/
+@src Apple HIG — الحركة | https://developer.apple.com/design/human-interface-guidelines/motion
 
 @lesson منحنيات التخفيف | 8 | motion
 @goal تقرأ منحنى السرعة وتختار المناسب
@@ -168,6 +171,7 @@
 @end الدخول يبطئ في آخره، والخروج يسرع
 @end ثلاثة منحنيات تكفي مشروعاً
 @src المنحنيات في CSS (شبكة مطوري موزيلا) | https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function
+@src Apple HIG — الحركة | https://developer.apple.com/design/human-interface-guidelines/motion
 
 @lesson انتقالات الواجهة | 8 | motion
 @goal تستعمل الحركة لتشرح علاقة أو نتيجة
@@ -284,6 +288,7 @@
 @end لا مؤشر تحت الثانية
 @end لا نسبة مخترعة
 @src شاشات الهيكل (مجموعة نيلسن نورمان) | https://www.nngroup.com/articles/skeleton-screens/
+@src Apple HIG — الحركة | https://developer.apple.com/design/human-interface-guidelines/motion
 
 @lesson القص والخط الزمني | 9 | video
 @goal تختار نقطة القص بسبب
@@ -344,6 +349,8 @@
 @end اقصص حين يريد المشاهد شيئاً جديداً
 @end الصوت يسبق أو يتأخر ليربط
 @end القص المستقيم هو الأصل
+@src Kdenlive — الدليل | https://docs.kdenlive.org/
+@src Shotcut — دروس رسمية | https://shotcut.org/tutorials/
 
 @lesson الصوت والمزج | 8 | video
 @goal ترتب الكلام والموسيقى والمؤثرات بطبقات
@@ -400,6 +407,7 @@
 @end اترك مساحة تحت الصفر
 @end الترخيص مع ملف المشروع
 @src مستوى الصوت في البث: توصية R128 (ويكيبيديا) | https://en.wikipedia.org/wiki/EBU_R_128
+@src Kdenlive — الدليل | https://docs.kdenlive.org/
 
 @lesson المفاتيح بعمق | 9 | motion
 @goal تبني حركة من أقل عدد مفاتيح
@@ -462,6 +470,7 @@
 @end الصفات تتداخل ولا تقف معاً
 @end الموضع والشفافية أولاً
 @src أداء الحركة في الويب (web.dev) | https://web.dev/articles/animations-guide
+@src أدوبي — المفاتيح في أفتر إفكتس | https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-keyframes/setting-selecting-deleting-keyframes.html
 
 @lesson النص على الشاشة | 8 | video
 @goal تكتب نصاً مكتوباً يُقرأ في وقته
@@ -594,3 +603,5 @@
 @end رسالة واحدة في جملة
 @end الجذب في أول ثلاث ثوانٍ
 @end اختبره بلا صوت وعلى هاتف
+@src CapCut — مركز المساعدة | https://www.capcut.com/help
+@src Shotcut — دروس رسمية | https://shotcut.org/tutorials/

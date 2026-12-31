@@ -1,0 +1,2645 @@
+{
+ "note": "خريطة الإسناد: لكل درس محاوره ومراجعه ونطاق كل مرجع. الدروس السبعة في مسار «الأدوات» فيها مرجع لكل خطوة جوه الدرس نفسه.",
+ "built_from": "course-design.json",
+ "counts": {
+  "lessons": 104,
+  "refs_distinct": 125,
+  "refs_total": 237,
+  "lessons_with_less_than_two": 0
+ },
+ "lessons": {
+  "base-1": {
+   "track": "base",
+   "track_name": "الأساسات",
+   "title": "عناصر التصميم",
+   "minutes": 7,
+   "headings": [
+    "لماذا نبدأ بالعناصر",
+    "ما الذي يفعله كل عنصر",
+    "النص أيضاً شكل"
+   ],
+   "refs": [
+    {
+     "title": "Refactoring UI — مبادئ الواجهة البصرية",
+     "url": "https://refactoringui.com/",
+     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+    },
+    {
+     "title": "Material Design 3 — الأساسات",
+     "url": "https://m3.material.io/",
+     "scope": "نظام التصميم والرموز والمكوّنات والأسطح"
+    }
+   ]
+  },
+  "base-2": {
+   "track": "base",
+   "track_name": "الأساسات",
+   "title": "التباين",
+   "minutes": 8,
+   "headings": [
+    "الفرق هو الذي يُرى",
+    "سبعة أبواب",
+    "كم نوعاً أستعمل معاً؟"
+   ],
+   "refs": [
+    {
+     "title": "Refactoring UI — مبادئ الواجهة البصرية",
+     "url": "https://refactoringui.com/",
+     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+    },
+    {
+     "title": "WCAG 2.2 — الحد الأدنى للتباين",
+     "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+     "scope": "حدود التباين بين النص والخلفية بالأرقام"
+    }
+   ]
+  },
+  "base-3": {
+   "track": "base",
+   "track_name": "الأساسات",
+   "title": "التراتب البصري",
+   "minutes": 8,
+   "headings": [
+    "الترتيب قرار قبل أن يكون شكلاً",
+    "ثلاث درجات تكفي",
+    "كيف تمشي العين"
+   ],
+   "refs": [
+    {
+     "title": "كيف يقرأ الناس على الويب، النمط F (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/",
+     "scope": "نمط المسح البصري للصفحة"
+    },
+    {
+     "title": "التراتب البصري (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+     "scope": "التراتب البصري ومعناه"
+    }
+   ]
+  },
+  "base-4": {
+   "track": "base",
+   "track_name": "الأساسات",
+   "title": "التوازن",
+   "minutes": 7,
+   "headings": [
+    "ميزان لا يُرى",
+    "ثلاث طرق",
+    "كيف توازن غير المتماثل",
+    "المركز البصري أعلى من الوسط"
+   ],
+   "refs": [
+    {
+     "title": "Refactoring UI — مبادئ الواجهة البصرية",
+     "url": "https://refactoringui.com/",
+     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+    },
+    {
+     "title": "Material Design 3 — الأساسات",
+     "url": "https://m3.material.io/",
+     "scope": "نظام التصميم والرموز والمكوّنات والأسطح"
+    }
+   ]
+  },
+  "base-5": {
+   "track": "base",
+   "track_name": "الأساسات",
+   "title": "الإيقاع والحركة",
+   "minutes": 7,
+   "headings": [
+    "الإيقاع تكرار بينه مسافات",
+    "ثلاثة أنماط",
+    "الكسر هو النبرة",
+    "خطوط لا تُرسم"
+   ],
+   "refs": [
+    {
+     "title": "Apple HIG — الحركة",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+     "scope": "مدد الحركة ومنحنياتها وانتقالات الواجهة"
+    },
+    {
+     "title": "Refactoring UI — مبادئ الواجهة البصرية",
+     "url": "https://refactoringui.com/",
+     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+    }
+   ]
+  },
+  "base-6": {
+   "track": "base",
+   "track_name": "الأساسات",
+   "title": "الفراغ",
+   "minutes": 7,
+   "headings": [
+    "نوعان من الفراغ",
+    "القاعدة الذهبية العملية",
+    "احذف الخط أولاً"
+   ],
+   "refs": [
+    {
+     "title": "Refactoring UI — مبادئ الواجهة البصرية",
+     "url": "https://refactoringui.com/",
+     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+    },
+    {
+     "title": "Material Design 3 — الأساسات",
+     "url": "https://m3.material.io/",
+     "scope": "نظام التصميم والرموز والمكوّنات والأسطح"
+    }
+   ]
+  },
+  "base-7": {
+   "track": "base",
+   "track_name": "الأساسات",
+   "title": "قوانين الجشتالت",
+   "minutes": 9,
+   "headings": [
+    "العين تجمع قبل أن تفكر",
+    "خمسة تحتاجها",
+    "حين تتعارض القوانين"
+   ],
+   "refs": [
+    {
+     "title": "مبدأ التقارب (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/gestalt-proximity/",
+     "scope": "تجمع العناصر بالمسافة"
+    },
+    {
+     "title": "مبادئ الجشتالت (مؤسسة تصميم التفاعل)",
+     "url": "https://www.interaction-design.org/literature/topics/gestalt-principles",
+     "scope": "قوانين تجميع العناصر"
+    }
+   ]
+  },
+  "base-8": {
+   "track": "base",
+   "track_name": "الأساسات",
+   "title": "الوحدة والتنوع",
+   "minutes": 7,
+   "headings": [
+    "لماذا تبدو بعض الأعمال «بيد واحدة»",
+    "اكتب قواعدك",
+    "الوحدة وحدها مملة",
+    "متى تكسر القاعدة"
+   ],
+   "refs": [
+    {
+     "title": "Refactoring UI — مبادئ الواجهة البصرية",
+     "url": "https://refactoringui.com/",
+     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+    },
+    {
+     "title": "Material Design 3 — الأساسات",
+     "url": "https://m3.material.io/",
+     "scope": "نظام التصميم والرموز والمكوّنات والأسطح"
+    }
+   ]
+  },
+  "base-9": {
+   "track": "base",
+   "track_name": "الأساسات",
+   "title": "النسب والشبكات الأولى",
+   "minutes": 8,
+   "headings": [
+    "لماذا نحتاج نسبة",
+    "قاعدة الأثلاث",
+    "نظام 8",
+    "النسبة الذهبية بلا أساطير"
+   ],
+   "refs": [
+    {
+     "title": "التخطيط والمسافات (ماتيريال 3)",
+     "url": "https://m3.material.io/foundations/layout/understanding-layout/spacing",
+     "scope": "الشبكة والمسافات في الواجهات"
+    },
+    {
+     "title": "web.dev — تعلّم التصميم",
+     "url": "https://web.dev/learn/design/",
+     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
+    }
+   ]
+  },
+  "base-10": {
+   "track": "base",
+   "track_name": "الأساسات",
+   "title": "مشروع: تكوين من ستة عناصر",
+   "minutes": 12,
+   "headings": [
+    "المطلوب",
+    "امش بهذا الترتيب",
+    "كيف تنقد نفسك"
+   ],
+   "refs": [
+    {
+     "title": "Refactoring UI — مبادئ الواجهة البصرية",
+     "url": "https://refactoringui.com/",
+     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+    },
+    {
+     "title": "Material Design 3 — الأساسات",
+     "url": "https://m3.material.io/",
+     "scope": "نظام التصميم والرموز والمكوّنات والأسطح"
+    }
+   ]
+  },
+  "color-1": {
+   "track": "color",
+   "track_name": "اللون",
+   "title": "ما هو اللون",
+   "minutes": 7,
+   "headings": [
+    "ثلاثة أبعاد",
+    "الإضاءة هي التي تحمل القراءة",
+    "اللون لا يعيش وحده"
+   ],
+   "refs": [
+    {
+     "title": "CSS Color 4 — فضاءات اللون وOKLCH",
+     "url": "https://www.w3.org/TR/css-color-4/",
+     "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
+    },
+    {
+     "title": "Material Design 3 — نظام اللون",
+     "url": "https://m3.material.io/styles/color/overview",
+     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
+    }
+   ]
+  },
+  "color-2": {
+   "track": "color",
+   "track_name": "اللون",
+   "title": "عجلة الألوان والتناسق",
+   "minutes": 8,
+   "headings": [
+    "لماذا عجلة",
+    "النسب أهم من العلاقة",
+    "المتقابلان بلا اهتزاز"
+   ],
+   "refs": [
+    {
+     "title": "CSS Color 4 — فضاءات اللون وOKLCH",
+     "url": "https://www.w3.org/TR/css-color-4/",
+     "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
+    },
+    {
+     "title": "Material Design 3 — نظام اللون",
+     "url": "https://m3.material.io/styles/color/overview",
+     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
+    }
+   ]
+  },
+  "color-3": {
+   "track": "color",
+   "track_name": "اللون",
+   "title": "أنظمة كتابة اللون",
+   "minutes": 8,
+   "headings": [
+    "ضوء أم حبر",
+    "كيف تقرأ HEX",
+    "المدى"
+   ],
+   "refs": [
+    {
+     "title": "قيمة اللون في CSS (شبكة مطوري موزيلا)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value",
+     "scope": "قيمة اللون وتمثيله في CSS"
+    },
+    {
+     "title": "CSS Color 4 — فضاءات اللون وOKLCH",
+     "url": "https://www.w3.org/TR/css-color-4/",
+     "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
+    }
+   ]
+  },
+  "color-4": {
+   "track": "color",
+   "track_name": "اللون",
+   "title": "المحايدات والدرجات",
+   "minutes": 7,
+   "headings": [
+    "أغلب التصميم رمادي",
+    "رمادي فيه نفَس",
+    "سلم من تسع درجات",
+    "الدرجات الغامقة والفاتحة"
+   ],
+   "refs": [
+    {
+     "title": "CSS Color 4 — فضاءات اللون وOKLCH",
+     "url": "https://www.w3.org/TR/css-color-4/",
+     "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
+    },
+    {
+     "title": "Material Design 3 — نظام اللون",
+     "url": "https://m3.material.io/styles/color/overview",
+     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
+    }
+   ]
+  },
+  "color-5": {
+   "track": "color",
+   "track_name": "اللون",
+   "title": "التباين والوصول",
+   "minutes": 9,
+   "headings": [
+    "لمن هذا الدرس",
+    "كيف يُقاس",
+    "حيث يقع الخطأ عادة",
+    "اللون وحده لا يكفي"
+   ],
+   "refs": [
+    {
+     "title": "الحد الأدنى للتباين، شرح WCAG 2.2",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+     "scope": "حدود التباين المقروء"
+    },
+    {
+     "title": "استعمال اللون، شرح WCAG 2.2",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+     "scope": "عدم الاعتماد على اللون وحده"
+    },
+    {
+     "title": "فاحص التباين (WebAIM)",
+     "url": "https://webaim.org/resources/contrastchecker/",
+     "scope": "قياس التباين بالأرقام"
+    },
+    {
+     "title": "عمى الألوان (المعهد الوطني للعين)",
+     "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness",
+     "scope": "أنواع عمى الألوان وأثرها"
+    }
+   ]
+  },
+  "color-6": {
+   "track": "color",
+   "track_name": "اللون",
+   "title": "معاني الألوان",
+   "minutes": 7,
+   "headings": [
+    "احذر القوائم الجاهزة",
+    "ما نعرفه أكثر",
+    "في السياق العربي",
+    "الألوان عادات المجال"
+   ],
+   "refs": [
+    {
+     "title": "CSS Color 4 — فضاءات اللون وOKLCH",
+     "url": "https://www.w3.org/TR/css-color-4/",
+     "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
+    },
+    {
+     "title": "Material Design 3 — نظام اللون",
+     "url": "https://m3.material.io/styles/color/overview",
+     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
+    }
+   ]
+  },
+  "color-7": {
+   "track": "color",
+   "track_name": "اللون",
+   "title": "ألوان الواجهات",
+   "minutes": 8,
+   "headings": [
+    "سمِّ الوظيفة لا اللون",
+    "حالة كل زر",
+    "الليل ليس عكس النهار"
+   ],
+   "refs": [
+    {
+     "title": "أدوار اللون (ماتيريال 3)",
+     "url": "https://m3.material.io/styles/color/roles",
+     "scope": "أدوار اللون الوظيفية"
+    },
+    {
+     "title": "Material Design 3 — نظام اللون",
+     "url": "https://m3.material.io/styles/color/overview",
+     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
+    }
+   ]
+  },
+  "color-8": {
+   "track": "color",
+   "track_name": "اللون",
+   "title": "لوحة العلامة",
+   "minutes": 7,
+   "headings": [
+    "واحد واثنان ومحايد",
+    "كيف تختبر الأساسي",
+    "اكتب القواعد مع الألوان"
+   ],
+   "refs": [
+    {
+     "title": "CSS Color 4 — فضاءات اللون وOKLCH",
+     "url": "https://www.w3.org/TR/css-color-4/",
+     "scope": "فضاءات اللون والتحويل بين HEX وRGB وHSL وOKLCH"
+    },
+    {
+     "title": "Material Design 3 — نظام اللون",
+     "url": "https://m3.material.io/styles/color/overview",
+     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
+    }
+   ]
+  },
+  "color-9": {
+   "track": "color",
+   "track_name": "اللون",
+   "title": "اللون في الطباعة",
+   "minutes": 8,
+   "headings": [
+    "أربعة أحبار ونقاط",
+    "ثلاث نقاط يقع فيها المبتدئ",
+    "الورق لون أيضاً",
+    "ملف التعريف اللوني"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — إنتاج PDF جاهز للمطبعة",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
+     "scope": "PDF/X والنزف والألوان"
+    },
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    }
+   ]
+  },
+  "color-10": {
+   "track": "color",
+   "track_name": "اللون",
+   "title": "مشروع: لوحة تعمل فعلاً",
+   "minutes": 12,
+   "headings": [
+    "المطلوب",
+    "الخطوات"
+   ],
+   "refs": [
+    {
+     "title": "WCAG 2.2 — إرشادات الوصول",
+     "url": "https://www.w3.org/TR/WCAG22/",
+     "scope": "الوصولية كمرجع شامل: التباين والنص والحركة واللمس"
+    },
+    {
+     "title": "Material Design 3 — نظام اللون",
+     "url": "https://m3.material.io/styles/color/overview",
+     "scope": "الأدوار اللونية واللوحات والوضع الليلي"
+    }
+   ]
+  },
+  "type-1": {
+   "track": "type",
+   "track_name": "الخط",
+   "title": "تشريح الحرف",
+   "minutes": 8,
+   "headings": [
+    "السطر له طوابق",
+    "كلمات تحتاجها",
+    "الحجم رقم خادع",
+    "الفراغ الداخلي والقراءة الصغيرة"
+   ],
+   "refs": [
+    {
+     "title": "Practical Typography — بترتون",
+     "url": "https://practicaltypography.com/",
+     "scope": "اختيار الخطوط والمسافات وطول السطر والمحاذاة"
+    },
+    {
+     "title": "W3C — متطلبات تخطيط النص العربي",
+     "url": "https://www.w3.org/TR/alreq/",
+     "scope": "اتجاه النص العربي والأرقام والتشكيل والمزج مع اللاتيني"
+    }
+   ]
+  },
+  "type-2": {
+   "track": "type",
+   "track_name": "الخط",
+   "title": "عائلات الخطوط",
+   "minutes": 8,
+   "headings": [
+    "الأسلوب يحمل نبرة",
+    "خط النص وخط العنوان",
+    "خمسة أسئلة قبل الاختيار"
+   ],
+   "refs": [
+    {
+     "title": "Practical Typography — بترتون",
+     "url": "https://practicaltypography.com/",
+     "scope": "اختيار الخطوط والمسافات وطول السطر والمحاذاة"
+    },
+    {
+     "title": "Material Design 3 — الطباعة",
+     "url": "https://m3.material.io/styles/typography/overview",
+     "scope": "سلم الأحجام والأوزان في الواجهات"
+    }
+   ]
+  },
+  "type-3": {
+   "track": "type",
+   "track_name": "الخط",
+   "title": "الوزن والعرض والميل",
+   "minutes": 6,
+   "headings": [
+    "الوزن",
+    "العرض",
+    "الميل في العربية",
+    "لا تصطنع"
+   ],
+   "refs": [
+    {
+     "title": "Material Design 3 — الطباعة",
+     "url": "https://m3.material.io/styles/typography/overview",
+     "scope": "سلم الأحجام والأوزان في الواجهات"
+    },
+    {
+     "title": "Practical Typography — بترتون",
+     "url": "https://practicaltypography.com/",
+     "scope": "اختيار الخطوط والمسافات وطول السطر والمحاذاة"
+    }
+   ]
+  },
+  "type-4": {
+   "track": "type",
+   "track_name": "الخط",
+   "title": "سلم الأحجام",
+   "minutes": 8,
+   "headings": [
+    "لماذا سلم",
+    "كيف يُبنى",
+    "الوظيفة قبل الرقم",
+    "الهاتف والكمبيوتر"
+   ],
+   "refs": [
+    {
+     "title": "مقياس الخطوط في ماتيريال 3",
+     "url": "https://m3.material.io/styles/typography/type-scale-tokens",
+     "scope": "سلم أحجام الخط"
+    },
+    {
+     "title": "MDN — حجم الخط في CSS",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/font-size",
+     "scope": "الوحدات (px/rem/em) وأثرها على القراءة"
+    }
+   ]
+  },
+  "type-5": {
+   "track": "type",
+   "track_name": "الخط",
+   "title": "المسافات بين السطور والحروف",
+   "minutes": 8,
+   "headings": [
+    "ثلاث مسافات بثلاثة أسماء",
+    "ارتفاع السطر",
+    "العلاقة مع عرض العمود",
+    "لا تباعد حروف العربية"
+   ],
+   "refs": [
+    {
+     "title": "متطلبات تخطيط النص العربي (W3C)",
+     "url": "https://www.w3.org/TR/alreq/",
+     "scope": "اتجاه النص العربي والأرقام والتشكيل"
+    },
+    {
+     "title": "Practical Typography — بترتون",
+     "url": "https://practicaltypography.com/",
+     "scope": "اختيار الخطوط والمسافات وطول السطر والمحاذاة"
+    }
+   ]
+  },
+  "type-6": {
+   "track": "type",
+   "track_name": "الخط",
+   "title": "السطر والعمود والمحاذاة",
+   "minutes": 7,
+   "headings": [
+    "كم حرفاً في السطر",
+    "أربع محاذاات",
+    "الضبط في العربية",
+    "الأرامل"
+   ],
+   "refs": [
+    {
+     "title": "Practical Typography — بترتون",
+     "url": "https://practicaltypography.com/",
+     "scope": "اختيار الخطوط والمسافات وطول السطر والمحاذاة"
+    },
+    {
+     "title": "W3C — متطلبات تخطيط النص العربي",
+     "url": "https://www.w3.org/TR/alreq/",
+     "scope": "اتجاه النص العربي والأرقام والتشكيل والمزج مع اللاتيني"
+    }
+   ]
+  },
+  "type-7": {
+   "track": "type",
+   "track_name": "الخط",
+   "title": "الجمع بين خطين",
+   "minutes": 7,
+   "headings": [
+    "ابدأ بخط واحد",
+    "فرق واضح وصلة خفية",
+    "العربي واللاتيني في سطر واحد"
+   ],
+   "refs": [
+    {
+     "title": "Practical Typography — بترتون",
+     "url": "https://practicaltypography.com/",
+     "scope": "اختيار الخطوط والمسافات وطول السطر والمحاذاة"
+    },
+    {
+     "title": "Material Design 3 — الطباعة",
+     "url": "https://m3.material.io/styles/typography/overview",
+     "scope": "سلم الأحجام والأوزان في الواجهات"
+    }
+   ]
+  },
+  "type-8": {
+   "track": "type",
+   "track_name": "الخط",
+   "title": "خصوصية العربية",
+   "minutes": 9,
+   "headings": [
+    "الكلمة شكل واحد",
+    "الأرقام",
+    "السطر المختلط",
+    "مرآة الواجهة"
+   ],
+   "refs": [
+    {
+     "title": "متطلبات تخطيط النص العربي (W3C)",
+     "url": "https://www.w3.org/TR/alreq/",
+     "scope": "اتجاه النص العربي والأرقام والتشكيل"
+    },
+    {
+     "title": "الاتجاهان في ماتيريال",
+     "url": "https://m2.material.io/design/usability/bidirectionality.html",
+     "scope": "دعم الاتجاهين RTL وLTR"
+    }
+   ]
+  },
+  "type-9": {
+   "track": "type",
+   "track_name": "الخط",
+   "title": "الخط على الويب",
+   "minutes": 7,
+   "headings": [
+    "وحدات تنمو مع القارئ",
+    "حجم يتغير بنعومة",
+    "ثمن الخط"
+   ],
+   "refs": [
+    {
+     "title": "أفضل ممارسات الخطوط (web.dev)",
+     "url": "https://web.dev/articles/font-best-practices",
+     "scope": "تحميل الخطوط وأدائها"
+    },
+    {
+     "title": "الدالة clamp (شبكة مطوري موزيلا)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/clamp",
+     "scope": "أحجام مرنة بالدالة clamp"
+    }
+   ]
+  },
+  "type-10": {
+   "track": "type",
+   "track_name": "الخط",
+   "title": "مشروع: صفحة نصية متوازنة",
+   "minutes": 12,
+   "headings": [
+    "المطلوب",
+    "الخطوات"
+   ],
+   "refs": [
+    {
+     "title": "Practical Typography — بترتون",
+     "url": "https://practicaltypography.com/",
+     "scope": "اختيار الخطوط والمسافات وطول السطر والمحاذاة"
+    },
+    {
+     "title": "W3C — متطلبات تخطيط النص العربي",
+     "url": "https://www.w3.org/TR/alreq/",
+     "scope": "اتجاه النص العربي والأرقام والتشكيل والمزج مع اللاتيني"
+    }
+   ]
+  },
+  "layout-1": {
+   "track": "layout",
+   "track_name": "التخطيط والشبكات",
+   "title": "الشبكة",
+   "minutes": 8,
+   "headings": [
+    "الشبكة قرار تأخذه مرة",
+    "أربعة أنواع",
+    "الحساب"
+   ],
+   "refs": [
+    {
+     "title": "web.dev — تعلّم التصميم",
+     "url": "https://web.dev/learn/design/",
+     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
+    },
+    {
+     "title": "MDN — شبكة CSS",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
+     "scope": "بناء الشبكات بالأعمدة والصفوف والفراغات"
+    }
+   ]
+  },
+  "layout-2": {
+   "track": "layout",
+   "track_name": "التخطيط والشبكات",
+   "title": "نظام المسافات",
+   "minutes": 7,
+   "headings": [
+    "أربعة وثمانية",
+    "الداخل أصغر من الخارج",
+    "الكثافة قرار"
+   ],
+   "refs": [
+    {
+     "title": "web.dev — تعلّم التصميم",
+     "url": "https://web.dev/learn/design/",
+     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
+    },
+    {
+     "title": "Material Design 3 — البنية والتخطيط",
+     "url": "https://m3.material.io/foundations/designing/structure",
+     "scope": "بنية الشاشات والتجميع والمسافات"
+    }
+   ]
+  },
+  "layout-3": {
+   "track": "layout",
+   "track_name": "التخطيط والشبكات",
+   "title": "المحاذاة ونقاط الارتكاز",
+   "minutes": 7,
+   "headings": [
+    "عُدّ الخطوط",
+    "نقطة الارتكاز",
+    "العين قبل المسطرة"
+   ],
+   "refs": [
+    {
+     "title": "web.dev — تعلّم التصميم",
+     "url": "https://web.dev/learn/design/",
+     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
+    },
+    {
+     "title": "Refactoring UI — مبادئ الواجهة البصرية",
+     "url": "https://refactoringui.com/",
+     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+    }
+   ]
+  },
+  "layout-4": {
+   "track": "layout",
+   "track_name": "التخطيط والشبكات",
+   "title": "الالتفاف ونقاط الكسر",
+   "minutes": 8,
+   "headings": [
+    "الصفحة لا تعرف عرضها مسبقاً",
+    "نقطة الكسر",
+    "كم تحتاج؟",
+    "استعلام الحاوية"
+   ],
+   "refs": [
+    {
+     "title": "استعلامات الحاوية (شبكة مطوري موزيلا)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries",
+     "scope": "تجاوب على مستوى المكوّن"
+    },
+    {
+     "title": "أساسيات التصميم المتجاوب (web.dev)",
+     "url": "https://web.dev/articles/responsive-web-design-basics",
+     "scope": "التجاوب ونقاط الكسر"
+    }
+   ]
+  },
+  "layout-5": {
+   "track": "layout",
+   "track_name": "التخطيط والشبكات",
+   "title": "المقاسات من الورق إلى الهاتف",
+   "minutes": 8,
+   "headings": [
+    "المقاس أول قرار",
+    "من المليمتر إلى البكسل",
+    "منطقة الأمان"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — إنتاج PDF جاهز للمطبعة",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
+     "scope": "PDF/X والنزف والألوان"
+    },
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    }
+   ]
+  },
+  "layout-6": {
+   "track": "layout",
+   "track_name": "التخطيط والشبكات",
+   "title": "التصميم المتجاوب",
+   "minutes": 8,
+   "headings": [
+    "ابدأ بالأضيق",
+    "ما يتغير وما يثبت",
+    "الإصبع ليس فأرة",
+    "الشاشة الواسعة ليست هاتفاً ممطوطاً"
+   ],
+   "refs": [
+    {
+     "title": "حجم الهدف، الحد الأدنى (WCAG 2.2)",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+     "scope": "أصغر حجم لمس مقبول"
+    },
+    {
+     "title": "حجم الهدف، المعزز (WCAG 2.2)",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+     "scope": "حجم لمس أوسع للراحة"
+    }
+   ]
+  },
+  "layout-7": {
+   "track": "layout",
+   "track_name": "التخطيط والشبكات",
+   "title": "أنماط صفحات المطبوع",
+   "minutes": 7,
+   "headings": [
+    "الصفحتان معاً",
+    "الهوامش الأربعة",
+    "خمسة أنماط",
+    "إيقاع العدد كله"
+   ],
+   "refs": [
+    {
+     "title": "Scribus — المساعدة الرسمية",
+     "url": "https://wiki.scribus.net/canvas/Help:TOC",
+     "scope": "الصفحات الرئيسية والهوامش والتصدير على برنامج مفتوح المصدر"
+    },
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    }
+   ]
+  },
+  "layout-8": {
+   "track": "layout",
+   "track_name": "التخطيط والشبكات",
+   "title": "تخطيط الواجهات",
+   "minutes": 8,
+   "headings": [
+    "الشاشة لها عمل",
+    "كيف تمشي العين",
+    "لا تنس الحالات"
+   ],
+   "refs": [
+    {
+     "title": "Apple HIG — التخطيط",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+     "scope": "تخطيط الشاشة والتنقل والأزرار والحالات والمناطق الآمنة"
+    },
+    {
+     "title": "Material Design 3 — البنية والتخطيط",
+     "url": "https://m3.material.io/foundations/designing/structure",
+     "scope": "بنية الشاشات والتجميع والمسافات"
+    }
+   ]
+  },
+  "layout-9": {
+   "track": "layout",
+   "track_name": "التخطيط والشبكات",
+   "title": "الاتساق والتكرار",
+   "minutes": 7,
+   "headings": [
+    "الاتساق يوفر التفكير",
+    "من التكرار إلى المكون",
+    "دين التصميم"
+   ],
+   "refs": [
+    {
+     "title": "Material Design 3 — البنية والتخطيط",
+     "url": "https://m3.material.io/foundations/designing/structure",
+     "scope": "بنية الشاشات والتجميع والمسافات"
+    },
+    {
+     "title": "Refactoring UI — مبادئ الواجهة البصرية",
+     "url": "https://refactoringui.com/",
+     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+    }
+   ]
+  },
+  "layout-10": {
+   "track": "layout",
+   "track_name": "التخطيط والشبكات",
+   "title": "مشروع: مجلة وتطبيق من نظام واحد",
+   "minutes": 14,
+   "headings": [
+    "المطلوب",
+    "الخطوات"
+   ],
+   "refs": [
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    },
+    {
+     "title": "Apple HIG — التخطيط",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+     "scope": "تخطيط الشاشة والتنقل والأزرار والحالات والمناطق الآمنة"
+    }
+   ]
+  },
+  "ui-1": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "من المستعمل إلى المهمة",
+   "minutes": 8,
+   "headings": [
+    "الميزة ليست المهمة",
+    "صيغة المهمة",
+    "كيف تعرف المهمة الحقيقية؟",
+    "مهمة واحدة تقود الشاشة"
+   ],
+   "refs": [
+    {
+     "title": "مقابلات المستعملين (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/user-interviews/",
+     "scope": "أسئلة المقابلة وأسلوبها"
+    },
+    {
+     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
+     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
+    }
+   ]
+  },
+  "ui-2": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "مسار المستعمل",
+   "minutes": 8,
+   "headings": [
+    "المسار قبل الشاشة",
+    "أربع علامات تكفي",
+    "لا ترسم الطريق السعيد وحده",
+    "احسب الخطوات"
+   ],
+   "refs": [
+    {
+     "title": "رسم مسارات المستعمل (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/user-journeys-vs-user-flows/",
+     "scope": "رسم مسار المهمة"
+    },
+    {
+     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
+     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
+    }
+   ]
+  },
+  "ui-3": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "توزيع المعلومات",
+   "minutes": 8,
+   "headings": [
+    "السؤال: أين سأجد هذا؟",
+    "فرز البطاقات",
+    "الاسم نصف الترتيب",
+    "عريض أم عميق؟"
+   ],
+   "refs": [
+    {
+     "title": "فرز البطاقات (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/card-sorting-definition/",
+     "scope": "تجميع المحتوى بفرز البطاقات"
+    },
+    {
+     "title": "Material Design 3 — البنية والتخطيط",
+     "url": "https://m3.material.io/foundations/designing/structure",
+     "scope": "بنية الشاشات والتجميع والمسافات"
+    }
+   ]
+  },
+  "ui-4": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "الهيكل السلكي",
+   "minutes": 7,
+   "headings": [
+    "رسم رخيص يسهل رميه",
+    "ثلاث درجات",
+    "نص حقيقي من البداية",
+    "ما يُكتب بجانب الرسم"
+   ],
+   "refs": [
+    {
+     "title": "web.dev — تعلّم التصميم",
+     "url": "https://web.dev/learn/design/",
+     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
+    },
+    {
+     "title": "Apple HIG — التخطيط",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+     "scope": "تخطيط الشاشة والتنقل والأزرار والحالات والمناطق الآمنة"
+    }
+   ]
+  },
+  "ui-5": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "الحالات الخمس",
+   "minutes": 8,
+   "headings": [
+    "الشاشة ليست صورة واحدة",
+    "الفارغة أنواع",
+    "زمن الانتظار",
+    "رسالة الخطأ"
+   ],
+   "refs": [
+    {
+     "title": "حدود زمن الاستجابة الثلاثة (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+     "scope": "زمن الاستجابة المقبول"
+    },
+    {
+     "title": "إرشادات رسائل الخطأ (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/error-message-guidelines/",
+     "scope": "صياغة رسائل الخطأ"
+    }
+   ]
+  },
+  "ui-6": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "الأنماط والأزرار",
+   "minutes": 7,
+   "headings": [
+    "الناس يعيشون في تطبيقات أخرى",
+    "درجات الزر",
+    "الكلمة على الزر",
+    "التأكيد أم التراجع؟",
+    "للزر حالات أيضاً"
+   ],
+   "refs": [
+    {
+     "title": "مبادئ الاستعمال العشرة (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+     "scope": "مبادئ الاستخدام"
+    },
+    {
+     "title": "Material Design 3 — البنية والتخطيط",
+     "url": "https://m3.material.io/foundations/designing/structure",
+     "scope": "بنية الشاشات والتجميع والمسافات"
+    }
+   ]
+  },
+  "ui-7": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "النماذج والتحقق",
+   "minutes": 9,
+   "headings": [
+    "كل حقل له ثمن",
+    "التسمية فوق الحقل",
+    "شكل الحقل يخبر عن محتواه",
+    "متى تتحقق؟",
+    "الخطأ بثلاث إشارات"
+   ],
+   "refs": [
+    {
+     "title": "دليل النماذج (مبادرة إتاحة الويب W3C)",
+     "url": "https://www.w3.org/WAI/tutorials/forms/",
+     "scope": "تصميم النماذج والتحقق"
+    },
+    {
+     "title": "النص داخل الحقول ضار (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/form-design-placeholders/",
+     "scope": "تسميات الحقول الظاهرة"
+    }
+   ]
+  },
+  "ui-8": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "التنقل",
+   "minutes": 8,
+   "headings": [
+    "ثلاثة أسئلة",
+    "أين أنا؟",
+    "الرجوع",
+    "البحث"
+   ],
+   "refs": [
+    {
+     "title": "القوائم المخفية وأثرها (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/hamburger-menus/",
+     "scope": "مشكلة القوائم المخفية"
+    },
+    {
+     "title": "Apple HIG — التخطيط",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+     "scope": "تخطيط الشاشة والتنقل والأزرار والحالات والمناطق الآمنة"
+    }
+   ]
+  },
+  "ui-9": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "الوصولية",
+   "minutes": 9,
+   "headings": [
+    "من نصمم له؟",
+    "خمسة فحوص تكشف أغلب المشاكل",
+    "قارئ الشاشة يقرأ البنية",
+    "التركيز",
+    "لا تعتمد على إشارة واحدة"
+   ],
+   "refs": [
+    {
+     "title": "الحد الأدنى لحجم الهدف (W3C)",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+     "scope": "حدود حجم الهدف للمس"
+    },
+    {
+     "title": "فحوص سهلة للوصولية (W3C)",
+     "url": "https://www.w3.org/WAI/test-evaluate/easy-checks/",
+     "scope": "فحوص سريعة للوصولية"
+    },
+    {
+     "title": "قرارات الصور ونصها البديل (W3C)",
+     "url": "https://www.w3.org/WAI/tutorials/images/decision-tree/",
+     "scope": "النص البديل وقرارات الصور"
+    }
+   ]
+  },
+  "ui-10": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "اختبار الاستخدام",
+   "minutes": 9,
+   "headings": [
+    "راقب ولا تسأل",
+    "لماذا خمسة؟",
+    "اكتب المهمة كموقف",
+    "كلام المدير",
+    "من الملاحظة إلى الإصلاح"
+   ],
+   "refs": [
+    {
+     "title": "لماذا يكفي خمسة مستعملين (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+     "scope": "عدد المشاركين في اختبار الاستخدام"
+    },
+    {
+     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
+     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
+    }
+   ]
+  },
+  "ui-11": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "نظام التصميم",
+   "minutes": 9,
+   "headings": [
+    "اكتب القرار مرة",
+    "ثلاث طبقات",
+    "الاسم يصف العمل",
+    "ما في صفحة المكون",
+    "ابدأ صغيراً"
+   ],
+   "refs": [
+    {
+     "title": "رموز التصميم (ماتيريال 3)",
+     "url": "https://m3.material.io/foundations/design-tokens/overview",
+     "scope": "رموز التصميم والمتغيرات"
+    },
+    {
+     "title": "Material Design 3 — البنية والتخطيط",
+     "url": "https://m3.material.io/foundations/designing/structure",
+     "scope": "بنية الشاشات والتجميع والمسافات"
+    }
+   ]
+  },
+  "ui-12": {
+   "track": "ui",
+   "track_name": "الواجهات وتجربة المستخدم",
+   "title": "مشروع: إصلاح شاشة معطوبة",
+   "minutes": 12,
+   "headings": [
+    "المطلوب",
+    "خطوات العمل",
+    "قائمة الفحص",
+    "كيف تعرض عملك"
+   ],
+   "refs": [
+    {
+     "title": "WCAG 2.2 — إرشادات الوصول",
+     "url": "https://www.w3.org/TR/WCAG22/",
+     "scope": "الوصولية كمرجع شامل: التباين والنص والحركة واللمس"
+    },
+    {
+     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
+     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
+    }
+   ]
+  },
+  "motion-1": {
+   "track": "motion",
+   "track_name": "الحركة والفيديو",
+   "title": "مبادئ الحركة",
+   "minutes": 9,
+   "headings": [
+    "من أين جاءت؟",
+    "الوزن يأتي من التوقيت",
+    "لا تستعملها كلها"
+   ],
+   "refs": [
+    {
+     "title": "Apple HIG — الحركة",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+     "scope": "مدد الحركة ومنحنياتها وانتقالات الواجهة"
+    },
+    {
+     "title": "WCAG 2.2 — الحركة من التفاعل",
+     "url": "https://www.w3.org/TR/WCAG22/#animation-from-interactions",
+     "scope": "احترام تقليل الحركة في الأنظمة"
+    }
+   ]
+  },
+  "motion-2": {
+   "track": "motion",
+   "track_name": "الحركة والفيديو",
+   "title": "المدة والإيقاع",
+   "minutes": 8,
+   "headings": [
+    "الإطار وحدة القياس",
+    "مدد تبدأ بها",
+    "المسافة والحجم",
+    "الدخول أطول من الخروج",
+    "التتابع"
+   ],
+   "refs": [
+    {
+     "title": "مدة الحركة في الواجهات (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/animation-duration/",
+     "scope": "مدد الحركة المقبولة"
+    },
+    {
+     "title": "Apple HIG — الحركة",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+     "scope": "مدد الحركة ومنحنياتها وانتقالات الواجهة"
+    }
+   ]
+  },
+  "motion-3": {
+   "track": "motion",
+   "track_name": "الحركة والفيديو",
+   "title": "منحنيات التخفيف",
+   "minutes": 8,
+   "headings": [
+    "لا شيء يبدأ بسرعته الكاملة",
+    "اقرأ المنحنى",
+    "لماذا النهاية البطيئة للدخول؟",
+    "أربعة أرقام"
+   ],
+   "refs": [
+    {
+     "title": "المنحنيات في CSS (شبكة مطوري موزيلا)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function",
+     "scope": "منحنيات التخفيف في CSS"
+    },
+    {
+     "title": "Apple HIG — الحركة",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+     "scope": "مدد الحركة ومنحنياتها وانتقالات الواجهة"
+    }
+   ]
+  },
+  "motion-4": {
+   "track": "motion",
+   "track_name": "الحركة والفيديو",
+   "title": "انتقالات الواجهة",
+   "minutes": 8,
+   "headings": [
+    "الحركة جواب عن سؤال",
+    "الاتجاه في العربية",
+    "من يتعبه التحريك",
+    "ممنوع في كل الأحوال"
+   ],
+   "refs": [
+    {
+     "title": "الحركة الناتجة عن التفاعل (W3C)",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+     "scope": "احترام تقليل الحركة"
+    },
+    {
+     "title": "ثلاث ومضات أو أقل (W3C)",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+     "scope": "حدود الوميض والصرع الضوئي"
+    },
+    {
+     "title": "كشف تفضيل تقليل الحركة (شبكة مطوري موزيلا)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+     "scope": "قراءة تفضيل تقليل الحركة"
+    }
+   ]
+  },
+  "motion-5": {
+   "track": "motion",
+   "track_name": "الحركة والفيديو",
+   "title": "حركة الانتظار",
+   "minutes": 7,
+   "headings": [
+    "ثلاثة أشكال",
+    "الهيكل الجيد",
+    "الشريط الصادق",
+    "أثناء الانتظار الطويل"
+   ],
+   "refs": [
+    {
+     "title": "شاشات الهيكل (مجموعة نيلسن نورمان)",
+     "url": "https://www.nngroup.com/articles/skeleton-screens/",
+     "scope": "شاشات التحميل والهياكل"
+    },
+    {
+     "title": "Apple HIG — الحركة",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+     "scope": "مدد الحركة ومنحنياتها وانتقالات الواجهة"
+    }
+   ]
+  },
+  "motion-6": {
+   "track": "motion",
+   "track_name": "الحركة والفيديو",
+   "title": "القص والخط الزمني",
+   "minutes": 9,
+   "headings": [
+    "القص فعل خفي",
+    "أين تقص؟",
+    "سبق الصوت وتأخره",
+    "حجم اللقطة",
+    "اتجاه الشاشة"
+   ],
+   "refs": [
+    {
+     "title": "Kdenlive — الدليل",
+     "url": "https://docs.kdenlive.org/",
+     "scope": "القص والخط الزمني ومزج الصوت"
+    },
+    {
+     "title": "Shotcut — دروس رسمية",
+     "url": "https://shotcut.org/tutorials/",
+     "scope": "القص والتصدير بإعدادات واضحة"
+    }
+   ]
+  },
+  "motion-7": {
+   "track": "motion",
+   "track_name": "الحركة والفيديو",
+   "title": "الصوت والمزج",
+   "minutes": 8,
+   "headings": [
+    "نصف الفيديو صوت",
+    "ثلاث طبقات",
+    "الديسيبل باختصار",
+    "الخفوت",
+    "الحقوق"
+   ],
+   "refs": [
+    {
+     "title": "مستوى الصوت في البث: توصية R128 (ويكيبيديا)",
+     "url": "https://en.wikipedia.org/wiki/EBU_R_128",
+     "scope": "معايرة مستوى الصوت"
+    },
+    {
+     "title": "Kdenlive — الدليل",
+     "url": "https://docs.kdenlive.org/",
+     "scope": "القص والخط الزمني ومزج الصوت"
+    }
+   ]
+  },
+  "motion-8": {
+   "track": "motion",
+   "track_name": "الحركة والفيديو",
+   "title": "المفاتيح بعمق",
+   "minutes": 9,
+   "headings": [
+    "ما المفتاح؟",
+    "ابدأ من الوضعيات",
+    "الصفات الرخيصة",
+    "التداخل",
+    "الأب والابن",
+    "التكرار النظيف"
+   ],
+   "refs": [
+    {
+     "title": "أداء الحركة في الويب (web.dev)",
+     "url": "https://web.dev/articles/animations-guide",
+     "scope": "أداء الحركة والتحريك"
+    },
+    {
+     "title": "أدوبي — المفاتيح في أفتر إفكتس",
+     "url": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-keyframes/setting-selecting-deleting-keyframes.html",
+     "scope": "إنشاء المفاتيح وتحديدها وتحريرها"
+    }
+   ]
+  },
+  "motion-9": {
+   "track": "motion",
+   "track_name": "الحركة والفيديو",
+   "title": "النص على الشاشة",
+   "minutes": 8,
+   "headings": [
+    "لمن النص المكتوب؟",
+    "قواعد عملية",
+    "أين تقطع السطر؟",
+    "الوضوح فوق الصورة",
+    "ملف SRT"
+   ],
+   "refs": [
+    {
+     "title": "إرشادات النص المكتوب (هيئة الإذاعة البريطانية)",
+     "url": "https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/",
+     "scope": "كتابة النص المرئي"
+    },
+    {
+     "title": "النص المكتوب للوسائط (W3C)",
+     "url": "https://www.w3.org/WAI/media/av/captions/",
+     "scope": "الترجمة والنص البديل للوسائط"
+    }
+   ]
+  },
+  "motion-10": {
+   "track": "motion",
+   "track_name": "الحركة والفيديو",
+   "title": "مشروع: إعلان في 30 ثانية",
+   "minutes": 14,
+   "headings": [
+    "المطلوب",
+    "قبل التصوير",
+    "بناء الثلاثين ثانية",
+    "نسختان من تصوير واحد",
+    "الصدق"
+   ],
+   "refs": [
+    {
+     "title": "CapCut — مركز المساعدة",
+     "url": "https://www.capcut.com/help",
+     "scope": "إعدادات المشروع والمفاتيح والتصدير"
+    },
+    {
+     "title": "Shotcut — دروس رسمية",
+     "url": "https://shotcut.org/tutorials/",
+     "scope": "القص والتصدير بإعدادات واضحة"
+    }
+   ]
+  },
+  "identity-1": {
+   "track": "identity",
+   "track_name": "الهوية والطباعة",
+   "title": "من الفكرة إلى الرمز",
+   "minutes": 9,
+   "headings": [
+    "الشعار ليس الهوية",
+    "خمسة أسئلة لصاحب المشروع",
+    "من الكلمات إلى الرسم",
+    "كيف تختار؟"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — أداة القلم في إلستريتور",
+     "url": "https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html",
+     "scope": "الرسم بالمسار والنقاط والمقابض"
+    },
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    }
+   ]
+  },
+  "identity-2": {
+   "track": "identity",
+   "track_name": "الهوية والطباعة",
+   "title": "أنواع الشعارات",
+   "minutes": 8,
+   "headings": [
+    "خمسة أنواع",
+    "ابدأ بالمركّب",
+    "العربية واللاتينية معاً",
+    "الخط الجاهز"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — لوحة Pathfinder",
+     "url": "https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html",
+     "scope": "الدمج والطرح والتقاطع بين الأشكال"
+    },
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    }
+   ]
+  },
+  "identity-3": {
+   "track": "identity",
+   "track_name": "الهوية والطباعة",
+   "title": "بناء الشعار بالهندسة",
+   "minutes": 8,
+   "headings": [
+    "لماذا الهندسة؟",
+    "خطوات البناء",
+    "النقاط القليلة",
+    "العين تحكم"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — أداة القلم في إلستريتور",
+     "url": "https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html",
+     "scope": "الرسم بالمسار والنقاط والمقابض"
+    },
+    {
+     "title": "أدوبي — لوحة Pathfinder",
+     "url": "https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html",
+     "scope": "الدمج والطرح والتقاطع بين الأشكال"
+    }
+   ]
+  },
+  "identity-4": {
+   "track": "identity",
+   "track_name": "الهوية والطباعة",
+   "title": "المساحة الآمنة والمقاسات",
+   "minutes": 7,
+   "headings": [
+    "المساحة الآمنة",
+    "الحد الأدنى",
+    "نسخ الألوان",
+    "الملفات"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — لوحة Pathfinder",
+     "url": "https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html",
+     "scope": "الدمج والطرح والتقاطع بين الأشكال"
+    },
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    }
+   ]
+  },
+  "identity-5": {
+   "track": "identity",
+   "track_name": "الهوية والطباعة",
+   "title": "دليل الهوية",
+   "minutes": 9,
+   "headings": [
+    "لمن الدليل؟",
+    "المحتويات",
+    "الثابت والمتحرك",
+    "اكتب القاعدة بسببها",
+    "نبرة الكلام"
+   ],
+   "refs": [
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    },
+    {
+     "title": "Scribus — المساعدة الرسمية",
+     "url": "https://wiki.scribus.net/canvas/Help:TOC",
+     "scope": "الصفحات الرئيسية والهوامش والتصدير على برنامج مفتوح المصدر"
+    }
+   ]
+  },
+  "identity-6": {
+   "track": "identity",
+   "track_name": "الهوية والطباعة",
+   "title": "القرطاسية والتطبيقات",
+   "minutes": 7,
+   "headings": [
+    "ما الذي يحتاجه فعلاً؟",
+    "بطاقة العمل",
+    "الورقة الرسمية",
+    "الأشياء ذات الأبعاد"
+   ],
+   "refs": [
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    },
+    {
+     "title": "Scribus — المساعدة الرسمية",
+     "url": "https://wiki.scribus.net/canvas/Help:TOC",
+     "scope": "الصفحات الرئيسية والهوامش والتصدير على برنامج مفتوح المصدر"
+    }
+   ]
+  },
+  "identity-7": {
+   "track": "identity",
+   "track_name": "الهوية والطباعة",
+   "title": "ملف الطباعة",
+   "minutes": 9,
+   "headings": [
+    "ثلاثة حدود",
+    "الدقة",
+    "اللون",
+    "الأسود فوق الألوان"
+   ],
+   "refs": [
+    {
+     "title": "مقاسات الورق ISO 216 (ويكيبيديا)",
+     "url": "https://en.wikipedia.org/wiki/ISO_216",
+     "scope": "مقاسات الورق A"
+    },
+    {
+     "title": "أدوبي — إنتاج PDF جاهز للمطبعة",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
+     "scope": "PDF/X والنزف والألوان"
+    }
+   ]
+  },
+  "identity-8": {
+   "track": "identity",
+   "track_name": "الهوية والطباعة",
+   "title": "الورق وطرق الطباعة",
+   "minutes": 8,
+   "headings": [
+    "الورق",
+    "طرق الطباعة",
+    "الطي والتجليد"
+   ],
+   "refs": [
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    },
+    {
+     "title": "Scribus — المساعدة الرسمية",
+     "url": "https://wiki.scribus.net/canvas/Help:TOC",
+     "scope": "الصفحات الرئيسية والهوامش والتصدير على برنامج مفتوح المصدر"
+    }
+   ]
+  },
+  "identity-9": {
+   "track": "identity",
+   "track_name": "الهوية والطباعة",
+   "title": "التسليم للمطبعة",
+   "minutes": 8,
+   "headings": [
+    "الفحص قبل الإرسال",
+    "PDF/X",
+    "أمر الطباعة",
+    "النسخة التجريبية"
+   ],
+   "refs": [
+    {
+     "title": "PDF/X (ويكيبيديا)",
+     "url": "https://en.wikipedia.org/wiki/PDF/X",
+     "scope": "معيار PDF للطباعة"
+    },
+    {
+     "title": "أدوبي — حزمة التسليم للمطبعة",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
+     "scope": "تجميع الملف والخطوط والصور للتسليم"
+    }
+   ]
+  },
+  "identity-10": {
+   "track": "identity",
+   "track_name": "الهوية والطباعة",
+   "title": "مشروع: هوية كاملة",
+   "minutes": 14,
+   "headings": [
+    "المطلوب",
+    "المراحل",
+    "قبل أن تعتمد الاسم والشكل",
+    "كيف تعرض"
+   ],
+   "refs": [
+    {
+     "title": "قاعدة العلامات العالمية (المنظمة العالمية للملكية الفكرية)",
+     "url": "https://branddb.wipo.int/",
+     "scope": "تسجيل العلامات والحقوق"
+    },
+    {
+     "title": "أدوبي — أداة القلم في إلستريتور",
+     "url": "https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html",
+     "scope": "الرسم بالمسار والنقاط والمقابض"
+    }
+   ]
+  },
+  "three-1": {
+   "track": "three",
+   "track_name": "ثلاثي الأبعاد",
+   "title": "المشهد والمحاور",
+   "minutes": 7,
+   "headings": [
+    "ثلاثة أرقام لكل شيء",
+    "الظل يثبت المكان",
+    "مقاسات حقيقية",
+    "التبعية"
+   ],
+   "refs": [
+    {
+     "title": "Blender — الدليل الرسمي",
+     "url": "https://docs.blender.org/manual/en/latest/",
+     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+    },
+    {
+     "title": "Blackmagic — تدريب DaVinci Resolve",
+     "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+     "scope": "التصيير والإضاءة والكاميرا في برنامج مجاني"
+    }
+   ]
+  },
+  "three-2": {
+   "track": "three",
+   "track_name": "ثلاثي الأبعاد",
+   "title": "البناء من أشكال أولية",
+   "minutes": 8,
+   "headings": [
+    "انظر إلى الأشياء كأشكال",
+    "الترتيب",
+    "الأوجه",
+    "التكرار"
+   ],
+   "refs": [
+    {
+     "title": "Blender — الدليل الرسمي",
+     "url": "https://docs.blender.org/manual/en/latest/",
+     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+    },
+    {
+     "title": "Blackmagic — تدريب DaVinci Resolve",
+     "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+     "scope": "التصيير والإضاءة والكاميرا في برنامج مجاني"
+    }
+   ]
+  },
+  "three-3": {
+   "track": "three",
+   "track_name": "ثلاثي الأبعاد",
+   "title": "الحواف والمعدّلات",
+   "minutes": 7,
+   "headings": [
+    "لا حافة حادة تماماً في الحياة",
+    "كم؟",
+    "التعديل غير المتلف",
+    "الترتيب يغير النتيجة"
+   ],
+   "refs": [
+    {
+     "title": "معدّل استدارة الحواف في دليل Blender",
+     "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html",
+     "scope": "استدارة الحواف في Blender"
+    },
+    {
+     "title": "Blender — الدليل الرسمي",
+     "url": "https://docs.blender.org/manual/en/latest/",
+     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+    }
+   ]
+  },
+  "three-4": {
+   "track": "three",
+   "track_name": "ثلاثي الأبعاد",
+   "title": "الخامات",
+   "minutes": 9,
+   "headings": [
+    "ثلاثة أسئلة",
+    "الخشونة",
+    "المعدنية",
+    "اللون الصحيح",
+    "التفاوت"
+   ],
+   "refs": [
+    {
+     "title": "التصيير المبني على الفيزياء (ويكيبيديا)",
+     "url": "https://en.wikipedia.org/wiki/Physically_based_rendering",
+     "scope": "التصيير الفيزيائي والخامات"
+    },
+    {
+     "title": "Blender — الدليل الرسمي",
+     "url": "https://docs.blender.org/manual/en/latest/",
+     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+    }
+   ]
+  },
+  "three-5": {
+   "track": "three",
+   "track_name": "ثلاثي الأبعاد",
+   "title": "الإضاءة",
+   "minutes": 9,
+   "headings": [
+    "ثلاثة أنواع",
+    "الاتجاه يصنع الشكل",
+    "الحجم يصنع النعومة",
+    "المسافة",
+    "ثلاثة أضواء"
+   ],
+   "refs": [
+    {
+     "title": "الإضاءة بثلاث نقاط (ويكيبيديا)",
+     "url": "https://en.wikipedia.org/wiki/Three-point_lighting",
+     "scope": "إضاءة ثلاثية النقاط"
+    },
+    {
+     "title": "قانون التربيع العكسي (ويكيبيديا)",
+     "url": "https://en.wikipedia.org/wiki/Inverse-square_law",
+     "scope": "شدة الضوء مع المسافة"
+    }
+   ]
+  },
+  "three-6": {
+   "track": "three",
+   "track_name": "ثلاثي الأبعاد",
+   "title": "الكاميرا والعدسة",
+   "minutes": 8,
+   "headings": [
+    "المسافة تصنع المنظور",
+    "ارتفاع الكاميرا",
+    "عمق التركيز",
+    "التكوين"
+   ],
+   "refs": [
+    {
+     "title": "Blender — الدليل الرسمي",
+     "url": "https://docs.blender.org/manual/en/latest/",
+     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+    },
+    {
+     "title": "Magnum — ابدأ في التصوير",
+     "url": "https://www.magnumphotos.com/theory-and-practice/get-started-in-photography/",
+     "scope": "التكوين والضوء والكاميرا"
+    }
+   ]
+  },
+  "three-7": {
+   "track": "three",
+   "track_name": "ثلاثي الأبعاد",
+   "title": "التصيير",
+   "minutes": 8,
+   "headings": [
+    "ماذا يفعل التصيير؟",
+    "التشويش والعينات",
+    "جرب صغيراً",
+    "معالجة الألوان",
+    "التسليم"
+   ],
+   "refs": [
+    {
+     "title": "تتبع المسارات (ويكيبيديا)",
+     "url": "https://en.wikipedia.org/wiki/Path_tracing",
+     "scope": "التصيير بتتبع المسارات"
+    },
+    {
+     "title": "Blender — الدليل الرسمي",
+     "url": "https://docs.blender.org/manual/en/latest/",
+     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+    }
+   ]
+  },
+  "three-8": {
+   "track": "three",
+   "track_name": "ثلاثي الأبعاد",
+   "title": "الحركة في الفضاء",
+   "minutes": 8,
+   "headings": [
+    "حرك واحداً",
+    "محور الكاميرا",
+    "لفة بلا قفزة",
+    "سرعة الكاميرا",
+    "من يتبع من؟"
+   ],
+   "refs": [
+    {
+     "title": "Blender — الدليل الرسمي",
+     "url": "https://docs.blender.org/manual/en/latest/",
+     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+    },
+    {
+     "title": "أدوبي — المفاتيح في أفتر إفكتس",
+     "url": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-keyframes/setting-selecting-deleting-keyframes.html",
+     "scope": "إنشاء المفاتيح وتحديدها وتحريرها"
+    }
+   ]
+  },
+  "three-9": {
+   "track": "three",
+   "track_name": "ثلاثي الأبعاد",
+   "title": "عرض المنتج",
+   "minutes": 8,
+   "headings": [
+    "ما الذي يريد المشتري معرفته؟",
+    "البيئة",
+    "الاتساق",
+    "الصدق"
+   ],
+   "refs": [
+    {
+     "title": "Magnum — ابدأ في التصوير",
+     "url": "https://www.magnumphotos.com/theory-and-practice/get-started-in-photography/",
+     "scope": "التكوين والضوء والكاميرا"
+    },
+    {
+     "title": "Blackmagic — تدريب DaVinci Resolve",
+     "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+     "scope": "التصيير والإضاءة والكاميرا في برنامج مجاني"
+    }
+   ]
+  },
+  "three-10": {
+   "track": "three",
+   "track_name": "ثلاثي الأبعاد",
+   "title": "مشروع: مشهد استوديو",
+   "minutes": 14,
+   "headings": [
+    "المطلوب",
+    "المراحل",
+    "لماذا الضوء بالرمادي؟",
+    "قائمة المراجعة"
+   ],
+   "refs": [
+    {
+     "title": "أنواع الأضواء في دليل Blender",
+     "url": "https://docs.blender.org/manual/en/latest/render/lights/light_object.html",
+     "scope": "أنواع الأضواء في Blender"
+    },
+    {
+     "title": "Blender — الدليل الرسمي",
+     "url": "https://docs.blender.org/manual/en/latest/",
+     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+    }
+   ]
+  },
+  "analysis-1": {
+   "track": "analysis",
+   "track_name": "تحليل الأعمال",
+   "title": "كيف تقرأ عملاً",
+   "minutes": 8,
+   "headings": [
+    "«جميل» ليست تحليلاً",
+    "الأسئلة الثلاثة",
+    "درجات اليقين",
+    "اختبر استنتاجك"
+   ],
+   "refs": [
+    {
+     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
+     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
+    },
+    {
+     "title": "Refactoring UI — مبادئ الواجهة البصرية",
+     "url": "https://refactoringui.com/",
+     "scope": "التباين والتراتب والفراغ والمسافات في الواجهات"
+    }
+   ]
+  },
+  "analysis-2": {
+   "track": "analysis",
+   "track_name": "تحليل الأعمال",
+   "title": "تفكيك هوية",
+   "minutes": 8,
+   "headings": [
+    "اجمع قبل أن تحلل",
+    "جدول الثابت والمتغير",
+    "الاختبار الحاسم",
+    "ابحث عن الكسر"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — لوحة Pathfinder",
+     "url": "https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html",
+     "scope": "الدمج والطرح والتقاطع بين الأشكال"
+    },
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    }
+   ]
+  },
+  "analysis-3": {
+   "track": "analysis",
+   "track_name": "تحليل الأعمال",
+   "title": "تفكيك واجهة",
+   "minutes": 8,
+   "headings": [
+    "اعرف المهمة أولاً",
+    "أربع طبقات",
+    "خريطة الخطوات",
+    "ملاحظة تُنفَّذ"
+   ],
+   "refs": [
+    {
+     "title": "Apple HIG — التخطيط",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+     "scope": "تخطيط الشاشة والتنقل والأزرار والحالات والمناطق الآمنة"
+    },
+    {
+     "title": "WCAG 2.2 — إرشادات الوصول",
+     "url": "https://www.w3.org/TR/WCAG22/",
+     "scope": "الوصولية كمرجع شامل: التباين والنص والحركة واللمس"
+    }
+   ]
+  },
+  "analysis-4": {
+   "track": "analysis",
+   "track_name": "تحليل الأعمال",
+   "title": "تفكيك فيديو",
+   "minutes": 8,
+   "headings": [
+    "ثلاث مشاهدات",
+    "جدول اللقطات",
+    "الإيقاع بالأرقام",
+    "في الموشن"
+   ],
+   "refs": [
+    {
+     "title": "Kdenlive — الدليل",
+     "url": "https://docs.kdenlive.org/",
+     "scope": "القص والخط الزمني ومزج الصوت"
+    },
+    {
+     "title": "CapCut — دروس ومصادر",
+     "url": "https://www.capcut.com/resource",
+     "scope": "الترجمة والنص والقص في المونتاج السريع"
+    }
+   ]
+  },
+  "analysis-5": {
+   "track": "analysis",
+   "track_name": "تحليل الأعمال",
+   "title": "تفكيك مشهد ثلاثي الأبعاد",
+   "minutes": 8,
+   "headings": [
+    "الصورة تترك أدلة",
+    "الخامة",
+    "ارسم مخططاً من فوق",
+    "أعد البناء"
+   ],
+   "refs": [
+    {
+     "title": "Blender — الدليل الرسمي",
+     "url": "https://docs.blender.org/manual/en/latest/",
+     "scope": "المشهد والمجسمات والخامات والإضاءة والتصيير"
+    },
+    {
+     "title": "Blackmagic — تدريب DaVinci Resolve",
+     "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+     "scope": "التصيير والإضاءة والكاميرا في برنامج مجاني"
+    }
+   ]
+  },
+  "work-1": {
+   "track": "work",
+   "track_name": "سير العمل والاحتراف",
+   "title": "إدارة الملفات",
+   "minutes": 7,
+   "headings": [
+    "هيكل واحد دائماً",
+    "الأصول المرتبطة",
+    "قاعدة 3-2-1"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — حزمة التسليم للمطبعة",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
+     "scope": "تجميع الملف والخطوط والصور للتسليم"
+    },
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    }
+   ]
+  },
+  "work-2": {
+   "track": "work",
+   "track_name": "سير العمل والاحتراف",
+   "title": "التسمية والنسخ",
+   "minutes": 7,
+   "headings": [
+    "الاسم يحكي ما في الملف",
+    "متى نسخة جديدة؟",
+    "اللقطة",
+    "سطر لكل نسخة"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — حزمة التسليم للمطبعة",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
+     "scope": "تجميع الملف والخطوط والصور للتسليم"
+    },
+    {
+     "title": "web.dev — تعلّم التصميم",
+     "url": "https://web.dev/learn/design/",
+     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
+    }
+   ]
+  },
+  "work-3": {
+   "track": "work",
+   "track_name": "سير العمل والاحتراف",
+   "title": "التسليم وحقوق الاستعمال",
+   "minutes": 8,
+   "headings": [
+    "الحزمة",
+    "حقوق ما تستعمله",
+    "حقوق ما تسلمه"
+   ],
+   "refs": [
+    {
+     "title": "رخص المشاع الإبداعي",
+     "url": "https://creativecommons.org/share-your-work/cclicenses/",
+     "scope": "رخص الاستعمال والمشاركة"
+    },
+    {
+     "title": "أدوبي — حزمة التسليم للمطبعة",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
+     "scope": "تجميع الملف والخطوط والصور للتسليم"
+    }
+   ]
+  },
+  "work-4": {
+   "track": "work",
+   "track_name": "سير العمل والاحتراف",
+   "title": "التسعير وعرض السعر",
+   "minutes": 8,
+   "headings": [
+    "ابدأ من تكلفتك",
+    "ثلاث طرق",
+    "عرض السعر",
+    "حين يقول «غالٍ»"
+   ],
+   "refs": [
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    },
+    {
+     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
+     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
+    }
+   ]
+  },
+  "work-5": {
+   "track": "work",
+   "track_name": "سير العمل والاحتراف",
+   "title": "العميل والمراجعات",
+   "minutes": 8,
+   "headings": [
+    "البريف في سبعة أسطر",
+    "التعليق ليس أمراً",
+    "جولات محددة",
+    "التمدد",
+    "حين تخطئ أنت"
+   ],
+   "refs": [
+    {
+     "title": "Nielsen Norman — عشرة مبادئ للاستخدام",
+     "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+     "scope": "مبادئ الاستخدام والمسارات والرسائل والتغذية الراجعة"
+    },
+    {
+     "title": "Affinity Publisher — الدليل الرسمي",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "الصفحات والأنماط والتسليم على برنامج مجاني"
+    }
+   ]
+  },
+  "tech-1": {
+   "track": "tech",
+   "track_name": "التقني للمصمم",
+   "title": "الصيغ",
+   "minutes": 8,
+   "headings": [
+    "سؤالان",
+    "الضغط",
+    "تغيير الامتداد لا يغير الصيغة"
+   ],
+   "refs": [
+    {
+     "title": "دليل صيغ الصور من MDN",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types",
+     "scope": "الصيغ والضغط"
+    },
+    {
+     "title": "MDN — صيغ الصور",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types",
+     "scope": "اختيار الصيغة والضغط والشفافية"
+    }
+   ]
+  },
+  "tech-2": {
+   "track": "tech",
+   "track_name": "التقني للمصمم",
+   "title": "المقاسات",
+   "minutes": 8,
+   "headings": [
+    "البكسل ليس طولاً",
+    "بكسل التصميم وبكسل الجهاز",
+    "مقاسات شائعة للنشر",
+    "منطقة آمنة في القصة",
+    "تصميم واحد ومقاسات كثيرة"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — إنتاج PDF جاهز للمطبعة",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
+     "scope": "PDF/X والنزف والألوان"
+    },
+    {
+     "title": "web.dev — تعلّم التصميم",
+     "url": "https://web.dev/learn/design/",
+     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
+    }
+   ]
+  },
+  "tech-3": {
+   "track": "tech",
+   "track_name": "التقني للمصمم",
+   "title": "قراءة مواصفات المطبعة",
+   "minutes": 8,
+   "headings": [
+    "ورقة المواصفات",
+    "العلامات",
+    "مجموع الحبر",
+    "ترتيب الصفحات",
+    "التفاوت"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — فحص Preflight في إنديزاين",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/configure-and-use-the-preflight-panel.html",
+     "scope": "فحص الملف قبل الطبع وتصحيح الأخطاء"
+    },
+    {
+     "title": "Scribus — المساعدة الرسمية",
+     "url": "https://wiki.scribus.net/canvas/Help:TOC",
+     "scope": "الصفحات الرئيسية والهوامش والتصدير على برنامج مفتوح المصدر"
+    }
+   ]
+  },
+  "tech-4": {
+   "track": "tech",
+   "track_name": "التقني للمصمم",
+   "title": "الأداء",
+   "minutes": 8,
+   "headings": [
+    "السرعة جزء من التصميم",
+    "ثلاثة مقاييس من Google",
+    "الصور",
+    "الخطوط",
+    "قِس قبل أن تصلح"
+   ],
+   "refs": [
+    {
+     "title": "مؤشرات الويب الأساسية (web.dev)",
+     "url": "https://web.dev/articles/vitals",
+     "scope": "مؤشرات أداء الصفحة"
+    },
+    {
+     "title": "web.dev — تعلّم التصميم",
+     "url": "https://web.dev/learn/design/",
+     "scope": "الشبكات والتجاوب والوحدات ونقاط الكسر"
+    }
+   ]
+  },
+  "tech-5": {
+   "track": "tech",
+   "track_name": "التقني للمصمم",
+   "title": "أساسيات الويب للمصمم",
+   "minutes": 9,
+   "headings": [
+    "HTML يقول ما هو",
+    "CSS يقول كيف يبدو",
+    "الصندوق",
+    "الترتيب",
+    "العربية",
+    "التسليم للمبرمج"
+   ],
+   "refs": [
+    {
+     "title": "نموذج الصندوق من MDN",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model",
+     "scope": "نموذج الصندوق في CSS"
+    },
+    {
+     "title": "MDN — شبكة CSS",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
+     "scope": "بناء الشبكات بالأعمدة والصفوف والفراغات"
+    }
+   ]
+  },
+  "tools-1": {
+   "track": "tools",
+   "track_name": "الأدوات",
+   "title": "فوتوشوب: الصورة من الفتح للتسليم",
+   "minutes": 16,
+   "headings": [
+    "ليه الطبقات قبل أي أداة",
+    "الفرق بين «تعديل مباشر» و«طبقة تعديل»",
+    "نفس الشغل بأسماء مختلفة",
+    "التصدير: صيغة لكل مكان"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — أساسيات مساحة العمل في فوتوشوب",
+     "url": "https://helpx.adobe.com/photoshop/using/workspace-basics.html",
+     "scope": "مساحة العمل والألواح وحفظ الملف الأصلي"
+    },
+    {
+     "title": "أدوبي — أساسيات الطبقات",
+     "url": "https://helpx.adobe.com/photoshop/using/layer-basics.html",
+     "scope": "أنواع الطبقات وتنظيمها"
+    },
+    {
+     "title": "أدوبي — إنشاء طبقات التعديل",
+     "url": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/color-adjustment-fill-layers/create-adjustment-layers.html",
+     "scope": "التعديل غير الهدّام"
+    },
+    {
+     "title": "أدوبي — أقنعة الطبقات",
+     "url": "https://helpx.adobe.com/photoshop/using/masking-layers.html",
+     "scope": "إخفاء جزء بالقناع والرجوع عنه"
+    },
+    {
+     "title": "أدوبي — الريتوش وإصلاح الصور",
+     "url": "https://helpx.adobe.com/photoshop/using/retouching-repairing-images.html",
+     "scope": "إزالة العيوب والعناصر المشتتة"
+    },
+    {
+     "title": "Photopea — دروس رسمية (البديل المجاني في المتصفح)",
+     "url": "https://www.photopea.com/learn/",
+     "scope": "نفس الخطوات على بديل مجاني في المتصفح"
+    },
+    {
+     "title": "دليل GIMP — الصيغ والتصدير",
+     "url": "https://docs.gimp.org/2.10/en/",
+     "scope": "الصيغ والتصدير على بديل مجاني"
+    }
+   ]
+  },
+  "tools-2": {
+   "track": "tools",
+   "track_name": "الأدوات",
+   "title": "إلستريتور: الفيكتور والشعار",
+   "minutes": 16,
+   "headings": [
+    "الفيكتور مش صورة: ده وصف",
+    "أداة القلم: ثلاث حركات بس",
+    "الدمج والطرح: Pathfinder",
+    "التسليم: ليه النص بيتحوّل مسارات"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — أداة القلم في إلستريتور",
+     "url": "https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html",
+     "scope": "الرسم بالمسار والنقاط والمقابض"
+    },
+    {
+     "title": "أدوبي — لوحة Pathfinder",
+     "url": "https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html",
+     "scope": "الدمج والطرح والتقاطع بين الأشكال"
+    },
+    {
+     "title": "أدوبي — دليل إلستريتور الكامل",
+     "url": "https://helpx.adobe.com/illustrator/user-guide.html",
+     "scope": "مرجع شامل للأوامر والنص على المسار"
+    },
+    {
+     "title": "دليل Inkscape (البديل المجاني على الجهاز)",
+     "url": "https://inkscape-manuals.readthedocs.io/en/latest/",
+     "scope": "المسارات والدمج والتصدير على بديل مجاني"
+    },
+    {
+     "title": "MDN — صيغ الصور والفرق بين النقطي والمتجه",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types",
+     "scope": "الفرق بين النقطي والمتجه والصيغ"
+    }
+   ]
+  },
+  "tools-3": {
+   "track": "tools",
+   "track_name": "الأدوات",
+   "title": "فيجما: الواجهة من الإطار للتسليم",
+   "minutes": 14,
+   "headings": [
+    "الإطار مش مستطيل: ده شاشة",
+    "الترتيب التلقائي: الشغل اليدوي بيتشال",
+    "المكوّن بدل النسخ",
+    "التسليم: المبرمج مش هيخمّن"
+   ],
+   "refs": [
+    {
+     "title": "فيجما — الإطارات (Frames)",
+     "url": "https://help.figma.com/hc/en-us/articles/360041539473-Frames-in-Figma-Design",
+     "scope": "الإطارات والمقاسات والقص"
+    },
+    {
+     "title": "فيجما — دليل الترتيب التلقائي (Auto layout)",
+     "url": "https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma",
+     "scope": "الترتيب التلقائي والحشو والمسافات"
+    },
+    {
+     "title": "فيجما — دليل المكوّنات",
+     "url": "https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma",
+     "scope": "المكوّنات والحالات"
+    },
+    {
+     "title": "فيجما — أفضل الممارسات",
+     "url": "https://www.figma.com/best-practices/",
+     "scope": "الأنماط والتسليم"
+    },
+    {
+     "title": "Penpot — دليل المستخدم (البديل المفتوح المصدر)",
+     "url": "https://help.penpot.app/user-guide/",
+     "scope": "بديل مفتوح المصدر للواجهات"
+    },
+    {
+     "title": "آبل — دليل الواجهات: التخطيط",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+     "scope": "تخطيط الشاشة والمناطق الآمنة"
+    }
+   ]
+  },
+  "tools-4": {
+   "track": "tools",
+   "track_name": "الأدوات",
+   "title": "إنديزاين: المطبوع من الصفحة للمطبعة",
+   "minutes": 16,
+   "headings": [
+    "المستند قبل التصميم: مقاس ونزف وهوامش",
+    "الصفحة الرئيسية والأنماط: تعديل واحد للكتيب كله",
+    "Preflight وPDF/X والحزمة"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — إنشاء صفحات رئيسية في إنديزاين",
+     "url": "https://helpx.adobe.com/indesign/desktop/create-and-organize-pages/create-and-manage-parent-pages/create-parent-pages.html",
+     "scope": "الصفحات الرئيسية والهوامش"
+    },
+    {
+     "title": "أدوبي — فحص Preflight وإعداده",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/configure-and-use-the-preflight-panel.html",
+     "scope": "فحص ما قبل الطبع"
+    },
+    {
+     "title": "أدوبي — تجهيز الحزمة للتسليم",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/preflight/package-files-for-output.html",
+     "scope": "الحزمة والخطوط والصور"
+    },
+    {
+     "title": "أدوبي — إنتاج PDF جاهز للمطبعة",
+     "url": "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
+     "scope": "PDF/X والنزف والألوان"
+    },
+    {
+     "title": "Affinity Publisher — الدليل الرسمي (البديل المجاني)",
+     "url": "https://affinity.help/publisher2/English.lproj/index.html",
+     "scope": "بديل مجاني للمطبوعات"
+    },
+    {
+     "title": "Scribus — المساعدة (بديل مفتوح المصدر)",
+     "url": "https://wiki.scribus.net/canvas/Help:TOC",
+     "scope": "بديل مفتوح المصدر للمطبوعات"
+    }
+   ]
+  },
+  "tools-5": {
+   "track": "tools",
+   "track_name": "الأدوات",
+   "title": "أفتر إفكتس: الموشن من المفتاح للتصدير",
+   "minutes": 18,
+   "headings": [
+    "التركيب أولًا: مقاس ومعدل ومدة",
+    "المفاتيح: الحركة بتبقى من نقطتين",
+    "الأقنعة والـMatte: إظهار جزء بدل إخفاء الكل",
+    "التصدير: الرقم اللي بيتنسى"
+   ],
+   "refs": [
+    {
+     "title": "أدوبي — أساسيات الحركة في أفتر إفكتس",
+     "url": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-basics/animation-basics.html",
+     "scope": "الطبقات والنص والأقنعة وأساس الحركة"
+    },
+    {
+     "title": "أدوبي — ضبط المفاتيح وتحديدها وحذفها",
+     "url": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-keyframes/setting-selecting-deleting-keyframes.html",
+     "scope": "المفاتيح وتحريرها"
+    },
+    {
+     "title": "أدوبي — أساسيات التصيير والتصدير",
+     "url": "https://helpx.adobe.com/after-effects/desktop/render-and-export/basics-of-rendering-and-exporting/basics-rendering-exporting.html",
+     "scope": "التصدير والإعدادات"
+    },
+    {
+     "title": "Blackmagic — تدريب DaVinci Resolve (البديل المجاني)",
+     "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+     "scope": "بديل مجاني للموشن والتصيير"
+    },
+    {
+     "title": "Blender — الدليل الرسمي (موشن و3D مجاني)",
+     "url": "https://docs.blender.org/manual/en/latest/",
+     "scope": "بديل مجاني للموشن و3D"
+    },
+    {
+     "title": "Natron — التوثيق (بديل مفتوح المصدر للأفتر)",
+     "url": "https://natrongithub.github.io/",
+     "scope": "بديل مفتوح المصدر للموشن"
+    }
+   ]
+  },
+  "tools-6": {
+   "track": "tools",
+   "track_name": "الأدوات",
+   "title": "كاب كات: المونتاج من القص للنشر",
+   "minutes": 14,
+   "headings": [
+    "المشروع قبل المقاطع",
+    "القص بسبب، مش بالحس",
+    "الصوت: اللي بيخلي الناس تكمّل",
+    "التصدير: آخر 30 ثانية"
+   ],
+   "refs": [
+    {
+     "title": "كاب كات — مركز المساعدة",
+     "url": "https://www.capcut.com/help",
+     "scope": "إعدادات المشروع والتصدير"
+    },
+    {
+     "title": "كاب كات — دروس ومصادر",
+     "url": "https://www.capcut.com/resource",
+     "scope": "القص والترجمة والنص"
+    },
+    {
+     "title": "كاب كات — المفاتيح في نسخة الكمبيوتر",
+     "url": "https://www.capcut.com/help/keyframes-in-capcut-pc",
+     "scope": "المفاتيح في المونتاج"
+    },
+    {
+     "title": "Kdenlive — الدليل (بديل مجاني مفتوح المصدر)",
+     "url": "https://docs.kdenlive.org/",
+     "scope": "بديل مجاني للمونتاج"
+    },
+    {
+     "title": "Shotcut — دروس رسمية (بديل مجاني)",
+     "url": "https://shotcut.org/tutorials/",
+     "scope": "بديل مجاني للقص والتصدير"
+    }
+   ]
+  },
+  "tools-7": {
+   "track": "tools",
+   "track_name": "الأدوات",
+   "title": "التصوير: من الهاتف لصورة قابلة للنشر",
+   "minutes": 14,
+   "headings": [
+    "مثلث التعريض: ثلاث أرقام ونتيجة واحدة",
+    "الحرارة والتوازن الأبيض",
+    "التكوين: القرار اللي مش في البرنامج",
+    "الضوء: الاتجاه أهم من الشدة",
+    "المعالجة: ثلاث خطوات تكفي"
+   ],
+   "refs": [
+    {
+     "title": "Magnum — ابدأ في التصوير",
+     "url": "https://www.magnumphotos.com/theory-and-practice/get-started-in-photography/",
+     "scope": "التكوين والضوء والكاميرا"
+    },
+    {
+     "title": "darktable — الدليل الرسمي",
+     "url": "https://docs.darktable.org/usermanual/5.8/en/",
+     "scope": "المعالجة الخام"
+    },
+    {
+     "title": "darktable — مسار عمل مبسّط للمبتدئ",
+     "url": "https://www.darktable.org/2025/12/darktable-5.4-beginner-workflow/",
+     "scope": "مسار معالجة للمبتدئ"
+    },
+    {
+     "title": "RawTherapee — RawPedia (بديل مجاني)",
+     "url": "https://rawpedia.rawtherapee.com/Main_Page",
+     "scope": "بديل مجاني للمعالجة الخام"
+    }
+   ]
+  }
+ }
+}
