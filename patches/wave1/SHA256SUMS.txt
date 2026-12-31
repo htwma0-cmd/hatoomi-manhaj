@@ -1,0 +1,7 @@
+60add55e929e3b50cc9b103773232ecec08d34414025c49b33683056dcc3c7c6  index.html
+747c37d371809a2dcbe275be0d14ffde2e4d90ecae2187f1e436e2b4e92ed115  sw.js
+6fc0e7591512d19670bbb439bf5e38ba8a5f64e1342eb9970cd729e16c76a29d  index.html.patch
+a7a494712f2eb74111595ad864b1eaf441ebfc455fb441c1aeddaadfc66b1b5d  sw.js.patch
+--- base files these patches expect:
+base index.html (1.6.9.110) = c8e285156808d52461dd326b1e63f199052cc157c61a1d477e97ae2744b2b16e
+base sw.js                  = 82907a81c060d2c2e43d571960b69197f2aa36a2d63add0efa9b2d344c9e3def

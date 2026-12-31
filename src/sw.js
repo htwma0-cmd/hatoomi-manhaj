@@ -5,14 +5,15 @@
 // مفتاح الكاش SHELL_VER كما هو (hatoomi-shell-v1.6.8) لأن بوابة الفحص الدائمة تشترط تطابقه مع APP_VER؛
 // التحديث يصل لأن بايتات sw.js تتغيّر فيُثبَّت العامل الجديد، والأصل الجديد وحده يُجلب (المخزَّن يُتخطّى)،
 // وصفحة daily-tasks (شبكة أولاً) تُحدَّث في الكاش عند أول فتحة أونلاين.
-// r58: one design for every page; the vector lab joined the offline shell
+// r58: one design for every page; the vector lab joined the offline shell. r59, r60: the course page and the design lessons. r61: settings and Quran fixes. r72: the Quran as a world of its own. r71: Arabic dates and a waiting message. r70: back returns to where you came from. r67: the first page of each world. r68: the design, research and tajweed courses. r66: the professional design labs. r65: the recitation page. r64: the makharij front view and skin. r63: the MADAR home and navigation. r62: one 3D makharij model, recitation following r69: game levels for each English lesson.
+// r77: splash المدارات + منظومة الحركة + خيارات المصحف الموحّدة (نفس SHELL_VER — تغيّر بايتات العامل يُثبّته من جديد)
 const SHELL_VER = 'hatoomi-shell-v1.6.9';
 // v1.6.8-r13: fonts live under a cache name built from the content fingerprint of fonts.css + all woff2 files,
 // so a changed font is a new cache instead of being served stale from a fixed shell key.
 const FONTS_VER = 'hatoomi-fonts-12920cb001f13024';
 const APP_VER = 'v1.6.9';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/design-lab.html', '/design-lab-layout.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/fonts.css', '/assets/fonts/plex-ar-400.woff2', '/assets/fonts/plex-ar-500.woff2', '/assets/fonts/plex-ar-600.woff2', '/assets/fonts/plex-ar-700.woff2', '/assets/fonts/plex-lat-400.woff2', '/assets/fonts/plex-lat-500.woff2', '/assets/fonts/plex-lat-600.woff2', '/assets/fonts/plex-lat-700.woff2', '/assets/fonts/amiri-quran-ar-400.woff2', '/assets/fonts/amiri-ar-400.woff2', '/assets/fonts/amiri-ar-700.woff2', '/assets/fonts/amiri-lat-400.woff2', '/assets/fonts/noto-naskh-ar-400.woff2', '/assets/fonts/noto-naskh-ar-600.woff2', '/assets/fonts/noto-naskh-ar-700.woff2', '/assets/fonts/scheherazade-ar-400.woff2', '/assets/fonts/scheherazade-ar-700.woff2', '/tokens.css', '/components.css', '/components.js', '/desktop.css', '/adhkar.html', '/adhkar.json', '/makharij-3d.html', '/tashmi-verify.js', '/tajweed-content.json', '/reciter-path.json', '/secretary.html', '/secretary-logic.js', '/secretary-sw.js', '/sync-client.js', '/english-trainer.html', '/english-games.html', '/german-b1b2.html', '/desktop-sample-a.html', '/desktop-sample-b.html', '/desktop-sample-c.html', '/design-samples-a.html', '/design-samples-b.html', '/design-samples-c.html', '/sync-demo.html', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json', '/english-exam.html', '/english-exam-awl.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-practice.json', '/german-games.html', '/german-games.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-a1a2-words.json', '/german-extra.json', '/design-lab-video.html', '/design-lab-motion.html', '/design-lab-3d.html', '/design-lab-images.html', '/design-lab-vector.html', '/studio/sound.js', '/ds.css', '/ds.js', '/studio/hds/sha256.js', '/studio/hds/canonical.js', '/studio/hds/limits.js', '/studio/hds/core.js', '/studio/hds/errors.js', '/studio/hds/converters/design.js', '/studio/hds/converters/image.js', '/studio/hds/converters/common.js', '/studio/hds/converters/index.js', '/studio/hds/lab-bridge.js', '/studio/store/store.js', '/studio/store/history.js', '/studio/store/adapters.js', '/studio/store/schema.js', '/studio/bridge/dualwrite.js', '/studio/bridge/lab-bridge-impl.js', '/studio/tests/fixtures.js', '/studio/hds-selftest.html'];
-const FRAME_PAGES = { '/secretary.html': 'السكرتير', '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد', '/design-lab-layout.html': 'التخطيط والنشر', '/english-trainer.html': 'كورس الإنجليزية', '/english-games.html': 'ألعاب الإنجليزية', '/german-b1b2.html': 'الألمانية B1/B2', '/desktop-sample-a.html': 'تخطيط سطح المكتب A', '/desktop-sample-b.html': 'تخطيط سطح المكتب B', '/desktop-sample-c.html': 'تخطيط سطح المكتب C', '/design-samples-a.html': 'عيّنة تصميم A', '/design-samples-b.html': 'عيّنة تصميم B', '/design-samples-c.html': 'عيّنة تصميم C', '/sync-demo.html': 'تجربة المزامنة', '/adhkar.html': 'الأذكار', '/adhkar.json': 'الأذكار', '/english-exam.html': 'امتحانات الإنجليزية', '/german-games.html': 'ألعاب الألمانية', '/design-lab-video.html': 'الفيديو', '/design-lab-motion.html': 'الموشن', '/design-lab-3d.html': 'ثلاثي الأبعاد', '/design-lab-images.html': 'محرر الصور', '/design-lab-vector.html': 'المتجهات', '/makharij-3d.html': 'المخارج 3D' };
+const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png?v=1.6.9.111', '/icons/icon-512.png?v=1.6.9.111', '/icons/apple-touch-icon.png?v=1.6.9.111', '/favicon.ico?v=1.6.9.111', '/design-lab.html', '/design-lab-layout.html', '/german-trainer.html', '/cards-engine.html', '/daily-tasks.html', '/tajweed-audit.html', '/fonts.css', '/assets/fonts/plex-ar-400.woff2', '/assets/fonts/plex-ar-500.woff2', '/assets/fonts/plex-ar-600.woff2', '/assets/fonts/plex-ar-700.woff2', '/assets/fonts/plex-lat-400.woff2', '/assets/fonts/plex-lat-500.woff2', '/assets/fonts/plex-lat-600.woff2', '/assets/fonts/plex-lat-700.woff2', '/assets/fonts/amiri-quran-ar-400.woff2', '/assets/fonts/amiri-ar-400.woff2', '/assets/fonts/amiri-ar-700.woff2', '/assets/fonts/amiri-lat-400.woff2', '/assets/fonts/noto-naskh-ar-400.woff2', '/assets/fonts/noto-naskh-ar-600.woff2', '/assets/fonts/noto-naskh-ar-700.woff2', '/assets/fonts/scheherazade-ar-400.woff2', '/assets/fonts/scheherazade-ar-700.woff2', '/tokens.css', '/components.css', '/components.js', '/desktop.css', '/adhkar.html', '/adhkar.json', '/makharij-3d.r66.html', '/tashmi-verify.js', '/tajweed-content.json', '/reciter-path.json', '/secretary.html', '/secretary-logic.js', '/secretary-sw.js', '/sync-client.js', '/english-trainer.html', '/english-games.html', '/german-b1b2.html', '/desktop-sample-a.html', '/desktop-sample-b.html', '/desktop-sample-c.html', '/design-samples-a.html', '/design-samples-b.html', '/design-samples-c.html', '/sync-demo.html', '/english-data-a1.json', '/english-data-a2.json', '/english-data-b1.json', '/english-data-b2.json', '/english-data-c1.json', '/english-data-ex.json', '/german-b1-words.json', '/german-b1-grammar.json', '/german-b1-practice.json', '/german-b2-words.json', '/german-b2-grammar.json', '/german-b2-practice.json', '/english-exam.html', '/english-exam-awl.json', '/english-exam-ielts.json', '/english-exam-toefl.json', '/english-practice.json', '/german-games.html', '/german-games.json', '/german-lessons-a1.json', '/german-lessons-a2.json', '/german-lessons-b1.json', '/german-lessons-b2.json', '/german-lessons-med.json', '/german-a1a2-words.json', '/german-extra.json', '/design-lab-video.html', '/design-lab-motion.html', '/design-lab-3d.html', '/design-lab-images.html', '/design-lab-vector.html', '/course.html', '/course-design.json', '/course-design.js', '/course-research.json', '/course-research.js', '/course-tajweed.json', '/course-tajweed.js', '/studio/sound.js', '/ds.css', '/ds.js', '/studio/hds/sha256.js', '/studio/hds/canonical.js', '/studio/hds/limits.js', '/studio/hds/core.js', '/studio/hds/errors.js', '/studio/hds/converters/design.js', '/studio/hds/converters/image.js', '/studio/hds/converters/common.js', '/studio/hds/converters/index.js', '/studio/hds/lab-bridge.js', '/studio/store/store.js', '/studio/store/history.js', '/studio/store/adapters.js', '/studio/store/schema.js', '/studio/bridge/dualwrite.js', '/studio/bridge/lab-bridge-impl.js', '/studio/tests/fixtures.js', '/studio/hds-selftest.html'];
+const FRAME_PAGES = { '/course.html': 'المنهج', '/secretary.html': 'السكرتير', '/cards-engine.html': 'البطاقات', '/daily-tasks.html': 'مهامي اليومية', '/tajweed-audit.html': 'مدقّق أحكام التجويد', '/design-lab-layout.html': 'التخطيط والنشر', '/english-trainer.html': 'كورس الإنجليزية', '/english-games.html': 'ألعاب الإنجليزية', '/german-b1b2.html': 'الألمانية B1/B2', '/desktop-sample-a.html': 'تخطيط سطح المكتب A', '/desktop-sample-b.html': 'تخطيط سطح المكتب B', '/desktop-sample-c.html': 'تخطيط سطح المكتب C', '/design-samples-a.html': 'عيّنة تصميم A', '/design-samples-b.html': 'عيّنة تصميم B', '/design-samples-c.html': 'عيّنة تصميم C', '/sync-demo.html': 'تجربة المزامنة', '/adhkar.html': 'الأذكار', '/adhkar.json': 'الأذكار', '/english-exam.html': 'امتحانات الإنجليزية', '/german-games.html': 'ألعاب الألمانية', '/design-lab-video.html': 'الفيديو', '/design-lab-motion.html': 'الموشن', '/design-lab-3d.html': 'ثلاثي الأبعاد', '/design-lab-images.html': 'محرر الصور', '/design-lab-vector.html': 'المتجهات', '/makharij-3d.r66.html': 'المخارج 3D' };
 const PAGES = 'hatoomi-pages-v1';
 const API = 'hatoomi-api-v1';
 
@@ -20,7 +21,7 @@ const API = 'hatoomi-api-v1';
 // present in this version's cache are not downloaded again (the pages themselves stay network-first).
 const INSTALL_POOL = 6;
 // v1.6.8-r20: optional shell entries — their failure is recorded but never fails the install.
-const OPTIONAL_SHELL = ['/studio/sound.js', '/ds.css', '/ds.js', '/studio/hds/sha256.js', '/studio/hds/canonical.js', '/studio/hds/limits.js', '/studio/hds/core.js', '/studio/hds/errors.js', '/studio/hds/converters/design.js', '/studio/hds/converters/image.js', '/studio/hds/converters/common.js', '/studio/hds/converters/index.js', '/studio/hds/lab-bridge.js', '/studio/store/store.js', '/studio/store/history.js', '/studio/store/adapters.js', '/studio/store/schema.js', '/studio/bridge/dualwrite.js', '/studio/bridge/lab-bridge-impl.js', '/studio/tests/fixtures.js', '/studio/hds-selftest.html'];
+const OPTIONAL_SHELL = ['/course.html', '/course-design.json', '/course-design.js', '/course-research.json', '/course-research.js', '/course-tajweed.json', '/course-tajweed.js', '/studio/sound.js', '/ds.css', '/ds.js', '/studio/hds/sha256.js', '/studio/hds/canonical.js', '/studio/hds/limits.js', '/studio/hds/core.js', '/studio/hds/errors.js', '/studio/hds/converters/design.js', '/studio/hds/converters/image.js', '/studio/hds/converters/common.js', '/studio/hds/converters/index.js', '/studio/hds/lab-bridge.js', '/studio/store/store.js', '/studio/store/history.js', '/studio/store/adapters.js', '/studio/store/schema.js', '/studio/bridge/dualwrite.js', '/studio/bridge/lab-bridge-impl.js', '/studio/tests/fixtures.js', '/studio/hds-selftest.html'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(SHELL_VER);
@@ -32,7 +33,8 @@ self.addEventListener('install', e => {
       while (next < SHELL.length) {
         const u = SHELL[next++];
         if (OPTIONAL_SHELL.indexOf(u) >= 0) continue;
-        try { if (await (isFont(u) ? fc : c).match(u)) continue; } catch (err) {}
+        // the start page is always taken anew, so a slow network never brings the old release back
+        try { if (u !== '/' && await (isFont(u) ? fc : c).match(u)) continue; } catch (err) {}
         let ok = false;
         for (let attempt = 0; attempt < 2 && !ok; attempt++) {
           try {
@@ -102,7 +104,7 @@ function isPageImg(url) {
   return false;
 }
 function isApi(url) {
-  return url.origin === self.location.origin && /^\/api\/(quran\/(page|words|tafsir|chapters|timings|surah)|manhaj|pubmed\/(search|abstract)|version|offline|de|data|tts|mk3d|tajweed-content)/.test(url.pathname);
+  return url.origin === self.location.origin && /^\/api\/(quran\/(page|words|tafsir|chapters|timings|surah|resources|ayah|ayahpage)|manhaj|pubmed\/(search|abstract)|version|offline|de|data|tts|mk3d|tajweed-content)/.test(url.pathname);
 }
 function isAudio(url) {
   return url.pathname.indexOf('/api/quran/audio/') === 0 || url.hostname === 'download.quranicaudio.com' || /\.mp3($|\?)/.test(url.pathname);
@@ -203,7 +205,7 @@ self.addEventListener('fetch', e => {
   // Desktop layout assets: network first, then the copy in the shell cache
   // v1.6.8 (P1): desktop.js صار مُدمجًا في index.html (العامل الحي يخزّنه بمفتاح ثابت) — لم يعد يُطلب ولا يُخزَّن هنا
   // v1.6.8-r22: /ds.css و /ds.js (نظام التصميم v2+v3+v4 للصفحات المستقلة) — شبكة أولاً ثم كاش الـshell
-  if (url.origin === self.location.origin && ['/tokens.css', '/components.css', '/components.js', '/desktop.css', '/ds.css', '/ds.js'].includes(url.pathname)) {
+  if (url.origin === self.location.origin && (['/tokens.css', '/components.css', '/components.js', '/desktop.css', '/ds.css', '/ds.js'].includes(url.pathname) || /^\/course-[a-z]+\.(json|js)$/.test(url.pathname))) { // the courses too: their lessons and figures
     e.respondWith((async () => {
       const c = await caches.open(SHELL_VER);
       try { const r = await fetchT(req, 8000); if (r && r.ok) { c.put(url.pathname, r.clone()).catch(() => {}); return r; } } catch (err) {}
@@ -297,7 +299,7 @@ self.addEventListener('fetch', e => {
         if (res && res.ok) { try { const c1 = await caches.open(SHELL_VER); c1.put(pth, res.clone()).catch(() => {}); } catch (err) {} }
         return res;
       })();
-      if (hit) return hit;                                  // instant from cache; the network copy lands in the background
+      if (hit && !url.searchParams.has('__fresh')) return hit; // instant from cache; the network copy lands in the background
       try { const res = await fresh; if (res && res.ok) return res; } catch (err) {}
       return new Response(JSON.stringify({ code: 503, status: 'OFFLINE', message: 'لا يوجد اتصال' }), { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
     })());
@@ -305,20 +307,62 @@ self.addEventListener('fetch', e => {
   }
 
   if (req.mode === 'navigate') {
-    e.respondWith((async () => {
-      const shell = await caches.open(SHELL_VER);
-      // شبكة أولاً: لا تخدم نسخة HTML قديمة من الكاش إلا إذا فشلت الشبكة
+    // v1.6.9.103: كاش فوراً + تحديث في الخلفية (stale-while-revalidate) — أول رسم لا ينتظر تنزيل المستند
+    // والتحديث في الخلفية يبلّغ الصفحات المفتوحة إن تغيّر المستند فعلاً (شريط «تحديث جديد جاهز»)
+    const OFFLINE_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حتومي</title><body style="background:#13161B;color:#ECEDEA;font-family:system-ui,Tahoma,sans-serif;text-align:center;padding:50px 22px"><div style="font-size:22px;font-weight:700;color:#ECEDEA;margin-bottom:10px">حتومي</div><div style="line-height:1.9">ما وصل الاتصال. افتح حتومي وأنت متصل مرة عشان يتخزن التطبيق للأوفلاين.</div><button onclick="location.reload()" style="margin-top:18px;padding:12px 24px;border-radius:14px;border:0;background:#2ec495;color:#04150e;font-size:15px;font-weight:700;font-family:inherit">إعادة المحاولة</button></body></html>';
+    const shellP = caches.open(SHELL_VER);
+    let answered = false, resolveAns;
+    const ansP = new Promise(r => { resolveAns = r; });
+    const answer = (r) => { if (answered) return; answered = true; resolveAns(r); };
+    e.respondWith(ansP);
+    e.waitUntil((async () => {
       try {
-        const res = await fetchT(req, 4500);
-        if (res && res.ok) { shell.put('/', res.clone()).catch(() => {}); return res; }
-      } catch (err) {}
-      const hit = await shell.match('/').catch(() => null);
-      if (hit) return hit;
-      try {
-        const res2 = await fetchT(req, 15000);
-        if (res2 && res2.ok) { shell.put('/', res2.clone()).catch(() => {}); return res2; }
-      } catch (err) {}
-      return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حتومي</title><body style="background:#13161B;color:#ECEDEA;font-family:system-ui,Tahoma,sans-serif;text-align:center;padding:50px 22px"><div style="font-size:22px;font-weight:700;color:#ECEDEA;margin-bottom:10px">حتومي</div><div style="line-height:1.9">ما وصل الاتصال. افتح حتومي وأنت متصل مرة عشان يتخزن التطبيق للأوفلاين.</div><button onclick="location.reload()" style="margin-top:18px;padding:12px 24px;border-radius:14px;border:0;background:#2ec495;color:#04150e;font-size:15px;font-weight:700;font-family:inherit">إعادة المحاولة</button></body></html>', { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
+        let shell = null;
+        try { shell = await shellP; } catch (err) {}
+        let hit = null, beforeTag = '', hitClone = null;
+        try { hit = shell ? await shell.match('/') : null; } catch (err) {}
+        if (hit) { try { beforeTag = hit.headers.get('etag') || ''; if (!beforeTag) hitClone = hit.clone(); } catch (err) {} }
+        const refresh = (async () => {
+          try {
+            /* 1.6.9.111: المستند يُطلب بشرط ETag — ردّ 304 معناه «ما اتغيّرش»،
+               فلا نُنزّل المستند كامل (١٫٩ ميجا) ولا نكتب الكاش ولا نُنبّه بتحديث وهمي. */
+            let docReq = req;
+            if (beforeTag) {
+              try {
+                docReq = new Request(req.url, { method: 'GET', cache: 'no-store', credentials: 'same-origin', redirect: 'follow',
+                  headers: { 'if-none-match': beforeTag, 'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' } });
+              } catch (err) { docReq = req; }
+            }
+            const res = await fetchT(docReq, 15000);
+            if (res && res.status === 304) return null;
+            if (res && res.ok) {
+              const afterTag = res.headers.get('etag') || '';
+              /* 1.6.9.105: صفحة خطأ بلا ETag (أو ردّ ناقص) لا تمسح المستند المخزّن ولا تُعتمد */
+              if (beforeTag && !afterTag) return null;
+              try { if (shell) await shell.put('/', res.clone()); } catch (err) {}
+              try {
+                if (hit) {
+                  let changed = false;
+                  if (beforeTag && afterTag) changed = beforeTag !== afterTag;
+                  else if (hitClone) changed = (await hitClone.text()) !== (await res.clone().text());
+                  if (changed) {
+                    const cls = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+                    cls.forEach(c => { try { c.postMessage({ type: 'HATOOMI_DOC_UPDATED', tag: afterTag || '' }); } catch (err) {} });
+                  }
+                }
+              } catch (err) {}
+              return res;
+            }
+          } catch (err) {}
+          return null;
+        })();
+        if (hit) { answer(hit); await refresh; return; }
+        const res = await refresh;
+        if (res) { answer(res); return; }
+        answer(new Response(OFFLINE_HTML, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } }));
+      } catch (err) {
+        try { answer(new Response(OFFLINE_HTML, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } })); } catch (e2) {}
+      }
     })());
     return;
   }
@@ -351,6 +395,15 @@ self.addEventListener('fetch', e => {
     })());
     return;
   }
+  if (url.origin === self.location.origin && url.pathname.indexOf('/api/quran/audio/') === 0) {
+    e.respondWith((async () => {
+      let hit = null;
+      try { const c = await caches.open('hatoomi-qaudio-v1'); hit = await c.match(req.url); } catch (err) {}
+      if (hit) return hit;
+      return fetch(req);
+    })());
+    return;
+  }
   if (isAudio(url)) return;
 
   if (isApi(url)) {
@@ -375,7 +428,7 @@ self.addEventListener('fetch', e => {
     e.respondWith((async () => {
       const c = await caches.open(FONTS_VER);
       const hit = await c.match(url.pathname).catch(() => null);
-      if (hit) return hit;
+      if (hit && !url.searchParams.has('__fresh')) return hit;
       try {
         const r = await fetchT(req, 8000);
         if (r && r.ok) { c.put(url.pathname, r.clone()).catch(() => {}); return r; }
