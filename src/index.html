@@ -17255,6 +17255,8 @@ return true;
 }catch(e){ return false; }
 }
 try{ window.addEventListener('hashchange', function(){ try{ if(state.unlocked) dlApply(); }catch(e){} }); }catch(e){}
+/* أول فتح وجلسة مفتوحة بالفعل: نفس الحكم بعد ما يخلص الإقلاع (لو الشاشة مطابقة للرابط، مافيش رسم زايد) */
+try{ setTimeout(function(){ try{ if(state.unlocked) dlApply(); }catch(e){} }, 0); }catch(e){}
 function afterUnlock(){
 try{ dlApply(); }catch(e){}
 if(!hasHist) { if(bootY > 0) restoreScroll(bootY); saveRouteNow(); return; }
