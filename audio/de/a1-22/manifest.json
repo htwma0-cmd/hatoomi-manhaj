@@ -1,0 +1,179 @@
+{
+ "lesson": "a1-22",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-22/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-22/",
+ "words": [
+  {
+   "word": "Socke",
+   "file": "de-a1-22-socke.ogg",
+   "commons": "De-Socke.ogg",
+   "artist": "StMH",
+   "license": "CC BY-SA 3.0",
+   "bytes": 8868,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Socke.ogg"
+  },
+  {
+   "word": "Hut",
+   "file": "de-a1-22-hut.ogg",
+   "commons": "De-Hut.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14147,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hut.ogg"
+  },
+  {
+   "word": "Mütze",
+   "file": "de-a1-22-m-tze.ogg",
+   "commons": "De-Mütze.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17655,
+   "page": "https://commons.wikimedia.org/wiki/File:De-M%C3%BCtze.ogg"
+  },
+  {
+   "word": "Schal",
+   "file": "de-a1-22-schal.ogg",
+   "commons": "De-Schal.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15686,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schal.ogg"
+  },
+  {
+   "word": "Handschuh",
+   "file": "de-a1-22-handschuh.ogg",
+   "commons": "De-Handschuh.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15597,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Handschuh.ogg"
+  },
+  {
+   "word": "Gürtel",
+   "file": "de-a1-22-g-rtel.ogg",
+   "commons": "De-Gürtel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14529,
+   "page": "https://commons.wikimedia.org/wiki/File:De-G%C3%BCrtel.ogg"
+  },
+  {
+   "word": "Brille",
+   "file": "de-a1-22-brille.ogg",
+   "commons": "De-Brille.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13213,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Brille.ogg"
+  },
+  {
+   "word": "Tasche",
+   "file": "de-a1-22-tasche.ogg",
+   "commons": "De-Tasche.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16064,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tasche.ogg"
+  },
+  {
+   "word": "Tüte",
+   "file": "de-a1-22-t-te.ogg",
+   "commons": "De-Tüte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14311,
+   "page": "https://commons.wikimedia.org/wiki/File:De-T%C3%BCte.ogg"
+  },
+  {
+   "word": "schön",
+   "file": "de-a1-22-sch-n.ogg",
+   "commons": "De-schön.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16295,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sch%C3%B6n.ogg"
+  },
+  {
+   "word": "hässlich",
+   "file": "de-a1-22-h-sslich.ogg",
+   "commons": "De-hässlich.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14759,
+   "page": "https://commons.wikimedia.org/wiki/File:De-h%C3%A4sslich.ogg"
+  },
+  {
+   "word": "teuer",
+   "file": "de-a1-22-teuer.ogg",
+   "commons": "De-teuer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15054,
+   "page": "https://commons.wikimedia.org/wiki/File:De-teuer.ogg"
+  },
+  {
+   "word": "billig",
+   "file": "de-a1-22-billig.ogg",
+   "commons": "De-billig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15179,
+   "page": "https://commons.wikimedia.org/wiki/File:De-billig.ogg"
+  },
+  {
+   "word": "lang",
+   "file": "de-a1-22-lang.ogg",
+   "commons": "De-lang.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9048,
+   "page": "https://commons.wikimedia.org/wiki/File:De-lang.ogg"
+  },
+  {
+   "word": "kurz",
+   "file": "de-a1-22-kurz.ogg",
+   "commons": "De-kurz.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15106,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kurz.ogg"
+  },
+  {
+   "word": "gefallen",
+   "file": "de-a1-22-gefallen.ogg",
+   "commons": "De-gefallen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14175,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gefallen.ogg"
+  },
+  {
+   "word": "passen",
+   "file": "de-a1-22-passen.ogg",
+   "commons": "De-passen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11571,
+   "page": "https://commons.wikimedia.org/wiki/File:De-passen.ogg"
+  },
+  {
+   "word": "stehen",
+   "file": "de-a1-22-stehen.ogg",
+   "commons": "De-stehen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12146,
+   "page": "https://commons.wikimedia.org/wiki/File:De-stehen.ogg"
+  },
+  {
+   "word": "danken",
+   "file": "de-a1-22-danken.ogg",
+   "commons": "De-danken.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13863,
+   "page": "https://commons.wikimedia.org/wiki/File:De-danken.ogg"
+  }
+ ]
+}

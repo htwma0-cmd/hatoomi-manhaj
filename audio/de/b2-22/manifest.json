@@ -1,0 +1,309 @@
+{
+ "lesson": "b2-22",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-22/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-22/",
+ "words": [
+  {
+   "word": "Scham",
+   "file": "de-b2-22-scham.ogg",
+   "commons": "De-Scham.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13865,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Scham.ogg"
+  },
+  {
+   "word": "sich schämen",
+   "tts": true
+  },
+  {
+   "word": "Trost",
+   "file": "de-b2-22-trost.ogg",
+   "commons": "De-Trost.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12676,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Trost.ogg"
+  },
+  {
+   "word": "kränken",
+   "file": "de-b2-22-kr-nken.ogg",
+   "commons": "De-kränken.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16138,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kr%C3%A4nken.ogg"
+  },
+  {
+   "word": "peinlich",
+   "file": "de-b2-22-peinlich.ogg",
+   "commons": "De-peinlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19423,
+   "page": "https://commons.wikimedia.org/wiki/File:De-peinlich.ogg"
+  },
+  {
+   "word": "Empfindung",
+   "file": "de-b2-22-empfindung.ogg",
+   "commons": "De-Empfindung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15645,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Empfindung.ogg"
+  },
+  {
+   "word": "Emotion",
+   "file": "de-b2-22-emotion.ogg",
+   "commons": "De-Emotion.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20506,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Emotion.ogg"
+  },
+  {
+   "word": "Leidenschaft",
+   "file": "de-b2-22-leidenschaft.ogg",
+   "commons": "De-Leidenschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15584,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Leidenschaft.ogg"
+  },
+  {
+   "word": "Begeisterung",
+   "file": "de-b2-22-begeisterung.ogg",
+   "commons": "De-Begeisterung.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16923,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Begeisterung.ogg"
+  },
+  {
+   "word": "Zuneigung",
+   "file": "de-b2-22-zuneigung.ogg",
+   "commons": "De-Zuneigung.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15927,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zuneigung.ogg"
+  },
+  {
+   "word": "Reue",
+   "file": "de-b2-22-reue.ogg",
+   "commons": "De-Reue.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16706,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Reue.ogg"
+  },
+  {
+   "word": "Arroganz",
+   "file": "de-b2-22-arroganz.ogg",
+   "commons": "De-Arroganz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17277,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arroganz.ogg"
+  },
+  {
+   "word": "Hilfsbereitschaft",
+   "file": "de-b2-22-hilfsbereitschaft.ogg",
+   "commons": "De-Hilfsbereitschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21521,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hilfsbereitschaft.ogg"
+  },
+  {
+   "word": "Treue",
+   "file": "de-b2-22-treue.ogg",
+   "commons": "De-Treue.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15350,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Treue.ogg"
+  },
+  {
+   "word": "Bedürfnis",
+   "file": "de-b2-22-bed-rfnis.ogg",
+   "commons": "De-Bedürfnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16405,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bed%C3%BCrfnis.ogg"
+  },
+  {
+   "word": "Panik",
+   "file": "de-b2-22-panik.ogg",
+   "commons": "De-Panik.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15701,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Panik.ogg"
+  },
+  {
+   "word": "Vorwurf",
+   "file": "de-b2-22-vorwurf.ogg",
+   "commons": "De-Vorwurf.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18538,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorwurf.ogg"
+  },
+  {
+   "word": "Anerkennung",
+   "file": "de-b2-22-anerkennung.ogg",
+   "commons": "De-Anerkennung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19052,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anerkennung.ogg"
+  },
+  {
+   "word": "Temperament",
+   "file": "de-b2-22-temperament.ogg",
+   "commons": "De-Temperament.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17472,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Temperament.ogg"
+  },
+  {
+   "word": "Vorfreude",
+   "file": "de-b2-22-vorfreude.ogg",
+   "commons": "De-Vorfreude.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15668,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorfreude.ogg"
+  },
+  {
+   "word": "Verlegenheit",
+   "file": "de-b2-22-verlegenheit.ogg",
+   "commons": "De-Verlegenheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21601,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verlegenheit.ogg"
+  },
+  {
+   "word": "bewundern",
+   "file": "de-b2-22-bewundern.ogg",
+   "commons": "De-bewundern.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15680,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bewundern.ogg"
+  },
+  {
+   "word": "bedauern",
+   "file": "de-b2-22-bedauern.ogg",
+   "commons": "De-bedauern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13316,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bedauern.ogg"
+  },
+  {
+   "word": "befürchten",
+   "file": "de-b2-22-bef-rchten.ogg",
+   "commons": "De-befürchten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15120,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bef%C3%BCrchten.ogg"
+  },
+  {
+   "word": "staunen",
+   "file": "de-b2-22-staunen.ogg",
+   "commons": "De-staunen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16269,
+   "page": "https://commons.wikimedia.org/wiki/File:De-staunen.ogg"
+  },
+  {
+   "word": "beruhigen",
+   "file": "de-b2-22-beruhigen.ogg",
+   "commons": "De-beruhigen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11469,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beruhigen.ogg"
+  },
+  {
+   "word": "genießen",
+   "file": "de-b2-22-genie-en.ogg",
+   "commons": "De-genießen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13980,
+   "page": "https://commons.wikimedia.org/wiki/File:De-genie%C3%9Fen.ogg"
+  },
+  {
+   "word": "zögern",
+   "file": "de-b2-22-z-gern.ogg",
+   "commons": "De-zögern.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18687,
+   "page": "https://commons.wikimedia.org/wiki/File:De-z%C3%B6gern.ogg"
+  },
+  {
+   "word": "erschrecken",
+   "file": "de-b2-22-erschrecken.ogg",
+   "commons": "De-erschrecken.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23999,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erschrecken.ogg"
+  },
+  {
+   "word": "empfindlich",
+   "file": "de-b2-22-empfindlich.ogg",
+   "commons": "De-empfindlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18213,
+   "page": "https://commons.wikimedia.org/wiki/File:De-empfindlich.ogg"
+  },
+  {
+   "word": "großzügig",
+   "file": "de-b2-22-gro-z-gig.ogg",
+   "commons": "De-großzügig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21512,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gro%C3%9Fz%C3%BCgig.ogg"
+  },
+  {
+   "word": "arrogant",
+   "file": "de-b2-22-arrogant.ogg",
+   "commons": "De-arrogant.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17568,
+   "page": "https://commons.wikimedia.org/wiki/File:De-arrogant.ogg"
+  },
+  {
+   "word": "leidenschaftlich",
+   "file": "de-b2-22-leidenschaftlich.ogg",
+   "commons": "De-leidenschaftlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16633,
+   "page": "https://commons.wikimedia.org/wiki/File:De-leidenschaftlich.ogg"
+  },
+  {
+   "word": "gleichgültig",
+   "file": "de-b2-22-gleichg-ltig.ogg",
+   "commons": "De-gleichgültig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21837,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gleichg%C3%BCltig.ogg"
+  }
+ ]
+}

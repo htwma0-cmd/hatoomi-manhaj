@@ -1,0 +1,305 @@
+{
+ "lesson": "b1-02",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-02/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-02/",
+ "words": [
+  {
+   "word": "Praktikum",
+   "file": "de-b1-02-praktikum.ogg",
+   "commons": "De-Praktikum.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18727,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Praktikum.ogg"
+  },
+  {
+   "word": "Erfahrung",
+   "file": "de-b1-02-erfahrung.ogg",
+   "commons": "De-Erfahrung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14184,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erfahrung.ogg"
+  },
+  {
+   "word": "Schicht",
+   "file": "de-b1-02-schicht.ogg",
+   "commons": "De-Schicht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13673,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schicht.ogg"
+  },
+  {
+   "word": "zuverlässig",
+   "file": "de-b1-02-zuverl-ssig.ogg",
+   "commons": "De-zuverlässig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21040,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zuverl%C3%A4ssig.ogg"
+  },
+  {
+   "word": "Überstunde",
+   "file": "de-b1-02-berstunde.ogg",
+   "commons": "De-Überstunde.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17488,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cberstunde.ogg"
+  },
+  {
+   "word": "Stellenanzeige",
+   "file": "de-b1-02-stellenanzeige.ogg",
+   "commons": "De-Stellenanzeige.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 24211,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stellenanzeige.ogg"
+  },
+  {
+   "word": "Vorstellungsgespräch",
+   "file": "de-b1-02-vorstellungsgespr-ch.ogg",
+   "commons": "De-Vorstellungsgespräch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22198,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorstellungsgespr%C3%A4ch.ogg"
+  },
+  {
+   "word": "Kenntnis",
+   "file": "de-b1-02-kenntnis.ogg",
+   "commons": "De-Kenntnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14481,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kenntnis.ogg"
+  },
+  {
+   "word": "Fähigkeit",
+   "file": "de-b1-02-f-higkeit.ogg",
+   "commons": "De-Fähigkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18345,
+   "page": "https://commons.wikimedia.org/wiki/File:De-F%C3%A4higkeit.ogg"
+  },
+  {
+   "word": "Verantwortung",
+   "file": "de-b1-02-verantwortung.ogg",
+   "commons": "De-Verantwortung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18813,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verantwortung.ogg"
+  },
+  {
+   "word": "Abteilung",
+   "file": "de-b1-02-abteilung.ogg",
+   "commons": "De-Abteilung.ogg",
+   "artist": "No machine-readable author provided. Zylinder~commonswiki assumed (bas",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18675,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abteilung.ogg"
+  },
+  {
+   "word": "Sekretärin",
+   "file": "de-b1-02-sekret-rin.ogg",
+   "commons": "De-Sekretärin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21903,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sekret%C3%A4rin.ogg"
+  },
+  {
+   "word": "Lager",
+   "file": "de-b1-02-lager.ogg",
+   "commons": "De-Lager.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17280,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lager.ogg"
+  },
+  {
+   "word": "Auftrag",
+   "file": "de-b1-02-auftrag.ogg",
+   "commons": "De-Auftrag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16639,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Auftrag.ogg"
+  },
+  {
+   "word": "Erfolg",
+   "file": "de-b1-02-erfolg.ogg",
+   "commons": "De-Erfolg.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20271,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erfolg.ogg"
+  },
+  {
+   "word": "Entscheidung",
+   "file": "de-b1-02-entscheidung.ogg",
+   "commons": "De-Entscheidung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18844,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Entscheidung.ogg"
+  },
+  {
+   "word": "Bericht",
+   "file": "de-b1-02-bericht.ogg",
+   "commons": "De-Bericht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15654,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bericht.ogg"
+  },
+  {
+   "word": "Kündigung",
+   "file": "de-b1-02-k-ndigung.ogg",
+   "commons": "De-Kündigung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18281,
+   "page": "https://commons.wikimedia.org/wiki/File:De-K%C3%BCndigung.ogg"
+  },
+  {
+   "word": "Steuer",
+   "file": "de-b1-02-steuer.ogg",
+   "commons": "De-Steuer.ogg",
+   "artist": "StMH",
+   "license": "CC BY-SA 3.0",
+   "bytes": 8693,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Steuer.ogg"
+  },
+  {
+   "word": "Konto",
+   "file": "de-b1-02-konto.ogg",
+   "commons": "De-Konto.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14553,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Konto.ogg"
+  },
+  {
+   "word": "Gewerkschaft",
+   "file": "de-b1-02-gewerkschaft.ogg",
+   "commons": "De-Gewerkschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20290,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gewerkschaft.ogg"
+  },
+  {
+   "word": "Vollzeit",
+   "file": "de-b1-02-vollzeit.ogg",
+   "commons": "De-Vollzeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19964,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vollzeit.ogg"
+  },
+  {
+   "word": "verdienen",
+   "file": "de-b1-02-verdienen.ogg",
+   "commons": "De-verdienen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21288,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verdienen.ogg"
+  },
+  {
+   "word": "entlassen",
+   "file": "de-b1-02-entlassen.ogg",
+   "commons": "De-entlassen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11692,
+   "page": "https://commons.wikimedia.org/wiki/File:De-entlassen.ogg"
+  },
+  {
+   "word": "planen",
+   "file": "de-b1-02-planen.ogg",
+   "commons": "De-planen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18588,
+   "page": "https://commons.wikimedia.org/wiki/File:De-planen.ogg"
+  },
+  {
+   "word": "herstellen",
+   "file": "de-b1-02-herstellen.ogg",
+   "commons": "De-herstellen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12797,
+   "page": "https://commons.wikimedia.org/wiki/File:De-herstellen.ogg"
+  },
+  {
+   "word": "bestellen",
+   "file": "de-b1-02-bestellen.ogg",
+   "commons": "De-bestellen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17767,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bestellen.ogg"
+  },
+  {
+   "word": "ausfüllen",
+   "file": "de-b1-02-ausf-llen.ogg",
+   "commons": "De-ausfüllen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17536,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ausf%C3%BCllen.ogg"
+  },
+  {
+   "word": "absagen",
+   "file": "de-b1-02-absagen.ogg",
+   "commons": "De-absagen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22483,
+   "page": "https://commons.wikimedia.org/wiki/File:De-absagen.ogg"
+  },
+  {
+   "word": "streiken",
+   "file": "de-b1-02-streiken.ogg",
+   "commons": "De-streiken.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16499,
+   "page": "https://commons.wikimedia.org/wiki/File:De-streiken.ogg"
+  },
+  {
+   "word": "selbstständig",
+   "file": "de-b1-02-selbstst-ndig.ogg",
+   "commons": "De-selbstständig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 24336,
+   "page": "https://commons.wikimedia.org/wiki/File:De-selbstst%C3%A4ndig.ogg"
+  },
+  {
+   "word": "verantwortlich",
+   "file": "de-b1-02-verantwortlich.ogg",
+   "commons": "De-verantwortlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18860,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verantwortlich.ogg"
+  },
+  {
+   "word": "fleißig",
+   "file": "de-b1-02-flei-ig.ogg",
+   "commons": "De-fleißig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16533,
+   "page": "https://commons.wikimedia.org/wiki/File:De-flei%C3%9Fig.ogg"
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "lesson": "a1-01",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-01/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-01/",
+ "words": [
+  {
+   "word": "Name",
+   "file": "de-a1-01-name.ogg",
+   "commons": "De-Name.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19725,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Name.ogg"
+  },
+  {
+   "word": "Frau",
+   "file": "de-a1-01-frau.ogg",
+   "commons": "De-Frau.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10280,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Frau.ogg"
+  },
+  {
+   "word": "Mann",
+   "file": "de-a1-01-mann.ogg",
+   "commons": "De-Mann.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10577,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mann.ogg"
+  },
+  {
+   "word": "Freund",
+   "file": "de-a1-01-freund.ogg",
+   "commons": "De-Freund.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17345,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Freund.ogg"
+  },
+  {
+   "word": "Freundin",
+   "file": "de-a1-01-freundin.ogg",
+   "commons": "De-Freundin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14615,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Freundin.ogg"
+  },
+  {
+   "word": "Leute",
+   "file": "de-a1-01-leute.ogg",
+   "commons": "De-Leute.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15875,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Leute.ogg"
+  },
+  {
+   "word": "Kurs",
+   "file": "de-a1-01-kurs.ogg",
+   "commons": "De-Kurs.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12590,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kurs.ogg"
+  },
+  {
+   "word": "sein",
+   "file": "de-a1-01-sein.ogg",
+   "commons": "De-sein.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10456,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sein.ogg"
+  },
+  {
+   "word": "hallo",
+   "file": "de-a1-01-hallo.ogg",
+   "commons": "De-hallo.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13881,
+   "page": "https://commons.wikimedia.org/wiki/File:De-hallo.ogg"
+  },
+  {
+   "word": "guten Morgen",
+   "file": "de-a1-01-guten-morgen.ogg",
+   "commons": "De-guten Morgen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21799,
+   "page": "https://commons.wikimedia.org/wiki/File:De-guten_Morgen.ogg"
+  },
+  {
+   "word": "guten Tag",
+   "tts": true
+  },
+  {
+   "word": "guten Abend",
+   "file": "de-a1-01-guten-abend.ogg",
+   "commons": "De-guten Abend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20961,
+   "page": "https://commons.wikimedia.org/wiki/File:De-guten_Abend.ogg"
+  },
+  {
+   "word": "tschüss",
+   "file": "de-a1-01-tsch-ss.ogg",
+   "commons": "De-tschüss.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14606,
+   "page": "https://commons.wikimedia.org/wiki/File:De-tsch%C3%BCss.ogg"
+  },
+  {
+   "word": "auf Wiedersehen",
+   "file": "de-a1-01-auf-wiedersehen.ogg",
+   "commons": "De-auf Wiedersehen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22319,
+   "page": "https://commons.wikimedia.org/wiki/File:De-auf_Wiedersehen.ogg"
+  },
+  {
+   "word": "heißen",
+   "file": "de-a1-01-hei-en.ogg",
+   "commons": "De-heißen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11572,
+   "page": "https://commons.wikimedia.org/wiki/File:De-hei%C3%9Fen.ogg"
+  },
+  {
+   "word": "woher",
+   "file": "de-a1-01-woher.ogg",
+   "commons": "De-woher.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17226,
+   "page": "https://commons.wikimedia.org/wiki/File:De-woher.ogg"
+  },
+  {
+   "word": "danke",
+   "file": "de-a1-01-danke.ogg",
+   "commons": "De-danke.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17433,
+   "page": "https://commons.wikimedia.org/wiki/File:De-danke.ogg"
+  }
+ ]
+}

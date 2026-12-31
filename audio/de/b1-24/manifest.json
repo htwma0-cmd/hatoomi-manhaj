@@ -1,0 +1,295 @@
+{
+ "lesson": "b1-24",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-24/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-24/",
+ "words": [
+  {
+   "word": "Angst",
+   "file": "de-b1-24-angst.ogg",
+   "commons": "De-Angst.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11707,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Angst.ogg"
+  },
+  {
+   "word": "Ärger",
+   "file": "de-b1-24-rger.ogg",
+   "commons": "De-Ärger.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19543,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%84rger.ogg"
+  },
+  {
+   "word": "Sorge",
+   "file": "de-b1-24-sorge.ogg",
+   "commons": "De-Sorge.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16124,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sorge.ogg"
+  },
+  {
+   "word": "Hoffnung",
+   "file": "de-b1-24-hoffnung.ogg",
+   "commons": "De-Hoffnung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13615,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hoffnung.ogg"
+  },
+  {
+   "word": "Enttäuschung",
+   "file": "de-b1-24-entt-uschung.ogg",
+   "commons": "De-Enttäuschung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19127,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Entt%C3%A4uschung.ogg"
+  },
+  {
+   "word": "Langeweile",
+   "file": "de-b1-24-langeweile.ogg",
+   "commons": "De-Langeweile.ogg",
+   "artist": "DerWambo",
+   "license": "CC BY-SA 4.0",
+   "bytes": 29837,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Langeweile.ogg"
+  },
+  {
+   "word": "Einsamkeit",
+   "file": "de-b1-24-einsamkeit.ogg",
+   "commons": "De-Einsamkeit.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20129,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einsamkeit.ogg"
+  },
+  {
+   "word": "Sehnsucht",
+   "file": "de-b1-24-sehnsucht.ogg",
+   "commons": "De-Sehnsucht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14784,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sehnsucht.ogg"
+  },
+  {
+   "word": "Heimweh",
+   "file": "de-b1-24-heimweh.ogg",
+   "commons": "De-Heimweh.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17493,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Heimweh.ogg"
+  },
+  {
+   "word": "Vertrauen",
+   "file": "de-b1-24-vertrauen.ogg",
+   "commons": "De-Vertrauen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16339,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vertrauen.ogg"
+  },
+  {
+   "word": "Eifersucht",
+   "file": "de-b1-24-eifersucht.ogg",
+   "commons": "De-Eifersucht.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17599,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Eifersucht.ogg"
+  },
+  {
+   "word": "Neid",
+   "file": "de-b1-24-neid.ogg",
+   "commons": "De-Neid.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13874,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Neid.ogg"
+  },
+  {
+   "word": "Stimmung",
+   "file": "de-b1-24-stimmung.ogg",
+   "commons": "De-Stimmung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13837,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stimmung.ogg"
+  },
+  {
+   "word": "Spaß",
+   "file": "de-b1-24-spa.ogg",
+   "commons": "De-Spaß.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17268,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Spa%C3%9F.ogg"
+  },
+  {
+   "word": "Eindruck",
+   "file": "de-b1-24-eindruck.ogg",
+   "commons": "De-Eindruck.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18715,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Eindruck.ogg"
+  },
+  {
+   "word": "Stärke",
+   "file": "de-b1-24-st-rke.ogg",
+   "commons": "De-Stärke.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16820,
+   "page": "https://commons.wikimedia.org/wiki/File:De-St%C3%A4rke.ogg"
+  },
+  {
+   "word": "Freundschaft",
+   "file": "de-b1-24-freundschaft.ogg",
+   "commons": "De-Freundschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20244,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Freundschaft.ogg"
+  },
+  {
+   "word": "Lob",
+   "file": "de-b1-24-lob.ogg",
+   "commons": "De-Lob.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16314,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lob.ogg"
+  },
+  {
+   "word": "Wahrheit",
+   "file": "de-b1-24-wahrheit.ogg",
+   "commons": "De-Wahrheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18941,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wahrheit.ogg"
+  },
+  {
+   "word": "Missverständnis",
+   "file": "de-b1-24-missverst-ndnis.ogg",
+   "commons": "De-Missverständnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19379,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Missverst%C3%A4ndnis.ogg"
+  },
+  {
+   "word": "Witz",
+   "file": "de-b1-24-witz.ogg",
+   "commons": "De-Witz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12964,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Witz.ogg"
+  },
+  {
+   "word": "Seele",
+   "file": "de-b1-24-seele.ogg",
+   "commons": "De-Seele.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14534,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Seele.ogg"
+  },
+  {
+   "word": "sich ärgern",
+   "tts": true
+  },
+  {
+   "word": "wünschen",
+   "file": "de-b1-24-w-nschen.ogg",
+   "commons": "De-wünschen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19189,
+   "page": "https://commons.wikimedia.org/wiki/File:De-w%C3%BCnschen.ogg"
+  },
+  {
+   "word": "überraschen",
+   "file": "de-b1-24-berraschen.ogg",
+   "commons": "De-überraschen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18151,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCberraschen.ogg"
+  },
+  {
+   "word": "umarmen",
+   "file": "de-b1-24-umarmen.ogg",
+   "commons": "De-umarmen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10559,
+   "page": "https://commons.wikimedia.org/wiki/File:De-umarmen.ogg"
+  },
+  {
+   "word": "lügen",
+   "file": "de-b1-24-l-gen.ogg",
+   "commons": "De-lügen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21640,
+   "page": "https://commons.wikimedia.org/wiki/File:De-l%C3%BCgen.ogg"
+  },
+  {
+   "word": "sich erinnern",
+   "tts": true
+  },
+  {
+   "word": "fröhlich",
+   "file": "de-b1-24-fr-hlich.ogg",
+   "commons": "De-fröhlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17210,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fr%C3%B6hlich.ogg"
+  },
+  {
+   "word": "nervös",
+   "file": "de-b1-24-nerv-s.ogg",
+   "commons": "De-nervös.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17633,
+   "page": "https://commons.wikimedia.org/wiki/File:De-nerv%C3%B6s.ogg"
+  },
+  {
+   "word": "eifersüchtig",
+   "file": "de-b1-24-eifers-chtig.ogg",
+   "commons": "De-eifersüchtig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20076,
+   "page": "https://commons.wikimedia.org/wiki/File:De-eifers%C3%BCchtig.ogg"
+  },
+  {
+   "word": "geduldig",
+   "file": "de-b1-24-geduldig.ogg",
+   "commons": "De-geduldig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19614,
+   "page": "https://commons.wikimedia.org/wiki/File:De-geduldig.ogg"
+  },
+  {
+   "word": "dankbar",
+   "file": "de-b1-24-dankbar.ogg",
+   "commons": "De-dankbar.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14512,
+   "page": "https://commons.wikimedia.org/wiki/File:De-dankbar.ogg"
+  }
+ ]
+}

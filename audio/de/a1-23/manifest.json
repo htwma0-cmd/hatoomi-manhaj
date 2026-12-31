@@ -1,0 +1,179 @@
+{
+ "lesson": "a1-23",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-23/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-23/",
+ "words": [
+  {
+   "word": "Urlaub",
+   "file": "de-a1-23-urlaub.ogg",
+   "commons": "De-Urlaub.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17456,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Urlaub.ogg"
+  },
+  {
+   "word": "Reise",
+   "file": "de-a1-23-reise.ogg",
+   "commons": "De-Reise.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15604,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Reise.ogg"
+  },
+  {
+   "word": "Meer",
+   "file": "de-a1-23-meer.ogg",
+   "commons": "De-Meer.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16332,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Meer.ogg"
+  },
+  {
+   "word": "Strand",
+   "file": "de-a1-23-strand.ogg",
+   "commons": "De-Strand.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15807,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Strand.ogg"
+  },
+  {
+   "word": "See",
+   "file": "de-a1-23-see.ogg",
+   "commons": "De-See.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13212,
+   "page": "https://commons.wikimedia.org/wiki/File:De-See.ogg"
+  },
+  {
+   "word": "Berg",
+   "file": "de-a1-23-berg.ogg",
+   "commons": "De-Berg.ogg",
+   "artist": "Hans-Joachim Fröde; alias Acf; native speaker",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12267,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Berg.ogg"
+  },
+  {
+   "word": "Insel",
+   "file": "de-a1-23-insel.ogg",
+   "commons": "De-Insel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14188,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Insel.ogg"
+  },
+  {
+   "word": "Fluss",
+   "file": "de-a1-23-fluss.ogg",
+   "commons": "De-Fluss.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15256,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fluss.ogg"
+  },
+  {
+   "word": "Wald",
+   "file": "de-a1-23-wald.ogg",
+   "commons": "De-Wald.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10170,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wald.ogg"
+  },
+  {
+   "word": "Sonne",
+   "file": "de-a1-23-sonne.ogg",
+   "commons": "De-Sonne.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20178,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sonne.ogg"
+  },
+  {
+   "word": "Frühling",
+   "file": "de-a1-23-fr-hling.ogg",
+   "commons": "De-Frühling.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19561,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fr%C3%BChling.ogg"
+  },
+  {
+   "word": "Sommer",
+   "file": "de-a1-23-sommer.ogg",
+   "commons": "De-Sommer.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15109,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sommer.ogg"
+  },
+  {
+   "word": "Herbst",
+   "file": "de-a1-23-herbst.ogg",
+   "commons": "De-Herbst.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21009,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Herbst.ogg"
+  },
+  {
+   "word": "Winter",
+   "file": "de-a1-23-winter.ogg",
+   "commons": "De-Winter.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21059,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Winter.ogg"
+  },
+  {
+   "word": "Hotel",
+   "file": "de-a1-23-hotel.ogg",
+   "commons": "De-Hotel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14682,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hotel.ogg"
+  },
+  {
+   "word": "Koffer",
+   "file": "de-a1-23-koffer.ogg",
+   "commons": "De-Koffer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11997,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Koffer.ogg"
+  },
+  {
+   "word": "Pass",
+   "file": "de-a1-23-pass.ogg",
+   "commons": "De-Pass.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14229,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pass.ogg"
+  },
+  {
+   "word": "wandern",
+   "file": "de-a1-23-wandern.ogg",
+   "commons": "De-wandern.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18404,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wandern.ogg"
+  },
+  {
+   "word": "wohin",
+   "file": "de-a1-23-wohin.ogg",
+   "commons": "De-wohin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16276,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wohin.ogg"
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "lesson": "a2-03",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-03/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-03/",
+ "words": [
+  {
+   "word": "Junge",
+   "file": "de-a2-03-junge.ogg",
+   "commons": "De-Junge.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10311,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Junge.ogg"
+  },
+  {
+   "word": "Mädchen",
+   "file": "de-a2-03-m-dchen.ogg",
+   "commons": "De-Mädchen.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12361,
+   "page": "https://commons.wikimedia.org/wiki/File:De-M%C3%A4dchen.ogg"
+  },
+  {
+   "word": "Schule",
+   "file": "de-a2-03-schule.ogg",
+   "commons": "De-Schule.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 10249,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schule.ogg"
+  },
+  {
+   "word": "Klasse",
+   "file": "de-a2-03-klasse.ogg",
+   "commons": "De-Klasse.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15221,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Klasse.ogg"
+  },
+  {
+   "word": "Schüler",
+   "file": "de-a2-03-sch-ler.ogg",
+   "commons": "De-Schüler.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15275,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sch%C3%BCler.ogg"
+  },
+  {
+   "word": "Tafel",
+   "file": "de-a2-03-tafel.ogg",
+   "commons": "De-Tafel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14483,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tafel.ogg"
+  },
+  {
+   "word": "Note",
+   "file": "de-a2-03-note.ogg",
+   "commons": "De-Note.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16651,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Note.ogg"
+  },
+  {
+   "word": "Hausaufgabe",
+   "file": "de-a2-03-hausaufgabe.ogg",
+   "commons": "De-Hausaufgabe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16702,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hausaufgabe.ogg"
+  },
+  {
+   "word": "schwer",
+   "file": "de-a2-03-schwer.ogg",
+   "commons": "De-schwer.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17743,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schwer.ogg"
+  },
+  {
+   "word": "leicht",
+   "file": "de-a2-03-leicht.ogg",
+   "commons": "De-leicht.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15902,
+   "page": "https://commons.wikimedia.org/wiki/File:De-leicht.ogg"
+  },
+  {
+   "word": "Fach",
+   "file": "de-a2-03-fach.ogg",
+   "commons": "De-Fach.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11639,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fach.ogg"
+  },
+  {
+   "word": "Unterricht",
+   "file": "de-a2-03-unterricht.ogg",
+   "commons": "De-Unterricht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13308,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unterricht.ogg"
+  },
+  {
+   "word": "streng",
+   "file": "de-a2-03-streng.ogg",
+   "commons": "De-streng.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13851,
+   "page": "https://commons.wikimedia.org/wiki/File:De-streng.ogg"
+  },
+  {
+   "word": "sich erinnern an",
+   "tts": true
+  },
+  {
+   "word": "früher",
+   "file": "de-a2-03-fr-her.ogg",
+   "commons": "De-früher.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16480,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fr%C3%BCher.ogg"
+  },
+  {
+   "word": "faul",
+   "file": "de-a2-03-faul.ogg",
+   "commons": "De-faul.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12561,
+   "page": "https://commons.wikimedia.org/wiki/File:De-faul.ogg"
+  },
+  {
+   "word": "fleißig",
+   "file": "de-a2-03-flei-ig.ogg",
+   "commons": "De-fleißig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16533,
+   "page": "https://commons.wikimedia.org/wiki/File:De-flei%C3%9Fig.ogg"
+  },
+  {
+   "word": "Uniform",
+   "file": "de-a2-03-uniform.ogg",
+   "commons": "De-Uniform.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14213,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Uniform.ogg"
+  }
+ ]
+}

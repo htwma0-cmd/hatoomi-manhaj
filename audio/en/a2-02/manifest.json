@@ -1,0 +1,147 @@
+{
+ "lesson": "a2-02",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-02/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-02/",
+ "words": [
+  {
+   "word": "accident",
+   "file": "en-a2-02-accident.ogg",
+   "commons": "En-us-accident.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13775,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-accident.ogg"
+  },
+  {
+   "word": "fall",
+   "file": "en-a2-02-fall.ogg",
+   "commons": "En-us-fall.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15423,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-fall.ogg"
+  },
+  {
+   "word": "break",
+   "file": "en-a2-02-break.ogg",
+   "commons": "En-us-break.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 12771,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-break.ogg"
+  },
+  {
+   "word": "hurt",
+   "file": "en-a2-02-hurt.ogg",
+   "commons": "En-us-hurt.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9905,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hurt.ogg"
+  },
+  {
+   "word": "shout",
+   "file": "en-a2-02-shout.ogg",
+   "commons": "En-us-shout.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13095,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-shout.ogg"
+  },
+  {
+   "word": "suddenly",
+   "file": "en-a2-02-suddenly.ogg",
+   "commons": "En-us-suddenly.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12151,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-suddenly.ogg"
+  },
+  {
+   "word": "ambulance",
+   "file": "en-a2-02-ambulance.ogg",
+   "commons": "En-us-ambulance.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12327,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ambulance.ogg"
+  },
+  {
+   "word": "careful",
+   "file": "en-a2-02-careful.ogg",
+   "commons": "En-us-careful.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11268,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-careful.ogg"
+  },
+  {
+   "word": "slip",
+   "file": "en-a2-02-slip.ogg",
+   "commons": "En-us-slip.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16532,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-slip.ogg"
+  },
+  {
+   "word": "drop",
+   "file": "en-a2-02-drop.ogg",
+   "commons": "En-us-drop.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13541,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-drop.ogg"
+  },
+  {
+   "word": "burn",
+   "file": "en-a2-02-burn.ogg",
+   "commons": "En-us-burn.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16360,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-burn.ogg"
+  },
+  {
+   "word": "cut",
+   "file": "en-a2-02-cut.ogg",
+   "commons": "En-us-cut.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10730,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cut.ogg"
+  },
+  {
+   "word": "dark",
+   "file": "en-a2-02-dark.ogg",
+   "commons": "En-us-dark.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14993,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-dark.ogg"
+  },
+  {
+   "word": "afraid",
+   "file": "en-a2-02-afraid.ogg",
+   "commons": "En-us-afraid.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12725,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-afraid.ogg"
+  },
+  {
+   "word": "lose",
+   "file": "en-a2-02-lose.ogg",
+   "commons": "En-us-lose.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11753,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lose.ogg"
+  },
+  {
+   "word": "luckily",
+   "tts": true
+  }
+ ]
+}

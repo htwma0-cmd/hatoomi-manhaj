@@ -1,0 +1,179 @@
+{
+ "lesson": "a1-21",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-21/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-21/",
+ "words": [
+  {
+   "word": "Hemd",
+   "file": "de-a1-21-hemd.ogg",
+   "commons": "De-Hemd.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14330,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hemd.ogg"
+  },
+  {
+   "word": "Bluse",
+   "file": "de-a1-21-bluse.ogg",
+   "commons": "De-Bluse.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14086,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bluse.ogg"
+  },
+  {
+   "word": "Hose",
+   "file": "de-a1-21-hose.ogg",
+   "commons": "De-Hose.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15275,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hose.ogg"
+  },
+  {
+   "word": "Rock",
+   "file": "de-a1-21-rock.ogg",
+   "commons": "De-Rock.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12588,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rock.ogg"
+  },
+  {
+   "word": "Kleid",
+   "file": "de-a1-21-kleid.ogg",
+   "commons": "De-Kleid.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15823,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kleid.ogg"
+  },
+  {
+   "word": "Jacke",
+   "file": "de-a1-21-jacke.ogg",
+   "commons": "De-Jacke.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15416,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Jacke.ogg"
+  },
+  {
+   "word": "Mantel",
+   "file": "de-a1-21-mantel.ogg",
+   "commons": "De-Mantel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15880,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mantel.ogg"
+  },
+  {
+   "word": "Pullover",
+   "file": "de-a1-21-pullover.ogg",
+   "commons": "De-Pullover.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18895,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pullover.ogg"
+  },
+  {
+   "word": "T-Shirt",
+   "file": "de-a1-21-t-shirt.ogg",
+   "commons": "De-T-Shirt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13161,
+   "page": "https://commons.wikimedia.org/wiki/File:De-T-Shirt.ogg"
+  },
+  {
+   "word": "Schuh",
+   "file": "de-a1-21-schuh.ogg",
+   "commons": "De-Schuh.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14861,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schuh.ogg"
+  },
+  {
+   "word": "Stiefel",
+   "file": "de-a1-21-stiefel.ogg",
+   "commons": "De-Stiefel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16527,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stiefel.ogg"
+  },
+  {
+   "word": "Größe",
+   "file": "de-a1-21-gr-e.ogg",
+   "commons": "De-Größe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15065,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gr%C3%B6%C3%9Fe.ogg"
+  },
+  {
+   "word": "Kasse",
+   "file": "de-a1-21-kasse.ogg",
+   "commons": "De-Kasse.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13178,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kasse.ogg"
+  },
+  {
+   "word": "Umkleidekabine",
+   "file": "de-a1-21-umkleidekabine.ogg",
+   "commons": "De-Umkleidekabine.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17967,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umkleidekabine.ogg"
+  },
+  {
+   "word": "Geschäft",
+   "file": "de-a1-21-gesch-ft.ogg",
+   "commons": "De-Geschäft.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17557,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gesch%C3%A4ft.ogg"
+  },
+  {
+   "word": "Angebot",
+   "file": "de-a1-21-angebot.ogg",
+   "commons": "De-Angebot.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17813,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Angebot.ogg"
+  },
+  {
+   "word": "anprobieren",
+   "file": "de-a1-21-anprobieren.ogg",
+   "commons": "De-anprobieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20788,
+   "page": "https://commons.wikimedia.org/wiki/File:De-anprobieren.ogg"
+  },
+  {
+   "word": "zu",
+   "file": "de-a1-21-zu.ogg",
+   "commons": "De-zu.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9450,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zu.ogg"
+  },
+  {
+   "word": "tragen",
+   "file": "de-a1-21-tragen.ogg",
+   "commons": "De-tragen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20250,
+   "page": "https://commons.wikimedia.org/wiki/File:De-tragen.ogg"
+  }
+ ]
+}

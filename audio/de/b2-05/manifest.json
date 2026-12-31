@@ -1,0 +1,305 @@
+{
+ "lesson": "b2-05",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-05/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-05/",
+ "words": [
+  {
+   "word": "Gesundheitswesen",
+   "file": "de-b2-05-gesundheitswesen.ogg",
+   "commons": "De-Gesundheitswesen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22177,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gesundheitswesen.ogg"
+  },
+  {
+   "word": "Vorsorge",
+   "file": "de-b2-05-vorsorge.ogg",
+   "commons": "De-Vorsorge.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16205,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorsorge.ogg"
+  },
+  {
+   "word": "Vorbeugung",
+   "file": "de-b2-05-vorbeugung.ogg",
+   "commons": "De-Vorbeugung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16044,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorbeugung.ogg"
+  },
+  {
+   "word": "Diagnose",
+   "file": "de-b2-05-diagnose.ogg",
+   "commons": "De-Diagnose.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15224,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Diagnose.ogg"
+  },
+  {
+   "word": "Symptom",
+   "file": "de-b2-05-symptom.ogg",
+   "commons": "De-Symptom.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19402,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Symptom.ogg"
+  },
+  {
+   "word": "Erreger",
+   "file": "de-b2-05-erreger.ogg",
+   "commons": "De-Erreger.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14832,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erreger.ogg"
+  },
+  {
+   "word": "Epidemie",
+   "file": "de-b2-05-epidemie.ogg",
+   "commons": "De-Epidemie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19650,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Epidemie.ogg"
+  },
+  {
+   "word": "Ansteckung",
+   "file": "de-b2-05-ansteckung.ogg",
+   "commons": "De-Ansteckung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15556,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ansteckung.ogg"
+  },
+  {
+   "word": "Immunsystem",
+   "file": "de-b2-05-immunsystem.ogg",
+   "commons": "De-Immunsystem.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 24227,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Immunsystem.ogg"
+  },
+  {
+   "word": "Antibiotikum",
+   "file": "de-b2-05-antibiotikum.ogg",
+   "commons": "De-Antibiotikum.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19784,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Antibiotikum.ogg"
+  },
+  {
+   "word": "Sanitäter",
+   "file": "de-b2-05-sanit-ter.ogg",
+   "commons": "De-Sanitäter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21884,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sanit%C3%A4ter.ogg"
+  },
+  {
+   "word": "Intensivstation",
+   "file": "de-b2-05-intensivstation.ogg",
+   "commons": "De-Intensivstation.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22163,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Intensivstation.ogg"
+  },
+  {
+   "word": "Organspende",
+   "file": "de-b2-05-organspende.ogg",
+   "commons": "De-Organspende.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23835,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Organspende.ogg"
+  },
+  {
+   "word": "Krebs",
+   "file": "de-b2-05-krebs.ogg",
+   "commons": "De-Krebs.ogg",
+   "artist": "Sandro Wittassek",
+   "license": "CC BY-SA 4.0",
+   "bytes": 32191,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krebs.ogg"
+  },
+  {
+   "word": "Behinderung",
+   "file": "de-b2-05-behinderung.ogg",
+   "commons": "De-Behinderung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14950,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Behinderung.ogg"
+  },
+  {
+   "word": "Nerv",
+   "file": "de-b2-05-nerv.ogg",
+   "commons": "De-Nerv.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14609,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nerv.ogg"
+  },
+  {
+   "word": "Kreislauf",
+   "file": "de-b2-05-kreislauf.ogg",
+   "commons": "De-Kreislauf.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19753,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kreislauf.ogg"
+  },
+  {
+   "word": "Zelle",
+   "file": "de-b2-05-zelle.ogg",
+   "commons": "De-Zelle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13780,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zelle.ogg"
+  },
+  {
+   "word": "Eiweiß",
+   "file": "de-b2-05-eiwei.ogg",
+   "commons": "De-Eiweiß.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16189,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Eiwei%C3%9F.ogg"
+  },
+  {
+   "word": "Unverträglichkeit",
+   "file": "de-b2-05-unvertr-glichkeit.ogg",
+   "commons": "De-Unverträglichkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 25261,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unvertr%C3%A4glichkeit.ogg"
+  },
+  {
+   "word": "Wohlbefinden",
+   "file": "de-b2-05-wohlbefinden.ogg",
+   "commons": "De-Wohlbefinden.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22153,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wohlbefinden.ogg"
+  },
+  {
+   "word": "Übelkeit",
+   "file": "de-b2-05-belkeit.ogg",
+   "commons": "De-Übelkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15339,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cbelkeit.ogg"
+  },
+  {
+   "word": "Droge",
+   "file": "de-b2-05-droge.ogg",
+   "commons": "De-Droge.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16864,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Droge.ogg"
+  },
+  {
+   "word": "anstecken",
+   "file": "de-b2-05-anstecken.ogg",
+   "commons": "De-anstecken.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18063,
+   "page": "https://commons.wikimedia.org/wiki/File:De-anstecken.ogg"
+  },
+  {
+   "word": "desinfizieren",
+   "file": "de-b2-05-desinfizieren.ogg",
+   "commons": "De-desinfizieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19447,
+   "page": "https://commons.wikimedia.org/wiki/File:De-desinfizieren.ogg"
+  },
+  {
+   "word": "verzichten",
+   "file": "de-b2-05-verzichten.ogg",
+   "commons": "De-verzichten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15553,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verzichten.ogg"
+  },
+  {
+   "word": "auftreten",
+   "file": "de-b2-05-auftreten.ogg",
+   "commons": "De-auftreten.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16059,
+   "page": "https://commons.wikimedia.org/wiki/File:De-auftreten.ogg"
+  },
+  {
+   "word": "ansteckend",
+   "file": "de-b2-05-ansteckend.ogg",
+   "commons": "De-ansteckend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15436,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ansteckend.ogg"
+  },
+  {
+   "word": "psychisch",
+   "file": "de-b2-05-psychisch.ogg",
+   "commons": "De-psychisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16517,
+   "page": "https://commons.wikimedia.org/wiki/File:De-psychisch.ogg"
+  },
+  {
+   "word": "lebensgefährlich",
+   "file": "de-b2-05-lebensgef-hrlich.ogg",
+   "commons": "De-lebensgefährlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18366,
+   "page": "https://commons.wikimedia.org/wiki/File:De-lebensgef%C3%A4hrlich.ogg"
+  },
+  {
+   "word": "medizinisch",
+   "file": "de-b2-05-medizinisch.ogg",
+   "commons": "De-medizinisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17773,
+   "page": "https://commons.wikimedia.org/wiki/File:De-medizinisch.ogg"
+  },
+  {
+   "word": "schädlich",
+   "file": "de-b2-05-sch-dlich.ogg",
+   "commons": "De-schädlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14468,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sch%C3%A4dlich.ogg"
+  },
+  {
+   "word": "körperlich",
+   "file": "de-b2-05-k-rperlich.ogg",
+   "commons": "De-körperlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18479,
+   "page": "https://commons.wikimedia.org/wiki/File:De-k%C3%B6rperlich.ogg"
+  }
+ ]
+}

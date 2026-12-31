@@ -1,0 +1,300 @@
+{
+ "lesson": "b1-14",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-14/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-14/",
+ "words": [
+  {
+   "word": "Ausweis",
+   "file": "de-b1-14-ausweis.ogg",
+   "commons": "De-Ausweis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16475,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausweis.ogg"
+  },
+  {
+   "word": "Recht",
+   "file": "de-b1-14-recht.ogg",
+   "commons": "De-Recht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13104,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Recht.ogg"
+  },
+  {
+   "word": "Gewalt",
+   "file": "de-b1-14-gewalt.ogg",
+   "commons": "De-Gewalt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14241,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gewalt.ogg"
+  },
+  {
+   "word": "Heimat",
+   "file": "de-b1-14-heimat.ogg",
+   "commons": "De-Heimat.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16968,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Heimat.ogg"
+  },
+  {
+   "word": "Hilfe",
+   "file": "de-b1-14-hilfe.ogg",
+   "commons": "De-Hilfe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15196,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hilfe.ogg"
+  },
+  {
+   "word": "Staatsangehörigkeit",
+   "file": "de-b1-14-staatsangeh-rigkeit.ogg",
+   "commons": "De-Staatsangehörigkeit.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 29648,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Staatsangeh%C3%B6rigkeit.ogg"
+  },
+  {
+   "word": "Regierung",
+   "file": "de-b1-14-regierung.ogg",
+   "commons": "De-Regierung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16512,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Regierung.ogg"
+  },
+  {
+   "word": "Politik",
+   "file": "de-b1-14-politik.ogg",
+   "commons": "De-Politik.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14607,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Politik.ogg"
+  },
+  {
+   "word": "Politiker",
+   "file": "de-b1-14-politiker.ogg",
+   "commons": "De-Politiker.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19112,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Politiker.ogg"
+  },
+  {
+   "word": "Partei",
+   "file": "de-b1-14-partei.ogg",
+   "commons": "De-Partei.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13618,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Partei.ogg"
+  },
+  {
+   "word": "Wahl",
+   "file": "de-b1-14-wahl.ogg",
+   "commons": "De-Wahl.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16825,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wahl.ogg"
+  },
+  {
+   "word": "Stimme",
+   "file": "de-b1-14-stimme.ogg",
+   "commons": "De-Stimme.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16989,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stimme.ogg"
+  },
+  {
+   "word": "Opfer",
+   "file": "de-b1-14-opfer.ogg",
+   "commons": "De-Opfer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12679,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Opfer.ogg"
+  },
+  {
+   "word": "Flüchtling",
+   "file": "de-b1-14-fl-chtling.ogg",
+   "commons": "De-Flüchtling.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17723,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fl%C3%BCchtling.ogg"
+  },
+  {
+   "word": "Ausland",
+   "file": "de-b1-14-ausland.ogg",
+   "commons": "De-Ausland.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15791,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausland.ogg"
+  },
+  {
+   "word": "Kultur",
+   "file": "de-b1-14-kultur.ogg",
+   "commons": "De-Kultur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14149,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kultur.ogg"
+  },
+  {
+   "word": "Feiertag",
+   "file": "de-b1-14-feiertag.ogg",
+   "commons": "De-Feiertag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17721,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Feiertag.ogg"
+  },
+  {
+   "word": "Behörde",
+   "file": "de-b1-14-beh-rde.ogg",
+   "commons": "De-Behörde.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16631,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beh%C3%B6rde.ogg"
+  },
+  {
+   "word": "Armut",
+   "file": "de-b1-14-armut.ogg",
+   "commons": "De-Armut.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18029,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Armut.ogg"
+  },
+  {
+   "word": "Vorurteil",
+   "file": "de-b1-14-vorurteil.ogg",
+   "commons": "De-Vorurteil.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16177,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorurteil.ogg"
+  },
+  {
+   "word": "Jugend",
+   "file": "de-b1-14-jugend.ogg",
+   "commons": "De-Jugend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15886,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Jugend.ogg"
+  },
+  {
+   "word": "Scheidung",
+   "file": "de-b1-14-scheidung.ogg",
+   "commons": "De-Scheidung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13940,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Scheidung.ogg"
+  },
+  {
+   "word": "Diskussion",
+   "file": "de-b1-14-diskussion.ogg",
+   "commons": "De-Diskussion.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13821,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Diskussion.ogg"
+  },
+  {
+   "word": "Unterschied",
+   "file": "de-b1-14-unterschied.ogg",
+   "commons": "De-Unterschied.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15934,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unterschied.ogg"
+  },
+  {
+   "word": "Unterstützung",
+   "tts": true
+  },
+  {
+   "word": "wählen",
+   "file": "de-b1-14-w-hlen.ogg",
+   "commons": "De-wählen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 14695,
+   "page": "https://commons.wikimedia.org/wiki/File:De-w%C3%A4hlen.ogg"
+  },
+  {
+   "word": "diskutieren",
+   "file": "de-b1-14-diskutieren.ogg",
+   "commons": "De-diskutieren.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18691,
+   "page": "https://commons.wikimedia.org/wiki/File:De-diskutieren.ogg"
+  },
+  {
+   "word": "spenden",
+   "file": "de-b1-14-spenden.ogg",
+   "commons": "De-spenden.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14244,
+   "page": "https://commons.wikimedia.org/wiki/File:De-spenden.ogg"
+  },
+  {
+   "word": "fliehen",
+   "file": "de-b1-14-fliehen.ogg",
+   "commons": "De-fliehen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14111,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fliehen.ogg"
+  },
+  {
+   "word": "beantragen",
+   "file": "de-b1-14-beantragen.ogg",
+   "commons": "De-beantragen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17542,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beantragen.ogg"
+  },
+  {
+   "word": "gerecht",
+   "file": "de-b1-14-gerecht.ogg",
+   "commons": "De-gerecht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19336,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gerecht.ogg"
+  },
+  {
+   "word": "verheiratet",
+   "file": "de-b1-14-verheiratet.ogg",
+   "commons": "De-verheiratet.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22251,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verheiratet.ogg"
+  },
+  {
+   "word": "friedlich",
+   "file": "de-b1-14-friedlich.ogg",
+   "commons": "De-friedlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15763,
+   "page": "https://commons.wikimedia.org/wiki/File:De-friedlich.ogg"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "lesson": "a2-18",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-18/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-18/",
+ "words": [
+  {
+   "word": "Verein",
+   "file": "de-a2-18-verein.ogg",
+   "commons": "De-Verein.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12999,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verein.ogg"
+  },
+  {
+   "word": "sich anmelden",
+   "tts": true
+  },
+  {
+   "word": "Training",
+   "file": "de-a2-18-training.ogg",
+   "commons": "De-Training.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13742,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Training.ogg"
+  },
+  {
+   "word": "Mitglied",
+   "file": "de-a2-18-mitglied.ogg",
+   "commons": "De-Mitglied.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13984,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mitglied.ogg"
+  },
+  {
+   "word": "probieren",
+   "file": "de-a2-18-probieren.ogg",
+   "commons": "De-probieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19672,
+   "page": "https://commons.wikimedia.org/wiki/File:De-probieren.ogg"
+  },
+  {
+   "word": "kostenlos",
+   "file": "de-a2-18-kostenlos.ogg",
+   "commons": "De-kostenlos.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16169,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kostenlos.ogg"
+  },
+  {
+   "word": "bringen",
+   "file": "de-a2-18-bringen.ogg",
+   "commons": "De-bringen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13326,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bringen.ogg"
+  },
+  {
+   "word": "leihen",
+   "file": "de-a2-18-leihen.ogg",
+   "commons": "De-leihen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10881,
+   "page": "https://commons.wikimedia.org/wiki/File:De-leihen.ogg"
+  },
+  {
+   "word": "Schwimmbad",
+   "file": "de-a2-18-schwimmbad.ogg",
+   "commons": "De-Schwimmbad.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17635,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schwimmbad.ogg"
+  },
+  {
+   "word": "regelmäßig",
+   "file": "de-a2-18-regelm-ig.ogg",
+   "commons": "De-regelmäßig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23038,
+   "page": "https://commons.wikimedia.org/wiki/File:De-regelm%C3%A4%C3%9Fig.ogg"
+  },
+  {
+   "word": "gemeinsam",
+   "file": "de-a2-18-gemeinsam.ogg",
+   "commons": "De-gemeinsam.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22368,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gemeinsam.ogg"
+  }
+ ]
+}

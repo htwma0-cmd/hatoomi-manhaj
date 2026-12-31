@@ -1,0 +1,147 @@
+{
+ "lesson": "b1-03",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-03/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-03/",
+ "words": [
+  {
+   "word": "budget",
+   "file": "en-b1-03-budget.ogg",
+   "commons": "En-us-budget.ogg",
+   "artist": "No machine-readable author provided. Neoglitch assumed (based on copyr",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13837,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-budget.ogg"
+  },
+  {
+   "word": "spend",
+   "file": "en-b1-03-spend.ogg",
+   "commons": "En-us-spend.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12657,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-spend.ogg"
+  },
+  {
+   "word": "borrow",
+   "file": "en-b1-03-borrow.ogg",
+   "commons": "En-us-borrow.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11630,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-borrow.ogg"
+  },
+  {
+   "word": "lend",
+   "file": "en-b1-03-lend.ogg",
+   "commons": "En-us-lend.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12452,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lend.ogg"
+  },
+  {
+   "word": "debt",
+   "file": "en-b1-03-debt.ogg",
+   "commons": "En-us-debt.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14401,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-debt.ogg"
+  },
+  {
+   "word": "loan",
+   "file": "en-b1-03-loan.ogg",
+   "commons": "En-us-loan.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18286,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-loan.ogg"
+  },
+  {
+   "word": "afford",
+   "file": "en-b1-03-afford.ogg",
+   "commons": "En-us-afford.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 11207,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-afford.ogg"
+  },
+  {
+   "word": "bill",
+   "file": "en-b1-03-bill.ogg",
+   "commons": "En-us-bill.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9603,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bill.ogg"
+  },
+  {
+   "word": "income",
+   "file": "en-b1-03-income.ogg",
+   "commons": "En-us-income.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13220,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-income.ogg"
+  },
+  {
+   "word": "tax",
+   "file": "en-b1-03-tax.ogg",
+   "commons": "En-us-tax.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11981,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-tax.ogg"
+  },
+  {
+   "word": "account",
+   "file": "en-b1-03-account.ogg",
+   "commons": "En-us-account.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18278,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-account.ogg"
+  },
+  {
+   "word": "cash",
+   "file": "en-b1-03-cash.ogg",
+   "commons": "En-us-cash.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 33090,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cash.ogg"
+  },
+  {
+   "word": "receipt",
+   "file": "en-b1-03-receipt.ogg",
+   "commons": "En-us-receipt.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13403,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-receipt.ogg"
+  },
+  {
+   "word": "discount",
+   "file": "en-b1-03-discount.ogg",
+   "commons": "En-us-discount.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14748,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-discount.ogg"
+  },
+  {
+   "word": "refund",
+   "tts": true
+  },
+  {
+   "word": "invest",
+   "file": "en-b1-03-invest.ogg",
+   "commons": "En-us-invest.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15313,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-invest.ogg"
+  }
+ ]
+}

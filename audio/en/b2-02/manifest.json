@@ -1,0 +1,122 @@
+{
+ "lesson": "b2-02",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-02/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-02/",
+ "words": [
+  {
+   "word": "automation",
+   "tts": true
+  },
+  {
+   "word": "breakthrough",
+   "file": "en-b2-02-breakthrough.ogg",
+   "commons": "En-us-breakthrough.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10541,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-breakthrough.ogg"
+  },
+  {
+   "word": "innovation",
+   "tts": true
+  },
+  {
+   "word": "predict",
+   "file": "en-b2-02-predict.ogg",
+   "commons": "En-us-predict.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14573,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-predict.ogg"
+  },
+  {
+   "word": "replace",
+   "file": "en-b2-02-replace.ogg",
+   "commons": "En-us-replace.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14874,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-replace.ogg"
+  },
+  {
+   "word": "privacy",
+   "tts": true
+  },
+  {
+   "word": "data",
+   "tts": true
+  },
+  {
+   "word": "remote",
+   "file": "en-b2-02-remote.ogg",
+   "commons": "En-us-remote.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13078,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-remote.ogg"
+  },
+  {
+   "word": "virtual",
+   "tts": true
+  },
+  {
+   "word": "launch",
+   "file": "en-b2-02-launch.ogg",
+   "commons": "En-us-launch.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13696,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-launch.ogg"
+  },
+  {
+   "word": "obsolete",
+   "file": "en-b2-02-obsolete.ogg",
+   "commons": "En-us-obsolete.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20148,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-obsolete.ogg"
+  },
+  {
+   "word": "capable",
+   "file": "en-b2-02-capable.ogg",
+   "commons": "En-us-capable.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14066,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-capable.ogg"
+  },
+  {
+   "word": "drawback",
+   "tts": true
+  },
+  {
+   "word": "inevitable",
+   "file": "en-b2-02-inevitable.ogg",
+   "commons": "En-us-inevitable.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15996,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-inevitable.ogg"
+  },
+  {
+   "word": "transform",
+   "file": "en-b2-02-transform.ogg",
+   "commons": "En-us-transform.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15075,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-transform.ogg"
+  },
+  {
+   "word": "concern",
+   "file": "en-b2-02-concern.ogg",
+   "commons": "En-us-concern.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13743,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-concern.ogg"
+  }
+ ]
+}

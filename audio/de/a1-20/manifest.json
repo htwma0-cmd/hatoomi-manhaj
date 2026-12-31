@@ -1,0 +1,161 @@
+{
+ "lesson": "a1-20",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-20/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-20/",
+ "words": [
+  {
+   "word": "Universität",
+   "file": "de-a1-20-universit-t.ogg",
+   "commons": "De-Universität.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 24781,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Universit%C3%A4t.ogg"
+  },
+  {
+   "word": "Prüfung",
+   "file": "de-a1-20-pr-fung.ogg",
+   "commons": "De-Prüfung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15087,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pr%C3%BCfung.ogg"
+  },
+  {
+   "word": "Student",
+   "file": "de-a1-20-student.ogg",
+   "commons": "De-Student.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18586,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Student.ogg"
+  },
+  {
+   "word": "Buch",
+   "file": "de-a1-20-buch.ogg",
+   "commons": "De-Buch.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10837,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Buch.ogg"
+  },
+  {
+   "word": "Heft",
+   "file": "de-a1-20-heft.ogg",
+   "commons": "De-Heft.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14286,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Heft.ogg"
+  },
+  {
+   "word": "aufstehen",
+   "file": "de-a1-20-aufstehen.ogg",
+   "commons": "De-aufstehen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19602,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aufstehen.ogg"
+  },
+  {
+   "word": "laufen",
+   "file": "de-a1-20-laufen.ogg",
+   "commons": "De-laufen.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 22772,
+   "page": "https://commons.wikimedia.org/wiki/File:De-laufen.ogg"
+  },
+  {
+   "word": "sehen",
+   "file": "de-a1-20-sehen.ogg",
+   "commons": "De-sehen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17167,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sehen.ogg"
+  },
+  {
+   "word": "hören",
+   "file": "de-a1-20-h-ren.ogg",
+   "commons": "De-hören.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17781,
+   "page": "https://commons.wikimedia.org/wiki/File:De-h%C3%B6ren.ogg"
+  },
+  {
+   "word": "verstehen",
+   "file": "de-a1-20-verstehen.ogg",
+   "commons": "De-verstehen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20985,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verstehen.ogg"
+  },
+  {
+   "word": "zuerst",
+   "file": "de-a1-20-zuerst.ogg",
+   "commons": "De-zuerst.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14596,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zuerst.ogg"
+  },
+  {
+   "word": "danach",
+   "file": "de-a1-20-danach.ogg",
+   "commons": "De-danach.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17447,
+   "page": "https://commons.wikimedia.org/wiki/File:De-danach.ogg"
+  },
+  {
+   "word": "frühstücken",
+   "file": "de-a1-20-fr-hst-cken.ogg",
+   "commons": "De-frühstücken.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20240,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fr%C3%BChst%C3%BCcken.ogg"
+  },
+  {
+   "word": "einkaufen",
+   "file": "de-a1-20-einkaufen.ogg",
+   "commons": "De-einkaufen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19940,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einkaufen.ogg"
+  },
+  {
+   "word": "zu Hause",
+   "file": "de-a1-20-zu-hause.ogg",
+   "commons": "De-zu Hause.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18494,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zu_Hause.ogg"
+  },
+  {
+   "word": "fliegen",
+   "file": "de-a1-20-fliegen.ogg",
+   "commons": "De-fliegen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19274,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fliegen.ogg"
+  },
+  {
+   "word": "besuchen",
+   "file": "de-a1-20-besuchen.ogg",
+   "commons": "De-besuchen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10351,
+   "page": "https://commons.wikimedia.org/wiki/File:De-besuchen.ogg"
+  }
+ ]
+}

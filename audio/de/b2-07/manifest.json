@@ -1,0 +1,309 @@
+{
+ "lesson": "b2-07",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-07/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-07/",
+ "words": [
+  {
+   "word": "Maßnahme",
+   "file": "de-b2-07-ma-nahme.ogg",
+   "commons": "De-Maßnahme.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15249,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ma%C3%9Fnahme.ogg"
+  },
+  {
+   "word": "Naturschutz",
+   "file": "de-b2-07-naturschutz.ogg",
+   "commons": "De-Naturschutz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18389,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Naturschutz.ogg"
+  },
+  {
+   "word": "Nachhaltigkeit",
+   "file": "de-b2-07-nachhaltigkeit.ogg",
+   "commons": "De-Nachhaltigkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21934,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachhaltigkeit.ogg"
+  },
+  {
+   "word": "Klimaschutz",
+   "file": "de-b2-07-klimaschutz.ogg",
+   "commons": "De-Klimaschutz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18167,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Klimaschutz.ogg"
+  },
+  {
+   "word": "Erderwärmung",
+   "file": "de-b2-07-erderw-rmung.ogg",
+   "commons": "De-Erderwärmung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19861,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erderw%C3%A4rmung.ogg"
+  },
+  {
+   "word": "Treibhausgas",
+   "file": "de-b2-07-treibhausgas.ogg",
+   "commons": "De-Treibhausgas.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23618,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Treibhausgas.ogg"
+  },
+  {
+   "word": "Kohlendioxid",
+   "file": "de-b2-07-kohlendioxid.ogg",
+   "commons": "De-Kohlendioxid.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19877,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kohlendioxid.ogg"
+  },
+  {
+   "word": "Ausstoß",
+   "file": "de-b2-07-aussto.ogg",
+   "commons": "De-Ausstoß.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17764,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Aussto%C3%9F.ogg"
+  },
+  {
+   "word": "Schadstoff",
+   "file": "de-b2-07-schadstoff.ogg",
+   "commons": "De-Schadstoff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17851,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schadstoff.ogg"
+  },
+  {
+   "word": "Grundwasser",
+   "file": "de-b2-07-grundwasser.ogg",
+   "commons": "De-Grundwasser.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15131,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grundwasser.ogg"
+  },
+  {
+   "word": "Windkraft",
+   "file": "de-b2-07-windkraft.ogg",
+   "commons": "De-Windkraft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20135,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Windkraft.ogg"
+  },
+  {
+   "word": "Brennstoff",
+   "file": "de-b2-07-brennstoff.ogg",
+   "commons": "De-Brennstoff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15720,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Brennstoff.ogg"
+  },
+  {
+   "word": "Ressource",
+   "file": "de-b2-07-ressource.ogg",
+   "commons": "De-Ressource.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17440,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ressource.ogg"
+  },
+  {
+   "word": "Deponie",
+   "file": "de-b2-07-deponie.ogg",
+   "commons": "De-Deponie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14297,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Deponie.ogg"
+  },
+  {
+   "word": "Fußabdruck",
+   "file": "de-b2-07-fu-abdruck.ogg",
+   "commons": "De-Fußabdruck.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13918,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fu%C3%9Fabdruck.ogg"
+  },
+  {
+   "word": "Vulkan",
+   "file": "de-b2-07-vulkan.ogg",
+   "commons": "De-Vulkan.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18968,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vulkan.ogg"
+  },
+  {
+   "word": "Niederschlag",
+   "file": "de-b2-07-niederschlag.ogg",
+   "commons": "De-Niederschlag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18284,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Niederschlag.ogg"
+  },
+  {
+   "word": "Grenzwert",
+   "file": "de-b2-07-grenzwert.ogg",
+   "commons": "De-Grenzwert.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18654,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grenzwert.ogg"
+  },
+  {
+   "word": "Wildnis",
+   "file": "de-b2-07-wildnis.ogg",
+   "commons": "De-Wildnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14854,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wildnis.ogg"
+  },
+  {
+   "word": "Treibstoff",
+   "file": "de-b2-07-treibstoff.ogg",
+   "commons": "De-Treibstoff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17133,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Treibstoff.ogg"
+  },
+  {
+   "word": "Orkan",
+   "file": "de-b2-07-orkan.ogg",
+   "commons": "De-Orkan.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18910,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Orkan.ogg"
+  },
+  {
+   "word": "verringern",
+   "file": "de-b2-07-verringern.ogg",
+   "commons": "De-verringern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17161,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verringern.ogg"
+  },
+  {
+   "word": "einschränken",
+   "file": "de-b2-07-einschr-nken.ogg",
+   "commons": "De-einschränken.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20436,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einschr%C3%A4nken.ogg"
+  },
+  {
+   "word": "erzeugen",
+   "file": "de-b2-07-erzeugen.ogg",
+   "commons": "De-erzeugen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17649,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erzeugen.ogg"
+  },
+  {
+   "word": "erwärmen",
+   "file": "de-b2-07-erw-rmen.ogg",
+   "commons": "De-erwärmen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20314,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erw%C3%A4rmen.ogg"
+  },
+  {
+   "word": "entsorgen",
+   "file": "de-b2-07-entsorgen.ogg",
+   "commons": "De-entsorgen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20120,
+   "page": "https://commons.wikimedia.org/wiki/File:De-entsorgen.ogg"
+  },
+  {
+   "word": "sich auswirken",
+   "tts": true
+  },
+  {
+   "word": "verschmutzen",
+   "file": "de-b2-07-verschmutzen.ogg",
+   "commons": "De-verschmutzen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22136,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verschmutzen.ogg"
+  },
+  {
+   "word": "aussterben",
+   "file": "de-b2-07-aussterben.ogg",
+   "commons": "De-aussterben.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19882,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aussterben.ogg"
+  },
+  {
+   "word": "nachhaltig",
+   "file": "de-b2-07-nachhaltig.ogg",
+   "commons": "De-nachhaltig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20295,
+   "page": "https://commons.wikimedia.org/wiki/File:De-nachhaltig.ogg"
+  },
+  {
+   "word": "sparsam",
+   "file": "de-b2-07-sparsam.ogg",
+   "commons": "De-sparsam.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15316,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sparsam.ogg"
+  },
+  {
+   "word": "giftig",
+   "file": "de-b2-07-giftig.ogg",
+   "commons": "De-giftig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15918,
+   "page": "https://commons.wikimedia.org/wiki/File:De-giftig.ogg"
+  },
+  {
+   "word": "langfristig",
+   "file": "de-b2-07-langfristig.ogg",
+   "commons": "De-langfristig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22424,
+   "page": "https://commons.wikimedia.org/wiki/File:De-langfristig.ogg"
+  },
+  {
+   "word": "verheerend",
+   "file": "de-b2-07-verheerend.ogg",
+   "commons": "De-verheerend.ogg",
+   "artist": "Kampy",
+   "license": "Public domain",
+   "bytes": 16878,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verheerend.ogg"
+  }
+ ]
+}

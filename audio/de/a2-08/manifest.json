@@ -1,0 +1,120 @@
+{
+ "lesson": "a2-08",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-08/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-08/",
+ "words": [
+  {
+   "word": "Baum",
+   "file": "de-a2-08-baum.ogg",
+   "commons": "De-Baum.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11116,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Baum.ogg"
+  },
+  {
+   "word": "Blume",
+   "file": "de-a2-08-blume.ogg",
+   "commons": "De-Blume.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16370,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Blume.ogg"
+  },
+  {
+   "word": "wenn",
+   "file": "de-a2-08-wenn.ogg",
+   "commons": "De-wenn.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 10589,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wenn.ogg"
+  },
+  {
+   "word": "Fest",
+   "file": "de-a2-08-fest.ogg",
+   "commons": "De-Fest.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16574,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fest.ogg"
+  },
+  {
+   "word": "heiraten",
+   "file": "de-a2-08-heiraten.ogg",
+   "commons": "De-heiraten.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23792,
+   "page": "https://commons.wikimedia.org/wiki/File:De-heiraten.ogg"
+  },
+  {
+   "word": "tanzen",
+   "file": "de-a2-08-tanzen.ogg",
+   "commons": "De-tanzen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12617,
+   "page": "https://commons.wikimedia.org/wiki/File:De-tanzen.ogg"
+  },
+  {
+   "word": "lachen",
+   "file": "de-a2-08-lachen.ogg",
+   "commons": "De-lachen.ogg",
+   "artist": "Hschier",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16893,
+   "page": "https://commons.wikimedia.org/wiki/File:De-lachen.ogg"
+  },
+  {
+   "word": "Stimmung",
+   "file": "de-a2-08-stimmung.ogg",
+   "commons": "De-Stimmung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13837,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stimmung.ogg"
+  },
+  {
+   "word": "Tradition",
+   "file": "de-a2-08-tradition.ogg",
+   "commons": "De-Tradition.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14438,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tradition.ogg"
+  },
+  {
+   "word": "Kleidungsstück",
+   "file": "de-a2-08-kleidungsst-ck.ogg",
+   "commons": "De-Kleidungsstück.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16780,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kleidungsst%C3%BCck.ogg"
+  },
+  {
+   "word": "schenken",
+   "file": "de-a2-08-schenken.ogg",
+   "commons": "De-schenken.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13436,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schenken.ogg"
+  },
+  {
+   "word": "sich bedanken",
+   "tts": true
+  },
+  {
+   "word": "wunderbar",
+   "file": "de-a2-08-wunderbar.ogg",
+   "commons": "De-wunderbar.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13160,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wunderbar.ogg"
+  }
+ ]
+}

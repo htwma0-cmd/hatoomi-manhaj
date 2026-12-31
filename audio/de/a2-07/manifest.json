@@ -1,0 +1,105 @@
+{
+ "lesson": "a2-07",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-07/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-07/",
+ "words": [
+  {
+   "word": "glücklich",
+   "file": "de-a2-07-gl-cklich.ogg",
+   "commons": "De-glücklich.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15779,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gl%C3%BCcklich.ogg"
+  },
+  {
+   "word": "traurig",
+   "file": "de-a2-07-traurig.ogg",
+   "commons": "De-traurig.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14196,
+   "page": "https://commons.wikimedia.org/wiki/File:De-traurig.ogg"
+  },
+  {
+   "word": "Gefühl",
+   "file": "de-a2-07-gef-hl.ogg",
+   "commons": "De-Gefühl.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14158,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gef%C3%BChl.ogg"
+  },
+  {
+   "word": "sich freuen",
+   "tts": true
+  },
+  {
+   "word": "sich ärgern",
+   "tts": true
+  },
+  {
+   "word": "sich entschuldigen",
+   "tts": true
+  },
+  {
+   "word": "wütend",
+   "file": "de-a2-07-w-tend.ogg",
+   "commons": "De-wütend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16082,
+   "page": "https://commons.wikimedia.org/wiki/File:De-w%C3%BCtend.ogg"
+  },
+  {
+   "word": "nervös",
+   "file": "de-a2-07-nerv-s.ogg",
+   "commons": "De-nervös.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17633,
+   "page": "https://commons.wikimedia.org/wiki/File:De-nerv%C3%B6s.ogg"
+  },
+  {
+   "word": "stolz",
+   "file": "de-a2-07-stolz.ogg",
+   "commons": "De-stolz.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15506,
+   "page": "https://commons.wikimedia.org/wiki/File:De-stolz.ogg"
+  },
+  {
+   "word": "gratulieren",
+   "file": "de-a2-07-gratulieren.ogg",
+   "commons": "De-gratulieren.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 24497,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gratulieren.ogg"
+  },
+  {
+   "word": "Überraschung",
+   "file": "de-a2-07-berraschung.ogg",
+   "commons": "De-Überraschung.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15646,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cberraschung.ogg"
+  },
+  {
+   "word": "Angst",
+   "file": "de-a2-07-angst.ogg",
+   "commons": "De-Angst.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11707,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Angst.ogg"
+  },
+  {
+   "word": "sich streiten",
+   "tts": true
+  }
+ ]
+}

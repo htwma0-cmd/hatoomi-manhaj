@@ -1,0 +1,117 @@
+{
+ "lesson": "b2-12",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-12/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-12/",
+ "words": [
+  {
+   "word": "vehicle",
+   "file": "en-b2-12-vehicle.ogg",
+   "commons": "En-us-vehicle.ogg",
+   "artist": "Gbeebani",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11393,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-vehicle.ogg"
+  },
+  {
+   "word": "traffic jam",
+   "tts": true
+  },
+  {
+   "word": "fuel",
+   "file": "en-b2-12-fuel.ogg",
+   "commons": "En-uk-fuel.ogg",
+   "artist": "No machine-readable author provided. Tomhannen assumed (based on copyr",
+   "license": "Public domain",
+   "bytes": 16792,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-fuel.ogg"
+  },
+  {
+   "word": "brake",
+   "file": "en-b2-12-brake.ogg",
+   "commons": "En-us-brake.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13891,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-brake.ogg"
+  },
+  {
+   "word": "lane",
+   "file": "en-b2-12-lane.ogg",
+   "commons": "En-us-lane.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12685,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lane.ogg"
+  },
+  {
+   "word": "pedestrian",
+   "file": "en-b2-12-pedestrian.ogg",
+   "commons": "En-us-pedestrian.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17727,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-pedestrian.ogg"
+  },
+  {
+   "word": "licence",
+   "tts": true
+  },
+  {
+   "word": "overtake",
+   "file": "en-b2-12-overtake.ogg",
+   "commons": "En-us-overtake.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15319,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-overtake.ogg"
+  },
+  {
+   "word": "breakdown",
+   "tts": true
+  },
+  {
+   "word": "detour",
+   "tts": true
+  },
+  {
+   "word": "rush hour",
+   "tts": true
+  },
+  {
+   "word": "roundabout",
+   "file": "en-b2-12-roundabout.ogg",
+   "commons": "En-us-roundabout.ogg",
+   "artist": "Gabriel Sjöberg",
+   "license": "CC BY-SA 3.0",
+   "bytes": 35355,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-roundabout.ogg"
+  },
+  {
+   "word": "motorway",
+   "tts": true
+  },
+  {
+   "word": "passenger",
+   "file": "en-b2-12-passenger.ogg",
+   "commons": "En-us-passenger.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15117,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-passenger.ogg"
+  },
+  {
+   "word": "route",
+   "file": "en-b2-12-route.ogg",
+   "commons": "En-us-route.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14925,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-route.ogg"
+  },
+  {
+   "word": "tyre",
+   "tts": true
+  }
+ ]
+}

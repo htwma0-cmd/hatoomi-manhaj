@@ -1,0 +1,152 @@
+{
+ "lesson": "a1-01",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-01/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-01/",
+ "words": [
+  {
+   "word": "hello",
+   "file": "en-a1-01-hello.ogg",
+   "commons": "En-us-hello.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 9036,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hello.ogg"
+  },
+  {
+   "word": "goodbye",
+   "file": "en-a1-01-goodbye.ogg",
+   "commons": "En-us-goodbye.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13588,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-goodbye.ogg"
+  },
+  {
+   "word": "please",
+   "file": "en-a1-01-please.ogg",
+   "commons": "En-us-please.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10734,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-please.ogg"
+  },
+  {
+   "word": "sorry",
+   "file": "en-a1-01-sorry.ogg",
+   "commons": "En-us-sorry.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11977,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sorry.ogg"
+  },
+  {
+   "word": "thanks",
+   "file": "en-a1-01-thanks.ogg",
+   "commons": "En-us-thanks.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10953,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-thanks.ogg"
+  },
+  {
+   "word": "welcome",
+   "file": "en-a1-01-welcome.ogg",
+   "commons": "En-us-welcome.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11762,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-welcome.ogg"
+  },
+  {
+   "word": "name",
+   "file": "en-a1-01-name.ogg",
+   "commons": "En-us-name.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15117,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-name.ogg"
+  },
+  {
+   "word": "friend",
+   "file": "en-a1-01-friend.ogg",
+   "commons": "En-us-friend.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15116,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-friend.ogg"
+  },
+  {
+   "word": "country",
+   "file": "en-a1-01-country.ogg",
+   "commons": "En-us-country.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 27955,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-country.ogg"
+  },
+  {
+   "word": "language",
+   "file": "en-a1-01-language.ogg",
+   "commons": "En-us-language.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17398,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-language.ogg"
+  },
+  {
+   "word": "student",
+   "file": "en-a1-01-student.ogg",
+   "commons": "En-us-student.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13939,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-student.ogg"
+  },
+  {
+   "word": "teacher",
+   "file": "en-a1-01-teacher.ogg",
+   "commons": "En-us-teacher.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13203,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-teacher.ogg"
+  },
+  {
+   "word": "meet",
+   "file": "en-a1-01-meet.ogg",
+   "commons": "En-us-meet.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10384,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-meet.ogg"
+  },
+  {
+   "word": "happy",
+   "file": "en-a1-01-happy.ogg",
+   "commons": "En-us-happy.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11217,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-happy.ogg"
+  },
+  {
+   "word": "nice",
+   "file": "en-a1-01-nice.ogg",
+   "commons": "En-us-nice.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11213,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-nice.ogg"
+  },
+  {
+   "word": "new",
+   "file": "en-a1-01-new.ogg",
+   "commons": "En-us-new.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13974,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-new.ogg"
+  }
+ ]
+}

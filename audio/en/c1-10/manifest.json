@@ -1,0 +1,142 @@
+{
+ "lesson": "c1-10",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-10/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-10/",
+ "words": [
+  {
+   "word": "ethical",
+   "file": "en-c1-10-ethical.ogg",
+   "commons": "En-us-ethical.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16919,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ethical.ogg"
+  },
+  {
+   "word": "dilemma",
+   "file": "en-c1-10-dilemma.ogg",
+   "commons": "En-us-dilemma.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9780,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-dilemma.ogg"
+  },
+  {
+   "word": "moral",
+   "file": "en-c1-10-moral.ogg",
+   "commons": "En-us-moral.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11075,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-moral.ogg"
+  },
+  {
+   "word": "integrity",
+   "file": "en-c1-10-integrity.ogg",
+   "commons": "En-us-integrity.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12735,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-integrity.ogg"
+  },
+  {
+   "word": "virtue",
+   "file": "en-c1-10-virtue.ogg",
+   "commons": "En-us-virtue.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12731,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-virtue.ogg"
+  },
+  {
+   "word": "obligation",
+   "file": "en-c1-10-obligation.ogg",
+   "commons": "En-us-obligation.ogg",
+   "artist": "BirdHopper",
+   "license": "CC BY-SA 4.0",
+   "bytes": 36988,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-obligation.ogg"
+  },
+  {
+   "word": "principle",
+   "file": "en-c1-10-principle.ogg",
+   "commons": "En-us-principle.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14160,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-principle.ogg"
+  },
+  {
+   "word": "justify",
+   "file": "en-c1-10-justify.ogg",
+   "commons": "En-us-justify.ogg",
+   "artist": "TreeMama",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16528,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-justify.ogg"
+  },
+  {
+   "word": "controversial",
+   "tts": true
+  },
+  {
+   "word": "autonomy",
+   "file": "en-c1-10-autonomy.ogg",
+   "commons": "En-us-autonomy.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13361,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-autonomy.ogg"
+  },
+  {
+   "word": "consent",
+   "file": "en-c1-10-consent.ogg",
+   "commons": "En-us-consent.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14654,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-consent.ogg"
+  },
+  {
+   "word": "dignity",
+   "file": "en-c1-10-dignity.ogg",
+   "commons": "En-us-dignity.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13745,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-dignity.ogg"
+  },
+  {
+   "word": "compassion",
+   "file": "en-c1-10-compassion.ogg",
+   "commons": "En-us-compassion.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15621,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-compassion.ogg"
+  },
+  {
+   "word": "hypocrisy",
+   "tts": true
+  },
+  {
+   "word": "condemn",
+   "file": "en-c1-10-condemn.ogg",
+   "commons": "En-us-condemn.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15205,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-condemn.ogg"
+  },
+  {
+   "word": "conscience",
+   "file": "en-c1-10-conscience.ogg",
+   "commons": "En-us-conscience.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13005,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-conscience.ogg"
+  }
+ ]
+}

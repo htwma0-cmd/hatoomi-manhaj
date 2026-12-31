@@ -1,0 +1,125 @@
+{
+ "lesson": "a2-14",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-14/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-14/",
+ "words": [
+  {
+   "word": "Tier",
+   "file": "de-a2-14-tier.ogg",
+   "commons": "De-Tier.ogg",
+   "artist": "Pill",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9744,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tier.ogg"
+  },
+  {
+   "word": "Pferd",
+   "file": "de-a2-14-pferd.ogg",
+   "commons": "De-Pferd.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12389,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pferd.ogg"
+  },
+  {
+   "word": "Kuh",
+   "file": "de-a2-14-kuh.ogg",
+   "commons": "De-Kuh.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13122,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kuh.ogg"
+  },
+  {
+   "word": "Schaf",
+   "file": "de-a2-14-schaf.ogg",
+   "commons": "De-Schaf.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14393,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schaf.ogg"
+  },
+  {
+   "word": "lieber",
+   "file": "de-a2-14-lieber.ogg",
+   "commons": "De-lieber.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13663,
+   "page": "https://commons.wikimedia.org/wiki/File:De-lieber.ogg"
+  },
+  {
+   "word": "am liebsten",
+   "file": "de-a2-14-am-liebsten.ogg",
+   "commons": "De-am liebsten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16740,
+   "page": "https://commons.wikimedia.org/wiki/File:De-am_liebsten.ogg"
+  },
+  {
+   "word": "praktisch",
+   "file": "de-a2-14-praktisch.ogg",
+   "commons": "De-praktisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19353,
+   "page": "https://commons.wikimedia.org/wiki/File:De-praktisch.ogg"
+  },
+  {
+   "word": "gefährlich",
+   "file": "de-a2-14-gef-hrlich.ogg",
+   "commons": "De-gefährlich.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16202,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gef%C3%A4hrlich.ogg"
+  },
+  {
+   "word": "bequem",
+   "file": "de-a2-14-bequem.ogg",
+   "commons": "De-bequem.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12979,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bequem.ogg"
+  },
+  {
+   "word": "Umwelt",
+   "file": "de-a2-14-umwelt.ogg",
+   "commons": "De-Umwelt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14914,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umwelt.ogg"
+  },
+  {
+   "word": "Führerschein",
+   "file": "de-a2-14-f-hrerschein.ogg",
+   "commons": "De-Führerschein.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18177,
+   "page": "https://commons.wikimedia.org/wiki/File:De-F%C3%BChrerschein.ogg"
+  },
+  {
+   "word": "Parkplatz",
+   "file": "de-a2-14-parkplatz.ogg",
+   "commons": "De-Parkplatz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20551,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Parkplatz.ogg"
+  },
+  {
+   "word": "Verkehr",
+   "file": "de-a2-14-verkehr.ogg",
+   "commons": "De-Verkehr.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16466,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verkehr.ogg"
+  }
+ ]
+}

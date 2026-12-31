@@ -1,0 +1,132 @@
+{
+ "lesson": "b1-02",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-02/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-02/",
+ "words": [
+  {
+   "word": "subject",
+   "tts": true
+  },
+  {
+   "word": "course",
+   "file": "en-b1-02-course.ogg",
+   "commons": "En-us-course.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10963,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-course.ogg"
+  },
+  {
+   "word": "fail",
+   "file": "en-b1-02-fail.ogg",
+   "commons": "En-us-fail.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11841,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-fail.ogg"
+  },
+  {
+   "word": "pass",
+   "file": "en-b1-02-pass.ogg",
+   "commons": "En-us-pass.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10829,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-pass.ogg"
+  },
+  {
+   "word": "revise",
+   "file": "en-b1-02-revise.ogg",
+   "commons": "En-us-revise.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15236,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-revise.ogg"
+  },
+  {
+   "word": "lecture",
+   "file": "en-b1-02-lecture.ogg",
+   "commons": "En-us-lecture.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13639,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lecture.ogg"
+  },
+  {
+   "word": "assignment",
+   "file": "en-b1-02-assignment.ogg",
+   "commons": "En-us-assignment.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14892,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-assignment.ogg"
+  },
+  {
+   "word": "knowledge",
+   "file": "en-b1-02-knowledge.ogg",
+   "commons": "En-us-knowledge.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 10953,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-knowledge.ogg"
+  },
+  {
+   "word": "library",
+   "file": "en-b1-02-library.ogg",
+   "commons": "En-us-library.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16188,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-library.ogg"
+  },
+  {
+   "word": "scholarship",
+   "tts": true
+  },
+  {
+   "word": "improve",
+   "file": "en-b1-02-improve.ogg",
+   "commons": "En-us-improve.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14824,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-improve.ogg"
+  },
+  {
+   "word": "attend",
+   "file": "en-b1-02-attend.ogg",
+   "commons": "En-us-attend.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12480,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-attend.ogg"
+  },
+  {
+   "word": "concentrate",
+   "tts": true
+  },
+  {
+   "word": "memorise",
+   "tts": true
+  },
+  {
+   "word": "grade",
+   "file": "en-b1-02-grade.ogg",
+   "commons": "En-us-grade.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16557,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-grade.ogg"
+  },
+  {
+   "word": "term",
+   "file": "en-b1-02-term.ogg",
+   "commons": "En-us-term.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13210,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-term.ogg"
+  }
+ ]
+}

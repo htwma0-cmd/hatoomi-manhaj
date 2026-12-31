@@ -1,0 +1,147 @@
+{
+ "lesson": "b1-10",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-10/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-10/",
+ "words": [
+  {
+   "word": "continent",
+   "file": "en-b1-10-continent.ogg",
+   "commons": "En-us-continent.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15278,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-continent.ogg"
+  },
+  {
+   "word": "ocean",
+   "file": "en-b1-10-ocean.ogg",
+   "commons": "En-us-ocean.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12330,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ocean.ogg"
+  },
+  {
+   "word": "coast",
+   "file": "en-b1-10-coast.ogg",
+   "commons": "En-us-coast.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11749,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-coast.ogg"
+  },
+  {
+   "word": "border",
+   "file": "en-b1-10-border.ogg",
+   "commons": "En-us-border.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12895,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-border.ogg"
+  },
+  {
+   "word": "capital",
+   "file": "en-b1-10-capital.ogg",
+   "commons": "En-us-capital.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13513,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-capital.ogg"
+  },
+  {
+   "word": "population",
+   "file": "en-b1-10-population.ogg",
+   "commons": "En-us-population.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15624,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-population.ogg"
+  },
+  {
+   "word": "valley",
+   "file": "en-b1-10-valley.ogg",
+   "commons": "En-us-valley.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12285,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-valley.ogg"
+  },
+  {
+   "word": "volcano",
+   "file": "en-b1-10-volcano.ogg",
+   "commons": "En-us-volcano.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15132,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-volcano.ogg"
+  },
+  {
+   "word": "earthquake",
+   "file": "en-b1-10-earthquake.ogg",
+   "commons": "En-us-earthquake.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13941,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-earthquake.ogg"
+  },
+  {
+   "word": "flood",
+   "file": "en-b1-10-flood.ogg",
+   "commons": "En-us-flood.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12603,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-flood.ogg"
+  },
+  {
+   "word": "climate",
+   "file": "en-b1-10-climate.ogg",
+   "commons": "En-us-climate.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14322,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-climate.ogg"
+  },
+  {
+   "word": "region",
+   "file": "en-b1-10-region.ogg",
+   "commons": "En-us-region.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12522,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-region.ogg"
+  },
+  {
+   "word": "lake",
+   "file": "en-b1-10-lake.ogg",
+   "commons": "En-us-lake.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13380,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lake.ogg"
+  },
+  {
+   "word": "cave",
+   "file": "en-b1-10-cave.ogg",
+   "commons": "En-us-cave.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13084,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cave.ogg"
+  },
+  {
+   "word": "waterfall",
+   "file": "en-b1-10-waterfall.ogg",
+   "commons": "En-us-waterfall.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18504,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-waterfall.ogg"
+  },
+  {
+   "word": "landscape",
+   "tts": true
+  }
+ ]
+}

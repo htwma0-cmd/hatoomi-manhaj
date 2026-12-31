@@ -1,0 +1,309 @@
+{
+ "lesson": "b2-01",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-01/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-01/",
+ "words": [
+  {
+   "word": "Gewinn",
+   "file": "de-b2-01-gewinn.ogg",
+   "commons": "De-Gewinn.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18777,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gewinn.ogg"
+  },
+  {
+   "word": "beschäftigen",
+   "file": "de-b2-01-besch-ftigen.ogg",
+   "commons": "De-beschäftigen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19790,
+   "page": "https://commons.wikimedia.org/wiki/File:De-besch%C3%A4ftigen.ogg"
+  },
+  {
+   "word": "kürzen",
+   "file": "de-b2-01-k-rzen.ogg",
+   "commons": "De-kürzen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 14020,
+   "page": "https://commons.wikimedia.org/wiki/File:De-k%C3%BCrzen.ogg"
+  },
+  {
+   "word": "Arbeitsmarkt",
+   "file": "de-b2-01-arbeitsmarkt.ogg",
+   "commons": "De-Arbeitsmarkt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22900,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeitsmarkt.ogg"
+  },
+  {
+   "word": "Arbeitskraft",
+   "file": "de-b2-01-arbeitskraft.ogg",
+   "commons": "De-Arbeitskraft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19452,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeitskraft.ogg"
+  },
+  {
+   "word": "Arbeitsbedingung",
+   "file": "de-b2-01-arbeitsbedingung.ogg",
+   "commons": "De-Arbeitsbedingung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20501,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeitsbedingung.ogg"
+  },
+  {
+   "word": "Arbeitsvertrag",
+   "file": "de-b2-01-arbeitsvertrag.ogg",
+   "commons": "De-Arbeitsvertrag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20795,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeitsvertrag.ogg"
+  },
+  {
+   "word": "Arbeitsklima",
+   "file": "de-b2-01-arbeitsklima.ogg",
+   "commons": "De-Arbeitsklima.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19684,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeitsklima.ogg"
+  },
+  {
+   "word": "Fachkraft",
+   "file": "de-b2-01-fachkraft.ogg",
+   "commons": "De-Fachkraft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18124,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fachkraft.ogg"
+  },
+  {
+   "word": "Fachkräftemangel",
+   "file": "de-b2-01-fachkr-ftemangel.ogg",
+   "commons": "De-Fachkräftemangel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22236,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fachkr%C3%A4ftemangel.ogg"
+  },
+  {
+   "word": "Umschulung",
+   "file": "de-b2-01-umschulung.ogg",
+   "commons": "De-Umschulung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17003,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umschulung.ogg"
+  },
+  {
+   "word": "Herausforderung",
+   "file": "de-b2-01-herausforderung.ogg",
+   "commons": "De-Herausforderung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20992,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Herausforderung.ogg"
+  },
+  {
+   "word": "Konkurrenz",
+   "file": "de-b2-01-konkurrenz.ogg",
+   "commons": "De-Konkurrenz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20899,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Konkurrenz.ogg"
+  },
+  {
+   "word": "Verlust",
+   "file": "de-b2-01-verlust.ogg",
+   "commons": "De-Verlust.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16030,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verlust.ogg"
+  },
+  {
+   "word": "Krise",
+   "file": "de-b2-01-krise.ogg",
+   "commons": "De-Krise.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14896,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krise.ogg"
+  },
+  {
+   "word": "Aktie",
+   "file": "de-b2-01-aktie.ogg",
+   "commons": "De-Aktie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15102,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Aktie.ogg"
+  },
+  {
+   "word": "Zins",
+   "file": "de-b2-01-zins.ogg",
+   "commons": "De-Zins.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15421,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zins.ogg"
+  },
+  {
+   "word": "Einnahme",
+   "file": "de-b2-01-einnahme.ogg",
+   "commons": "De-Einnahme.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21551,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einnahme.ogg"
+  },
+  {
+   "word": "Dienstleistung",
+   "file": "de-b2-01-dienstleistung.ogg",
+   "commons": "De-Dienstleistung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20836,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dienstleistung.ogg"
+  },
+  {
+   "word": "Export",
+   "file": "de-b2-01-export.ogg",
+   "commons": "De-Export.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17222,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Export.ogg"
+  },
+  {
+   "word": "Filiale",
+   "file": "de-b2-01-filiale.ogg",
+   "commons": "De-Filiale.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19925,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Filiale.ogg"
+  },
+  {
+   "word": "Nachfolger",
+   "file": "de-b2-01-nachfolger.ogg",
+   "commons": "De-Nachfolger.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17008,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachfolger.ogg"
+  },
+  {
+   "word": "Verhandlung",
+   "file": "de-b2-01-verhandlung.ogg",
+   "commons": "De-Verhandlung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15127,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verhandlung.ogg"
+  },
+  {
+   "word": "Gleitzeit",
+   "file": "de-b2-01-gleitzeit.ogg",
+   "commons": "De-Gleitzeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19374,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gleitzeit.ogg"
+  },
+  {
+   "word": "Mindestlohn",
+   "file": "de-b2-01-mindestlohn.ogg",
+   "commons": "De-Mindestlohn.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18349,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mindestlohn.ogg"
+  },
+  {
+   "word": "verhandeln",
+   "file": "de-b2-01-verhandeln.ogg",
+   "commons": "De-verhandeln.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12039,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verhandeln.ogg"
+  },
+  {
+   "word": "umsetzen",
+   "file": "de-b2-01-umsetzen.ogg",
+   "commons": "De-umsetzen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12868,
+   "page": "https://commons.wikimedia.org/wiki/File:De-umsetzen.ogg"
+  },
+  {
+   "word": "erhöhen",
+   "file": "de-b2-01-erh-hen.ogg",
+   "commons": "De-erhöhen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21277,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erh%C3%B6hen.ogg"
+  },
+  {
+   "word": "sich durchsetzen",
+   "tts": true
+  },
+  {
+   "word": "verfügen",
+   "file": "de-b2-01-verf-gen.ogg",
+   "commons": "De-verfügen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14638,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verf%C3%BCgen.ogg"
+  },
+  {
+   "word": "befristet",
+   "file": "de-b2-01-befristet.ogg",
+   "commons": "De-befristet.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17694,
+   "page": "https://commons.wikimedia.org/wiki/File:De-befristet.ogg"
+  },
+  {
+   "word": "qualifiziert",
+   "file": "de-b2-01-qualifiziert.ogg",
+   "commons": "De-qualifiziert.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22695,
+   "page": "https://commons.wikimedia.org/wiki/File:De-qualifiziert.ogg"
+  },
+  {
+   "word": "wirtschaftlich",
+   "file": "de-b2-01-wirtschaftlich.ogg",
+   "commons": "De-wirtschaftlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17645,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wirtschaftlich.ogg"
+  },
+  {
+   "word": "rentabel",
+   "file": "de-b2-01-rentabel.ogg",
+   "commons": "De-rentabel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16085,
+   "page": "https://commons.wikimedia.org/wiki/File:De-rentabel.ogg"
+  }
+ ]
+}

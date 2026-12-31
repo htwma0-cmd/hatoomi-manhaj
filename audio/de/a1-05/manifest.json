@@ -1,0 +1,183 @@
+{
+ "lesson": "a1-05",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-05/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-05/",
+ "words": [
+  {
+   "word": "Stadt",
+   "file": "de-a1-05-stadt.ogg",
+   "commons": "De-Stadt.ogg",
+   "artist": "T.Voekler",
+   "license": "Public domain",
+   "bytes": 11447,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stadt.ogg"
+  },
+  {
+   "word": "Straße",
+   "file": "de-a1-05-stra-e.ogg",
+   "commons": "De-Straße.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16042,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stra%C3%9Fe.ogg"
+  },
+  {
+   "word": "Platz",
+   "file": "de-a1-05-platz.ogg",
+   "commons": "De-Platz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15352,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Platz.ogg"
+  },
+  {
+   "word": "Bahnhof",
+   "file": "de-a1-05-bahnhof.ogg",
+   "commons": "De-Bahnhof.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20974,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bahnhof.ogg"
+  },
+  {
+   "word": "Apotheke",
+   "file": "de-a1-05-apotheke.ogg",
+   "commons": "De-Apotheke.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17715,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Apotheke.ogg"
+  },
+  {
+   "word": "Post",
+   "file": "de-a1-05-post.ogg",
+   "commons": "De-Post.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9255,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Post.ogg"
+  },
+  {
+   "word": "Bank",
+   "file": "de-a1-05-bank.ogg",
+   "commons": "De-Bank.ogg",
+   "artist": "No machine-readable author provided. Cyrotux assumed (based on copyrig",
+   "license": "CC BY-SA 2.5",
+   "bytes": 8193,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bank.ogg"
+  },
+  {
+   "word": "Park",
+   "file": "de-a1-05-park.ogg",
+   "commons": "De-Park.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12522,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Park.ogg"
+  },
+  {
+   "word": "Museum",
+   "file": "de-a1-05-museum.ogg",
+   "commons": "De-Museum.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16464,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Museum.ogg"
+  },
+  {
+   "word": "Kino",
+   "file": "de-a1-05-kino.ogg",
+   "commons": "De-Kino.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14823,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kino.ogg"
+  },
+  {
+   "word": "Rathaus",
+   "file": "de-a1-05-rathaus.ogg",
+   "commons": "De-Rathaus.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19981,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rathaus.ogg"
+  },
+  {
+   "word": "Kirche",
+   "file": "de-a1-05-kirche.ogg",
+   "commons": "De-Kirche.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13976,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kirche.ogg"
+  },
+  {
+   "word": "Moschee",
+   "file": "de-a1-05-moschee.ogg",
+   "commons": "De-Moschee.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16024,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Moschee.ogg"
+  },
+  {
+   "word": "Kreuzung",
+   "file": "de-a1-05-kreuzung.ogg",
+   "commons": "De-Kreuzung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17849,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kreuzung.ogg"
+  },
+  {
+   "word": "Brücke",
+   "file": "de-a1-05-br-cke.ogg",
+   "commons": "De-Brücke.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14079,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Br%C3%BCcke.ogg"
+  },
+  {
+   "word": "Weg",
+   "file": "de-a1-05-weg.ogg",
+   "commons": "De-Weg.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9538,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Weg.ogg"
+  },
+  {
+   "word": "links",
+   "file": "de-a1-05-links.ogg",
+   "commons": "De-links.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16020,
+   "page": "https://commons.wikimedia.org/wiki/File:De-links.ogg"
+  },
+  {
+   "word": "rechts",
+   "file": "de-a1-05-rechts.ogg",
+   "commons": "De-rechts.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17307,
+   "page": "https://commons.wikimedia.org/wiki/File:De-rechts.ogg"
+  },
+  {
+   "word": "geradeaus",
+   "tts": true
+  },
+  {
+   "word": "Entschuldigung",
+   "file": "de-a1-05-entschuldigung.ogg",
+   "commons": "De-Entschuldigung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13902,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Entschuldigung.ogg"
+  }
+ ]
+}

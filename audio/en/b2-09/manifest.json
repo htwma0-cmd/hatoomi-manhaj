@@ -1,0 +1,117 @@
+{
+ "lesson": "b2-09",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-09/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-09/",
+ "words": [
+  {
+   "word": "profit",
+   "file": "en-b2-09-profit.ogg",
+   "commons": "En-us-profit.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14312,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-profit.ogg"
+  },
+  {
+   "word": "loss",
+   "file": "en-b2-09-loss.ogg",
+   "commons": "En-us-loss.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16033,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-loss.ogg"
+  },
+  {
+   "word": "competitor",
+   "tts": true
+  },
+  {
+   "word": "customer",
+   "tts": true
+  },
+  {
+   "word": "demand",
+   "file": "en-b2-09-demand.ogg",
+   "commons": "En-us-demand.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14079,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-demand.ogg"
+  },
+  {
+   "word": "brand",
+   "file": "en-b2-09-brand.ogg",
+   "commons": "En-us-brand.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13066,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-brand.ogg"
+  },
+  {
+   "word": "strategy",
+   "tts": true
+  },
+  {
+   "word": "revenue",
+   "file": "en-b2-09-revenue.ogg",
+   "commons": "En-us-revenue.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12653,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-revenue.ogg"
+  },
+  {
+   "word": "entrepreneur",
+   "file": "en-b2-09-entrepreneur.ogg",
+   "commons": "En-us-entrepreneur.ogg",
+   "artist": "DroEsperanto",
+   "license": "Public domain",
+   "bytes": 17351,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-entrepreneur.ogg"
+  },
+  {
+   "word": "expand",
+   "tts": true
+  },
+  {
+   "word": "bankrupt",
+   "tts": true
+  },
+  {
+   "word": "consumer",
+   "tts": true
+  },
+  {
+   "word": "import",
+   "file": "en-b2-09-import.ogg",
+   "commons": "En-us-import.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 37855,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-import.ogg"
+  },
+  {
+   "word": "export",
+   "tts": true
+  },
+  {
+   "word": "retail",
+   "file": "en-b2-09-retail.ogg",
+   "commons": "En-us-retail.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13549,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-retail.ogg"
+  },
+  {
+   "word": "invoice",
+   "file": "en-b2-09-invoice.ogg",
+   "commons": "En-us-invoice.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14747,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-invoice.ogg"
+  }
+ ]
+}

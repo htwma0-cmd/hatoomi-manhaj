@@ -1,0 +1,122 @@
+{
+ "lesson": "b2-11",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-11/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-11/",
+ "words": [
+  {
+   "word": "gesture",
+   "file": "en-b2-11-gesture.ogg",
+   "commons": "En-us-gesture.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13587,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-gesture.ogg"
+  },
+  {
+   "word": "interrupt",
+   "file": "en-b2-11-interrupt.ogg",
+   "commons": "En-us-interrupt.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 11689,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-interrupt.ogg"
+  },
+  {
+   "word": "fluent",
+   "file": "en-b2-11-fluent.ogg",
+   "commons": "En-us-fluent.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12384,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-fluent.ogg"
+  },
+  {
+   "word": "accent",
+   "tts": true
+  },
+  {
+   "word": "dialect",
+   "file": "en-b2-11-dialect.ogg",
+   "commons": "En-us-dialect.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15591,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-dialect.ogg"
+  },
+  {
+   "word": "slang",
+   "file": "en-b2-11-slang.ogg",
+   "commons": "En-us-slang.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15996,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-slang.ogg"
+  },
+  {
+   "word": "tone",
+   "file": "en-b2-11-tone.ogg",
+   "commons": "En-us-tone.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11049,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-tone.ogg"
+  },
+  {
+   "word": "tactful",
+   "tts": true
+  },
+  {
+   "word": "blunt",
+   "file": "en-b2-11-blunt.ogg",
+   "commons": "En-us-blunt.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12942,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-blunt.ogg"
+  },
+  {
+   "word": "offend",
+   "tts": true
+  },
+  {
+   "word": "compliment",
+   "file": "en-b2-11-compliment.ogg",
+   "commons": "En-us-compliment.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 48446,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-compliment.ogg"
+  },
+  {
+   "word": "etiquette",
+   "tts": true
+  },
+  {
+   "word": "clarify",
+   "tts": true
+  },
+  {
+   "word": "pronounce",
+   "file": "en-b2-11-pronounce.ogg",
+   "commons": "En-us-pronounce.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14681,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-pronounce.ogg"
+  },
+  {
+   "word": "mother tongue",
+   "tts": true
+  },
+  {
+   "word": "conversation",
+   "file": "en-b2-11-conversation.ogg",
+   "commons": "En-us-conversation.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15185,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-conversation.ogg"
+  }
+ ]
+}

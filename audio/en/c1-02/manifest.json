@@ -1,0 +1,117 @@
+{
+ "lesson": "c1-02",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-02/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-02/",
+ "words": [
+  {
+   "word": "legislation",
+   "file": "en-c1-02-legislation.ogg",
+   "commons": "En-us-legislation.ogg",
+   "artist": "TreeMama",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18173,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-legislation.ogg"
+  },
+  {
+   "word": "reform",
+   "file": "en-c1-02-reform.ogg",
+   "commons": "En-us-reform.ogg",
+   "artist": "TreeMama",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15305,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-reform.ogg"
+  },
+  {
+   "word": "sovereignty",
+   "tts": true
+  },
+  {
+   "word": "opposition",
+   "file": "en-c1-02-opposition.ogg",
+   "commons": "En-us-opposition.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15078,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-opposition.ogg"
+  },
+  {
+   "word": "coalition",
+   "tts": true
+  },
+  {
+   "word": "corruption",
+   "file": "en-c1-02-corruption.ogg",
+   "commons": "En-us-corruption.ogg",
+   "artist": "Pariah24",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15036,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-corruption.ogg"
+  },
+  {
+   "word": "accountability",
+   "tts": true
+  },
+  {
+   "word": "advocate",
+   "tts": true
+  },
+  {
+   "word": "abolish",
+   "file": "en-c1-02-abolish.ogg",
+   "commons": "En-us-abolish.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14344,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-abolish.ogg"
+  },
+  {
+   "word": "diplomat",
+   "tts": true
+  },
+  {
+   "word": "sanction",
+   "file": "en-c1-02-sanction.ogg",
+   "commons": "En-us-sanction.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12504,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sanction.ogg"
+  },
+  {
+   "word": "referendum",
+   "tts": true
+  },
+  {
+   "word": "mandate",
+   "file": "en-c1-02-mandate.ogg",
+   "commons": "En-us-mandate.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15217,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-mandate.ogg"
+  },
+  {
+   "word": "unanimous",
+   "file": "en-c1-02-unanimous.ogg",
+   "commons": "En-uk-unanimous.ogg",
+   "artist": "No machine-readable author provided. Celestianpower assumed (based on",
+   "license": "Public domain",
+   "bytes": 20660,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-unanimous.ogg"
+  },
+  {
+   "word": "authority",
+   "file": "en-c1-02-authority.ogg",
+   "commons": "En-us-authority.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18946,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-authority.ogg"
+  },
+  {
+   "word": "transparency",
+   "tts": true
+  }
+ ]
+}

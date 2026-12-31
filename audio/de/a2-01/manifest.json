@@ -1,0 +1,129 @@
+{
+ "lesson": "a2-01",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-01/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-01/",
+ "words": [
+  {
+   "word": "kochen",
+   "file": "de-a2-01-kochen.ogg",
+   "commons": "De-kochen.ogg",
+   "artist": "StMH",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11605,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kochen.ogg"
+  },
+  {
+   "word": "gut",
+   "file": "de-a2-01-gut.ogg",
+   "commons": "De-gut.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11870,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gut.ogg"
+  },
+  {
+   "word": "Mensch",
+   "file": "de-a2-01-mensch.ogg",
+   "commons": "De-Mensch.ogg",
+   "artist": "No machine-readable author provided. Cyrotux assumed (based on copyrig",
+   "license": "CC BY-SA 2.5",
+   "bytes": 7911,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mensch.ogg"
+  },
+  {
+   "word": "reservieren",
+   "file": "de-a2-01-reservieren.ogg",
+   "commons": "De-reservieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17757,
+   "page": "https://commons.wikimedia.org/wiki/File:De-reservieren.ogg"
+  },
+  {
+   "word": "weil",
+   "file": "de-a2-01-weil.ogg",
+   "commons": "De-weil.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 13673,
+   "page": "https://commons.wikimedia.org/wiki/File:De-weil.ogg"
+  },
+  {
+   "word": "Verabredung",
+   "file": "de-a2-01-verabredung.ogg",
+   "commons": "De-Verabredung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17115,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verabredung.ogg"
+  },
+  {
+   "word": "sich treffen",
+   "tts": true
+  },
+  {
+   "word": "Öffnungszeiten",
+   "file": "de-a2-01-ffnungszeiten.ogg",
+   "commons": "De-Öffnungszeiten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20806,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%96ffnungszeiten.ogg"
+  },
+  {
+   "word": "geschlossen",
+   "file": "de-a2-01-geschlossen.ogg",
+   "commons": "De-geschlossen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17060,
+   "page": "https://commons.wikimedia.org/wiki/File:De-geschlossen.ogg"
+  },
+  {
+   "word": "Vorspeise",
+   "file": "de-a2-01-vorspeise.ogg",
+   "commons": "De-Vorspeise.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19900,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorspeise.ogg"
+  },
+  {
+   "word": "Hauptspeise",
+   "file": "de-a2-01-hauptspeise.ogg",
+   "commons": "De-Hauptspeise.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20414,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hauptspeise.ogg"
+  },
+  {
+   "word": "Nachtisch",
+   "file": "de-a2-01-nachtisch.ogg",
+   "commons": "De-Nachtisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18178,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachtisch.ogg"
+  },
+  {
+   "word": "empfehlen",
+   "file": "de-a2-01-empfehlen.ogg",
+   "commons": "De-empfehlen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20621,
+   "page": "https://commons.wikimedia.org/wiki/File:De-empfehlen.ogg"
+  },
+  {
+   "word": "leider",
+   "file": "de-a2-01-leider.ogg",
+   "commons": "De-leider.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12308,
+   "page": "https://commons.wikimedia.org/wiki/File:De-leider.ogg"
+  }
+ ]
+}

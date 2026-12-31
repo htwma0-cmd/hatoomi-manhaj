@@ -1,0 +1,170 @@
+{
+ "lesson": "a1-06",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-06/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-06/",
+ "words": [
+  {
+   "word": "Zug",
+   "file": "de-a1-06-zug.ogg",
+   "commons": "De-Zug.ogg",
+   "artist": "",
+   "license": "Public domain",
+   "bytes": 9703,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zug.ogg"
+  },
+  {
+   "word": "Bus",
+   "file": "de-a1-06-bus.ogg",
+   "commons": "De-Bus.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11765,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bus.ogg"
+  },
+  {
+   "word": "U-Bahn",
+   "file": "de-a1-06-u-bahn.ogg",
+   "commons": "De-U-Bahn.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15680,
+   "page": "https://commons.wikimedia.org/wiki/File:De-U-Bahn.ogg"
+  },
+  {
+   "word": "Straßenbahn",
+   "file": "de-a1-06-stra-enbahn.ogg",
+   "commons": "De-Straßenbahn.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20023,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stra%C3%9Fenbahn.ogg"
+  },
+  {
+   "word": "Auto",
+   "file": "de-a1-06-auto.ogg",
+   "commons": "De-Auto.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16112,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Auto.ogg"
+  },
+  {
+   "word": "Fahrrad",
+   "file": "de-a1-06-fahrrad.ogg",
+   "commons": "De-Fahrrad.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16679,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fahrrad.ogg"
+  },
+  {
+   "word": "Flugzeug",
+   "file": "de-a1-06-flugzeug.ogg",
+   "commons": "De-Flugzeug.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21899,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Flugzeug.ogg"
+  },
+  {
+   "word": "Schiff",
+   "file": "de-a1-06-schiff.ogg",
+   "commons": "De-Schiff.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11473,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schiff.ogg"
+  },
+  {
+   "word": "Haltestelle",
+   "file": "de-a1-06-haltestelle.ogg",
+   "commons": "De-Haltestelle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22693,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Haltestelle.ogg"
+  },
+  {
+   "word": "Fahrkarte",
+   "file": "de-a1-06-fahrkarte.ogg",
+   "commons": "De-Fahrkarte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17461,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fahrkarte.ogg"
+  },
+  {
+   "word": "Flughafen",
+   "file": "de-a1-06-flughafen.ogg",
+   "commons": "De-Flughafen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15117,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Flughafen.ogg"
+  },
+  {
+   "word": "Ampel",
+   "file": "de-a1-06-ampel.ogg",
+   "commons": "De-Ampel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12573,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ampel.ogg"
+  },
+  {
+   "word": "fahren",
+   "file": "de-a1-06-fahren.ogg",
+   "commons": "De-fahren.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21918,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fahren.ogg"
+  },
+  {
+   "word": "nehmen",
+   "file": "de-a1-06-nehmen.ogg",
+   "commons": "De-nehmen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17952,
+   "page": "https://commons.wikimedia.org/wiki/File:De-nehmen.ogg"
+  },
+  {
+   "word": "gehen",
+   "file": "de-a1-06-gehen.ogg",
+   "commons": "De-gehen.ogg",
+   "artist": "Hschier",
+   "license": "CC BY 3.0",
+   "bytes": 17778,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gehen.ogg"
+  },
+  {
+   "word": "zu Fuß",
+   "file": "de-a1-06-zu-fu.ogg",
+   "commons": "De-zu Fuß.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18428,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zu_Fu%C3%9F.ogg"
+  },
+  {
+   "word": "weit",
+   "file": "de-a1-06-weit.ogg",
+   "commons": "De-weit.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12213,
+   "page": "https://commons.wikimedia.org/wiki/File:De-weit.ogg"
+  },
+  {
+   "word": "dann",
+   "file": "de-a1-06-dann.ogg",
+   "commons": "De-dann.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 12542,
+   "page": "https://commons.wikimedia.org/wiki/File:De-dann.ogg"
+  }
+ ]
+}

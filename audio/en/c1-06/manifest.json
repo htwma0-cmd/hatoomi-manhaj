@@ -1,0 +1,112 @@
+{
+ "lesson": "c1-06",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-06/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-06/",
+ "words": [
+  {
+   "word": "hypothesis",
+   "file": "en-c1-06-hypothesis.ogg",
+   "commons": "En-us-hypothesis.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15330,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hypothesis.ogg"
+  },
+  {
+   "word": "phenomenon",
+   "file": "en-c1-06-phenomenon.ogg",
+   "commons": "En-uk-phenomenon.ogg",
+   "artist": "No machine-readable author provided. Baryonic Being~commonswiki assume",
+   "license": "Public domain",
+   "bytes": 15180,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-phenomenon.ogg"
+  },
+  {
+   "word": "empirical",
+   "file": "en-c1-06-empirical.ogg",
+   "commons": "En-us-empirical.ogg",
+   "artist": "DroEsperanto",
+   "license": "Public domain",
+   "bytes": 17787,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-empirical.ogg"
+  },
+  {
+   "word": "rigorous",
+   "file": "en-c1-06-rigorous.ogg",
+   "commons": "En-us-rigorous.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14620,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-rigorous.ogg"
+  },
+  {
+   "word": "replicate",
+   "tts": true
+  },
+  {
+   "word": "variable",
+   "file": "en-c1-06-variable.ogg",
+   "commons": "En-us-variable.ogg",
+   "artist": "Jelkner",
+   "license": "FAL",
+   "bytes": 13726,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-variable.ogg"
+  },
+  {
+   "word": "correlation",
+   "tts": true
+  },
+  {
+   "word": "methodology",
+   "tts": true
+  },
+  {
+   "word": "sample",
+   "tts": true
+  },
+  {
+   "word": "validity",
+   "tts": true
+  },
+  {
+   "word": "anomaly",
+   "file": "en-c1-06-anomaly.ogg",
+   "commons": "En-us-anomaly.ogg",
+   "artist": "EncycloPetey",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18647,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-anomaly.ogg"
+  },
+  {
+   "word": "conclusive",
+   "tts": true
+  },
+  {
+   "word": "speculate",
+   "tts": true
+  },
+  {
+   "word": "preliminary",
+   "tts": true
+  },
+  {
+   "word": "refute",
+   "file": "en-c1-06-refute.ogg",
+   "commons": "En-us-refute.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14505,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-refute.ogg"
+  },
+  {
+   "word": "plausible",
+   "file": "en-c1-06-plausible.ogg",
+   "commons": "En-us-plausible.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14891,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-plausible.ogg"
+  }
+ ]
+}

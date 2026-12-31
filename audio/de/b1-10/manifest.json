@@ -1,0 +1,314 @@
+{
+ "lesson": "b1-10",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-10/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-10/",
+ "words": [
+  {
+   "word": "Kopfhörer",
+   "file": "de-b1-10-kopfh-rer.ogg",
+   "commons": "De-Kopfhörer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17067,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kopfh%C3%B6rer.ogg"
+  },
+  {
+   "word": "Fernseher",
+   "file": "de-b1-10-fernseher.ogg",
+   "commons": "De-Fernseher.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16855,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fernseher.ogg"
+  },
+  {
+   "word": "Fernsehen",
+   "file": "de-b1-10-fernsehen.ogg",
+   "commons": "De-Fernsehen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17335,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fernsehen.ogg"
+  },
+  {
+   "word": "Link",
+   "file": "de-b1-10-link.ogg",
+   "commons": "De-Link.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14467,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Link.ogg"
+  },
+  {
+   "word": "Paket",
+   "file": "de-b1-10-paket.ogg",
+   "commons": "De-Paket.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16029,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Paket.ogg"
+  },
+  {
+   "word": "teilen",
+   "file": "de-b1-10-teilen.ogg",
+   "commons": "De-teilen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 14011,
+   "page": "https://commons.wikimedia.org/wiki/File:De-teilen.ogg"
+  },
+  {
+   "word": "Zeitung",
+   "file": "de-b1-10-zeitung.ogg",
+   "commons": "De-Zeitung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21033,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zeitung.ogg"
+  },
+  {
+   "word": "Zeitschrift",
+   "file": "de-b1-10-zeitschrift.ogg",
+   "commons": "De-Zeitschrift.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19359,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zeitschrift.ogg"
+  },
+  {
+   "word": "Artikel",
+   "file": "de-b1-10-artikel.ogg",
+   "commons": "De-Artikel.ogg",
+   "artist": "MiER",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15800,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Artikel.ogg"
+  },
+  {
+   "word": "Schlagzeile",
+   "file": "de-b1-10-schlagzeile.ogg",
+   "commons": "De-Schlagzeile.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15345,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schlagzeile.ogg"
+  },
+  {
+   "word": "Presse",
+   "file": "de-b1-10-presse.ogg",
+   "commons": "De-Presse.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15518,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Presse.ogg"
+  },
+  {
+   "word": "Journalist",
+   "file": "de-b1-10-journalist.ogg",
+   "commons": "De-Journalist.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18595,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Journalist.ogg"
+  },
+  {
+   "word": "Programm",
+   "file": "de-b1-10-programm.ogg",
+   "commons": "De-Programm.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20894,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Programm.ogg"
+  },
+  {
+   "word": "Dokumentarfilm",
+   "file": "de-b1-10-dokumentarfilm.ogg",
+   "commons": "De-Dokumentarfilm.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23600,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dokumentarfilm.ogg"
+  },
+  {
+   "word": "Schauspielerin",
+   "file": "de-b1-10-schauspielerin.ogg",
+   "commons": "De-Schauspielerin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22508,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schauspielerin.ogg"
+  },
+  {
+   "word": "Zuschauer",
+   "file": "de-b1-10-zuschauer.ogg",
+   "commons": "De-Zuschauer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14834,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zuschauer.ogg"
+  },
+  {
+   "word": "Anzeige",
+   "file": "de-b1-10-anzeige.ogg",
+   "commons": "De-Anzeige.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18513,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anzeige.ogg"
+  },
+  {
+   "word": "Blog",
+   "file": "de-b1-10-blog.ogg",
+   "commons": "De-Blog.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12721,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Blog.ogg"
+  },
+  {
+   "word": "Passwort",
+   "file": "de-b1-10-passwort.ogg",
+   "commons": "De-Passwort.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17727,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Passwort.ogg"
+  },
+  {
+   "word": "Tastatur",
+   "file": "de-b1-10-tastatur.ogg",
+   "commons": "De-Tastatur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16789,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tastatur.ogg"
+  },
+  {
+   "word": "Lautsprecher",
+   "file": "de-b1-10-lautsprecher.ogg",
+   "commons": "De-Lautsprecher.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19452,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lautsprecher.ogg"
+  },
+  {
+   "word": "Telefonnummer",
+   "file": "de-b1-10-telefonnummer.ogg",
+   "commons": "De-Telefonnummer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17630,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Telefonnummer.ogg"
+  },
+  {
+   "word": "Umschlag",
+   "file": "de-b1-10-umschlag.ogg",
+   "commons": "De-Umschlag.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23869,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umschlag.ogg"
+  },
+  {
+   "word": "Roman",
+   "file": "de-b1-10-roman.ogg",
+   "commons": "De-Roman.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17830,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Roman.ogg"
+  },
+  {
+   "word": "Bühne",
+   "file": "de-b1-10-b-hne.ogg",
+   "commons": "De-Bühne.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12598,
+   "page": "https://commons.wikimedia.org/wiki/File:De-B%C3%BChne.ogg"
+  },
+  {
+   "word": "veröffentlichen",
+   "file": "de-b1-10-ver-ffentlichen.ogg",
+   "commons": "De-veröffentlichen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 27551,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ver%C3%B6ffentlichen.ogg"
+  },
+  {
+   "word": "hochladen",
+   "file": "de-b1-10-hochladen.ogg",
+   "commons": "De-hochladen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18908,
+   "page": "https://commons.wikimedia.org/wiki/File:De-hochladen.ogg"
+  },
+  {
+   "word": "speichern",
+   "file": "de-b1-10-speichern.ogg",
+   "commons": "De-speichern.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13288,
+   "page": "https://commons.wikimedia.org/wiki/File:De-speichern.ogg"
+  },
+  {
+   "word": "telefonieren",
+   "file": "de-b1-10-telefonieren.ogg",
+   "commons": "De-telefonieren.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13570,
+   "page": "https://commons.wikimedia.org/wiki/File:De-telefonieren.ogg"
+  },
+  {
+   "word": "unterhalten",
+   "file": "de-b1-10-unterhalten.ogg",
+   "commons": "De-unterhalten.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13548,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unterhalten.ogg"
+  },
+  {
+   "word": "spannend",
+   "file": "de-b1-10-spannend.ogg",
+   "commons": "De-spannend.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16231,
+   "page": "https://commons.wikimedia.org/wiki/File:De-spannend.ogg"
+  },
+  {
+   "word": "berühmt",
+   "file": "de-b1-10-ber-hmt.ogg",
+   "commons": "De-berühmt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21123,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ber%C3%BChmt.ogg"
+  },
+  {
+   "word": "öffentlich",
+   "file": "de-b1-10-ffentlich.ogg",
+   "commons": "De-öffentlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18388,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%B6ffentlich.ogg"
+  },
+  {
+   "word": "technisch",
+   "file": "de-b1-10-technisch.ogg",
+   "commons": "De-technisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13814,
+   "page": "https://commons.wikimedia.org/wiki/File:De-technisch.ogg"
+  }
+ ]
+}

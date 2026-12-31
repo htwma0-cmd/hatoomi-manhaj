@@ -1,0 +1,142 @@
+{
+ "lesson": "b1-04",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-04/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-04/",
+ "words": [
+  {
+   "word": "invent",
+   "file": "en-b1-04-invent.ogg",
+   "commons": "En-us-invent.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12109,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-invent.ogg"
+  },
+  {
+   "word": "invention",
+   "file": "en-b1-04-invention.ogg",
+   "commons": "En-us-invention.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18574,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-invention.ogg"
+  },
+  {
+   "word": "discover",
+   "file": "en-b1-04-discover.ogg",
+   "commons": "En-us-discover.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14102,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-discover.ogg"
+  },
+  {
+   "word": "scientist",
+   "tts": true
+  },
+  {
+   "word": "machine",
+   "file": "en-b1-04-machine.ogg",
+   "commons": "En-us-machine.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15879,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-machine.ogg"
+  },
+  {
+   "word": "engine",
+   "file": "en-b1-04-engine.ogg",
+   "commons": "En-us-engine.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17433,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-engine.ogg"
+  },
+  {
+   "word": "electricity",
+   "file": "en-b1-04-electricity.ogg",
+   "commons": "En-us-electricity.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15877,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-electricity.ogg"
+  },
+  {
+   "word": "experiment",
+   "file": "en-b1-04-experiment.ogg",
+   "commons": "En-us-experiment.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16050,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-experiment.ogg"
+  },
+  {
+   "word": "laboratory",
+   "file": "en-b1-04-laboratory.ogg",
+   "commons": "En-us-laboratory.ogg",
+   "artist": "Gbeebani",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15462,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-laboratory.ogg"
+  },
+  {
+   "word": "produce",
+   "tts": true
+  },
+  {
+   "word": "design",
+   "file": "en-b1-04-design.ogg",
+   "commons": "En-us-design.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16552,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-design.ogg"
+  },
+  {
+   "word": "material",
+   "file": "en-b1-04-material.ogg",
+   "commons": "En-us-material.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15758,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-material.ogg"
+  },
+  {
+   "word": "wheel",
+   "file": "en-b1-04-wheel.ogg",
+   "commons": "En-us-wheel.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10220,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-wheel.ogg"
+  },
+  {
+   "word": "factory",
+   "file": "en-b1-04-factory.ogg",
+   "commons": "En-uk-factory.ogg",
+   "artist": "Association Shtooka, Judith Franck",
+   "license": "CC BY 3.0 us",
+   "bytes": 18125,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-factory.ogg"
+  },
+  {
+   "word": "develop",
+   "file": "en-b1-04-develop.ogg",
+   "commons": "En-us-develop.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13526,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-develop.ogg"
+  },
+  {
+   "word": "useful",
+   "file": "en-b1-04-useful.ogg",
+   "commons": "En-us-useful.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12910,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-useful.ogg"
+  }
+ ]
+}

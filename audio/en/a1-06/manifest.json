@@ -1,0 +1,147 @@
+{
+ "lesson": "a1-06",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-06/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-06/",
+ "words": [
+  {
+   "word": "street",
+   "file": "en-a1-06-street.ogg",
+   "commons": "En-us-street.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12387,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-street.ogg"
+  },
+  {
+   "word": "station",
+   "file": "en-a1-06-station.ogg",
+   "commons": "En-us-station.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11713,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-station.ogg"
+  },
+  {
+   "word": "airport",
+   "file": "en-a1-06-airport.ogg",
+   "commons": "En-us-airport.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12414,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-airport.ogg"
+  },
+  {
+   "word": "hospital",
+   "file": "en-a1-06-hospital.ogg",
+   "commons": "En-us-hospital.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18009,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hospital.ogg"
+  },
+  {
+   "word": "pharmacy",
+   "file": "en-a1-06-pharmacy.ogg",
+   "commons": "En-us-pharmacy.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14259,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-pharmacy.ogg"
+  },
+  {
+   "word": "bank",
+   "file": "en-a1-06-bank.ogg",
+   "commons": "En-us-bank.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11137,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bank.ogg"
+  },
+  {
+   "word": "school",
+   "file": "en-a1-06-school.ogg",
+   "commons": "En-uk-school.ogg",
+   "artist": "Association Shtooka, Judith Franck",
+   "license": "CC BY 3.0 us",
+   "bytes": 16120,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-school.ogg"
+  },
+  {
+   "word": "mosque",
+   "file": "en-a1-06-mosque.ogg",
+   "commons": "En-us-mosque.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13516,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-mosque.ogg"
+  },
+  {
+   "word": "museum",
+   "file": "en-a1-06-museum.ogg",
+   "commons": "En-us-museum.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14569,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-museum.ogg"
+  },
+  {
+   "word": "park",
+   "file": "en-a1-06-park.ogg",
+   "commons": "En-us-park.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11960,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-park.ogg"
+  },
+  {
+   "word": "bridge",
+   "file": "en-a1-06-bridge.ogg",
+   "commons": "En-us-bridge.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14735,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bridge.ogg"
+  },
+  {
+   "word": "traffic light",
+   "tts": true
+  },
+  {
+   "word": "corner",
+   "file": "en-a1-06-corner.ogg",
+   "commons": "En-us-corner.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10480,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-corner.ogg"
+  },
+  {
+   "word": "left",
+   "file": "en-a1-06-left.ogg",
+   "commons": "En-us-left.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14176,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-left.ogg"
+  },
+  {
+   "word": "right",
+   "file": "en-a1-06-right.ogg",
+   "commons": "En-us-right.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11549,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-right.ogg"
+  },
+  {
+   "word": "near",
+   "file": "en-a1-06-near.ogg",
+   "commons": "En-us-near.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12545,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-near.ogg"
+  }
+ ]
+}

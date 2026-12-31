@@ -1,0 +1,215 @@
+{
+ "lesson": "a1-08",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-08/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-08/",
+ "words": [
+  {
+   "word": "Reis",
+   "file": "de-a1-08-reis.ogg",
+   "commons": "De-Reis.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13870,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Reis.ogg"
+  },
+  {
+   "word": "Nudel",
+   "file": "de-a1-08-nudel.ogg",
+   "commons": "De-Nudel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15202,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nudel.ogg"
+  },
+  {
+   "word": "Fleisch",
+   "file": "de-a1-08-fleisch.ogg",
+   "commons": "De-Fleisch.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17140,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fleisch.ogg"
+  },
+  {
+   "word": "Fisch",
+   "file": "de-a1-08-fisch.ogg",
+   "commons": "De-Fisch.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15358,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fisch.ogg"
+  },
+  {
+   "word": "Huhn",
+   "file": "de-a1-08-huhn.ogg",
+   "commons": "De-Huhn.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14526,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Huhn.ogg"
+  },
+  {
+   "word": "Suppe",
+   "file": "de-a1-08-suppe.ogg",
+   "commons": "De-Suppe.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13567,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Suppe.ogg"
+  },
+  {
+   "word": "Salat",
+   "file": "de-a1-08-salat.ogg",
+   "commons": "De-Salat.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14894,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Salat.ogg"
+  },
+  {
+   "word": "Kuchen",
+   "file": "de-a1-08-kuchen.ogg",
+   "commons": "De-Kuchen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14041,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kuchen.ogg"
+  },
+  {
+   "word": "Milch",
+   "file": "de-a1-08-milch.ogg",
+   "commons": "De-Milch.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16216,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Milch.ogg"
+  },
+  {
+   "word": "Wasser",
+   "file": "de-a1-08-wasser.ogg",
+   "commons": "De-Wasser.ogg",
+   "artist": "Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10341,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wasser.ogg"
+  },
+  {
+   "word": "Kaffee",
+   "file": "de-a1-08-kaffee.ogg",
+   "commons": "De-Kaffee.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 38745,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kaffee.ogg"
+  },
+  {
+   "word": "Tee",
+   "file": "de-a1-08-tee.ogg",
+   "commons": "De-Tee.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11534,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tee.ogg"
+  },
+  {
+   "word": "Saft",
+   "file": "de-a1-08-saft.ogg",
+   "commons": "De-Saft.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16258,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Saft.ogg"
+  },
+  {
+   "word": "Zucker",
+   "file": "de-a1-08-zucker.ogg",
+   "commons": "De-Zucker.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12760,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zucker.ogg"
+  },
+  {
+   "word": "Salz",
+   "file": "de-a1-08-salz.ogg",
+   "commons": "De-Salz.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15546,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Salz.ogg"
+  },
+  {
+   "word": "Butter",
+   "file": "de-a1-08-butter.ogg",
+   "commons": "De-Butter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12490,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Butter.ogg"
+  },
+  {
+   "word": "Frühstück",
+   "file": "de-a1-08-fr-hst-ck.ogg",
+   "commons": "De-Frühstück.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17717,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fr%C3%BChst%C3%BCck.ogg"
+  },
+  {
+   "word": "essen",
+   "file": "de-a1-08-essen.ogg",
+   "commons": "De-essen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15300,
+   "page": "https://commons.wikimedia.org/wiki/File:De-essen.ogg"
+  },
+  {
+   "word": "trinken",
+   "file": "de-a1-08-trinken.ogg",
+   "commons": "De-trinken.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15034,
+   "page": "https://commons.wikimedia.org/wiki/File:De-trinken.ogg"
+  },
+  {
+   "word": "mögen",
+   "file": "de-a1-08-m-gen.ogg",
+   "commons": "De-mögen.ogg",
+   "artist": "Leni Berlin",
+   "license": "CC BY-SA 2.5",
+   "bytes": 20634,
+   "page": "https://commons.wikimedia.org/wiki/File:De-m%C3%B6gen.ogg"
+  },
+  {
+   "word": "möchten",
+   "file": "de-a1-08-m-chten.ogg",
+   "commons": "De-möchten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20591,
+   "page": "https://commons.wikimedia.org/wiki/File:De-m%C3%B6chten.ogg"
+  },
+  {
+   "word": "Hunger",
+   "file": "de-a1-08-hunger.ogg",
+   "commons": "De-Hunger.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11615,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hunger.ogg"
+  },
+  {
+   "word": "lecker",
+   "file": "de-a1-08-lecker.ogg",
+   "commons": "De-lecker.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14026,
+   "page": "https://commons.wikimedia.org/wiki/File:De-lecker.ogg"
+  }
+ ]
+}

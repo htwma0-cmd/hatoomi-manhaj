@@ -1,0 +1,137 @@
+{
+ "lesson": "a1-08",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-08/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-08/",
+ "words": [
+  {
+   "word": "doctor",
+   "file": "en-a1-08-doctor.ogg",
+   "commons": "En-us-doctor.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11556,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-doctor.ogg"
+  },
+  {
+   "word": "nurse",
+   "file": "en-a1-08-nurse.ogg",
+   "commons": "En-us-nurse.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13431,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-nurse.ogg"
+  },
+  {
+   "word": "engineer",
+   "file": "en-a1-08-engineer.ogg",
+   "commons": "En-us-engineer.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15082,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-engineer.ogg"
+  },
+  {
+   "word": "driver",
+   "file": "en-a1-08-driver.ogg",
+   "commons": "En-us-driver.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12468,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-driver.ogg"
+  },
+  {
+   "word": "farmer",
+   "file": "en-a1-08-farmer.ogg",
+   "commons": "En-us-farmer.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12213,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-farmer.ogg"
+  },
+  {
+   "word": "chef",
+   "tts": true
+  },
+  {
+   "word": "waiter",
+   "file": "en-a1-08-waiter.ogg",
+   "commons": "En-us-waiter.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12144,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-waiter.ogg"
+  },
+  {
+   "word": "police officer",
+   "tts": true
+  },
+  {
+   "word": "shop assistant",
+   "tts": true
+  },
+  {
+   "word": "office",
+   "file": "en-a1-08-office.ogg",
+   "commons": "En-us-office.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 11027,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-office.ogg"
+  },
+  {
+   "word": "company",
+   "file": "en-a1-08-company.ogg",
+   "commons": "En-us-company.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16601,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-company.ogg"
+  },
+  {
+   "word": "job",
+   "file": "en-a1-08-job.ogg",
+   "commons": "En-us-job.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10258,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-job.ogg"
+  },
+  {
+   "word": "boss",
+   "file": "en-a1-08-boss.ogg",
+   "commons": "En-us-boss.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15788,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-boss.ogg"
+  },
+  {
+   "word": "colleague",
+   "file": "en-a1-08-colleague.ogg",
+   "commons": "En-us-colleague.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16657,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-colleague.ogg"
+  },
+  {
+   "word": "money",
+   "file": "en-a1-08-money.ogg",
+   "commons": "En-us-money.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 8957,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-money.ogg"
+  },
+  {
+   "word": "busy",
+   "file": "en-a1-08-busy.ogg",
+   "commons": "En-us-busy.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13177,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-busy.ogg"
+  }
+ ]
+}

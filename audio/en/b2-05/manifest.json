@@ -1,0 +1,132 @@
+{
+ "lesson": "b2-05",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-05/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-05/",
+ "words": [
+  {
+   "word": "novel",
+   "file": "en-b2-05-novel.ogg",
+   "commons": "En-us-novel.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 8916,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-novel.ogg"
+  },
+  {
+   "word": "author",
+   "file": "en-b2-05-author.ogg",
+   "commons": "En-us-author.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10960,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-author.ogg"
+  },
+  {
+   "word": "character",
+   "file": "en-b2-05-character.ogg",
+   "commons": "En-us-character.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12120,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-character.ogg"
+  },
+  {
+   "word": "plot",
+   "file": "en-b2-05-plot.ogg",
+   "commons": "En-us-plot.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14967,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-plot.ogg"
+  },
+  {
+   "word": "masterpiece",
+   "file": "en-b2-05-masterpiece.ogg",
+   "commons": "En-us-masterpiece.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17274,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-masterpiece.ogg"
+  },
+  {
+   "word": "sculpture",
+   "file": "en-b2-05-sculpture.ogg",
+   "commons": "En-us-sculpture.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21347,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sculpture.ogg"
+  },
+  {
+   "word": "exhibition",
+   "file": "en-b2-05-exhibition.ogg",
+   "commons": "En-us-exhibition.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17362,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-exhibition.ogg"
+  },
+  {
+   "word": "critic",
+   "file": "en-b2-05-critic.ogg",
+   "commons": "En-us-critic.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13294,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-critic.ogg"
+  },
+  {
+   "word": "genre",
+   "file": "en-b2-05-genre.ogg",
+   "commons": "En-us-genre.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10331,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-genre.ogg"
+  },
+  {
+   "word": "inspire",
+   "tts": true
+  },
+  {
+   "word": "performance",
+   "file": "en-b2-05-performance.ogg",
+   "commons": "En-us-performance.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15292,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-performance.ogg"
+  },
+  {
+   "word": "contemporary",
+   "tts": true
+  },
+  {
+   "word": "portray",
+   "tts": true
+  },
+  {
+   "word": "composer",
+   "file": "en-b2-05-composer.ogg",
+   "commons": "En-us-composer.ogg",
+   "artist": "unjourparfait",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17789,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-composer.ogg"
+  },
+  {
+   "word": "rehearse",
+   "tts": true
+  },
+  {
+   "word": "applaud",
+   "file": "en-b2-05-applaud.ogg",
+   "commons": "En-us-applaud.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13543,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-applaud.ogg"
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "lesson": "a2-08",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-08/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-08/",
+ "words": [
+  {
+   "word": "recipe",
+   "file": "en-a2-08-recipe.ogg",
+   "commons": "En-us-recipe.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13242,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-recipe.ogg"
+  },
+  {
+   "word": "ingredient",
+   "tts": true
+  },
+  {
+   "word": "mix",
+   "file": "en-a2-08-mix.ogg",
+   "commons": "En-us-mix.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13810,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-mix.ogg"
+  },
+  {
+   "word": "boil",
+   "tts": true
+  },
+  {
+   "word": "fry",
+   "file": "en-a2-08-fry.ogg",
+   "commons": "En-us-fry.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11982,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-fry.ogg"
+  },
+  {
+   "word": "bake",
+   "file": "en-a2-08-bake.ogg",
+   "commons": "En-us-bake.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12709,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bake.ogg"
+  },
+  {
+   "word": "slice",
+   "file": "en-a2-08-slice.ogg",
+   "commons": "En-us-slice.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10750,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-slice.ogg"
+  },
+  {
+   "word": "add",
+   "file": "en-a2-08-add.ogg",
+   "commons": "En-us-add.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12840,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-add.ogg"
+  },
+  {
+   "word": "pan",
+   "file": "en-a2-08-pan.ogg",
+   "commons": "En-us-pan.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12007,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-pan.ogg"
+  },
+  {
+   "word": "oven",
+   "file": "en-a2-08-oven.ogg",
+   "commons": "En-us-oven.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12029,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-oven.ogg"
+  },
+  {
+   "word": "spoon",
+   "file": "en-a2-08-spoon.ogg",
+   "commons": "En-us-spoon.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12415,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-spoon.ogg"
+  },
+  {
+   "word": "bowl",
+   "file": "en-a2-08-bowl.ogg",
+   "commons": "En-us-bowl.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 8765,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bowl.ogg"
+  },
+  {
+   "word": "delicious",
+   "file": "en-a2-08-delicious.ogg",
+   "commons": "En-us-delicious.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14396,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-delicious.ogg"
+  },
+  {
+   "word": "onion",
+   "file": "en-a2-08-onion.ogg",
+   "commons": "En-us-onion.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10671,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-onion.ogg"
+  },
+  {
+   "word": "flour",
+   "file": "en-a2-08-flour.ogg",
+   "commons": "En-us-flour.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12010,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-flour.ogg"
+  },
+  {
+   "word": "pepper",
+   "file": "en-a2-08-pepper.ogg",
+   "commons": "En-uk-pepper.ogg",
+   "artist": "Association Shtooka, Judith Franck",
+   "license": "CC BY 3.0 us",
+   "bytes": 14523,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-pepper.ogg"
+  }
+ ]
+}

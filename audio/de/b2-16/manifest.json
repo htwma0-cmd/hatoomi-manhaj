@@ -1,0 +1,309 @@
+{
+ "lesson": "b2-16",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-16/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-16/",
+ "words": [
+  {
+   "word": "Studie",
+   "file": "de-b2-16-studie.ogg",
+   "commons": "De-Studie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16248,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Studie.ogg"
+  },
+  {
+   "word": "Gedächtnis",
+   "file": "de-b2-16-ged-chtnis.ogg",
+   "commons": "De-Gedächtnis.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16186,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ged%C3%A4chtnis.ogg"
+  },
+  {
+   "word": "Wissen",
+   "file": "de-b2-16-wissen.ogg",
+   "commons": "De-Wissen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15694,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wissen.ogg"
+  },
+  {
+   "word": "Austausch",
+   "file": "de-b2-16-austausch.ogg",
+   "commons": "De-Austausch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16133,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Austausch.ogg"
+  },
+  {
+   "word": "Psychologie",
+   "file": "de-b2-16-psychologie.ogg",
+   "commons": "De-Psychologie.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23416,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Psychologie.ogg"
+  },
+  {
+   "word": "begabt",
+   "file": "de-b2-16-begabt.ogg",
+   "commons": "De-begabt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17771,
+   "page": "https://commons.wikimedia.org/wiki/File:De-begabt.ogg"
+  },
+  {
+   "word": "Studienfach",
+   "file": "de-b2-16-studienfach.ogg",
+   "commons": "De-Studienfach.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22343,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Studienfach.ogg"
+  },
+  {
+   "word": "Studienberatung",
+   "file": "de-b2-16-studienberatung.ogg",
+   "commons": "De-Studienberatung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22184,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Studienberatung.ogg"
+  },
+  {
+   "word": "Immatrikulation",
+   "file": "de-b2-16-immatrikulation.ogg",
+   "commons": "De-Immatrikulation.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17894,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Immatrikulation.ogg"
+  },
+  {
+   "word": "Fakultät",
+   "file": "de-b2-16-fakult-t.ogg",
+   "commons": "De-Fakultät.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19756,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fakult%C3%A4t.ogg"
+  },
+  {
+   "word": "Zitat",
+   "file": "de-b2-16-zitat.ogg",
+   "commons": "De-Zitat.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17215,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zitat.ogg"
+  },
+  {
+   "word": "Hypothese",
+   "file": "de-b2-16-hypothese.ogg",
+   "commons": "De-Hypothese.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21264,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hypothese.ogg"
+  },
+  {
+   "word": "Begründung",
+   "file": "de-b2-16-begr-ndung.ogg",
+   "commons": "De-Begründung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16263,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Begr%C3%BCndung.ogg"
+  },
+  {
+   "word": "Statistik",
+   "file": "de-b2-16-statistik.ogg",
+   "commons": "De-Statistik.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18886,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Statistik.ogg"
+  },
+  {
+   "word": "Anteil",
+   "file": "de-b2-16-anteil.ogg",
+   "commons": "De-Anteil.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13197,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anteil.ogg"
+  },
+  {
+   "word": "Beobachtung",
+   "file": "de-b2-16-beobachtung.ogg",
+   "commons": "De-Beobachtung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17868,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beobachtung.ogg"
+  },
+  {
+   "word": "Fachbegriff",
+   "file": "de-b2-16-fachbegriff.ogg",
+   "commons": "De-Fachbegriff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19425,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fachbegriff.ogg"
+  },
+  {
+   "word": "Lehrplan",
+   "file": "de-b2-16-lehrplan.ogg",
+   "commons": "De-Lehrplan.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20589,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lehrplan.ogg"
+  },
+  {
+   "word": "Talent",
+   "file": "de-b2-16-talent.ogg",
+   "commons": "De-Talent.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15893,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Talent.ogg"
+  },
+  {
+   "word": "Auslandssemester",
+   "file": "de-b2-16-auslandssemester.ogg",
+   "commons": "De-Auslandssemester.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20597,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Auslandssemester.ogg"
+  },
+  {
+   "word": "Abgabetermin",
+   "file": "de-b2-16-abgabetermin.ogg",
+   "commons": "De-Abgabetermin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17201,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abgabetermin.ogg"
+  },
+  {
+   "word": "Naturwissenschaft",
+   "file": "de-b2-16-naturwissenschaft.ogg",
+   "commons": "De-Naturwissenschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17873,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Naturwissenschaft.ogg"
+  },
+  {
+   "word": "erforschen",
+   "file": "de-b2-16-erforschen.ogg",
+   "commons": "De-erforschen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19268,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erforschen.ogg"
+  },
+  {
+   "word": "begründen",
+   "file": "de-b2-16-begr-nden.ogg",
+   "commons": "De-begründen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 15994,
+   "page": "https://commons.wikimedia.org/wiki/File:De-begr%C3%BCnden.ogg"
+  },
+  {
+   "word": "definieren",
+   "file": "de-b2-16-definieren.ogg",
+   "commons": "De-definieren.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 16757,
+   "page": "https://commons.wikimedia.org/wiki/File:De-definieren.ogg"
+  },
+  {
+   "word": "beobachten",
+   "file": "de-b2-16-beobachten.ogg",
+   "commons": "De-beobachten.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17780,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beobachten.ogg"
+  },
+  {
+   "word": "erwerben",
+   "file": "de-b2-16-erwerben.ogg",
+   "commons": "De-erwerben.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 22160,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erwerben.ogg"
+  },
+  {
+   "word": "sich befassen",
+   "tts": true
+  },
+  {
+   "word": "nachweisen",
+   "file": "de-b2-16-nachweisen.ogg",
+   "commons": "De-nachweisen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18904,
+   "page": "https://commons.wikimedia.org/wiki/File:De-nachweisen.ogg"
+  },
+  {
+   "word": "akademisch",
+   "file": "de-b2-16-akademisch.ogg",
+   "commons": "De-akademisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22479,
+   "page": "https://commons.wikimedia.org/wiki/File:De-akademisch.ogg"
+  },
+  {
+   "word": "umfangreich",
+   "file": "de-b2-16-umfangreich.ogg",
+   "commons": "De-umfangreich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21207,
+   "page": "https://commons.wikimedia.org/wiki/File:De-umfangreich.ogg"
+  },
+  {
+   "word": "mangelhaft",
+   "file": "de-b2-16-mangelhaft.ogg",
+   "commons": "De-mangelhaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17656,
+   "page": "https://commons.wikimedia.org/wiki/File:De-mangelhaft.ogg"
+  },
+  {
+   "word": "wesentlich",
+   "file": "de-b2-16-wesentlich.ogg",
+   "commons": "De-wesentlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19228,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wesentlich.ogg"
+  },
+  {
+   "word": "gründlich",
+   "file": "de-b2-16-gr-ndlich.ogg",
+   "commons": "De-gründlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20255,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gr%C3%BCndlich.ogg"
+  }
+ ]
+}

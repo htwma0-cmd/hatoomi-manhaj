@@ -1,0 +1,152 @@
+{
+ "lesson": "a1-02",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-02/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-02/",
+ "words": [
+  {
+   "word": "mother",
+   "file": "en-a1-02-mother.ogg",
+   "commons": "En-us-mother.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10366,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-mother.ogg"
+  },
+  {
+   "word": "father",
+   "file": "en-a1-02-father.ogg",
+   "commons": "En-us-father.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11183,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-father.ogg"
+  },
+  {
+   "word": "parents",
+   "file": "en-a1-02-parents.ogg",
+   "commons": "En-us-parents.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13239,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-parents.ogg"
+  },
+  {
+   "word": "brother",
+   "file": "en-a1-02-brother.ogg",
+   "commons": "En-us-brother.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13025,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-brother.ogg"
+  },
+  {
+   "word": "sister",
+   "file": "en-a1-02-sister.ogg",
+   "commons": "En-us-sister.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11968,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sister.ogg"
+  },
+  {
+   "word": "son",
+   "file": "en-a1-02-son.ogg",
+   "commons": "En-us-son.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10612,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-son.ogg"
+  },
+  {
+   "word": "daughter",
+   "file": "en-a1-02-daughter.ogg",
+   "commons": "En-us-daughter.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12613,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-daughter.ogg"
+  },
+  {
+   "word": "husband",
+   "file": "en-a1-02-husband.ogg",
+   "commons": "En-us-husband.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11902,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-husband.ogg"
+  },
+  {
+   "word": "wife",
+   "file": "en-a1-02-wife.ogg",
+   "commons": "En-us-wife.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10821,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-wife.ogg"
+  },
+  {
+   "word": "baby",
+   "file": "en-a1-02-baby.ogg",
+   "commons": "En-us-baby.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12768,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-baby.ogg"
+  },
+  {
+   "word": "child",
+   "file": "en-a1-02-child.ogg",
+   "commons": "En-us-child.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10844,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-child.ogg"
+  },
+  {
+   "word": "grandfather",
+   "file": "en-a1-02-grandfather.ogg",
+   "commons": "En-us-grandfather.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14526,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-grandfather.ogg"
+  },
+  {
+   "word": "grandmother",
+   "file": "en-a1-02-grandmother.ogg",
+   "commons": "En-us-grandmother.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13909,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-grandmother.ogg"
+  },
+  {
+   "word": "uncle",
+   "file": "en-a1-02-uncle.ogg",
+   "commons": "En-us-uncle.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12479,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-uncle.ogg"
+  },
+  {
+   "word": "aunt",
+   "file": "en-a1-02-aunt.ogg",
+   "commons": "En-us-aunt.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11459,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-aunt.ogg"
+  },
+  {
+   "word": "cousin",
+   "file": "en-a1-02-cousin.ogg",
+   "commons": "En-us-cousin.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12592,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cousin.ogg"
+  }
+ ]
+}

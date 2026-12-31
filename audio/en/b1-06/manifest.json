@@ -1,0 +1,137 @@
+{
+ "lesson": "b1-06",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-06/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-06/",
+ "words": [
+  {
+   "word": "news",
+   "file": "en-b1-06-news.ogg",
+   "commons": "En-us-news.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10817,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-news.ogg"
+  },
+  {
+   "word": "headline",
+   "tts": true
+  },
+  {
+   "word": "journalist",
+   "file": "en-b1-06-journalist.ogg",
+   "commons": "En-uk-journalist.ogg",
+   "artist": "Association Shtooka, Judith Franck",
+   "license": "CC BY 3.0 us",
+   "bytes": 18966,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-journalist.ogg"
+  },
+  {
+   "word": "newspaper",
+   "file": "en-b1-06-newspaper.ogg",
+   "commons": "En-us-newspaper.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14248,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-newspaper.ogg"
+  },
+  {
+   "word": "article",
+   "file": "en-b1-06-article.ogg",
+   "commons": "En-us-article.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13238,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-article.ogg"
+  },
+  {
+   "word": "report",
+   "file": "en-b1-06-report.ogg",
+   "commons": "En-us-report.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11638,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-report.ogg"
+  },
+  {
+   "word": "broadcast",
+   "file": "en-b1-06-broadcast.ogg",
+   "commons": "En-us-broadcast.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12639,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-broadcast.ogg"
+  },
+  {
+   "word": "channel",
+   "file": "en-b1-06-channel.ogg",
+   "commons": "En-us-channel.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12976,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-channel.ogg"
+  },
+  {
+   "word": "audience",
+   "file": "en-b1-06-audience.ogg",
+   "commons": "En-us-audience.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14823,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-audience.ogg"
+  },
+  {
+   "word": "opinion",
+   "file": "en-b1-06-opinion.ogg",
+   "commons": "En-us-opinion.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13672,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-opinion.ogg"
+  },
+  {
+   "word": "rumour",
+   "tts": true
+  },
+  {
+   "word": "source",
+   "file": "en-b1-06-source.ogg",
+   "commons": "En-us-source.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13360,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-source.ogg"
+  },
+  {
+   "word": "publish",
+   "file": "en-b1-06-publish.ogg",
+   "commons": "En-us-publish.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 33906,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-publish.ogg"
+  },
+  {
+   "word": "claim",
+   "file": "en-b1-06-claim.ogg",
+   "commons": "En-us-claim.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12209,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-claim.ogg"
+  },
+  {
+   "word": "advertisement",
+   "file": "en-b1-06-advertisement.ogg",
+   "commons": "En-us-advertisement.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23200,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-advertisement.ogg"
+  },
+  {
+   "word": "viewer",
+   "tts": true
+  }
+ ]
+}

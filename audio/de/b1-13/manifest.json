@@ -1,0 +1,309 @@
+{
+ "lesson": "b1-13",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-13/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-13/",
+ "words": [
+  {
+   "word": "Regel",
+   "file": "de-b1-13-regel.ogg",
+   "commons": "De-Regel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13573,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Regel.ogg"
+  },
+  {
+   "word": "sich einigen",
+   "tts": true
+  },
+  {
+   "word": "erlauben",
+   "file": "de-b1-13-erlauben.ogg",
+   "commons": "De-erlauben.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23456,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erlauben.ogg"
+  },
+  {
+   "word": "feiern",
+   "file": "de-b1-13-feiern.ogg",
+   "commons": "De-feiern.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14703,
+   "page": "https://commons.wikimedia.org/wiki/File:De-feiern.ogg"
+  },
+  {
+   "word": "gehören",
+   "file": "de-b1-13-geh-ren.ogg",
+   "commons": "De-gehören.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20910,
+   "page": "https://commons.wikimedia.org/wiki/File:De-geh%C3%B6ren.ogg"
+  },
+  {
+   "word": "reich",
+   "file": "de-b1-13-reich.ogg",
+   "commons": "De-reich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18058,
+   "page": "https://commons.wikimedia.org/wiki/File:De-reich.ogg"
+  },
+  {
+   "word": "Gesellschaft",
+   "file": "de-b1-13-gesellschaft.ogg",
+   "commons": "De-Gesellschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16528,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gesellschaft.ogg"
+  },
+  {
+   "word": "Bevölkerung",
+   "file": "de-b1-13-bev-lkerung.ogg",
+   "commons": "De-Bevölkerung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14504,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bev%C3%B6lkerung.ogg"
+  },
+  {
+   "word": "Einwohner",
+   "file": "de-b1-13-einwohner.ogg",
+   "commons": "De-Einwohner.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14300,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einwohner.ogg"
+  },
+  {
+   "word": "Bürger",
+   "file": "de-b1-13-b-rger.ogg",
+   "commons": "De-Bürger.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13747,
+   "page": "https://commons.wikimedia.org/wiki/File:De-B%C3%BCrger.ogg"
+  },
+  {
+   "word": "Bürgermeister",
+   "file": "de-b1-13-b-rgermeister.ogg",
+   "commons": "De-Bürgermeister.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15951,
+   "page": "https://commons.wikimedia.org/wiki/File:De-B%C3%BCrgermeister.ogg"
+  },
+  {
+   "word": "Staat",
+   "file": "de-b1-13-staat.ogg",
+   "commons": "De-Staat.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9448,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Staat.ogg"
+  },
+  {
+   "word": "Zeuge",
+   "file": "de-b1-13-zeuge.ogg",
+   "commons": "De-Zeuge.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13180,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zeuge.ogg"
+  },
+  {
+   "word": "Frieden",
+   "file": "de-b1-13-frieden.ogg",
+   "commons": "De-Frieden.ogg",
+   "artist": "Lars Engelmann",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21278,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Frieden.ogg"
+  },
+  {
+   "word": "Integration",
+   "file": "de-b1-13-integration.ogg",
+   "commons": "De-Integration.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22430,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Integration.ogg"
+  },
+  {
+   "word": "Grenze",
+   "file": "de-b1-13-grenze.ogg",
+   "commons": "De-Grenze.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15899,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grenze.ogg"
+  },
+  {
+   "word": "Religion",
+   "file": "de-b1-13-religion.ogg",
+   "commons": "De-Religion.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 27376,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Religion.ogg"
+  },
+  {
+   "word": "Amt",
+   "file": "de-b1-13-amt.ogg",
+   "commons": "De-Amt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12586,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Amt.ogg"
+  },
+  {
+   "word": "Antrag",
+   "file": "de-b1-13-antrag.ogg",
+   "commons": "De-Antrag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14496,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Antrag.ogg"
+  },
+  {
+   "word": "Verein",
+   "file": "de-b1-13-verein.ogg",
+   "commons": "De-Verein.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12999,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verein.ogg"
+  },
+  {
+   "word": "Generation",
+   "file": "de-b1-13-generation.ogg",
+   "commons": "De-Generation.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21333,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Generation.ogg"
+  },
+  {
+   "word": "Ehe",
+   "file": "de-b1-13-ehe.ogg",
+   "commons": "De-Ehe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 9309,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ehe.ogg"
+  },
+  {
+   "word": "Beziehung",
+   "file": "de-b1-13-beziehung.ogg",
+   "commons": "De-Beziehung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17246,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beziehung.ogg"
+  },
+  {
+   "word": "Streit",
+   "file": "de-b1-13-streit.ogg",
+   "commons": "De-Streit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15258,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Streit.ogg"
+  },
+  {
+   "word": "Minderheit",
+   "file": "de-b1-13-minderheit.ogg",
+   "commons": "De-Minderheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20278,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Minderheit.ogg"
+  },
+  {
+   "word": "Haushalt",
+   "file": "de-b1-13-haushalt.ogg",
+   "commons": "De-Haushalt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16271,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Haushalt.ogg"
+  },
+  {
+   "word": "demonstrieren",
+   "file": "de-b1-13-demonstrieren.ogg",
+   "commons": "De-demonstrieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21989,
+   "page": "https://commons.wikimedia.org/wiki/File:De-demonstrieren.ogg"
+  },
+  {
+   "word": "unterstützen",
+   "file": "de-b1-13-unterst-tzen.ogg",
+   "commons": "De-unterstützen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25048,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unterst%C3%BCtzen.ogg"
+  },
+  {
+   "word": "stehlen",
+   "file": "de-b1-13-stehlen.ogg",
+   "commons": "De-stehlen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19295,
+   "page": "https://commons.wikimedia.org/wiki/File:De-stehlen.ogg"
+  },
+  {
+   "word": "heiraten",
+   "file": "de-b1-13-heiraten.ogg",
+   "commons": "De-heiraten.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23792,
+   "page": "https://commons.wikimedia.org/wiki/File:De-heiraten.ogg"
+  },
+  {
+   "word": "sozial",
+   "file": "de-b1-13-sozial.ogg",
+   "commons": "De-sozial.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16127,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sozial.ogg"
+  },
+  {
+   "word": "fremd",
+   "file": "de-b1-13-fremd.ogg",
+   "commons": "De-fremd.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21080,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fremd.ogg"
+  },
+  {
+   "word": "geschieden",
+   "file": "de-b1-13-geschieden.ogg",
+   "commons": "De-geschieden.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18708,
+   "page": "https://commons.wikimedia.org/wiki/File:De-geschieden.ogg"
+  },
+  {
+   "word": "Nachbarschaft",
+   "file": "de-b1-13-nachbarschaft.ogg",
+   "commons": "De-Nachbarschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20729,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachbarschaft.ogg"
+  }
+ ]
+}

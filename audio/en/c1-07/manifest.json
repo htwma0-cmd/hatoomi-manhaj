@@ -1,0 +1,92 @@
+{
+ "lesson": "c1-07",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-07/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-07/",
+ "words": [
+  {
+   "word": "inflation",
+   "tts": true
+  },
+  {
+   "word": "recession",
+   "tts": true
+  },
+  {
+   "word": "austerity",
+   "tts": true
+  },
+  {
+   "word": "subsidy",
+   "tts": true
+  },
+  {
+   "word": "deficit",
+   "tts": true
+  },
+  {
+   "word": "fluctuate",
+   "tts": true
+  },
+  {
+   "word": "monopoly",
+   "file": "en-c1-07-monopoly.ogg",
+   "commons": "En-us-monopoly.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19717,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-monopoly.ogg"
+  },
+  {
+   "word": "disparity",
+   "tts": true
+  },
+  {
+   "word": "affluent",
+   "file": "en-c1-07-affluent.ogg",
+   "commons": "En-us-affluent.ogg",
+   "artist": "BirdHopper",
+   "license": "CC BY-SA 4.0",
+   "bytes": 30679,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-affluent.ogg"
+  },
+  {
+   "word": "commodity",
+   "tts": true
+  },
+  {
+   "word": "currency",
+   "file": "en-c1-07-currency.ogg",
+   "commons": "En-us-currency.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14066,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-currency.ogg"
+  },
+  {
+   "word": "asset",
+   "tts": true
+  },
+  {
+   "word": "allocate",
+   "tts": true
+  },
+  {
+   "word": "incentive",
+   "tts": true
+  },
+  {
+   "word": "stagnant",
+   "tts": true
+  },
+  {
+   "word": "prosperity",
+   "file": "en-c1-07-prosperity.ogg",
+   "commons": "En-us-prosperity.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15172,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-prosperity.ogg"
+  }
+ ]
+}

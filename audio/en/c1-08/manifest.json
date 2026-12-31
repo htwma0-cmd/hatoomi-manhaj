@@ -1,0 +1,112 @@
+{
+ "lesson": "c1-08",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-08/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-08/",
+ "words": [
+  {
+   "word": "sibling",
+   "tts": true
+  },
+  {
+   "word": "rapport",
+   "file": "en-c1-08-rapport.ogg",
+   "commons": "En-us-rapport.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16318,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-rapport.ogg"
+  },
+  {
+   "word": "estranged",
+   "tts": true
+  },
+  {
+   "word": "compatible",
+   "tts": true
+  },
+  {
+   "word": "assimilate",
+   "file": "en-c1-08-assimilate.ogg",
+   "commons": "En-us-assimilate.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14757,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-assimilate.ogg"
+  },
+  {
+   "word": "norm",
+   "file": "en-c1-08-norm.ogg",
+   "commons": "En-us-norm.ogg",
+   "artist": "Gabriel Sjöberg",
+   "license": "CC BY-SA 3.0",
+   "bytes": 28199,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-norm.ogg"
+  },
+  {
+   "word": "taboo",
+   "tts": true
+  },
+  {
+   "word": "stereotype",
+   "tts": true
+  },
+  {
+   "word": "prejudice",
+   "file": "en-c1-08-prejudice.ogg",
+   "commons": "En-us-prejudice.ogg",
+   "artist": "TreeMama",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17031,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-prejudice.ogg"
+  },
+  {
+   "word": "bond",
+   "file": "en-c1-08-bond.ogg",
+   "commons": "En-us-bond.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14312,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bond.ogg"
+  },
+  {
+   "word": "nurture",
+   "tts": true
+  },
+  {
+   "word": "alienate",
+   "tts": true
+  },
+  {
+   "word": "identity",
+   "tts": true
+  },
+  {
+   "word": "cherish",
+   "file": "en-c1-08-cherish.ogg",
+   "commons": "En-us-cherish.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14906,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cherish.ogg"
+  },
+  {
+   "word": "mutual",
+   "file": "en-c1-08-mutual.ogg",
+   "commons": "En-us-mutual.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11675,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-mutual.ogg"
+  },
+  {
+   "word": "reciprocate",
+   "file": "en-c1-08-reciprocate.ogg",
+   "commons": "En-us-reciprocate.ogg",
+   "artist": "Paul2520",
+   "license": "CC BY-SA 4.0",
+   "bytes": 35320,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-reciprocate.ogg"
+  }
+ ]
+}

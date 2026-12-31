@@ -1,0 +1,305 @@
+{
+ "lesson": "b1-15",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-15/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-15/",
+ "words": [
+  {
+   "word": "Gesetz",
+   "file": "de-b1-15-gesetz.ogg",
+   "commons": "De-Gesetz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16904,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gesetz.ogg"
+  },
+  {
+   "word": "Mitglied",
+   "file": "de-b1-15-mitglied.ogg",
+   "commons": "De-Mitglied.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13984,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mitglied.ogg"
+  },
+  {
+   "word": "Parlament",
+   "file": "de-b1-15-parlament.ogg",
+   "commons": "De-Parlament.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17515,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Parlament.ogg"
+  },
+  {
+   "word": "Demokratie",
+   "file": "de-b1-15-demokratie.ogg",
+   "commons": "De-Demokratie.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 29691,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Demokratie.ogg"
+  },
+  {
+   "word": "Freiheit",
+   "file": "de-b1-15-freiheit.ogg",
+   "commons": "De-Freiheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15205,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Freiheit.ogg"
+  },
+  {
+   "word": "Pflicht",
+   "file": "de-b1-15-pflicht.ogg",
+   "commons": "De-Pflicht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14740,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pflicht.ogg"
+  },
+  {
+   "word": "Polizei",
+   "file": "de-b1-15-polizei.ogg",
+   "commons": "De-Polizei.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15047,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Polizei.ogg"
+  },
+  {
+   "word": "Gericht",
+   "file": "de-b1-15-gericht.ogg",
+   "commons": "De-Gericht.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15761,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gericht.ogg"
+  },
+  {
+   "word": "Strafe",
+   "file": "de-b1-15-strafe.ogg",
+   "commons": "De-Strafe.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17985,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Strafe.ogg"
+  },
+  {
+   "word": "Verbrechen",
+   "file": "de-b1-15-verbrechen.ogg",
+   "commons": "De-Verbrechen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18487,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verbrechen.ogg"
+  },
+  {
+   "word": "Dieb",
+   "file": "de-b1-15-dieb.ogg",
+   "commons": "De-Dieb.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14961,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dieb.ogg"
+  },
+  {
+   "word": "Diebstahl",
+   "file": "de-b1-15-diebstahl.ogg",
+   "commons": "De-Diebstahl.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17510,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Diebstahl.ogg"
+  },
+  {
+   "word": "Krieg",
+   "file": "de-b1-15-krieg.ogg",
+   "commons": "De-Krieg.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12491,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krieg.ogg"
+  },
+  {
+   "word": "Einwanderer",
+   "file": "de-b1-15-einwanderer.ogg",
+   "commons": "De-Einwanderer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18513,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einwanderer.ogg"
+  },
+  {
+   "word": "Ausländer",
+   "file": "de-b1-15-ausl-nder.ogg",
+   "commons": "De-Ausländer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17218,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausl%C3%A4nder.ogg"
+  },
+  {
+   "word": "Tradition",
+   "file": "de-b1-15-tradition.ogg",
+   "commons": "De-Tradition.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14438,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tradition.ogg"
+  },
+  {
+   "word": "Feuerwehr",
+   "file": "de-b1-15-feuerwehr.ogg",
+   "commons": "De-Feuerwehr.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18095,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Feuerwehr.ogg"
+  },
+  {
+   "word": "Aufenthaltserlaubnis",
+   "file": "de-b1-15-aufenthaltserlaubnis.ogg",
+   "commons": "De-Aufenthaltserlaubnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 27409,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Aufenthaltserlaubnis.ogg"
+  },
+  {
+   "word": "Spende",
+   "file": "de-b1-15-spende.ogg",
+   "commons": "De-Spende.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15795,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Spende.ogg"
+  },
+  {
+   "word": "Respekt",
+   "file": "de-b1-15-respekt.ogg",
+   "commons": "De-Respekt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17338,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Respekt.ogg"
+  },
+  {
+   "word": "Kindheit",
+   "file": "de-b1-15-kindheit.ogg",
+   "commons": "De-Kindheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17408,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kindheit.ogg"
+  },
+  {
+   "word": "Partner",
+   "file": "de-b1-15-partner.ogg",
+   "commons": "De-Partner.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17927,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Partner.ogg"
+  },
+  {
+   "word": "Meinung",
+   "file": "de-b1-15-meinung.ogg",
+   "commons": "De-Meinung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13586,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Meinung.ogg"
+  },
+  {
+   "word": "Mehrheit",
+   "file": "de-b1-15-mehrheit.ogg",
+   "commons": "De-Mehrheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13961,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mehrheit.ogg"
+  },
+  {
+   "word": "Kindergarten",
+   "file": "de-b1-15-kindergarten.ogg",
+   "commons": "De-Kindergarten.ogg",
+   "artist": "Holunder Gabriel",
+   "license": "CC BY-SA 4.0",
+   "bytes": 10335,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kindergarten.ogg"
+  },
+  {
+   "word": "fordern",
+   "file": "de-b1-15-fordern.ogg",
+   "commons": "De-fordern.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11600,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fordern.ogg"
+  },
+  {
+   "word": "streiten",
+   "file": "de-b1-15-streiten.ogg",
+   "commons": "De-streiten.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12858,
+   "page": "https://commons.wikimedia.org/wiki/File:De-streiten.ogg"
+  },
+  {
+   "word": "verbieten",
+   "file": "de-b1-15-verbieten.ogg",
+   "commons": "De-verbieten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14664,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verbieten.ogg"
+  },
+  {
+   "word": "auswandern",
+   "file": "de-b1-15-auswandern.ogg",
+   "commons": "De-auswandern.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12030,
+   "page": "https://commons.wikimedia.org/wiki/File:De-auswandern.ogg"
+  },
+  {
+   "word": "politisch",
+   "file": "de-b1-15-politisch.ogg",
+   "commons": "De-politisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17214,
+   "page": "https://commons.wikimedia.org/wiki/File:De-politisch.ogg"
+  },
+  {
+   "word": "arm",
+   "file": "de-b1-15-arm.ogg",
+   "commons": "De-arm.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12334,
+   "page": "https://commons.wikimedia.org/wiki/File:De-arm.ogg"
+  },
+  {
+   "word": "ledig",
+   "file": "de-b1-15-ledig.ogg",
+   "commons": "De-ledig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20857,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ledig.ogg"
+  },
+  {
+   "word": "freiwillig",
+   "file": "de-b1-15-freiwillig.ogg",
+   "commons": "De-freiwillig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19454,
+   "page": "https://commons.wikimedia.org/wiki/File:De-freiwillig.ogg"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "lesson": "a2-15",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-15/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-15/",
+ "words": [
+  {
+   "word": "Wörterbuch",
+   "file": "de-a2-15-w-rterbuch.ogg",
+   "commons": "De-Wörterbuch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12860,
+   "page": "https://commons.wikimedia.org/wiki/File:De-W%C3%B6rterbuch.ogg"
+  },
+  {
+   "word": "früh",
+   "file": "de-a2-15-fr-h.ogg",
+   "commons": "De-früh.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15399,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fr%C3%BCh.ogg"
+  },
+  {
+   "word": "üben",
+   "file": "de-a2-15-ben.ogg",
+   "commons": "De-üben.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16623,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCben.ogg"
+  },
+  {
+   "word": "Ergebnis",
+   "file": "de-a2-15-ergebnis.ogg",
+   "commons": "De-Ergebnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21258,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ergebnis.ogg"
+  },
+  {
+   "word": "Rat",
+   "file": "de-a2-15-rat.ogg",
+   "commons": "De-Rat.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14695,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rat.ogg"
+  },
+  {
+   "word": "sich konzentrieren",
+   "tts": true
+  },
+  {
+   "word": "Vokabel",
+   "file": "de-a2-15-vokabel.ogg",
+   "commons": "De-Vokabel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17971,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vokabel.ogg"
+  },
+  {
+   "word": "eine Pause machen",
+   "tts": true
+  },
+  {
+   "word": "laut",
+   "file": "de-a2-15-laut.ogg",
+   "commons": "De-laut.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17936,
+   "page": "https://commons.wikimedia.org/wiki/File:De-laut.ogg"
+  },
+  {
+   "word": "richtig",
+   "file": "de-a2-15-richtig.ogg",
+   "commons": "De-richtig.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18535,
+   "page": "https://commons.wikimedia.org/wiki/File:De-richtig.ogg"
+  },
+  {
+   "word": "falsch",
+   "file": "de-a2-15-falsch.ogg",
+   "commons": "De-falsch.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12429,
+   "page": "https://commons.wikimedia.org/wiki/File:De-falsch.ogg"
+  },
+  {
+   "word": "durchfallen",
+   "file": "de-a2-15-durchfallen.ogg",
+   "commons": "De-durchfallen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19890,
+   "page": "https://commons.wikimedia.org/wiki/File:De-durchfallen.ogg"
+  },
+  {
+   "word": "Plan",
+   "file": "de-a2-15-plan.ogg",
+   "commons": "De-Plan.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11884,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Plan.ogg"
+  }
+ ]
+}

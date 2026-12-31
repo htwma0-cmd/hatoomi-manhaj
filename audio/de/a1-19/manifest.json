@@ -1,0 +1,161 @@
+{
+ "lesson": "a1-19",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-19/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-19/",
+ "words": [
+  {
+   "word": "Bewerbung",
+   "file": "de-a1-19-bewerbung.ogg",
+   "commons": "De-Bewerbung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16485,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bewerbung.ogg"
+  },
+  {
+   "word": "Lebenslauf",
+   "file": "de-a1-19-lebenslauf.ogg",
+   "commons": "De-Lebenslauf.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21851,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lebenslauf.ogg"
+  },
+  {
+   "word": "Krankenpfleger",
+   "file": "de-a1-19-krankenpfleger.ogg",
+   "commons": "De-Krankenpfleger.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22131,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krankenpfleger.ogg"
+  },
+  {
+   "word": "Rechtsanwalt",
+   "file": "de-a1-19-rechtsanwalt.ogg",
+   "commons": "De-Rechtsanwalt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 24034,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rechtsanwalt.ogg"
+  },
+  {
+   "word": "Mechaniker",
+   "file": "de-a1-19-mechaniker.ogg",
+   "commons": "De-Mechaniker.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22537,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mechaniker.ogg"
+  },
+  {
+   "word": "Gehalt",
+   "file": "de-a1-19-gehalt.ogg",
+   "commons": "De-Gehalt.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15068,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gehalt.ogg"
+  },
+  {
+   "word": "lesen",
+   "file": "de-a1-19-lesen.ogg",
+   "commons": "De-lesen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19785,
+   "page": "https://commons.wikimedia.org/wiki/File:De-lesen.ogg"
+  },
+  {
+   "word": "lernen",
+   "file": "de-a1-19-lernen.ogg",
+   "commons": "De-lernen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19559,
+   "page": "https://commons.wikimedia.org/wiki/File:De-lernen.ogg"
+  },
+  {
+   "word": "finden",
+   "file": "de-a1-19-finden.ogg",
+   "commons": "De-finden.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18391,
+   "page": "https://commons.wikimedia.org/wiki/File:De-finden.ogg"
+  },
+  {
+   "word": "Pause",
+   "file": "de-a1-19-pause.ogg",
+   "commons": "De-Pause.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14706,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pause.ogg"
+  },
+  {
+   "word": "Stelle",
+   "file": "de-a1-19-stelle.ogg",
+   "commons": "De-Stelle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18199,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stelle.ogg"
+  },
+  {
+   "word": "suchen",
+   "file": "de-a1-19-suchen.ogg",
+   "commons": "De-suchen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10160,
+   "page": "https://commons.wikimedia.org/wiki/File:De-suchen.ogg"
+  },
+  {
+   "word": "gestern",
+   "file": "de-a1-19-gestern.ogg",
+   "commons": "De-gestern.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14350,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gestern.ogg"
+  },
+  {
+   "word": "schon",
+   "file": "de-a1-19-schon.ogg",
+   "commons": "De-schon.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 10213,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schon.ogg"
+  },
+  {
+   "word": "machen",
+   "file": "de-a1-19-machen.ogg",
+   "commons": "De-machen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15307,
+   "page": "https://commons.wikimedia.org/wiki/File:De-machen.ogg"
+  },
+  {
+   "word": "Erfahrung",
+   "file": "de-a1-19-erfahrung.ogg",
+   "commons": "De-Erfahrung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14184,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erfahrung.ogg"
+  },
+  {
+   "word": "Anzeige",
+   "file": "de-a1-19-anzeige.ogg",
+   "commons": "De-Anzeige.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18513,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anzeige.ogg"
+  }
+ ]
+}

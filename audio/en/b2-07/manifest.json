@@ -1,0 +1,132 @@
+{
+ "lesson": "b2-07",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-07/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-07/",
+ "words": [
+  {
+   "word": "satisfaction",
+   "file": "en-b2-07-satisfaction.ogg",
+   "commons": "En-us-satisfaction.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15677,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-satisfaction.ogg"
+  },
+  {
+   "word": "ambition",
+   "file": "en-b2-07-ambition.ogg",
+   "commons": "En-us-ambition.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14288,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ambition.ogg"
+  },
+  {
+   "word": "fulfil",
+   "file": "en-b2-07-fulfil.ogg",
+   "commons": "En-us-fulfil.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13647,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-fulfil.ogg"
+  },
+  {
+   "word": "envy",
+   "file": "en-b2-07-envy.ogg",
+   "commons": "En-us-envy.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13051,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-envy.ogg"
+  },
+  {
+   "word": "desire",
+   "file": "en-b2-07-desire.ogg",
+   "commons": "En-us-desire.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14012,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-desire.ogg"
+  },
+  {
+   "word": "gratitude",
+   "file": "en-b2-07-gratitude.ogg",
+   "commons": "En-us-gratitude.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14642,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-gratitude.ogg"
+  },
+  {
+   "word": "priority",
+   "tts": true
+  },
+  {
+   "word": "sacrifice",
+   "file": "en-b2-07-sacrifice.ogg",
+   "commons": "En-us-sacrifice.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16513,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sacrifice.ogg"
+  },
+  {
+   "word": "wealth",
+   "file": "en-b2-07-wealth.ogg",
+   "commons": "En-us-wealth.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16429,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-wealth.ogg"
+  },
+  {
+   "word": "possession",
+   "file": "en-b2-07-possession.ogg",
+   "commons": "En-us-possession.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12443,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-possession.ogg"
+  },
+  {
+   "word": "freedom",
+   "file": "en-b2-07-freedom.ogg",
+   "commons": "En-us-freedom.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11817,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-freedom.ogg"
+  },
+  {
+   "word": "pursue",
+   "file": "en-b2-07-pursue.ogg",
+   "commons": "En-us-pursue.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13184,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-pursue.ogg"
+  },
+  {
+   "word": "lack",
+   "file": "en-b2-07-lack.ogg",
+   "commons": "En-us-lack.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12617,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lack.ogg"
+  },
+  {
+   "word": "worthwhile",
+   "tts": true
+  },
+  {
+   "word": "hectic",
+   "tts": true
+  },
+  {
+   "word": "commute",
+   "tts": true
+  }
+ ]
+}

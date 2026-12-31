@@ -1,0 +1,314 @@
+{
+ "lesson": "b1-01",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-01/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-01/",
+ "words": [
+  {
+   "word": "Team",
+   "file": "de-b1-01-team.ogg",
+   "commons": "De-Team.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11505,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Team.ogg"
+  },
+  {
+   "word": "Elektriker",
+   "file": "de-b1-01-elektriker.ogg",
+   "commons": "De-Elektriker.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20549,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Elektriker.ogg"
+  },
+  {
+   "word": "Techniker",
+   "file": "de-b1-01-techniker.ogg",
+   "commons": "De-Techniker.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19887,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Techniker.ogg"
+  },
+  {
+   "word": "Problem",
+   "file": "de-b1-01-problem.ogg",
+   "commons": "De-Problem.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16176,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Problem.ogg"
+  },
+  {
+   "word": "Unterlage",
+   "file": "de-b1-01-unterlage.ogg",
+   "commons": "De-Unterlage.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15156,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unterlage.ogg"
+  },
+  {
+   "word": "Ausbildung",
+   "file": "de-b1-01-ausbildung.ogg",
+   "commons": "De-Ausbildung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17472,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausbildung.ogg"
+  },
+  {
+   "word": "Anruf",
+   "file": "de-b1-01-anruf.ogg",
+   "commons": "De-Anruf.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14811,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anruf.ogg"
+  },
+  {
+   "word": "Kantine",
+   "file": "de-b1-01-kantine.ogg",
+   "commons": "De-Kantine.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19640,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kantine.ogg"
+  },
+  {
+   "word": "vorbereiten",
+   "file": "de-b1-01-vorbereiten.ogg",
+   "commons": "De-vorbereiten.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13444,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vorbereiten.ogg"
+  },
+  {
+   "word": "Arbeitgeber",
+   "file": "de-b1-01-arbeitgeber.ogg",
+   "commons": "De-Arbeitgeber.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18989,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeitgeber.ogg"
+  },
+  {
+   "word": "Arbeitnehmer",
+   "file": "de-b1-01-arbeitnehmer.ogg",
+   "commons": "De-Arbeitnehmer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 24662,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeitnehmer.ogg"
+  },
+  {
+   "word": "Arbeitsplatz",
+   "file": "de-b1-01-arbeitsplatz.ogg",
+   "commons": "De-Arbeitsplatz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23088,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeitsplatz.ogg"
+  },
+  {
+   "word": "Werkstatt",
+   "file": "de-b1-01-werkstatt.ogg",
+   "commons": "De-Werkstatt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19361,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Werkstatt.ogg"
+  },
+  {
+   "word": "Werkzeug",
+   "file": "de-b1-01-werkzeug.ogg",
+   "commons": "De-Werkzeug.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16145,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Werkzeug.ogg"
+  },
+  {
+   "word": "Ergebnis",
+   "file": "de-b1-01-ergebnis.ogg",
+   "commons": "De-Ergebnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21258,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ergebnis.ogg"
+  },
+  {
+   "word": "Lösung",
+   "file": "de-b1-01-l-sung.ogg",
+   "commons": "De-Lösung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14697,
+   "page": "https://commons.wikimedia.org/wiki/File:De-L%C3%B6sung.ogg"
+  },
+  {
+   "word": "Sitzung",
+   "file": "de-b1-01-sitzung.ogg",
+   "commons": "De-Sitzung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22000,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sitzung.ogg"
+  },
+  {
+   "word": "Unterschrift",
+   "file": "de-b1-01-unterschrift.ogg",
+   "commons": "De-Unterschrift.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21890,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unterschrift.ogg"
+  },
+  {
+   "word": "Rente",
+   "file": "de-b1-01-rente.ogg",
+   "commons": "De-Rente.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 4.0",
+   "bytes": 10683,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rente.ogg"
+  },
+  {
+   "word": "Lohn",
+   "file": "de-b1-01-lohn.ogg",
+   "commons": "De-Lohn.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12845,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lohn.ogg"
+  },
+  {
+   "word": "Streik",
+   "file": "de-b1-01-streik.ogg",
+   "commons": "De-Streik.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16571,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Streik.ogg"
+  },
+  {
+   "word": "Teilzeit",
+   "file": "de-b1-01-teilzeit.ogg",
+   "commons": "De-Teilzeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21070,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Teilzeit.ogg"
+  },
+  {
+   "word": "Kopierer",
+   "file": "de-b1-01-kopierer.ogg",
+   "commons": "De-Kopierer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14694,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kopierer.ogg"
+  },
+  {
+   "word": "einstellen",
+   "file": "de-b1-01-einstellen.ogg",
+   "commons": "De-einstellen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21935,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einstellen.ogg"
+  },
+  {
+   "word": "organisieren",
+   "file": "de-b1-01-organisieren.ogg",
+   "commons": "De-organisieren.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 24638,
+   "page": "https://commons.wikimedia.org/wiki/File:De-organisieren.ogg"
+  },
+  {
+   "word": "produzieren",
+   "file": "de-b1-01-produzieren.ogg",
+   "commons": "De-produzieren.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25543,
+   "page": "https://commons.wikimedia.org/wiki/File:De-produzieren.ogg"
+  },
+  {
+   "word": "liefern",
+   "file": "de-b1-01-liefern.ogg",
+   "commons": "De-liefern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12970,
+   "page": "https://commons.wikimedia.org/wiki/File:De-liefern.ogg"
+  },
+  {
+   "word": "unterschreiben",
+   "file": "de-b1-01-unterschreiben.ogg",
+   "commons": "De-unterschreiben.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13031,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unterschreiben.ogg"
+  },
+  {
+   "word": "verschieben",
+   "file": "de-b1-01-verschieben.ogg",
+   "commons": "De-verschieben.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19664,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verschieben.ogg"
+  },
+  {
+   "word": "überweisen",
+   "file": "de-b1-01-berweisen.ogg",
+   "commons": "De-überweisen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12711,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCberweisen.ogg"
+  },
+  {
+   "word": "arbeitslos",
+   "file": "de-b1-01-arbeitslos.ogg",
+   "commons": "De-arbeitslos.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21643,
+   "page": "https://commons.wikimedia.org/wiki/File:De-arbeitslos.ogg"
+  },
+  {
+   "word": "flexibel",
+   "file": "de-b1-01-flexibel.ogg",
+   "commons": "De-flexibel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15171,
+   "page": "https://commons.wikimedia.org/wiki/File:De-flexibel.ogg"
+  },
+  {
+   "word": "anstrengend",
+   "file": "de-b1-01-anstrengend.ogg",
+   "commons": "De-anstrengend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17136,
+   "page": "https://commons.wikimedia.org/wiki/File:De-anstrengend.ogg"
+  },
+  {
+   "word": "kreativ",
+   "file": "de-b1-01-kreativ.ogg",
+   "commons": "De-kreativ.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16963,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kreativ.ogg"
+  }
+ ]
+}

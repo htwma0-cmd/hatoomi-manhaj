@@ -1,0 +1,295 @@
+{
+ "lesson": "b1-06",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-06/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-06/",
+ "words": [
+  {
+   "word": "aufhören",
+   "file": "de-b1-06-aufh-ren.ogg",
+   "commons": "De-aufhören.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20662,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aufh%C3%B6ren.ogg"
+  },
+  {
+   "word": "sich bewegen",
+   "tts": true
+  },
+  {
+   "word": "fit",
+   "file": "de-b1-06-fit.ogg",
+   "commons": "De-fit.ogg",
+   "artist": "Sandro Wittassek",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20349,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fit.ogg"
+  },
+  {
+   "word": "Krankenwagen",
+   "file": "de-b1-06-krankenwagen.ogg",
+   "commons": "De-Krankenwagen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16568,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krankenwagen.ogg"
+  },
+  {
+   "word": "Krankenschwester",
+   "file": "de-b1-06-krankenschwester.ogg",
+   "commons": "De-Krankenschwester.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19681,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krankenschwester.ogg"
+  },
+  {
+   "word": "Krankenkasse",
+   "file": "de-b1-06-krankenkasse.ogg",
+   "commons": "De-Krankenkasse.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15461,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krankenkasse.ogg"
+  },
+  {
+   "word": "Krankenversicherung",
+   "file": "de-b1-06-krankenversicherung.ogg",
+   "commons": "De-Krankenversicherung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22999,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krankenversicherung.ogg"
+  },
+  {
+   "word": "Krankmeldung",
+   "file": "de-b1-06-krankmeldung.ogg",
+   "commons": "De-Krankmeldung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21604,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krankmeldung.ogg"
+  },
+  {
+   "word": "Patient",
+   "file": "de-b1-06-patient.ogg",
+   "commons": "De-Patient.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19185,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Patient.ogg"
+  },
+  {
+   "word": "Patientin",
+   "file": "de-b1-06-patientin.ogg",
+   "commons": "De-Patientin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20722,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Patientin.ogg"
+  },
+  {
+   "word": "Hausarzt",
+   "file": "de-b1-06-hausarzt.ogg",
+   "commons": "De-Hausarzt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16821,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hausarzt.ogg"
+  },
+  {
+   "word": "Facharzt",
+   "file": "de-b1-06-facharzt.ogg",
+   "commons": "De-Facharzt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14805,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Facharzt.ogg"
+  },
+  {
+   "word": "Wartezimmer",
+   "file": "de-b1-06-wartezimmer.ogg",
+   "commons": "De-Wartezimmer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21529,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wartezimmer.ogg"
+  },
+  {
+   "word": "Operation",
+   "file": "de-b1-06-operation.ogg",
+   "commons": "De-Operation.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20197,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Operation.ogg"
+  },
+  {
+   "word": "Impfung",
+   "file": "de-b1-06-impfung.ogg",
+   "commons": "De-Impfung.ogg",
+   "artist": "Thegurke",
+   "license": "CC BY-SA 3.0",
+   "bytes": 34514,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Impfung.ogg"
+  },
+  {
+   "word": "Temperatur",
+   "file": "de-b1-06-temperatur.ogg",
+   "commons": "De-Temperatur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20627,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Temperatur.ogg"
+  },
+  {
+   "word": "Vitamin",
+   "file": "de-b1-06-vitamin.ogg",
+   "commons": "De-Vitamin.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15444,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vitamin.ogg"
+  },
+  {
+   "word": "Training",
+   "file": "de-b1-06-training.ogg",
+   "commons": "De-Training.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13742,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Training.ogg"
+  },
+  {
+   "word": "Haut",
+   "file": "de-b1-06-haut.ogg",
+   "commons": "De-Haut.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12454,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Haut.ogg"
+  },
+  {
+   "word": "Magen",
+   "file": "de-b1-06-magen.ogg",
+   "commons": "De-Magen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15530,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Magen.ogg"
+  },
+  {
+   "word": "Stirn",
+   "file": "de-b1-06-stirn.ogg",
+   "commons": "De-Stirn.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14023,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stirn.ogg"
+  },
+  {
+   "word": "Lippe",
+   "file": "de-b1-06-lippe.ogg",
+   "commons": "De-Lippe.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13469,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lippe.ogg"
+  },
+  {
+   "word": "Geburt",
+   "file": "de-b1-06-geburt.ogg",
+   "commons": "De-Geburt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13695,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Geburt.ogg"
+  },
+  {
+   "word": "Zigarette",
+   "file": "de-b1-06-zigarette.ogg",
+   "commons": "De-Zigarette.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14360,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zigarette.ogg"
+  },
+  {
+   "word": "heilen",
+   "file": "de-b1-06-heilen.ogg",
+   "commons": "De-heilen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10380,
+   "page": "https://commons.wikimedia.org/wiki/File:De-heilen.ogg"
+  },
+  {
+   "word": "verschreiben",
+   "file": "de-b1-06-verschreiben.ogg",
+   "commons": "De-verschreiben.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23864,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verschreiben.ogg"
+  },
+  {
+   "word": "sich erkälten",
+   "tts": true
+  },
+  {
+   "word": "messen",
+   "file": "de-b1-06-messen.ogg",
+   "commons": "De-messen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 14393,
+   "page": "https://commons.wikimedia.org/wiki/File:De-messen.ogg"
+  },
+  {
+   "word": "rauchen",
+   "file": "de-b1-06-rauchen.ogg",
+   "commons": "De-rauchen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13968,
+   "page": "https://commons.wikimedia.org/wiki/File:De-rauchen.ogg"
+  },
+  {
+   "word": "vermeiden",
+   "file": "de-b1-06-vermeiden.ogg",
+   "commons": "De-vermeiden.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21405,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vermeiden.ogg"
+  },
+  {
+   "word": "schaden",
+   "file": "de-b1-06-schaden.ogg",
+   "commons": "De-schaden.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18975,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schaden.ogg"
+  },
+  {
+   "word": "blass",
+   "file": "de-b1-06-blass.ogg",
+   "commons": "De-blass.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13671,
+   "page": "https://commons.wikimedia.org/wiki/File:De-blass.ogg"
+  },
+  {
+   "word": "allergisch",
+   "file": "de-b1-06-allergisch.ogg",
+   "commons": "De-allergisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15841,
+   "page": "https://commons.wikimedia.org/wiki/File:De-allergisch.ogg"
+  }
+ ]
+}

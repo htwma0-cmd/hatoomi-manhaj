@@ -1,0 +1,304 @@
+{
+ "lesson": "b1-04",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-04/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-04/",
+ "words": [
+  {
+   "word": "husten",
+   "file": "de-b1-04-husten.ogg",
+   "commons": "De-husten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15289,
+   "page": "https://commons.wikimedia.org/wiki/File:De-husten.ogg"
+  },
+  {
+   "word": "Kopfschmerzen",
+   "file": "de-b1-04-kopfschmerzen.ogg",
+   "commons": "De-Kopfschmerzen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16260,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kopfschmerzen.ogg"
+  },
+  {
+   "word": "Wunde",
+   "file": "de-b1-04-wunde.ogg",
+   "commons": "De-Wunde.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12814,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wunde.ogg"
+  },
+  {
+   "word": "Unfall",
+   "file": "de-b1-04-unfall.ogg",
+   "commons": "De-Unfall.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16166,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unfall.ogg"
+  },
+  {
+   "word": "Salbe",
+   "file": "de-b1-04-salbe.ogg",
+   "commons": "De-Salbe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14608,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Salbe.ogg"
+  },
+  {
+   "word": "Pflaster",
+   "file": "de-b1-04-pflaster.ogg",
+   "commons": "De-Pflaster.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14805,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pflaster.ogg"
+  },
+  {
+   "word": "Verband",
+   "file": "de-b1-04-verband.ogg",
+   "commons": "De-Verband.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15728,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verband.ogg"
+  },
+  {
+   "word": "Tropfen",
+   "file": "de-b1-04-tropfen.ogg",
+   "commons": "De-Tropfen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16335,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tropfen.ogg"
+  },
+  {
+   "word": "stark",
+   "file": "de-b1-04-stark.ogg",
+   "commons": "De-stark.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16926,
+   "page": "https://commons.wikimedia.org/wiki/File:De-stark.ogg"
+  },
+  {
+   "word": "Erkältung",
+   "file": "de-b1-04-erk-ltung.ogg",
+   "commons": "De-Erkältung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19253,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erk%C3%A4ltung.ogg"
+  },
+  {
+   "word": "Grippe",
+   "file": "de-b1-04-grippe.ogg",
+   "commons": "De-Grippe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15806,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grippe.ogg"
+  },
+  {
+   "word": "Schnupfen",
+   "file": "de-b1-04-schnupfen.ogg",
+   "commons": "De-Schnupfen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18354,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schnupfen.ogg"
+  },
+  {
+   "word": "Zahnarzt",
+   "file": "de-b1-04-zahnarzt.ogg",
+   "commons": "De-Zahnarzt.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 22344,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zahnarzt.ogg"
+  },
+  {
+   "word": "Untersuchung",
+   "file": "de-b1-04-untersuchung.ogg",
+   "commons": "De-Untersuchung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17146,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Untersuchung.ogg"
+  },
+  {
+   "word": "Therapie",
+   "file": "de-b1-04-therapie.ogg",
+   "commons": "De-Therapie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15100,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Therapie.ogg"
+  },
+  {
+   "word": "Nebenwirkung",
+   "file": "de-b1-04-nebenwirkung.ogg",
+   "commons": "De-Nebenwirkung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19024,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nebenwirkung.ogg"
+  },
+  {
+   "word": "Gewicht",
+   "file": "de-b1-04-gewicht.ogg",
+   "commons": "De-Gewicht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15838,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gewicht.ogg"
+  },
+  {
+   "word": "Bewegung",
+   "file": "de-b1-04-bewegung.ogg",
+   "commons": "De-Bewegung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16454,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bewegung.ogg"
+  },
+  {
+   "word": "Stress",
+   "file": "de-b1-04-stress.ogg",
+   "commons": "De-Stress.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16915,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stress.ogg"
+  },
+  {
+   "word": "Muskel",
+   "file": "de-b1-04-muskel.ogg",
+   "commons": "De-Muskel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14509,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Muskel.ogg"
+  },
+  {
+   "word": "Lunge",
+   "file": "de-b1-04-lunge.ogg",
+   "commons": "De-Lunge.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14901,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lunge.ogg"
+  },
+  {
+   "word": "Schulter",
+   "file": "de-b1-04-schulter.ogg",
+   "commons": "De-Schulter.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17001,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schulter.ogg"
+  },
+  {
+   "word": "Zunge",
+   "file": "de-b1-04-zunge.ogg",
+   "commons": "De-Zunge.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16145,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zunge.ogg"
+  },
+  {
+   "word": "Ratschlag",
+   "file": "de-b1-04-ratschlag.ogg",
+   "commons": "De-Ratschlag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18871,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ratschlag.ogg"
+  },
+  {
+   "word": "behandeln",
+   "file": "de-b1-04-behandeln.ogg",
+   "commons": "De-behandeln.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17841,
+   "page": "https://commons.wikimedia.org/wiki/File:De-behandeln.ogg"
+  },
+  {
+   "word": "impfen",
+   "file": "de-b1-04-impfen.ogg",
+   "commons": "De-impfen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13340,
+   "page": "https://commons.wikimedia.org/wiki/File:De-impfen.ogg"
+  },
+  {
+   "word": "sich erholen",
+   "tts": true
+  },
+  {
+   "word": "bluten",
+   "file": "de-b1-04-bluten.ogg",
+   "commons": "De-bluten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15105,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bluten.ogg"
+  },
+  {
+   "word": "abnehmen",
+   "file": "de-b1-04-abnehmen.ogg",
+   "commons": "De-abnehmen.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11655,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abnehmen.ogg"
+  },
+  {
+   "word": "sich ausruhen",
+   "tts": true
+  },
+  {
+   "word": "sterben",
+   "file": "de-b1-04-sterben.ogg",
+   "commons": "De-sterben.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19908,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sterben.ogg"
+  },
+  {
+   "word": "pflegen",
+   "file": "de-b1-04-pflegen.ogg",
+   "commons": "De-pflegen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20140,
+   "page": "https://commons.wikimedia.org/wiki/File:De-pflegen.ogg"
+  },
+  {
+   "word": "schwach",
+   "file": "de-b1-04-schwach.ogg",
+   "commons": "De-schwach.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16149,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schwach.ogg"
+  },
+  {
+   "word": "regelmäßig",
+   "file": "de-b1-04-regelm-ig.ogg",
+   "commons": "De-regelmäßig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23038,
+   "page": "https://commons.wikimedia.org/wiki/File:De-regelm%C3%A4%C3%9Fig.ogg"
+  }
+ ]
+}

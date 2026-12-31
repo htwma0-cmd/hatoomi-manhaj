@@ -1,0 +1,137 @@
+{
+ "lesson": "b1-09",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-09/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-09/",
+ "words": [
+  {
+   "word": "stress",
+   "file": "en-b1-09-stress.ogg",
+   "commons": "En-us-stress.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13956,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-stress.ogg"
+  },
+  {
+   "word": "lifestyle",
+   "tts": true
+  },
+  {
+   "word": "routine",
+   "file": "en-b1-09-routine.ogg",
+   "commons": "En-us-routine.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15502,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-routine.ogg"
+  },
+  {
+   "word": "balance",
+   "file": "en-b1-09-balance.ogg",
+   "commons": "En-us-balance.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16919,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-balance.ogg"
+  },
+  {
+   "word": "mood",
+   "file": "en-b1-09-mood.ogg",
+   "commons": "En-us-mood.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12561,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-mood.ogg"
+  },
+  {
+   "word": "quit",
+   "file": "en-b1-09-quit.ogg",
+   "commons": "En-us-quit.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11938,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-quit.ogg"
+  },
+  {
+   "word": "addicted",
+   "tts": true
+  },
+  {
+   "word": "motivation",
+   "tts": true
+  },
+  {
+   "word": "breathe",
+   "file": "en-b1-09-breathe.ogg",
+   "commons": "En-us-breathe.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10955,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-breathe.ogg"
+  },
+  {
+   "word": "anxious",
+   "file": "en-b1-09-anxious.ogg",
+   "commons": "En-us-anxious.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13060,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-anxious.ogg"
+  },
+  {
+   "word": "calm",
+   "file": "en-b1-09-calm.ogg",
+   "commons": "En-us-calm.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11159,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-calm.ogg"
+  },
+  {
+   "word": "goal",
+   "file": "en-b1-09-goal.ogg",
+   "commons": "En-us-goal.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18741,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-goal.ogg"
+  },
+  {
+   "word": "achieve",
+   "file": "en-b1-09-achieve.ogg",
+   "commons": "En-us-achieve.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13545,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-achieve.ogg"
+  },
+  {
+   "word": "regret",
+   "file": "en-b1-09-regret.ogg",
+   "commons": "En-us-regret.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13475,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-regret.ogg"
+  },
+  {
+   "word": "manage",
+   "file": "en-b1-09-manage.ogg",
+   "commons": "En-us-manage.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13920,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-manage.ogg"
+  },
+  {
+   "word": "reduce",
+   "file": "en-b1-09-reduce.ogg",
+   "commons": "En-us-reduce.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13737,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-reduce.ogg"
+  }
+ ]
+}

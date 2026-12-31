@@ -1,0 +1,305 @@
+{
+ "lesson": "b2-08",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-08/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-08/",
+ "words": [
+  {
+   "word": "Abwasser",
+   "file": "de-b2-08-abwasser.ogg",
+   "commons": "De-Abwasser.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13126,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abwasser.ogg"
+  },
+  {
+   "word": "verwerten",
+   "file": "de-b2-08-verwerten.ogg",
+   "commons": "De-verwerten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17476,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verwerten.ogg"
+  },
+  {
+   "word": "Trinkwasser",
+   "file": "de-b2-08-trinkwasser.ogg",
+   "commons": "De-Trinkwasser.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17260,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Trinkwasser.ogg"
+  },
+  {
+   "word": "Gewässer",
+   "file": "de-b2-08-gew-sser.ogg",
+   "commons": "De-Gewässer.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19285,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gew%C3%A4sser.ogg"
+  },
+  {
+   "word": "Meeresspiegel",
+   "file": "de-b2-08-meeresspiegel.ogg",
+   "commons": "De-Meeresspiegel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20568,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Meeresspiegel.ogg"
+  },
+  {
+   "word": "Gletscher",
+   "file": "de-b2-08-gletscher.ogg",
+   "commons": "De-Gletscher.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17507,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gletscher.ogg"
+  },
+  {
+   "word": "Artenvielfalt",
+   "file": "de-b2-08-artenvielfalt.ogg",
+   "commons": "De-Artenvielfalt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19703,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Artenvielfalt.ogg"
+  },
+  {
+   "word": "Lebensraum",
+   "file": "de-b2-08-lebensraum.ogg",
+   "commons": "De-Lebensraum.ogg",
+   "artist": "Sebastian Negraszus",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15036,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lebensraum.ogg"
+  },
+  {
+   "word": "Ökosystem",
+   "file": "de-b2-08-kosystem.ogg",
+   "commons": "De-Ökosystem.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19421,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%96kosystem.ogg"
+  },
+  {
+   "word": "Gleichgewicht",
+   "file": "de-b2-08-gleichgewicht.ogg",
+   "commons": "De-Gleichgewicht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19729,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gleichgewicht.ogg"
+  },
+  {
+   "word": "Kernenergie",
+   "file": "de-b2-08-kernenergie.ogg",
+   "commons": "De-Kernenergie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19023,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kernenergie.ogg"
+  },
+  {
+   "word": "Wärmepumpe",
+   "file": "de-b2-08-w-rmepumpe.ogg",
+   "commons": "De-Wärmepumpe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20537,
+   "page": "https://commons.wikimedia.org/wiki/File:De-W%C3%A4rmepumpe.ogg"
+  },
+  {
+   "word": "Pfand",
+   "file": "de-b2-08-pfand.ogg",
+   "commons": "De-Pfand.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14827,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pfand.ogg"
+  },
+  {
+   "word": "Konsum",
+   "file": "de-b2-08-konsum.ogg",
+   "commons": "De-Konsum.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20175,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Konsum.ogg"
+  },
+  {
+   "word": "Umweltbewusstsein",
+   "file": "de-b2-08-umweltbewusstsein.ogg",
+   "commons": "De-Umweltbewusstsein.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 25011,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umweltbewusstsein.ogg"
+  },
+  {
+   "word": "Ausbruch",
+   "file": "de-b2-08-ausbruch.ogg",
+   "commons": "De-Ausbruch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20249,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausbruch.ogg"
+  },
+  {
+   "word": "Auswirkung",
+   "file": "de-b2-08-auswirkung.ogg",
+   "commons": "De-Auswirkung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19228,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Auswirkung.ogg"
+  },
+  {
+   "word": "Raubtier",
+   "file": "de-b2-08-raubtier.ogg",
+   "commons": "De-Raubtier.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15150,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Raubtier.ogg"
+  },
+  {
+   "word": "Aktivist",
+   "file": "de-b2-08-aktivist.ogg",
+   "commons": "De-Aktivist.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15942,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Aktivist.ogg"
+  },
+  {
+   "word": "Acker",
+   "file": "de-b2-08-acker.ogg",
+   "commons": "De-Acker.ogg",
+   "artist": "T.Voekler",
+   "license": "Public domain",
+   "bytes": 12044,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Acker.ogg"
+  },
+  {
+   "word": "gefährden",
+   "file": "de-b2-08-gef-hrden.ogg",
+   "commons": "De-gefährden.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18884,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gef%C3%A4hrden.ogg"
+  },
+  {
+   "word": "senken",
+   "file": "de-b2-08-senken.ogg",
+   "commons": "De-senken.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13601,
+   "page": "https://commons.wikimedia.org/wiki/File:De-senken.ogg"
+  },
+  {
+   "word": "bekämpfen",
+   "file": "de-b2-08-bek-mpfen.ogg",
+   "commons": "De-bekämpfen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14186,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bek%C3%A4mpfen.ogg"
+  },
+  {
+   "word": "gewinnen",
+   "file": "de-b2-08-gewinnen.ogg",
+   "commons": "De-gewinnen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19407,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gewinnen.ogg"
+  },
+  {
+   "word": "abholzen",
+   "file": "de-b2-08-abholzen.ogg",
+   "commons": "De-abholzen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15349,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abholzen.ogg"
+  },
+  {
+   "word": "züchten",
+   "file": "de-b2-08-z-chten.ogg",
+   "commons": "De-züchten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14258,
+   "page": "https://commons.wikimedia.org/wiki/File:De-z%C3%BCchten.ogg"
+  },
+  {
+   "word": "einhalten",
+   "file": "de-b2-08-einhalten.ogg",
+   "commons": "De-einhalten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21244,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einhalten.ogg"
+  },
+  {
+   "word": "verschwenden",
+   "file": "de-b2-08-verschwenden.ogg",
+   "commons": "De-verschwenden.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14161,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verschwenden.ogg"
+  },
+  {
+   "word": "schmelzen",
+   "file": "de-b2-08-schmelzen.ogg",
+   "commons": "De-schmelzen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21156,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schmelzen.ogg"
+  },
+  {
+   "word": "ökologisch",
+   "file": "de-b2-08-kologisch.ogg",
+   "commons": "De-ökologisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17733,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%B6kologisch.ogg"
+  },
+  {
+   "word": "fossil",
+   "file": "de-b2-08-fossil.ogg",
+   "commons": "De-fossil.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15538,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fossil.ogg"
+  },
+  {
+   "word": "fruchtbar",
+   "file": "de-b2-08-fruchtbar.ogg",
+   "commons": "De-fruchtbar.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14028,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fruchtbar.ogg"
+  },
+  {
+   "word": "erneuerbar",
+   "file": "de-b2-08-erneuerbar.ogg",
+   "commons": "De-erneuerbar.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14912,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erneuerbar.ogg"
+  }
+ ]
+}

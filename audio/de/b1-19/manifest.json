@@ -1,0 +1,309 @@
+{
+ "lesson": "b1-19",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-19/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-19/",
+ "words": [
+  {
+   "word": "Fahrt",
+   "file": "de-b1-19-fahrt.ogg",
+   "commons": "De-Fahrt.ogg",
+   "artist": "Ralf Lotys (Sicherlich)",
+   "license": "CC BY 3.0",
+   "bytes": 10176,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fahrt.ogg"
+  },
+  {
+   "word": "Fähre",
+   "file": "de-b1-19-f-hre.ogg",
+   "commons": "De-Fähre.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13413,
+   "page": "https://commons.wikimedia.org/wiki/File:De-F%C3%A4hre.ogg"
+  },
+  {
+   "word": "Hotel",
+   "file": "de-b1-19-hotel.ogg",
+   "commons": "De-Hotel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14682,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hotel.ogg"
+  },
+  {
+   "word": "reisen",
+   "file": "de-b1-19-reisen.ogg",
+   "commons": "De-reisen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19119,
+   "page": "https://commons.wikimedia.org/wiki/File:De-reisen.ogg"
+  },
+  {
+   "word": "reservieren",
+   "file": "de-b1-19-reservieren.ogg",
+   "commons": "De-reservieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17757,
+   "page": "https://commons.wikimedia.org/wiki/File:De-reservieren.ogg"
+  },
+  {
+   "word": "Gepäck",
+   "file": "de-b1-19-gep-ck.ogg",
+   "commons": "De-Gepäck.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16897,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gep%C3%A4ck.ogg"
+  },
+  {
+   "word": "Flug",
+   "file": "de-b1-19-flug.ogg",
+   "commons": "De-Flug.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15199,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Flug.ogg"
+  },
+  {
+   "word": "Gleis",
+   "file": "de-b1-19-gleis.ogg",
+   "commons": "De-Gleis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17616,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gleis.ogg"
+  },
+  {
+   "word": "Schaffner",
+   "file": "de-b1-19-schaffner.ogg",
+   "commons": "De-Schaffner.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17313,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schaffner.ogg"
+  },
+  {
+   "word": "Doppelzimmer",
+   "file": "de-b1-19-doppelzimmer.ogg",
+   "commons": "De-Doppelzimmer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17126,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Doppelzimmer.ogg"
+  },
+  {
+   "word": "Burg",
+   "file": "de-b1-19-burg.ogg",
+   "commons": "De-Burg.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11328,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Burg.ogg"
+  },
+  {
+   "word": "Parkplatz",
+   "file": "de-b1-19-parkplatz.ogg",
+   "commons": "De-Parkplatz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20551,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Parkplatz.ogg"
+  },
+  {
+   "word": "Passagier",
+   "file": "de-b1-19-passagier.ogg",
+   "commons": "De-Passagier.ogg",
+   "artist": "Holunder Gabriel",
+   "license": "CC BY-SA 4.0",
+   "bytes": 9522,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Passagier.ogg"
+  },
+  {
+   "word": "Jugendherberge",
+   "file": "de-b1-19-jugendherberge.ogg",
+   "commons": "De-Jugendherberge.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 26029,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Jugendherberge.ogg"
+  },
+  {
+   "word": "Zelt",
+   "file": "de-b1-19-zelt.ogg",
+   "commons": "De-Zelt.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10073,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zelt.ogg"
+  },
+  {
+   "word": "Übernachtung",
+   "file": "de-b1-19-bernachtung.ogg",
+   "commons": "De-Übernachtung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20183,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cbernachtung.ogg"
+  },
+  {
+   "word": "Ausflug",
+   "file": "de-b1-19-ausflug.ogg",
+   "commons": "De-Ausflug.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15301,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausflug.ogg"
+  },
+  {
+   "word": "Sehenswürdigkeit",
+   "file": "de-b1-19-sehensw-rdigkeit.ogg",
+   "commons": "De-Sehenswürdigkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21097,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sehensw%C3%BCrdigkeit.ogg"
+  },
+  {
+   "word": "Altstadt",
+   "file": "de-b1-19-altstadt.ogg",
+   "commons": "De-Altstadt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14195,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Altstadt.ogg"
+  },
+  {
+   "word": "Eintritt",
+   "file": "de-b1-19-eintritt.ogg",
+   "commons": "De-Eintritt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17165,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Eintritt.ogg"
+  },
+  {
+   "word": "Landkarte",
+   "file": "de-b1-19-landkarte.ogg",
+   "commons": "De-Landkarte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15696,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Landkarte.ogg"
+  },
+  {
+   "word": "Süden",
+   "file": "de-b1-19-s-den.ogg",
+   "commons": "De-Süden.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15626,
+   "page": "https://commons.wikimedia.org/wiki/File:De-S%C3%BCden.ogg"
+  },
+  {
+   "word": "Zoll",
+   "file": "de-b1-19-zoll.ogg",
+   "commons": "De-Zoll.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11909,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zoll.ogg"
+  },
+  {
+   "word": "Tourist",
+   "file": "de-b1-19-tourist.ogg",
+   "commons": "De-Tourist.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16570,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tourist.ogg"
+  },
+  {
+   "word": "Tankstelle",
+   "file": "de-b1-19-tankstelle.ogg",
+   "commons": "De-Tankstelle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19836,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tankstelle.ogg"
+  },
+  {
+   "word": "Mietwagen",
+   "file": "de-b1-19-mietwagen.ogg",
+   "commons": "De-Mietwagen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21795,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mietwagen.ogg"
+  },
+  {
+   "word": "Erlebnis",
+   "file": "de-b1-19-erlebnis.ogg",
+   "commons": "De-Erlebnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21079,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erlebnis.ogg"
+  },
+  {
+   "word": "landen",
+   "file": "de-b1-19-landen.ogg",
+   "commons": "De-landen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18673,
+   "page": "https://commons.wikimedia.org/wiki/File:De-landen.ogg"
+  },
+  {
+   "word": "verpassen",
+   "file": "de-b1-19-verpassen.ogg",
+   "commons": "De-verpassen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17993,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verpassen.ogg"
+  },
+  {
+   "word": "tanken",
+   "file": "de-b1-19-tanken.ogg",
+   "commons": "De-tanken.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11321,
+   "page": "https://commons.wikimedia.org/wiki/File:De-tanken.ogg"
+  },
+  {
+   "word": "sich verlaufen",
+   "tts": true
+  },
+  {
+   "word": "dauern",
+   "file": "de-b1-19-dauern.ogg",
+   "commons": "De-dauern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14177,
+   "page": "https://commons.wikimedia.org/wiki/File:De-dauern.ogg"
+  },
+  {
+   "word": "international",
+   "file": "de-b1-19-international.ogg",
+   "commons": "De-international.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 26207,
+   "page": "https://commons.wikimedia.org/wiki/File:De-international.ogg"
+  },
+  {
+   "word": "rechtzeitig",
+   "file": "de-b1-19-rechtzeitig.ogg",
+   "commons": "De-rechtzeitig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21771,
+   "page": "https://commons.wikimedia.org/wiki/File:De-rechtzeitig.ogg"
+  }
+ ]
+}

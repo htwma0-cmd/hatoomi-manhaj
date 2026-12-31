@@ -1,0 +1,137 @@
+{
+ "lesson": "a2-01",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-01/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-01/",
+ "words": [
+  {
+   "word": "holiday",
+   "file": "en-a2-01-holiday.ogg",
+   "commons": "En-us-holiday.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25914,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-holiday.ogg"
+  },
+  {
+   "word": "abroad",
+   "file": "en-a2-01-abroad.ogg",
+   "commons": "En-us-abroad.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14018,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-abroad.ogg"
+  },
+  {
+   "word": "luggage",
+   "tts": true
+  },
+  {
+   "word": "suitcase",
+   "file": "en-a2-01-suitcase.ogg",
+   "commons": "En-us-suitcase.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14367,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-suitcase.ogg"
+  },
+  {
+   "word": "flight",
+   "file": "en-a2-01-flight.ogg",
+   "commons": "En-us-flight.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16559,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-flight.ogg"
+  },
+  {
+   "word": "guide",
+   "file": "en-a2-01-guide.ogg",
+   "commons": "En-us-guide.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14564,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-guide.ogg"
+  },
+  {
+   "word": "tourist",
+   "tts": true
+  },
+  {
+   "word": "island",
+   "file": "en-a2-01-island.ogg",
+   "commons": "En-us-island.ogg",
+   "artist": "stalker of Amanda T and Amanda found out Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16438,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-island.ogg"
+  },
+  {
+   "word": "mountain",
+   "file": "en-a2-01-mountain.ogg",
+   "commons": "En-us-mountain.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10405,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-mountain.ogg"
+  },
+  {
+   "word": "view",
+   "file": "en-a2-01-view.ogg",
+   "commons": "En-us-view.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10688,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-view.ogg"
+  },
+  {
+   "word": "souvenir",
+   "tts": true
+  },
+  {
+   "word": "relax",
+   "file": "en-a2-01-relax.ogg",
+   "commons": "En-us-relax.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13879,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-relax.ogg"
+  },
+  {
+   "word": "explore",
+   "file": "en-a2-01-explore.ogg",
+   "commons": "En-us-explore.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14219,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-explore.ogg"
+  },
+  {
+   "word": "crowded",
+   "file": "en-a2-01-crowded.ogg",
+   "commons": "En-us-crowded.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13141,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-crowded.ogg"
+  },
+  {
+   "word": "local",
+   "file": "en-a2-01-local.ogg",
+   "commons": "En-us-local.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12394,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-local.ogg"
+  },
+  {
+   "word": "adventure",
+   "file": "en-a2-01-adventure.ogg",
+   "commons": "En-us-adventure.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14298,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-adventure.ogg"
+  }
+ ]
+}

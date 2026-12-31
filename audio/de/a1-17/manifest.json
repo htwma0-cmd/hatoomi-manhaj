@@ -1,0 +1,188 @@
+{
+ "lesson": "a1-17",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-17/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-17/",
+ "words": [
+  {
+   "word": "Wohnung",
+   "file": "de-a1-17-wohnung.ogg",
+   "commons": "De-Wohnung.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17442,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wohnung.ogg"
+  },
+  {
+   "word": "Haus",
+   "file": "de-a1-17-haus.ogg",
+   "commons": "De-Haus.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15290,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Haus.ogg"
+  },
+  {
+   "word": "Zimmer",
+   "file": "de-a1-17-zimmer.ogg",
+   "commons": "De-zimmer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16019,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zimmer.ogg"
+  },
+  {
+   "word": "Küche",
+   "file": "de-a1-17-k-che.ogg",
+   "commons": "De-Küche.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15574,
+   "page": "https://commons.wikimedia.org/wiki/File:De-K%C3%BCche.ogg"
+  },
+  {
+   "word": "Bad",
+   "file": "de-a1-17-bad.ogg",
+   "commons": "De-Bad.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14649,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bad.ogg"
+  },
+  {
+   "word": "Schlafzimmer",
+   "file": "de-a1-17-schlafzimmer.ogg",
+   "commons": "De-Schlafzimmer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21179,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schlafzimmer.ogg"
+  },
+  {
+   "word": "Wohnzimmer",
+   "file": "de-a1-17-wohnzimmer.ogg",
+   "commons": "De-Wohnzimmer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17554,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wohnzimmer.ogg"
+  },
+  {
+   "word": "Flur",
+   "file": "de-a1-17-flur.ogg",
+   "commons": "De-Flur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15756,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Flur.ogg"
+  },
+  {
+   "word": "Balkon",
+   "file": "de-a1-17-balkon.ogg",
+   "commons": "De-Balkon.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13883,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Balkon.ogg"
+  },
+  {
+   "word": "Garten",
+   "file": "de-a1-17-garten.ogg",
+   "commons": "De-Garten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17942,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Garten.ogg"
+  },
+  {
+   "word": "Keller",
+   "file": "de-a1-17-keller.ogg",
+   "commons": "De-Keller.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13916,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Keller.ogg"
+  },
+  {
+   "word": "Tür",
+   "file": "de-a1-17-t-r.ogg",
+   "commons": "De-Tür.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15597,
+   "page": "https://commons.wikimedia.org/wiki/File:De-T%C3%BCr.ogg"
+  },
+  {
+   "word": "Fenster",
+   "file": "de-a1-17-fenster.ogg",
+   "commons": "De-Fenster.ogg",
+   "artist": "StMH",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10682,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fenster.ogg"
+  },
+  {
+   "word": "Treppe",
+   "file": "de-a1-17-treppe.ogg",
+   "commons": "De-Treppe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 10284,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Treppe.ogg"
+  },
+  {
+   "word": "Miete",
+   "file": "de-a1-17-miete.ogg",
+   "commons": "De-Miete.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15600,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Miete.ogg"
+  },
+  {
+   "word": "Schlüssel",
+   "file": "de-a1-17-schl-ssel.ogg",
+   "commons": "De-Schlüssel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17131,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schl%C3%BCssel.ogg"
+  },
+  {
+   "word": "Vermieter",
+   "file": "de-a1-17-vermieter.ogg",
+   "commons": "De-Vermieter.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17969,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vermieter.ogg"
+  },
+  {
+   "word": "hell",
+   "file": "de-a1-17-hell.ogg",
+   "commons": "De-hell.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9656,
+   "page": "https://commons.wikimedia.org/wiki/File:De-hell.ogg"
+  },
+  {
+   "word": "dunkel",
+   "file": "de-a1-17-dunkel.ogg",
+   "commons": "De-dunkel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15555,
+   "page": "https://commons.wikimedia.org/wiki/File:De-dunkel.ogg"
+  },
+  {
+   "word": "ruhig",
+   "file": "de-a1-17-ruhig.ogg",
+   "commons": "De-ruhig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17094,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ruhig.ogg"
+  }
+ ]
+}

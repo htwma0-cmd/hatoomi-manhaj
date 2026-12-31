@@ -1,0 +1,305 @@
+{
+ "lesson": "b1-12",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-12/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-12/",
+ "words": [
+  {
+   "word": "Sender",
+   "file": "de-b1-12-sender.ogg",
+   "commons": "De-Sender.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16598,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sender.ogg"
+  },
+  {
+   "word": "Radio",
+   "file": "de-b1-12-radio.ogg",
+   "commons": "De-Radio.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18639,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Radio.ogg"
+  },
+  {
+   "word": "senden",
+   "file": "de-b1-12-senden.ogg",
+   "commons": "De-senden.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19669,
+   "page": "https://commons.wikimedia.org/wiki/File:De-senden.ogg"
+  },
+  {
+   "word": "Sendung",
+   "file": "de-b1-12-sendung.ogg",
+   "commons": "De-Sendung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14303,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sendung.ogg"
+  },
+  {
+   "word": "Film",
+   "file": "de-b1-12-film.ogg",
+   "commons": "De-Film.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13418,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Film.ogg"
+  },
+  {
+   "word": "Bildschirm",
+   "file": "de-b1-12-bildschirm.ogg",
+   "commons": "De-Bildschirm.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19223,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bildschirm.ogg"
+  },
+  {
+   "word": "Datei",
+   "file": "de-b1-12-datei.ogg",
+   "commons": "De-Datei.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11180,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Datei.ogg"
+  },
+  {
+   "word": "Akku",
+   "file": "de-b1-12-akku.ogg",
+   "commons": "De-Akku.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11725,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Akku.ogg"
+  },
+  {
+   "word": "beliebt",
+   "file": "de-b1-12-beliebt.ogg",
+   "commons": "De-beliebt.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18813,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beliebt.ogg"
+  },
+  {
+   "word": "Journalistin",
+   "file": "de-b1-12-journalistin.ogg",
+   "commons": "De-Journalistin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16632,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Journalistin.ogg"
+  },
+  {
+   "word": "Reporter",
+   "file": "de-b1-12-reporter.ogg",
+   "commons": "De-Reporter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19870,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Reporter.ogg"
+  },
+  {
+   "word": "Interview",
+   "file": "de-b1-12-interview.ogg",
+   "commons": "De-Interview.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14743,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Interview.ogg"
+  },
+  {
+   "word": "Krimi",
+   "file": "de-b1-12-krimi.ogg",
+   "commons": "De-Krimi.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15883,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krimi.ogg"
+  },
+  {
+   "word": "Schauspieler",
+   "file": "de-b1-12-schauspieler.ogg",
+   "commons": "De-Schauspieler.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21458,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schauspieler.ogg"
+  },
+  {
+   "word": "Moderator",
+   "file": "de-b1-12-moderator.ogg",
+   "commons": "De-Moderator.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18092,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Moderator.ogg"
+  },
+  {
+   "word": "Werbung",
+   "file": "de-b1-12-werbung.ogg",
+   "commons": "De-Werbung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15686,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Werbung.ogg"
+  },
+  {
+   "word": "Webseite",
+   "file": "de-b1-12-webseite.ogg",
+   "commons": "De-Webseite.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19034,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Webseite.ogg"
+  },
+  {
+   "word": "Nutzer",
+   "file": "de-b1-12-nutzer.ogg",
+   "commons": "De-Nutzer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16405,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nutzer.ogg"
+  },
+  {
+   "word": "Kommentar",
+   "file": "de-b1-12-kommentar.ogg",
+   "commons": "De-Kommentar.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17811,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kommentar.ogg"
+  },
+  {
+   "word": "Ladegerät",
+   "file": "de-b1-12-ladeger-t.ogg",
+   "commons": "De-Ladegerät.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20695,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ladeger%C3%A4t.ogg"
+  },
+  {
+   "word": "Anrufbeantworter",
+   "file": "de-b1-12-anrufbeantworter.ogg",
+   "commons": "De-Anrufbeantworter.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 28989,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anrufbeantworter.ogg"
+  },
+  {
+   "word": "Briefmarke",
+   "file": "de-b1-12-briefmarke.ogg",
+   "commons": "De-Briefmarke.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18173,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Briefmarke.ogg"
+  },
+  {
+   "word": "Information",
+   "file": "de-b1-12-information.ogg",
+   "commons": "De-Information.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22590,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Information.ogg"
+  },
+  {
+   "word": "Buchhandlung",
+   "file": "de-b1-12-buchhandlung.ogg",
+   "commons": "De-Buchhandlung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16502,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Buchhandlung.ogg"
+  },
+  {
+   "word": "informieren",
+   "file": "de-b1-12-informieren.ogg",
+   "commons": "De-informieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18164,
+   "page": "https://commons.wikimedia.org/wiki/File:De-informieren.ogg"
+  },
+  {
+   "word": "ausschalten",
+   "file": "de-b1-12-ausschalten.ogg",
+   "commons": "De-ausschalten.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19575,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ausschalten.ogg"
+  },
+  {
+   "word": "löschen",
+   "file": "de-b1-12-l-schen.ogg",
+   "commons": "De-löschen.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10902,
+   "page": "https://commons.wikimedia.org/wiki/File:De-l%C3%B6schen.ogg"
+  },
+  {
+   "word": "anrufen",
+   "file": "de-b1-12-anrufen.ogg",
+   "commons": "De-anrufen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17853,
+   "page": "https://commons.wikimedia.org/wiki/File:De-anrufen.ogg"
+  },
+  {
+   "word": "aufnehmen",
+   "file": "de-b1-12-aufnehmen.ogg",
+   "commons": "De-aufnehmen.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13170,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aufnehmen.ogg"
+  },
+  {
+   "word": "digital",
+   "file": "de-b1-12-digital.ogg",
+   "commons": "De-digital.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18787,
+   "page": "https://commons.wikimedia.org/wiki/File:De-digital.ogg"
+  },
+  {
+   "word": "interessant",
+   "file": "de-b1-12-interessant.ogg",
+   "commons": "De-interessant.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19749,
+   "page": "https://commons.wikimedia.org/wiki/File:De-interessant.ogg"
+  },
+  {
+   "word": "privat",
+   "file": "de-b1-12-privat.ogg",
+   "commons": "De-privat.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17451,
+   "page": "https://commons.wikimedia.org/wiki/File:De-privat.ogg"
+  },
+  {
+   "word": "kostenlos",
+   "file": "de-b1-12-kostenlos.ogg",
+   "commons": "De-kostenlos.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16169,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kostenlos.ogg"
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "lesson": "b1-08",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-08/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-08/",
+ "words": [
+  {
+   "word": "nass",
+   "file": "de-b1-08-nass.ogg",
+   "commons": "De-nass.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15429,
+   "page": "https://commons.wikimedia.org/wiki/File:De-nass.ogg"
+  },
+  {
+   "word": "Benzin",
+   "file": "de-b1-08-benzin.ogg",
+   "commons": "De-Benzin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14256,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Benzin.ogg"
+  },
+  {
+   "word": "regnen",
+   "file": "de-b1-08-regnen.ogg",
+   "commons": "De-regnen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11815,
+   "page": "https://commons.wikimedia.org/wiki/File:De-regnen.ogg"
+  },
+  {
+   "word": "Energie",
+   "file": "de-b1-08-energie.ogg",
+   "commons": "De-Energie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17504,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Energie.ogg"
+  },
+  {
+   "word": "Strom",
+   "file": "de-b1-08-strom.ogg",
+   "commons": "De-Strom.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18071,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Strom.ogg"
+  },
+  {
+   "word": "Solaranlage",
+   "file": "de-b1-08-solaranlage.ogg",
+   "commons": "De-Solaranlage.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21592,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Solaranlage.ogg"
+  },
+  {
+   "word": "Windrad",
+   "file": "de-b1-08-windrad.ogg",
+   "commons": "De-Windrad.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20106,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Windrad.ogg"
+  },
+  {
+   "word": "Kraftwerk",
+   "file": "de-b1-08-kraftwerk.ogg",
+   "commons": "De-Kraftwerk.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19896,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kraftwerk.ogg"
+  },
+  {
+   "word": "Erdöl",
+   "file": "de-b1-08-erd-l.ogg",
+   "commons": "De-Erdöl.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17228,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erd%C3%B6l.ogg"
+  },
+  {
+   "word": "Kohle",
+   "file": "de-b1-08-kohle.ogg",
+   "commons": "De-Kohle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12521,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kohle.ogg"
+  },
+  {
+   "word": "Abgas",
+   "file": "de-b1-08-abgas.ogg",
+   "commons": "De-Abgas.ogg",
+   "artist": "Arnim Faryn",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15211,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abgas.ogg"
+  },
+  {
+   "word": "Rauch",
+   "file": "de-b1-08-rauch.ogg",
+   "commons": "De-Rauch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14769,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rauch.ogg"
+  },
+  {
+   "word": "Verpackung",
+   "file": "de-b1-08-verpackung.ogg",
+   "commons": "De-Verpackung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16422,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verpackung.ogg"
+  },
+  {
+   "word": "Metall",
+   "file": "de-b1-08-metall.ogg",
+   "commons": "De-Metall.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15114,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Metall.ogg"
+  },
+  {
+   "word": "Boden",
+   "file": "de-b1-08-boden.ogg",
+   "commons": "De-Boden.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14976,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Boden.ogg"
+  },
+  {
+   "word": "Küste",
+   "file": "de-b1-08-k-ste.ogg",
+   "commons": "De-Küste.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11903,
+   "page": "https://commons.wikimedia.org/wiki/File:De-K%C3%BCste.ogg"
+  },
+  {
+   "word": "Hügel",
+   "file": "de-b1-08-h-gel.ogg",
+   "commons": "De-Hügel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14904,
+   "page": "https://commons.wikimedia.org/wiki/File:De-H%C3%BCgel.ogg"
+  },
+  {
+   "word": "Welle",
+   "file": "de-b1-08-welle.ogg",
+   "commons": "De-Welle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15870,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Welle.ogg"
+  },
+  {
+   "word": "Hochwasser",
+   "file": "de-b1-08-hochwasser.ogg",
+   "commons": "De-Hochwasser.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18188,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hochwasser.ogg"
+  },
+  {
+   "word": "Nebel",
+   "file": "de-b1-08-nebel.ogg",
+   "commons": "De-Nebel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13725,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nebel.ogg"
+  },
+  {
+   "word": "Donner",
+   "file": "de-b1-08-donner.ogg",
+   "commons": "De-Donner.ogg",
+   "artist": "Hans-Joachim Fröde; alias Acf; native speaker",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11861,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Donner.ogg"
+  },
+  {
+   "word": "Katastrophe",
+   "file": "de-b1-08-katastrophe.ogg",
+   "commons": "De-Katastrophe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16561,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Katastrophe.ogg"
+  },
+  {
+   "word": "Bauer",
+   "file": "de-b1-08-bauer.ogg",
+   "commons": "De-Bauer.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11942,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bauer.ogg"
+  },
+  {
+   "word": "Wiese",
+   "file": "de-b1-08-wiese.ogg",
+   "commons": "De-Wiese.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16604,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wiese.ogg"
+  },
+  {
+   "word": "Zoo",
+   "file": "de-b1-08-zoo.ogg",
+   "commons": "De-Zoo.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14528,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zoo.ogg"
+  },
+  {
+   "word": "Lärm",
+   "file": "de-b1-08-l-rm.ogg",
+   "commons": "De-Lärm.ogg",
+   "artist": "Holunder Gabriel",
+   "license": "CC BY-SA 4.0",
+   "bytes": 7586,
+   "page": "https://commons.wikimedia.org/wiki/File:De-L%C3%A4rm.ogg"
+  },
+  {
+   "word": "Ursache",
+   "file": "de-b1-08-ursache.ogg",
+   "commons": "De-Ursache.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15010,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ursache.ogg"
+  },
+  {
+   "word": "sparen",
+   "file": "de-b1-08-sparen.ogg",
+   "commons": "De-sparen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14335,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sparen.ogg"
+  },
+  {
+   "word": "wegwerfen",
+   "file": "de-b1-08-wegwerfen.ogg",
+   "commons": "De-wegwerfen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 22015,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wegwerfen.ogg"
+  },
+  {
+   "word": "ernten",
+   "file": "de-b1-08-ernten.ogg",
+   "commons": "De-ernten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15628,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ernten.ogg"
+  },
+  {
+   "word": "schneien",
+   "file": "de-b1-08-schneien.ogg",
+   "commons": "De-schneien.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15957,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schneien.ogg"
+  },
+  {
+   "word": "umweltfreundlich",
+   "file": "de-b1-08-umweltfreundlich.ogg",
+   "commons": "De-umweltfreundlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20712,
+   "page": "https://commons.wikimedia.org/wiki/File:De-umweltfreundlich.ogg"
+  },
+  {
+   "word": "trocken",
+   "file": "de-b1-08-trocken.ogg",
+   "commons": "De-trocken.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14791,
+   "page": "https://commons.wikimedia.org/wiki/File:De-trocken.ogg"
+  }
+ ]
+}

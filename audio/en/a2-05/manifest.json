@@ -1,0 +1,142 @@
+{
+ "lesson": "a2-05",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-05/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-05/",
+ "words": [
+  {
+   "word": "experience",
+   "file": "en-a2-05-experience.ogg",
+   "commons": "En-us-experience.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 22590,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-experience.ogg"
+  },
+  {
+   "word": "concert",
+   "tts": true
+  },
+  {
+   "word": "theatre",
+   "file": "en-a2-05-theatre.ogg",
+   "commons": "En-us-theatre.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12400,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-theatre.ogg"
+  },
+  {
+   "word": "stage",
+   "file": "en-a2-05-stage.ogg",
+   "commons": "En-us-stage.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12748,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-stage.ogg"
+  },
+  {
+   "word": "actor",
+   "file": "en-a2-05-actor.ogg",
+   "commons": "En-us-actor.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12581,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-actor.ogg"
+  },
+  {
+   "word": "famous",
+   "file": "en-a2-05-famous.ogg",
+   "commons": "En-us-famous.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13297,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-famous.ogg"
+  },
+  {
+   "word": "try",
+   "file": "en-a2-05-try.ogg",
+   "commons": "En-us-try.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10522,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-try.ogg"
+  },
+  {
+   "word": "spicy",
+   "tts": true
+  },
+  {
+   "word": "foreign",
+   "file": "en-a2-05-foreign.ogg",
+   "commons": "En-us-foreign.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10644,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-foreign.ogg"
+  },
+  {
+   "word": "win",
+   "file": "en-a2-05-win.ogg",
+   "commons": "En-us-win.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10228,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-win.ogg"
+  },
+  {
+   "word": "prize",
+   "file": "en-a2-05-prize.ogg",
+   "commons": "En-us-prize.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13629,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-prize.ogg"
+  },
+  {
+   "word": "climb",
+   "file": "en-a2-05-climb.ogg",
+   "commons": "En-us-climb.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13862,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-climb.ogg"
+  },
+  {
+   "word": "boat",
+   "file": "en-a2-05-boat.ogg",
+   "commons": "En-us-boat.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13034,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-boat.ogg"
+  },
+  {
+   "word": "festival",
+   "file": "en-a2-05-festival.ogg",
+   "commons": "En-us-festival.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10695,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-festival.ogg"
+  },
+  {
+   "word": "amazing",
+   "file": "en-a2-05-amazing.ogg",
+   "commons": "En-us-amazing.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12237,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-amazing.ogg"
+  },
+  {
+   "word": "once",
+   "file": "en-a2-05-once.ogg",
+   "commons": "En-us-once.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12000,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-once.ogg"
+  }
+ ]
+}

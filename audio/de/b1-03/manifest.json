@@ -1,0 +1,300 @@
+{
+ "lesson": "b1-03",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-03/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-03/",
+ "words": [
+  {
+   "word": "Stelle",
+   "file": "de-b1-03-stelle.ogg",
+   "commons": "De-Stelle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18199,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stelle.ogg"
+  },
+  {
+   "word": "Arbeitszeit",
+   "file": "de-b1-03-arbeitszeit.ogg",
+   "commons": "De-Arbeitszeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16506,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeitszeit.ogg"
+  },
+  {
+   "word": "Mitarbeiter",
+   "file": "de-b1-03-mitarbeiter.ogg",
+   "commons": "De-Mitarbeiter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17182,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mitarbeiter.ogg"
+  },
+  {
+   "word": "Mitarbeiterin",
+   "file": "de-b1-03-mitarbeiterin.ogg",
+   "commons": "De-Mitarbeiterin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16346,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mitarbeiterin.ogg"
+  },
+  {
+   "word": "Fabrik",
+   "file": "de-b1-03-fabrik.ogg",
+   "commons": "De-Fabrik.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16064,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fabrik.ogg"
+  },
+  {
+   "word": "Produkt",
+   "file": "de-b1-03-produkt.ogg",
+   "commons": "De-Produkt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14213,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Produkt.ogg"
+  },
+  {
+   "word": "sich bewerben",
+   "tts": true
+  },
+  {
+   "word": "beraten",
+   "file": "de-b1-03-beraten.ogg",
+   "commons": "De-beraten.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16836,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beraten.ogg"
+  },
+  {
+   "word": "Handwerker",
+   "file": "de-b1-03-handwerker.ogg",
+   "commons": "De-Handwerker.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20425,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Handwerker.ogg"
+  },
+  {
+   "word": "Architekt",
+   "file": "de-b1-03-architekt.ogg",
+   "commons": "De-Architekt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15278,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Architekt.ogg"
+  },
+  {
+   "word": "Unternehmen",
+   "file": "de-b1-03-unternehmen.ogg",
+   "commons": "De-Unternehmen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19587,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unternehmen.ogg"
+  },
+  {
+   "word": "Betrieb",
+   "file": "de-b1-03-betrieb.ogg",
+   "commons": "De-Betrieb.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17536,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Betrieb.ogg"
+  },
+  {
+   "word": "Maschine",
+   "file": "de-b1-03-maschine.ogg",
+   "commons": "De-Maschine.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14245,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Maschine.ogg"
+  },
+  {
+   "word": "Projekt",
+   "file": "de-b1-03-projekt.ogg",
+   "commons": "De-Projekt.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13574,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Projekt.ogg"
+  },
+  {
+   "word": "Ziel",
+   "file": "de-b1-03-ziel.ogg",
+   "commons": "De-Ziel.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9892,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ziel.ogg"
+  },
+  {
+   "word": "Vorschlag",
+   "file": "de-b1-03-vorschlag.ogg",
+   "commons": "De-Vorschlag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19557,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorschlag.ogg"
+  },
+  {
+   "word": "Formular",
+   "file": "de-b1-03-formular.ogg",
+   "commons": "De-Formular.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19114,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Formular.ogg"
+  },
+  {
+   "word": "Arbeitslosigkeit",
+   "file": "de-b1-03-arbeitslosigkeit.ogg",
+   "commons": "De-Arbeitslosigkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 24720,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeitslosigkeit.ogg"
+  },
+  {
+   "word": "Versicherung",
+   "file": "de-b1-03-versicherung.ogg",
+   "commons": "De-Versicherung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14564,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Versicherung.ogg"
+  },
+  {
+   "word": "Karriere",
+   "file": "de-b1-03-karriere.ogg",
+   "commons": "De-Karriere.ogg",
+   "artist": "Diako1971",
+   "license": "CC BY-SA 4.0",
+   "bytes": 33340,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Karriere.ogg"
+  },
+  {
+   "word": "Feierabend",
+   "file": "de-b1-03-feierabend.ogg",
+   "commons": "De-Feierabend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20941,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Feierabend.ogg"
+  },
+  {
+   "word": "Branche",
+   "file": "de-b1-03-branche.ogg",
+   "commons": "De-Branche.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15030,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Branche.ogg"
+  },
+  {
+   "word": "kündigen",
+   "file": "de-b1-03-k-ndigen.ogg",
+   "commons": "De-kündigen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13503,
+   "page": "https://commons.wikimedia.org/wiki/File:De-k%C3%BCndigen.ogg"
+  },
+  {
+   "word": "leiten",
+   "file": "de-b1-03-leiten.ogg",
+   "commons": "De-leiten.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12597,
+   "page": "https://commons.wikimedia.org/wiki/File:De-leiten.ogg"
+  },
+  {
+   "word": "entwickeln",
+   "file": "de-b1-03-entwickeln.ogg",
+   "commons": "De-entwickeln.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 24163,
+   "page": "https://commons.wikimedia.org/wiki/File:De-entwickeln.ogg"
+  },
+  {
+   "word": "reparieren",
+   "file": "de-b1-03-reparieren.ogg",
+   "commons": "De-reparieren.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23788,
+   "page": "https://commons.wikimedia.org/wiki/File:De-reparieren.ogg"
+  },
+  {
+   "word": "erledigen",
+   "file": "de-b1-03-erledigen.ogg",
+   "commons": "De-erledigen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17642,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erledigen.ogg"
+  },
+  {
+   "word": "vereinbaren",
+   "file": "de-b1-03-vereinbaren.ogg",
+   "commons": "De-vereinbaren.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13390,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vereinbaren.ogg"
+  },
+  {
+   "word": "zusammenarbeiten",
+   "file": "de-b1-03-zusammenarbeiten.ogg",
+   "commons": "De-zusammenarbeiten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23651,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zusammenarbeiten.ogg"
+  },
+  {
+   "word": "beruflich",
+   "file": "de-b1-03-beruflich.ogg",
+   "commons": "De-beruflich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15281,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beruflich.ogg"
+  },
+  {
+   "word": "pünktlich",
+   "file": "de-b1-03-p-nktlich.ogg",
+   "commons": "De-pünktlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14189,
+   "page": "https://commons.wikimedia.org/wiki/File:De-p%C3%BCnktlich.ogg"
+  },
+  {
+   "word": "erfolgreich",
+   "file": "de-b1-03-erfolgreich.ogg",
+   "commons": "De-erfolgreich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22561,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erfolgreich.ogg"
+  },
+  {
+   "word": "faul",
+   "file": "de-b1-03-faul.ogg",
+   "commons": "De-faul.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12561,
+   "page": "https://commons.wikimedia.org/wiki/File:De-faul.ogg"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "lesson": "b2-08",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-08/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-08/",
+ "words": [
+  {
+   "word": "surgery",
+   "file": "en-b2-08-surgery.ogg",
+   "commons": "En-us-surgery.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14189,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-surgery.ogg"
+  },
+  {
+   "word": "surgeon",
+   "tts": true
+  },
+  {
+   "word": "diagnosis",
+   "tts": true
+  },
+  {
+   "word": "symptom",
+   "tts": true
+  },
+  {
+   "word": "treatment",
+   "file": "en-b2-08-treatment.ogg",
+   "commons": "En-us-treatment.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15083,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-treatment.ogg"
+  },
+  {
+   "word": "cure",
+   "file": "en-b2-08-cure.ogg",
+   "commons": "En-us-cure.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12324,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cure.ogg"
+  },
+  {
+   "word": "infection",
+   "tts": true
+  },
+  {
+   "word": "vaccine",
+   "file": "en-b2-08-vaccine.ogg",
+   "commons": "En-us-vaccine.ogg",
+   "artist": "DroEsperanto",
+   "license": "Public domain",
+   "bytes": 15496,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-vaccine.ogg"
+  },
+  {
+   "word": "prescription",
+   "file": "en-b2-08-prescription.ogg",
+   "commons": "En-us-prescription.ogg",
+   "artist": "Steve Shives",
+   "license": "CC0",
+   "bytes": 46398,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-prescription.ogg"
+  },
+  {
+   "word": "side effect",
+   "tts": true
+  },
+  {
+   "word": "recover",
+   "file": "en-b2-08-recover.ogg",
+   "commons": "En-us-recover.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13500,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-recover.ogg"
+  },
+  {
+   "word": "emergency",
+   "file": "en-b2-08-emergency.ogg",
+   "commons": "En-us-emergency.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19207,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-emergency.ogg"
+  },
+  {
+   "word": "chronic",
+   "tts": true
+  },
+  {
+   "word": "allergy",
+   "tts": true
+  },
+  {
+   "word": "contagious",
+   "tts": true
+  },
+  {
+   "word": "immune",
+   "tts": true
+  }
+ ]
+}

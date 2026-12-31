@@ -1,0 +1,111 @@
+{
+ "lesson": "a2-09",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-09/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-09/",
+ "words": [
+  {
+   "word": "Dorf",
+   "file": "de-a2-09-dorf.ogg",
+   "commons": "De-Dorf.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9224,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dorf.ogg"
+  },
+  {
+   "word": "voll",
+   "file": "de-a2-09-voll.ogg",
+   "commons": "De-voll.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11116,
+   "page": "https://commons.wikimedia.org/wiki/File:De-voll.ogg"
+  },
+  {
+   "word": "leer",
+   "file": "de-a2-09-leer.ogg",
+   "commons": "De-leer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13944,
+   "page": "https://commons.wikimedia.org/wiki/File:De-leer.ogg"
+  },
+  {
+   "word": "Amt",
+   "file": "de-a2-09-amt.ogg",
+   "commons": "De-Amt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12586,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Amt.ogg"
+  },
+  {
+   "word": "eröffnen",
+   "file": "de-a2-09-er-ffnen.ogg",
+   "commons": "De-eröffnen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15707,
+   "page": "https://commons.wikimedia.org/wiki/File:De-er%C3%B6ffnen.ogg"
+  },
+  {
+   "word": "ausfüllen",
+   "file": "de-a2-09-ausf-llen.ogg",
+   "commons": "De-ausfüllen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17536,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ausf%C3%BCllen.ogg"
+  },
+  {
+   "word": "unterschreiben",
+   "file": "de-a2-09-unterschreiben.ogg",
+   "commons": "De-unterschreiben.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13031,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unterschreiben.ogg"
+  },
+  {
+   "word": "Unterlagen",
+   "file": "de-a2-09-unterlagen.ogg",
+   "commons": "De-Unterlagen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17252,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unterlagen.ogg"
+  },
+  {
+   "word": "Schalter",
+   "file": "de-a2-09-schalter.ogg",
+   "commons": "De-Schalter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12967,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schalter.ogg"
+  },
+  {
+   "word": "Gebühr",
+   "file": "de-a2-09-geb-hr.ogg",
+   "commons": "De-Gebühr.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16783,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Geb%C3%BChr.ogg"
+  },
+  {
+   "word": "ohne",
+   "file": "de-a2-09-ohne.ogg",
+   "commons": "De-ohne.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15582,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ohne.ogg"
+  },
+  {
+   "word": "umziehen",
+   "tts": true
+  }
+ ]
+}

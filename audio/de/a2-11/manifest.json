@@ -1,0 +1,111 @@
+{
+ "lesson": "a2-11",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-11/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-11/",
+ "words": [
+  {
+   "word": "umsteigen",
+   "file": "de-a2-11-umsteigen.ogg",
+   "commons": "De-umsteigen.ogg",
+   "artist": "Kampy",
+   "license": "Public domain",
+   "bytes": 20761,
+   "page": "https://commons.wikimedia.org/wiki/File:De-umsteigen.ogg"
+  },
+  {
+   "word": "einsteigen",
+   "file": "de-a2-11-einsteigen.ogg",
+   "commons": "De-einsteigen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21245,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einsteigen.ogg"
+  },
+  {
+   "word": "aussteigen",
+   "file": "de-a2-11-aussteigen.ogg",
+   "commons": "De-aussteigen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18757,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aussteigen.ogg"
+  },
+  {
+   "word": "Gleis",
+   "file": "de-a2-11-gleis.ogg",
+   "commons": "De-Gleis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17616,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gleis.ogg"
+  },
+  {
+   "word": "abfahren",
+   "file": "de-a2-11-abfahren.ogg",
+   "commons": "De-abfahren.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14022,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abfahren.ogg"
+  },
+  {
+   "word": "ankommen",
+   "file": "de-a2-11-ankommen.ogg",
+   "commons": "De-ankommen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21725,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ankommen.ogg"
+  },
+  {
+   "word": "Anschluss",
+   "file": "de-a2-11-anschluss.ogg",
+   "commons": "De-Anschluss.ogg",
+   "artist": "Manecke",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18594,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anschluss.ogg"
+  },
+  {
+   "word": "verpassen",
+   "file": "de-a2-11-verpassen.ogg",
+   "commons": "De-verpassen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17993,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verpassen.ogg"
+  },
+  {
+   "word": "einfach",
+   "file": "de-a2-11-einfach.ogg",
+   "commons": "De-einfach.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15201,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einfach.ogg"
+  },
+  {
+   "word": "hin und zurück",
+   "tts": true
+  },
+  {
+   "word": "Fahrplan",
+   "file": "de-a2-11-fahrplan.ogg",
+   "commons": "De-Fahrplan.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19388,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fahrplan.ogg"
+  },
+  {
+   "word": "Sitzplatz",
+   "file": "de-a2-11-sitzplatz.ogg",
+   "commons": "De-Sitzplatz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17061,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sitzplatz.ogg"
+  }
+ ]
+}

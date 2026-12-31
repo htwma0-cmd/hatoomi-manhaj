@@ -1,0 +1,115 @@
+{
+ "lesson": "a2-24",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-24/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-24/",
+ "words": [
+  {
+   "word": "Blatt",
+   "file": "de-a2-24-blatt.ogg",
+   "commons": "De-Blatt.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10281,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Blatt.ogg"
+  },
+  {
+   "word": "Gras",
+   "file": "de-a2-24-gras.ogg",
+   "commons": "De-Gras.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14544,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gras.ogg"
+  },
+  {
+   "word": "Ausstellung",
+   "file": "de-a2-24-ausstellung.ogg",
+   "commons": "De-Ausstellung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17491,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausstellung.ogg"
+  },
+  {
+   "word": "malen",
+   "file": "de-a2-24-malen.ogg",
+   "commons": "De-malen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12255,
+   "page": "https://commons.wikimedia.org/wiki/File:De-malen.ogg"
+  },
+  {
+   "word": "Bild",
+   "file": "de-a2-24-bild.ogg",
+   "commons": "De-Bild.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12376,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bild.ogg"
+  },
+  {
+   "word": "Künstler",
+   "file": "de-a2-24-k-nstler.ogg",
+   "commons": "De-Künstler.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18003,
+   "page": "https://commons.wikimedia.org/wiki/File:De-K%C3%BCnstler.ogg"
+  },
+  {
+   "word": "im Vordergrund",
+   "tts": true
+  },
+  {
+   "word": "im Hintergrund",
+   "tts": true
+  },
+  {
+   "word": "jemand",
+   "file": "de-a2-24-jemand.ogg",
+   "commons": "De-jemand.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13707,
+   "page": "https://commons.wikimedia.org/wiki/File:De-jemand.ogg"
+  },
+  {
+   "word": "niemand",
+   "file": "de-a2-24-niemand.ogg",
+   "commons": "De-niemand.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16691,
+   "page": "https://commons.wikimedia.org/wiki/File:De-niemand.ogg"
+  },
+  {
+   "word": "etwas",
+   "file": "de-a2-24-etwas.ogg",
+   "commons": "De-etwas.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15814,
+   "page": "https://commons.wikimedia.org/wiki/File:De-etwas.ogg"
+  },
+  {
+   "word": "nichts",
+   "file": "de-a2-24-nichts.ogg",
+   "commons": "De-nichts.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14866,
+   "page": "https://commons.wikimedia.org/wiki/File:De-nichts.ogg"
+  },
+  {
+   "word": "beschreiben",
+   "file": "de-a2-24-beschreiben.ogg",
+   "commons": "De-beschreiben.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14190,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beschreiben.ogg"
+  }
+ ]
+}

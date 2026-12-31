@@ -1,0 +1,142 @@
+{
+ "lesson": "b1-05",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-05/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-05/",
+ "words": [
+  {
+   "word": "personality",
+   "tts": true
+  },
+  {
+   "word": "generous",
+   "file": "en-b1-05-generous.ogg",
+   "commons": "En-us-generous.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14288,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-generous.ogg"
+  },
+  {
+   "word": "selfish",
+   "file": "en-b1-05-selfish.ogg",
+   "commons": "En-us-selfish.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13488,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-selfish.ogg"
+  },
+  {
+   "word": "honest",
+   "file": "en-b1-05-honest.ogg",
+   "commons": "En-us-honest.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 16481,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-honest.ogg"
+  },
+  {
+   "word": "shy",
+   "file": "en-b1-05-shy.ogg",
+   "commons": "En-us-shy.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12994,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-shy.ogg"
+  },
+  {
+   "word": "confident",
+   "file": "en-b1-05-confident.ogg",
+   "commons": "En-us-confident.ogg",
+   "artist": "TreeMama",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17918,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-confident.ogg"
+  },
+  {
+   "word": "patient",
+   "file": "en-b1-05-patient.ogg",
+   "commons": "En-us-patient.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13589,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-patient.ogg"
+  },
+  {
+   "word": "stubborn",
+   "file": "en-b1-05-stubborn.ogg",
+   "commons": "En-us-stubborn.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10573,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-stubborn.ogg"
+  },
+  {
+   "word": "reliable",
+   "file": "en-b1-05-reliable.ogg",
+   "commons": "En-us-reliable.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13007,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-reliable.ogg"
+  },
+  {
+   "word": "ambitious",
+   "file": "en-b1-05-ambitious.ogg",
+   "commons": "En-us-ambitious.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 35823,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ambitious.ogg"
+  },
+  {
+   "word": "polite",
+   "tts": true
+  },
+  {
+   "word": "rude",
+   "file": "en-b1-05-rude.ogg",
+   "commons": "En-us-rude.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12285,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-rude.ogg"
+  },
+  {
+   "word": "sensible",
+   "file": "en-b1-05-sensible.ogg",
+   "commons": "En-us-sensible.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14067,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sensible.ogg"
+  },
+  {
+   "word": "cheerful",
+   "file": "en-b1-05-cheerful.ogg",
+   "commons": "En-us-cheerful.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13084,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cheerful.ogg"
+  },
+  {
+   "word": "lazy",
+   "file": "en-b1-05-lazy.ogg",
+   "commons": "En-us-lazy.ogg",
+   "artist": "No machine-readable author provided. Neoglitch assumed (based on copyr",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13914,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lazy.ogg"
+  },
+  {
+   "word": "trust",
+   "file": "en-b1-05-trust.ogg",
+   "commons": "En-us-trust.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12735,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-trust.ogg"
+  }
+ ]
+}

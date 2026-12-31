@@ -1,0 +1,117 @@
+{
+ "lesson": "b2-04",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-04/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-04/",
+ "words": [
+  {
+   "word": "renovate",
+   "tts": true
+  },
+  {
+   "word": "repair",
+   "file": "en-b2-04-repair.ogg",
+   "commons": "En-us-repair.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25957,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-repair.ogg"
+  },
+  {
+   "word": "maintain",
+   "file": "en-b2-04-maintain.ogg",
+   "commons": "En-us-maintain.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14463,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-maintain.ogg"
+  },
+  {
+   "word": "install",
+   "tts": true
+  },
+  {
+   "word": "leak",
+   "file": "en-b2-04-leak.ogg",
+   "commons": "En-us-leak.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 11801,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-leak.ogg"
+  },
+  {
+   "word": "plumber",
+   "tts": true
+  },
+  {
+   "word": "electrician",
+   "tts": true
+  },
+  {
+   "word": "builder",
+   "tts": true
+  },
+  {
+   "word": "estimate",
+   "tts": true
+  },
+  {
+   "word": "damage",
+   "file": "en-b2-04-damage.ogg",
+   "commons": "En-us-damage.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17113,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-damage.ogg"
+  },
+  {
+   "word": "equipment",
+   "file": "en-b2-04-equipment.ogg",
+   "commons": "En-us-equipment.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15143,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-equipment.ogg"
+  },
+  {
+   "word": "tool",
+   "tts": true
+  },
+  {
+   "word": "inspect",
+   "file": "en-b2-04-inspect.ogg",
+   "commons": "En-us-inspect.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14305,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-inspect.ogg"
+  },
+  {
+   "word": "supply",
+   "file": "en-b2-04-supply.ogg",
+   "commons": "En-us-supply.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13340,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-supply.ogg"
+  },
+  {
+   "word": "deliver",
+   "file": "en-b2-04-deliver.ogg",
+   "commons": "En-us-deliver.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13431,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-deliver.ogg"
+  },
+  {
+   "word": "construction",
+   "file": "en-b2-04-construction.ogg",
+   "commons": "En-us-construction.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15063,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-construction.ogg"
+  }
+ ]
+}

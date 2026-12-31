@@ -1,0 +1,314 @@
+{
+ "lesson": "b1-07",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-07/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-07/",
+ "words": [
+  {
+   "word": "Plastik",
+   "file": "de-b1-07-plastik.ogg",
+   "commons": "De-Plastik.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14474,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Plastik.ogg"
+  },
+  {
+   "word": "Umwelt",
+   "file": "de-b1-07-umwelt.ogg",
+   "commons": "De-Umwelt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14914,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umwelt.ogg"
+  },
+  {
+   "word": "Natur",
+   "file": "de-b1-07-natur.ogg",
+   "commons": "De-Natur.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11692,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Natur.ogg"
+  },
+  {
+   "word": "Gas",
+   "file": "de-b1-07-gas.ogg",
+   "commons": "De-Gas.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15855,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gas.ogg"
+  },
+  {
+   "word": "Plastiktüte",
+   "file": "de-b1-07-plastikt-te.ogg",
+   "commons": "De-Plastiktüte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17726,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Plastikt%C3%BCte.ogg"
+  },
+  {
+   "word": "Dose",
+   "file": "de-b1-07-dose.ogg",
+   "commons": "De-Dose.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13608,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dose.ogg"
+  },
+  {
+   "word": "Folge",
+   "file": "de-b1-07-folge.ogg",
+   "commons": "De-Folge.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14467,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Folge.ogg"
+  },
+  {
+   "word": "retten",
+   "file": "de-b1-07-retten.ogg",
+   "commons": "De-retten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14764,
+   "page": "https://commons.wikimedia.org/wiki/File:De-retten.ogg"
+  },
+  {
+   "word": "Umweltschutz",
+   "file": "de-b1-07-umweltschutz.ogg",
+   "commons": "De-Umweltschutz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19831,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umweltschutz.ogg"
+  },
+  {
+   "word": "Umweltverschmutzung",
+   "file": "de-b1-07-umweltverschmutzung.ogg",
+   "commons": "De-Umweltverschmutzung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21765,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umweltverschmutzung.ogg"
+  },
+  {
+   "word": "Klima",
+   "file": "de-b1-07-klima.ogg",
+   "commons": "De-Klima.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15771,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Klima.ogg"
+  },
+  {
+   "word": "Klimawandel",
+   "file": "de-b1-07-klimawandel.ogg",
+   "commons": "De-Klimawandel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19346,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Klimawandel.ogg"
+  },
+  {
+   "word": "Recycling",
+   "file": "de-b1-07-recycling.ogg",
+   "commons": "De-Recycling.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20134,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Recycling.ogg"
+  },
+  {
+   "word": "Batterie",
+   "file": "de-b1-07-batterie.ogg",
+   "commons": "De-Batterie.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12570,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Batterie.ogg"
+  },
+  {
+   "word": "Rohstoff",
+   "file": "de-b1-07-rohstoff.ogg",
+   "commons": "De-Rohstoff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17667,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rohstoff.ogg"
+  },
+  {
+   "word": "Landschaft",
+   "file": "de-b1-07-landschaft.ogg",
+   "commons": "De-Landschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20231,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Landschaft.ogg"
+  },
+  {
+   "word": "Tal",
+   "file": "de-b1-07-tal.ogg",
+   "commons": "De-Tal.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15143,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tal.ogg"
+  },
+  {
+   "word": "Bach",
+   "file": "de-b1-07-bach.ogg",
+   "commons": "De-Bach.ogg",
+   "artist": "Hans-Joachim Fröde; alias Acf; native speaker",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9275,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bach.ogg"
+  },
+  {
+   "word": "Überschwemmung",
+   "file": "de-b1-07-berschwemmung.ogg",
+   "commons": "De-Überschwemmung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14883,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cberschwemmung.ogg"
+  },
+  {
+   "word": "Kälte",
+   "file": "de-b1-07-k-lte.ogg",
+   "commons": "De-Kälte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18307,
+   "page": "https://commons.wikimedia.org/wiki/File:De-K%C3%A4lte.ogg"
+  },
+  {
+   "word": "Blitz",
+   "file": "de-b1-07-blitz.ogg",
+   "commons": "De-Blitz.ogg",
+   "artist": "Hans-Joachim Fröde; alias Acf; native speaker",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14641,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Blitz.ogg"
+  },
+  {
+   "word": "Erdbeben",
+   "file": "de-b1-07-erdbeben.ogg",
+   "commons": "De-Erdbeben.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19352,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erdbeben.ogg"
+  },
+  {
+   "word": "Landwirtschaft",
+   "file": "de-b1-07-landwirtschaft.ogg",
+   "commons": "De-Landwirtschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15942,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Landwirtschaft.ogg"
+  },
+  {
+   "word": "Feld",
+   "file": "de-b1-07-feld.ogg",
+   "commons": "De-Feld.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13202,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Feld.ogg"
+  },
+  {
+   "word": "Biene",
+   "file": "de-b1-07-biene.ogg",
+   "commons": "De-Biene.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15253,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Biene.ogg"
+  },
+  {
+   "word": "Grad",
+   "file": "de-b1-07-grad.ogg",
+   "commons": "De-Grad.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16861,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grad.ogg"
+  },
+  {
+   "word": "Verbrauch",
+   "file": "de-b1-07-verbrauch.ogg",
+   "commons": "De-Verbrauch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17924,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verbrauch.ogg"
+  },
+  {
+   "word": "zerstören",
+   "file": "de-b1-07-zerst-ren.ogg",
+   "commons": "De-zerstören.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13411,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zerst%C3%B6ren.ogg"
+  },
+  {
+   "word": "trennen",
+   "file": "de-b1-07-trennen.ogg",
+   "commons": "De-trennen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10829,
+   "page": "https://commons.wikimedia.org/wiki/File:De-trennen.ogg"
+  },
+  {
+   "word": "sinken",
+   "file": "de-b1-07-sinken.ogg",
+   "commons": "De-sinken.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10410,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sinken.ogg"
+  },
+  {
+   "word": "brennen",
+   "file": "de-b1-07-brennen.ogg",
+   "commons": "De-brennen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14213,
+   "page": "https://commons.wikimedia.org/wiki/File:De-brennen.ogg"
+  },
+  {
+   "word": "heizen",
+   "file": "de-b1-07-heizen.ogg",
+   "commons": "De-heizen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15866,
+   "page": "https://commons.wikimedia.org/wiki/File:De-heizen.ogg"
+  },
+  {
+   "word": "schmutzig",
+   "file": "de-b1-07-schmutzig.ogg",
+   "commons": "De-schmutzig.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16062,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schmutzig.ogg"
+  },
+  {
+   "word": "sonnig",
+   "file": "de-b1-07-sonnig.ogg",
+   "commons": "De-sonnig.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17325,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sonnig.ogg"
+  }
+ ]
+}

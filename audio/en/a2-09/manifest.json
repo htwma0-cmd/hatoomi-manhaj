@@ -1,0 +1,142 @@
+{
+ "lesson": "a2-09",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-09/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-09/",
+ "words": [
+  {
+   "word": "pollution",
+   "file": "en-a2-09-pollution.ogg",
+   "commons": "En-uk-pollution.ogg",
+   "artist": "Association Shtooka, Judith Franck",
+   "license": "CC BY 3.0 us",
+   "bytes": 17030,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-pollution.ogg"
+  },
+  {
+   "word": "plastic",
+   "file": "en-a2-09-plastic.ogg",
+   "commons": "En-us-plastic.ogg",
+   "artist": "Jelkner",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16917,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-plastic.ogg"
+  },
+  {
+   "word": "recycle",
+   "tts": true
+  },
+  {
+   "word": "waste",
+   "file": "en-a2-09-waste.ogg",
+   "commons": "En-us-waste.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18066,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-waste.ogg"
+  },
+  {
+   "word": "rubbish",
+   "file": "en-a2-09-rubbish.ogg",
+   "commons": "En-us-rubbish.ogg",
+   "artist": "BirdHopper",
+   "license": "CC BY-SA 4.0",
+   "bytes": 25333,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-rubbish.ogg"
+  },
+  {
+   "word": "planet",
+   "file": "en-a2-09-planet.ogg",
+   "commons": "En-us-planet.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12678,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-planet.ogg"
+  },
+  {
+   "word": "energy",
+   "file": "en-a2-09-energy.ogg",
+   "commons": "En-us-energy.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13567,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-energy.ogg"
+  },
+  {
+   "word": "save",
+   "file": "en-a2-09-save.ogg",
+   "commons": "En-us-save.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12457,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-save.ogg"
+  },
+  {
+   "word": "protect",
+   "file": "en-a2-09-protect.ogg",
+   "commons": "En-us-protect.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11585,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-protect.ogg"
+  },
+  {
+   "word": "nature",
+   "file": "en-a2-09-nature.ogg",
+   "commons": "En-us-nature.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11004,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-nature.ogg"
+  },
+  {
+   "word": "plant",
+   "file": "en-a2-09-plant.ogg",
+   "commons": "En-us-plant.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10867,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-plant.ogg"
+  },
+  {
+   "word": "air",
+   "file": "en-a2-09-air.ogg",
+   "commons": "En-us-air.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13733,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-air.ogg"
+  },
+  {
+   "word": "clean",
+   "file": "en-a2-09-clean.ogg",
+   "commons": "En-us-clean.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14419,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-clean.ogg"
+  },
+  {
+   "word": "heat",
+   "file": "en-a2-09-heat.ogg",
+   "commons": "En-us-heat.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13966,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-heat.ogg"
+  },
+  {
+   "word": "melt",
+   "file": "en-a2-09-melt.ogg",
+   "commons": "En-us-melt.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13067,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-melt.ogg"
+  },
+  {
+   "word": "turn off",
+   "tts": true
+  }
+ ]
+}

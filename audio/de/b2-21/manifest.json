@@ -1,0 +1,295 @@
+{
+ "lesson": "b2-21",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-21/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-21/",
+ "words": [
+  {
+   "word": "Gipfel",
+   "file": "de-b2-21-gipfel.ogg",
+   "commons": "De-Gipfel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16578,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gipfel.ogg"
+  },
+  {
+   "word": "empfehlen",
+   "file": "de-b2-21-empfehlen.ogg",
+   "commons": "De-empfehlen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20621,
+   "page": "https://commons.wikimedia.org/wiki/File:De-empfehlen.ogg"
+  },
+  {
+   "word": "Wasserfall",
+   "file": "de-b2-21-wasserfall.ogg",
+   "commons": "De-Wasserfall.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18583,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wasserfall.ogg"
+  },
+  {
+   "word": "Bordkarte",
+   "file": "de-b2-21-bordkarte.ogg",
+   "commons": "De-Bordkarte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19304,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bordkarte.ogg"
+  },
+  {
+   "word": "Übergepäck",
+   "file": "de-b2-21-bergep-ck.ogg",
+   "commons": "De-Übergepäck.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19370,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cbergep%C3%A4ck.ogg"
+  },
+  {
+   "word": "Fundbüro",
+   "file": "de-b2-21-fundb-ro.ogg",
+   "commons": "De-Fundbüro.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18153,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fundb%C3%BCro.ogg"
+  },
+  {
+   "word": "Einreise",
+   "file": "de-b2-21-einreise.ogg",
+   "commons": "De-Einreise.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18190,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einreise.ogg"
+  },
+  {
+   "word": "Aufenthalt",
+   "file": "de-b2-21-aufenthalt.ogg",
+   "commons": "De-Aufenthalt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16805,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Aufenthalt.ogg"
+  },
+  {
+   "word": "Gastgeber",
+   "file": "de-b2-21-gastgeber.ogg",
+   "commons": "De-Gastgeber.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20496,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gastgeber.ogg"
+  },
+  {
+   "word": "Gastfreundschaft",
+   "file": "de-b2-21-gastfreundschaft.ogg",
+   "commons": "De-Gastfreundschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21572,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gastfreundschaft.ogg"
+  },
+  {
+   "word": "Verständigung",
+   "file": "de-b2-21-verst-ndigung.ogg",
+   "commons": "De-Verständigung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21216,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verst%C3%A4ndigung.ogg"
+  },
+  {
+   "word": "Anzahlung",
+   "file": "de-b2-21-anzahlung.ogg",
+   "commons": "De-Anzahlung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16303,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anzahlung.ogg"
+  },
+  {
+   "word": "Zuschlag",
+   "file": "de-b2-21-zuschlag.ogg",
+   "commons": "De-Zuschlag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14936,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zuschlag.ogg"
+  },
+  {
+   "word": "Ausstattung",
+   "file": "de-b2-21-ausstattung.ogg",
+   "commons": "De-Ausstattung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16866,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausstattung.ogg"
+  },
+  {
+   "word": "Gebirge",
+   "file": "de-b2-21-gebirge.ogg",
+   "commons": "De-Gebirge.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13728,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gebirge.ogg"
+  },
+  {
+   "word": "Wegweiser",
+   "file": "de-b2-21-wegweiser.ogg",
+   "commons": "De-Wegweiser.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21753,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wegweiser.ogg"
+  },
+  {
+   "word": "Hinflug",
+   "file": "de-b2-21-hinflug.ogg",
+   "commons": "De-Hinflug.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18075,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hinflug.ogg"
+  },
+  {
+   "word": "Schiene",
+   "file": "de-b2-21-schiene.ogg",
+   "commons": "De-Schiene.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12694,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schiene.ogg"
+  },
+  {
+   "word": "Abkürzung",
+   "file": "de-b2-21-abk-rzung.ogg",
+   "commons": "De-Abkürzung.ogg",
+   "artist": "Arnim Faryn",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15828,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abk%C3%BCrzung.ogg"
+  },
+  {
+   "word": "Bußgeld",
+   "file": "de-b2-21-bu-geld.ogg",
+   "commons": "De-Bußgeld.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16472,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bu%C3%9Fgeld.ogg"
+  },
+  {
+   "word": "Bauwerk",
+   "file": "de-b2-21-bauwerk.ogg",
+   "commons": "De-Bauwerk.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15118,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bauwerk.ogg"
+  },
+  {
+   "word": "Umleitung",
+   "file": "de-b2-21-umleitung.ogg",
+   "commons": "De-Umleitung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17642,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umleitung.ogg"
+  },
+  {
+   "word": "sich aufhalten",
+   "tts": true
+  },
+  {
+   "word": "einchecken",
+   "file": "de-b2-21-einchecken.ogg",
+   "commons": "De-einchecken.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20330,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einchecken.ogg"
+  },
+  {
+   "word": "überqueren",
+   "file": "de-b2-21-berqueren.ogg",
+   "commons": "De-überqueren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18283,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCberqueren.ogg"
+  },
+  {
+   "word": "sich zurechtfinden",
+   "tts": true
+  },
+  {
+   "word": "unterbringen",
+   "file": "de-b2-21-unterbringen.ogg",
+   "commons": "De-unterbringen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21042,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unterbringen.ogg"
+  },
+  {
+   "word": "ausweichen",
+   "file": "de-b2-21-ausweichen.ogg",
+   "commons": "De-ausweichen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15775,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ausweichen.ogg"
+  },
+  {
+   "word": "malerisch",
+   "file": "de-b2-21-malerisch.ogg",
+   "commons": "De-malerisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17709,
+   "page": "https://commons.wikimedia.org/wiki/File:De-malerisch.ogg"
+  },
+  {
+   "word": "erholsam",
+   "file": "de-b2-21-erholsam.ogg",
+   "commons": "De-erholsam.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17225,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erholsam.ogg"
+  },
+  {
+   "word": "beeindruckend",
+   "file": "de-b2-21-beeindruckend.ogg",
+   "commons": "De-beeindruckend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20598,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beeindruckend.ogg"
+  },
+  {
+   "word": "reibungslos",
+   "file": "de-b2-21-reibungslos.ogg",
+   "commons": "De-reibungslos.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21763,
+   "page": "https://commons.wikimedia.org/wiki/File:De-reibungslos.ogg"
+  },
+  {
+   "word": "gastfreundlich",
+   "file": "de-b2-21-gastfreundlich.ogg",
+   "commons": "De-gastfreundlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19378,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gastfreundlich.ogg"
+  }
+ ]
+}

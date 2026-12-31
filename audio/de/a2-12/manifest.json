@@ -1,0 +1,102 @@
+{
+ "lesson": "a2-12",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-12/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-12/",
+ "words": [
+  {
+   "word": "Traumberuf",
+   "file": "de-a2-12-traumberuf.ogg",
+   "commons": "De-Traumberuf.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16741,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Traumberuf.ogg"
+  },
+  {
+   "word": "verdienen",
+   "file": "de-a2-12-verdienen.ogg",
+   "commons": "De-verdienen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21288,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verdienen.ogg"
+  },
+  {
+   "word": "Abteilung",
+   "file": "de-a2-12-abteilung.ogg",
+   "commons": "De-Abteilung.ogg",
+   "artist": "No machine-readable author provided. Zylinder~commonswiki assumed (bas",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18675,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abteilung.ogg"
+  },
+  {
+   "word": "verbinden",
+   "file": "de-a2-12-verbinden.ogg",
+   "commons": "De-verbinden.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 24385,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verbinden.ogg"
+  },
+  {
+   "word": "zurückrufen",
+   "file": "de-a2-12-zur-ckrufen.ogg",
+   "commons": "De-zurückrufen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19416,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zur%C3%BCckrufen.ogg"
+  },
+  {
+   "word": "eine Nachricht hinterlassen",
+   "tts": true
+  },
+  {
+   "word": "besetzt",
+   "file": "de-a2-12-besetzt.ogg",
+   "commons": "De-besetzt.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11896,
+   "page": "https://commons.wikimedia.org/wiki/File:De-besetzt.ogg"
+  },
+  {
+   "word": "vereinbaren",
+   "file": "de-a2-12-vereinbaren.ogg",
+   "commons": "De-vereinbaren.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13390,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vereinbaren.ogg"
+  },
+  {
+   "word": "verantwortlich",
+   "file": "de-a2-12-verantwortlich.ogg",
+   "commons": "De-verantwortlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18860,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verantwortlich.ogg"
+  },
+  {
+   "word": "Zukunft",
+   "file": "de-a2-12-zukunft.ogg",
+   "commons": "De-Zukunft.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19637,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zukunft.ogg"
+  },
+  {
+   "word": "vielleicht",
+   "file": "de-a2-12-vielleicht.ogg",
+   "commons": "De-vielleicht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16842,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vielleicht.ogg"
+  }
+ ]
+}

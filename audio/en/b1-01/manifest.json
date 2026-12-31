@@ -1,0 +1,122 @@
+{
+ "lesson": "b1-01",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-01/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-01/",
+ "words": [
+  {
+   "word": "employee",
+   "file": "en-b1-01-employee.ogg",
+   "commons": "En-us-employee.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13877,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-employee.ogg"
+  },
+  {
+   "word": "employer",
+   "tts": true
+  },
+  {
+   "word": "apply",
+   "file": "en-b1-01-apply.ogg",
+   "commons": "En-us-apply.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13404,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-apply.ogg"
+  },
+  {
+   "word": "interview",
+   "file": "en-b1-01-interview.ogg",
+   "commons": "En-us-interview.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13754,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-interview.ogg"
+  },
+  {
+   "word": "salary",
+   "file": "en-b1-01-salary.ogg",
+   "commons": "En-us-salary.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12742,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-salary.ogg"
+  },
+  {
+   "word": "contract",
+   "file": "en-b1-01-contract.ogg",
+   "commons": "En-uk-contract.ogg",
+   "artist": "No machine-readable author provided. Tomhannen assumed (based on copyr",
+   "license": "Public domain",
+   "bytes": 24662,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-contract.ogg"
+  },
+  {
+   "word": "qualification",
+   "tts": true
+  },
+  {
+   "word": "part-time",
+   "tts": true
+  },
+  {
+   "word": "hire",
+   "file": "en-b1-01-hire.ogg",
+   "commons": "En-us-hire.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12255,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hire.ogg"
+  },
+  {
+   "word": "resign",
+   "tts": true
+  },
+  {
+   "word": "promotion",
+   "file": "en-b1-01-promotion.ogg",
+   "commons": "En-us-promotion.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 41671,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-promotion.ogg"
+  },
+  {
+   "word": "responsible",
+   "file": "en-b1-01-responsible.ogg",
+   "commons": "En-us-responsible.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13778,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-responsible.ogg"
+  },
+  {
+   "word": "training",
+   "file": "en-b1-01-training.ogg",
+   "commons": "En-us-training.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11541,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-training.ogg"
+  },
+  {
+   "word": "department",
+   "file": "en-b1-01-department.ogg",
+   "commons": "En-us-department.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15093,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-department.ogg"
+  },
+  {
+   "word": "overtime",
+   "tts": true
+  },
+  {
+   "word": "unemployed",
+   "tts": true
+  }
+ ]
+}

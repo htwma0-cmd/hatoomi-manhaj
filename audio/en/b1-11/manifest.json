@@ -1,0 +1,127 @@
+{
+ "lesson": "b1-11",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-11/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-11/",
+ "words": [
+  {
+   "word": "emotion",
+   "tts": true
+  },
+  {
+   "word": "proud",
+   "file": "en-b1-11-proud.ogg",
+   "commons": "En-us-proud.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10824,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-proud.ogg"
+  },
+  {
+   "word": "jealous",
+   "file": "en-b1-11-jealous.ogg",
+   "commons": "En-us-jealous.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14909,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-jealous.ogg"
+  },
+  {
+   "word": "embarrassed",
+   "tts": true
+  },
+  {
+   "word": "disappointed",
+   "file": "en-b1-11-disappointed.ogg",
+   "commons": "En-us-disappointed.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16444,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-disappointed.ogg"
+  },
+  {
+   "word": "grateful",
+   "file": "en-b1-11-grateful.ogg",
+   "commons": "En-us-grateful.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14075,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-grateful.ogg"
+  },
+  {
+   "word": "lonely",
+   "file": "en-b1-11-lonely.ogg",
+   "commons": "En-us-lonely.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12842,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lonely.ogg"
+  },
+  {
+   "word": "relieved",
+   "file": "en-b1-11-relieved.ogg",
+   "commons": "En-us-relieved.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14589,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-relieved.ogg"
+  },
+  {
+   "word": "argue",
+   "file": "en-b1-11-argue.ogg",
+   "commons": "En-us-argue.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13053,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-argue.ogg"
+  },
+  {
+   "word": "apologise",
+   "tts": true
+  },
+  {
+   "word": "forgive",
+   "file": "en-b1-11-forgive.ogg",
+   "commons": "En-us-forgive.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13317,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-forgive.ogg"
+  },
+  {
+   "word": "support",
+   "file": "en-b1-11-support.ogg",
+   "commons": "En-us-support.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12622,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-support.ogg"
+  },
+  {
+   "word": "friendship",
+   "file": "en-b1-11-friendship.ogg",
+   "commons": "En-us-friendship.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13826,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-friendship.ogg"
+  },
+  {
+   "word": "encourage",
+   "file": "en-b1-11-encourage.ogg",
+   "commons": "En-us-encourage.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20884,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-encourage.ogg"
+  },
+  {
+   "word": "upset",
+   "tts": true
+  },
+  {
+   "word": "respect",
+   "tts": true
+  }
+ ]
+}

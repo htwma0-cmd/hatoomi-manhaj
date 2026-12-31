@@ -1,0 +1,170 @@
+{
+ "lesson": "a1-24",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-24/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-24/",
+ "words": [
+  {
+   "word": "Wetter",
+   "file": "de-a1-24-wetter.ogg",
+   "commons": "De-Wetter.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13860,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wetter.ogg"
+  },
+  {
+   "word": "Regen",
+   "file": "de-a1-24-regen.ogg",
+   "commons": "De-Regen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14042,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Regen.ogg"
+  },
+  {
+   "word": "Schnee",
+   "file": "de-a1-24-schnee.ogg",
+   "commons": "De-Schnee.ogg",
+   "artist": "No machine-readable author provided. S.~commonswiki assumed (based on",
+   "license": "Public domain",
+   "bytes": 15042,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schnee.ogg"
+  },
+  {
+   "word": "Wind",
+   "file": "de-a1-24-wind.ogg",
+   "commons": "De-Wind.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13461,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wind.ogg"
+  },
+  {
+   "word": "Wolke",
+   "file": "de-a1-24-wolke.ogg",
+   "commons": "De-Wolke.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17155,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wolke.ogg"
+  },
+  {
+   "word": "Gewitter",
+   "file": "de-a1-24-gewitter.ogg",
+   "commons": "De-Gewitter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14402,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gewitter.ogg"
+  },
+  {
+   "word": "Himmel",
+   "file": "de-a1-24-himmel.ogg",
+   "commons": "De-Himmel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14480,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Himmel.ogg"
+  },
+  {
+   "word": "warm",
+   "file": "de-a1-24-warm.ogg",
+   "commons": "De-warm.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12955,
+   "page": "https://commons.wikimedia.org/wiki/File:De-warm.ogg"
+  },
+  {
+   "word": "kalt",
+   "file": "de-a1-24-kalt.ogg",
+   "commons": "De-kalt.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10592,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kalt.ogg"
+  },
+  {
+   "word": "heiß",
+   "file": "de-a1-24-hei.ogg",
+   "commons": "De-heiß.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10822,
+   "page": "https://commons.wikimedia.org/wiki/File:De-hei%C3%9F.ogg"
+  },
+  {
+   "word": "Luft",
+   "file": "de-a1-24-luft.ogg",
+   "commons": "De-Luft.ogg",
+   "artist": "Sebastian Negraszus",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11044,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Luft.ogg"
+  },
+  {
+   "word": "Mond",
+   "file": "de-a1-24-mond.ogg",
+   "commons": "De-Mond.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16259,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mond.ogg"
+  },
+  {
+   "word": "Stern",
+   "file": "de-a1-24-stern.ogg",
+   "commons": "De-Stern.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11090,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stern.ogg"
+  },
+  {
+   "word": "regnen",
+   "file": "de-a1-24-regnen.ogg",
+   "commons": "De-regnen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11815,
+   "page": "https://commons.wikimedia.org/wiki/File:De-regnen.ogg"
+  },
+  {
+   "word": "scheinen",
+   "file": "de-a1-24-scheinen.ogg",
+   "commons": "De-scheinen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19226,
+   "page": "https://commons.wikimedia.org/wiki/File:De-scheinen.ogg"
+  },
+  {
+   "word": "Grad",
+   "file": "de-a1-24-grad.ogg",
+   "commons": "De-Grad.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16861,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grad.ogg"
+  },
+  {
+   "word": "Postkarte",
+   "file": "de-a1-24-postkarte.ogg",
+   "commons": "De-Postkarte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18436,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Postkarte.ogg"
+  },
+  {
+   "word": "letzt-",
+   "file": "de-a1-24-letzt.ogg",
+   "commons": "De-letzt-.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16056,
+   "page": "https://commons.wikimedia.org/wiki/File:De-letzt-.ogg"
+  }
+ ]
+}

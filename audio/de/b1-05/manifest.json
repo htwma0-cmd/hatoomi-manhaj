@@ -1,0 +1,295 @@
+{
+ "lesson": "b1-05",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-05/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-05/",
+ "words": [
+  {
+   "word": "Schlaf",
+   "file": "de-b1-05-schlaf.ogg",
+   "commons": "De-Schlaf.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14949,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schlaf.ogg"
+  },
+  {
+   "word": "Gesundheit",
+   "file": "de-b1-05-gesundheit.ogg",
+   "commons": "De-Gesundheit.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25956,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gesundheit.ogg"
+  },
+  {
+   "word": "Leber",
+   "file": "de-b1-05-leber.ogg",
+   "commons": "De-Leber.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15207,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Leber.ogg"
+  },
+  {
+   "word": "sich fühlen",
+   "tts": true
+  },
+  {
+   "word": "Allergie",
+   "file": "de-b1-05-allergie.ogg",
+   "commons": "De-Allergie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15364,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Allergie.ogg"
+  },
+  {
+   "word": "Infektion",
+   "file": "de-b1-05-infektion.ogg",
+   "commons": "De-Infektion.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18876,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Infektion.ogg"
+  },
+  {
+   "word": "Virus",
+   "file": "de-b1-05-virus.ogg",
+   "commons": "De-Virus.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12974,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Virus.ogg"
+  },
+  {
+   "word": "Bakterie",
+   "file": "de-b1-05-bakterie.ogg",
+   "commons": "De-Bakterie.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23540,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bakterie.ogg"
+  },
+  {
+   "word": "Entzündung",
+   "file": "de-b1-05-entz-ndung.ogg",
+   "commons": "De-Entzündung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16113,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Entz%C3%BCndung.ogg"
+  },
+  {
+   "word": "Verletzung",
+   "file": "de-b1-05-verletzung.ogg",
+   "commons": "De-Verletzung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14616,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verletzung.ogg"
+  },
+  {
+   "word": "Notfall",
+   "file": "de-b1-05-notfall.ogg",
+   "commons": "De-Notfall.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15274,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Notfall.ogg"
+  },
+  {
+   "word": "Notarzt",
+   "file": "de-b1-05-notarzt.ogg",
+   "commons": "De-Notarzt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15631,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Notarzt.ogg"
+  },
+  {
+   "word": "Praxis",
+   "file": "de-b1-05-praxis.ogg",
+   "commons": "De-Praxis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18251,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Praxis.ogg"
+  },
+  {
+   "word": "Behandlung",
+   "file": "de-b1-05-behandlung.ogg",
+   "commons": "De-Behandlung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18334,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Behandlung.ogg"
+  },
+  {
+   "word": "Spritze",
+   "file": "de-b1-05-spritze.ogg",
+   "commons": "De-Spritze.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17813,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Spritze.ogg"
+  },
+  {
+   "word": "Blutdruck",
+   "file": "de-b1-05-blutdruck.ogg",
+   "commons": "De-Blutdruck.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16259,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Blutdruck.ogg"
+  },
+  {
+   "word": "Ernährung",
+   "file": "de-b1-05-ern-hrung.ogg",
+   "commons": "De-Ernährung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19444,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ern%C3%A4hrung.ogg"
+  },
+  {
+   "word": "Fitnessstudio",
+   "file": "de-b1-05-fitnessstudio.ogg",
+   "commons": "De-Fitnessstudio.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20598,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fitnessstudio.ogg"
+  },
+  {
+   "word": "Diät",
+   "file": "de-b1-05-di-t.ogg",
+   "commons": "De-Diät.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18747,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Di%C3%A4t.ogg"
+  },
+  {
+   "word": "Knochen",
+   "file": "de-b1-05-knochen.ogg",
+   "commons": "De-Knochen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14229,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Knochen.ogg"
+  },
+  {
+   "word": "Gehirn",
+   "file": "de-b1-05-gehirn.ogg",
+   "commons": "De-Gehirn.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13678,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gehirn.ogg"
+  },
+  {
+   "word": "Brust",
+   "file": "de-b1-05-brust.ogg",
+   "commons": "De-Brust.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13510,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Brust.ogg"
+  },
+  {
+   "word": "Schwangerschaft",
+   "file": "de-b1-05-schwangerschaft.ogg",
+   "commons": "De-Schwangerschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16360,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schwangerschaft.ogg"
+  },
+  {
+   "word": "Raucher",
+   "file": "de-b1-05-raucher.ogg",
+   "commons": "De-Raucher.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17425,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Raucher.ogg"
+  },
+  {
+   "word": "untersuchen",
+   "file": "de-b1-05-untersuchen.ogg",
+   "commons": "De-untersuchen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 16981,
+   "page": "https://commons.wikimedia.org/wiki/File:De-untersuchen.ogg"
+  },
+  {
+   "word": "operieren",
+   "file": "de-b1-05-operieren.ogg",
+   "commons": "De-operieren.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20748,
+   "page": "https://commons.wikimedia.org/wiki/File:De-operieren.ogg"
+  },
+  {
+   "word": "sich verletzen",
+   "tts": true
+  },
+  {
+   "word": "atmen",
+   "file": "de-b1-05-atmen.ogg",
+   "commons": "De-atmen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13650,
+   "page": "https://commons.wikimedia.org/wiki/File:De-atmen.ogg"
+  },
+  {
+   "word": "zunehmen",
+   "file": "de-b1-05-zunehmen.ogg",
+   "commons": "De-zunehmen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 15056,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zunehmen.ogg"
+  },
+  {
+   "word": "trainieren",
+   "file": "de-b1-05-trainieren.ogg",
+   "commons": "De-trainieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17969,
+   "page": "https://commons.wikimedia.org/wiki/File:De-trainieren.ogg"
+  },
+  {
+   "word": "schwitzen",
+   "file": "de-b1-05-schwitzen.ogg",
+   "commons": "De-schwitzen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14880,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schwitzen.ogg"
+  },
+  {
+   "word": "schwanger",
+   "file": "de-b1-05-schwanger.ogg",
+   "commons": "De-schwanger.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12971,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schwanger.ogg"
+  },
+  {
+   "word": "gefährlich",
+   "file": "de-b1-05-gef-hrlich.ogg",
+   "commons": "De-gefährlich.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16202,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gef%C3%A4hrlich.ogg"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "lesson": "a2-05",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-05/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-05/",
+ "words": [
+  {
+   "word": "schnell",
+   "file": "de-a2-05-schnell.ogg",
+   "commons": "De-schnell.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16964,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schnell.ogg"
+  },
+  {
+   "word": "langsam",
+   "file": "de-a2-05-langsam.ogg",
+   "commons": "De-langsam.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18015,
+   "page": "https://commons.wikimedia.org/wiki/File:De-langsam.ogg"
+  },
+  {
+   "word": "schlecht",
+   "file": "de-a2-05-schlecht.ogg",
+   "commons": "De-schlecht.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14803,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schlecht.ogg"
+  },
+  {
+   "word": "hoch",
+   "file": "de-a2-05-hoch.ogg",
+   "commons": "De-hoch.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11687,
+   "page": "https://commons.wikimedia.org/wiki/File:De-hoch.ogg"
+  },
+  {
+   "word": "Handy",
+   "file": "de-a2-05-handy.ogg",
+   "commons": "De-Handy.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19284,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Handy.ogg"
+  },
+  {
+   "word": "Internet",
+   "file": "de-a2-05-internet.ogg",
+   "commons": "De-Internet.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17130,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Internet.ogg"
+  },
+  {
+   "word": "Nachricht",
+   "file": "de-a2-05-nachricht.ogg",
+   "commons": "De-Nachricht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17602,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachricht.ogg"
+  },
+  {
+   "word": "surfen",
+   "file": "de-a2-05-surfen.ogg",
+   "commons": "De-surfen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15070,
+   "page": "https://commons.wikimedia.org/wiki/File:De-surfen.ogg"
+  },
+  {
+   "word": "genauso … wie",
+   "tts": true
+  },
+  {
+   "word": "mehr",
+   "file": "de-a2-05-mehr.ogg",
+   "commons": "De-mehr.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13455,
+   "page": "https://commons.wikimedia.org/wiki/File:De-mehr.ogg"
+  },
+  {
+   "word": "weniger",
+   "file": "de-a2-05-weniger.ogg",
+   "commons": "De-weniger.ogg",
+   "artist": "Anhezu",
+   "license": "CC BY 3.0",
+   "bytes": 19290,
+   "page": "https://commons.wikimedia.org/wiki/File:De-weniger.ogg"
+  },
+  {
+   "word": "Vorteil",
+   "file": "de-a2-05-vorteil.ogg",
+   "commons": "De-Vorteil.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14191,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorteil.ogg"
+  },
+  {
+   "word": "Nachteil",
+   "file": "de-a2-05-nachteil.ogg",
+   "commons": "De-Nachteil.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16482,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachteil.ogg"
+  },
+  {
+   "word": "Werbung",
+   "file": "de-a2-05-werbung.ogg",
+   "commons": "De-Werbung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15686,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Werbung.ogg"
+  }
+ ]
+}

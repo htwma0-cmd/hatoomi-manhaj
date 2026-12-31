@@ -1,0 +1,224 @@
+{
+ "lesson": "a1-18",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-18/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-18/",
+ "words": [
+  {
+   "word": "Tisch",
+   "file": "de-a1-18-tisch.ogg",
+   "commons": "De-Tisch.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12607,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tisch.ogg"
+  },
+  {
+   "word": "Stuhl",
+   "file": "de-a1-18-stuhl.ogg",
+   "commons": "De-Stuhl.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14048,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stuhl.ogg"
+  },
+  {
+   "word": "Bett",
+   "file": "de-a1-18-bett.ogg",
+   "commons": "De-Bett.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12999,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bett.ogg"
+  },
+  {
+   "word": "Schrank",
+   "file": "de-a1-18-schrank.ogg",
+   "commons": "De-Schrank.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12546,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schrank.ogg"
+  },
+  {
+   "word": "Sofa",
+   "file": "de-a1-18-sofa.ogg",
+   "commons": "De-Sofa.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16121,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sofa.ogg"
+  },
+  {
+   "word": "Regal",
+   "file": "de-a1-18-regal.ogg",
+   "commons": "De-Regal.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16990,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Regal.ogg"
+  },
+  {
+   "word": "Lampe",
+   "file": "de-a1-18-lampe.ogg",
+   "commons": "De-Lampe.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14724,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lampe.ogg"
+  },
+  {
+   "word": "Teppich",
+   "file": "de-a1-18-teppich.ogg",
+   "commons": "De-Teppich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15698,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Teppich.ogg"
+  },
+  {
+   "word": "Spiegel",
+   "file": "de-a1-18-spiegel.ogg",
+   "commons": "De-Spiegel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18085,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Spiegel.ogg"
+  },
+  {
+   "word": "Herd",
+   "file": "de-a1-18-herd.ogg",
+   "commons": "De-Herd.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15280,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Herd.ogg"
+  },
+  {
+   "word": "Kühlschrank",
+   "file": "de-a1-18-k-hlschrank.ogg",
+   "commons": "De-Kühlschrank.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18479,
+   "page": "https://commons.wikimedia.org/wiki/File:De-K%C3%BChlschrank.ogg"
+  },
+  {
+   "word": "Waschmaschine",
+   "file": "de-a1-18-waschmaschine.ogg",
+   "commons": "De-Waschmaschine.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18654,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Waschmaschine.ogg"
+  },
+  {
+   "word": "Dusche",
+   "file": "de-a1-18-dusche.ogg",
+   "commons": "De-Dusche.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14607,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dusche.ogg"
+  },
+  {
+   "word": "Wand",
+   "file": "de-a1-18-wand.ogg",
+   "commons": "De-Wand.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15996,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wand.ogg"
+  },
+  {
+   "word": "Farbe",
+   "file": "de-a1-18-farbe.ogg",
+   "commons": "De-Farbe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14853,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Farbe.ogg"
+  },
+  {
+   "word": "groß",
+   "file": "de-a1-18-gro.ogg",
+   "commons": "De-groß.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18483,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gro%C3%9F.ogg"
+  },
+  {
+   "word": "klein",
+   "file": "de-a1-18-klein.ogg",
+   "commons": "De-klein.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15128,
+   "page": "https://commons.wikimedia.org/wiki/File:De-klein.ogg"
+  },
+  {
+   "word": "neu",
+   "file": "de-a1-18-neu.ogg",
+   "commons": "De-neu.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11152,
+   "page": "https://commons.wikimedia.org/wiki/File:De-neu.ogg"
+  },
+  {
+   "word": "alt",
+   "file": "de-a1-18-alt.ogg",
+   "commons": "De-alt.ogg",
+   "artist": "Oceancetaceen Alice Chodura",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21214,
+   "page": "https://commons.wikimedia.org/wiki/File:De-alt.ogg"
+  },
+  {
+   "word": "rot",
+   "file": "de-a1-18-rot.ogg",
+   "commons": "De-rot.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11063,
+   "page": "https://commons.wikimedia.org/wiki/File:De-rot.ogg"
+  },
+  {
+   "word": "blau",
+   "file": "de-a1-18-blau.ogg",
+   "commons": "De-blau.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11617,
+   "page": "https://commons.wikimedia.org/wiki/File:De-blau.ogg"
+  },
+  {
+   "word": "grün",
+   "file": "de-a1-18-gr-n.ogg",
+   "commons": "De-grün.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14688,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gr%C3%BCn.ogg"
+  },
+  {
+   "word": "weiß",
+   "file": "de-a1-18-wei.ogg",
+   "commons": "De-weiß.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14406,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wei%C3%9F.ogg"
+  },
+  {
+   "word": "schwarz",
+   "file": "de-a1-18-schwarz.ogg",
+   "commons": "De-schwarz.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11243,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schwarz.ogg"
+  }
+ ]
+}

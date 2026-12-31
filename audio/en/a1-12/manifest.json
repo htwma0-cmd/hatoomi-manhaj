@@ -1,0 +1,152 @@
+{
+ "lesson": "a1-12",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-12/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-12/",
+ "words": [
+  {
+   "word": "travel",
+   "file": "en-a1-12-travel.ogg",
+   "commons": "En-us-travel.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10506,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-travel.ogg"
+  },
+  {
+   "word": "trip",
+   "file": "en-a1-12-trip.ogg",
+   "commons": "En-us-trip.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10671,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-trip.ogg"
+  },
+  {
+   "word": "train",
+   "file": "en-a1-12-train.ogg",
+   "commons": "En-us-train.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10541,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-train.ogg"
+  },
+  {
+   "word": "plane",
+   "file": "en-a1-12-plane.ogg",
+   "commons": "En-us-plane.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11190,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-plane.ogg"
+  },
+  {
+   "word": "bus",
+   "file": "en-a1-12-bus.ogg",
+   "commons": "En-us-bus.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12995,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bus.ogg"
+  },
+  {
+   "word": "ticket",
+   "file": "en-a1-12-ticket.ogg",
+   "commons": "En-us-ticket.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10498,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ticket.ogg"
+  },
+  {
+   "word": "passport",
+   "file": "en-a1-12-passport.ogg",
+   "commons": "En-us-passport.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13891,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-passport.ogg"
+  },
+  {
+   "word": "hotel",
+   "file": "en-a1-12-hotel.ogg",
+   "commons": "En-us-hotel.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12135,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hotel.ogg"
+  },
+  {
+   "word": "beach",
+   "file": "en-a1-12-beach.ogg",
+   "commons": "En-us-beach.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11595,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-beach.ogg"
+  },
+  {
+   "word": "map",
+   "file": "en-a1-12-map.ogg",
+   "commons": "En-us-map.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13067,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-map.ogg"
+  },
+  {
+   "word": "photo",
+   "file": "en-a1-12-photo.ogg",
+   "commons": "En-us-photo.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11696,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-photo.ogg"
+  },
+  {
+   "word": "visit",
+   "file": "en-a1-12-visit.ogg",
+   "commons": "En-us-visit.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12478,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-visit.ogg"
+  },
+  {
+   "word": "stay",
+   "file": "en-a1-12-stay.ogg",
+   "commons": "En-us-stay.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12222,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-stay.ogg"
+  },
+  {
+   "word": "arrive",
+   "file": "en-a1-12-arrive.ogg",
+   "commons": "En-us-arrive.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13054,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-arrive.ogg"
+  },
+  {
+   "word": "leave",
+   "file": "en-a1-12-leave.ogg",
+   "commons": "En-us-leave.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11752,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-leave.ogg"
+  },
+  {
+   "word": "yesterday",
+   "file": "en-a1-12-yesterday.ogg",
+   "commons": "En-us-yesterday.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17791,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-yesterday.ogg"
+  }
+ ]
+}

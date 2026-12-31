@@ -1,0 +1,142 @@
+{
+ "lesson": "b2-10",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-10/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-10/",
+ "words": [
+  {
+   "word": "community",
+   "file": "en-b2-10-community.ogg",
+   "commons": "En-us-community.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11920,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-community.ogg"
+  },
+  {
+   "word": "volunteer",
+   "file": "en-b2-10-volunteer.ogg",
+   "commons": "En-us-volunteer.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15725,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-volunteer.ogg"
+  },
+  {
+   "word": "charity",
+   "file": "en-b2-10-charity.ogg",
+   "commons": "En-us-charity.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10401,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-charity.ogg"
+  },
+  {
+   "word": "poverty",
+   "file": "en-b2-10-poverty.ogg",
+   "commons": "En-us-poverty.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12910,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-poverty.ogg"
+  },
+  {
+   "word": "homeless",
+   "file": "en-b2-10-homeless.ogg",
+   "commons": "En-us-homeless.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13843,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-homeless.ogg"
+  },
+  {
+   "word": "equality",
+   "tts": true
+  },
+  {
+   "word": "diversity",
+   "file": "en-b2-10-diversity.ogg",
+   "commons": "En-uk-diversity.ogg",
+   "artist": "Bosola~commonswiki\n\nJimmy Breck-McKye",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15708,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-diversity.ogg"
+  },
+  {
+   "word": "minority",
+   "file": "en-b2-10-minority.ogg",
+   "commons": "En-us-minority.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 38348,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-minority.ogg"
+  },
+  {
+   "word": "citizen",
+   "file": "en-b2-10-citizen.ogg",
+   "commons": "En-us-citizen.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13606,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-citizen.ogg"
+  },
+  {
+   "word": "welfare",
+   "tts": true
+  },
+  {
+   "word": "elderly",
+   "file": "en-b2-10-elderly.ogg",
+   "commons": "En-us-elderly.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16518,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-elderly.ogg"
+  },
+  {
+   "word": "neighbourhood",
+   "file": "en-b2-10-neighbourhood.ogg",
+   "commons": "En-us-neighbourhood.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14273,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-neighbourhood.ogg"
+  },
+  {
+   "word": "contribute",
+   "file": "en-b2-10-contribute.ogg",
+   "commons": "En-us-contribute.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15119,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-contribute.ogg"
+  },
+  {
+   "word": "awareness",
+   "file": "en-b2-10-awareness.ogg",
+   "commons": "En-us-awareness.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14475,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-awareness.ogg"
+  },
+  {
+   "word": "campaign",
+   "file": "en-b2-10-campaign.ogg",
+   "commons": "En-us-campaign.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14669,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-campaign.ogg"
+  },
+  {
+   "word": "tackle",
+   "file": "en-b2-10-tackle.ogg",
+   "commons": "En-us-tackle.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21257,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-tackle.ogg"
+  }
+ ]
+}

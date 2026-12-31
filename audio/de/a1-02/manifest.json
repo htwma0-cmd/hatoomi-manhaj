@@ -1,0 +1,160 @@
+{
+ "lesson": "a1-02",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-02/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-02/",
+ "words": [
+  {
+   "word": "Sprache",
+   "file": "de-a1-02-sprache.ogg",
+   "commons": "De-Sprache.ogg",
+   "artist": "Edward Montgomery Harrington",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12618,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sprache.ogg"
+  },
+  {
+   "word": "Buchstabe",
+   "file": "de-a1-02-buchstabe.ogg",
+   "commons": "De-Buchstabe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14056,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Buchstabe.ogg"
+  },
+  {
+   "word": "Zahl",
+   "file": "de-a1-02-zahl.ogg",
+   "commons": "De-Zahl.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16834,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zahl.ogg"
+  },
+  {
+   "word": "Wort",
+   "file": "de-a1-02-wort.ogg",
+   "commons": "De-Wort.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12370,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wort.ogg"
+  },
+  {
+   "word": "Satz",
+   "tts": true
+  },
+  {
+   "word": "Frage",
+   "file": "de-a1-02-frage.ogg",
+   "commons": "De-Frage.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16932,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Frage.ogg"
+  },
+  {
+   "word": "Antwort",
+   "file": "de-a1-02-antwort.ogg",
+   "commons": "De-Antwort.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14330,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Antwort.ogg"
+  },
+  {
+   "word": "sprechen",
+   "file": "de-a1-02-sprechen.ogg",
+   "commons": "De-sprechen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21138,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sprechen.ogg"
+  },
+  {
+   "word": "wohnen",
+   "file": "de-a1-02-wohnen.ogg",
+   "commons": "De-wohnen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12730,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wohnen.ogg"
+  },
+  {
+   "word": "kommen",
+   "file": "de-a1-02-kommen.ogg",
+   "commons": "De-kommen.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10334,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kommen.ogg"
+  },
+  {
+   "word": "buchstabieren",
+   "file": "de-a1-02-buchstabieren.ogg",
+   "commons": "De-buchstabieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21186,
+   "page": "https://commons.wikimedia.org/wiki/File:De-buchstabieren.ogg"
+  },
+  {
+   "word": "Nummer",
+   "file": "de-a1-02-nummer.ogg",
+   "commons": "De-Nummer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17434,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nummer.ogg"
+  },
+  {
+   "word": "Vorname",
+   "file": "de-a1-02-vorname.ogg",
+   "commons": "De-Vorname.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18441,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorname.ogg"
+  },
+  {
+   "word": "Nachname",
+   "file": "de-a1-02-nachname.ogg",
+   "commons": "De-Nachname.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20264,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachname.ogg"
+  },
+  {
+   "word": "Land",
+   "file": "de-a1-02-land.ogg",
+   "commons": "De-Land.ogg",
+   "artist": "Pill",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10443,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Land.ogg"
+  },
+  {
+   "word": "Deutsch",
+   "file": "de-a1-02-deutsch.ogg",
+   "commons": "De-Deutsch.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11756,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Deutsch.ogg"
+  },
+  {
+   "word": "ein bisschen",
+   "tts": true
+  },
+  {
+   "word": "bitte",
+   "file": "de-a1-02-bitte.ogg",
+   "commons": "De-bitte.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14143,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bitte.ogg"
+  }
+ ]
+}

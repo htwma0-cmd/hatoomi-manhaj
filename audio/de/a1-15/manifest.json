@@ -1,0 +1,197 @@
+{
+ "lesson": "a1-15",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-15/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-15/",
+ "words": [
+  {
+   "word": "Kopf",
+   "file": "de-a1-15-kopf.ogg",
+   "commons": "De-Kopf.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14500,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kopf.ogg"
+  },
+  {
+   "word": "Auge",
+   "file": "de-a1-15-auge.ogg",
+   "commons": "De-Auge.ogg",
+   "artist": "Edward Montgomery Harrington",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10909,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Auge.ogg"
+  },
+  {
+   "word": "Ohr",
+   "file": "de-a1-15-ohr.ogg",
+   "commons": "De-Ohr.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10107,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ohr.ogg"
+  },
+  {
+   "word": "Nase",
+   "file": "de-a1-15-nase.ogg",
+   "commons": "De-Nase.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15678,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nase.ogg"
+  },
+  {
+   "word": "Mund",
+   "file": "de-a1-15-mund.ogg",
+   "commons": "De-Mund.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13616,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mund.ogg"
+  },
+  {
+   "word": "Zahn",
+   "file": "de-a1-15-zahn.ogg",
+   "commons": "De-Zahn.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13385,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zahn.ogg"
+  },
+  {
+   "word": "Hals",
+   "file": "de-a1-15-hals.ogg",
+   "commons": "De-Hals.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16252,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hals.ogg"
+  },
+  {
+   "word": "Arm",
+   "file": "de-a1-15-arm.ogg",
+   "commons": "De-Arm.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14321,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arm.ogg"
+  },
+  {
+   "word": "Hand",
+   "file": "de-a1-15-hand.ogg",
+   "commons": "De-Hand.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11908,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hand.ogg"
+  },
+  {
+   "word": "Finger",
+   "file": "de-a1-15-finger.ogg",
+   "commons": "De-Finger.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12152,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Finger.ogg"
+  },
+  {
+   "word": "Bein",
+   "file": "de-a1-15-bein.ogg",
+   "commons": "De-Bein.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11214,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bein.ogg"
+  },
+  {
+   "word": "Fuß",
+   "file": "de-a1-15-fu.ogg",
+   "commons": "De-Fuß.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14475,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fu%C3%9F.ogg"
+  },
+  {
+   "word": "Rücken",
+   "file": "de-a1-15-r-cken.ogg",
+   "commons": "De-Rücken.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15342,
+   "page": "https://commons.wikimedia.org/wiki/File:De-R%C3%BCcken.ogg"
+  },
+  {
+   "word": "Bauch",
+   "file": "de-a1-15-bauch.ogg",
+   "commons": "De-Bauch.ogg",
+   "artist": "StMH",
+   "license": "CC BY-SA 3.0",
+   "bytes": 8681,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bauch.ogg"
+  },
+  {
+   "word": "Arzt",
+   "file": "de-a1-15-arzt.ogg",
+   "commons": "De-Arzt.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18162,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arzt.ogg"
+  },
+  {
+   "word": "Fieber",
+   "file": "de-a1-15-fieber.ogg",
+   "commons": "De-Fieber.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14789,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fieber.ogg"
+  },
+  {
+   "word": "Husten",
+   "file": "de-a1-15-husten.ogg",
+   "commons": "De-Husten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18629,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Husten.ogg"
+  },
+  {
+   "word": "Schmerz",
+   "file": "de-a1-15-schmerz.ogg",
+   "commons": "De-Schmerz.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16346,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schmerz.ogg"
+  },
+  {
+   "word": "wehtun",
+   "file": "de-a1-15-wehtun.ogg",
+   "commons": "De-wehtun.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17020,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wehtun.ogg"
+  },
+  {
+   "word": "sollen",
+   "file": "de-a1-15-sollen.ogg",
+   "commons": "De-sollen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19987,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sollen.ogg"
+  },
+  {
+   "word": "dürfen",
+   "file": "de-a1-15-d-rfen.ogg",
+   "commons": "De-dürfen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13374,
+   "page": "https://commons.wikimedia.org/wiki/File:De-d%C3%BCrfen.ogg"
+  }
+ ]
+}

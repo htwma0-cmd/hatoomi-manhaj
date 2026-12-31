@@ -1,0 +1,309 @@
+{
+ "lesson": "b2-13",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-13/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-13/",
+ "words": [
+  {
+   "word": "Engagement",
+   "file": "de-b2-13-engagement.ogg",
+   "commons": "De-Engagement.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19718,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Engagement.ogg"
+  },
+  {
+   "word": "Zusammenhalt",
+   "file": "de-b2-13-zusammenhalt.ogg",
+   "commons": "De-Zusammenhalt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20180,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zusammenhalt.ogg"
+  },
+  {
+   "word": "Zusammenleben",
+   "file": "de-b2-13-zusammenleben.ogg",
+   "commons": "De-Zusammenleben.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21567,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zusammenleben.ogg"
+  },
+  {
+   "word": "Gemeinschaft",
+   "file": "de-b2-13-gemeinschaft.ogg",
+   "commons": "De-Gemeinschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15302,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gemeinschaft.ogg"
+  },
+  {
+   "word": "Ungleichheit",
+   "file": "de-b2-13-ungleichheit.ogg",
+   "commons": "De-Ungleichheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18487,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ungleichheit.ogg"
+  },
+  {
+   "word": "Chancengleichheit",
+   "file": "de-b2-13-chancengleichheit.ogg",
+   "commons": "De-Chancengleichheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19301,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Chancengleichheit.ogg"
+  },
+  {
+   "word": "Gerechtigkeit",
+   "file": "de-b2-13-gerechtigkeit.ogg",
+   "commons": "De-Gerechtigkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19438,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gerechtigkeit.ogg"
+  },
+  {
+   "word": "Solidarität",
+   "file": "de-b2-13-solidarit-t.ogg",
+   "commons": "De-Solidarität.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22588,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Solidarit%C3%A4t.ogg"
+  },
+  {
+   "word": "Bürgerinitiative",
+   "file": "de-b2-13-b-rgerinitiative.ogg",
+   "commons": "De-Bürgerinitiative.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21125,
+   "page": "https://commons.wikimedia.org/wiki/File:De-B%C3%BCrgerinitiative.ogg"
+  },
+  {
+   "word": "Grundgesetz",
+   "file": "de-b2-13-grundgesetz.ogg",
+   "commons": "De-Grundgesetz.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14736,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grundgesetz.ogg"
+  },
+  {
+   "word": "Demonstration",
+   "file": "de-b2-13-demonstration.ogg",
+   "commons": "De-Demonstration.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22941,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Demonstration.ogg"
+  },
+  {
+   "word": "Flucht",
+   "file": "de-b2-13-flucht.ogg",
+   "commons": "De-Flucht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16519,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Flucht.ogg"
+  },
+  {
+   "word": "Einbürgerung",
+   "file": "de-b2-13-einb-rgerung.ogg",
+   "commons": "De-Einbürgerung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20428,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einb%C3%BCrgerung.ogg"
+  },
+  {
+   "word": "Rassismus",
+   "file": "de-b2-13-rassismus.ogg",
+   "commons": "De-Rassismus.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18361,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rassismus.ogg"
+  },
+  {
+   "word": "Wohlstand",
+   "file": "de-b2-13-wohlstand.ogg",
+   "commons": "De-Wohlstand.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20273,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wohlstand.ogg"
+  },
+  {
+   "word": "Rentner",
+   "file": "de-b2-13-rentner.ogg",
+   "commons": "De-Rentner.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19048,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rentner.ogg"
+  },
+  {
+   "word": "Fortschritt",
+   "file": "de-b2-13-fortschritt.ogg",
+   "commons": "De-Fortschritt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14026,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fortschritt.ogg"
+  },
+  {
+   "word": "Geschlecht",
+   "file": "de-b2-13-geschlecht.ogg",
+   "commons": "De-Geschlecht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18619,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Geschlecht.ogg"
+  },
+  {
+   "word": "Kriminalität",
+   "file": "de-b2-13-kriminalit-t.ogg",
+   "commons": "De-Kriminalität.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 24049,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kriminalit%C3%A4t.ogg"
+  },
+  {
+   "word": "Urteil",
+   "file": "de-b2-13-urteil.ogg",
+   "commons": "De-Urteil.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16737,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Urteil.ogg"
+  },
+  {
+   "word": "Verdacht",
+   "file": "de-b2-13-verdacht.ogg",
+   "commons": "De-Verdacht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14096,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verdacht.ogg"
+  },
+  {
+   "word": "Zivilcourage",
+   "file": "de-b2-13-zivilcourage.ogg",
+   "commons": "De-Zivilcourage.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18708,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zivilcourage.ogg"
+  },
+  {
+   "word": "Genehmigung",
+   "file": "de-b2-13-genehmigung.ogg",
+   "commons": "De-Genehmigung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15176,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Genehmigung.ogg"
+  },
+  {
+   "word": "verurteilen",
+   "file": "de-b2-13-verurteilen.ogg",
+   "commons": "De-verurteilen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17594,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verurteilen.ogg"
+  },
+  {
+   "word": "begehen",
+   "file": "de-b2-13-begehen.ogg",
+   "commons": "De-begehen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16143,
+   "page": "https://commons.wikimedia.org/wiki/File:De-begehen.ogg"
+  },
+  {
+   "word": "ausgrenzen",
+   "file": "de-b2-13-ausgrenzen.ogg",
+   "commons": "De-ausgrenzen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21018,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ausgrenzen.ogg"
+  },
+  {
+   "word": "sich einsetzen",
+   "tts": true
+  },
+  {
+   "word": "zustimmen",
+   "file": "de-b2-13-zustimmen.ogg",
+   "commons": "De-zustimmen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23100,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zustimmen.ogg"
+  },
+  {
+   "word": "gewährleisten",
+   "file": "de-b2-13-gew-hrleisten.ogg",
+   "commons": "De-gewährleisten.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13361,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gew%C3%A4hrleisten.ogg"
+  },
+  {
+   "word": "gesetzlich",
+   "file": "de-b2-13-gesetzlich.ogg",
+   "commons": "De-gesetzlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15901,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gesetzlich.ogg"
+  },
+  {
+   "word": "konservativ",
+   "file": "de-b2-13-konservativ.ogg",
+   "commons": "De-konservativ.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14702,
+   "page": "https://commons.wikimedia.org/wiki/File:De-konservativ.ogg"
+  },
+  {
+   "word": "kriminell",
+   "file": "de-b2-13-kriminell.ogg",
+   "commons": "De-kriminell.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16483,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kriminell.ogg"
+  },
+  {
+   "word": "volljährig",
+   "file": "de-b2-13-vollj-hrig.ogg",
+   "commons": "De-volljährig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18060,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vollj%C3%A4hrig.ogg"
+  },
+  {
+   "word": "einflussreich",
+   "file": "de-b2-13-einflussreich.ogg",
+   "commons": "De-einflussreich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16231,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einflussreich.ogg"
+  }
+ ]
+}

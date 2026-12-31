@@ -1,0 +1,304 @@
+{
+ "lesson": "b2-04",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-04/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-04/",
+ "words": [
+  {
+   "word": "stärken",
+   "file": "de-b2-04-st-rken.ogg",
+   "commons": "De-stärken.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16993,
+   "page": "https://commons.wikimedia.org/wiki/File:De-st%C3%A4rken.ogg"
+  },
+  {
+   "word": "belasten",
+   "file": "de-b2-04-belasten.ogg",
+   "commons": "De-belasten.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11974,
+   "page": "https://commons.wikimedia.org/wiki/File:De-belasten.ogg"
+  },
+  {
+   "word": "Wirkstoff",
+   "file": "de-b2-04-wirkstoff.ogg",
+   "commons": "De-Wirkstoff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17912,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wirkstoff.ogg"
+  },
+  {
+   "word": "Eingriff",
+   "file": "de-b2-04-eingriff.ogg",
+   "commons": "De-Eingriff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16913,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Eingriff.ogg"
+  },
+  {
+   "word": "Diabetes",
+   "file": "de-b2-04-diabetes.ogg",
+   "commons": "De-Diabetes.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17263,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Diabetes.ogg"
+  },
+  {
+   "word": "lindern",
+   "file": "de-b2-04-lindern.ogg",
+   "commons": "De-lindern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18238,
+   "page": "https://commons.wikimedia.org/wiki/File:De-lindern.ogg"
+  },
+  {
+   "word": "sich ernähren",
+   "tts": true
+  },
+  {
+   "word": "leiden",
+   "file": "de-b2-04-leiden.ogg",
+   "commons": "De-leiden.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19288,
+   "page": "https://commons.wikimedia.org/wiki/File:De-leiden.ogg"
+  },
+  {
+   "word": "wirksam",
+   "file": "de-b2-04-wirksam.ogg",
+   "commons": "De-wirksam.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15008,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wirksam.ogg"
+  },
+  {
+   "word": "übergewichtig",
+   "file": "de-b2-04-bergewichtig.ogg",
+   "commons": "De-übergewichtig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20028,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCbergewichtig.ogg"
+  },
+  {
+   "word": "Hebamme",
+   "file": "de-b2-04-hebamme.ogg",
+   "commons": "De-Hebamme.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18179,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hebamme.ogg"
+  },
+  {
+   "word": "Pflegeheim",
+   "file": "de-b2-04-pflegeheim.ogg",
+   "commons": "De-Pflegeheim.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21090,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pflegeheim.ogg"
+  },
+  {
+   "word": "Narkose",
+   "file": "de-b2-04-narkose.ogg",
+   "commons": "De-Narkose.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19844,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Narkose.ogg"
+  },
+  {
+   "word": "Schlaganfall",
+   "file": "de-b2-04-schlaganfall.ogg",
+   "commons": "De-Schlaganfall.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17002,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schlaganfall.ogg"
+  },
+  {
+   "word": "Schlafstörung",
+   "file": "de-b2-04-schlafst-rung.ogg",
+   "commons": "De-Schlafstörung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17785,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schlafst%C3%B6rung.ogg"
+  },
+  {
+   "word": "Gelenk",
+   "file": "de-b2-04-gelenk.ogg",
+   "commons": "De-Gelenk.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13643,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gelenk.ogg"
+  },
+  {
+   "word": "Wirbelsäule",
+   "file": "de-b2-04-wirbels-ule.ogg",
+   "commons": "De-Wirbelsäule.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16364,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wirbels%C3%A4ule.ogg"
+  },
+  {
+   "word": "Verdauung",
+   "file": "de-b2-04-verdauung.ogg",
+   "commons": "De-Verdauung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17980,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verdauung.ogg"
+  },
+  {
+   "word": "Nährstoff",
+   "file": "de-b2-04-n-hrstoff.ogg",
+   "commons": "De-Nährstoff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18825,
+   "page": "https://commons.wikimedia.org/wiki/File:De-N%C3%A4hrstoff.ogg"
+  },
+  {
+   "word": "Fett",
+   "file": "de-b2-04-fett.ogg",
+   "commons": "De-Fett.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12787,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fett.ogg"
+  },
+  {
+   "word": "Lebenserwartung",
+   "file": "de-b2-04-lebenserwartung.ogg",
+   "commons": "De-Lebenserwartung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19955,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lebenserwartung.ogg"
+  },
+  {
+   "word": "Schwindel",
+   "file": "de-b2-04-schwindel.ogg",
+   "commons": "De-Schwindel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14066,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schwindel.ogg"
+  },
+  {
+   "word": "Hygiene",
+   "file": "de-b2-04-hygiene.ogg",
+   "commons": "De-Hygiene.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14635,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hygiene.ogg"
+  },
+  {
+   "word": "diagnostizieren",
+   "file": "de-b2-04-diagnostizieren.ogg",
+   "commons": "De-diagnostizieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 26518,
+   "page": "https://commons.wikimedia.org/wiki/File:De-diagnostizieren.ogg"
+  },
+  {
+   "word": "einnehmen",
+   "file": "de-b2-04-einnehmen.ogg",
+   "commons": "De-einnehmen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11426,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einnehmen.ogg"
+  },
+  {
+   "word": "betäuben",
+   "file": "de-b2-04-bet-uben.ogg",
+   "commons": "De-betäuben.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13042,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bet%C3%A4uben.ogg"
+  },
+  {
+   "word": "überleben",
+   "file": "de-b2-04-berleben.ogg",
+   "commons": "De-überleben.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23638,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCberleben.ogg"
+  },
+  {
+   "word": "schlucken",
+   "file": "de-b2-04-schlucken.ogg",
+   "commons": "De-schlucken.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15456,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schlucken.ogg"
+  },
+  {
+   "word": "akut",
+   "file": "de-b2-04-akut.ogg",
+   "commons": "De-akut.ogg",
+   "artist": "Oceancetaceen Alice Chodura",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16102,
+   "page": "https://commons.wikimedia.org/wiki/File:De-akut.ogg"
+  },
+  {
+   "word": "heilbar",
+   "file": "de-b2-04-heilbar.ogg",
+   "commons": "De-heilbar.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19725,
+   "page": "https://commons.wikimedia.org/wiki/File:De-heilbar.ogg"
+  },
+  {
+   "word": "rezeptpflichtig",
+   "file": "de-b2-04-rezeptpflichtig.ogg",
+   "commons": "De-rezeptpflichtig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 26780,
+   "page": "https://commons.wikimedia.org/wiki/File:De-rezeptpflichtig.ogg"
+  },
+  {
+   "word": "ausgewogen",
+   "file": "de-b2-04-ausgewogen.ogg",
+   "commons": "De-ausgewogen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18790,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ausgewogen.ogg"
+  },
+  {
+   "word": "bewusstlos",
+   "tts": true
+  },
+  {
+   "word": "nüchtern",
+   "file": "de-b2-04-n-chtern.ogg",
+   "commons": "De-nüchtern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14758,
+   "page": "https://commons.wikimedia.org/wiki/File:De-n%C3%BCchtern.ogg"
+  }
+ ]
+}

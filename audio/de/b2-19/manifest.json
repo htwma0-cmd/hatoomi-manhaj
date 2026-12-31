@@ -1,0 +1,309 @@
+{
+ "lesson": "b2-19",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-19/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-19/",
+ "words": [
+  {
+   "word": "Baustelle",
+   "file": "de-b2-19-baustelle.ogg",
+   "commons": "De-Baustelle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15510,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Baustelle.ogg"
+  },
+  {
+   "word": "Entschädigung",
+   "file": "de-b2-19-entsch-digung.ogg",
+   "commons": "De-Entschädigung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16168,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Entsch%C3%A4digung.ogg"
+  },
+  {
+   "word": "umbuchen",
+   "file": "de-b2-19-umbuchen.ogg",
+   "commons": "De-umbuchen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19263,
+   "page": "https://commons.wikimedia.org/wiki/File:De-umbuchen.ogg"
+  },
+  {
+   "word": "erstatten",
+   "file": "de-b2-19-erstatten.ogg",
+   "commons": "De-erstatten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20890,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erstatten.ogg"
+  },
+  {
+   "word": "verlängern",
+   "file": "de-b2-19-verl-ngern.ogg",
+   "commons": "De-verlängern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14745,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verl%C3%A4ngern.ogg"
+  },
+  {
+   "word": "Reiseveranstalter",
+   "file": "de-b2-19-reiseveranstalter.ogg",
+   "commons": "De-Reiseveranstalter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 26495,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Reiseveranstalter.ogg"
+  },
+  {
+   "word": "Pauschalreise",
+   "file": "de-b2-19-pauschalreise.ogg",
+   "commons": "De-Pauschalreise.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21237,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pauschalreise.ogg"
+  },
+  {
+   "word": "Städtereise",
+   "file": "de-b2-19-st-dtereise.ogg",
+   "commons": "De-Städtereise.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22305,
+   "page": "https://commons.wikimedia.org/wiki/File:De-St%C3%A4dtereise.ogg"
+  },
+  {
+   "word": "Rundreise",
+   "file": "de-b2-19-rundreise.ogg",
+   "commons": "De-Rundreise.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21223,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rundreise.ogg"
+  },
+  {
+   "word": "Reiseziel",
+   "file": "de-b2-19-reiseziel.ogg",
+   "commons": "De-Reiseziel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21289,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Reiseziel.ogg"
+  },
+  {
+   "word": "Sitte",
+   "file": "de-b2-19-sitte.ogg",
+   "commons": "De-Sitte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16195,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sitte.ogg"
+  },
+  {
+   "word": "Nebensaison",
+   "file": "de-b2-19-nebensaison.ogg",
+   "commons": "De-Nebensaison.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20072,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nebensaison.ogg"
+  },
+  {
+   "word": "Erstattung",
+   "file": "de-b2-19-erstattung.ogg",
+   "commons": "De-Erstattung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16482,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erstattung.ogg"
+  },
+  {
+   "word": "Verpflegung",
+   "file": "de-b2-19-verpflegung.ogg",
+   "commons": "De-Verpflegung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18769,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verpflegung.ogg"
+  },
+  {
+   "word": "Lage",
+   "file": "de-b2-19-lage.ogg",
+   "commons": "De-Lage.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 8867,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lage.ogg"
+  },
+  {
+   "word": "Höhle",
+   "file": "de-b2-19-h-hle.ogg",
+   "commons": "De-Höhle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16801,
+   "page": "https://commons.wikimedia.org/wiki/File:De-H%C3%B6hle.ogg"
+  },
+  {
+   "word": "Ausrüstung",
+   "file": "de-b2-19-ausr-stung.ogg",
+   "commons": "De-Ausrüstung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17633,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausr%C3%BCstung.ogg"
+  },
+  {
+   "word": "Kaution",
+   "file": "de-b2-19-kaution.ogg",
+   "commons": "De-Kaution.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15791,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kaution.ogg"
+  },
+  {
+   "word": "Abteil",
+   "file": "de-b2-19-abteil.ogg",
+   "commons": "De-Abteil.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16901,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abteil.ogg"
+  },
+  {
+   "word": "Kreisverkehr",
+   "file": "de-b2-19-kreisverkehr.ogg",
+   "commons": "De-Kreisverkehr.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17331,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kreisverkehr.ogg"
+  },
+  {
+   "word": "Beschwerde",
+   "file": "de-b2-19-beschwerde.ogg",
+   "commons": "De-Beschwerde.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15945,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beschwerde.ogg"
+  },
+  {
+   "word": "Ruine",
+   "file": "de-b2-19-ruine.ogg",
+   "commons": "De-Ruine.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13966,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ruine.ogg"
+  },
+  {
+   "word": "stornieren",
+   "file": "de-b2-19-stornieren.ogg",
+   "commons": "De-stornieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21864,
+   "page": "https://commons.wikimedia.org/wiki/File:De-stornieren.ogg"
+  },
+  {
+   "word": "einreisen",
+   "file": "de-b2-19-einreisen.ogg",
+   "commons": "De-einreisen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19181,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einreisen.ogg"
+  },
+  {
+   "word": "abheben",
+   "file": "de-b2-19-abheben.ogg",
+   "commons": "De-abheben.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13071,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abheben.ogg"
+  },
+  {
+   "word": "erkunden",
+   "file": "de-b2-19-erkunden.ogg",
+   "commons": "De-erkunden.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21615,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erkunden.ogg"
+  },
+  {
+   "word": "aufbrechen",
+   "file": "de-b2-19-aufbrechen.ogg",
+   "commons": "De-aufbrechen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15527,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aufbrechen.ogg"
+  },
+  {
+   "word": "sich erkundigen",
+   "tts": true
+  },
+  {
+   "word": "eintreffen",
+   "file": "de-b2-19-eintreffen.ogg",
+   "commons": "De-eintreffen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20382,
+   "page": "https://commons.wikimedia.org/wiki/File:De-eintreffen.ogg"
+  },
+  {
+   "word": "atemberaubend",
+   "file": "de-b2-19-atemberaubend.ogg",
+   "commons": "De-atemberaubend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23221,
+   "page": "https://commons.wikimedia.org/wiki/File:De-atemberaubend.ogg"
+  },
+  {
+   "word": "abenteuerlich",
+   "file": "de-b2-19-abenteuerlich.ogg",
+   "commons": "De-abenteuerlich.ogg",
+   "artist": "Oceancetaceen Alice Chodura",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25711,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abenteuerlich.ogg"
+  },
+  {
+   "word": "gebührenfrei",
+   "file": "de-b2-19-geb-hrenfrei.ogg",
+   "commons": "De-gebührenfrei.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17051,
+   "page": "https://commons.wikimedia.org/wiki/File:De-geb%C3%BChrenfrei.ogg"
+  },
+  {
+   "word": "gültig",
+   "file": "de-b2-19-g-ltig.ogg",
+   "commons": "De-gültig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17244,
+   "page": "https://commons.wikimedia.org/wiki/File:De-g%C3%BCltig.ogg"
+  },
+  {
+   "word": "spontan",
+   "file": "de-b2-19-spontan.ogg",
+   "commons": "De-spontan.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16309,
+   "page": "https://commons.wikimedia.org/wiki/File:De-spontan.ogg"
+  }
+ ]
+}

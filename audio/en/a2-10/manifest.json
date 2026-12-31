@@ -1,0 +1,137 @@
+{
+ "lesson": "a2-10",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-10/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-10/",
+ "words": [
+  {
+   "word": "hobby",
+   "tts": true
+  },
+  {
+   "word": "photography",
+   "file": "en-a2-10-photography.ogg",
+   "commons": "En-us-photography.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14972,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-photography.ogg"
+  },
+  {
+   "word": "painting",
+   "file": "en-a2-10-painting.ogg",
+   "commons": "En-us-painting.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12961,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-painting.ogg"
+  },
+  {
+   "word": "collect",
+   "file": "en-a2-10-collect.ogg",
+   "commons": "En-us-collect.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13773,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-collect.ogg"
+  },
+  {
+   "word": "chess",
+   "file": "en-a2-10-chess.ogg",
+   "commons": "En-us-chess.ogg",
+   "artist": "BirdHopper",
+   "license": "CC BY-SA 4.0",
+   "bytes": 26366,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-chess.ogg"
+  },
+  {
+   "word": "gardening",
+   "tts": true
+  },
+  {
+   "word": "fishing",
+   "file": "en-a2-10-fishing.ogg",
+   "commons": "En-us-fishing.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13529,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-fishing.ogg"
+  },
+  {
+   "word": "practise",
+   "file": "en-a2-10-practise.ogg",
+   "commons": "En-us-practise.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 34537,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-practise.ogg"
+  },
+  {
+   "word": "skill",
+   "file": "en-a2-10-skill.ogg",
+   "commons": "En-us-skill.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14251,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-skill.ogg"
+  },
+  {
+   "word": "club",
+   "file": "en-a2-10-club.ogg",
+   "commons": "En-us-club.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10685,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-club.ogg"
+  },
+  {
+   "word": "member",
+   "file": "en-a2-10-member.ogg",
+   "commons": "En-us-member.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12661,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-member.ogg"
+  },
+  {
+   "word": "enjoy",
+   "file": "en-a2-10-enjoy.ogg",
+   "commons": "En-us-enjoy.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11849,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-enjoy.ogg"
+  },
+  {
+   "word": "boring",
+   "file": "en-a2-10-boring.ogg",
+   "commons": "En-us-boring.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13716,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-boring.ogg"
+  },
+  {
+   "word": "exciting",
+   "file": "en-a2-10-exciting.ogg",
+   "commons": "En-us-exciting.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 39115,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-exciting.ogg"
+  },
+  {
+   "word": "favourite",
+   "file": "en-a2-10-favourite.ogg",
+   "commons": "En-us-favourite.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12249,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-favourite.ogg"
+  },
+  {
+   "word": "spare time",
+   "tts": true
+  }
+ ]
+}

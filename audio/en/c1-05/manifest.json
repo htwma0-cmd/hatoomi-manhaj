@@ -1,0 +1,112 @@
+{
+ "lesson": "c1-05",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-05/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-05/",
+ "words": [
+  {
+   "word": "defendant",
+   "file": "en-c1-05-defendant.ogg",
+   "commons": "En-us-defendant.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 15825,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-defendant.ogg"
+  },
+  {
+   "word": "verdict",
+   "file": "en-c1-05-verdict.ogg",
+   "commons": "En-us-verdict.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16292,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-verdict.ogg"
+  },
+  {
+   "word": "jury",
+   "file": "en-c1-05-jury.ogg",
+   "commons": "En-us-jury.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14570,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-jury.ogg"
+  },
+  {
+   "word": "prosecute",
+   "tts": true
+  },
+  {
+   "word": "testimony",
+   "file": "en-c1-05-testimony.ogg",
+   "commons": "En-us-testimony.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15273,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-testimony.ogg"
+  },
+  {
+   "word": "appeal",
+   "file": "en-c1-05-appeal.ogg",
+   "commons": "En-us-appeal.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13068,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-appeal.ogg"
+  },
+  {
+   "word": "convict",
+   "tts": true
+  },
+  {
+   "word": "lawsuit",
+   "tts": true
+  },
+  {
+   "word": "compensation",
+   "file": "en-c1-05-compensation.ogg",
+   "commons": "En-us-compensation.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19097,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-compensation.ogg"
+  },
+  {
+   "word": "offence",
+   "tts": true
+  },
+  {
+   "word": "acquit",
+   "tts": true
+  },
+  {
+   "word": "breach",
+   "file": "en-c1-05-breach.ogg",
+   "commons": "En-us-breach.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 30658,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-breach.ogg"
+  },
+  {
+   "word": "liable",
+   "file": "en-c1-05-liable.ogg",
+   "commons": "En-us-liable.ogg",
+   "artist": "TreeMama",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14064,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-liable.ogg"
+  },
+  {
+   "word": "deterrent",
+   "tts": true
+  },
+  {
+   "word": "rehabilitation",
+   "tts": true
+  },
+  {
+   "word": "leniency",
+   "tts": true
+  }
+ ]
+}

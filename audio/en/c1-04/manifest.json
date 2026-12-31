@@ -1,0 +1,122 @@
+{
+ "lesson": "c1-04",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-04/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-04/",
+ "words": [
+  {
+   "word": "expedition",
+   "file": "en-c1-04-expedition.ogg",
+   "commons": "En-us-expedition.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15926,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-expedition.ogg"
+  },
+  {
+   "word": "terrain",
+   "tts": true
+  },
+  {
+   "word": "wilderness",
+   "file": "en-c1-04-wilderness.ogg",
+   "commons": "En-us-wilderness.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14527,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-wilderness.ogg"
+  },
+  {
+   "word": "hostile",
+   "file": "en-c1-04-hostile.ogg",
+   "commons": "En-us-hostile.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13348,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hostile.ogg"
+  },
+  {
+   "word": "navigate",
+   "file": "en-c1-04-navigate.ogg",
+   "commons": "En-us-navigate.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14903,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-navigate.ogg"
+  },
+  {
+   "word": "endure",
+   "file": "en-c1-04-endure.ogg",
+   "commons": "En-us-endure.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13231,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-endure.ogg"
+  },
+  {
+   "word": "biodiversity",
+   "tts": true
+  },
+  {
+   "word": "habitat",
+   "tts": true
+  },
+  {
+   "word": "species",
+   "file": "en-c1-04-species.ogg",
+   "commons": "En-us-species.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12728,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-species.ogg"
+  },
+  {
+   "word": "extinct",
+   "tts": true
+  },
+  {
+   "word": "predator",
+   "tts": true
+  },
+  {
+   "word": "thrive",
+   "file": "en-c1-04-thrive.ogg",
+   "commons": "En-us-thrive.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13034,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-thrive.ogg"
+  },
+  {
+   "word": "ecosystem",
+   "tts": true
+  },
+  {
+   "word": "fragile",
+   "file": "en-c1-04-fragile.ogg",
+   "commons": "En-us-fragile.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12288,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-fragile.ogg"
+  },
+  {
+   "word": "vast",
+   "file": "en-c1-04-vast.ogg",
+   "commons": "En-us-vast.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13985,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-vast.ogg"
+  },
+  {
+   "word": "scarce",
+   "file": "en-c1-04-scarce.ogg",
+   "commons": "En-us-scarce.ogg",
+   "artist": "Gbeebani",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14344,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-scarce.ogg"
+  }
+ ]
+}

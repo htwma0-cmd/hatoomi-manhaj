@@ -1,0 +1,142 @@
+{
+ "lesson": "b1-07",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-07/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-07/",
+ "words": [
+  {
+   "word": "memory",
+   "file": "en-b1-07-memory.ogg",
+   "commons": "En-us-memory.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14913,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-memory.ogg"
+  },
+  {
+   "word": "toy",
+   "file": "en-b1-07-toy.ogg",
+   "commons": "En-us-toy.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 9022,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-toy.ogg"
+  },
+  {
+   "word": "playground",
+   "file": "en-b1-07-playground.ogg",
+   "commons": "En-us-playground.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14059,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-playground.ogg"
+  },
+  {
+   "word": "naughty",
+   "file": "en-b1-07-naughty.ogg",
+   "commons": "En-us-naughty.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 9587,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-naughty.ogg"
+  },
+  {
+   "word": "behave",
+   "file": "en-b1-07-behave.ogg",
+   "commons": "En-us-behave.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19048,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-behave.ogg"
+  },
+  {
+   "word": "remember",
+   "file": "en-b1-07-remember.ogg",
+   "commons": "En-us-remember.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12001,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-remember.ogg"
+  },
+  {
+   "word": "forget",
+   "file": "en-b1-07-forget.ogg",
+   "commons": "En-us-forget.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12882,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-forget.ogg"
+  },
+  {
+   "word": "miss",
+   "file": "en-b1-07-miss.ogg",
+   "commons": "En-us-miss.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10039,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-miss.ogg"
+  },
+  {
+   "word": "generation",
+   "file": "en-b1-07-generation.ogg",
+   "commons": "En-us-generation.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14630,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-generation.ogg"
+  },
+  {
+   "word": "old-fashioned",
+   "tts": true
+  },
+  {
+   "word": "village",
+   "file": "en-b1-07-village.ogg",
+   "commons": "En-us-village.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12482,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-village.ogg"
+  },
+  {
+   "word": "strict",
+   "file": "en-b1-07-strict.ogg",
+   "commons": "En-us-strict.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13728,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-strict.ogg"
+  },
+  {
+   "word": "scared",
+   "file": "en-b1-07-scared.ogg",
+   "commons": "En-us-scared.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13012,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-scared.ogg"
+  },
+  {
+   "word": "imagine",
+   "file": "en-b1-07-imagine.ogg",
+   "commons": "En-us-imagine.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13067,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-imagine.ogg"
+  },
+  {
+   "word": "nickname",
+   "tts": true
+  },
+  {
+   "word": "secret",
+   "file": "en-b1-07-secret.ogg",
+   "commons": "En-us-secret.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12806,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-secret.ogg"
+  }
+ ]
+}

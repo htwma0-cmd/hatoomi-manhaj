@@ -1,0 +1,129 @@
+{
+ "lesson": "a2-04",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-04/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-04/",
+ "words": [
+  {
+   "word": "werden",
+   "file": "de-a2-04-werden.ogg",
+   "commons": "De-werden.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11164,
+   "page": "https://commons.wikimedia.org/wiki/File:De-werden.ogg"
+  },
+  {
+   "word": "jung",
+   "file": "de-a2-04-jung.ogg",
+   "commons": "De-jung.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13351,
+   "page": "https://commons.wikimedia.org/wiki/File:De-jung.ogg"
+  },
+  {
+   "word": "Grundschule",
+   "file": "de-a2-04-grundschule.ogg",
+   "commons": "De-Grundschule.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18099,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grundschule.ogg"
+  },
+  {
+   "word": "Gymnasium",
+   "file": "de-a2-04-gymnasium.ogg",
+   "commons": "De-Gymnasium.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16162,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gymnasium.ogg"
+  },
+  {
+   "word": "Abitur",
+   "file": "de-a2-04-abitur.ogg",
+   "commons": "De-Abitur.ogg",
+   "artist": "Arnim Faryn",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13356,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abitur.ogg"
+  },
+  {
+   "word": "Ausbildung",
+   "file": "de-a2-04-ausbildung.ogg",
+   "commons": "De-Ausbildung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17472,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausbildung.ogg"
+  },
+  {
+   "word": "bestehen",
+   "file": "de-a2-04-bestehen.ogg",
+   "commons": "De-bestehen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16732,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bestehen.ogg"
+  },
+  {
+   "word": "dauern",
+   "file": "de-a2-04-dauern.ogg",
+   "commons": "De-dauern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14177,
+   "page": "https://commons.wikimedia.org/wiki/File:De-dauern.ogg"
+  },
+  {
+   "word": "seit",
+   "file": "de-a2-04-seit.ogg",
+   "commons": "De-seit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14903,
+   "page": "https://commons.wikimedia.org/wiki/File:De-seit.ogg"
+  },
+  {
+   "word": "nach",
+   "file": "de-a2-04-nach.ogg",
+   "commons": "De-nach.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10497,
+   "page": "https://commons.wikimedia.org/wiki/File:De-nach.ogg"
+  },
+  {
+   "word": "von",
+   "file": "de-a2-04-von.ogg",
+   "commons": "De-von.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12388,
+   "page": "https://commons.wikimedia.org/wiki/File:De-von.ogg"
+  },
+  {
+   "word": "Abschluss",
+   "file": "de-a2-04-abschluss.ogg",
+   "commons": "De-Abschluss.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13996,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abschluss.ogg"
+  },
+  {
+   "word": "anders",
+   "file": "de-a2-04-anders.ogg",
+   "commons": "De-anders.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13956,
+   "page": "https://commons.wikimedia.org/wiki/File:De-anders.ogg"
+  },
+  {
+   "word": "sich interessieren für",
+   "tts": true
+  }
+ ]
+}

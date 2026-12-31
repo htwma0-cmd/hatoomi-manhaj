@@ -1,0 +1,300 @@
+{
+ "lesson": "b2-14",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-14/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-14/",
+ "words": [
+  {
+   "word": "Kompromiss",
+   "file": "de-b2-14-kompromiss.ogg",
+   "commons": "De-Kompromiss.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16537,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kompromiss.ogg"
+  },
+  {
+   "word": "ablehnen",
+   "file": "de-b2-14-ablehnen.ogg",
+   "commons": "De-ablehnen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12722,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ablehnen.ogg"
+  },
+  {
+   "word": "fördern",
+   "file": "de-b2-14-f-rdern.ogg",
+   "commons": "De-fördern.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12550,
+   "page": "https://commons.wikimedia.org/wiki/File:De-f%C3%B6rdern.ogg"
+  },
+  {
+   "word": "staatlich",
+   "file": "de-b2-14-staatlich.ogg",
+   "commons": "De-staatlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16497,
+   "page": "https://commons.wikimedia.org/wiki/File:De-staatlich.ogg"
+  },
+  {
+   "word": "Grundrecht",
+   "file": "de-b2-14-grundrecht.ogg",
+   "commons": "De-Grundrecht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18852,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grundrecht.ogg"
+  },
+  {
+   "word": "Menschenrecht",
+   "file": "de-b2-14-menschenrecht.ogg",
+   "commons": "De-Menschenrecht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18495,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Menschenrecht.ogg"
+  },
+  {
+   "word": "Verfassung",
+   "file": "de-b2-14-verfassung.ogg",
+   "commons": "De-Verfassung.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12422,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verfassung.ogg"
+  },
+  {
+   "word": "Bundestag",
+   "file": "de-b2-14-bundestag.ogg",
+   "commons": "De-Bundestag.ogg",
+   "artist": "Fojhtirf",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17016,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bundestag.ogg"
+  },
+  {
+   "word": "Bundesland",
+   "file": "de-b2-14-bundesland.ogg",
+   "commons": "De-Bundesland.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15805,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bundesland.ogg"
+  },
+  {
+   "word": "Opposition",
+   "file": "de-b2-14-opposition.ogg",
+   "commons": "De-Opposition.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18995,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Opposition.ogg"
+  },
+  {
+   "word": "Widerstand",
+   "file": "de-b2-14-widerstand.ogg",
+   "commons": "De-Widerstand.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18871,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Widerstand.ogg"
+  },
+  {
+   "word": "Asyl",
+   "file": "de-b2-14-asyl.ogg",
+   "commons": "De-Asyl.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18328,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Asyl.ogg"
+  },
+  {
+   "word": "Herkunft",
+   "file": "de-b2-14-herkunft.ogg",
+   "commons": "De-Herkunft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18197,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Herkunft.ogg"
+  },
+  {
+   "word": "Diskriminierung",
+   "file": "de-b2-14-diskriminierung.ogg",
+   "commons": "De-Diskriminierung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17986,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Diskriminierung.ogg"
+  },
+  {
+   "word": "Lebensstandard",
+   "file": "de-b2-14-lebensstandard.ogg",
+   "commons": "De-Lebensstandard.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21858,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lebensstandard.ogg"
+  },
+  {
+   "word": "Wandel",
+   "file": "de-b2-14-wandel.ogg",
+   "commons": "De-Wandel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16239,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wandel.ogg"
+  },
+  {
+   "word": "Globalisierung",
+   "file": "de-b2-14-globalisierung.ogg",
+   "commons": "De-Globalisierung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21400,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Globalisierung.ogg"
+  },
+  {
+   "word": "Rolle",
+   "file": "de-b2-14-rolle.ogg",
+   "commons": "De-Rolle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16193,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rolle.ogg"
+  },
+  {
+   "word": "Täter",
+   "file": "de-b2-14-t-ter.ogg",
+   "commons": "De-Täter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11980,
+   "page": "https://commons.wikimedia.org/wiki/File:De-T%C3%A4ter.ogg"
+  },
+  {
+   "word": "Richter",
+   "file": "de-b2-14-richter.ogg",
+   "commons": "De-Richter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12502,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Richter.ogg"
+  },
+  {
+   "word": "Beweis",
+   "file": "de-b2-14-beweis.ogg",
+   "commons": "De-Beweis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15277,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beweis.ogg"
+  },
+  {
+   "word": "Stiftung",
+   "file": "de-b2-14-stiftung.ogg",
+   "commons": "De-Stiftung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17034,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stiftung.ogg"
+  },
+  {
+   "word": "verabschieden",
+   "file": "de-b2-14-verabschieden.ogg",
+   "commons": "De-verabschieden.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17510,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verabschieden.ogg"
+  },
+  {
+   "word": "ermitteln",
+   "file": "de-b2-14-ermitteln.ogg",
+   "commons": "De-ermitteln.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 14788,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ermitteln.ogg"
+  },
+  {
+   "word": "verstoßen",
+   "file": "de-b2-14-versto-en.ogg",
+   "commons": "De-verstoßen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18759,
+   "page": "https://commons.wikimedia.org/wiki/File:De-versto%C3%9Fen.ogg"
+  },
+  {
+   "word": "benachteiligen",
+   "file": "de-b2-14-benachteiligen.ogg",
+   "commons": "De-benachteiligen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18995,
+   "page": "https://commons.wikimedia.org/wiki/File:De-benachteiligen.ogg"
+  },
+  {
+   "word": "sich beteiligen",
+   "tts": true
+  },
+  {
+   "word": "verändern",
+   "file": "de-b2-14-ver-ndern.ogg",
+   "commons": "De-verändern.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 15443,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ver%C3%A4ndern.ogg"
+  },
+  {
+   "word": "gesellschaftlich",
+   "file": "de-b2-14-gesellschaftlich.ogg",
+   "commons": "De-gesellschaftlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17530,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gesellschaftlich.ogg"
+  },
+  {
+   "word": "gleichberechtigt",
+   "file": "de-b2-14-gleichberechtigt.ogg",
+   "commons": "De-gleichberechtigt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22401,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gleichberechtigt.ogg"
+  },
+  {
+   "word": "mehrsprachig",
+   "file": "de-b2-14-mehrsprachig.ogg",
+   "commons": "De-mehrsprachig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23192,
+   "page": "https://commons.wikimedia.org/wiki/File:De-mehrsprachig.ogg"
+  },
+  {
+   "word": "strafbar",
+   "file": "de-b2-14-strafbar.ogg",
+   "commons": "De-strafbar.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15633,
+   "page": "https://commons.wikimedia.org/wiki/File:De-strafbar.ogg"
+  },
+  {
+   "word": "demokratisch",
+   "file": "de-b2-14-demokratisch.ogg",
+   "commons": "De-demokratisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21363,
+   "page": "https://commons.wikimedia.org/wiki/File:De-demokratisch.ogg"
+  }
+ ]
+}

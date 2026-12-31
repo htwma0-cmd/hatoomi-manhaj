@@ -1,0 +1,300 @@
+{
+ "lesson": "b2-17",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-17/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-17/",
+ "words": [
+  {
+   "word": "Gliederung",
+   "file": "de-b2-17-gliederung.ogg",
+   "commons": "De-Gliederung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17365,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gliederung.ogg"
+  },
+  {
+   "word": "Auswertung",
+   "file": "de-b2-17-auswertung.ogg",
+   "commons": "De-Auswertung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17109,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Auswertung.ogg"
+  },
+  {
+   "word": "Versuch",
+   "file": "de-b2-17-versuch.ogg",
+   "commons": "De-Versuch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15348,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Versuch.ogg"
+  },
+  {
+   "word": "Verständnis",
+   "file": "de-b2-17-verst-ndnis.ogg",
+   "commons": "De-Verständnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18768,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verst%C3%A4ndnis.ogg"
+  },
+  {
+   "word": "auswerten",
+   "file": "de-b2-17-auswerten.ogg",
+   "commons": "De-auswerten.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13053,
+   "page": "https://commons.wikimedia.org/wiki/File:De-auswerten.ogg"
+  },
+  {
+   "word": "konkret",
+   "file": "de-b2-17-konkret.ogg",
+   "commons": "De-konkret.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15588,
+   "page": "https://commons.wikimedia.org/wiki/File:De-konkret.ogg"
+  },
+  {
+   "word": "Institut",
+   "file": "de-b2-17-institut.ogg",
+   "commons": "De-Institut.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21831,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Institut.ogg"
+  },
+  {
+   "word": "Pflichtfach",
+   "file": "de-b2-17-pflichtfach.ogg",
+   "commons": "De-Pflichtfach.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18729,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pflichtfach.ogg"
+  },
+  {
+   "word": "Nebenfach",
+   "tts": true
+  },
+  {
+   "word": "Prüfungsangst",
+   "file": "de-b2-17-pr-fungsangst.ogg",
+   "commons": "De-Prüfungsangst.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22145,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pr%C3%BCfungsangst.ogg"
+  },
+  {
+   "word": "Plagiat",
+   "file": "de-b2-17-plagiat.ogg",
+   "commons": "De-Plagiat.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17742,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Plagiat.ogg"
+  },
+  {
+   "word": "These",
+   "file": "de-b2-17-these.ogg",
+   "commons": "De-These.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17575,
+   "page": "https://commons.wikimedia.org/wiki/File:De-These.ogg"
+  },
+  {
+   "word": "Schlussfolgerung",
+   "file": "de-b2-17-schlussfolgerung.ogg",
+   "commons": "De-Schlussfolgerung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22991,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schlussfolgerung.ogg"
+  },
+  {
+   "word": "Tabelle",
+   "file": "de-b2-17-tabelle.ogg",
+   "commons": "De-Tabelle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15548,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tabelle.ogg"
+  },
+  {
+   "word": "Umfang",
+   "file": "de-b2-17-umfang.ogg",
+   "commons": "De-Umfang.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15684,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umfang.ogg"
+  },
+  {
+   "word": "Entdeckung",
+   "file": "de-b2-17-entdeckung.ogg",
+   "commons": "De-Entdeckung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19175,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Entdeckung.ogg"
+  },
+  {
+   "word": "Begriff",
+   "file": "de-b2-17-begriff.ogg",
+   "commons": "De-Begriff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16924,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Begriff.ogg"
+  },
+  {
+   "word": "Konzentration",
+   "file": "de-b2-17-konzentration.ogg",
+   "commons": "De-Konzentration.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20102,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Konzentration.ogg"
+  },
+  {
+   "word": "Bildung",
+   "file": "de-b2-17-bildung.ogg",
+   "commons": "De-Bildung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14730,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bildung.ogg"
+  },
+  {
+   "word": "Nebenjob",
+   "file": "de-b2-17-nebenjob.ogg",
+   "commons": "De-Nebenjob.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19460,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nebenjob.ogg"
+  },
+  {
+   "word": "Aufnahmeprüfung",
+   "file": "de-b2-17-aufnahmepr-fung.ogg",
+   "commons": "De-Aufnahmeprüfung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20757,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Aufnahmepr%C3%BCfung.ogg"
+  },
+  {
+   "word": "Theorie",
+   "file": "de-b2-17-theorie.ogg",
+   "commons": "De-Theorie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17569,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Theorie.ogg"
+  },
+  {
+   "word": "analysieren",
+   "file": "de-b2-17-analysieren.ogg",
+   "commons": "De-analysieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22006,
+   "page": "https://commons.wikimedia.org/wiki/File:De-analysieren.ogg"
+  },
+  {
+   "word": "erörtern",
+   "file": "de-b2-17-er-rtern.ogg",
+   "commons": "De-erörtern.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11264,
+   "page": "https://commons.wikimedia.org/wiki/File:De-er%C3%B6rtern.ogg"
+  },
+  {
+   "word": "veranschaulichen",
+   "file": "de-b2-17-veranschaulichen.ogg",
+   "commons": "De-veranschaulichen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 31118,
+   "page": "https://commons.wikimedia.org/wiki/File:De-veranschaulichen.ogg"
+  },
+  {
+   "word": "entdecken",
+   "file": "de-b2-17-entdecken.ogg",
+   "commons": "De-entdecken.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18781,
+   "page": "https://commons.wikimedia.org/wiki/File:De-entdecken.ogg"
+  },
+  {
+   "word": "vermitteln",
+   "file": "de-b2-17-vermitteln.ogg",
+   "commons": "De-vermitteln.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11468,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vermitteln.ogg"
+  },
+  {
+   "word": "verfassen",
+   "file": "de-b2-17-verfassen.ogg",
+   "commons": "De-verfassen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18306,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verfassen.ogg"
+  },
+  {
+   "word": "voraussetzen",
+   "file": "de-b2-17-voraussetzen.ogg",
+   "commons": "De-voraussetzen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 17522,
+   "page": "https://commons.wikimedia.org/wiki/File:De-voraussetzen.ogg"
+  },
+  {
+   "word": "abstrakt",
+   "file": "de-b2-17-abstrakt.ogg",
+   "commons": "De-abstrakt.ogg",
+   "artist": "Oceancetaceen Alice Chodura",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25820,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abstrakt.ogg"
+  },
+  {
+   "word": "durchschnittlich",
+   "file": "de-b2-17-durchschnittlich.ogg",
+   "commons": "De-durchschnittlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18886,
+   "page": "https://commons.wikimedia.org/wiki/File:De-durchschnittlich.ogg"
+  },
+  {
+   "word": "hervorragend",
+   "file": "de-b2-17-hervorragend.ogg",
+   "commons": "De-hervorragend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22868,
+   "page": "https://commons.wikimedia.org/wiki/File:De-hervorragend.ogg"
+  },
+  {
+   "word": "theoretisch",
+   "file": "de-b2-17-theoretisch.ogg",
+   "commons": "De-theoretisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19973,
+   "page": "https://commons.wikimedia.org/wiki/File:De-theoretisch.ogg"
+  }
+ ]
+}

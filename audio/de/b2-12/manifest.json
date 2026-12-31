@@ -1,0 +1,305 @@
+{
+ "lesson": "b2-12",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-12/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-12/",
+ "words": [
+  {
+   "word": "Mitteilung",
+   "file": "de-b2-12-mitteilung.ogg",
+   "commons": "De-Mitteilung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19817,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mitteilung.ogg"
+  },
+  {
+   "word": "Umfrage",
+   "file": "de-b2-12-umfrage.ogg",
+   "commons": "De-Umfrage.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17200,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umfrage.ogg"
+  },
+  {
+   "word": "Abonnement",
+   "file": "de-b2-12-abonnement.ogg",
+   "commons": "De-Abonnement.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14366,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abonnement.ogg"
+  },
+  {
+   "word": "Leserbrief",
+   "file": "de-b2-12-leserbrief.ogg",
+   "commons": "De-Leserbrief.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20227,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Leserbrief.ogg"
+  },
+  {
+   "word": "Herausgeber",
+   "file": "de-b2-12-herausgeber.ogg",
+   "commons": "De-Herausgeber.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20326,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Herausgeber.ogg"
+  },
+  {
+   "word": "Redakteur",
+   "file": "de-b2-12-redakteur.ogg",
+   "commons": "De-Redakteur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20029,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Redakteur.ogg"
+  },
+  {
+   "word": "Korrespondent",
+   "file": "de-b2-12-korrespondent.ogg",
+   "commons": "De-Korrespondent.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20675,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Korrespondent.ogg"
+  },
+  {
+   "word": "Rundfunk",
+   "file": "de-b2-12-rundfunk.ogg",
+   "commons": "De-Rundfunk.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15796,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rundfunk.ogg"
+  },
+  {
+   "word": "Einschaltquote",
+   "file": "de-b2-12-einschaltquote.ogg",
+   "commons": "De-Einschaltquote.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20686,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einschaltquote.ogg"
+  },
+  {
+   "word": "Übertragung",
+   "file": "de-b2-12-bertragung.ogg",
+   "commons": "De-Übertragung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20816,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cbertragung.ogg"
+  },
+  {
+   "word": "Werbespot",
+   "file": "de-b2-12-werbespot.ogg",
+   "commons": "De-Werbespot.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16784,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Werbespot.ogg"
+  },
+  {
+   "word": "Privatsphäre",
+   "file": "de-b2-12-privatsph-re.ogg",
+   "commons": "De-Privatsphäre.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20114,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Privatsph%C3%A4re.ogg"
+  },
+  {
+   "word": "Manipulation",
+   "file": "de-b2-12-manipulation.ogg",
+   "commons": "De-Manipulation.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 24594,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Manipulation.ogg"
+  },
+  {
+   "word": "Algorithmus",
+   "file": "de-b2-12-algorithmus.ogg",
+   "commons": "De-Algorithmus.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17938,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Algorithmus.ogg"
+  },
+  {
+   "word": "Anbieter",
+   "file": "de-b2-12-anbieter.ogg",
+   "commons": "De-Anbieter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14640,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anbieter.ogg"
+  },
+  {
+   "word": "Software",
+   "file": "de-b2-12-software.ogg",
+   "commons": "De-Software.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17190,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Software.ogg"
+  },
+  {
+   "word": "Anleitung",
+   "file": "de-b2-12-anleitung.ogg",
+   "commons": "De-Anleitung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15160,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anleitung.ogg"
+  },
+  {
+   "word": "Mobbing",
+   "file": "de-b2-12-mobbing.ogg",
+   "commons": "De-Mobbing.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15753,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mobbing.ogg"
+  },
+  {
+   "word": "Drehbuch",
+   "file": "de-b2-12-drehbuch.ogg",
+   "commons": "De-Drehbuch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13902,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Drehbuch.ogg"
+  },
+  {
+   "word": "Handlung",
+   "file": "de-b2-12-handlung.ogg",
+   "commons": "De-Handlung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15212,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Handlung.ogg"
+  },
+  {
+   "word": "Zusammenhang",
+   "file": "de-b2-12-zusammenhang.ogg",
+   "commons": "De-Zusammenhang.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14867,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zusammenhang.ogg"
+  },
+  {
+   "word": "ausstrahlen",
+   "file": "de-b2-12-ausstrahlen.ogg",
+   "commons": "De-ausstrahlen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13091,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ausstrahlen.ogg"
+  },
+  {
+   "word": "recherchieren",
+   "file": "de-b2-12-recherchieren.ogg",
+   "commons": "De-recherchieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15033,
+   "page": "https://commons.wikimedia.org/wiki/File:De-recherchieren.ogg"
+  },
+  {
+   "word": "überprüfen",
+   "file": "de-b2-12-berpr-fen.ogg",
+   "commons": "De-überprüfen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12240,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCberpr%C3%BCfen.ogg"
+  },
+  {
+   "word": "aktualisieren",
+   "file": "de-b2-12-aktualisieren.ogg",
+   "commons": "De-aktualisieren.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14107,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aktualisieren.ogg"
+  },
+  {
+   "word": "weiterleiten",
+   "file": "de-b2-12-weiterleiten.ogg",
+   "commons": "De-weiterleiten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22608,
+   "page": "https://commons.wikimedia.org/wiki/File:De-weiterleiten.ogg"
+  },
+  {
+   "word": "verfilmen",
+   "file": "de-b2-12-verfilmen.ogg",
+   "commons": "De-verfilmen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18619,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verfilmen.ogg"
+  },
+  {
+   "word": "hinweisen",
+   "file": "de-b2-12-hinweisen.ogg",
+   "commons": "De-hinweisen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17591,
+   "page": "https://commons.wikimedia.org/wiki/File:De-hinweisen.ogg"
+  },
+  {
+   "word": "sachlich",
+   "file": "de-b2-12-sachlich.ogg",
+   "commons": "De-sachlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18430,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sachlich.ogg"
+  },
+  {
+   "word": "unabhängig",
+   "file": "de-b2-12-unabh-ngig.ogg",
+   "commons": "De-unabhängig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17796,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unabh%C3%A4ngig.ogg"
+  },
+  {
+   "word": "vertraulich",
+   "file": "de-b2-12-vertraulich.ogg",
+   "commons": "De-vertraulich.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 26613,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vertraulich.ogg"
+  },
+  {
+   "word": "ausführlich",
+   "file": "de-b2-12-ausf-hrlich.ogg",
+   "commons": "De-ausführlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22929,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ausf%C3%BChrlich.ogg"
+  },
+  {
+   "word": "unterhaltsam",
+   "file": "de-b2-12-unterhaltsam.ogg",
+   "commons": "De-unterhaltsam.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18356,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unterhaltsam.ogg"
+  }
+ ]
+}

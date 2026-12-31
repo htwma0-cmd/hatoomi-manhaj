@@ -1,0 +1,147 @@
+{
+ "lesson": "b2-06",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-06/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-06/",
+ "words": [
+  {
+   "word": "negotiate",
+   "file": "en-b2-06-negotiate.ogg",
+   "commons": "En-us-negotiate.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14380,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-negotiate.ogg"
+  },
+  {
+   "word": "agreement",
+   "file": "en-b2-06-agreement.ogg",
+   "commons": "En-us-agreement.ogg",
+   "artist": "recorded by Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17494,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-agreement.ogg"
+  },
+  {
+   "word": "compromise",
+   "file": "en-b2-06-compromise.ogg",
+   "commons": "En-us-compromise.ogg",
+   "artist": "TreeMama",
+   "license": "CC BY-SA 3.0",
+   "bytes": 22075,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-compromise.ogg"
+  },
+  {
+   "word": "persuade",
+   "file": "en-b2-06-persuade.ogg",
+   "commons": "En-us-persuade.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13555,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-persuade.ogg"
+  },
+  {
+   "word": "deny",
+   "file": "en-b2-06-deny.ogg",
+   "commons": "En-us-deny.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13134,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-deny.ogg"
+  },
+  {
+   "word": "admit",
+   "file": "en-b2-06-admit.ogg",
+   "commons": "En-us-admit.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13000,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-admit.ogg"
+  },
+  {
+   "word": "accuse",
+   "file": "en-b2-06-accuse.ogg",
+   "commons": "En-us-accuse.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14716,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-accuse.ogg"
+  },
+  {
+   "word": "threaten",
+   "file": "en-b2-06-threaten.ogg",
+   "commons": "En-us-threaten.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12185,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-threaten.ogg"
+  },
+  {
+   "word": "insist",
+   "file": "en-b2-06-insist.ogg",
+   "commons": "En-us-insist.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15711,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-insist.ogg"
+  },
+  {
+   "word": "refuse",
+   "file": "en-b2-06-refuse.ogg",
+   "commons": "En-us-refuse.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15040,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-refuse.ogg"
+  },
+  {
+   "word": "suggest",
+   "file": "en-b2-06-suggest.ogg",
+   "commons": "En-us-suggest.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16334,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-suggest.ogg"
+  },
+  {
+   "word": "propose",
+   "file": "en-b2-06-propose.ogg",
+   "commons": "En-us-propose.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14911,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-propose.ogg"
+  },
+  {
+   "word": "dispute",
+   "file": "en-b2-06-dispute.ogg",
+   "commons": "En-us-dispute.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14445,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-dispute.ogg"
+  },
+  {
+   "word": "convince",
+   "file": "en-b2-06-convince.ogg",
+   "commons": "En-us-convince.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14917,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-convince.ogg"
+  },
+  {
+   "word": "object",
+   "tts": true
+  },
+  {
+   "word": "assure",
+   "file": "en-b2-06-assure.ogg",
+   "commons": "En-us-assure.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13388,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-assure.ogg"
+  }
+ ]
+}

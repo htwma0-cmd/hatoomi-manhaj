@@ -1,0 +1,305 @@
+{
+ "lesson": "b2-18",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-18/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-18/",
+ "words": [
+  {
+   "word": "sinnvoll",
+   "file": "de-b2-18-sinnvoll.ogg",
+   "commons": "De-sinnvoll.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17677,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sinnvoll.ogg"
+  },
+  {
+   "word": "Durchschnitt",
+   "file": "de-b2-18-durchschnitt.ogg",
+   "commons": "De-Durchschnitt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19254,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Durchschnitt.ogg"
+  },
+  {
+   "word": "Masterarbeit",
+   "file": "de-b2-18-masterarbeit.ogg",
+   "commons": "De-Masterarbeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 25082,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Masterarbeit.ogg"
+  },
+  {
+   "word": "Doktorarbeit",
+   "file": "de-b2-18-doktorarbeit.ogg",
+   "commons": "De-Doktorarbeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19874,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Doktorarbeit.ogg"
+  },
+  {
+   "word": "Promotion",
+   "file": "de-b2-18-promotion.ogg",
+   "commons": "De-Promotion.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19042,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Promotion.ogg"
+  },
+  {
+   "word": "Gutachten",
+   "file": "de-b2-18-gutachten.ogg",
+   "commons": "De-Gutachten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17466,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gutachten.ogg"
+  },
+  {
+   "word": "Betreuer",
+   "file": "de-b2-18-betreuer.ogg",
+   "commons": "De-Betreuer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15255,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Betreuer.ogg"
+  },
+  {
+   "word": "Einleitung",
+   "file": "de-b2-18-einleitung.ogg",
+   "commons": "De-Einleitung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19536,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einleitung.ogg"
+  },
+  {
+   "word": "Fußnote",
+   "file": "de-b2-18-fu-note.ogg",
+   "commons": "De-Fußnote.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18265,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fu%C3%9Fnote.ogg"
+  },
+  {
+   "word": "Literaturverzeichnis",
+   "file": "de-b2-18-literaturverzeichnis.ogg",
+   "commons": "De-Literaturverzeichnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 29130,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Literaturverzeichnis.ogg"
+  },
+  {
+   "word": "Fragestellung",
+   "file": "de-b2-18-fragestellung.ogg",
+   "commons": "De-Fragestellung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20042,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fragestellung.ogg"
+  },
+  {
+   "word": "Argument",
+   "file": "de-b2-18-argument.ogg",
+   "commons": "De-Argument.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17324,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Argument.ogg"
+  },
+  {
+   "word": "Erkenntnis",
+   "file": "de-b2-18-erkenntnis.ogg",
+   "commons": "De-Erkenntnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21717,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erkenntnis.ogg"
+  },
+  {
+   "word": "Diagramm",
+   "file": "de-b2-18-diagramm.ogg",
+   "commons": "De-Diagramm.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16557,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Diagramm.ogg"
+  },
+  {
+   "word": "Befragung",
+   "file": "de-b2-18-befragung.ogg",
+   "commons": "De-Befragung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21916,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Befragung.ogg"
+  },
+  {
+   "word": "Erfindung",
+   "file": "de-b2-18-erfindung.ogg",
+   "commons": "De-Erfindung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16388,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erfindung.ogg"
+  },
+  {
+   "word": "Fachliteratur",
+   "file": "de-b2-18-fachliteratur.ogg",
+   "commons": "De-Fachliteratur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21043,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fachliteratur.ogg"
+  },
+  {
+   "word": "Motivation",
+   "file": "de-b2-18-motivation.ogg",
+   "commons": "De-Motivation.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18399,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Motivation.ogg"
+  },
+  {
+   "word": "Fernstudium",
+   "file": "de-b2-18-fernstudium.ogg",
+   "commons": "De-Fernstudium.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19333,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fernstudium.ogg"
+  },
+  {
+   "word": "Kommilitone",
+   "file": "de-b2-18-kommilitone.ogg",
+   "commons": "De-Kommilitone.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19556,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kommilitone.ogg"
+  },
+  {
+   "word": "Zulassung",
+   "file": "de-b2-18-zulassung.ogg",
+   "commons": "De-Zulassung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17894,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zulassung.ogg"
+  },
+  {
+   "word": "Lehrbuch",
+   "file": "de-b2-18-lehrbuch.ogg",
+   "commons": "De-Lehrbuch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16332,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lehrbuch.ogg"
+  },
+  {
+   "word": "belegen",
+   "file": "de-b2-18-belegen.ogg",
+   "commons": "De-belegen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19008,
+   "page": "https://commons.wikimedia.org/wiki/File:De-belegen.ogg"
+  },
+  {
+   "word": "formulieren",
+   "file": "de-b2-18-formulieren.ogg",
+   "commons": "De-formulieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17182,
+   "page": "https://commons.wikimedia.org/wiki/File:De-formulieren.ogg"
+  },
+  {
+   "word": "interpretieren",
+   "file": "de-b2-18-interpretieren.ogg",
+   "commons": "De-interpretieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23093,
+   "page": "https://commons.wikimedia.org/wiki/File:De-interpretieren.ogg"
+  },
+  {
+   "word": "erfinden",
+   "file": "de-b2-18-erfinden.ogg",
+   "commons": "De-erfinden.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19921,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erfinden.ogg"
+  },
+  {
+   "word": "beherrschen",
+   "file": "de-b2-18-beherrschen.ogg",
+   "commons": "De-beherrschen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12046,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beherrschen.ogg"
+  },
+  {
+   "word": "abbrechen",
+   "file": "de-b2-18-abbrechen.ogg",
+   "commons": "De-abbrechen.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11441,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abbrechen.ogg"
+  },
+  {
+   "word": "beweisen",
+   "file": "de-b2-18-beweisen.ogg",
+   "commons": "De-beweisen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 16087,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beweisen.ogg"
+  },
+  {
+   "word": "logisch",
+   "file": "de-b2-18-logisch.ogg",
+   "commons": "De-logisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14673,
+   "page": "https://commons.wikimedia.org/wiki/File:De-logisch.ogg"
+  },
+  {
+   "word": "ausreichend",
+   "file": "de-b2-18-ausreichend.ogg",
+   "commons": "De-ausreichend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14958,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ausreichend.ogg"
+  },
+  {
+   "word": "eindeutig",
+   "file": "de-b2-18-eindeutig.ogg",
+   "commons": "De-eindeutig.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 15376,
+   "page": "https://commons.wikimedia.org/wiki/File:De-eindeutig.ogg"
+  },
+  {
+   "word": "wissenschaftlich",
+   "file": "de-b2-18-wissenschaftlich.ogg",
+   "commons": "De-wissenschaftlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23960,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wissenschaftlich.ogg"
+  }
+ ]
+}

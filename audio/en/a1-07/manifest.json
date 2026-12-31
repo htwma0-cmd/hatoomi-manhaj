@@ -1,0 +1,147 @@
+{
+ "lesson": "a1-07",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-07/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-07/",
+ "words": [
+  {
+   "word": "shirt",
+   "file": "en-a1-07-shirt.ogg",
+   "commons": "En-us-shirt.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13919,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-shirt.ogg"
+  },
+  {
+   "word": "trousers",
+   "file": "en-a1-07-trousers.ogg",
+   "commons": "En-us-trousers.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12433,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-trousers.ogg"
+  },
+  {
+   "word": "dress",
+   "file": "en-a1-07-dress.ogg",
+   "commons": "En-us-dress.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15064,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-dress.ogg"
+  },
+  {
+   "word": "skirt",
+   "file": "en-a1-07-skirt.ogg",
+   "commons": "En-us-skirt.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11144,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-skirt.ogg"
+  },
+  {
+   "word": "jacket",
+   "file": "en-a1-07-jacket.ogg",
+   "commons": "En-us-jacket.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12999,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-jacket.ogg"
+  },
+  {
+   "word": "coat",
+   "file": "en-a1-07-coat.ogg",
+   "commons": "En-us-coat.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14438,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-coat.ogg"
+  },
+  {
+   "word": "shoe",
+   "file": "en-a1-07-shoe.ogg",
+   "commons": "En-us-shoe.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10626,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-shoe.ogg"
+  },
+  {
+   "word": "sock",
+   "file": "en-a1-07-sock.ogg",
+   "commons": "En-us-sock.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15183,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sock.ogg"
+  },
+  {
+   "word": "hat",
+   "file": "en-a1-07-hat.ogg",
+   "commons": "En-us-hat.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14948,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hat.ogg"
+  },
+  {
+   "word": "glasses",
+   "file": "en-a1-07-glasses.ogg",
+   "commons": "En-uk-glasses.ogg",
+   "artist": "Association Shtooka, Judith Franck",
+   "license": "CC BY 3.0 us",
+   "bytes": 18246,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-glasses.ogg"
+  },
+  {
+   "word": "bag",
+   "file": "en-a1-07-bag.ogg",
+   "commons": "En-us-bag.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15789,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bag.ogg"
+  },
+  {
+   "word": "size",
+   "file": "en-a1-07-size.ogg",
+   "commons": "En-us-size.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11516,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-size.ogg"
+  },
+  {
+   "word": "colour",
+   "tts": true
+  },
+  {
+   "word": "cheap",
+   "file": "en-a1-07-cheap.ogg",
+   "commons": "En-uk-cheap.ogg",
+   "artist": "Association Shtooka, Judith Franck",
+   "license": "CC BY 3.0 us",
+   "bytes": 15692,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-cheap.ogg"
+  },
+  {
+   "word": "expensive",
+   "file": "en-a1-07-expensive.ogg",
+   "commons": "En-us-expensive.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15119,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-expensive.ogg"
+  },
+  {
+   "word": "wear",
+   "file": "en-a1-07-wear.ogg",
+   "commons": "En-us-wear.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 8800,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-wear.ogg"
+  }
+ ]
+}

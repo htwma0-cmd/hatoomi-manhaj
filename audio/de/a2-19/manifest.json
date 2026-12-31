@@ -1,0 +1,110 @@
+{
+ "lesson": "a2-19",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-19/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-19/",
+ "words": [
+  {
+   "word": "Nachbar",
+   "file": "de-a2-19-nachbar.ogg",
+   "commons": "De-Nachbar.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15620,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachbar.ogg"
+  },
+  {
+   "word": "Hund",
+   "file": "de-a2-19-hund.ogg",
+   "commons": "De-Hund.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13025,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hund.ogg"
+  },
+  {
+   "word": "Katze",
+   "file": "de-a2-19-katze.ogg",
+   "commons": "De-Katze.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14546,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Katze.ogg"
+  },
+  {
+   "word": "Vogel",
+   "file": "de-a2-19-vogel.ogg",
+   "commons": "De-Vogel.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14195,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vogel.ogg"
+  },
+  {
+   "word": "Maus",
+   "file": "de-a2-19-maus.ogg",
+   "commons": "De-Maus.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13143,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Maus.ogg"
+  },
+  {
+   "word": "Lärm",
+   "file": "de-a2-19-l-rm.ogg",
+   "commons": "De-Lärm.ogg",
+   "artist": "Holunder Gabriel",
+   "license": "CC BY-SA 4.0",
+   "bytes": 7586,
+   "page": "https://commons.wikimedia.org/wiki/File:De-L%C3%A4rm.ogg"
+  },
+  {
+   "word": "leise",
+   "file": "de-a2-19-leise.ogg",
+   "commons": "De-leise.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16872,
+   "page": "https://commons.wikimedia.org/wiki/File:De-leise.ogg"
+  },
+  {
+   "word": "sich beschweren über",
+   "tts": true
+  },
+  {
+   "word": "Verständnis",
+   "file": "de-a2-19-verst-ndnis.ogg",
+   "commons": "De-Verständnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18768,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verst%C3%A4ndnis.ogg"
+  },
+  {
+   "word": "Haustier",
+   "file": "de-a2-19-haustier.ogg",
+   "commons": "De-Haustier.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18173,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Haustier.ogg"
+  },
+  {
+   "word": "sich kümmern um",
+   "tts": true
+  },
+  {
+   "word": "Müll",
+   "file": "de-a2-19-m-ll.ogg",
+   "commons": "De-Müll.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12954,
+   "page": "https://commons.wikimedia.org/wiki/File:De-M%C3%BCll.ogg"
+  },
+  {
+   "word": "es tut mir leid",
+   "tts": true
+  }
+ ]
+}

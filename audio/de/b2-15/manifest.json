@@ -1,0 +1,305 @@
+{
+ "lesson": "b2-15",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-15/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-15/",
+ "words": [
+  {
+   "word": "einwandern",
+   "file": "de-b2-15-einwandern.ogg",
+   "commons": "De-einwandern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20483,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einwandern.ogg"
+  },
+  {
+   "word": "abstimmen",
+   "file": "de-b2-15-abstimmen.ogg",
+   "commons": "De-abstimmen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18539,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abstimmen.ogg"
+  },
+  {
+   "word": "Koalition",
+   "file": "de-b2-15-koalition.ogg",
+   "commons": "De-Koalition.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19090,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Koalition.ogg"
+  },
+  {
+   "word": "Wahlrecht",
+   "file": "de-b2-15-wahlrecht.ogg",
+   "commons": "De-Wahlrecht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16591,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wahlrecht.ogg"
+  },
+  {
+   "word": "Reform",
+   "file": "de-b2-15-reform.ogg",
+   "commons": "De-Reform.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18614,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Reform.ogg"
+  },
+  {
+   "word": "Beschluss",
+   "file": "de-b2-15-beschluss.ogg",
+   "commons": "De-Beschluss.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18498,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beschluss.ogg"
+  },
+  {
+   "word": "Debatte",
+   "file": "de-b2-15-debatte.ogg",
+   "commons": "De-Debatte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13126,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Debatte.ogg"
+  },
+  {
+   "word": "Rede",
+   "file": "de-b2-15-rede.ogg",
+   "commons": "De-Rede.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16666,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rede.ogg"
+  },
+  {
+   "word": "Auseinandersetzung",
+   "file": "de-b2-15-auseinandersetzung.ogg",
+   "commons": "De-Auseinandersetzung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18347,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Auseinandersetzung.ogg"
+  },
+  {
+   "word": "Protest",
+   "file": "de-b2-15-protest.ogg",
+   "commons": "De-Protest.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18580,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Protest.ogg"
+  },
+  {
+   "word": "Diktatur",
+   "file": "de-b2-15-diktatur.ogg",
+   "commons": "De-Diktatur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15351,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Diktatur.ogg"
+  },
+  {
+   "word": "Zuwanderung",
+   "file": "de-b2-15-zuwanderung.ogg",
+   "commons": "De-Zuwanderung.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23335,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zuwanderung.ogg"
+  },
+  {
+   "word": "Vielfalt",
+   "file": "de-b2-15-vielfalt.ogg",
+   "commons": "De-Vielfalt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20040,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vielfalt.ogg"
+  },
+  {
+   "word": "Obdachlosigkeit",
+   "file": "de-b2-15-obdachlosigkeit.ogg",
+   "commons": "De-Obdachlosigkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22972,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Obdachlosigkeit.ogg"
+  },
+  {
+   "word": "Kluft",
+   "file": "de-b2-15-kluft.ogg",
+   "commons": "De-Kluft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12386,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kluft.ogg"
+  },
+  {
+   "word": "Entwicklung",
+   "file": "de-b2-15-entwicklung.ogg",
+   "commons": "De-Entwicklung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14501,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Entwicklung.ogg"
+  },
+  {
+   "word": "Klischee",
+   "file": "de-b2-15-klischee.ogg",
+   "commons": "De-Klischee.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13929,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Klischee.ogg"
+  },
+  {
+   "word": "Gleichberechtigung",
+   "file": "de-b2-15-gleichberechtigung.ogg",
+   "commons": "De-Gleichberechtigung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22181,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gleichberechtigung.ogg"
+  },
+  {
+   "word": "Mord",
+   "file": "de-b2-15-mord.ogg",
+   "commons": "De-Mord.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14908,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mord.ogg"
+  },
+  {
+   "word": "Gefängnis",
+   "file": "de-b2-15-gef-ngnis.ogg",
+   "commons": "De-Gefängnis.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13930,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gef%C3%A4ngnis.ogg"
+  },
+  {
+   "word": "Verstoß",
+   "file": "de-b2-15-versto.ogg",
+   "commons": "De-Verstoß.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18950,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Versto%C3%9F.ogg"
+  },
+  {
+   "word": "Toleranz",
+   "file": "de-b2-15-toleranz.ogg",
+   "commons": "De-Toleranz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14385,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Toleranz.ogg"
+  },
+  {
+   "word": "beschließen",
+   "file": "de-b2-15-beschlie-en.ogg",
+   "commons": "De-beschließen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17366,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beschlie%C3%9Fen.ogg"
+  },
+  {
+   "word": "gestehen",
+   "file": "de-b2-15-gestehen.ogg",
+   "commons": "De-gestehen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15655,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gestehen.ogg"
+  },
+  {
+   "word": "unterdrücken",
+   "file": "de-b2-15-unterdr-cken.ogg",
+   "commons": "De-unterdrücken.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15003,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unterdr%C3%BCcken.ogg"
+  },
+  {
+   "word": "bevorzugen",
+   "file": "de-b2-15-bevorzugen.ogg",
+   "commons": "De-bevorzugen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17716,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bevorzugen.ogg"
+  },
+  {
+   "word": "vertreten",
+   "file": "de-b2-15-vertreten.ogg",
+   "commons": "De-vertreten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16848,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vertreten.ogg"
+  },
+  {
+   "word": "prägen",
+   "file": "de-b2-15-pr-gen.ogg",
+   "commons": "De-prägen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13048,
+   "page": "https://commons.wikimedia.org/wiki/File:De-pr%C3%A4gen.ogg"
+  },
+  {
+   "word": "rechtlich",
+   "file": "de-b2-15-rechtlich.ogg",
+   "commons": "De-rechtlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17272,
+   "page": "https://commons.wikimedia.org/wiki/File:De-rechtlich.ogg"
+  },
+  {
+   "word": "obdachlos",
+   "file": "de-b2-15-obdachlos.ogg",
+   "commons": "De-obdachlos.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18380,
+   "page": "https://commons.wikimedia.org/wiki/File:De-obdachlos.ogg"
+  },
+  {
+   "word": "ehrenamtlich",
+   "file": "de-b2-15-ehrenamtlich.ogg",
+   "commons": "De-ehrenamtlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19649,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ehrenamtlich.ogg"
+  },
+  {
+   "word": "unschuldig",
+   "file": "de-b2-15-unschuldig.ogg",
+   "commons": "De-unschuldig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19146,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unschuldig.ogg"
+  },
+  {
+   "word": "tolerant",
+   "file": "de-b2-15-tolerant.ogg",
+   "commons": "De-tolerant.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14743,
+   "page": "https://commons.wikimedia.org/wiki/File:De-tolerant.ogg"
+  }
+ ]
+}

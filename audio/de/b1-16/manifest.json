@@ -1,0 +1,314 @@
+{
+ "lesson": "b1-16",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-16/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-16/",
+ "words": [
+  {
+   "word": "Abitur",
+   "file": "de-b1-16-abitur.ogg",
+   "commons": "De-Abitur.ogg",
+   "artist": "Arnim Faryn",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13356,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abitur.ogg"
+  },
+  {
+   "word": "Test",
+   "file": "de-b1-16-test.ogg",
+   "commons": "De-Test.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13402,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Test.ogg"
+  },
+  {
+   "word": "Mathematik",
+   "file": "de-b1-16-mathematik.ogg",
+   "commons": "De-Mathematik.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21877,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mathematik.ogg"
+  },
+  {
+   "word": "Volkshochschule",
+   "file": "de-b1-16-volkshochschule.ogg",
+   "commons": "De-Volkshochschule.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22861,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Volkshochschule.ogg"
+  },
+  {
+   "word": "erklären",
+   "file": "de-b1-16-erkl-ren.ogg",
+   "commons": "De-erklären.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16817,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erkl%C3%A4ren.ogg"
+  },
+  {
+   "word": "Studienplatz",
+   "file": "de-b1-16-studienplatz.ogg",
+   "commons": "De-Studienplatz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23385,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Studienplatz.ogg"
+  },
+  {
+   "word": "Studiengang",
+   "file": "de-b1-16-studiengang.ogg",
+   "commons": "De-Studiengang.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19878,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Studiengang.ogg"
+  },
+  {
+   "word": "Fach",
+   "file": "de-b1-16-fach.ogg",
+   "commons": "De-Fach.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11639,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fach.ogg"
+  },
+  {
+   "word": "Vorlesung",
+   "file": "de-b1-16-vorlesung.ogg",
+   "commons": "De-Vorlesung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14182,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorlesung.ogg"
+  },
+  {
+   "word": "Seminar",
+   "file": "de-b1-16-seminar.ogg",
+   "commons": "De-Seminar.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23450,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Seminar.ogg"
+  },
+  {
+   "word": "Professor",
+   "file": "de-b1-16-professor.ogg",
+   "commons": "De-Professor.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18869,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Professor.ogg"
+  },
+  {
+   "word": "Professorin",
+   "file": "de-b1-16-professorin.ogg",
+   "commons": "De-Professorin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22507,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Professorin.ogg"
+  },
+  {
+   "word": "Klausur",
+   "file": "de-b1-16-klausur.ogg",
+   "commons": "De-Klausur.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 29311,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Klausur.ogg"
+  },
+  {
+   "word": "Gebühr",
+   "file": "de-b1-16-geb-hr.ogg",
+   "commons": "De-Gebühr.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16783,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Geb%C3%BChr.ogg"
+  },
+  {
+   "word": "Lektion",
+   "file": "de-b1-16-lektion.ogg",
+   "commons": "De-Lektion.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20292,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lektion.ogg"
+  },
+  {
+   "word": "Beispiel",
+   "file": "de-b1-16-beispiel.ogg",
+   "commons": "De-Beispiel.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15183,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beispiel.ogg"
+  },
+  {
+   "word": "Wortschatz",
+   "file": "de-b1-16-wortschatz.ogg",
+   "commons": "De-Wortschatz.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13998,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wortschatz.ogg"
+  },
+  {
+   "word": "Übersetzung",
+   "file": "de-b1-16-bersetzung.ogg",
+   "commons": "De-Übersetzung.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16471,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cbersetzung.ogg"
+  },
+  {
+   "word": "Akzent",
+   "file": "de-b1-16-akzent.ogg",
+   "commons": "De-Akzent.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15574,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Akzent.ogg"
+  },
+  {
+   "word": "Forschung",
+   "file": "de-b1-16-forschung.ogg",
+   "commons": "De-Forschung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12776,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Forschung.ogg"
+  },
+  {
+   "word": "Methode",
+   "file": "de-b1-16-methode.ogg",
+   "commons": "De-Methode.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15947,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Methode.ogg"
+  },
+  {
+   "word": "Notiz",
+   "file": "de-b1-16-notiz.ogg",
+   "commons": "De-Notiz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14639,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Notiz.ogg"
+  },
+  {
+   "word": "Chemie",
+   "file": "de-b1-16-chemie.ogg",
+   "commons": "De-Chemie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15646,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Chemie.ogg"
+  },
+  {
+   "word": "Grundschule",
+   "file": "de-b1-16-grundschule.ogg",
+   "commons": "De-Grundschule.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18099,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grundschule.ogg"
+  },
+  {
+   "word": "wiederholen",
+   "file": "de-b1-16-wiederholen.ogg",
+   "commons": "De-wiederholen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11977,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wiederholen.ogg"
+  },
+  {
+   "word": "teilnehmen",
+   "file": "de-b1-16-teilnehmen.ogg",
+   "commons": "De-teilnehmen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17619,
+   "page": "https://commons.wikimedia.org/wiki/File:De-teilnehmen.ogg"
+  },
+  {
+   "word": "übersetzen",
+   "file": "de-b1-16-bersetzen.ogg",
+   "commons": "De-übersetzen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 24223,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCbersetzen.ogg"
+  },
+  {
+   "word": "rechnen",
+   "file": "de-b1-16-rechnen.ogg",
+   "commons": "De-rechnen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 14657,
+   "page": "https://commons.wikimedia.org/wiki/File:De-rechnen.ogg"
+  },
+  {
+   "word": "aussprechen",
+   "file": "de-b1-16-aussprechen.ogg",
+   "commons": "De-aussprechen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17586,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aussprechen.ogg"
+  },
+  {
+   "word": "vergessen",
+   "file": "de-b1-16-vergessen.ogg",
+   "commons": "De-vergessen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18431,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vergessen.ogg"
+  },
+  {
+   "word": "klug",
+   "file": "de-b1-16-klug.ogg",
+   "commons": "De-klug.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13171,
+   "page": "https://commons.wikimedia.org/wiki/File:De-klug.ogg"
+  },
+  {
+   "word": "neugierig",
+   "file": "de-b1-16-neugierig.ogg",
+   "commons": "De-neugierig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16696,
+   "page": "https://commons.wikimedia.org/wiki/File:De-neugierig.ogg"
+  },
+  {
+   "word": "einfach",
+   "file": "de-b1-16-einfach.ogg",
+   "commons": "De-einfach.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15201,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einfach.ogg"
+  },
+  {
+   "word": "mündlich",
+   "file": "de-b1-16-m-ndlich.ogg",
+   "commons": "De-mündlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13626,
+   "page": "https://commons.wikimedia.org/wiki/File:De-m%C3%BCndlich.ogg"
+  }
+ ]
+}

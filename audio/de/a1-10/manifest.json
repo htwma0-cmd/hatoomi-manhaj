@@ -1,0 +1,215 @@
+{
+ "lesson": "a1-10",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-10/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-10/",
+ "words": [
+  {
+   "word": "Familie",
+   "file": "de-a1-10-familie.ogg",
+   "commons": "De-Familie.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16895,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Familie.ogg"
+  },
+  {
+   "word": "Mutter",
+   "file": "de-a1-10-mutter.ogg",
+   "commons": "De-Mutter.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12826,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mutter.ogg"
+  },
+  {
+   "word": "Vater",
+   "file": "de-a1-10-vater.ogg",
+   "commons": "De-Vater.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15974,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vater.ogg"
+  },
+  {
+   "word": "Eltern",
+   "file": "de-a1-10-eltern.ogg",
+   "commons": "De-Eltern.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14978,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Eltern.ogg"
+  },
+  {
+   "word": "Bruder",
+   "file": "de-a1-10-bruder.ogg",
+   "commons": "De-Bruder.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11068,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bruder.ogg"
+  },
+  {
+   "word": "Schwester",
+   "file": "de-a1-10-schwester.ogg",
+   "commons": "De-Schwester.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12960,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schwester.ogg"
+  },
+  {
+   "word": "Geschwister",
+   "file": "de-a1-10-geschwister.ogg",
+   "commons": "De-Geschwister.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17376,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Geschwister.ogg"
+  },
+  {
+   "word": "Sohn",
+   "file": "de-a1-10-sohn.ogg",
+   "commons": "De-Sohn.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15586,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sohn.ogg"
+  },
+  {
+   "word": "Tochter",
+   "file": "de-a1-10-tochter.ogg",
+   "commons": "De-Tochter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15478,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tochter.ogg"
+  },
+  {
+   "word": "Kind",
+   "file": "de-a1-10-kind.ogg",
+   "commons": "De-Kind.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10727,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kind.ogg"
+  },
+  {
+   "word": "Baby",
+   "file": "de-a1-10-baby.ogg",
+   "commons": "De-Baby.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14562,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Baby.ogg"
+  },
+  {
+   "word": "Großvater",
+   "file": "de-a1-10-gro-vater.ogg",
+   "commons": "De-Großvater.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18822,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gro%C3%9Fvater.ogg"
+  },
+  {
+   "word": "Großmutter",
+   "file": "de-a1-10-gro-mutter.ogg",
+   "commons": "De-Großmutter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18289,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gro%C3%9Fmutter.ogg"
+  },
+  {
+   "word": "Enkel",
+   "file": "de-a1-10-enkel.ogg",
+   "commons": "De-Enkel.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13504,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Enkel.ogg"
+  },
+  {
+   "word": "Onkel",
+   "file": "de-a1-10-onkel.ogg",
+   "commons": "De-Onkel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16728,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Onkel.ogg"
+  },
+  {
+   "word": "Tante",
+   "file": "de-a1-10-tante.ogg",
+   "commons": "De-Tante.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14442,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tante.ogg"
+  },
+  {
+   "word": "Cousin",
+   "file": "de-a1-10-cousin.ogg",
+   "commons": "De-Cousin.ogg",
+   "artist": "Hedwig von Ebbel",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11300,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Cousin.ogg"
+  },
+  {
+   "word": "Cousine",
+   "file": "de-a1-10-cousine.ogg",
+   "commons": "De-Cousine.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15267,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Cousine.ogg"
+  },
+  {
+   "word": "müssen",
+   "file": "de-a1-10-m-ssen.ogg",
+   "commons": "De-müssen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9573,
+   "page": "https://commons.wikimedia.org/wiki/File:De-m%C3%BCssen.ogg"
+  },
+  {
+   "word": "können",
+   "file": "de-a1-10-k-nnen.ogg",
+   "commons": "De-können.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9231,
+   "page": "https://commons.wikimedia.org/wiki/File:De-k%C3%B6nnen.ogg"
+  },
+  {
+   "word": "wollen",
+   "file": "de-a1-10-wollen.ogg",
+   "commons": "De-wollen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16304,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wollen.ogg"
+  },
+  {
+   "word": "verheiratet",
+   "file": "de-a1-10-verheiratet.ogg",
+   "commons": "De-verheiratet.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22251,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verheiratet.ogg"
+  },
+  {
+   "word": "Verspätung",
+   "file": "de-a1-10-versp-tung.ogg",
+   "commons": "De-Verspätung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15661,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Versp%C3%A4tung.ogg"
+  }
+ ]
+}

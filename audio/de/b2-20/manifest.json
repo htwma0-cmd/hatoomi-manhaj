@@ -1,0 +1,295 @@
+{
+ "lesson": "b2-20",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-20/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-20/",
+ "words": [
+  {
+   "word": "Bucht",
+   "file": "de-b2-20-bucht.ogg",
+   "commons": "De-Bucht.ogg",
+   "artist": "Hans-Joachim Fröde; alias Acf; native speaker",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13959,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bucht.ogg"
+  },
+  {
+   "word": "Tourismus",
+   "file": "de-b2-20-tourismus.ogg",
+   "commons": "De-Tourismus.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18418,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tourismus.ogg"
+  },
+  {
+   "word": "Vermieter",
+   "file": "de-b2-20-vermieter.ogg",
+   "commons": "De-Vermieter.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17969,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vermieter.ogg"
+  },
+  {
+   "word": "einheimisch",
+   "file": "de-b2-20-einheimisch.ogg",
+   "commons": "De-einheimisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 27008,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einheimisch.ogg"
+  },
+  {
+   "word": "Reiseversicherung",
+   "file": "de-b2-20-reiseversicherung.ogg",
+   "commons": "De-Reiseversicherung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21176,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Reiseversicherung.ogg"
+  },
+  {
+   "word": "Route",
+   "file": "de-b2-20-route.ogg",
+   "commons": "De-Route.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15888,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Route.ogg"
+  },
+  {
+   "word": "Zwischenlandung",
+   "file": "de-b2-20-zwischenlandung.ogg",
+   "commons": "De-Zwischenlandung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21983,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zwischenlandung.ogg"
+  },
+  {
+   "word": "Fluggesellschaft",
+   "file": "de-b2-20-fluggesellschaft.ogg",
+   "commons": "De-Fluggesellschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21640,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fluggesellschaft.ogg"
+  },
+  {
+   "word": "Flugbegleiter",
+   "file": "de-b2-20-flugbegleiter.ogg",
+   "commons": "De-Flugbegleiter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21102,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Flugbegleiter.ogg"
+  },
+  {
+   "word": "Sicherheitskontrolle",
+   "file": "de-b2-20-sicherheitskontrolle.ogg",
+   "commons": "De-Sicherheitskontrolle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 25970,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sicherheitskontrolle.ogg"
+  },
+  {
+   "word": "Kulturschock",
+   "file": "de-b2-20-kulturschock.ogg",
+   "commons": "De-Kulturschock.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17768,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kulturschock.ogg"
+  },
+  {
+   "word": "Stornierung",
+   "file": "de-b2-20-stornierung.ogg",
+   "commons": "De-Stornierung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19264,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stornierung.ogg"
+  },
+  {
+   "word": "Ermäßigung",
+   "file": "de-b2-20-erm-igung.ogg",
+   "commons": "De-Ermäßigung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19057,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erm%C3%A4%C3%9Figung.ogg"
+  },
+  {
+   "word": "Halbpension",
+   "file": "de-b2-20-halbpension.ogg",
+   "commons": "De-Halbpension.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 24506,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Halbpension.ogg"
+  },
+  {
+   "word": "Aussicht",
+   "file": "de-b2-20-aussicht.ogg",
+   "commons": "De-Aussicht.ogg",
+   "artist": "Hans-Joachim Fröde; alias Acf; native speaker",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16186,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Aussicht.ogg"
+  },
+  {
+   "word": "Wanderweg",
+   "file": "de-b2-20-wanderweg.ogg",
+   "commons": "De-Wanderweg.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19331,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wanderweg.ogg"
+  },
+  {
+   "word": "Zeitverschiebung",
+   "file": "de-b2-20-zeitverschiebung.ogg",
+   "commons": "De-Zeitverschiebung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21467,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zeitverschiebung.ogg"
+  },
+  {
+   "word": "Verkehrsmittel",
+   "file": "de-b2-20-verkehrsmittel.ogg",
+   "commons": "De-Verkehrsmittel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19065,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verkehrsmittel.ogg"
+  },
+  {
+   "word": "Umweg",
+   "file": "de-b2-20-umweg.ogg",
+   "commons": "De-Umweg.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19321,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umweg.ogg"
+  },
+  {
+   "word": "Vorfahrt",
+   "file": "de-b2-20-vorfahrt.ogg",
+   "commons": "De-Vorfahrt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14038,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vorfahrt.ogg"
+  },
+  {
+   "word": "Reklamation",
+   "file": "de-b2-20-reklamation.ogg",
+   "commons": "De-Reklamation.ogg",
+   "artist": "German words",
+   "license": "CC BY-SA 4.0",
+   "bytes": 26370,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Reklamation.ogg"
+  },
+  {
+   "word": "Währung",
+   "file": "de-b2-20-w-hrung.ogg",
+   "commons": "De-Währung.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15538,
+   "page": "https://commons.wikimedia.org/wiki/File:De-W%C3%A4hrung.ogg"
+  },
+  {
+   "word": "sich beschweren",
+   "tts": true
+  },
+  {
+   "word": "verzollen",
+   "file": "de-b2-20-verzollen.ogg",
+   "commons": "De-verzollen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19475,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verzollen.ogg"
+  },
+  {
+   "word": "umkehren",
+   "file": "de-b2-20-umkehren.ogg",
+   "commons": "De-umkehren.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 16665,
+   "page": "https://commons.wikimedia.org/wiki/File:De-umkehren.ogg"
+  },
+  {
+   "word": "sich orientieren",
+   "tts": true
+  },
+  {
+   "word": "zurücklegen",
+   "file": "de-b2-20-zur-cklegen.ogg",
+   "commons": "De-zurücklegen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22033,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zur%C3%BCcklegen.ogg"
+  },
+  {
+   "word": "zelten",
+   "file": "de-b2-20-zelten.ogg",
+   "commons": "De-zelten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14852,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zelten.ogg"
+  },
+  {
+   "word": "abgelegen",
+   "file": "de-b2-20-abgelegen.ogg",
+   "commons": "De-abgelegen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21087,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abgelegen.ogg"
+  },
+  {
+   "word": "menschenleer",
+   "file": "de-b2-20-menschenleer.ogg",
+   "commons": "De-menschenleer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17103,
+   "page": "https://commons.wikimedia.org/wiki/File:De-menschenleer.ogg"
+  },
+  {
+   "word": "sehenswert",
+   "file": "de-b2-20-sehenswert.ogg",
+   "commons": "De-sehenswert.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18343,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sehenswert.ogg"
+  },
+  {
+   "word": "unvergesslich",
+   "file": "de-b2-20-unvergesslich.ogg",
+   "commons": "De-unvergesslich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23567,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unvergesslich.ogg"
+  },
+  {
+   "word": "erschwinglich",
+   "file": "de-b2-20-erschwinglich.ogg",
+   "commons": "De-erschwinglich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17913,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erschwinglich.ogg"
+  }
+ ]
+}

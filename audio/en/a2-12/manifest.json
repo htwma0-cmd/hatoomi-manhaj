@@ -1,0 +1,132 @@
+{
+ "lesson": "a2-12",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-12/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-12/",
+ "words": [
+  {
+   "word": "device",
+   "file": "en-a2-12-device.ogg",
+   "commons": "En-us-device.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14964,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-device.ogg"
+  },
+  {
+   "word": "screen",
+   "file": "en-a2-12-screen.ogg",
+   "commons": "En-us-screen.ogg",
+   "artist": "Jelkner",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15724,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-screen.ogg"
+  },
+  {
+   "word": "keyboard",
+   "file": "en-a2-12-keyboard.ogg",
+   "commons": "En-us-keyboard.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13852,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-keyboard.ogg"
+  },
+  {
+   "word": "password",
+   "tts": true
+  },
+  {
+   "word": "download",
+   "file": "en-a2-12-download.ogg",
+   "commons": "En-us-download.ogg",
+   "artist": "EncycloPetey",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12707,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-download.ogg"
+  },
+  {
+   "word": "upload",
+   "tts": true
+  },
+  {
+   "word": "battery",
+   "file": "en-a2-12-battery.ogg",
+   "commons": "En-us-battery.ogg",
+   "artist": "EncycloPetey",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13932,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-battery.ogg"
+  },
+  {
+   "word": "charge",
+   "file": "en-a2-12-charge.ogg",
+   "commons": "En-us-charge.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12221,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-charge.ogg"
+  },
+  {
+   "word": "message",
+   "file": "en-a2-12-message.ogg",
+   "commons": "En-us-message.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11854,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-message.ogg"
+  },
+  {
+   "word": "app",
+   "file": "en-a2-12-app.ogg",
+   "commons": "En-us-app.ogg",
+   "artist": "BirdHopper",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19775,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-app.ogg"
+  },
+  {
+   "word": "website",
+   "tts": true
+  },
+  {
+   "word": "search",
+   "file": "en-a2-12-search.ogg",
+   "commons": "En-us-search.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 13290,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-search.ogg"
+  },
+  {
+   "word": "delete",
+   "file": "en-a2-12-delete.ogg",
+   "commons": "En-us-delete.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13956,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-delete.ogg"
+  },
+  {
+   "word": "connect",
+   "tts": true
+  },
+  {
+   "word": "update",
+   "file": "en-a2-12-update.ogg",
+   "commons": "En-us-update.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14470,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-update.ogg"
+  },
+  {
+   "word": "broken",
+   "file": "en-a2-12-broken.ogg",
+   "commons": "En-us-broken.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 12280,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-broken.ogg"
+  }
+ ]
+}

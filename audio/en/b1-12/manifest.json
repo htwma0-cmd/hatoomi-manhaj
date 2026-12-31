@@ -1,0 +1,132 @@
+{
+ "lesson": "b1-12",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-12/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-12/",
+ "words": [
+  {
+   "word": "attach",
+   "tts": true
+  },
+  {
+   "word": "sender",
+   "tts": true
+  },
+  {
+   "word": "reply",
+   "file": "en-b1-12-reply.ogg",
+   "commons": "En-us-reply.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12390,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-reply.ogg"
+  },
+  {
+   "word": "request",
+   "file": "en-b1-12-request.ogg",
+   "commons": "En-us-request.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13438,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-request.ogg"
+  },
+  {
+   "word": "complain",
+   "file": "en-b1-12-complain.ogg",
+   "commons": "En-us-complain.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15021,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-complain.ogg"
+  },
+  {
+   "word": "enquiry",
+   "file": "en-b1-12-enquiry.ogg",
+   "commons": "En-uk-enquiry.ogg",
+   "artist": "Andrew Marsden",
+   "license": "CC BY-SA 3.0",
+   "bytes": 36031,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-enquiry.ogg"
+  },
+  {
+   "word": "formal",
+   "file": "en-b1-12-formal.ogg",
+   "commons": "En-us-formal.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12541,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-formal.ogg"
+  },
+  {
+   "word": "informal",
+   "file": "en-b1-12-informal.ogg",
+   "commons": "En-us-informal.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16880,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-informal.ogg"
+  },
+  {
+   "word": "regards",
+   "file": "en-b1-12-regards.ogg",
+   "commons": "En-us-regards.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14826,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-regards.ogg"
+  },
+  {
+   "word": "paragraph",
+   "file": "en-b1-12-paragraph.ogg",
+   "commons": "En-us-paragraph.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13925,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-paragraph.ogg"
+  },
+  {
+   "word": "signature",
+   "tts": true
+  },
+  {
+   "word": "draft",
+   "tts": true
+  },
+  {
+   "word": "urgent",
+   "file": "en-b1-12-urgent.ogg",
+   "commons": "En-us-urgent.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16438,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-urgent.ogg"
+  },
+  {
+   "word": "inform",
+   "file": "en-b1-12-inform.ogg",
+   "commons": "En-us-inform.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14701,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-inform.ogg"
+  },
+  {
+   "word": "appreciate",
+   "file": "en-b1-12-appreciate.ogg",
+   "commons": "En-us-appreciate.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14146,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-appreciate.ogg"
+  },
+  {
+   "word": "convenient",
+   "file": "en-b1-12-convenient.ogg",
+   "commons": "En-us-convenient.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 15575,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-convenient.ogg"
+  }
+ ]
+}

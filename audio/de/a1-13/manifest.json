@@ -1,0 +1,152 @@
+{
+ "lesson": "a1-13",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-13/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-13/",
+ "words": [
+  {
+   "word": "Computer",
+   "file": "de-a1-13-computer.ogg",
+   "commons": "De-Computer.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11104,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Computer.ogg"
+  },
+  {
+   "word": "Drucker",
+   "file": "de-a1-13-drucker.ogg",
+   "commons": "De-Drucker.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12531,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Drucker.ogg"
+  },
+  {
+   "word": "E-Mail",
+   "file": "de-a1-13-e-mail.ogg",
+   "commons": "De-e-mail.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19153,
+   "page": "https://commons.wikimedia.org/wiki/File:De-e-mail.ogg"
+  },
+  {
+   "word": "Besprechung",
+   "file": "de-a1-13-besprechung.ogg",
+   "commons": "De-Besprechung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14657,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Besprechung.ogg"
+  },
+  {
+   "word": "Chef",
+   "file": "de-a1-13-chef.ogg",
+   "commons": "De-Chef.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12407,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Chef.ogg"
+  },
+  {
+   "word": "Papier",
+   "file": "de-a1-13-papier.ogg",
+   "commons": "De-Papier.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15088,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Papier.ogg"
+  },
+  {
+   "word": "Stift",
+   "file": "de-a1-13-stift.ogg",
+   "commons": "De-Stift.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16427,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stift.ogg"
+  },
+  {
+   "word": "Bleistift",
+   "file": "de-a1-13-bleistift.ogg",
+   "commons": "De-Bleistift.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18659,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bleistift.ogg"
+  },
+  {
+   "word": "schreiben",
+   "file": "de-a1-13-schreiben.ogg",
+   "commons": "De-schreiben.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23971,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schreiben.ogg"
+  },
+  {
+   "word": "helfen",
+   "file": "de-a1-13-helfen.ogg",
+   "commons": "De-helfen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17889,
+   "page": "https://commons.wikimedia.org/wiki/File:De-helfen.ogg"
+  },
+  {
+   "word": "Datei",
+   "file": "de-a1-13-datei.ogg",
+   "commons": "De-Datei.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11180,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Datei.ogg"
+  },
+  {
+   "word": "drucken",
+   "file": "de-a1-13-drucken.ogg",
+   "commons": "De-drucken.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14685,
+   "page": "https://commons.wikimedia.org/wiki/File:De-drucken.ogg"
+  },
+  {
+   "word": "schicken",
+   "file": "de-a1-13-schicken.ogg",
+   "commons": "De-schicken.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14402,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schicken.ogg"
+  },
+  {
+   "word": "kaputt",
+   "file": "de-a1-13-kaputt.ogg",
+   "commons": "De-kaputt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14410,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kaputt.ogg"
+  },
+  {
+   "word": "mit",
+   "file": "de-a1-13-mit.ogg",
+   "commons": "De-mit.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10005,
+   "page": "https://commons.wikimedia.org/wiki/File:De-mit.ogg"
+  },
+  {
+   "word": "bei",
+   "file": "de-a1-13-bei.ogg",
+   "commons": "De-bei.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9833,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bei.ogg"
+  }
+ ]
+}

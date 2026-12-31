@@ -1,0 +1,142 @@
+{
+ "lesson": "a1-09",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-09/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-09/",
+ "words": [
+  {
+   "word": "swim",
+   "file": "en-a1-09-swim.ogg",
+   "commons": "En-us-swim.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11281,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-swim.ogg"
+  },
+  {
+   "word": "run",
+   "file": "en-a1-09-run.ogg",
+   "commons": "En-us-run.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12622,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-run.ogg"
+  },
+  {
+   "word": "play",
+   "file": "en-a1-09-play.ogg",
+   "commons": "En-us-play.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9987,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-play.ogg"
+  },
+  {
+   "word": "read",
+   "file": "en-a1-09-read.ogg",
+   "commons": "En-us-read.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 19416,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-read.ogg"
+  },
+  {
+   "word": "draw",
+   "file": "en-a1-09-draw.ogg",
+   "commons": "En-us-draw.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9510,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-draw.ogg"
+  },
+  {
+   "word": "sing",
+   "file": "en-a1-09-sing.ogg",
+   "commons": "En-us-sing.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18816,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sing.ogg"
+  },
+  {
+   "word": "ride",
+   "file": "en-a1-09-ride.ogg",
+   "commons": "En-us-ride.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11155,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ride.ogg"
+  },
+  {
+   "word": "jump",
+   "file": "en-a1-09-jump.ogg",
+   "commons": "En-us-jump.ogg",
+   "artist": "TreeMama",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16146,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-jump.ogg"
+  },
+  {
+   "word": "football",
+   "tts": true
+  },
+  {
+   "word": "music",
+   "file": "en-a1-09-music.ogg",
+   "commons": "En-us-music.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13144,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-music.ogg"
+  },
+  {
+   "word": "film",
+   "tts": true
+  },
+  {
+   "word": "game",
+   "file": "en-a1-09-game.ogg",
+   "commons": "En-us-game.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10815,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-game.ogg"
+  },
+  {
+   "word": "book",
+   "file": "en-a1-09-book.ogg",
+   "commons": "En-us-book.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10603,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-book.ogg"
+  },
+  {
+   "word": "bicycle",
+   "file": "en-a1-09-bicycle.ogg",
+   "commons": "En-us-bicycle.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11526,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bicycle.ogg"
+  },
+  {
+   "word": "fast",
+   "file": "en-a1-09-fast.ogg",
+   "commons": "En-us-fast.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11295,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-fast.ogg"
+  },
+  {
+   "word": "well",
+   "file": "en-a1-09-well.ogg",
+   "commons": "En-us-well.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13431,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-well.ogg"
+  }
+ ]
+}

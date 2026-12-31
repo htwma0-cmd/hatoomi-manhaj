@@ -1,0 +1,147 @@
+{
+ "lesson": "a2-07",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-07/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-07/",
+ "words": [
+  {
+   "word": "healthy",
+   "file": "en-a2-07-healthy.ogg",
+   "commons": "En-us-healthy.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14508,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-healthy.ogg"
+  },
+  {
+   "word": "exercise",
+   "file": "en-a2-07-exercise.ogg",
+   "commons": "En-us-exercise.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15976,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-exercise.ogg"
+  },
+  {
+   "word": "diet",
+   "file": "en-a2-07-diet.ogg",
+   "commons": "En-us-diet.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11447,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-diet.ogg"
+  },
+  {
+   "word": "weight",
+   "file": "en-a2-07-weight.ogg",
+   "commons": "En-us-weight.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16606,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-weight.ogg"
+  },
+  {
+   "word": "habit",
+   "file": "en-a2-07-habit.ogg",
+   "commons": "En-us-habit.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12483,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-habit.ogg"
+  },
+  {
+   "word": "smoke",
+   "file": "en-a2-07-smoke.ogg",
+   "commons": "En-us-smoke.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17731,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-smoke.ogg"
+  },
+  {
+   "word": "fever",
+   "file": "en-a2-07-fever.ogg",
+   "commons": "En-us-fever.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13425,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-fever.ogg"
+  },
+  {
+   "word": "cough",
+   "file": "en-a2-07-cough.ogg",
+   "commons": "En-us-cough.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9359,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cough.ogg"
+  },
+  {
+   "word": "pain",
+   "file": "en-a2-07-pain.ogg",
+   "commons": "En-us-pain.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13605,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-pain.ogg"
+  },
+  {
+   "word": "rest",
+   "file": "en-a2-07-rest.ogg",
+   "commons": "En-us-rest.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10530,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-rest.ogg"
+  },
+  {
+   "word": "advice",
+   "file": "en-a2-07-advice.ogg",
+   "commons": "En-us-advice.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14500,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-advice.ogg"
+  },
+  {
+   "word": "avoid",
+   "file": "en-a2-07-avoid.ogg",
+   "commons": "En-us-avoid.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14045,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-avoid.ogg"
+  },
+  {
+   "word": "sore throat",
+   "tts": true
+  },
+  {
+   "word": "appointment",
+   "file": "en-a2-07-appointment.ogg",
+   "commons": "En-us-appointment.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15127,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-appointment.ogg"
+  },
+  {
+   "word": "vitamin",
+   "file": "en-a2-07-vitamin.ogg",
+   "commons": "En-us-vitamin.ogg",
+   "artist": "Mx. Granger",
+   "license": "CC0",
+   "bytes": 19860,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-vitamin.ogg"
+  },
+  {
+   "word": "dentist",
+   "file": "en-a2-07-dentist.ogg",
+   "commons": "En-us-dentist.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15103,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-dentist.ogg"
+  }
+ ]
+}

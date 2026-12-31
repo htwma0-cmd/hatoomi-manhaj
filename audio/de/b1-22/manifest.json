@@ -1,0 +1,299 @@
+{
+ "lesson": "b1-22",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-22/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-22/",
+ "words": [
+  {
+   "word": "Wut",
+   "file": "de-b1-22-wut.ogg",
+   "commons": "De-Wut.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13324,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wut.ogg"
+  },
+  {
+   "word": "wütend",
+   "file": "de-b1-22-w-tend.ogg",
+   "commons": "De-wütend.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16082,
+   "page": "https://commons.wikimedia.org/wiki/File:De-w%C3%BCtend.ogg"
+  },
+  {
+   "word": "Glück",
+   "file": "de-b1-22-gl-ck.ogg",
+   "commons": "De-Glück.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14971,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gl%C3%BCck.ogg"
+  },
+  {
+   "word": "Trauer",
+   "file": "de-b1-22-trauer.ogg",
+   "commons": "De-Trauer.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12466,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Trauer.ogg"
+  },
+  {
+   "word": "Überraschung",
+   "file": "de-b1-22-berraschung.ogg",
+   "commons": "De-Überraschung.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15646,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cberraschung.ogg"
+  },
+  {
+   "word": "Wunsch",
+   "file": "de-b1-22-wunsch.ogg",
+   "commons": "De-Wunsch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17741,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wunsch.ogg"
+  },
+  {
+   "word": "Traum",
+   "file": "de-b1-22-traum.ogg",
+   "commons": "De-Traum.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10589,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Traum.ogg"
+  },
+  {
+   "word": "Entschuldigung",
+   "file": "de-b1-22-entschuldigung.ogg",
+   "commons": "De-Entschuldigung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13902,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Entschuldigung.ogg"
+  },
+  {
+   "word": "Träne",
+   "file": "de-b1-22-tr-ne.ogg",
+   "commons": "De-Träne.ogg",
+   "artist": "uploader, user:pill",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15033,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tr%C3%A4ne.ogg"
+  },
+  {
+   "word": "weinen",
+   "file": "de-b1-22-weinen.ogg",
+   "commons": "De-weinen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20215,
+   "page": "https://commons.wikimedia.org/wiki/File:De-weinen.ogg"
+  },
+  {
+   "word": "lachen",
+   "file": "de-b1-22-lachen.ogg",
+   "commons": "De-lachen.ogg",
+   "artist": "Hschier",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16893,
+   "page": "https://commons.wikimedia.org/wiki/File:De-lachen.ogg"
+  },
+  {
+   "word": "lächeln",
+   "file": "de-b1-22-l-cheln.ogg",
+   "commons": "De-lächeln.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12492,
+   "page": "https://commons.wikimedia.org/wiki/File:De-l%C3%A4cheln.ogg"
+  },
+  {
+   "word": "Mitleid",
+   "file": "de-b1-22-mitleid.ogg",
+   "commons": "De-Mitleid.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18976,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mitleid.ogg"
+  },
+  {
+   "word": "Laune",
+   "file": "de-b1-22-laune.ogg",
+   "commons": "De-Laune.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14569,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Laune.ogg"
+  },
+  {
+   "word": "Interesse",
+   "file": "de-b1-22-interesse.ogg",
+   "commons": "De-Interesse.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17411,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Interesse.ogg"
+  },
+  {
+   "word": "Charakter",
+   "file": "de-b1-22-charakter.ogg",
+   "commons": "De-Charakter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18182,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Charakter.ogg"
+  },
+  {
+   "word": "Schwäche",
+   "file": "de-b1-22-schw-che.ogg",
+   "commons": "De-Schwäche.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15973,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schw%C3%A4che.ogg"
+  },
+  {
+   "word": "Kuss",
+   "file": "de-b1-22-kuss.ogg",
+   "commons": "De-Kuss.ogg",
+   "artist": "Holunder Gabriel",
+   "license": "CC BY-SA 4.0",
+   "bytes": 7202,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kuss.ogg"
+  },
+  {
+   "word": "Kritik",
+   "file": "de-b1-22-kritik.ogg",
+   "commons": "De-Kritik.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12346,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kritik.ogg"
+  },
+  {
+   "word": "Geheimnis",
+   "file": "de-b1-22-geheimnis.ogg",
+   "commons": "De-Geheimnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19607,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Geheimnis.ogg"
+  },
+  {
+   "word": "Konflikt",
+   "file": "de-b1-22-konflikt.ogg",
+   "commons": "De-Konflikt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14972,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Konflikt.ogg"
+  },
+  {
+   "word": "Pech",
+   "file": "de-b1-22-pech.ogg",
+   "commons": "De-Pech.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11552,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pech.ogg"
+  },
+  {
+   "word": "hassen",
+   "file": "de-b1-22-hassen.ogg",
+   "commons": "De-hassen.ogg",
+   "artist": "Pill",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12194,
+   "page": "https://commons.wikimedia.org/wiki/File:De-hassen.ogg"
+  },
+  {
+   "word": "sich aufregen",
+   "tts": true
+  },
+  {
+   "word": "träumen",
+   "file": "de-b1-22-tr-umen.ogg",
+   "commons": "De-träumen.ogg",
+   "artist": "Leni Berlin",
+   "license": "CC BY-SA 2.5",
+   "bytes": 21701,
+   "page": "https://commons.wikimedia.org/wiki/File:De-tr%C3%A4umen.ogg"
+  },
+  {
+   "word": "trösten",
+   "file": "de-b1-22-tr-sten.ogg",
+   "commons": "De-trösten.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13488,
+   "page": "https://commons.wikimedia.org/wiki/File:De-tr%C3%B6sten.ogg"
+  },
+  {
+   "word": "sich verlieben",
+   "tts": true
+  },
+  {
+   "word": "loben",
+   "file": "de-b1-22-loben.ogg",
+   "commons": "De-loben.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14710,
+   "page": "https://commons.wikimedia.org/wiki/File:De-loben.ogg"
+  },
+  {
+   "word": "sich gewöhnen",
+   "tts": true
+  },
+  {
+   "word": "zufrieden",
+   "file": "de-b1-22-zufrieden.ogg",
+   "commons": "De-zufrieden.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18312,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zufrieden.ogg"
+  },
+  {
+   "word": "mutig",
+   "file": "de-b1-22-mutig.ogg",
+   "commons": "De-mutig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16426,
+   "page": "https://commons.wikimedia.org/wiki/File:De-mutig.ogg"
+  },
+  {
+   "word": "verliebt",
+   "file": "de-b1-22-verliebt.ogg",
+   "commons": "De-verliebt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21972,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verliebt.ogg"
+  },
+  {
+   "word": "schüchtern",
+   "file": "de-b1-22-sch-chtern.ogg",
+   "commons": "De-schüchtern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14633,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sch%C3%BCchtern.ogg"
+  },
+  {
+   "word": "Umarmung",
+   "file": "de-b1-22-umarmung.ogg",
+   "commons": "De-Umarmung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19191,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Umarmung.ogg"
+  }
+ ]
+}

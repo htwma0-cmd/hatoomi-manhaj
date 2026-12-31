@@ -1,0 +1,197 @@
+{
+ "lesson": "a1-04",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-04/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-04/",
+ "words": [
+  {
+   "word": "Beruf",
+   "file": "de-a1-04-beruf.ogg",
+   "commons": "De-Beruf.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14836,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beruf.ogg"
+  },
+  {
+   "word": "Arbeit",
+   "file": "de-a1-04-arbeit.ogg",
+   "commons": "De-Arbeit.ogg",
+   "artist": "Kampy",
+   "license": "CC BY 3.0",
+   "bytes": 17759,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Arbeit.ogg"
+  },
+  {
+   "word": "Firma",
+   "file": "de-a1-04-firma.ogg",
+   "commons": "De-Firma.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17282,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Firma.ogg"
+  },
+  {
+   "word": "Büro",
+   "file": "de-a1-04-b-ro.ogg",
+   "commons": "De-Büro.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13020,
+   "page": "https://commons.wikimedia.org/wiki/File:De-B%C3%BCro.ogg"
+  },
+  {
+   "word": "Kollege",
+   "file": "de-a1-04-kollege.ogg",
+   "commons": "De-Kollege.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11491,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kollege.ogg"
+  },
+  {
+   "word": "Kollegin",
+   "file": "de-a1-04-kollegin.ogg",
+   "commons": "De-Kollegin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15453,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kollegin.ogg"
+  },
+  {
+   "word": "Ingenieur",
+   "file": "de-a1-04-ingenieur.ogg",
+   "commons": "De-Ingenieur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17783,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ingenieur.ogg"
+  },
+  {
+   "word": "Verkäufer",
+   "file": "de-a1-04-verk-ufer.ogg",
+   "commons": "De-Verkäufer.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16935,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verk%C3%A4ufer.ogg"
+  },
+  {
+   "word": "Verkäuferin",
+   "file": "de-a1-04-verk-uferin.ogg",
+   "commons": "De-Verkäuferin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18472,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verk%C3%A4uferin.ogg"
+  },
+  {
+   "word": "Koch",
+   "file": "de-a1-04-koch.ogg",
+   "commons": "De-Koch.ogg",
+   "artist": "Balû",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21449,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Koch.ogg"
+  },
+  {
+   "word": "Kellner",
+   "file": "de-a1-04-kellner.ogg",
+   "commons": "De-Kellner.ogg",
+   "artist": "Balû",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19863,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kellner.ogg"
+  },
+  {
+   "word": "Fahrer",
+   "file": "de-a1-04-fahrer.ogg",
+   "commons": "De-Fahrer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15759,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fahrer.ogg"
+  },
+  {
+   "word": "Bäcker",
+   "file": "de-a1-04-b-cker.ogg",
+   "commons": "De-Bäcker.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13513,
+   "page": "https://commons.wikimedia.org/wiki/File:De-B%C3%A4cker.ogg"
+  },
+  {
+   "word": "Friseur",
+   "file": "de-a1-04-friseur.ogg",
+   "commons": "De-Friseur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18711,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Friseur.ogg"
+  },
+  {
+   "word": "Polizist",
+   "file": "de-a1-04-polizist.ogg",
+   "commons": "De-Polizist.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18766,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Polizist.ogg"
+  },
+  {
+   "word": "Lehrer",
+   "file": "de-a1-04-lehrer.ogg",
+   "commons": "De-Lehrer.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18429,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lehrer.ogg"
+  },
+  {
+   "word": "Lehrerin",
+   "file": "de-a1-04-lehrerin.ogg",
+   "commons": "De-Lehrerin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17135,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lehrerin.ogg"
+  },
+  {
+   "word": "arbeiten",
+   "file": "de-a1-04-arbeiten.ogg",
+   "commons": "De-arbeiten.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17827,
+   "page": "https://commons.wikimedia.org/wiki/File:De-arbeiten.ogg"
+  },
+  {
+   "word": "als",
+   "file": "de-a1-04-als.ogg",
+   "commons": "De-als.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11851,
+   "page": "https://commons.wikimedia.org/wiki/File:De-als.ogg"
+  },
+  {
+   "word": "Formular",
+   "file": "de-a1-04-formular.ogg",
+   "commons": "De-Formular.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19114,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Formular.ogg"
+  },
+  {
+   "word": "Adresse",
+   "file": "de-a1-04-adresse.ogg",
+   "commons": "De-Adresse.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14494,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Adresse.ogg"
+  }
+ ]
+}

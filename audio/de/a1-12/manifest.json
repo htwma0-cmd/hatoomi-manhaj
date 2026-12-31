@@ -1,0 +1,134 @@
+{
+ "lesson": "a1-12",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-12/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-12/",
+ "words": [
+  {
+   "word": "Rechnung",
+   "file": "de-a1-12-rechnung.ogg",
+   "commons": "De-Rechnung.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14402,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rechnung.ogg"
+  },
+  {
+   "word": "Restaurant",
+   "file": "de-a1-12-restaurant.ogg",
+   "commons": "De-Restaurant.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 32866,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Restaurant.ogg"
+  },
+  {
+   "word": "Speisekarte",
+   "file": "de-a1-12-speisekarte.ogg",
+   "commons": "De-Speisekarte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22892,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Speisekarte.ogg"
+  },
+  {
+   "word": "bestellen",
+   "file": "de-a1-12-bestellen.ogg",
+   "commons": "De-bestellen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17767,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bestellen.ogg"
+  },
+  {
+   "word": "bezahlen",
+   "file": "de-a1-12-bezahlen.ogg",
+   "commons": "De-bezahlen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19238,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bezahlen.ogg"
+  },
+  {
+   "word": "Getränk",
+   "file": "de-a1-12-getr-nk.ogg",
+   "commons": "De-Getränk.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16722,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Getr%C3%A4nk.ogg"
+  },
+  {
+   "word": "Glas",
+   "file": "de-a1-12-glas.ogg",
+   "commons": "De-Glas.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16963,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Glas.ogg"
+  },
+  {
+   "word": "Teller",
+   "file": "de-a1-12-teller.ogg",
+   "commons": "De-Teller.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12831,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Teller.ogg"
+  },
+  {
+   "word": "Gabel",
+   "file": "de-a1-12-gabel.ogg",
+   "commons": "De-Gabel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13929,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gabel.ogg"
+  },
+  {
+   "word": "Messer",
+   "file": "de-a1-12-messer.ogg",
+   "commons": "De-Messer.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14115,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Messer.ogg"
+  },
+  {
+   "word": "Löffel",
+   "file": "de-a1-12-l-ffel.ogg",
+   "commons": "De-Löffel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16287,
+   "page": "https://commons.wikimedia.org/wiki/File:De-L%C3%B6ffel.ogg"
+  },
+  {
+   "word": "zusammen",
+   "file": "de-a1-12-zusammen.ogg",
+   "commons": "De-zusammen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19676,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zusammen.ogg"
+  },
+  {
+   "word": "getrennt",
+   "file": "de-a1-12-getrennt.ogg",
+   "commons": "De-getrennt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18168,
+   "page": "https://commons.wikimedia.org/wiki/File:De-getrennt.ogg"
+  },
+  {
+   "word": "für",
+   "file": "de-a1-12-f-r.ogg",
+   "commons": "De-für.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10117,
+   "page": "https://commons.wikimedia.org/wiki/File:De-f%C3%BCr.ogg"
+  }
+ ]
+}

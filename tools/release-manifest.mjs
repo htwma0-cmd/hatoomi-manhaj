@@ -1,9 +1,0 @@
-// node tools/release-manifest.mjs <commit of the live copy>: lists the changed files in src with the digest that must be live now and the new one
-import { execFileSync } from 'node:child_process'; import { createHash } from 'node:crypto'; import fs from 'node:fs';
-import { checkVersion } from './check-version.mjs';
-const base=process.argv[2], sha=b=>createHash('sha256').update(b).digest('hex'), git=(...a)=>execFileSync('git',a,{maxBuffer:1<<28});
-if (!checkVersion('src').ok) { console.error('version guard failed — fix the stamp (docs/VERSIONING.md) before a release'); process.exit(1); }
-const names=git('diff','--name-only',base,'HEAD','--','src').toString().trim().split('\n').map(x=>x.slice(4)).filter(x=>x!=='index.html'); names.push('index.html');
-const build=/version: '([^']+)'/.exec(fs.readFileSync('src/index.html','utf8'))[1];
-const files=names.map(n=>({ name:n, was:sha(git('show',`${base}:src/${n}`)), now:sha(git('show',`HEAD:src/${n}`)) }));
-fs.mkdirSync('release',{recursive:true}); fs.writeFileSync('release/manifest.json',JSON.stringify({ tag:'v1.6.9', build, live:'https://hatoomi.htwma0.workers.dev', files },null,1)+'\n'); console.log(build,files.length);

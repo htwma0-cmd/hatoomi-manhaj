@@ -1,0 +1,137 @@
+{
+ "lesson": "a1-03",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-03/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-03/",
+ "words": [
+  {
+   "word": "wake up",
+   "tts": true
+  },
+  {
+   "word": "get up",
+   "tts": true
+  },
+  {
+   "word": "breakfast",
+   "file": "en-a1-03-breakfast.ogg",
+   "commons": "En-us-breakfast.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14104,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-breakfast.ogg"
+  },
+  {
+   "word": "lunch",
+   "file": "en-a1-03-lunch.ogg",
+   "commons": "En-us-lunch.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10871,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lunch.ogg"
+  },
+  {
+   "word": "dinner",
+   "file": "en-a1-03-dinner.ogg",
+   "commons": "En-us-dinner.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9432,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-dinner.ogg"
+  },
+  {
+   "word": "work",
+   "file": "en-a1-03-work.ogg",
+   "commons": "En-us-work.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 11488,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-work.ogg"
+  },
+  {
+   "word": "start",
+   "file": "en-a1-03-start.ogg",
+   "commons": "En-us-start.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12696,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-start.ogg"
+  },
+  {
+   "word": "finish",
+   "file": "en-a1-03-finish.ogg",
+   "commons": "En-us-finish.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10887,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-finish.ogg"
+  },
+  {
+   "word": "sleep",
+   "file": "en-a1-03-sleep.ogg",
+   "commons": "En-us-sleep.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11766,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sleep.ogg"
+  },
+  {
+   "word": "clock",
+   "file": "en-a1-03-clock.ogg",
+   "commons": "En-us-clock.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14907,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-clock.ogg"
+  },
+  {
+   "word": "hour",
+   "file": "en-a1-03-hour.ogg",
+   "commons": "En-us-hour.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14064,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hour.ogg"
+  },
+  {
+   "word": "minute",
+   "tts": true
+  },
+  {
+   "word": "week",
+   "file": "en-a1-03-week.ogg",
+   "commons": "En-us-week.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10647,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-week.ogg"
+  },
+  {
+   "word": "weekend",
+   "file": "en-a1-03-weekend.ogg",
+   "commons": "En-us-weekend.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13741,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-weekend.ogg"
+  },
+  {
+   "word": "early",
+   "file": "en-a1-03-early.ogg",
+   "commons": "En-us-early.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13681,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-early.ogg"
+  },
+  {
+   "word": "late",
+   "file": "en-a1-03-late.ogg",
+   "commons": "En-us-late.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12012,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-late.ogg"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "lesson": "c1-01",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-01/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-01/",
+ "words": [
+  {
+   "word": "cognitive",
+   "file": "en-c1-01-cognitive.ogg",
+   "commons": "En-us-cognitive.ogg",
+   "artist": "Steve Shives",
+   "license": "CC0",
+   "bytes": 30979,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cognitive.ogg"
+  },
+  {
+   "word": "perception",
+   "file": "en-c1-01-perception.ogg",
+   "commons": "En-us-perception.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13697,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-perception.ogg"
+  },
+  {
+   "word": "bias",
+   "file": "en-c1-01-bias.ogg",
+   "commons": "En-us-bias.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13032,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bias.ogg"
+  },
+  {
+   "word": "instinct",
+   "file": "en-c1-01-instinct.ogg",
+   "commons": "En-us-instinct.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15387,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-instinct.ogg"
+  },
+  {
+   "word": "subconscious",
+   "tts": true
+  },
+  {
+   "word": "intuition",
+   "file": "en-c1-01-intuition.ogg",
+   "commons": "En-us-intuition.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 22212,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-intuition.ogg"
+  },
+  {
+   "word": "trait",
+   "tts": true
+  },
+  {
+   "word": "resilience",
+   "tts": true
+  },
+  {
+   "word": "empathy",
+   "tts": true
+  },
+  {
+   "word": "stimulus",
+   "tts": true
+  },
+  {
+   "word": "impulse",
+   "file": "en-c1-01-impulse.ogg",
+   "commons": "En-us-impulse.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17704,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-impulse.ogg"
+  },
+  {
+   "word": "trigger",
+   "tts": true
+  },
+  {
+   "word": "conscientious",
+   "file": "en-c1-01-conscientious.ogg",
+   "commons": "En-us-conscientious.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18821,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-conscientious.ogg"
+  },
+  {
+   "word": "self-esteem",
+   "tts": true
+  },
+  {
+   "word": "vulnerable",
+   "tts": true
+  },
+  {
+   "word": "temperament",
+   "tts": true
+  }
+ ]
+}

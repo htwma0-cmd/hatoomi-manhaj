@@ -1,0 +1,147 @@
+{
+ "lesson": "b2-01",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-01/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-01/",
+ "words": [
+  {
+   "word": "ancient",
+   "file": "en-b2-01-ancient.ogg",
+   "commons": "En-us-ancient.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12552,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ancient.ogg"
+  },
+  {
+   "word": "empire",
+   "file": "en-b2-01-empire.ogg",
+   "commons": "En-us-empire.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13961,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-empire.ogg"
+  },
+  {
+   "word": "ruins",
+   "file": "en-b2-01-ruins.ogg",
+   "commons": "En-us-ruins.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13910,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ruins.ogg"
+  },
+  {
+   "word": "archaeologist",
+   "file": "en-b2-01-archaeologist.ogg",
+   "commons": "En-us-archaeologist.ogg",
+   "artist": "Gbeebani",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17772,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-archaeologist.ogg"
+  },
+  {
+   "word": "civilisation",
+   "tts": true
+  },
+  {
+   "word": "conquer",
+   "file": "en-b2-01-conquer.ogg",
+   "commons": "En-us-conquer.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14095,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-conquer.ogg"
+  },
+  {
+   "word": "battle",
+   "file": "en-b2-01-battle.ogg",
+   "commons": "En-us-battle.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10139,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-battle.ogg"
+  },
+  {
+   "word": "treaty",
+   "file": "en-b2-01-treaty.ogg",
+   "commons": "En-us-treaty.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11749,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-treaty.ogg"
+  },
+  {
+   "word": "reign",
+   "file": "en-b2-01-reign.ogg",
+   "commons": "En-us-reign.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25870,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-reign.ogg"
+  },
+  {
+   "word": "heritage",
+   "file": "en-b2-01-heritage.ogg",
+   "commons": "En-us-heritage.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13633,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-heritage.ogg"
+  },
+  {
+   "word": "monument",
+   "file": "en-b2-01-monument.ogg",
+   "commons": "En-us-monument.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 30169,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-monument.ogg"
+  },
+  {
+   "word": "legend",
+   "file": "en-b2-01-legend.ogg",
+   "commons": "En-us-legend.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15520,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-legend.ogg"
+  },
+  {
+   "word": "trade",
+   "file": "en-b2-01-trade.ogg",
+   "commons": "En-us-trade.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11291,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-trade.ogg"
+  },
+  {
+   "word": "settle",
+   "file": "en-b2-01-settle.ogg",
+   "commons": "En-us-settle.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10206,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-settle.ogg"
+  },
+  {
+   "word": "decline",
+   "file": "en-b2-01-decline.ogg",
+   "commons": "En-us-decline.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14815,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-decline.ogg"
+  },
+  {
+   "word": "inherit",
+   "file": "en-b2-01-inherit.ogg",
+   "commons": "En-us-inherit.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14385,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-inherit.ogg"
+  }
+ ]
+}

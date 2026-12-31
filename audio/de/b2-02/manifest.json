@@ -1,0 +1,305 @@
+{
+ "lesson": "b2-02",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-02/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-02/",
+ "words": [
+  {
+   "word": "Handwerk",
+   "file": "de-b2-02-handwerk.ogg",
+   "commons": "De-Handwerk.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22013,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Handwerk.ogg"
+  },
+  {
+   "word": "übernehmen",
+   "file": "de-b2-02-bernehmen.ogg",
+   "commons": "De-übernehmen.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15172,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCbernehmen.ogg"
+  },
+  {
+   "word": "Führungskraft",
+   "file": "de-b2-02-f-hrungskraft.ogg",
+   "commons": "De-Führungskraft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19666,
+   "page": "https://commons.wikimedia.org/wiki/File:De-F%C3%BChrungskraft.ogg"
+  },
+  {
+   "word": "Geschäftsführer",
+   "file": "de-b2-02-gesch-ftsf-hrer.ogg",
+   "commons": "De-Geschäftsführer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21204,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gesch%C3%A4ftsf%C3%BChrer.ogg"
+  },
+  {
+   "word": "Belegschaft",
+   "file": "de-b2-02-belegschaft.ogg",
+   "commons": "De-Belegschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13638,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Belegschaft.ogg"
+  },
+  {
+   "word": "Betriebsrat",
+   "file": "de-b2-02-betriebsrat.ogg",
+   "commons": "De-Betriebsrat.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17944,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Betriebsrat.ogg"
+  },
+  {
+   "word": "Kündigungsfrist",
+   "file": "de-b2-02-k-ndigungsfrist.ogg",
+   "commons": "De-Kündigungsfrist.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23668,
+   "page": "https://commons.wikimedia.org/wiki/File:De-K%C3%BCndigungsfrist.ogg"
+  },
+  {
+   "word": "Probezeit",
+   "file": "de-b2-02-probezeit.ogg",
+   "commons": "De-Probezeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20080,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Probezeit.ogg"
+  },
+  {
+   "word": "Elternzeit",
+   "file": "de-b2-02-elternzeit.ogg",
+   "commons": "De-Elternzeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19374,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Elternzeit.ogg"
+  },
+  {
+   "word": "Beförderung",
+   "file": "de-b2-02-bef-rderung.ogg",
+   "commons": "De-Beförderung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16672,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bef%C3%B6rderung.ogg"
+  },
+  {
+   "word": "Berufserfahrung",
+   "file": "de-b2-02-berufserfahrung.ogg",
+   "commons": "De-Berufserfahrung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19225,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Berufserfahrung.ogg"
+  },
+  {
+   "word": "Leistungsdruck",
+   "file": "de-b2-02-leistungsdruck.ogg",
+   "commons": "De-Leistungsdruck.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20164,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Leistungsdruck.ogg"
+  },
+  {
+   "word": "Wettbewerb",
+   "file": "de-b2-02-wettbewerb.ogg",
+   "commons": "De-Wettbewerb.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21005,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wettbewerb.ogg"
+  },
+  {
+   "word": "Nachfrage",
+   "file": "de-b2-02-nachfrage.ogg",
+   "commons": "De-Nachfrage.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18551,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachfrage.ogg"
+  },
+  {
+   "word": "Konjunktur",
+   "file": "de-b2-02-konjunktur.ogg",
+   "commons": "De-Konjunktur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21585,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Konjunktur.ogg"
+  },
+  {
+   "word": "Kredit",
+   "file": "de-b2-02-kredit.ogg",
+   "commons": "De-Kredit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13491,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kredit.ogg"
+  },
+  {
+   "word": "Budget",
+   "file": "de-b2-02-budget.ogg",
+   "commons": "De-Budget.ogg",
+   "artist": "Holunder Gabriel",
+   "license": "CC BY-SA 4.0",
+   "bytes": 8382,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Budget.ogg"
+  },
+  {
+   "word": "Marke",
+   "file": "de-b2-02-marke.ogg",
+   "commons": "De-Marke.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15876,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Marke.ogg"
+  },
+  {
+   "word": "Einzelhandel",
+   "file": "de-b2-02-einzelhandel.ogg",
+   "commons": "De-Einzelhandel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16790,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einzelhandel.ogg"
+  },
+  {
+   "word": "Lieferung",
+   "file": "de-b2-02-lieferung.ogg",
+   "commons": "De-Lieferung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14591,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lieferung.ogg"
+  },
+  {
+   "word": "Standort",
+   "file": "de-b2-02-standort.ogg",
+   "commons": "De-Standort.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15104,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Standort.ogg"
+  },
+  {
+   "word": "Tagesordnung",
+   "file": "de-b2-02-tagesordnung.ogg",
+   "commons": "De-Tagesordnung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21944,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tagesordnung.ogg"
+  },
+  {
+   "word": "Zusammenarbeit",
+   "file": "de-b2-02-zusammenarbeit.ogg",
+   "commons": "De-Zusammenarbeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23495,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zusammenarbeit.ogg"
+  },
+  {
+   "word": "Dienstreise",
+   "file": "de-b2-02-dienstreise.ogg",
+   "commons": "De-Dienstreise.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18275,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dienstreise.ogg"
+  },
+  {
+   "word": "Tarifvertrag",
+   "file": "de-b2-02-tarifvertrag.ogg",
+   "commons": "De-Tarifvertrag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20324,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tarifvertrag.ogg"
+  },
+  {
+   "word": "abschließen",
+   "file": "de-b2-02-abschlie-en.ogg",
+   "commons": "De-abschließen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18831,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abschlie%C3%9Fen.ogg"
+  },
+  {
+   "word": "investieren",
+   "file": "de-b2-02-investieren.ogg",
+   "commons": "De-investieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19386,
+   "page": "https://commons.wikimedia.org/wiki/File:De-investieren.ogg"
+  },
+  {
+   "word": "exportieren",
+   "file": "de-b2-02-exportieren.ogg",
+   "commons": "De-exportieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21917,
+   "page": "https://commons.wikimedia.org/wiki/File:De-exportieren.ogg"
+  },
+  {
+   "word": "bewältigen",
+   "file": "de-b2-02-bew-ltigen.ogg",
+   "commons": "De-bewältigen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17247,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bew%C3%A4ltigen.ogg"
+  },
+  {
+   "word": "einarbeiten",
+   "file": "de-b2-02-einarbeiten.ogg",
+   "commons": "De-einarbeiten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20038,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einarbeiten.ogg"
+  },
+  {
+   "word": "berufstätig",
+   "file": "de-b2-02-berufst-tig.ogg",
+   "commons": "De-berufstätig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21520,
+   "page": "https://commons.wikimedia.org/wiki/File:De-berufst%C3%A4tig.ogg"
+  },
+  {
+   "word": "kompetent",
+   "file": "de-b2-02-kompetent.ogg",
+   "commons": "De-kompetent.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16258,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kompetent.ogg"
+  },
+  {
+   "word": "finanziell",
+   "file": "de-b2-02-finanziell.ogg",
+   "commons": "De-finanziell.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17550,
+   "page": "https://commons.wikimedia.org/wiki/File:De-finanziell.ogg"
+  }
+ ]
+}

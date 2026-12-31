@@ -1,0 +1,152 @@
+{
+ "lesson": "a1-05",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-05/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-05/",
+ "words": [
+  {
+   "word": "house",
+   "file": "en-a1-05-house.ogg",
+   "commons": "En-uk-house.ogg",
+   "artist": "Association Shtooka, Judith Franck",
+   "license": "CC BY 3.0 us",
+   "bytes": 16490,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-house.ogg"
+  },
+  {
+   "word": "flat",
+   "file": "en-a1-05-flat.ogg",
+   "commons": "En-us-flat.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16938,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-flat.ogg"
+  },
+  {
+   "word": "room",
+   "file": "en-a1-05-room.ogg",
+   "commons": "En-us-room.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10929,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-room.ogg"
+  },
+  {
+   "word": "kitchen",
+   "file": "en-a1-05-kitchen.ogg",
+   "commons": "En-us-kitchen.ogg",
+   "artist": "EncycloPetey",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13292,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-kitchen.ogg"
+  },
+  {
+   "word": "bathroom",
+   "file": "en-a1-05-bathroom.ogg",
+   "commons": "En-us-bathroom.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11667,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bathroom.ogg"
+  },
+  {
+   "word": "bedroom",
+   "file": "en-a1-05-bedroom.ogg",
+   "commons": "En-us-bedroom.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10313,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bedroom.ogg"
+  },
+  {
+   "word": "door",
+   "file": "en-a1-05-door.ogg",
+   "commons": "En-us-door.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13109,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-door.ogg"
+  },
+  {
+   "word": "window",
+   "file": "en-a1-05-window.ogg",
+   "commons": "En-us-window.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11397,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-window.ogg"
+  },
+  {
+   "word": "table",
+   "file": "en-a1-05-table.ogg",
+   "commons": "En-us-table.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9197,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-table.ogg"
+  },
+  {
+   "word": "chair",
+   "file": "en-a1-05-chair.ogg",
+   "commons": "En-us-chair.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10701,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-chair.ogg"
+  },
+  {
+   "word": "bed",
+   "file": "en-a1-05-bed.ogg",
+   "commons": "En-us-bed.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15441,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bed.ogg"
+  },
+  {
+   "word": "sofa",
+   "file": "en-a1-05-sofa.ogg",
+   "commons": "En-us-sofa.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11334,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sofa.ogg"
+  },
+  {
+   "word": "lamp",
+   "file": "en-a1-05-lamp.ogg",
+   "commons": "En-us-lamp.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13293,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lamp.ogg"
+  },
+  {
+   "word": "garden",
+   "file": "en-a1-05-garden.ogg",
+   "commons": "En-us-garden.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15836,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-garden.ogg"
+  },
+  {
+   "word": "floor",
+   "file": "en-a1-05-floor.ogg",
+   "commons": "En-us-floor.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11739,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-floor.ogg"
+  },
+  {
+   "word": "key",
+   "file": "en-a1-05-key.ogg",
+   "commons": "En-us-key.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12911,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-key.ogg"
+  }
+ ]
+}

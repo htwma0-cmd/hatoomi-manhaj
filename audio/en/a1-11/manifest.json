@@ -1,0 +1,152 @@
+{
+ "lesson": "a1-11",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-11/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-11/",
+ "words": [
+  {
+   "word": "head",
+   "file": "en-a1-11-head.ogg",
+   "commons": "En-us-head.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13399,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-head.ogg"
+  },
+  {
+   "word": "eye",
+   "file": "en-a1-11-eye.ogg",
+   "commons": "En-us-eye.ogg",
+   "artist": "No machine-readable author provided. Muke assumed (based on copyright",
+   "license": "Public domain",
+   "bytes": 13896,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-eye.ogg"
+  },
+  {
+   "word": "ear",
+   "file": "en-a1-11-ear.ogg",
+   "commons": "En-us-ear.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11598,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ear.ogg"
+  },
+  {
+   "word": "nose",
+   "file": "en-a1-11-nose.ogg",
+   "commons": "En-us-nose.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10357,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-nose.ogg"
+  },
+  {
+   "word": "mouth",
+   "file": "en-a1-11-mouth.ogg",
+   "commons": "En-us-mouth.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12126,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-mouth.ogg"
+  },
+  {
+   "word": "tooth",
+   "file": "en-a1-11-tooth.ogg",
+   "commons": "En-us-tooth.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11739,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-tooth.ogg"
+  },
+  {
+   "word": "hand",
+   "file": "en-a1-11-hand.ogg",
+   "commons": "En-us-hand.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25988,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hand.ogg"
+  },
+  {
+   "word": "arm",
+   "file": "en-a1-11-arm.ogg",
+   "commons": "En-us-arm.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14412,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-arm.ogg"
+  },
+  {
+   "word": "leg",
+   "file": "en-a1-11-leg.ogg",
+   "commons": "En-us-leg.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13465,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-leg.ogg"
+  },
+  {
+   "word": "foot",
+   "file": "en-a1-11-foot.ogg",
+   "commons": "En-us-foot.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14608,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-foot.ogg"
+  },
+  {
+   "word": "back",
+   "file": "en-a1-11-back.ogg",
+   "commons": "En-us-back.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14632,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-back.ogg"
+  },
+  {
+   "word": "stomach",
+   "file": "en-a1-11-stomach.ogg",
+   "commons": "En-us-stomach.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14745,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-stomach.ogg"
+  },
+  {
+   "word": "headache",
+   "file": "en-a1-11-headache.ogg",
+   "commons": "En-us-headache.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 12343,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-headache.ogg"
+  },
+  {
+   "word": "medicine",
+   "file": "en-a1-11-medicine.ogg",
+   "commons": "En-us-medicine.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13003,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-medicine.ogg"
+  },
+  {
+   "word": "tired",
+   "file": "en-a1-11-tired.ogg",
+   "commons": "En-us-tired.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11828,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-tired.ogg"
+  },
+  {
+   "word": "ill",
+   "file": "en-a1-11-ill.ogg",
+   "commons": "En-us-ill.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13317,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ill.ogg"
+  }
+ ]
+}

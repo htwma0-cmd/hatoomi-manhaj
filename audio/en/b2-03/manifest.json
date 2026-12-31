@@ -1,0 +1,122 @@
+{
+ "lesson": "b2-03",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b2-03/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b2-03/",
+ "words": [
+  {
+   "word": "consequence",
+   "file": "en-b2-03-consequence.ogg",
+   "commons": "En-us-consequence.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14848,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-consequence.ogg"
+  },
+  {
+   "word": "hesitate",
+   "tts": true
+  },
+  {
+   "word": "opportunity",
+   "file": "en-b2-03-opportunity.ogg",
+   "commons": "En-us-opportunity.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15114,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-opportunity.ogg"
+  },
+  {
+   "word": "risk",
+   "file": "en-b2-03-risk.ogg",
+   "commons": "En-us-risk.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13005,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-risk.ogg"
+  },
+  {
+   "word": "coincidence",
+   "file": "en-b2-03-coincidence.ogg",
+   "commons": "En-us-coincidence.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 22591,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-coincidence.ogg"
+  },
+  {
+   "word": "outcome",
+   "tts": true
+  },
+  {
+   "word": "blame",
+   "file": "en-b2-03-blame.ogg",
+   "commons": "En-us-blame.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11383,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-blame.ogg"
+  },
+  {
+   "word": "warn",
+   "tts": true
+  },
+  {
+   "word": "overlook",
+   "file": "en-b2-03-overlook.ogg",
+   "commons": "En-us-overlook.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16285,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-overlook.ogg"
+  },
+  {
+   "word": "hindsight",
+   "tts": true
+  },
+  {
+   "word": "misunderstand",
+   "tts": true
+  },
+  {
+   "word": "doubt",
+   "file": "en-b2-03-doubt.ogg",
+   "commons": "En-us-doubt.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9953,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-doubt.ogg"
+  },
+  {
+   "word": "reluctant",
+   "file": "en-b2-03-reluctant.ogg",
+   "commons": "En-us-reluctant.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "Public domain",
+   "bytes": 17539,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-reluctant.ogg"
+  },
+  {
+   "word": "impulsive",
+   "tts": true
+  },
+  {
+   "word": "tempt",
+   "file": "en-b2-03-tempt.ogg",
+   "commons": "En-us-tempt.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 29021,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-tempt.ogg"
+  },
+  {
+   "word": "circumstance",
+   "file": "en-b2-03-circumstance.ogg",
+   "commons": "En-us-circumstance.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17514,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-circumstance.ogg"
+  }
+ ]
+}

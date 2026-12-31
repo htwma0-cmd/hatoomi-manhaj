@@ -1,0 +1,305 @@
+{
+ "lesson": "b2-11",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-11/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-11/",
+ "words": [
+  {
+   "word": "Redaktion",
+   "file": "de-b2-11-redaktion.ogg",
+   "commons": "De-Redaktion.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19152,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Redaktion.ogg"
+  },
+  {
+   "word": "darstellen",
+   "file": "de-b2-11-darstellen.ogg",
+   "commons": "De-darstellen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 15622,
+   "page": "https://commons.wikimedia.org/wiki/File:De-darstellen.ogg"
+  },
+  {
+   "word": "Pressefreiheit",
+   "file": "de-b2-11-pressefreiheit.ogg",
+   "commons": "De-Pressefreiheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20576,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pressefreiheit.ogg"
+  },
+  {
+   "word": "Zensur",
+   "file": "de-b2-11-zensur.ogg",
+   "commons": "De-Zensur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17083,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zensur.ogg"
+  },
+  {
+   "word": "Propaganda",
+   "file": "de-b2-11-propaganda.ogg",
+   "commons": "De-Propaganda.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21795,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Propaganda.ogg"
+  },
+  {
+   "word": "Falschmeldung",
+   "file": "de-b2-11-falschmeldung.ogg",
+   "commons": "De-Falschmeldung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20865,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Falschmeldung.ogg"
+  },
+  {
+   "word": "Gerücht",
+   "file": "de-b2-11-ger-cht.ogg",
+   "commons": "De-Gerücht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17368,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ger%C3%BCcht.ogg"
+  },
+  {
+   "word": "Kolumne",
+   "file": "de-b2-11-kolumne.ogg",
+   "commons": "De-Kolumne.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19127,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kolumne.ogg"
+  },
+  {
+   "word": "Rezension",
+   "file": "de-b2-11-rezension.ogg",
+   "commons": "De-Rezension.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19126,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rezension.ogg"
+  },
+  {
+   "word": "Kritiker",
+   "file": "de-b2-11-kritiker.ogg",
+   "commons": "De-Kritiker.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18910,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kritiker.ogg"
+  },
+  {
+   "word": "Zielgruppe",
+   "file": "de-b2-11-zielgruppe.ogg",
+   "commons": "De-Zielgruppe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19516,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zielgruppe.ogg"
+  },
+  {
+   "word": "Öffentlichkeit",
+   "file": "de-b2-11-ffentlichkeit.ogg",
+   "commons": "De-Öffentlichkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19733,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%96ffentlichkeit.ogg"
+  },
+  {
+   "word": "Einfluss",
+   "file": "de-b2-11-einfluss.ogg",
+   "commons": "De-Einfluss.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15575,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einfluss.ogg"
+  },
+  {
+   "word": "Suchmaschine",
+   "file": "de-b2-11-suchmaschine.ogg",
+   "commons": "De-Suchmaschine.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19434,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Suchmaschine.ogg"
+  },
+  {
+   "word": "Plattform",
+   "file": "de-b2-11-plattform.ogg",
+   "commons": "De-Plattform.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15381,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Plattform.ogg"
+  },
+  {
+   "word": "Verbindung",
+   "file": "de-b2-11-verbindung.ogg",
+   "commons": "De-Verbindung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14951,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verbindung.ogg"
+  },
+  {
+   "word": "Anwendung",
+   "file": "de-b2-11-anwendung.ogg",
+   "commons": "De-Anwendung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15713,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anwendung.ogg"
+  },
+  {
+   "word": "Angriff",
+   "file": "de-b2-11-angriff.ogg",
+   "commons": "De-Angriff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14290,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Angriff.ogg"
+  },
+  {
+   "word": "Anhang",
+   "file": "de-b2-11-anhang.ogg",
+   "commons": "De-Anhang.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18635,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anhang.ogg"
+  },
+  {
+   "word": "Unterhaltung",
+   "file": "de-b2-11-unterhaltung.ogg",
+   "commons": "De-Unterhaltung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15304,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unterhaltung.ogg"
+  },
+  {
+   "word": "Überschrift",
+   "file": "de-b2-11-berschrift.ogg",
+   "commons": "De-Überschrift.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20197,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cberschrift.ogg"
+  },
+  {
+   "word": "übertragen",
+   "file": "de-b2-11-bertragen.ogg",
+   "commons": "De-übertragen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 16852,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCbertragen.ogg"
+  },
+  {
+   "word": "beeinflussen",
+   "file": "de-b2-11-beeinflussen.ogg",
+   "commons": "De-beeinflussen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19090,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beeinflussen.ogg"
+  },
+  {
+   "word": "widerlegen",
+   "file": "de-b2-11-widerlegen.ogg",
+   "commons": "De-widerlegen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20272,
+   "page": "https://commons.wikimedia.org/wiki/File:De-widerlegen.ogg"
+  },
+  {
+   "word": "bedienen",
+   "file": "de-b2-11-bedienen.ogg",
+   "commons": "De-bedienen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15685,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bedienen.ogg"
+  },
+  {
+   "word": "bewerten",
+   "file": "de-b2-11-bewerten.ogg",
+   "commons": "De-bewerten.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11077,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bewerten.ogg"
+  },
+  {
+   "word": "schildern",
+   "file": "de-b2-11-schildern.ogg",
+   "commons": "De-schildern.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11738,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schildern.ogg"
+  },
+  {
+   "word": "sperren",
+   "file": "de-b2-11-sperren.ogg",
+   "commons": "De-sperren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15344,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sperren.ogg"
+  },
+  {
+   "word": "seriös",
+   "file": "de-b2-11-seri-s.ogg",
+   "commons": "De-seriös.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14175,
+   "page": "https://commons.wikimedia.org/wiki/File:De-seri%C3%B6s.ogg"
+  },
+  {
+   "word": "einseitig",
+   "file": "de-b2-11-einseitig.ogg",
+   "commons": "De-einseitig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22148,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einseitig.ogg"
+  },
+  {
+   "word": "anonym",
+   "file": "de-b2-11-anonym.ogg",
+   "commons": "De-anonym.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18378,
+   "page": "https://commons.wikimedia.org/wiki/File:De-anonym.ogg"
+  },
+  {
+   "word": "altmodisch",
+   "file": "de-b2-11-altmodisch.ogg",
+   "commons": "De-altmodisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19803,
+   "page": "https://commons.wikimedia.org/wiki/File:De-altmodisch.ogg"
+  },
+  {
+   "word": "anspruchsvoll",
+   "file": "de-b2-11-anspruchsvoll.ogg",
+   "commons": "De-anspruchsvoll.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18827,
+   "page": "https://commons.wikimedia.org/wiki/File:De-anspruchsvoll.ogg"
+  }
+ ]
+}

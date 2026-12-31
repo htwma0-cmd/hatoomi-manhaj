@@ -1,0 +1,305 @@
+{
+ "lesson": "b2-09",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-09/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-09/",
+ "words": [
+  {
+   "word": "Regenwald",
+   "file": "de-b2-09-regenwald.ogg",
+   "commons": "De-Regenwald.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21263,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Regenwald.ogg"
+  },
+  {
+   "word": "Abholzung",
+   "file": "de-b2-09-abholzung.ogg",
+   "commons": "De-Abholzung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15789,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abholzung.ogg"
+  },
+  {
+   "word": "Dürre",
+   "file": "de-b2-09-d-rre.ogg",
+   "commons": "De-Dürre.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13483,
+   "page": "https://commons.wikimedia.org/wiki/File:De-D%C3%BCrre.ogg"
+  },
+  {
+   "word": "Viehzucht",
+   "file": "de-b2-09-viehzucht.ogg",
+   "commons": "De-Viehzucht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15386,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Viehzucht.ogg"
+  },
+  {
+   "word": "Ernte",
+   "file": "de-b2-09-ernte.ogg",
+   "commons": "De-Ernte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13645,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ernte.ogg"
+  },
+  {
+   "word": "Dünger",
+   "file": "de-b2-09-d-nger.ogg",
+   "commons": "De-Dünger.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13432,
+   "page": "https://commons.wikimedia.org/wiki/File:De-D%C3%BCnger.ogg"
+  },
+  {
+   "word": "Pestizid",
+   "file": "de-b2-09-pestizid.ogg",
+   "commons": "De-Pestizid.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17803,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pestizid.ogg"
+  },
+  {
+   "word": "Gentechnik",
+   "file": "de-b2-09-gentechnik.ogg",
+   "commons": "De-Gentechnik.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20221,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gentechnik.ogg"
+  },
+  {
+   "word": "Energiewende",
+   "file": "de-b2-09-energiewende.ogg",
+   "commons": "De-Energiewende.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22390,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Energiewende.ogg"
+  },
+  {
+   "word": "Energiequelle",
+   "file": "de-b2-09-energiequelle.ogg",
+   "commons": "De-Energiequelle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22266,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Energiequelle.ogg"
+  },
+  {
+   "word": "Atommüll",
+   "file": "de-b2-09-atomm-ll.ogg",
+   "commons": "De-Atommüll.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17257,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Atomm%C3%BCll.ogg"
+  },
+  {
+   "word": "Stromnetz",
+   "file": "de-b2-09-stromnetz.ogg",
+   "commons": "De-Stromnetz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22568,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stromnetz.ogg"
+  },
+  {
+   "word": "Mikroplastik",
+   "file": "de-b2-09-mikroplastik.ogg",
+   "commons": "De-Mikroplastik.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22442,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mikroplastik.ogg"
+  },
+  {
+   "word": "Verschwendung",
+   "file": "de-b2-09-verschwendung.ogg",
+   "commons": "De-Verschwendung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15065,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verschwendung.ogg"
+  },
+  {
+   "word": "Naturkatastrophe",
+   "file": "de-b2-09-naturkatastrophe.ogg",
+   "commons": "De-Naturkatastrophe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22734,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Naturkatastrophe.ogg"
+  },
+  {
+   "word": "Lawine",
+   "file": "de-b2-09-lawine.ogg",
+   "commons": "De-Lawine.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16728,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lawine.ogg"
+  },
+  {
+   "word": "Abkommen",
+   "file": "de-b2-09-abkommen.ogg",
+   "commons": "De-Abkommen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14241,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abkommen.ogg"
+  },
+  {
+   "word": "Säugetier",
+   "file": "de-b2-09-s-ugetier.ogg",
+   "commons": "De-Säugetier.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17168,
+   "page": "https://commons.wikimedia.org/wiki/File:De-S%C3%A4ugetier.ogg"
+  },
+  {
+   "word": "Kläranlage",
+   "file": "de-b2-09-kl-ranlage.ogg",
+   "commons": "De-Kläranlage.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19803,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kl%C3%A4ranlage.ogg"
+  },
+  {
+   "word": "Art",
+   "file": "de-b2-09-art.ogg",
+   "commons": "De-Art.ogg",
+   "artist": "T.Voekler",
+   "license": "Public domain",
+   "bytes": 13684,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Art.ogg"
+  },
+  {
+   "word": "bedrohen",
+   "file": "de-b2-09-bedrohen.ogg",
+   "commons": "De-bedrohen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12249,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bedrohen.ogg"
+  },
+  {
+   "word": "begrenzen",
+   "file": "de-b2-09-begrenzen.ogg",
+   "commons": "De-begrenzen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14878,
+   "page": "https://commons.wikimedia.org/wiki/File:De-begrenzen.ogg"
+  },
+  {
+   "word": "beeinträchtigen",
+   "file": "de-b2-09-beeintr-chtigen.ogg",
+   "commons": "De-beeinträchtigen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15292,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beeintr%C3%A4chtigen.ogg"
+  },
+  {
+   "word": "nutzen",
+   "file": "de-b2-09-nutzen.ogg",
+   "commons": "De-nutzen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11982,
+   "page": "https://commons.wikimedia.org/wiki/File:De-nutzen.ogg"
+  },
+  {
+   "word": "verdunsten",
+   "file": "de-b2-09-verdunsten.ogg",
+   "commons": "De-verdunsten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16147,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verdunsten.ogg"
+  },
+  {
+   "word": "anbauen",
+   "file": "de-b2-09-anbauen.ogg",
+   "commons": "De-anbauen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16821,
+   "page": "https://commons.wikimedia.org/wiki/File:De-anbauen.ogg"
+  },
+  {
+   "word": "bewahren",
+   "file": "de-b2-09-bewahren.ogg",
+   "commons": "De-bewahren.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16303,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bewahren.ogg"
+  },
+  {
+   "word": "reduzieren",
+   "file": "de-b2-09-reduzieren.ogg",
+   "commons": "De-reduzieren.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 26399,
+   "page": "https://commons.wikimedia.org/wiki/File:De-reduzieren.ogg"
+  },
+  {
+   "word": "verursachen",
+   "file": "de-b2-09-verursachen.ogg",
+   "commons": "De-verursachen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17110,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verursachen.ogg"
+  },
+  {
+   "word": "klimaneutral",
+   "file": "de-b2-09-klimaneutral.ogg",
+   "commons": "De-klimaneutral.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 25414,
+   "page": "https://commons.wikimedia.org/wiki/File:De-klimaneutral.ogg"
+  },
+  {
+   "word": "radioaktiv",
+   "file": "de-b2-09-radioaktiv.ogg",
+   "commons": "De-radioaktiv.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17891,
+   "page": "https://commons.wikimedia.org/wiki/File:De-radioaktiv.ogg"
+  },
+  {
+   "word": "regional",
+   "file": "de-b2-09-regional.ogg",
+   "commons": "De-regional.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18790,
+   "page": "https://commons.wikimedia.org/wiki/File:De-regional.ogg"
+  },
+  {
+   "word": "umweltbewusst",
+   "file": "de-b2-09-umweltbewusst.ogg",
+   "commons": "De-umweltbewusst.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 26024,
+   "page": "https://commons.wikimedia.org/wiki/File:De-umweltbewusst.ogg"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "lesson": "c1-09",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-09/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-09/",
+ "words": [
+  {
+   "word": "thesis",
+   "file": "en-c1-09-thesis.ogg",
+   "commons": "En-us-thesis.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13008,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-thesis.ogg"
+  },
+  {
+   "word": "coherent",
+   "file": "en-c1-09-coherent.ogg",
+   "commons": "En-us-coherent.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11762,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-coherent.ogg"
+  },
+  {
+   "word": "concise",
+   "file": "en-c1-09-concise.ogg",
+   "commons": "En-us-concise.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16900,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-concise.ogg"
+  },
+  {
+   "word": "cite",
+   "tts": true
+  },
+  {
+   "word": "plagiarism",
+   "tts": true
+  },
+  {
+   "word": "synthesis",
+   "tts": true
+  },
+  {
+   "word": "critique",
+   "file": "en-c1-09-critique.ogg",
+   "commons": "En-us-critique.ogg",
+   "artist": "Gbeebani",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13342,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-critique.ogg"
+  },
+  {
+   "word": "discourse",
+   "file": "en-c1-09-discourse.ogg",
+   "commons": "En-us-discourse.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15148,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-discourse.ogg"
+  },
+  {
+   "word": "paraphrase",
+   "tts": true
+  },
+  {
+   "word": "abstract",
+   "tts": true
+  },
+  {
+   "word": "scholarly",
+   "tts": true
+  },
+  {
+   "word": "elaborate",
+   "file": "en-c1-09-elaborate.ogg",
+   "commons": "En-us-elaborate.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 28533,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-elaborate.ogg"
+  },
+  {
+   "word": "premise",
+   "tts": true
+  },
+  {
+   "word": "infer",
+   "file": "en-c1-09-infer.ogg",
+   "commons": "En-us-infer.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14879,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-infer.ogg"
+  },
+  {
+   "word": "nuance",
+   "file": "en-c1-09-nuance.ogg",
+   "commons": "En-us-nuance.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12617,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-nuance.ogg"
+  },
+  {
+   "word": "articulate",
+   "tts": true
+  }
+ ]
+}

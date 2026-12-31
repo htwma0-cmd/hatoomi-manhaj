@@ -1,0 +1,117 @@
+{
+ "lesson": "c1-03",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-03/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-03/",
+ "words": [
+  {
+   "word": "propaganda",
+   "file": "en-c1-03-propaganda.ogg",
+   "commons": "En-us-propaganda.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16056,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-propaganda.ogg"
+  },
+  {
+   "word": "sensational",
+   "tts": true
+  },
+  {
+   "word": "credibility",
+   "tts": true
+  },
+  {
+   "word": "manipulate",
+   "file": "en-c1-03-manipulate.ogg",
+   "commons": "En-us-manipulate.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18232,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-manipulate.ogg"
+  },
+  {
+   "word": "narrative",
+   "file": "en-c1-03-narrative.ogg",
+   "commons": "En-us-narrative.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13806,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-narrative.ogg"
+  },
+  {
+   "word": "coverage",
+   "tts": true
+  },
+  {
+   "word": "censorship",
+   "tts": true
+  },
+  {
+   "word": "misinformation",
+   "tts": true
+  },
+  {
+   "word": "outlet",
+   "file": "en-c1-03-outlet.ogg",
+   "commons": "En-us-outlet.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12677,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-outlet.ogg"
+  },
+  {
+   "word": "scrutiny",
+   "file": "en-c1-03-scrutiny.ogg",
+   "commons": "En-us-scrutiny.ogg",
+   "artist": "Neskaya",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20897,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-scrutiny.ogg"
+  },
+  {
+   "word": "allegation",
+   "file": "en-c1-03-allegation.ogg",
+   "commons": "En-us-allegation.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16389,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-allegation.ogg"
+  },
+  {
+   "word": "viral",
+   "tts": true
+  },
+  {
+   "word": "discredit",
+   "file": "en-c1-03-discredit.ogg",
+   "commons": "En-us-discredit.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17501,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-discredit.ogg"
+  },
+  {
+   "word": "fabricate",
+   "tts": true
+  },
+  {
+   "word": "subtle",
+   "file": "en-c1-03-subtle.ogg",
+   "commons": "En-us-subtle.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 10310,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-subtle.ogg"
+  },
+  {
+   "word": "agenda",
+   "file": "en-c1-03-agenda.ogg",
+   "commons": "En-us-agenda.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16084,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-agenda.ogg"
+  }
+ ]
+}

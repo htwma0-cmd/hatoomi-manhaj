@@ -1,0 +1,147 @@
+{
+ "lesson": "a2-03",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-03/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-03/",
+ "words": [
+  {
+   "word": "animal",
+   "file": "en-a2-03-animal.ogg",
+   "commons": "En-us-animal.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17338,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-animal.ogg"
+  },
+  {
+   "word": "lion",
+   "file": "en-a2-03-lion.ogg",
+   "commons": "En-us-lion.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11969,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-lion.ogg"
+  },
+  {
+   "word": "elephant",
+   "file": "en-a2-03-elephant.ogg",
+   "commons": "En-us-elephant.ogg",
+   "artist": "",
+   "license": "Public domain",
+   "bytes": 14413,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-elephant.ogg"
+  },
+  {
+   "word": "camel",
+   "file": "en-a2-03-camel.ogg",
+   "commons": "En-us-camel.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12158,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-camel.ogg"
+  },
+  {
+   "word": "bird",
+   "file": "en-a2-03-bird.ogg",
+   "commons": "En-us-bird.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11379,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bird.ogg"
+  },
+  {
+   "word": "snake",
+   "file": "en-a2-03-snake.ogg",
+   "commons": "En-us-snake.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13602,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-snake.ogg"
+  },
+  {
+   "word": "wild",
+   "file": "en-a2-03-wild.ogg",
+   "commons": "En-us-wild.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13122,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-wild.ogg"
+  },
+  {
+   "word": "dangerous",
+   "file": "en-a2-03-dangerous.ogg",
+   "commons": "En-us-dangerous.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14270,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-dangerous.ogg"
+  },
+  {
+   "word": "heavy",
+   "file": "en-a2-03-heavy.ogg",
+   "commons": "En-us-heavy.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10084,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-heavy.ogg"
+  },
+  {
+   "word": "light",
+   "file": "en-a2-03-light.ogg",
+   "commons": "En-us-light.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12601,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-light.ogg"
+  },
+  {
+   "word": "strong",
+   "file": "en-a2-03-strong.ogg",
+   "commons": "En-us-strong.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12051,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-strong.ogg"
+  },
+  {
+   "word": "forest",
+   "file": "en-a2-03-forest.ogg",
+   "commons": "En-us-forest.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18697,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-forest.ogg"
+  },
+  {
+   "word": "desert",
+   "tts": true
+  },
+  {
+   "word": "river",
+   "file": "en-a2-03-river.ogg",
+   "commons": "En-us-river.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9724,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-river.ogg"
+  },
+  {
+   "word": "tall",
+   "file": "en-a2-03-tall.ogg",
+   "commons": "En-us-tall.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11348,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-tall.ogg"
+  },
+  {
+   "word": "deep",
+   "file": "en-a2-03-deep.ogg",
+   "commons": "En-us-deep.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18258,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-deep.ogg"
+  }
+ ]
+}

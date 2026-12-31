@@ -1,0 +1,152 @@
+{
+ "lesson": "a1-04",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-04/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-04/",
+ "words": [
+  {
+   "word": "bread",
+   "file": "en-a1-04-bread.ogg",
+   "commons": "En-us-bread.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10023,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-bread.ogg"
+  },
+  {
+   "word": "rice",
+   "file": "en-a1-04-rice.ogg",
+   "commons": "En-us-rice.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11551,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-rice.ogg"
+  },
+  {
+   "word": "meat",
+   "file": "en-a1-04-meat.ogg",
+   "commons": "En-us-meat.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10679,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-meat.ogg"
+  },
+  {
+   "word": "chicken",
+   "file": "en-a1-04-chicken.ogg",
+   "commons": "En-us-chicken.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13979,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-chicken.ogg"
+  },
+  {
+   "word": "egg",
+   "file": "en-a1-04-egg.ogg",
+   "commons": "En-us-egg.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13597,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-egg.ogg"
+  },
+  {
+   "word": "cheese",
+   "file": "en-a1-04-cheese.ogg",
+   "commons": "En-us-cheese.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11551,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cheese.ogg"
+  },
+  {
+   "word": "vegetable",
+   "file": "en-a1-04-vegetable.ogg",
+   "commons": "En-us-vegetable.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12315,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-vegetable.ogg"
+  },
+  {
+   "word": "fruit",
+   "file": "en-a1-04-fruit.ogg",
+   "commons": "En-us-fruit.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11391,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-fruit.ogg"
+  },
+  {
+   "word": "apple",
+   "file": "en-a1-04-apple.ogg",
+   "commons": "En-us-apple.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14420,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-apple.ogg"
+  },
+  {
+   "word": "water",
+   "file": "en-a1-04-water.ogg",
+   "commons": "En-us-water.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15782,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-water.ogg"
+  },
+  {
+   "word": "milk",
+   "file": "en-a1-04-milk.ogg",
+   "commons": "En-us-milk.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18874,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-milk.ogg"
+  },
+  {
+   "word": "sugar",
+   "file": "en-a1-04-sugar.ogg",
+   "commons": "En-us-sugar.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11831,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sugar.ogg"
+  },
+  {
+   "word": "salt",
+   "file": "en-a1-04-salt.ogg",
+   "commons": "En-us-salt.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12010,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-salt.ogg"
+  },
+  {
+   "word": "hungry",
+   "file": "en-a1-04-hungry.ogg",
+   "commons": "En-us-hungry.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12024,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hungry.ogg"
+  },
+  {
+   "word": "drink",
+   "file": "en-a1-04-drink.ogg",
+   "commons": "En-us-drink.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12931,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-drink.ogg"
+  },
+  {
+   "word": "cook",
+   "file": "en-a1-04-cook.ogg",
+   "commons": "En-us-cook.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14068,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cook.ogg"
+  }
+ ]
+}

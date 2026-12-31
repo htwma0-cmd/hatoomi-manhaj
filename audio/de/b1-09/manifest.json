@@ -1,0 +1,300 @@
+{
+ "lesson": "b1-09",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-09/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-09/",
+ "words": [
+  {
+   "word": "Müll",
+   "file": "de-b1-09-m-ll.ogg",
+   "commons": "De-Müll.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12954,
+   "page": "https://commons.wikimedia.org/wiki/File:De-M%C3%BCll.ogg"
+  },
+  {
+   "word": "Mülltonne",
+   "file": "de-b1-09-m-lltonne.ogg",
+   "commons": "De-Mülltonne.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14745,
+   "page": "https://commons.wikimedia.org/wiki/File:De-M%C3%BClltonne.ogg"
+  },
+  {
+   "word": "sammeln",
+   "file": "de-b1-09-sammeln.ogg",
+   "commons": "De-sammeln.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17946,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sammeln.ogg"
+  },
+  {
+   "word": "Glas",
+   "file": "de-b1-09-glas.ogg",
+   "commons": "De-Glas.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16963,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Glas.ogg"
+  },
+  {
+   "word": "Ufer",
+   "file": "de-b1-09-ufer.ogg",
+   "commons": "De-Ufer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16811,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ufer.ogg"
+  },
+  {
+   "word": "Pflanze",
+   "file": "de-b1-09-pflanze.ogg",
+   "commons": "De-Pflanze.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18771,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pflanze.ogg"
+  },
+  {
+   "word": "Schutz",
+   "file": "de-b1-09-schutz.ogg",
+   "commons": "De-Schutz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13143,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schutz.ogg"
+  },
+  {
+   "word": "wachsen",
+   "file": "de-b1-09-wachsen.ogg",
+   "commons": "De-wachsen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17758,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wachsen.ogg"
+  },
+  {
+   "word": "pflanzen",
+   "file": "de-b1-09-pflanzen.ogg",
+   "commons": "De-pflanzen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15094,
+   "page": "https://commons.wikimedia.org/wiki/File:De-pflanzen.ogg"
+  },
+  {
+   "word": "gießen",
+   "file": "de-b1-09-gie-en.ogg",
+   "commons": "De-gießen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16200,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gie%C3%9Fen.ogg"
+  },
+  {
+   "word": "kühl",
+   "file": "de-b1-09-k-hl.ogg",
+   "commons": "De-kühl.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14159,
+   "page": "https://commons.wikimedia.org/wiki/File:De-k%C3%BChl.ogg"
+  },
+  {
+   "word": "Abfall",
+   "file": "de-b1-09-abfall.ogg",
+   "commons": "De-Abfall.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13168,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abfall.ogg"
+  },
+  {
+   "word": "Flasche",
+   "file": "de-b1-09-flasche.ogg",
+   "commons": "De-Flasche.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16145,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Flasche.ogg"
+  },
+  {
+   "word": "Holz",
+   "file": "de-b1-09-holz.ogg",
+   "commons": "De-Holz.ogg",
+   "artist": "jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14929,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Holz.ogg"
+  },
+  {
+   "word": "Erde",
+   "file": "de-b1-09-erde.ogg",
+   "commons": "De-Erde.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20347,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erde.ogg"
+  },
+  {
+   "word": "Wüste",
+   "file": "de-b1-09-w-ste.ogg",
+   "commons": "De-Wüste.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16584,
+   "page": "https://commons.wikimedia.org/wiki/File:De-W%C3%BCste.ogg"
+  },
+  {
+   "word": "Quelle",
+   "file": "de-b1-09-quelle.ogg",
+   "commons": "De-Quelle.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15843,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Quelle.ogg"
+  },
+  {
+   "word": "Sturm",
+   "file": "de-b1-09-sturm.ogg",
+   "commons": "De-Sturm.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16221,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sturm.ogg"
+  },
+  {
+   "word": "Hitze",
+   "file": "de-b1-09-hitze.ogg",
+   "commons": "De-Hitze.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14402,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hitze.ogg"
+  },
+  {
+   "word": "Frost",
+   "file": "de-b1-09-frost.ogg",
+   "commons": "De-Frost.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16443,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Frost.ogg"
+  },
+  {
+   "word": "Wetterbericht",
+   "file": "de-b1-09-wetterbericht.ogg",
+   "commons": "De-Wetterbericht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22900,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wetterbericht.ogg"
+  },
+  {
+   "word": "Gefahr",
+   "tts": true
+  },
+  {
+   "word": "Bauernhof",
+   "file": "de-b1-09-bauernhof.ogg",
+   "commons": "De-Bauernhof.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16108,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bauernhof.ogg"
+  },
+  {
+   "word": "Insekt",
+   "file": "de-b1-09-insekt.ogg",
+   "commons": "De-Insekt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18377,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Insekt.ogg"
+  },
+  {
+   "word": "Sauerstoff",
+   "file": "de-b1-09-sauerstoff.ogg",
+   "commons": "De-Sauerstoff.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17910,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sauerstoff.ogg"
+  },
+  {
+   "word": "Elektroauto",
+   "file": "de-b1-09-elektroauto.ogg",
+   "commons": "De-Elektroauto.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18640,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Elektroauto.ogg"
+  },
+  {
+   "word": "schützen",
+   "file": "de-b1-09-sch-tzen.ogg",
+   "commons": "De-schützen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12567,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sch%C3%BCtzen.ogg"
+  },
+  {
+   "word": "verbrauchen",
+   "file": "de-b1-09-verbrauchen.ogg",
+   "commons": "De-verbrauchen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 26586,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verbrauchen.ogg"
+  },
+  {
+   "word": "steigen",
+   "file": "de-b1-09-steigen.ogg",
+   "commons": "De-steigen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15348,
+   "page": "https://commons.wikimedia.org/wiki/File:De-steigen.ogg"
+  },
+  {
+   "word": "füttern",
+   "file": "de-b1-09-f-ttern.ogg",
+   "commons": "De-füttern.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19784,
+   "page": "https://commons.wikimedia.org/wiki/File:De-f%C3%BCttern.ogg"
+  },
+  {
+   "word": "frieren",
+   "file": "de-b1-09-frieren.ogg",
+   "commons": "De-frieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13980,
+   "page": "https://commons.wikimedia.org/wiki/File:De-frieren.ogg"
+  },
+  {
+   "word": "natürlich",
+   "file": "de-b1-09-nat-rlich.ogg",
+   "commons": "De-natürlich.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12936,
+   "page": "https://commons.wikimedia.org/wiki/File:De-nat%C3%BCrlich.ogg"
+  },
+  {
+   "word": "wild",
+   "file": "de-b1-09-wild.ogg",
+   "commons": "De-wild.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17928,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wild.ogg"
+  }
+ ]
+}

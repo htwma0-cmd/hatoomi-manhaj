@@ -1,0 +1,106 @@
+{
+ "lesson": "a2-16",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-16/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-16/",
+ "words": [
+  {
+   "word": "Thema",
+   "file": "de-a2-16-thema.ogg",
+   "commons": "De-Thema.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14628,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Thema.ogg"
+  },
+  {
+   "word": "Präsentation",
+   "file": "de-a2-16-pr-sentation.ogg",
+   "commons": "De-Präsentation.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15927,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pr%C3%A4sentation.ogg"
+  },
+  {
+   "word": "vorbereiten",
+   "file": "de-a2-16-vorbereiten.ogg",
+   "commons": "De-vorbereiten.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13444,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vorbereiten.ogg"
+  },
+  {
+   "word": "zum Schluss",
+   "tts": true
+  },
+  {
+   "word": "wichtig",
+   "file": "de-a2-16-wichtig.ogg",
+   "commons": "De-wichtig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17924,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wichtig.ogg"
+  },
+  {
+   "word": "Beispiel",
+   "file": "de-a2-16-beispiel.ogg",
+   "commons": "De-Beispiel.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15183,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beispiel.ogg"
+  },
+  {
+   "word": "zeigen",
+   "file": "de-a2-16-zeigen.ogg",
+   "commons": "De-zeigen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20372,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zeigen.ogg"
+  },
+  {
+   "word": "erklären",
+   "file": "de-a2-16-erkl-ren.ogg",
+   "commons": "De-erklären.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16817,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erkl%C3%A4ren.ogg"
+  },
+  {
+   "word": "stören",
+   "file": "de-a2-16-st-ren.ogg",
+   "commons": "De-stören.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19870,
+   "page": "https://commons.wikimedia.org/wiki/File:De-st%C3%B6ren.ogg"
+  },
+  {
+   "word": "deutlich",
+   "file": "de-a2-16-deutlich.ogg",
+   "commons": "De-deutlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20581,
+   "page": "https://commons.wikimedia.org/wiki/File:De-deutlich.ogg"
+  },
+  {
+   "word": "Gruppe",
+   "file": "de-a2-16-gruppe.ogg",
+   "commons": "De-Gruppe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15572,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gruppe.ogg"
+  },
+  {
+   "word": "was für ein",
+   "tts": true
+  }
+ ]
+}

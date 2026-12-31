@@ -1,0 +1,305 @@
+{
+ "lesson": "b1-11",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-11/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-11/",
+ "words": [
+  {
+   "word": "Handy",
+   "file": "de-b1-11-handy.ogg",
+   "commons": "De-Handy.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19284,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Handy.ogg"
+  },
+  {
+   "word": "Foto",
+   "file": "de-b1-11-foto.ogg",
+   "commons": "De-Foto.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14255,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Foto.ogg"
+  },
+  {
+   "word": "App",
+   "file": "de-b1-11-app.ogg",
+   "commons": "De-App.ogg",
+   "artist": "Lars Engelmann",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11144,
+   "page": "https://commons.wikimedia.org/wiki/File:De-App.ogg"
+  },
+  {
+   "word": "Nachricht",
+   "file": "de-b1-11-nachricht.ogg",
+   "commons": "De-Nachricht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17602,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachricht.ogg"
+  },
+  {
+   "word": "Kamera",
+   "file": "de-b1-11-kamera.ogg",
+   "commons": "De-Kamera.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15391,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kamera.ogg"
+  },
+  {
+   "word": "Video",
+   "file": "de-b1-11-video.ogg",
+   "commons": "De-Video.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16841,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Video.ogg"
+  },
+  {
+   "word": "Autor",
+   "file": "de-b1-11-autor.ogg",
+   "commons": "De-Autor.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16043,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Autor.ogg"
+  },
+  {
+   "word": "berichten",
+   "file": "de-b1-11-berichten.ogg",
+   "commons": "De-berichten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17349,
+   "page": "https://commons.wikimedia.org/wiki/File:De-berichten.ogg"
+  },
+  {
+   "word": "herunterladen",
+   "file": "de-b1-11-herunterladen.ogg",
+   "commons": "De-herunterladen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21632,
+   "page": "https://commons.wikimedia.org/wiki/File:De-herunterladen.ogg"
+  },
+  {
+   "word": "drucken",
+   "file": "de-b1-11-drucken.ogg",
+   "commons": "De-drucken.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14685,
+   "page": "https://commons.wikimedia.org/wiki/File:De-drucken.ogg"
+  },
+  {
+   "word": "erreichen",
+   "file": "de-b1-11-erreichen.ogg",
+   "commons": "De-erreichen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20715,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erreichen.ogg"
+  },
+  {
+   "word": "lustig",
+   "file": "de-b1-11-lustig.ogg",
+   "commons": "De-lustig.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12325,
+   "page": "https://commons.wikimedia.org/wiki/File:De-lustig.ogg"
+  },
+  {
+   "word": "Serie",
+   "file": "de-b1-11-serie.ogg",
+   "commons": "De-Serie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17853,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Serie.ogg"
+  },
+  {
+   "word": "Komödie",
+   "file": "de-b1-11-kom-die.ogg",
+   "commons": "De-Komödie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13925,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kom%C3%B6die.ogg"
+  },
+  {
+   "word": "Regisseur",
+   "file": "de-b1-11-regisseur.ogg",
+   "commons": "De-Regisseur.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19332,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Regisseur.ogg"
+  },
+  {
+   "word": "Leser",
+   "file": "de-b1-11-leser.ogg",
+   "commons": "De-Leser.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17772,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Leser.ogg"
+  },
+  {
+   "word": "Internet",
+   "file": "de-b1-11-internet.ogg",
+   "commons": "De-Internet.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17130,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Internet.ogg"
+  },
+  {
+   "word": "Netzwerk",
+   "file": "de-b1-11-netzwerk.ogg",
+   "commons": "De-Netzwerk.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17775,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Netzwerk.ogg"
+  },
+  {
+   "word": "Profil",
+   "file": "de-b1-11-profil.ogg",
+   "commons": "De-Profil.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17708,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Profil.ogg"
+  },
+  {
+   "word": "Ordner",
+   "file": "de-b1-11-ordner.ogg",
+   "commons": "De-Ordner.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17659,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ordner.ogg"
+  },
+  {
+   "word": "Mikrofon",
+   "file": "de-b1-11-mikrofon.ogg",
+   "commons": "De-Mikrofon.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17533,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mikrofon.ogg"
+  },
+  {
+   "word": "Brief",
+   "file": "de-b1-11-brief.ogg",
+   "commons": "De-Brief.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15068,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Brief.ogg"
+  },
+  {
+   "word": "Adresse",
+   "file": "de-b1-11-adresse.ogg",
+   "commons": "De-Adresse.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14494,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Adresse.ogg"
+  },
+  {
+   "word": "Geschichte",
+   "file": "de-b1-11-geschichte.ogg",
+   "commons": "De-Geschichte.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12335,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Geschichte.ogg"
+  },
+  {
+   "word": "Konzert",
+   "file": "de-b1-11-konzert.ogg",
+   "commons": "De-Konzert.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15048,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Konzert.ogg"
+  },
+  {
+   "word": "einschalten",
+   "file": "de-b1-11-einschalten.ogg",
+   "commons": "De-einschalten.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13744,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einschalten.ogg"
+  },
+  {
+   "word": "installieren",
+   "file": "de-b1-11-installieren.ogg",
+   "commons": "De-installieren.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13864,
+   "page": "https://commons.wikimedia.org/wiki/File:De-installieren.ogg"
+  },
+  {
+   "word": "klicken",
+   "file": "de-b1-11-klicken.ogg",
+   "commons": "De-klicken.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12559,
+   "page": "https://commons.wikimedia.org/wiki/File:De-klicken.ogg"
+  },
+  {
+   "word": "fotografieren",
+   "file": "de-b1-11-fotografieren.ogg",
+   "commons": "De-fotografieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19185,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fotografieren.ogg"
+  },
+  {
+   "word": "aktuell",
+   "file": "de-b1-11-aktuell.ogg",
+   "commons": "De-aktuell.ogg",
+   "artist": "Oceancetaceen Alice Chodura",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25673,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aktuell.ogg"
+  },
+  {
+   "word": "langweilig",
+   "file": "de-b1-11-langweilig.ogg",
+   "commons": "De-langweilig.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19522,
+   "page": "https://commons.wikimedia.org/wiki/File:De-langweilig.ogg"
+  },
+  {
+   "word": "bekannt",
+   "file": "de-b1-11-bekannt.ogg",
+   "commons": "De-bekannt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16287,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bekannt.ogg"
+  },
+  {
+   "word": "täglich",
+   "file": "de-b1-11-t-glich.ogg",
+   "commons": "De-täglich.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14764,
+   "page": "https://commons.wikimedia.org/wiki/File:De-t%C3%A4glich.ogg"
+  }
+ ]
+}

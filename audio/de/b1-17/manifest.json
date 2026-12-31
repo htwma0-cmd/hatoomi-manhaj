@@ -1,0 +1,300 @@
+{
+ "lesson": "b1-17",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-17/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-17/",
+ "words": [
+  {
+   "word": "sich konzentrieren",
+   "tts": true
+  },
+  {
+   "word": "Bibliothek",
+   "file": "de-b1-17-bibliothek.ogg",
+   "commons": "De-Bibliothek.ogg",
+   "artist": "Fojhtirf",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16782,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bibliothek.ogg"
+  },
+  {
+   "word": "üben",
+   "file": "de-b1-17-ben.ogg",
+   "commons": "De-üben.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16623,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCben.ogg"
+  },
+  {
+   "word": "Dozent",
+   "file": "de-b1-17-dozent.ogg",
+   "commons": "De-Dozent.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12826,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dozent.ogg"
+  },
+  {
+   "word": "Stipendium",
+   "file": "de-b1-17-stipendium.ogg",
+   "commons": "De-Stipendium.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17215,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stipendium.ogg"
+  },
+  {
+   "word": "Wohnheim",
+   "file": "de-b1-17-wohnheim.ogg",
+   "commons": "De-Wohnheim.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20696,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wohnheim.ogg"
+  },
+  {
+   "word": "Abschluss",
+   "file": "de-b1-17-abschluss.ogg",
+   "commons": "De-Abschluss.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13996,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abschluss.ogg"
+  },
+  {
+   "word": "Zeugnis",
+   "file": "de-b1-17-zeugnis.ogg",
+   "commons": "De-Zeugnis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14315,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zeugnis.ogg"
+  },
+  {
+   "word": "Zertifikat",
+   "file": "de-b1-17-zertifikat.ogg",
+   "commons": "De-Zertifikat.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19418,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zertifikat.ogg"
+  },
+  {
+   "word": "Referat",
+   "file": "de-b1-17-referat.ogg",
+   "commons": "De-Referat.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15082,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Referat.ogg"
+  },
+  {
+   "word": "Vortrag",
+   "file": "de-b1-17-vortrag.ogg",
+   "commons": "De-Vortrag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14341,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vortrag.ogg"
+  },
+  {
+   "word": "Präsentation",
+   "file": "de-b1-17-pr-sentation.ogg",
+   "commons": "De-Präsentation.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15927,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pr%C3%A4sentation.ogg"
+  },
+  {
+   "word": "Anmeldung",
+   "file": "de-b1-17-anmeldung.ogg",
+   "commons": "De-Anmeldung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16279,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anmeldung.ogg"
+  },
+  {
+   "word": "Voraussetzung",
+   "file": "de-b1-17-voraussetzung.ogg",
+   "commons": "De-Voraussetzung.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18784,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Voraussetzung.ogg"
+  },
+  {
+   "word": "Kapitel",
+   "file": "de-b1-17-kapitel.ogg",
+   "commons": "De-Kapitel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16403,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kapitel.ogg"
+  },
+  {
+   "word": "Erklärung",
+   "file": "de-b1-17-erkl-rung.ogg",
+   "commons": "De-Erklärung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21077,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erkl%C3%A4rung.ogg"
+  },
+  {
+   "word": "Vokabel",
+   "file": "de-b1-17-vokabel.ogg",
+   "commons": "De-Vokabel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17971,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vokabel.ogg"
+  },
+  {
+   "word": "Muttersprache",
+   "file": "de-b1-17-muttersprache.ogg",
+   "commons": "De-Muttersprache.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21989,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Muttersprache.ogg"
+  },
+  {
+   "word": "Wissenschaft",
+   "file": "de-b1-17-wissenschaft.ogg",
+   "commons": "De-Wissenschaft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19698,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wissenschaft.ogg"
+  },
+  {
+   "word": "Experiment",
+   "file": "de-b1-17-experiment.ogg",
+   "commons": "De-Experiment.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16780,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Experiment.ogg"
+  },
+  {
+   "word": "Thema",
+   "file": "de-b1-17-thema.ogg",
+   "commons": "De-Thema.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14628,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Thema.ogg"
+  },
+  {
+   "word": "Radiergummi",
+   "file": "de-b1-17-radiergummi.ogg",
+   "commons": "De-Radiergummi.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19010,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Radiergummi.ogg"
+  },
+  {
+   "word": "Informatik",
+   "file": "de-b1-17-informatik.ogg",
+   "commons": "De-Informatik.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23221,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Informatik.ogg"
+  },
+  {
+   "word": "Gymnasium",
+   "file": "de-b1-17-gymnasium.ogg",
+   "commons": "De-Gymnasium.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16162,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gymnasium.ogg"
+  },
+  {
+   "word": "bestehen",
+   "file": "de-b1-17-bestehen.ogg",
+   "commons": "De-bestehen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16732,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bestehen.ogg"
+  },
+  {
+   "word": "korrigieren",
+   "file": "de-b1-17-korrigieren.ogg",
+   "commons": "De-korrigieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17053,
+   "page": "https://commons.wikimedia.org/wiki/File:De-korrigieren.ogg"
+  },
+  {
+   "word": "zusammenfassen",
+   "file": "de-b1-17-zusammenfassen.ogg",
+   "commons": "De-zusammenfassen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 17020,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zusammenfassen.ogg"
+  },
+  {
+   "word": "vergleichen",
+   "file": "de-b1-17-vergleichen.ogg",
+   "commons": "De-vergleichen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 16588,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vergleichen.ogg"
+  },
+  {
+   "word": "buchstabieren",
+   "file": "de-b1-17-buchstabieren.ogg",
+   "commons": "De-buchstabieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21186,
+   "page": "https://commons.wikimedia.org/wiki/File:De-buchstabieren.ogg"
+  },
+  {
+   "word": "beantworten",
+   "file": "de-b1-17-beantworten.ogg",
+   "commons": "De-beantworten.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12213,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beantworten.ogg"
+  },
+  {
+   "word": "intelligent",
+   "file": "de-b1-17-intelligent.ogg",
+   "commons": "De-intelligent.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18934,
+   "page": "https://commons.wikimedia.org/wiki/File:De-intelligent.ogg"
+  },
+  {
+   "word": "richtig",
+   "file": "de-b1-17-richtig.ogg",
+   "commons": "De-richtig.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18535,
+   "page": "https://commons.wikimedia.org/wiki/File:De-richtig.ogg"
+  },
+  {
+   "word": "schwierig",
+   "file": "de-b1-17-schwierig.ogg",
+   "commons": "De-schwierig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18069,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schwierig.ogg"
+  }
+ ]
+}

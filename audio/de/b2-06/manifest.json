@@ -1,0 +1,295 @@
+{
+ "lesson": "b2-06",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-06/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-06/",
+ "words": [
+  {
+   "word": "Gen",
+   "file": "de-b2-06-gen.ogg",
+   "commons": "De-Gen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13529,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gen.ogg"
+  },
+  {
+   "word": "Wirkung",
+   "file": "de-b2-06-wirkung.ogg",
+   "commons": "De-Wirkung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19543,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wirkung.ogg"
+  },
+  {
+   "word": "Dosis",
+   "file": "de-b2-06-dosis.ogg",
+   "commons": "De-Dosis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14459,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dosis.ogg"
+  },
+  {
+   "word": "Beipackzettel",
+   "file": "de-b2-06-beipackzettel.ogg",
+   "commons": "De-Beipackzettel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18051,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beipackzettel.ogg"
+  },
+  {
+   "word": "Schmerzmittel",
+   "file": "de-b2-06-schmerzmittel.ogg",
+   "commons": "De-Schmerzmittel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21225,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schmerzmittel.ogg"
+  },
+  {
+   "word": "Heilung",
+   "file": "de-b2-06-heilung.ogg",
+   "commons": "De-Heilung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16361,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Heilung.ogg"
+  },
+  {
+   "word": "Rehabilitation",
+   "file": "de-b2-06-rehabilitation.ogg",
+   "commons": "De-Rehabilitation.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 27018,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rehabilitation.ogg"
+  },
+  {
+   "word": "Physiotherapie",
+   "file": "de-b2-06-physiotherapie.ogg",
+   "commons": "De-Physiotherapie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23366,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Physiotherapie.ogg"
+  },
+  {
+   "word": "Psychologe",
+   "file": "de-b2-06-psychologe.ogg",
+   "commons": "De-Psychologe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22060,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Psychologe.ogg"
+  },
+  {
+   "word": "Chirurg",
+   "file": "de-b2-06-chirurg.ogg",
+   "commons": "De-Chirurg.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15571,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Chirurg.ogg"
+  },
+  {
+   "word": "Altenpfleger",
+   "file": "de-b2-06-altenpfleger.ogg",
+   "commons": "De-Altenpfleger.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16474,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Altenpfleger.ogg"
+  },
+  {
+   "word": "Notaufnahme",
+   "file": "de-b2-06-notaufnahme.ogg",
+   "commons": "De-Notaufnahme.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17629,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Notaufnahme.ogg"
+  },
+  {
+   "word": "Herzinfarkt",
+   "file": "de-b2-06-herzinfarkt.ogg",
+   "commons": "De-Herzinfarkt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16959,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Herzinfarkt.ogg"
+  },
+  {
+   "word": "Depression",
+   "file": "de-b2-06-depression.ogg",
+   "commons": "De-Depression.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17292,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Depression.ogg"
+  },
+  {
+   "word": "Rollstuhl",
+   "file": "de-b2-06-rollstuhl.ogg",
+   "commons": "De-Rollstuhl.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16158,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rollstuhl.ogg"
+  },
+  {
+   "word": "Niere",
+   "file": "de-b2-06-niere.ogg",
+   "commons": "De-Niere.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17789,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Niere.ogg"
+  },
+  {
+   "word": "Stoffwechsel",
+   "file": "de-b2-06-stoffwechsel.ogg",
+   "commons": "De-Stoffwechsel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21094,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stoffwechsel.ogg"
+  },
+  {
+   "word": "Hormon",
+   "file": "de-b2-06-hormon.ogg",
+   "commons": "De-Hormon.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17696,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hormon.ogg"
+  },
+  {
+   "word": "Kalorie",
+   "file": "de-b2-06-kalorie.ogg",
+   "commons": "De-Kalorie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13999,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kalorie.ogg"
+  },
+  {
+   "word": "Lebensweise",
+   "file": "de-b2-06-lebensweise.ogg",
+   "commons": "De-Lebensweise.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22848,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Lebensweise.ogg"
+  },
+  {
+   "word": "Sucht",
+   "file": "de-b2-06-sucht.ogg",
+   "commons": "De-Sucht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14636,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sucht.ogg"
+  },
+  {
+   "word": "Narbe",
+   "file": "de-b2-06-narbe.ogg",
+   "commons": "De-Narbe.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15550,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Narbe.ogg"
+  },
+  {
+   "word": "vorbeugen",
+   "file": "de-b2-06-vorbeugen.ogg",
+   "commons": "De-vorbeugen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17106,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vorbeugen.ogg"
+  },
+  {
+   "word": "erkranken",
+   "file": "de-b2-06-erkranken.ogg",
+   "commons": "De-erkranken.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13317,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erkranken.ogg"
+  },
+  {
+   "word": "röntgen",
+   "file": "de-b2-06-r-ntgen.ogg",
+   "commons": "De-röntgen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14278,
+   "page": "https://commons.wikimedia.org/wiki/File:De-r%C3%B6ntgen.ogg"
+  },
+  {
+   "word": "sich entspannen",
+   "tts": true
+  },
+  {
+   "word": "sich entzünden",
+   "tts": true
+  },
+  {
+   "word": "chronisch",
+   "file": "de-b2-06-chronisch.ogg",
+   "commons": "De-chronisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16483,
+   "page": "https://commons.wikimedia.org/wiki/File:De-chronisch.ogg"
+  },
+  {
+   "word": "erblich",
+   "file": "de-b2-06-erblich.ogg",
+   "commons": "De-erblich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15321,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erblich.ogg"
+  },
+  {
+   "word": "tödlich",
+   "file": "de-b2-06-t-dlich.ogg",
+   "commons": "De-tödlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15598,
+   "page": "https://commons.wikimedia.org/wiki/File:De-t%C3%B6dlich.ogg"
+  },
+  {
+   "word": "ambulant",
+   "file": "de-b2-06-ambulant.ogg",
+   "commons": "De-ambulant.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15735,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ambulant.ogg"
+  },
+  {
+   "word": "erschöpft",
+   "file": "de-b2-06-ersch-pft.ogg",
+   "commons": "De-erschöpft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18139,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ersch%C3%B6pft.ogg"
+  },
+  {
+   "word": "rezeptfrei",
+   "file": "de-b2-06-rezeptfrei.ogg",
+   "commons": "De-rezeptfrei.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19214,
+   "page": "https://commons.wikimedia.org/wiki/File:De-rezeptfrei.ogg"
+  }
+ ]
+}

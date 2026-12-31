@@ -1,0 +1,127 @@
+{
+ "lesson": "c1-12",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/c1-12/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/c1-12/",
+ "words": [
+  {
+   "word": "eloquent",
+   "tts": true
+  },
+  {
+   "word": "ambiguous",
+   "file": "en-c1-12-ambiguous.ogg",
+   "commons": "En-us-ambiguous.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16583,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-ambiguous.ogg"
+  },
+  {
+   "word": "verbose",
+   "file": "en-c1-12-verbose.ogg",
+   "commons": "En-us-verbose.ogg",
+   "artist": "Holek (talk · contribs)",
+   "license": "CC BY-SA 2.5 pl",
+   "bytes": 13306,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-verbose.ogg"
+  },
+  {
+   "word": "succinct",
+   "file": "en-c1-12-succinct.ogg",
+   "commons": "En-us-succinct.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17406,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-succinct.ogg"
+  },
+  {
+   "word": "clarity",
+   "tts": true
+  },
+  {
+   "word": "emphasis",
+   "file": "en-c1-12-emphasis.ogg",
+   "commons": "En-us-emphasis.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14551,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-emphasis.ogg"
+  },
+  {
+   "word": "redundant",
+   "tts": true
+  },
+  {
+   "word": "irony",
+   "file": "en-c1-12-irony.ogg",
+   "commons": "En-us-irony.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11031,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-irony.ogg"
+  },
+  {
+   "word": "metaphor",
+   "file": "en-c1-12-metaphor.ogg",
+   "commons": "En-us-metaphor.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12889,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-metaphor.ogg"
+  },
+  {
+   "word": "understatement",
+   "tts": true
+  },
+  {
+   "word": "exaggerate",
+   "file": "en-c1-12-exaggerate.ogg",
+   "commons": "En-us-exaggerate.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17323,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-exaggerate.ogg"
+  },
+  {
+   "word": "persuasive",
+   "file": "en-c1-12-persuasive.ogg",
+   "commons": "En-us-persuasive.ogg",
+   "artist": "Steve Shives",
+   "license": "CC0",
+   "bytes": 30448,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-persuasive.ogg"
+  },
+  {
+   "word": "cliché",
+   "file": "en-c1-12-clich.ogg",
+   "commons": "En-us-cliché.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16529,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-clich%C3%A9.ogg"
+  },
+  {
+   "word": "vivid",
+   "file": "en-c1-12-vivid.ogg",
+   "commons": "En-us-vivid.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11007,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-vivid.ogg"
+  },
+  {
+   "word": "jargon",
+   "file": "en-c1-12-jargon.ogg",
+   "commons": "En-us-jargon.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15318,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-jargon.ogg"
+  },
+  {
+   "word": "connotation",
+   "tts": true
+  }
+ ]
+}

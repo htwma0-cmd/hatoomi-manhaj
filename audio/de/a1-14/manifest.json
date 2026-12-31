@@ -1,0 +1,143 @@
+{
+ "lesson": "a1-14",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-14/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-14/",
+ "words": [
+  {
+   "word": "Geld",
+   "file": "de-a1-14-geld.ogg",
+   "commons": "De-Geld.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12835,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Geld.ogg"
+  },
+  {
+   "word": "Kunde",
+   "file": "de-a1-14-kunde.ogg",
+   "commons": "De-Kunde.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15478,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kunde.ogg"
+  },
+  {
+   "word": "Vertrag",
+   "file": "de-a1-14-vertrag.ogg",
+   "commons": "De-Vertrag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16712,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vertrag.ogg"
+  },
+  {
+   "word": "öffnen",
+   "file": "de-a1-14-ffnen.ogg",
+   "commons": "De-öffnen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20320,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%B6ffnen.ogg"
+  },
+  {
+   "word": "schließen",
+   "file": "de-a1-14-schlie-en.ogg",
+   "commons": "De-schließen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11445,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schlie%C3%9Fen.ogg"
+  },
+  {
+   "word": "Konto",
+   "file": "de-a1-14-konto.ogg",
+   "commons": "De-Konto.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14553,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Konto.ogg"
+  },
+  {
+   "word": "überweisen",
+   "file": "de-a1-14-berweisen.ogg",
+   "commons": "De-überweisen.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12711,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%BCberweisen.ogg"
+  },
+  {
+   "word": "Unterschrift",
+   "file": "de-a1-14-unterschrift.ogg",
+   "commons": "De-Unterschrift.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21890,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unterschrift.ogg"
+  },
+  {
+   "word": "Brief",
+   "file": "de-a1-14-brief.ogg",
+   "commons": "De-Brief.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15068,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Brief.ogg"
+  },
+  {
+   "word": "Problem",
+   "file": "de-a1-14-problem.ogg",
+   "commons": "De-Problem.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16176,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Problem.ogg"
+  },
+  {
+   "word": "warten",
+   "file": "de-a1-14-warten.ogg",
+   "commons": "De-warten.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18340,
+   "page": "https://commons.wikimedia.org/wiki/File:De-warten.ogg"
+  },
+  {
+   "word": "Ausweis",
+   "file": "de-a1-14-ausweis.ogg",
+   "commons": "De-Ausweis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16475,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausweis.ogg"
+  },
+  {
+   "word": "fragen",
+   "file": "de-a1-14-fragen.ogg",
+   "commons": "De-fragen.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11955,
+   "page": "https://commons.wikimedia.org/wiki/File:De-fragen.ogg"
+  },
+  {
+   "word": "antworten",
+   "file": "de-a1-14-antworten.ogg",
+   "commons": "De-antworten.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14397,
+   "page": "https://commons.wikimedia.org/wiki/File:De-antworten.ogg"
+  },
+  {
+   "word": "sofort",
+   "file": "de-a1-14-sofort.ogg",
+   "commons": "De-sofort.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12748,
+   "page": "https://commons.wikimedia.org/wiki/File:De-sofort.ogg"
+  }
+ ]
+}

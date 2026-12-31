@@ -1,0 +1,290 @@
+{
+ "lesson": "b2-23",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b2-23/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b2-23/",
+ "words": [
+  {
+   "word": "sich trauen",
+   "tts": true
+  },
+  {
+   "word": "Geborgenheit",
+   "file": "de-b2-23-geborgenheit.ogg",
+   "commons": "De-Geborgenheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20103,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Geborgenheit.ogg"
+  },
+  {
+   "word": "Erleichterung",
+   "file": "de-b2-23-erleichterung.ogg",
+   "commons": "De-Erleichterung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15156,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erleichterung.ogg"
+  },
+  {
+   "word": "Gelassenheit",
+   "file": "de-b2-23-gelassenheit.ogg",
+   "commons": "De-Gelassenheit.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17730,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gelassenheit.ogg"
+  },
+  {
+   "word": "Zuversicht",
+   "file": "de-b2-23-zuversicht.ogg",
+   "commons": "De-Zuversicht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14893,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zuversicht.ogg"
+  },
+  {
+   "word": "Optimismus",
+   "file": "de-b2-23-optimismus.ogg",
+   "commons": "De-Optimismus.ogg",
+   "artist": "Kampy",
+   "license": "Public domain",
+   "bytes": 23583,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Optimismus.ogg"
+  },
+  {
+   "word": "Verzweiflung",
+   "file": "de-b2-23-verzweiflung.ogg",
+   "commons": "De-Verzweiflung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20853,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Verzweiflung.ogg"
+  },
+  {
+   "word": "Unzufriedenheit",
+   "file": "de-b2-23-unzufriedenheit.ogg",
+   "commons": "De-Unzufriedenheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 23527,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unzufriedenheit.ogg"
+  },
+  {
+   "word": "Zufriedenheit",
+   "file": "de-b2-23-zufriedenheit.ogg",
+   "commons": "De-Zufriedenheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22278,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zufriedenheit.ogg"
+  },
+  {
+   "word": "Dankbarkeit",
+   "file": "de-b2-23-dankbarkeit.ogg",
+   "commons": "De-Dankbarkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17368,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dankbarkeit.ogg"
+  },
+  {
+   "word": "Selbstbewusstsein",
+   "file": "de-b2-23-selbstbewusstsein.ogg",
+   "commons": "De-Selbstbewusstsein.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 25484,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Selbstbewusstsein.ogg"
+  },
+  {
+   "word": "Egoismus",
+   "file": "de-b2-23-egoismus.ogg",
+   "commons": "De-Egoismus.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17964,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Egoismus.ogg"
+  },
+  {
+   "word": "Mitgefühl",
+   "file": "de-b2-23-mitgef-hl.ogg",
+   "commons": "De-Mitgefühl.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20615,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mitgef%C3%BChl.ogg"
+  },
+  {
+   "word": "Zuverlässigkeit",
+   "file": "de-b2-23-zuverl-ssigkeit.ogg",
+   "commons": "De-Zuverlässigkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15974,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zuverl%C3%A4ssigkeit.ogg"
+  },
+  {
+   "word": "Erwartung",
+   "file": "de-b2-23-erwartung.ogg",
+   "commons": "De-Erwartung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18893,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erwartung.ogg"
+  },
+  {
+   "word": "Furcht",
+   "file": "de-b2-23-furcht.ogg",
+   "commons": "De-Furcht.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12687,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Furcht.ogg"
+  },
+  {
+   "word": "Beleidigung",
+   "file": "de-b2-23-beleidigung.ogg",
+   "commons": "De-Beleidigung.ogg",
+   "artist": "Edward Montgomery Harrington",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16193,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Beleidigung.ogg"
+  },
+  {
+   "word": "Bewunderung",
+   "file": "de-b2-23-bewunderung.ogg",
+   "commons": "De-Bewunderung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17835,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bewunderung.ogg"
+  },
+  {
+   "word": "Persönlichkeit",
+   "file": "de-b2-23-pers-nlichkeit.ogg",
+   "commons": "De-Persönlichkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 24484,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Pers%C3%B6nlichkeit.ogg"
+  },
+  {
+   "word": "Schadenfreude",
+   "file": "de-b2-23-schadenfreude.ogg",
+   "commons": "De-Schadenfreude.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19931,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schadenfreude.ogg"
+  },
+  {
+   "word": "Zärtlichkeit",
+   "file": "de-b2-23-z-rtlichkeit.ogg",
+   "commons": "De-Zärtlichkeit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21236,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Z%C3%A4rtlichkeit.ogg"
+  },
+  {
+   "word": "verachten",
+   "file": "de-b2-23-verachten.ogg",
+   "commons": "De-verachten.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25942,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verachten.ogg"
+  },
+  {
+   "word": "zweifeln",
+   "file": "de-b2-23-zweifeln.ogg",
+   "commons": "De-zweifeln.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13134,
+   "page": "https://commons.wikimedia.org/wiki/File:De-zweifeln.ogg"
+  },
+  {
+   "word": "sich sehnen",
+   "tts": true
+  },
+  {
+   "word": "begeistern",
+   "file": "de-b2-23-begeistern.ogg",
+   "commons": "De-begeistern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19750,
+   "page": "https://commons.wikimedia.org/wiki/File:De-begeistern.ogg"
+  },
+  {
+   "word": "sich versöhnen",
+   "tts": true
+  },
+  {
+   "word": "vorwerfen",
+   "file": "de-b2-23-vorwerfen.ogg",
+   "commons": "De-vorwerfen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16019,
+   "page": "https://commons.wikimedia.org/wiki/File:De-vorwerfen.ogg"
+  },
+  {
+   "word": "ertragen",
+   "file": "de-b2-23-ertragen.ogg",
+   "commons": "De-ertragen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 25082,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ertragen.ogg"
+  },
+  {
+   "word": "ausgeglichen",
+   "file": "de-b2-23-ausgeglichen.ogg",
+   "commons": "De-ausgeglichen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21981,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ausgeglichen.ogg"
+  },
+  {
+   "word": "einfühlsam",
+   "file": "de-b2-23-einf-hlsam.ogg",
+   "commons": "De-einfühlsam.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22283,
+   "page": "https://commons.wikimedia.org/wiki/File:De-einf%C3%BChlsam.ogg"
+  },
+  {
+   "word": "geizig",
+   "file": "de-b2-23-geizig.ogg",
+   "commons": "De-geizig.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17875,
+   "page": "https://commons.wikimedia.org/wiki/File:De-geizig.ogg"
+  },
+  {
+   "word": "treu",
+   "file": "de-b2-23-treu.ogg",
+   "commons": "De-treu.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14014,
+   "page": "https://commons.wikimedia.org/wiki/File:De-treu.ogg"
+  },
+  {
+   "word": "optimistisch",
+   "file": "de-b2-23-optimistisch.ogg",
+   "commons": "De-optimistisch.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17498,
+   "page": "https://commons.wikimedia.org/wiki/File:De-optimistisch.ogg"
+  }
+ ]
+}

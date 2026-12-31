@@ -1,0 +1,152 @@
+{
+ "lesson": "a1-10",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a1-10/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a1-10/",
+ "words": [
+  {
+   "word": "sun",
+   "file": "en-a1-10-sun.ogg",
+   "commons": "En-us-sun.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13098,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sun.ogg"
+  },
+  {
+   "word": "rain",
+   "file": "en-a1-10-rain.ogg",
+   "commons": "En-us-rain.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10751,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-rain.ogg"
+  },
+  {
+   "word": "snow",
+   "file": "en-a1-10-snow.ogg",
+   "commons": "En-us-snow.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10862,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-snow.ogg"
+  },
+  {
+   "word": "wind",
+   "file": "en-a1-10-wind.ogg",
+   "commons": "En-uk-wind.ogg",
+   "artist": "Association Shtooka, Judith Franck",
+   "license": "CC BY 3.0 us",
+   "bytes": 15962,
+   "page": "https://commons.wikimedia.org/wiki/File:En-uk-wind.ogg"
+  },
+  {
+   "word": "cloud",
+   "file": "en-a1-10-cloud.ogg",
+   "commons": "En-us-cloud.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14759,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cloud.ogg"
+  },
+  {
+   "word": "hot",
+   "file": "en-a1-10-hot.ogg",
+   "commons": "En-us-hot.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11222,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-hot.ogg"
+  },
+  {
+   "word": "cold",
+   "file": "en-a1-10-cold.ogg",
+   "commons": "En-us-cold.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14442,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-cold.ogg"
+  },
+  {
+   "word": "warm",
+   "file": "en-a1-10-warm.ogg",
+   "commons": "En-us-warm.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10308,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-warm.ogg"
+  },
+  {
+   "word": "spring",
+   "file": "en-a1-10-spring.ogg",
+   "commons": "En-us-spring.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 11561,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-spring.ogg"
+  },
+  {
+   "word": "summer",
+   "file": "en-a1-10-summer.ogg",
+   "commons": "En-us-summer.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10530,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-summer.ogg"
+  },
+  {
+   "word": "autumn",
+   "file": "en-a1-10-autumn.ogg",
+   "commons": "En-us-autumn.ogg",
+   "artist": "",
+   "license": "Public domain",
+   "bytes": 12967,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-autumn.ogg"
+  },
+  {
+   "word": "winter",
+   "file": "en-a1-10-winter.ogg",
+   "commons": "En-us-winter.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13808,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-winter.ogg"
+  },
+  {
+   "word": "weather",
+   "file": "en-a1-10-weather.ogg",
+   "commons": "En-us-weather.ogg",
+   "artist": "No machine-readable author provided. Dvortygirl assumed (based on copy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11055,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-weather.ogg"
+  },
+  {
+   "word": "umbrella",
+   "file": "en-a1-10-umbrella.ogg",
+   "commons": "En-us-umbrella.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12513,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-umbrella.ogg"
+  },
+  {
+   "word": "sky",
+   "file": "en-a1-10-sky.ogg",
+   "commons": "En-us-sky.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12884,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-sky.ogg"
+  },
+  {
+   "word": "temperature",
+   "file": "en-a1-10-temperature.ogg",
+   "commons": "En-us-temperature.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14275,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-temperature.ogg"
+  }
+ ]
+}

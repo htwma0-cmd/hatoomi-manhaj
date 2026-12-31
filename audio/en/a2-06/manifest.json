@@ -1,0 +1,137 @@
+{
+ "lesson": "a2-06",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-06/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-06/",
+ "words": [
+  {
+   "word": "born",
+   "file": "en-a2-06-born.ogg",
+   "commons": "En-us-born.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9502,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-born.ogg"
+  },
+  {
+   "word": "grow up",
+   "tts": true
+  },
+  {
+   "word": "graduate",
+   "tts": true
+  },
+  {
+   "word": "married",
+   "file": "en-a2-06-married.ogg",
+   "commons": "En-us-married.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15700,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-married.ogg"
+  },
+  {
+   "word": "move",
+   "file": "en-a2-06-move.ogg",
+   "commons": "En-us-move.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11884,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-move.ogg"
+  },
+  {
+   "word": "retire",
+   "tts": true
+  },
+  {
+   "word": "childhood",
+   "file": "en-a2-06-childhood.ogg",
+   "commons": "En-us-childhood.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15162,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-childhood.ogg"
+  },
+  {
+   "word": "neighbour",
+   "file": "en-a2-06-neighbour.ogg",
+   "commons": "En-us-neighbour.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12850,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-neighbour.ogg"
+  },
+  {
+   "word": "university",
+   "file": "en-a2-06-university.ogg",
+   "commons": "En-us-university.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15045,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-university.ogg"
+  },
+  {
+   "word": "degree",
+   "file": "en-a2-06-degree.ogg",
+   "commons": "En-us-degree.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14844,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-degree.ogg"
+  },
+  {
+   "word": "career",
+   "file": "en-a2-06-career.ogg",
+   "commons": "En-us-career.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12920,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-career.ogg"
+  },
+  {
+   "word": "decide",
+   "file": "en-a2-06-decide.ogg",
+   "commons": "En-us-decide.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14423,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-decide.ogg"
+  },
+  {
+   "word": "already",
+   "file": "en-a2-06-already.ogg",
+   "commons": "En-us-already.ogg",
+   "artist": "Dvortygirl",
+   "license": "Public domain",
+   "bytes": 13212,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-already.ogg"
+  },
+  {
+   "word": "yet",
+   "file": "en-a2-06-yet.ogg",
+   "commons": "En-us-yet.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9840,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-yet.ogg"
+  },
+  {
+   "word": "recently",
+   "file": "en-a2-06-recently.ogg",
+   "commons": "En-us-recently.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13479,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-recently.ogg"
+  },
+  {
+   "word": "since",
+   "file": "en-a2-06-since.ogg",
+   "commons": "En-us-since.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12103,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-since.ogg"
+  }
+ ]
+}

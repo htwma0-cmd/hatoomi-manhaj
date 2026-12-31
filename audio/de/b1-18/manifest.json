@@ -1,0 +1,290 @@
+{
+ "lesson": "b1-18",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-18/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-18/",
+ "words": [
+  {
+   "word": "Studium",
+   "file": "de-b1-18-studium.ogg",
+   "commons": "De-Studium.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14655,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Studium.ogg"
+  },
+  {
+   "word": "studieren",
+   "file": "de-b1-18-studieren.ogg",
+   "commons": "De-studieren.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15792,
+   "page": "https://commons.wikimedia.org/wiki/File:De-studieren.ogg"
+  },
+  {
+   "word": "Semester",
+   "file": "de-b1-18-semester.ogg",
+   "commons": "De-Semester.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17556,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Semester.ogg"
+  },
+  {
+   "word": "Physik",
+   "file": "de-b1-18-physik.ogg",
+   "commons": "De-Physik.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11822,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Physik.ogg"
+  },
+  {
+   "word": "Studentin",
+   "file": "de-b1-18-studentin.ogg",
+   "commons": "De-Studentin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20638,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Studentin.ogg"
+  },
+  {
+   "word": "Mensa",
+   "file": "de-b1-18-mensa.ogg",
+   "commons": "De-Mensa.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 21085,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mensa.ogg"
+  },
+  {
+   "word": "Bescheinigung",
+   "file": "de-b1-18-bescheinigung.ogg",
+   "commons": "De-Bescheinigung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18036,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bescheinigung.ogg"
+  },
+  {
+   "word": "Unterricht",
+   "file": "de-b1-18-unterricht.ogg",
+   "commons": "De-Unterricht.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 13308,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unterricht.ogg"
+  },
+  {
+   "word": "Biologie",
+   "file": "de-b1-18-biologie.ogg",
+   "commons": "De-Biologie.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18035,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Biologie.ogg"
+  },
+  {
+   "word": "Medizin",
+   "file": "de-b1-18-medizin.ogg",
+   "commons": "De-Medizin.ogg",
+   "artist": "Pill",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15340,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Medizin.ogg"
+  },
+  {
+   "word": "unterrichten",
+   "file": "de-b1-18-unterrichten.ogg",
+   "commons": "De-unterrichten.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15316,
+   "page": "https://commons.wikimedia.org/wiki/File:De-unterrichten.ogg"
+  },
+  {
+   "word": "sich anmelden",
+   "tts": true
+  },
+  {
+   "word": "Frist",
+   "file": "de-b1-18-frist.ogg",
+   "commons": "De-Frist.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16408,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Frist.ogg"
+  },
+  {
+   "word": "Stundenplan",
+   "file": "de-b1-18-stundenplan.ogg",
+   "commons": "De-Stundenplan.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 25328,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stundenplan.ogg"
+  },
+  {
+   "word": "Übung",
+   "file": "de-b1-18-bung.ogg",
+   "commons": "De-Übung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12406,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%9Cbung.ogg"
+  },
+  {
+   "word": "Grammatik",
+   "file": "de-b1-18-grammatik.ogg",
+   "commons": "De-Grammatik.ogg",
+   "artist": "MiER",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15094,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Grammatik.ogg"
+  },
+  {
+   "word": "Aussprache",
+   "file": "de-b1-18-aussprache.ogg",
+   "commons": "De-Aussprache.ogg",
+   "artist": "MiER",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18449,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Aussprache.ogg"
+  },
+  {
+   "word": "Fremdsprache",
+   "file": "de-b1-18-fremdsprache.ogg",
+   "commons": "De-Fremdsprache.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22548,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fremdsprache.ogg"
+  },
+  {
+   "word": "Wissenschaftler",
+   "file": "de-b1-18-wissenschaftler.ogg",
+   "commons": "De-Wissenschaftler.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18997,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wissenschaftler.ogg"
+  },
+  {
+   "word": "Labor",
+   "file": "de-b1-18-labor.ogg",
+   "commons": "De-Labor.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15673,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Labor.ogg"
+  },
+  {
+   "word": "Zusammenfassung",
+   "file": "de-b1-18-zusammenfassung.ogg",
+   "commons": "De-Zusammenfassung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 22231,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zusammenfassung.ogg"
+  },
+  {
+   "word": "Taschenrechner",
+   "file": "de-b1-18-taschenrechner.ogg",
+   "commons": "De-Taschenrechner.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14591,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Taschenrechner.ogg"
+  },
+  {
+   "word": "Kunst",
+   "file": "de-b1-18-kunst.ogg",
+   "commons": "De-Kunst.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14372,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kunst.ogg"
+  },
+  {
+   "word": "Hochschule",
+   "file": "de-b1-18-hochschule.ogg",
+   "commons": "De-Hochschule.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17245,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hochschule.ogg"
+  },
+  {
+   "word": "durchfallen",
+   "file": "de-b1-18-durchfallen.ogg",
+   "commons": "De-durchfallen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19890,
+   "page": "https://commons.wikimedia.org/wiki/File:De-durchfallen.ogg"
+  },
+  {
+   "word": "verbessern",
+   "file": "de-b1-18-verbessern.ogg",
+   "commons": "De-verbessern.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 22274,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verbessern.ogg"
+  },
+  {
+   "word": "lösen",
+   "file": "de-b1-18-l-sen.ogg",
+   "commons": "De-lösen.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 14917,
+   "page": "https://commons.wikimedia.org/wiki/File:De-l%C3%B6sen.ogg"
+  },
+  {
+   "word": "beschreiben",
+   "file": "de-b1-18-beschreiben.ogg",
+   "commons": "De-beschreiben.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14190,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beschreiben.ogg"
+  },
+  {
+   "word": "sich merken",
+   "tts": true
+  },
+  {
+   "word": "abgeben",
+   "file": "de-b1-18-abgeben.ogg",
+   "commons": "De-abgeben.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17613,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abgeben.ogg"
+  },
+  {
+   "word": "dumm",
+   "file": "de-b1-18-dumm.ogg",
+   "commons": "De-dumm.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9940,
+   "page": "https://commons.wikimedia.org/wiki/File:De-dumm.ogg"
+  },
+  {
+   "word": "falsch",
+   "file": "de-b1-18-falsch.ogg",
+   "commons": "De-falsch.ogg",
+   "artist": "joni",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12429,
+   "page": "https://commons.wikimedia.org/wiki/File:De-falsch.ogg"
+  },
+  {
+   "word": "schriftlich",
+   "tts": true
+  }
+ ]
+}

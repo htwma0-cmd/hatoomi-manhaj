@@ -1,0 +1,188 @@
+{
+ "lesson": "a1-07",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-07/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-07/",
+ "words": [
+  {
+   "word": "Obst",
+   "file": "de-a1-07-obst.ogg",
+   "commons": "De-Obst.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14694,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Obst.ogg"
+  },
+  {
+   "word": "Gemüse",
+   "file": "de-a1-07-gem-se.ogg",
+   "commons": "De-Gemüse.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18801,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gem%C3%BCse.ogg"
+  },
+  {
+   "word": "Apfel",
+   "file": "de-a1-07-apfel.ogg",
+   "commons": "De-Apfel.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13576,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Apfel.ogg"
+  },
+  {
+   "word": "Banane",
+   "file": "de-a1-07-banane.ogg",
+   "commons": "De-Banane.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16019,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Banane.ogg"
+  },
+  {
+   "word": "Orange",
+   "file": "de-a1-07-orange.ogg",
+   "commons": "De-Orange.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16503,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Orange.ogg"
+  },
+  {
+   "word": "Tomate",
+   "file": "de-a1-07-tomate.ogg",
+   "commons": "De-Tomate.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16644,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tomate.ogg"
+  },
+  {
+   "word": "Kartoffel",
+   "file": "de-a1-07-kartoffel.ogg",
+   "commons": "De-Kartoffel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16968,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kartoffel.ogg"
+  },
+  {
+   "word": "Zwiebel",
+   "file": "de-a1-07-zwiebel.ogg",
+   "commons": "De-Zwiebel.ogg",
+   "artist": "Gbeckmann",
+   "license": "CC BY-SA 4.0",
+   "bytes": 43926,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zwiebel.ogg"
+  },
+  {
+   "word": "Brot",
+   "file": "de-a1-07-brot.ogg",
+   "commons": "De-Brot.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13863,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Brot.ogg"
+  },
+  {
+   "word": "Brötchen",
+   "file": "de-a1-07-br-tchen.ogg",
+   "commons": "De-Brötchen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15263,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Br%C3%B6tchen.ogg"
+  },
+  {
+   "word": "Ei",
+   "file": "de-a1-07-ei.ogg",
+   "commons": "De-Ei.ogg",
+   "artist": "User:Tosca",
+   "license": "CC BY-SA 3.0",
+   "bytes": 8679,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ei.ogg"
+  },
+  {
+   "word": "Käse",
+   "file": "de-a1-07-k-se.ogg",
+   "commons": "De-Käse.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10563,
+   "page": "https://commons.wikimedia.org/wiki/File:De-K%C3%A4se.ogg"
+  },
+  {
+   "word": "Supermarkt",
+   "file": "de-a1-07-supermarkt.ogg",
+   "commons": "De-Supermarkt.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20229,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Supermarkt.ogg"
+  },
+  {
+   "word": "Markt",
+   "file": "de-a1-07-markt.ogg",
+   "commons": "De-Markt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15828,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Markt.ogg"
+  },
+  {
+   "word": "Preis",
+   "file": "de-a1-07-preis.ogg",
+   "commons": "De-Preis.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12519,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Preis.ogg"
+  },
+  {
+   "word": "kaufen",
+   "file": "de-a1-07-kaufen.ogg",
+   "commons": "De-kaufen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18034,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kaufen.ogg"
+  },
+  {
+   "word": "verkaufen",
+   "file": "de-a1-07-verkaufen.ogg",
+   "commons": "De-verkaufen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21232,
+   "page": "https://commons.wikimedia.org/wiki/File:De-verkaufen.ogg"
+  },
+  {
+   "word": "kosten",
+   "file": "de-a1-07-kosten.ogg",
+   "commons": "De-kosten.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18901,
+   "page": "https://commons.wikimedia.org/wiki/File:De-kosten.ogg"
+  },
+  {
+   "word": "Kilo",
+   "file": "de-a1-07-kilo.ogg",
+   "commons": "De-Kilo.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15638,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kilo.ogg"
+  },
+  {
+   "word": "brauchen",
+   "file": "de-a1-07-brauchen.ogg",
+   "commons": "De-brauchen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16079,
+   "page": "https://commons.wikimedia.org/wiki/File:De-brauchen.ogg"
+  }
+ ]
+}

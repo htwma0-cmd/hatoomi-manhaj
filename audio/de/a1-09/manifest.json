@@ -1,0 +1,161 @@
+{
+ "lesson": "a1-09",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-09/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-09/",
+ "words": [
+  {
+   "word": "Uhr",
+   "file": "de-a1-09-uhr.ogg",
+   "commons": "De-Uhr.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14783,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Uhr.ogg"
+  },
+  {
+   "word": "Stunde",
+   "file": "de-a1-09-stunde.ogg",
+   "commons": "De-Stunde.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13353,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stunde.ogg"
+  },
+  {
+   "word": "Minute",
+   "file": "de-a1-09-minute.ogg",
+   "commons": "De-Minute.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12116,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Minute.ogg"
+  },
+  {
+   "word": "Sekunde",
+   "file": "de-a1-09-sekunde.ogg",
+   "commons": "De-Sekunde.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14564,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sekunde.ogg"
+  },
+  {
+   "word": "Termin",
+   "file": "de-a1-09-termin.ogg",
+   "commons": "De-Termin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12969,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Termin.ogg"
+  },
+  {
+   "word": "Kalender",
+   "file": "de-a1-09-kalender.ogg",
+   "commons": "De-Kalender.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18289,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kalender.ogg"
+  },
+  {
+   "word": "Morgen",
+   "file": "de-a1-09-morgen.ogg",
+   "commons": "De-Morgen.ogg",
+   "artist": "",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13188,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Morgen.ogg"
+  },
+  {
+   "word": "Vormittag",
+   "file": "de-a1-09-vormittag.ogg",
+   "commons": "De-Vormittag.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20718,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Vormittag.ogg"
+  },
+  {
+   "word": "Mittag",
+   "file": "de-a1-09-mittag.ogg",
+   "commons": "De-Mittag.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18386,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Mittag.ogg"
+  },
+  {
+   "word": "Nachmittag",
+   "file": "de-a1-09-nachmittag.ogg",
+   "commons": "De-Nachmittag.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21121,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nachmittag.ogg"
+  },
+  {
+   "word": "Abend",
+   "file": "de-a1-09-abend.ogg",
+   "commons": "De-Abend.ogg",
+   "artist": "Arnim Faryn",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12325,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abend.ogg"
+  },
+  {
+   "word": "Nacht",
+   "file": "de-a1-09-nacht.ogg",
+   "commons": "De-Nacht.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 17100,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Nacht.ogg"
+  },
+  {
+   "word": "halb",
+   "file": "de-a1-09-halb.ogg",
+   "commons": "De-halb.ogg",
+   "artist": "Katrin Boxberger, Bernadette Perrin-Riou",
+   "license": "CC BY 3.0 us",
+   "bytes": 12371,
+   "page": "https://commons.wikimedia.org/wiki/File:De-halb.ogg"
+  },
+  {
+   "word": "Viertel",
+   "file": "de-a1-09-viertel.ogg",
+   "commons": "De-Viertel.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14789,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Viertel.ogg"
+  },
+  {
+   "word": "pünktlich",
+   "file": "de-a1-09-p-nktlich.ogg",
+   "commons": "De-pünktlich.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14189,
+   "page": "https://commons.wikimedia.org/wiki/File:De-p%C3%BCnktlich.ogg"
+  },
+  {
+   "word": "beginnen",
+   "file": "de-a1-09-beginnen.ogg",
+   "commons": "De-beginnen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15346,
+   "page": "https://commons.wikimedia.org/wiki/File:De-beginnen.ogg"
+  },
+  {
+   "word": "wann",
+   "file": "de-a1-09-wann.ogg",
+   "commons": "De-wann.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14742,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wann.ogg"
+  }
+ ]
+}

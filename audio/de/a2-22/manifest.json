@@ -1,0 +1,88 @@
+{
+ "lesson": "a2-22",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a2-22/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a2-22/",
+ "words": [
+  {
+   "word": "damals",
+   "file": "de-a2-22-damals.ogg",
+   "commons": "De-damals.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19704,
+   "page": "https://commons.wikimedia.org/wiki/File:De-damals.ogg"
+  },
+  {
+   "word": "Kindheit",
+   "file": "de-a2-22-kindheit.ogg",
+   "commons": "De-Kindheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17408,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Kindheit.ogg"
+  },
+  {
+   "word": "sich beeilen",
+   "tts": true
+  },
+  {
+   "word": "planen",
+   "file": "de-a2-22-planen.ogg",
+   "commons": "De-planen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18588,
+   "page": "https://commons.wikimedia.org/wiki/File:De-planen.ogg"
+  },
+  {
+   "word": "Alltag",
+   "file": "de-a2-22-alltag.ogg",
+   "commons": "De-Alltag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20309,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Alltag.ogg"
+  },
+  {
+   "word": "Zeit verbringen",
+   "tts": true
+  },
+  {
+   "word": "schaffen",
+   "file": "de-a2-22-schaffen.ogg",
+   "commons": "De-schaffen.ogg",
+   "artist": "Own work",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11495,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schaffen.ogg"
+  },
+  {
+   "word": "versuchen",
+   "file": "de-a2-22-versuchen.ogg",
+   "commons": "De-versuchen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 60609,
+   "page": "https://commons.wikimedia.org/wiki/File:De-versuchen.ogg"
+  },
+  {
+   "word": "aufhören",
+   "file": "de-a2-22-aufh-ren.ogg",
+   "commons": "De-aufhören.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20662,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aufh%C3%B6ren.ogg"
+  },
+  {
+   "word": "Erinnerung",
+   "file": "de-a2-22-erinnerung.ogg",
+   "commons": "De-Erinnerung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19946,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Erinnerung.ogg"
+  }
+ ]
+}

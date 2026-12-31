@@ -1,0 +1,142 @@
+{
+ "lesson": "a2-11",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/a2-11/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/a2-11/",
+ "words": [
+  {
+   "word": "calendar",
+   "file": "en-a2-11-calendar.ogg",
+   "commons": "En-us-calendar.ogg",
+   "artist": "No machine-readable author provided. Goshzilla assumed (based on copyr",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13084,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-calendar.ogg"
+  },
+  {
+   "word": "meeting",
+   "file": "en-a2-11-meeting.ogg",
+   "commons": "En-us-meeting.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15783,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-meeting.ogg"
+  },
+  {
+   "word": "date",
+   "file": "en-a2-11-date.ogg",
+   "commons": "En-us-date.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15450,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-date.ogg"
+  },
+  {
+   "word": "month",
+   "file": "en-a2-11-month.ogg",
+   "commons": "En-us-month.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14980,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-month.ogg"
+  },
+  {
+   "word": "noon",
+   "file": "en-a2-11-noon.ogg",
+   "commons": "En-us-noon.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12637,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-noon.ogg"
+  },
+  {
+   "word": "midnight",
+   "file": "en-a2-11-midnight.ogg",
+   "commons": "En-us-midnight.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13552,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-midnight.ogg"
+  },
+  {
+   "word": "schedule",
+   "file": "en-a2-11-schedule.ogg",
+   "commons": "En-us-schedule.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12196,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-schedule.ogg"
+  },
+  {
+   "word": "cancel",
+   "tts": true
+  },
+  {
+   "word": "postpone",
+   "file": "en-a2-11-postpone.ogg",
+   "commons": "En-us-postpone.ogg",
+   "artist": "Sylvanmoon",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20782,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-postpone.ogg"
+  },
+  {
+   "word": "confirm",
+   "file": "en-a2-11-confirm.ogg",
+   "commons": "En-us-confirm.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14149,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-confirm.ogg"
+  },
+  {
+   "word": "available",
+   "file": "en-a2-11-available.ogg",
+   "commons": "En-us-available.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14472,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-available.ogg"
+  },
+  {
+   "word": "delay",
+   "file": "en-a2-11-delay.ogg",
+   "commons": "En-us-delay.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12998,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-delay.ogg"
+  },
+  {
+   "word": "remind",
+   "tts": true
+  },
+  {
+   "word": "punctual",
+   "file": "en-a2-11-punctual.ogg",
+   "commons": "En-us-punctual.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12337,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-punctual.ogg"
+  },
+  {
+   "word": "daily",
+   "file": "en-a2-11-daily.ogg",
+   "commons": "En-us-daily.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10342,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-daily.ogg"
+  },
+  {
+   "word": "until",
+   "file": "en-a2-11-until.ogg",
+   "commons": "En-us-until.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15239,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-until.ogg"
+  }
+ ]
+}

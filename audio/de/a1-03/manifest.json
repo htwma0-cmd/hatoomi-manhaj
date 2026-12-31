@@ -1,0 +1,156 @@
+{
+ "lesson": "a1-03",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-03/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-03/",
+ "words": [
+  {
+   "word": "Montag",
+   "file": "de-a1-03-montag.ogg",
+   "commons": "De-Montag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 20605,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Montag.ogg"
+  },
+  {
+   "word": "Dienstag",
+   "file": "de-a1-03-dienstag.ogg",
+   "commons": "De-Dienstag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16735,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Dienstag.ogg"
+  },
+  {
+   "word": "Mittwoch",
+   "tts": true
+  },
+  {
+   "word": "Donnerstag",
+   "file": "de-a1-03-donnerstag.ogg",
+   "commons": "De-Donnerstag.ogg",
+   "artist": "Erkan Yilmaz",
+   "license": "GFDL",
+   "bytes": 17640,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Donnerstag.ogg"
+  },
+  {
+   "word": "Freitag",
+   "file": "de-a1-03-freitag.ogg",
+   "commons": "De-Freitag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17802,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Freitag.ogg"
+  },
+  {
+   "word": "Samstag",
+   "file": "de-a1-03-samstag.ogg",
+   "commons": "De-Samstag.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19296,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Samstag.ogg"
+  },
+  {
+   "word": "Sonntag",
+   "file": "de-a1-03-sonntag.ogg",
+   "commons": "De-Sonntag.ogg",
+   "artist": "Pill",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11632,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sonntag.ogg"
+  },
+  {
+   "word": "Tag",
+   "file": "de-a1-03-tag.ogg",
+   "commons": "De-Tag.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10528,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tag.ogg"
+  },
+  {
+   "word": "Woche",
+   "file": "de-a1-03-woche.ogg",
+   "commons": "De-Woche.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10902,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Woche.ogg"
+  },
+  {
+   "word": "Wochenende",
+   "file": "de-a1-03-wochenende.ogg",
+   "commons": "De-Wochenende.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19566,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Wochenende.ogg"
+  },
+  {
+   "word": "Zeit",
+   "file": "de-a1-03-zeit.ogg",
+   "commons": "De-Zeit.ogg",
+   "artist": "Dinock90",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14214,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Zeit.ogg"
+  },
+  {
+   "word": "haben",
+   "file": "de-a1-03-haben.ogg",
+   "commons": "De-haben.ogg",
+   "artist": "Leni Berlin",
+   "license": "CC BY-SA 2.5",
+   "bytes": 25110,
+   "page": "https://commons.wikimedia.org/wiki/File:De-haben.ogg"
+  },
+  {
+   "word": "Hobby",
+   "file": "de-a1-03-hobby.ogg",
+   "commons": "De-Hobby.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14337,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Hobby.ogg"
+  },
+  {
+   "word": "gern",
+   "file": "de-a1-03-gern.ogg",
+   "commons": "De-gern.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15899,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gern.ogg"
+  },
+  {
+   "word": "spielen",
+   "file": "de-a1-03-spielen.ogg",
+   "commons": "De-spielen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21091,
+   "page": "https://commons.wikimedia.org/wiki/File:De-spielen.ogg"
+  },
+  {
+   "word": "heute",
+   "file": "de-a1-03-heute.ogg",
+   "commons": "De-heute.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13148,
+   "page": "https://commons.wikimedia.org/wiki/File:De-heute.ogg"
+  },
+  {
+   "word": "morgen",
+   "file": "de-a1-03-morgen.ogg",
+   "commons": "De-morgen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17057,
+   "page": "https://commons.wikimedia.org/wiki/File:De-morgen.ogg"
+  }
+ ]
+}

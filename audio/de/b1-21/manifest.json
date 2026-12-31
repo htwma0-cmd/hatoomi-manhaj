@@ -1,0 +1,300 @@
+{
+ "lesson": "b1-21",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/b1-21/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/b1-21/",
+ "words": [
+  {
+   "word": "wandern",
+   "file": "de-b1-21-wandern.ogg",
+   "commons": "De-wandern.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18404,
+   "page": "https://commons.wikimedia.org/wiki/File:De-wandern.ogg"
+  },
+  {
+   "word": "Koffer",
+   "file": "de-b1-21-koffer.ogg",
+   "commons": "De-Koffer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 11997,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Koffer.ogg"
+  },
+  {
+   "word": "Abfahrt",
+   "file": "de-b1-21-abfahrt.ogg",
+   "commons": "De-Abfahrt.ogg",
+   "artist": "Arnim Faryn",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14120,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abfahrt.ogg"
+  },
+  {
+   "word": "abfahren",
+   "file": "de-b1-21-abfahren.ogg",
+   "commons": "De-abfahren.ogg",
+   "artist": "myself",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14022,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abfahren.ogg"
+  },
+  {
+   "word": "aussteigen",
+   "file": "de-b1-21-aussteigen.ogg",
+   "commons": "De-aussteigen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18757,
+   "page": "https://commons.wikimedia.org/wiki/File:De-aussteigen.ogg"
+  },
+  {
+   "word": "Ankunft",
+   "file": "de-b1-21-ankunft.ogg",
+   "commons": "De-Ankunft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14696,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ankunft.ogg"
+  },
+  {
+   "word": "Verspätung",
+   "file": "de-b1-21-versp-tung.ogg",
+   "commons": "De-Verspätung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15661,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Versp%C3%A4tung.ogg"
+  },
+  {
+   "word": "Anschluss",
+   "file": "de-b1-21-anschluss.ogg",
+   "commons": "De-Anschluss.ogg",
+   "artist": "Manecke",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18594,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Anschluss.ogg"
+  },
+  {
+   "word": "Bahnsteig",
+   "file": "de-b1-21-bahnsteig.ogg",
+   "commons": "De-Bahnsteig.ogg",
+   "artist": "T.Voekler",
+   "license": "CC BY-SA 3.0",
+   "bytes": 19265,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Bahnsteig.ogg"
+  },
+  {
+   "word": "Schalter",
+   "file": "de-b1-21-schalter.ogg",
+   "commons": "De-Schalter.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12967,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schalter.ogg"
+  },
+  {
+   "word": "Fahrplan",
+   "file": "de-b1-21-fahrplan.ogg",
+   "commons": "De-Fahrplan.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19388,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Fahrplan.ogg"
+  },
+  {
+   "word": "Rückfahrt",
+   "file": "de-b1-21-r-ckfahrt.ogg",
+   "commons": "De-Rückfahrt.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15408,
+   "page": "https://commons.wikimedia.org/wiki/File:De-R%C3%BCckfahrt.ogg"
+  },
+  {
+   "word": "Unterkunft",
+   "file": "de-b1-21-unterkunft.ogg",
+   "commons": "De-Unterkunft.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19057,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Unterkunft.ogg"
+  },
+  {
+   "word": "Campingplatz",
+   "file": "de-b1-21-campingplatz.ogg",
+   "commons": "De-Campingplatz.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17754,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Campingplatz.ogg"
+  },
+  {
+   "word": "Einzelzimmer",
+   "file": "de-b1-21-einzelzimmer.ogg",
+   "commons": "De-Einzelzimmer.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17692,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Einzelzimmer.ogg"
+  },
+  {
+   "word": "Ferien",
+   "file": "de-b1-21-ferien.ogg",
+   "commons": "De-Ferien.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16556,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ferien.ogg"
+  },
+  {
+   "word": "Führung",
+   "file": "de-b1-21-f-hrung.ogg",
+   "commons": "De-Führung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16200,
+   "page": "https://commons.wikimedia.org/wiki/File:De-F%C3%BChrung.ogg"
+  },
+  {
+   "word": "Schloss",
+   "file": "de-b1-21-schloss.ogg",
+   "commons": "De-Schloss.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 14838,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Schloss.ogg"
+  },
+  {
+   "word": "Ausstellung",
+   "file": "de-b1-21-ausstellung.ogg",
+   "commons": "De-Ausstellung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17491,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Ausstellung.ogg"
+  },
+  {
+   "word": "Stadtplan",
+   "file": "de-b1-21-stadtplan.ogg",
+   "commons": "De-Stadtplan.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19919,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stadtplan.ogg"
+  },
+  {
+   "word": "Norden",
+   "file": "de-b1-21-norden.ogg",
+   "commons": "De-Norden.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14515,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Norden.ogg"
+  },
+  {
+   "word": "Westen",
+   "file": "de-b1-21-westen.ogg",
+   "commons": "De-Westen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16689,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Westen.ogg"
+  },
+  {
+   "word": "Postkarte",
+   "file": "de-b1-21-postkarte.ogg",
+   "commons": "De-Postkarte.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18436,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Postkarte.ogg"
+  },
+  {
+   "word": "Stau",
+   "file": "de-b1-21-stau.ogg",
+   "commons": "De-Stau.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17155,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Stau.ogg"
+  },
+  {
+   "word": "Führerschein",
+   "file": "de-b1-21-f-hrerschein.ogg",
+   "commons": "De-Führerschein.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18177,
+   "page": "https://commons.wikimedia.org/wiki/File:De-F%C3%BChrerschein.ogg"
+  },
+  {
+   "word": "Abenteuer",
+   "file": "de-b1-21-abenteuer.ogg",
+   "commons": "De-Abenteuer.ogg",
+   "artist": "Arnim Faryn",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14627,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Abenteuer.ogg"
+  },
+  {
+   "word": "ankommen",
+   "file": "de-b1-21-ankommen.ogg",
+   "commons": "De-ankommen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 21725,
+   "page": "https://commons.wikimedia.org/wiki/File:De-ankommen.ogg"
+  },
+  {
+   "word": "umsteigen",
+   "file": "de-b1-21-umsteigen.ogg",
+   "commons": "De-umsteigen.ogg",
+   "artist": "Kampy",
+   "license": "Public domain",
+   "bytes": 20761,
+   "page": "https://commons.wikimedia.org/wiki/File:De-umsteigen.ogg"
+  },
+  {
+   "word": "besichtigen",
+   "file": "de-b1-21-besichtigen.ogg",
+   "commons": "De-besichtigen.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 17202,
+   "page": "https://commons.wikimedia.org/wiki/File:De-besichtigen.ogg"
+  },
+  {
+   "word": "abbiegen",
+   "file": "de-b1-21-abbiegen.ogg",
+   "commons": "De-abbiegen.ogg",
+   "artist": "Balû",
+   "license": "CC BY-SA 4.0",
+   "bytes": 26402,
+   "page": "https://commons.wikimedia.org/wiki/File:De-abbiegen.ogg"
+  },
+  {
+   "word": "erleben",
+   "file": "de-b1-21-erleben.ogg",
+   "commons": "De-erleben.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18507,
+   "page": "https://commons.wikimedia.org/wiki/File:De-erleben.ogg"
+  },
+  {
+   "word": "bequem",
+   "file": "de-b1-21-bequem.ogg",
+   "commons": "De-bequem.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12979,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bequem.ogg"
+  },
+  {
+   "word": "geradeaus",
+   "tts": true
+  }
+ ]
+}

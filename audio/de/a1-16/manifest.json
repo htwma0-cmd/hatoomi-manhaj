@@ -1,0 +1,179 @@
+{
+ "lesson": "a1-16",
+ "lang": "de",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/de/a1-16/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/de/a1-16/",
+ "words": [
+  {
+   "word": "Herz",
+   "file": "de-a1-16-herz.ogg",
+   "commons": "De-Herz.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13989,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Herz.ogg"
+  },
+  {
+   "word": "Körper",
+   "file": "de-a1-16-k-rper.ogg",
+   "commons": "De-Körper.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16763,
+   "page": "https://commons.wikimedia.org/wiki/File:De-K%C3%B6rper.ogg"
+  },
+  {
+   "word": "Krankenhaus",
+   "file": "de-a1-16-krankenhaus.ogg",
+   "commons": "De-Krankenhaus.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 23084,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krankenhaus.ogg"
+  },
+  {
+   "word": "Tablette",
+   "file": "de-a1-16-tablette.ogg",
+   "commons": "De-Tablette.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12757,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Tablette.ogg"
+  },
+  {
+   "word": "Medikament",
+   "file": "de-a1-16-medikament.ogg",
+   "commons": "De-Medikament.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 19227,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Medikament.ogg"
+  },
+  {
+   "word": "Rezept",
+   "file": "de-a1-16-rezept.ogg",
+   "commons": "De-Rezept.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 16270,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Rezept.ogg"
+  },
+  {
+   "word": "Krankheit",
+   "file": "de-a1-16-krankheit.ogg",
+   "commons": "De-Krankheit.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18707,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Krankheit.ogg"
+  },
+  {
+   "word": "gesund",
+   "file": "de-a1-16-gesund.ogg",
+   "commons": "De-gesund.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 12410,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gesund.ogg"
+  },
+  {
+   "word": "krank",
+   "file": "de-a1-16-krank.ogg",
+   "commons": "De-krank.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 18406,
+   "page": "https://commons.wikimedia.org/wiki/File:De-krank.ogg"
+  },
+  {
+   "word": "müde",
+   "file": "de-a1-16-m-de.ogg",
+   "commons": "De-müde.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13345,
+   "page": "https://commons.wikimedia.org/wiki/File:De-m%C3%BCde.ogg"
+  },
+  {
+   "word": "schlafen",
+   "file": "de-a1-16-schlafen.ogg",
+   "commons": "De-schlafen.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 20681,
+   "page": "https://commons.wikimedia.org/wiki/File:De-schlafen.ogg"
+  },
+  {
+   "word": "Haar",
+   "file": "de-a1-16-haar.ogg",
+   "commons": "De-Haar.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13242,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Haar.ogg"
+  },
+  {
+   "word": "Gesicht",
+   "file": "de-a1-16-gesicht.ogg",
+   "commons": "De-Gesicht.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 16633,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Gesicht.ogg"
+  },
+  {
+   "word": "Knie",
+   "file": "de-a1-16-knie.ogg",
+   "commons": "De-Knie.ogg",
+   "artist": "Bleibein",
+   "license": "CC BY-SA 3.0",
+   "bytes": 9217,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Knie.ogg"
+  },
+  {
+   "word": "Blut",
+   "file": "de-a1-16-blut.ogg",
+   "commons": "De-Blut.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11984,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Blut.ogg"
+  },
+  {
+   "word": "Ärztin",
+   "file": "de-a1-16-rztin.ogg",
+   "commons": "De-Ärztin.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 15999,
+   "page": "https://commons.wikimedia.org/wiki/File:De-%C3%84rztin.ogg"
+  },
+  {
+   "word": "gute Besserung",
+   "file": "de-a1-16-gute-besserung.ogg",
+   "commons": "De-gute Besserung.ogg",
+   "artist": "Jeuwre",
+   "license": "CC BY-SA 4.0",
+   "bytes": 18327,
+   "page": "https://commons.wikimedia.org/wiki/File:De-gute_Besserung.ogg"
+  },
+  {
+   "word": "bleiben",
+   "file": "de-a1-16-bleiben.ogg",
+   "commons": "De-bleiben.ogg",
+   "artist": "Kampy",
+   "license": "CC BY-SA 3.0",
+   "bytes": 15353,
+   "page": "https://commons.wikimedia.org/wiki/File:De-bleiben.ogg"
+  },
+  {
+   "word": "Sport",
+   "file": "de-a1-16-sport.ogg",
+   "commons": "De-Sport.ogg",
+   "artist": "Edward Montgomery Harrington",
+   "license": "CC BY-SA 3.0",
+   "bytes": 11924,
+   "page": "https://commons.wikimedia.org/wiki/File:De-Sport.ogg"
+  }
+ ]
+}

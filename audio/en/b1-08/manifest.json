@@ -1,0 +1,122 @@
+{
+ "lesson": "b1-08",
+ "lang": "en",
+ "base": "https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/b1-08/",
+ "fallback": "https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/b1-08/",
+ "words": [
+  {
+   "word": "mystery",
+   "file": "en-b1-08-mystery.ogg",
+   "commons": "En-us-mystery.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13555,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-mystery.ogg"
+  },
+  {
+   "word": "evidence",
+   "file": "en-b1-08-evidence.ogg",
+   "commons": "En-us-evidence.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13360,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-evidence.ogg"
+  },
+  {
+   "word": "detective",
+   "tts": true
+  },
+  {
+   "word": "clue",
+   "tts": true
+  },
+  {
+   "word": "suspect",
+   "tts": true
+  },
+  {
+   "word": "thief",
+   "file": "en-b1-08-thief.ogg",
+   "commons": "En-us-thief.ogg",
+   "artist": "TreeMama",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12384,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-thief.ogg"
+  },
+  {
+   "word": "steal",
+   "tts": true
+  },
+  {
+   "word": "victim",
+   "file": "en-b1-08-victim.ogg",
+   "commons": "En-us-victim.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12704,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-victim.ogg"
+  },
+  {
+   "word": "witness",
+   "file": "en-b1-08-witness.ogg",
+   "commons": "En-us-witness.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 10227,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-witness.ogg"
+  },
+  {
+   "word": "disappear",
+   "file": "en-b1-08-disappear.ogg",
+   "commons": "En-us-disappear.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14023,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-disappear.ogg"
+  },
+  {
+   "word": "footprint",
+   "tts": true
+  },
+  {
+   "word": "guilty",
+   "file": "en-b1-08-guilty.ogg",
+   "commons": "En-us-guilty.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 12929,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-guilty.ogg"
+  },
+  {
+   "word": "innocent",
+   "file": "en-b1-08-innocent.ogg",
+   "commons": "En-us-innocent.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14587,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-innocent.ogg"
+  },
+  {
+   "word": "solve",
+   "tts": true
+  },
+  {
+   "word": "arrest",
+   "file": "en-b1-08-arrest.ogg",
+   "commons": "En-us-arrest.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 14235,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-arrest.ogg"
+  },
+  {
+   "word": "strange",
+   "file": "en-b1-08-strange.ogg",
+   "commons": "En-us-strange.ogg",
+   "artist": "Dvortygirl",
+   "license": "CC BY-SA 3.0",
+   "bytes": 13002,
+   "page": "https://commons.wikimedia.org/wiki/File:En-us-strange.ogg"
+  }
+ ]
+}
