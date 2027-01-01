@@ -1,0 +1,614 @@
+{
+ "app": {
+  "surface": "index.html",
+  "scoped_blocks_left": 25,
+  "blocks_before": 43,
+  "files_before": [
+   "fonts.css",
+   "components.css",
+   "desktop.css"
+  ],
+  "blocks_after": 1,
+  "files_after": [],
+  "rules_before": 1838,
+  "rules_after": 1890,
+  "css_bytes_before": 193074,
+  "css_bytes_after": 182419,
+  "folded_blocks": [
+   "ds-tokens",
+   "ds-compat-vars",
+   "ds-app",
+   "v26-de-css",
+   "v152-touch",
+   "anon",
+   "v161-tsh",
+   "r14-button-states",
+   "r76-prefs-css",
+   "r77-motion",
+   "r80-court",
+   "r84-learn",
+   "r87-ui",
+   "r88-ui",
+   "r96-topics",
+   "madar-splash-fix"
+  ],
+  "folded_files": [
+   "fonts.css",
+   "desktop.css"
+  ],
+  "deleted_files": [
+   "components.css"
+  ],
+  "stats": {
+   "dead_selectors": [
+    ".tw-status",
+    ".mdc-busy",
+    ".mdc-busy::after"
+   ],
+   "selector_list_split": 89,
+   "dead_rules": 3,
+   "superseded_decls": 55,
+   "merged_rules": 11,
+   "rules_before": 1918
+  }
+ },
+ "labs": {
+  "surface": "studio labs",
+  "pages": {
+   "design-lab.html": {
+    "blocks_before": 9,
+    "files_before": [
+     "fonts.css",
+     "tokens.css"
+    ],
+    "blocks_after": 1,
+    "files_after": [
+     "studio/labs.css"
+    ],
+    "rules_before": 351,
+    "rules_after": 360,
+    "css_bytes_before": 35026,
+    "css_bytes_after": 33560,
+    "variant_blocks": [
+     "dl-pro-css"
+    ],
+    "stats": {
+     "dead_selectors": [
+      "#toolrail",
+      "#toolrail::-webkit-scrollbar",
+      "#rtabs button",
+      "#rtabs button:hover",
+      "#rtabs button[aria-selected=\"true\"]"
+     ],
+     "selector_list_split": 77,
+     "dead_rules": 5,
+     "superseded_decls": 50,
+     "merged_rules": 5,
+     "rules_before": 370
+    }
+   },
+   "design-lab-images.html": {
+    "blocks_before": 7,
+    "files_before": [
+     "fonts.css",
+     "tokens.css"
+    ],
+    "blocks_after": 1,
+    "files_after": [
+     "studio/labs.css"
+    ],
+    "rules_before": 191,
+    "rules_after": 195,
+    "css_bytes_before": 17009,
+    "css_bytes_after": 16230,
+    "variant_blocks": [],
+    "stats": {
+     "dead_selectors": [
+      ".tipb",
+      ".badge",
+      ".iss",
+      ".iss b",
+      ".iss small",
+      ".k-r",
+      ".k-b",
+      "#toolrail",
+      "#toolrail::-webkit-scrollbar",
+      "#rtabs button",
+      "#rtabs button:hover",
+      "#rtabs button[aria-selected=\"true\"]"
+     ],
+     "selector_list_split": 39,
+     "dead_rules": 12,
+     "superseded_decls": 7,
+     "merged_rules": 3,
+     "rules_before": 199
+    }
+   },
+   "design-lab-vector.html": {
+    "blocks_before": 3,
+    "files_before": [
+     "tokens.css",
+     "fonts.css"
+    ],
+    "blocks_after": 1,
+    "files_after": [
+     "studio/labs.css"
+    ],
+    "rules_before": 175,
+    "rules_after": 185,
+    "css_bytes_before": 16266,
+    "css_bytes_after": 17278,
+    "variant_blocks": [
+     "ds-paper"
+    ],
+    "stats": {
+     "dead_selectors": [
+      ".grid3",
+      ".dlg-f"
+     ],
+     "selector_list_split": 48,
+     "dead_rules": 2,
+     "superseded_decls": 9,
+     "merged_rules": 5,
+     "rules_before": 190
+    }
+   },
+   "design-lab-video.html": {
+    "blocks_before": 6,
+    "files_before": [
+     "fonts.css",
+     "ds.css"
+    ],
+    "blocks_after": 1,
+    "files_after": [
+     "studio/labs.css"
+    ],
+    "rules_before": 214,
+    "rules_after": 216,
+    "css_bytes_before": 19625,
+    "css_bytes_after": 18746,
+    "variant_blocks": [],
+    "stats": {
+     "dead_selectors": [
+      ".tipb",
+      "#zlabel",
+      ".badge",
+      ".k-text",
+      ".k-sub",
+      ".k-text span",
+      ".k-sub span",
+      ".k-color span",
+      "html.ds-v4-lab-video",
+      "html.ds-v4-lab-video",
+      "#toolrail",
+      "#toolrail::-webkit-scrollbar",
+      "#rtabs button",
+      "#rtabs button:hover",
+      "#rtabs button[aria-selected=\"true\"]"
+     ],
+     "selector_list_split": 43,
+     "dead_rules": 15,
+     "superseded_decls": 6,
+     "merged_rules": 5,
+     "rules_before": 222
+    }
+   },
+   "design-lab-motion.html": {
+    "blocks_before": 7,
+    "files_before": [
+     "fonts.css",
+     "ds.css"
+    ],
+    "blocks_after": 1,
+    "files_after": [
+     "studio/labs.css"
+    ],
+    "rules_before": 365,
+    "rules_after": 377,
+    "css_bytes_before": 30362,
+    "css_bytes_after": 30003,
+    "variant_blocks": [
+     "dl-pro-css"
+    ],
+    "stats": {
+     "dead_selectors": [
+      ".tipb",
+      "#zlabel",
+      ".badge",
+      ".k-text",
+      ".k-image",
+      ".k-null",
+      "html.ds-v4-lab-motion",
+      "html.ds-v4-lab-motion",
+      "#toolrail",
+      "#toolrail::-webkit-scrollbar",
+      "#rtabs button",
+      "#rtabs button:hover",
+      "#rtabs button[aria-selected=\"true\"]"
+     ],
+     "selector_list_split": 69,
+     "dead_rules": 13,
+     "superseded_decls": 7,
+     "merged_rules": 5,
+     "rules_before": 383
+    }
+   },
+   "design-lab-layout.html": {
+    "blocks_before": 9,
+    "files_before": [
+     "fonts.css",
+     "ds.css"
+    ],
+    "blocks_after": 1,
+    "files_after": [
+     "studio/labs.css"
+    ],
+    "rules_before": 191,
+    "rules_after": 203,
+    "css_bytes_before": 17223,
+    "css_bytes_after": 16900,
+    "variant_blocks": [],
+    "stats": {
+     "dead_selectors": [
+      "#toolrail",
+      "#toolrail::-webkit-scrollbar",
+      "#rtabs button",
+      "#rtabs button:hover",
+      "#rtabs button[aria-selected=\"true\"]"
+     ],
+     "selector_list_split": 40,
+     "dead_rules": 5,
+     "superseded_decls": 6,
+     "merged_rules": 3,
+     "rules_before": 207
+    }
+   },
+   "design-lab-3d.html": {
+    "blocks_before": 7,
+    "files_before": [
+     "fonts.css",
+     "ds.css"
+    ],
+    "blocks_after": 1,
+    "files_after": [
+     "studio/labs.css"
+    ],
+    "rules_before": 305,
+    "rules_after": 323,
+    "css_bytes_before": 25902,
+    "css_bytes_after": 25234,
+    "variant_blocks": [
+     "dl-pro-css"
+    ],
+    "stats": {
+     "dead_selectors": [
+      ".marq",
+      ".tipb",
+      "#zlabel",
+      ".badge",
+      "html.ds-v4-lab-3d",
+      "html.ds-v4-lab-3d",
+      "#toolrail",
+      "#toolrail::-webkit-scrollbar",
+      "#rtabs button",
+      "#rtabs button:hover",
+      "#rtabs button[aria-selected=\"true\"]"
+     ],
+     "selector_list_split": 55,
+     "dead_rules": 11,
+     "superseded_decls": 8,
+     "merged_rules": 5,
+     "rules_before": 329
+    }
+   }
+  },
+  "shared_rules": 0,
+  "shared": {
+   "rules": 379,
+   "bytes": 35073,
+   "stats": {
+    "dead_selectors": [],
+    "selector_list_split": 59,
+    "superseded_decls": 3,
+    "merged_rules": 0,
+    "rules_before": 380
+   },
+   "blocks": [
+    "lab-identity",
+    "ds-paper",
+    "r6-layer-css",
+    "r14-button-states",
+    "dl-pro-css",
+    "block3863"
+   ]
+  },
+  "base": {
+   "rules": 192,
+   "bytes": 34394,
+   "stats": {
+    "dead_selectors": [
+     ".ds-sr",
+     ".ds-page",
+     ".ds-page",
+     ".ds-appbar",
+     ".ds-appbar .ds-title",
+     ".ds-appbar .ds-grow",
+     ".ds-h1",
+     ".ds-h2",
+     ".ds-lead",
+     ".ds-muted",
+     ".ds-small",
+     ".ds-card",
+     ".ds-card .ds-card-title",
+     ".ds-card .ds-card-text",
+     ".ds-cards",
+     ".ds-list",
+     ".ds-list>li+li",
+     ".ds-row",
+     "button.ds-row",
+     "a.ds-row",
+     "button.ds-row:hover",
+     "a.ds-row:hover",
+     "button.ds-row:focus-visible",
+     "a.ds-row:focus-visible",
+     ".ds-row .ds-grow",
+     ".ds-row .ds-row-title",
+     ".ds-row .ds-row-text",
+     ".ds-row .ds-value",
+     ".ds-row .ds-chev",
+     "html[dir=\"rtl\"] .ds-row .ds-chev",
+     ".ds-chips",
+     ".ds-chip",
+     ".ds-chip[aria-pressed=\"true\"]",
+     ".ds-chip[aria-selected=\"true\"]",
+     ".ds-chip:focus-visible",
+     ".ds-chip:disabled",
+     ".ds-field",
+     ".ds-field>label",
+     ".ds-control",
+     ".ds-control:focus-visible",
+     ".ds-control[aria-invalid=\"true\"]",
+     ".ds-hint",
+     ".ds-error",
+     ".ds-error:empty",
+     ".ds-empty",
+     ".ds-empty strong",
+     ".ds-skeleton",
+     ".ds-tabbar",
+     ".ds-page",
+     ".ds-shell-head",
+     ".ds-shell-brand",
+     ".ds-shell-brand:hover",
+     ".ds-shell-brand:focus-visible",
+     ".ds-shell-title",
+     ".ds-shell-crumb",
+     ".ds-shell-crumb li",
+     ".ds-shell-crumb li+li::before",
+     ".ds-shell-crumb a",
+     ".ds-shell-crumb a:hover",
+     ".ds-shell-crumb a:focus-visible",
+     ".ds-shell-crumb [aria-current=\"page\"]",
+     ".ds-shell-actions",
+     ".ds-shell-spacer",
+     ".ds-shell-side",
+     ".ds-side-group",
+     ".ds-side-label",
+     ".ds-side-link",
+     ".ds-side-link:hover",
+     ".ds-side-link:active",
+     ".ds-side-link:focus-visible",
+     ".ds-side-link[aria-current=\"page\"]",
+     ".ds-side-ico",
+     ".ds-side-text",
+     ".ds-side-count",
+     ".ds-shell-main",
+     ".ds-shell-main:focus",
+     ".ds-shell-foot",
+     ".ds-skip",
+     ".ds-skip:focus",
+     ".ds-shell-head",
+     ".ds-shell-main",
+     ".ds-tpl",
+     ".ds-tpl-head",
+     ".ds-tpl-bar",
+     ".ds-tpl-main",
+     ".ds-tpl-aside",
+     ".ds-tpl-reader",
+     ".ds-tpl-tools",
+     ".ds-tpl-canvas",
+     ".ds-tpl-inspector",
+     ".ds-tpl-nav",
+     ".ds-tpl-nav::-webkit-scrollbar",
+     ".ds-tpl-nav::-webkit-scrollbar-thumb",
+     ".ds-tpl-dashboard .ds-tpl-main",
+     ".ds-tpl-dashboard .ds-tpl-aside",
+     ".ds-tpl-learning .ds-tpl-main",
+     ".ds-tpl-learning .ds-tpl-aside",
+     ".ds-tpl-tasks .ds-tpl-main",
+     ".ds-tpl-tasks .ds-tpl-aside",
+     ".ds-tpl-research .ds-tpl-main",
+     ".ds-tpl-research .ds-tpl-aside",
+     ".ds-tpl-workspace .ds-tpl-tools",
+     ".ds-tpl-workspace .ds-tpl-canvas",
+     ".ds-tpl-workspace .ds-tpl-inspector",
+     ".ds-tpl-editor .ds-tpl-tools",
+     ".ds-tpl-editor .ds-tpl-canvas",
+     ".ds-tpl-editor .ds-tpl-inspector",
+     ".ds-tpl-settings .ds-tpl-nav",
+     ".ds-tpl-settings .ds-tpl-main",
+     ".ds-tpl-settings",
+     ".ds-tpl-settings .ds-tpl-nav",
+     ".ds-tpl-dashboard",
+     ".ds-tpl-learning",
+     ".ds-tpl-tasks",
+     ".ds-tpl-research",
+     ".ds-tpl-workspace",
+     ".ds-tpl-editor",
+     ".ds-tpl-workspace .ds-tpl-tools,.ds-tpl-editor .ds-tpl-tools",
+     ".ds-tpl-workspace .ds-tpl-canvas,.ds-tpl-editor .ds-tpl-canvas",
+     ".ds-tpl-reading",
+     ".ds-tpl-reading .ds-shell-main",
+     ".ds-tpl-reading .ds-tpl-reader",
+     ".ds-btn-row",
+     ".ds-badge",
+     ".ds-badge[data-kind=\"primary\"]",
+     ".ds-badge[data-kind=\"info\"]",
+     ".ds-badge[data-kind=\"success\"]",
+     ".ds-badge[data-kind=\"warning\"]",
+     ".ds-badge[data-kind=\"danger\"]",
+     ".ds-badge[data-kind=\"gold\"]",
+     ".ds-dot",
+     ".ds-alert",
+     ".ds-alert b",
+     ".ds-alert strong",
+     ".ds-alert[data-kind=\"success\"]",
+     ".ds-alert[data-kind=\"warning\"]",
+     ".ds-alert[data-kind=\"danger\"]",
+     ".ds-alert-body",
+     ".ds-tabbtn",
+     ".ds-tabbtn:hover",
+     ".ds-tabbtn:focus-visible",
+     ".ds-tabbtn[aria-selected=\"true\"]",
+     ".ds-tabpanel:focus-visible",
+     ".ds-tip",
+     ".ds-tip[data-ds-tip]:hover::after",
+     ".ds-tip[data-ds-tip]:focus-visible::after",
+     "html[dir=\"rtl\"] .ds-tip[data-ds-tip]:hover::after",
+     "html[dir=\"rtl\"] .ds-tip[data-ds-tip]:focus-visible::after",
+     ".ds-segment",
+     ".ds-segment .ds-chip",
+     ".ds-segment .ds-chip[aria-selected=\"true\"]",
+     ".ds-segment .ds-chip[aria-pressed=\"true\"]",
+     ".ds-switch",
+     ".ds-switch input",
+     ".ds-switch input::after",
+     ".ds-switch input:checked",
+     ".ds-switch input:checked::after",
+     "html[dir=\"rtl\"] .ds-switch input:checked::after",
+     ".ds-switch input:focus-visible",
+     ".ds-switch input:disabled",
+     ".ds-progress",
+     ".ds-progress-head",
+     ".ds-bar",
+     ".ds-bar>i",
+     ".ds-bar[data-kind=\"gold\"]>i",
+     ".ds-bar[data-kind=\"success\"]>i",
+     ".ds-bar[data-kind=\"danger\"]>i",
+     ".ds-progress[aria-valuenow] .ds-bar>i",
+     ".ds-loading",
+     ".ds-spinner",
+     ".ds-skeleton[data-size=\"line\"]",
+     ".ds-skeleton[data-size=\"title\"]",
+     ".ds-kbd",
+     ".ds-divider",
+     ".ds-avatar",
+     ".ds-section-head",
+     ".ds-section-head h2",
+     ".ds-section-head h3",
+     ".ds-section-sub",
+     ".ds-toolbar",
+     ".ds-stat",
+     ".ds-stat-label",
+     ".ds-stat-value",
+     ".ds-stat-note",
+     ".ds-stats",
+     ".ds-search",
+     ".ds-search .ds-control",
+     ".ds-search-ico",
+     ".ds-field-row",
+     ".ds-field-row[data-cols=\"2\"]",
+     ".ds-help",
+     ".ds-control[data-size=\"sm\"]",
+     ".ds-control:disabled",
+     ".ds-control:hover",
+     ".ds-input-wrap",
+     ".ds-input-wrap>.ds-hint",
+     ".ds-tablewrap",
+     ".ds-table",
+     ".ds-table th",
+     ".ds-table td",
+     ".ds-table th",
+     ".ds-table tr:last-child td",
+     ".ds-accordion",
+     ".ds-accordion>summary",
+     ".ds-accordion>summary::-webkit-details-marker",
+     ".ds-accordion>summary::after",
+     ".ds-accordion[open]>summary::after",
+     ".ds-accordion>summary:focus-visible",
+     ".ds-accordion-body",
+     ".ds-verse",
+     ".ds-verse footer",
+     ".ds-reader-actions",
+     ".ds-labbar",
+     ".ds-labbar .ds-chip",
+     ".ds-labbar .ds-chip[aria-current=\"page\"]",
+     ".ds-spinner",
+     ".ds-switch input,.ds-switch input::after",
+     ".ds-shell-side",
+     ".ds-shell-main",
+     ".ds-v4-secretary main",
+     ".ds-v4-cards main",
+     ".ds-v4-german table",
+     ".ds-v4-english table",
+     ".ds-v4-english [lang=\"en\"]",
+     ".ds-v4-english [dir=\"ltr\"]",
+     ".ds-side-link[aria-current=\"page\"]",
+     ".ds-side-link:focus-visible",
+     ".ds-shell-brand:focus-visible",
+     ".ds-tabbtn:focus-visible",
+     ".ds-cc-item",
+     ".ds-cc-item:focus-visible",
+     ".ds-cc-item[aria-current=\"true\"]",
+     ".ds-cc-empty",
+     ".ds-shell-main",
+     ".ds-shell-head",
+     ".ds-shell-crumb",
+     ".ds-shell-main",
+     ".ds-cc-item"
+    ],
+    "selector_list_split": 47,
+    "dead_rules": 238,
+    "superseded_decls": 1,
+    "merged_rules": 0,
+    "rules_before": 192
+   }
+  }
+ },
+ "trainers": {
+  "shared": {
+   "rules": 4,
+   "bytes": 3948,
+   "stats": {
+    "dead_selectors": [],
+    "selector_list_split": 1,
+    "merged_rules": 0,
+    "rules_before": 4
+   }
+  },
+  "pages": {
+   "english-trainer.html": {
+    "blocks_before": 3,
+    "files_before": [
+     "fonts.css",
+     "ds.css"
+    ],
+    "rules_before": 539,
+    "rules_after": 0,
+    "css_bytes_before": 73680,
+    "css_bytes_after": 61006,
+    "stats": {}
+   },
+   "german.html": {
+    "blocks_before": 2,
+    "files_before": [
+     "fonts.css"
+    ],
+    "rules_before": 189,
+    "rules_after": 0,
+    "css_bytes_before": 24748,
+    "css_bytes_after": 14649,
+    "stats": {}
+   }
+  }
+ }
+}
