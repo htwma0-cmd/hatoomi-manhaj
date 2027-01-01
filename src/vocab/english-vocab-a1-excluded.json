@@ -1,0 +1,21 @@
+{
+ "file": "english-vocab-a1-excluded",
+ "language": "en",
+ "items": [
+  {
+   "lemma": "'m",
+   "pos": "be-verb",
+   "reason": "ليس وحدة معجمية: صيغة مختصرة/تصريف لفعل موجود (did ← do، ’m/’re ← be)"
+  },
+  {
+   "lemma": "did",
+   "pos": "do-verb",
+   "reason": "ليس وحدة معجمية: صيغة مختصرة/تصريف لفعل موجود (did ← do، ’m/’re ← be)"
+  },
+  {
+   "lemma": "'re",
+   "pos": "be-verb",
+   "reason": "ليس وحدة معجمية: صيغة مختصرة/تصريف لفعل موجود (did ← do، ’m/’re ← be)"
+  }
+ ]
+}
