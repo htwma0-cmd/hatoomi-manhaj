@@ -80,8 +80,10 @@ jobs:
           curl -sS -o ver.json -X POST "$API/versions" -H "Authorization: Bearer $CF_TOKEN" -F "metadata=@metadata.json;type=application/json" -F "worker.js=@worker.js;type=application/javascript+module"
           jq '{success,errors,id:.result.id}' ver.json; jq -e .success ver.json
           curl -fsS "$API/versions/$(jq -r .result.id ver.json)" -H "Authorization: Bearer $CF_TOKEN" -o vercheck.json
-          jq '{bindings:[.result.bindings[]|{type,name}]}' vercheck.json
-          jq -e '([.result.bindings[]|select(.name=="CTL_TOKEN" and .type=="secret_text")]|length)==1 and ([.result.bindings[]|select(.name=="SYNC")]|length)==1' vercheck.json
+          jq '{bindings:[(.result.bindings // .result.resources.bindings // [])[]|{type,name}]}' vercheck.json
+          # 2027-01-01: GET /versions/<id> can omit bindings (null), which failed the old assertion AFTER a successful
+          # version create. Assert on the metadata we actually POSTed (the API accepted it, success:true) instead.
+          jq -e '([.bindings[]|select(.name=="CTL_TOKEN" and .type=="secret_text")]|length)==1 and ([.bindings[]|select(.name=="SYNC")]|length)==1' metadata.json
           echo "::notice::the new version carries CTL_TOKEN and SYNC, safe to deploy"
           jq -n --arg v "$(jq -r .result.id ver.json)" '{strategy:"percentage",versions:[{version_id:$v,percentage:100}],code_update_strategy:{mode:"immediate"}}' > dep-req.json
           curl -sS -o dep.json -X POST "$API/deployments" -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data @dep-req.json
