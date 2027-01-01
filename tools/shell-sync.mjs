@@ -1,8 +1,9 @@
 // node tools/shell-sync.mjs [--check]
 // tokens.css is the one source of colour, corner and type for the whole product.
-//   index.html      carries copies of tokens.css, desktop.js and shell/madar.css + madar.js, so that the first paint needs no request
-//   the other pages carry <style id="ds-paper">: the same tokens, narrowed to what a page on its own needs
-//                   and written in the ink of its world
+//   index.html      carries one built CSS block (<style id="hatoomi-css">) and inline copies of desktop.js + madar.js
+//   the other pages carry one <link> to their shared layer (studio/labs.css, trainer.css ...)
+//   The CSS is NEVER appended here any more: tokens.css and shell/madar.css are folded into the single
+//   block by the CSS build (build.py). Appending is what re-created the 43 layers in build 240.
 //   the games       also carry shell/games-levels.css + games-levels.js, the ladder of levels they share
 // This writes every copy from its source. With --check it only reports whether they match.
 import fs from 'node:fs';
@@ -28,7 +29,13 @@ const index = read('index.html');
 const shell = name => read('../shell/' + name);
 /* the names of the German lessons, so that the learning page needs no request; german.html holds them */
 const names = JSON.parse(/const HOME_INDEX = (\{.*\});/.exec(read('german.html'))[1]), german = 'var DE_NAMES = ' + JSON.stringify(Object.fromEntries(Object.entries(names).map(([l, x]) => [l, x.map(y => [y[1], y[2]])]))) + ';\n';
-save('index.html', index, [['/* german:start, written by tools/shell-sync.mjs */', '/* german:end */', german], ['<script id="date-ar">', '</script>', shell('date-ar.js')], ['<style id="ds-tokens">', '</style>', read('tokens.css')], ['<style id="madar-css">', '</style>', shell('madar.css')], ['<script id="desktopjs-inline">', '</script>', read('desktop.js')], ['<script id="madarjs-inline">', '</script>', shell('madar.js')]].reduce((h, x) => put(h, ...x), index));
+/* the app's CSS is one built block: strip any legacy layer and refuse to add a new one */
+function foldLayers(html) {
+  const out = html.replace(/<style id="(ds-tokens|madar-css)">[\s\S]*?<\/style>\n?/g, '');
+  if (!/<style id="hatoomi-css">/.test(out)) throw new Error('index.html has no #hatoomi-css block — run the CSS build (build.py); this script never appends a style block');
+  return out;
+}
+save('index.html', index, foldLayers([['/* german:start, written by tools/shell-sync.mjs */', '/* german:end */', german], ['<script id="date-ar">', '</script>', shell('date-ar.js')], ['<script id="desktopjs-inline">', '</script>', read('desktop.js')], ['<script id="madarjs-inline">', '</script>', shell('madar.js')]].reduce((h, x) => put(h, ...x), index)));
 
 /* the build number under every page is the one the app asks for its files with */
 const build = /\?v=(r\d+)/.exec(index)[1];
@@ -82,7 +89,14 @@ html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-them
 }
 for (const [world, pages] of Object.entries(WORLD)) for (const p of pages) {
   const name = p + '.html', html = read(name);
-  let out = put(html, '<style id="ds-paper">', '</style>', paper(world, p.startsWith('design-lab')));
+  let out;
+  if (html.includes('<style id="ds-paper">')) {
+    out = put(html, '<style id="ds-paper">', '</style>', paper(world, p.startsWith('design-lab')));
+  } else if (/href="\/(studio\/labs|trainer)[^"]*\.css/.test(html)) {
+    out = html; /* one shared layer, already linked: nothing to add */
+  } else {
+    throw new Error(name + ' carries no shared CSS layer — rebuild the CSS instead of appending a block');
+  }
   if (world === 'play') out = put(put(out, '<style id="levels-css">', '</style>', shell('games-levels.css')), '<script id="levels-inline">', '</script>', shell('games-levels.js'));
   if (p === 'daily-tasks') out = put(out, '<script id="date-ar">', '</script>', shell('date-ar.js'));
   save(name, html, out);
