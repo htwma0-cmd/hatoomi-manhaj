@@ -1,0 +1,83 @@
+name: Deploy the worker named in release/worker.json
+
+# Runs by hand (workflow_dispatch) or when release/worker.json is pushed on claude/curriculum.
+# If the live worker is not the one the file expects, nothing is changed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      was:
+        description: "src file the live worker must match (blank = release/worker.json)"
+        required: false
+        default: ""
+      now:
+        description: "src file to deploy (blank = release/worker.json)"
+        required: false
+        default: ""
+      source_ref:
+        description: "ref that holds src/ and release/ (blank = the ref this runs on)"
+        required: false
+        default: ""
+      dry_run:
+        description: "preflight only: deploy nothing"
+        type: boolean
+        required: false
+        default: false
+  push:
+    branches: [claude/curriculum]
+    paths: [release/worker.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      API: https://api.cloudflare.com/client/v4/accounts/916c04e4e5b8ebb67f7fff1c7120aea3/workers/scripts/hatoomi
+      IN_WAS: ${{ inputs.was }}
+      IN_NOW: ${{ inputs.now }}
+      IN_DRY: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.ref }}
+      - name: Check the live worker and the new one
+        run: |
+          set -euo pipefail
+          was=${IN_WAS:-$(jq -r .was release/worker.json)}; now=${IN_NOW:-$(jq -r .now release/worker.json)}
+          echo "::notice::was=$was now=$now dry_run=${IN_DRY:-false}"
+          cp "src/$now" worker.js; node --check --input-type=module < worker.js
+          say() { c=$(curl -sS -o why.json -w '%{http_code}' "$2" -H "Authorization: Bearer $CF_TOKEN"); echo "::notice::$1 answered $c $(head -c 300 why.json | jq -c '.errors // empty' 2>/dev/null || true)"; }
+          [ -n "$CF_TOKEN" ] || echo "::error::the token secret is empty"
+          say "token check" https://api.cloudflare.com/client/v4/user/tokens/verify; say "worker code" "$API/content/v2"; say "worker settings" "$API/settings"; say "worker versions" "$API/versions"
+          curl -fsS -D head.txt -o live.bin "$API/content/v2" -H "Authorization: Bearer $CF_TOKEN"
+          curl -fsS "$API/settings" -H "Authorization: Bearer $CF_TOKEN" | jq '{bindings:[.result.bindings[]|{type,name,class_name,namespace_id}],date:.result.compatibility_date,flags:.result.compatibility_flags}' | tee settings.json
+          python3 - "src/$was" <<'PY'
+          import sys, re
+          live = open("live.bin", "rb").read().replace(b"\r\n", b"\n"); want = open(sys.argv[1], "rb").read().replace(b"\r\n", b"\n").strip()
+          if want not in live:
+              m = re.search(rb"const BUILD='(v\d+)'", live); raise SystemExit("the live worker is not %s (it says %s), nothing changed" % (sys.argv[1], m and m.group(1)))
+          print("live worker is", sys.argv[1])
+          PY
+          jq -e '([.bindings[]|select(.name=="SYNC" and .type=="durable_object_namespace" and .namespace_id=="2e501bb06801459393a68503e3ff5881")]|length)==1 and ([.bindings[].name]|sort)==["CTL_TOKEN","SYNC"] and .date=="2024-11-01"' settings.json
+      - name: Upload the version and send all traffic to it
+        if: github.event_name != 'workflow_dispatch' || inputs.dry_run != true
+        run: |
+          set -euo pipefail
+          jq '{main_module:"worker.js",compatibility_date:.date,compatibility_flags:.flags,bindings:[.bindings[]|if .type=="durable_object_namespace" then {type,name,class_name,namespace_id} else {type:"inherit",name} end]}' settings.json > metadata.json
+          cat metadata.json
+          curl -sS -o ver.json -X POST "$API/versions" -H "Authorization: Bearer $CF_TOKEN" -F "metadata=@metadata.json;type=application/json" -F "worker.js=@worker.js;type=application/javascript+module"
+          jq '{success,errors,id:.result.id}' ver.json; jq -e .success ver.json
+          jq -n --arg v "$(jq -r .result.id ver.json)" '{strategy:"percentage",versions:[{version_id:$v,percentage:100}],code_update_strategy:{mode:"immediate"}}' > dep-req.json
+          curl -sS -o dep.json -X POST "$API/deployments" -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data @dep-req.json
+          jq '{success,errors}' dep.json; jq -e .success dep.json
+      - name: Check the site
+        run: |
+          for p in / /api/version /sw.js /german.html /desktop.css; do curl -fsS -o /dev/null -w "$p %{http_code} %{content_type}\n" "https://hatoomi.htwma0.workers.dev$p"; done
