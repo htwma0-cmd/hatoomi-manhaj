@@ -76,6 +76,7 @@ jobs:
           now=${IN_NOW:-$(jq -r .now release/worker.json)}
           base=$(sed -n "s/^const APP_BASE='\([^']*\)'.*/\1/p" "src/$now" | head -1)
           old=$(sed -n "s/^const OLD_BASE='\([^']*\)'.*/\1/p" "src/$now" | head -1)
+          mid=$(sed -n "s/^const MID_BASE='\([^']*\)'.*/\1/p" "src/$now" | head -1)
           [ -n "$base" ] || { echo "::error::no APP_BASE found in src/$now"; exit 1; }
           echo "::notice::APP_BASE=$base"
           # getHtml() reads index.html from APP_BASE only (no chain); without it the site answers 503.
@@ -88,7 +89,7 @@ jobs:
           fail=0
           for f in sw.js german.html english-trainer.html desktop.css paste-fix.js design-lab.html design-lab-images.html design-lab-vector.html design-lab-video.html design-lab-3d.html design-lab-layout.html; do
             ok=0; seen=""
-            for b in "$base" "$old" "$LEGACY_BASE" "$BASE2"; do
+            for b in "$base" "$old" "$mid" "$LEGACY_BASE" "$BASE2"; do
               [ -n "$b" ] || continue
               c=$(curl -sSL -o /dev/null -w '%{http_code}' "$b$f" || true); seen="$seen $c"
               [ "$c" = "200" ] && { ok=1; break; }
