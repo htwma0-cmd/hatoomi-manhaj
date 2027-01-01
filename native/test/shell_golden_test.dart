@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,6 +20,19 @@ Future<void> _fonts() async {
   final loader = FontLoader('NotoNaskh');
   loader.addFont(rootBundle.load('assets/fonts/NotoNaskhArabic-Regular.ttf'));
   await loader.load();
+  // Material icons live in the SDK cache, not in the app bundle: load them so the
+  // screenshots show the real bottom bar instead of empty squares.
+  try {
+    final root = Platform.environment['FLUTTER_ROOT'];
+    if (root != null) {
+      final f = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+      if (f.existsSync()) {
+        final icons = FontLoader('MaterialIcons')
+          ..addFont(Future.value(ByteData.view(f.readAsBytesSync().buffer)));
+        await icons.load();
+      }
+    }
+  } catch (_) {}
 }
 
 void main() {
