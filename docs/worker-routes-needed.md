@@ -25,3 +25,14 @@ if(path==='/english-vocab-a1.json')return serveAsset('english-vocab-a1.json','ap
 | `english-vocab-a1.json` | ٣٢٧٬٣٧٩ | بنك A1 كامل (٥٠٠ وحدة، ٤٥٦ بشري / ٤٤ آلي) |
 | `german-c1-*.json` · `german-lessons-c1.json` · `german.html` | — | C1 الألماني (١٢ درسًا) |
 | صوت `audio/de/c1-*` و`audio/en/a1-vocab/*` | ١٣٫٥ ميجا | ٨١١ ملفًا بشريًا على `main` عبر jsDelivr |
+
+## تحديث: صفحة واحدة بمبدّل مستوى
+
+`english-vocab.html` بقت صفحة واحدة بمبدّل (A1 · A2 · B1 · B2 · C1) وتحفظ المستوى المختار في `localStorage`، وبتقرأ بيانات كل مستوى من ملفه:
+
+```js
+if(path==='/english-vocab.html')return serveAsset('english-vocab.html','text/html; charset=utf-8',3600);
+if(/^\/english-vocab-(a1|a2|b1|b2|c1)\.json$/.test(path))return serveAsset(path.slice(1),'application/json; charset=utf-8',86400);
+```
+
+الصفحتان المنفصلتان `english-vocab-a2.html` لم تعودا مطلوبتين (تُترك كأثر أو تُحذف من الأصول).
