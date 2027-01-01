@@ -44,6 +44,7 @@ jobs:
       IN_WAS: ${{ inputs.was }}
       IN_NOW: ${{ inputs.now }}
       IN_DRY: ${{ inputs.dry_run }}
+      CTL: ${{ secrets.HATOOMI_CTL_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,6 +58,8 @@ jobs:
           say() { c=$(curl -sS -o why.json -w '%{http_code}' "$2" -H "Authorization: Bearer $CF_TOKEN"); echo "::notice::$1 answered $c $(head -c 300 why.json | jq -c '.errors // empty' 2>/dev/null || true)"; }
           [ -n "$CF_TOKEN" ] || echo "::error::the token secret is empty"
           say "token check" https://api.cloudflare.com/client/v4/user/tokens/verify; say "worker code" "$API/content/v2"; say "worker settings" "$API/settings"; say "worker versions" "$API/versions"
+          curl -fsS "$API/deployments?per_page=1" -H "Authorization: Bearer $CF_TOKEN" | jq '{current_deployment:.result.deployments[0].id,current_version:.result.deployments[0].versions[0].version_id,percentage:.result.deployments[0].versions[0].percentage}' | tee current.json
+          echo "::notice::moving away from version $(jq -r .current_version current.json)"
           curl -fsS -D head.txt -o live.bin "$API/content/v2" -H "Authorization: Bearer $CF_TOKEN"
           curl -fsS "$API/settings" -H "Authorization: Bearer $CF_TOKEN" | jq '{bindings:[.result.bindings[]|{type,name,class_name,namespace_id}],date:.result.compatibility_date,flags:.result.compatibility_flags}' | tee settings.json
           python3 - "src/$was" <<'PY'
@@ -71,8 +74,9 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.dry_run != true
         run: |
           set -euo pipefail
-          jq '{main_module:"worker.js",compatibility_date:.date,compatibility_flags:.flags,bindings:[.bindings[]|if .type=="durable_object_namespace" then {type,name,class_name,namespace_id} else {type:"inherit",name} end]}' settings.json > metadata.json
-          cat metadata.json
+          [ -n "${CTL:-}" ] || { echo "::error::HATOOMI_CTL_TOKEN is empty"; exit 1; }
+          jq --arg ctl "$CTL" '{main_module:"worker.js",compatibility_date:.date,compatibility_flags:.flags,bindings:[.bindings[]|if .type=="durable_object_namespace" then {type,name,class_name,namespace_id} elif .name=="CTL_TOKEN" then {type:"secret_text",name:"CTL_TOKEN",text:$ctl} else {type:"inherit",name} end]}' settings.json > metadata.json
+          jq '{main_module,compatibility_date,bindings:[.bindings[]|{type,name}]}' metadata.json
           curl -sS -o ver.json -X POST "$API/versions" -H "Authorization: Bearer $CF_TOKEN" -F "metadata=@metadata.json;type=application/json" -F "worker.js=@worker.js;type=application/javascript+module"
           jq '{success,errors,id:.result.id}' ver.json; jq -e .success ver.json
           curl -fsS "$API/versions/$(jq -r .result.id ver.json)" -H "Authorization: Bearer $CF_TOKEN" -o vercheck.json
@@ -85,3 +89,5 @@ jobs:
       - name: Check the site
         run: |
           for p in / /api/version /sw.js /german.html /desktop.css; do curl -fsS -o /dev/null -w "$p %{http_code} %{content_type}\n" "https://hatoomi.htwma0.workers.dev$p"; done
+          curl -fsS -o /dev/null -w "/api/ctl/health with the control token %{http_code}\n" -H "Authorization: Bearer $CTL" "https://hatoomi.htwma0.workers.dev/api/ctl/health"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://hatoomi.htwma0.workers.dev/api/ctl/health"); echo "/api/ctl/health without a token $code"; [ "$code" = "401" ] || { echo "::error::/api/ctl without a token answered $code, the control channel is open"; exit 1; }
