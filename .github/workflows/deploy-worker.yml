@@ -2,6 +2,7 @@ name: Deploy the worker named in release/worker.json
 
 # Runs when release/worker.json is pushed. If the live worker is not the one the file expects, nothing is changed.
 on:
+  workflow_dispatch:
   push:
     branches: [claude/curriculum]
     paths: [release/worker.json]
