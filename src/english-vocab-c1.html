@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بنك مفردات الإنجليزية · حتومي</title>
+<style>
+:root{--bg:#fbf7ef;--panel:#fff;--ink:#12213f;--muted:#5b6b86;--line:#e6dcc8;--gold:#b8912f;--navy:#12213f;--warn:#8a5a00;--tap:44px}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1524;--panel:#141f33;--ink:#eef2f8;--muted:#a3b1c6;--line:#24334c;--gold:#e0bb5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:6;background:var(--navy);color:#fff;padding:12px 14px 10px}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:1rem;margin:0;font-weight:600}
+.count{font-size:.78rem;opacity:.85;margin-inline-start:auto}
+.seg{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.seg button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:inherit;font-size:.92rem;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1400;font-weight:700}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:760px;margin:0 auto;padding:12px}
+.bar{display:flex;gap:8px;margin:12px 0}
+input[type=search]{flex:1;min-height:var(--tap);border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--panel);color:var(--ink);font:inherit}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1400;font-weight:600}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.top{display:flex;align-items:center;gap:10px}
+.w{font-weight:700;font-size:1.08rem;direction:ltr;unicode-bidi:isolate}
+.pos{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;direction:ltr}
+.mw{font-size:.7rem;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 8px}
+.play{margin-inline-start:auto;min-width:var(--tap);min-height:var(--tap);border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.05rem;cursor:pointer}
+.ar{margin:6px 0 2px;font-weight:600}
+.ex{margin:2px 0;direction:ltr;unicode-bidi:isolate}
+.ex b{color:var(--gold)}
+.tr{color:var(--muted);font-size:.92rem}
+.tts{font-size:.7rem;color:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:1px 8px}
+.note{color:var(--muted);font-size:.85rem;margin:16px 4px}
+.loading{padding:24px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow"><h1>بنك مفردات الإنجليزية</h1><span class="count" id="c"></span></div>
+  <div class="seg" id="seg" role="group" aria-label="المستوى"></div>
+</header>
+<main>
+  <div class="bar"><input id="q" type="search" placeholder="ابحث بالكلمة أو بالمعنى العربي" aria-label="بحث"></div>
+  <div class="filters" role="group" aria-label="تصفية">
+    <button class="chip" data-f="all" aria-pressed="true">الكل</button>
+    <button class="chip" data-f="human" aria-pressed="false">صوت بشري</button>
+    <button class="chip" data-f="tts" aria-pressed="false">صوت آلي</button>
+    <button class="chip" data-f="multi" aria-pressed="false">تعبيرات مركّبة</button>
+  </div>
+  <ul id="list"></ul>
+  <p class="note">الصوت البشري من Wikimedia Commons بتراخيص حرة (المتحدث والترخيص في ملف الإسناد). الوحدات المعلّمة «صوت آلي» لا يوجد لها تسجيل بشري مجاني.</p>
+</main>
+<script>
+const LEVELS=["A1", "A2", "B1", "B2", "C1"];
+const AVAILABLE=["A1", "A2", "B1", "B2", "C1"];
+const CDN='https://cdn.jsdelivr.net/gh/htwma0-cmd/hatoomi-manhaj@main/audio/en/';
+const RAW='https://raw.githubusercontent.com/htwma0-cmd/hatoomi-manhaj/main/audio/en/';
+const KEY='hatoomi.en-vocab.level';
+const list=document.getElementById('list'), cEl=document.getElementById('c'), q=document.getElementById('q'), seg=document.getElementById('seg');
+let level=(localStorage.getItem(KEY)||'C1').toUpperCase(); if(!AVAILABLE.includes(level)) level=AVAILABLE[0];
+let data={}, filter='all', term='', audio=null;
+const esc=s=>String(s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const marked=s=>esc(s).replace(/\[([^\]]+)\]/g,'<b>$1</b>');
+LEVELS.forEach(L=>{const b=document.createElement('button');b.textContent=L;b.dataset.level=L;
+  if(!AVAILABLE.includes(L)){b.disabled=true;b.title='قيد الإعداد';}
+  b.setAttribute('aria-pressed',String(L===level));
+  b.onclick=()=>{if(!AVAILABLE.includes(L))return;level=L;localStorage.setItem(KEY,L);paint();load();};
+  seg.appendChild(b);});
+function paint(){[...seg.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===level)));}
+function matches(u){ if(filter==='human'&&u.audio_status!=='human')return false;
+  if(filter==='tts'&&u.audio_status!=='tts')return false;
+  if(filter==='multi'&&u.lexical_type!=='multiword_expression')return false;
+  if(!term)return true;
+  return (u.headword+' '+u.meaning_ar+' '+u.example_en+' '+u.example_ar).toLowerCase().includes(term); }
+function render(){ const rows=(data[level]||[]).filter(matches);
+  cEl.textContent=rows.length+' من '+(data[level]||[]).length;
+  list.innerHTML=rows.map(u=>{ const badge=u.audio_status==='tts'?'<span class="tts">صوت آلي</span>':'';
+    const mw=u.lexical_type==='multiword_expression'?'<span class="mw">تعبير</span>':'';
+    return '<li><div class="top"><span class="w">'+esc(u.headword)+'</span>'+(u.pos?'<span class="pos">'+esc(u.pos)+'</span>':'')+mw+badge+
+      '<button class="play" data-id="'+esc(u.id)+'" aria-label="تشغيل نطق '+esc(u.headword)+'">▶</button></div>'+
+      '<p class="ar">'+esc(u.meaning_ar)+'</p><p class="ex">'+marked(u.example_en)+'</p><p class="tr">'+esc(u.example_ar)+'</p></li>';}).join('')
+    ||'<li class="note">لا توجد نتيجة.</li>'; }
+async function load(){ if(data[level]){render();return;}
+  list.innerHTML='<li class="loading">جارٍ التحميل…</li>'; cEl.textContent='';
+  try{ const r=await fetch('english-vocab-'+level.toLowerCase()+'.json'); if(!r.ok) throw new Error(r.status);
+    const b=await r.json(); data[level]=b.units||[]; render();
+  }catch(e){ list.innerHTML='<li class="note">تعذّر تحميل مفردات '+level+'. جرّب تحديث الصفحة.</li>'; } }
+function play(id){ const u=(data[level]||[]).find(x=>x.id===id); if(!u)return;
+  if(audio){audio.pause();audio=null;}
+  if(u.audio_status==='human'&&u.audio&&u.audio.file){ const base=CDN+level.toLowerCase()+'-vocab/';
+    audio=new Audio(base+u.audio.file); audio.onerror=()=>{audio=new Audio(RAW+level.toLowerCase()+'-vocab/'+u.audio.file);audio.play().catch(()=>{})};
+    audio.play().catch(()=>{});
+  } else { audio=new Audio('/api/tts?lang=en&q='+encodeURIComponent(u.headword)); audio.play().catch(()=>{}); } }
+list.addEventListener('click',e=>{const b=e.target.closest('.play'); if(b)play(b.dataset.id);});
+q.addEventListener('input',()=>{term=q.value.trim().toLowerCase();render();});
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{filter=ch.dataset.f;
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===ch))); render();}));
+paint(); load();
+</script>
+</body></html>
