@@ -1,0 +1,16 @@
+{
+ "file": "english-vocab-a2-excluded",
+ "language": "en",
+ "items": [
+  {
+   "lemma": "been",
+   "pos": "be-verb",
+   "reason": "تصريف be — ليس وحدة معجمية"
+  },
+  {
+   "lemma": "done",
+   "pos": "do-verb",
+   "reason": "تصريف do — ليس وحدة معجمية"
+  }
+ ]
+}
