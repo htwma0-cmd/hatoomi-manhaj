@@ -1,0 +1,28 @@
+name: hatoomi_native
+description: حتومي — الغلاف الأصلي (مرحلة ١)
+publish_to: 'none'
+version: 1.6.9+2000
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  shared_preferences: ^2.2.0
+  path_provider: ^2.1.0
+  crypto: ^3.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/NotoNaskhArabic-Regular.ttf
+  fonts:
+    - family: NotoNaskh
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic-Regular.ttf

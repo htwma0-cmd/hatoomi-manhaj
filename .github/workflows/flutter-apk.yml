@@ -1,0 +1,146 @@
+name: Build Hatoomi native shell (Flutter)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "versionName (e.g. 1.6.9.80)"
+        required: true
+        default: "1.6.9.80"
+      version_code:
+        description: "versionCode (integer, increase each build)"
+        required: true
+        default: "2000"
+      release_tag:
+        description: "GitHub release tag for the APK"
+        required: true
+        default: "v1.6.9.80-native-shell"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hatoomi-native
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.4"
+          channel: stable
+          cache: true
+
+      - name: Generate Android project
+        run: |
+          set -euo pipefail
+          flutter --version
+          flutter create --project-name hatoomi_native --org com.hatoomi --platforms=android /tmp/scaffold
+          cp -r /tmp/scaffold/android ./android
+          ls android/app
+
+      - name: Patch package id + signing
+        run: python3 tools/patch_android.py android
+
+      - name: Resolve packages
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Golden screenshots (phone-sized)
+        run: |
+          set -euo pipefail
+          flutter test --update-goldens
+          ls -la test/goldens
+
+      - name: Prepare keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          K_PASS: ${{ secrets.KEY_PASSWORD }}
+          K_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          test -n "${KEYSTORE_B64:-}" || { echo "KEYSTORE_BASE64 secret missing"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > android/app/hatoomi-release.keystore
+          {
+            echo "HATOOMI_KEYSTORE=hatoomi-release.keystore"
+            echo "HATOOMI_STORE_PASS=${KS_PASS:-HatoomiApk2026}"
+            echo "HATOOMI_KEY_PASS=${K_PASS:-${KS_PASS:-HatoomiApk2026}}"
+            echo "HATOOMI_KEY_ALIAS=${K_ALIAS:-hatoomi}"
+          } >> "$GITHUB_ENV"
+          FP="$(keytool -list -v -keystore android/app/hatoomi-release.keystore -alias "${K_ALIAS:-hatoomi}" -storepass "${KS_PASS:-HatoomiApk2026}" | grep -i 'SHA256:' | head -1 | sed 's/.*SHA256:[[:space:]]*//' | tr -d ' \r')"
+          echo "SHA256_FINGERPRINT=$FP" >> "$GITHUB_ENV"
+          echo "keystore fingerprint: $FP"
+
+      - name: Build release APK
+        run: |
+          set -euo pipefail
+          flutter build apk --release \
+            --build-name "${{ inputs.version_name }}" \
+            --build-code "${{ inputs.version_code }}"
+
+      - name: Verify APK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          BT="$(ls -d "$SDK/build-tools/"* | sort -V | tail -1)"
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          ls -la "$APK"
+          "$BT/aapt" dump badging "$APK" | head -8
+          "$BT/aapt" dump badging "$APK" | grep -q "package: name='com.hatoomi.app2'" || { echo "package mismatch"; exit 1; }
+          "$BT/aapt" dump badging "$APK" | grep -q "versionName='${{ inputs.version_name }}'" || { echo "versionName mismatch"; exit 1; }
+          "$BT/apksigner" verify --print-certs "$APK" | grep -i 'SHA-256'
+          SIGNED="$("$BT/apksigner" verify --print-certs "$APK" | grep -i 'SHA-256' | head -1 | sed 's/.*: //' | tr -d ' :\r' | tr '[:lower:]' '[:upper:]')"
+          EXPECTED="$(echo "$SHA256_FINGERPRINT" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          test "$SIGNED" = "$EXPECTED" || { echo "signature mismatch: $SIGNED vs $EXPECTED"; exit 1; }
+          echo "signature ok"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          VERSION: ${{ inputs.version_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/hatoomi-native.apk
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/hatoomi-native-${{ inputs.version_name }}.apk"
+          NOTES="تطبيق حتومي — الغلاف الأصلي (Flutter) ${VERSION}
+          - واجهة أصلية: شريط سفلي بخمس شاشات، ثيم فاتح/داكن بألوان التطبيق، بلا WebView.
+          - الرئيسية بتقرا /api/version و /api/manhaj و /api/de من نفس الـWorker.
+          - المصحف والتعلّم بيقروا نفس مستندات الموقع وبيخزّنوها على الجهاز.
+          - إعدادات + رمز سري (SHA-256 + ملح، محلي على الجهاز فقط).
+          - package: com.hatoomi.app2 — بيتثبّت جنب التطبيق القديم.
+          - versionName: ${{ inputs.version_name }} · versionCode: ${{ inputs.version_code }}
+          - SHA-256: ${SHA256_FINGERPRINT}"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/hatoomi-native.apk "dist/hatoomi-native-${{ inputs.version_name }}.apk" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" dist/hatoomi-native.apk "dist/hatoomi-native-${{ inputs.version_name }}.apk" --repo "$GITHUB_REPOSITORY" --title "حتومي — غلاف أصلي ${{ inputs.version_name }}" --notes "$NOTES"
+          fi
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hatoomi-native-${{ inputs.version_name }}
+          path: |
+            native/build/app/outputs/flutter-apk/app-release.apk
+            native/test/goldens/*.png
+          if-no-files-found: error
