@@ -94,7 +94,7 @@ jobs:
           set -euo pipefail
           flutter build apk --release \
             --build-name "${{ inputs.version_name }}" \
-            --build-code "${{ inputs.version_code }}"
+            --build-number "${{ inputs.version_code }}"
 
       - name: Verify APK
         run: |
