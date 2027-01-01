@@ -80,6 +80,20 @@ public class MainActivity extends BridgeActivity {
         WebView web = (bridge != null) ? bridge.getWebView() : null;
         if (web == null) return;
 
+        /* v1.6.9.79: أول تشغيل بعد تحديث — مسح كاش الـWebView مرة واحدة (من غير لمس localStorage اللي فيه الرمز السري) */
+        try {
+            android.content.SharedPreferences sp = getSharedPreferences("hatoomi_shell", MODE_PRIVATE);
+            int seen = sp.getInt("seen_version", 0);
+            int now = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+            if (seen != now) {
+                try { web.clearCache(true); } catch (Throwable ignored) {}
+                try { web.clearHistory(); } catch (Throwable ignored) {}
+                try { web.clearFormData(); } catch (Throwable ignored) {}
+                try { deleteTree(new java.io.File(getApplicationInfo().dataDir + "/app_webview/Default/Cache")); } catch (Throwable ignored) {}
+                sp.edit().putInt("seen_version", now).apply();
+            }
+        } catch (Throwable ignored) {}
+
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -789,5 +803,16 @@ public class MainActivity extends BridgeActivity {
                 }
             });
         }
+    }
+
+    /* حذف شجرة ملفات (كاش الـWebView فقط) */
+    private static void deleteTree(java.io.File f) {
+        try {
+            if (f == null || !f.exists()) return;
+            java.io.File[] kids = f.listFiles();
+            if (kids != null) for (java.io.File k : kids) deleteTree(k);
+            //noinspection ResultOfMethodCallIgnored
+            f.delete();
+        } catch (Throwable ignored) {}
     }
 }
