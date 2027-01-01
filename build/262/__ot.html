@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>outline test</title>
+<style>body{background:#111;color:#eee;font:14px system-ui;margin:0;padding:10px}canvas{background:#fff;display:block;margin:6px 0}</style>
+<div id="out">…</div>
+<script src="__trace.js"></script>
+<script>
+const S=8;
+async function run(text,size){
+  await document.fonts.load('400 '+size+'px "IBM Plex Sans Arabic"');
+  const c=document.createElement('canvas');
+  const probe=c.getContext('2d');
+  probe.font='400 '+size+'px "IBM Plex Sans Arabic"';
+  const w=Math.ceil(probe.measureText(text).width)+size;
+  const h=Math.ceil(size*1.6);
+  c.width=Math.ceil(w*S); c.height=Math.ceil(h*S);
+  const g=c.getContext('2d');
+  g.scale(S,S); g.fillStyle='#000'; g.textBaseline='alphabetic';
+  g.direction='rtl'; g.textAlign='right';
+  g.font='400 '+size+'px "IBM Plex Sans Arabic"';
+  g.fillText(text,w-size*0.3,size*1.2);
+  const img=g.getImageData(0,0,c.width,c.height).data;
+  const mask=new Uint8Array(c.width*c.height);
+  let n=0; for(let i=0,p=3;i<mask.length;i++,p+=4){ if(img[p]>128){mask[i]=1;n++;} }
+  const t0=performance.now();
+  const loops=traceMask(mask,c.width,c.height,1.2);
+  const t1=performance.now();
+  const d=loopsToPath(loops,1/S,0,0);
+  const pts=loops.reduce((a,l)=>a+l.length,0);
+  // render the path back at 1:1 (project units) then compare masks at S
+  const c2=document.createElement('canvas'); c2.width=c.width; c2.height=c.height;
+  const g2=c2.getContext('2d'); g2.scale(S,S); g2.fillStyle='#000';
+  const P=new Path2D(d); g2.fill(P,'evenodd');
+  const img2=g2.getImageData(0,0,c2.width,c2.height).data;
+  let inter=0,uni=0,off=0;
+  for(let i=0,p=3;i<mask.length;i++,p+=4){ const b=img2[p]>128?1:0; if(mask[i]&&b)inter++; if(mask[i]||b)uni++; if(mask[i]!==b)off++; }
+  return {text,size,loops:loops.length,pts,pathChars:d.length,traceMs:Math.round(t1-t0),ink:n,iou:+(inter/uni).toFixed(4),diffPct:+(100*off/uni).toFixed(2),d};
+}
+(async()=>{
+  const r1=await run('حتومي',120);
+  const r2=await run('مُحَمَّد',120);
+  const r3=await run('Hatoomi',120);
+  window.__res=[r1,r2,r3];
+  document.getElementById('out').textContent=JSON.stringify(window.__res.map(r=>({t:r.text,loops:r.loops,pts:r.pts,chars:r.pathChars,ms:r.traceMs,iou:r.iou,diff:r.diffPct})));
+  window.__done=true;
+})();
+</script>

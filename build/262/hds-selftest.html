@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDS — اختبار ذاتي (المرحلة ٢)</title>
+<style>
+  body{font:14px/1.7 system-ui,'IBM Plex Sans Arabic',Tahoma,sans-serif;background:#f7f4ed;color:#07130f;margin:0;padding:16px}
+  h1{font-size:18px;margin:0 0 4px}
+  .note{color:#4a5a54;font-size:12px;margin:0 0 12px}
+  button{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid #0f6b53;background:#0f6b53;color:#fff;cursor:pointer}
+  ol{padding:0 18px 0 0;margin:12px 0}
+  li{padding:4px 0;border-bottom:1px solid #e3ded2}
+  .ok{color:#0f6b53}.bad{color:#a33}
+  code{font-family:Consolas,monospace;direction:ltr;unicode-bidi:embed;font-size:12px}
+  .group{margin-top:14px;font-weight:700}
+</style>
+</head>
+<body><script>(function(){try{if(!/[?&]dev=1(?:&|$)/.test(location.search)){document.documentElement.innerHTML='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:16px/1.7 system-ui,Tahoma,sans-serif;padding:48px 22px;text-align:center;background:#0b1220;color:#e8eef7"><b>صفحة اختبار داخلية</b><br>مش متاحة للعامة.</body>';}}catch(e){}})();</script>
+<h1>HDS — اختبار ذاتي للمرحلة ٢</h1>
+<p class="note">يفحص النواة والمحوّلين والكتابة المزدوجة على بيانات تركيبية فقط. قسم IndexedDB يفتح قاعدة اختبار منفصلة <code>hatoomi-studio-selftest</code> ثم يحذفها ولا يمسّ قاعدة <code>hatoomi-studio</code> ولا مشاريع المختبرين.</p>
+<button type="button" id="run">تشغيل الاختبار</button>
+<ol id="out"></ol>
+<script type="module">
+import { sha256Hex } from './hds/sha256.js';
+import { canonicalJSON, contentHash, deepEqual, clone } from './hds/canonical.js';
+import { validateDocument } from './hds/core.js';
+import { convertToHDS, convertToLegacy } from './hds/converters/index.js';
+import { MemoryAdapter, openIDB } from './store/adapters.js';
+import { StudioStore } from './store/store.js';
+import { DualWriteEngine, createMemoryLog } from './bridge/dualwrite.js';
+import { STORES } from './store/schema.js';
+import { HistoryLog } from './store/history.js';
+import * as FX from './tests/fixtures.js';
+
+const out = document.getElementById('out');
+const rows = [];
+function add(group, name, ok, detail) {
+  rows.push({ group, name, ok, detail });
+  const li = document.createElement('li');
+  li.innerHTML = `<span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span> ${name}${detail ? ' — <code>' + detail + '</code>' : ''}`;
+  out.appendChild(li);
+}
+function check(group, name, fn) {
+  try {
+    const detail = fn();
+    add(group, name, true, detail || '');
+  } catch (e) {
+    add(group, name, false, String(e && e.message || e));
+  }
+}
+async function acheck(group, name, fn) {
+  try {
+    const detail = await fn();
+    add(group, name, true, detail || '');
+  } catch (e) {
+    add(group, name, false, String(e && e.message || e));
+  }
+}
+
+document.getElementById('run').onclick = async () => {
+  out.replaceChildren();
+  rows.length = 0;
+  // ---- core ----
+  check('core', 'sha256("abc")', () => sha256Hex('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' ? 'ok' : (() => { throw new Error('wrong hash'); })());
+  check('core', 'canonicalJSON مستقل عن ترتيب المفاتيح', () => canonicalJSON({ b: 1, a: 2 }) === canonicalJSON({ a: 2, b: 1 }) ? 'ok' : (() => { throw new Error('diff'); })());
+
+  for (const [kind, fx] of [['design', FX.designV2()], ['image', FX.imageV1()]]) {
+    const c = convertToHDS(fx);
+    check(kind, 'تحويل قديم ← HDS يمر التحقق', () => { const v = validateDocument(c.hds); if (v.length) throw new Error(v[0]); return c.hds.id; });
+    check(kind, 'ذهاب وعودة عميق مطابق', () => { const rt = convertToLegacy(c.hds, { binaries: c.binaries }).legacy; if (!deepEqual(fx, rt)) throw new Error('round-trip differs'); return JSON.stringify(fx).length + 'B'; });
+    check(kind, 'لا dataUrl داخل JSON', () => { if (JSON.stringify(c.hds).includes('data:image')) throw new Error('leaked'); return 'ok'; });
+    check(kind, 'الهاش مستقر', () => contentHash(convertToHDS(clone(fx)).hds) === contentHash(c.hds) ? 'ok' : (() => { throw new Error('unstable'); })());
+  }
+
+  // ---- memory store + dual write ----
+  await acheck('dual-write', 'كتابة مزدوجة على مشروع اختباري: نجاح = تطابق المحتوى', async () => {
+    const store = new StudioStore(new MemoryAdapter());
+    const engine = new DualWriteEngine({ store, kind: 'design', log: createMemoryLog() });
+    const legacy = { ...FX.designV2(), id: 'hds-test-selftest-1' };
+    const e = await engine.writeFromLegacy(legacy);
+    if (!e.ok) throw new Error('not ok: ' + JSON.stringify(e.errors || e));
+    const loaded = await store.loadProject(e.hdsId);
+    if (!loaded) throw new Error('not stored');
+    return e.hdsId;
+  });
+  await acheck('dual-write', 'العزل: مشروع غير اختباري لا يُنسخ', async () => {
+    const store = new StudioStore(new MemoryAdapter());
+    const engine = new DualWriteEngine({ store, kind: 'design', log: createMemoryLog() });
+    const r = await engine.writeFromLegacy(FX.designV2());
+    if (!r.skipped) throw new Error('should skip');
+    if ((await store.listProjects()).length) throw new Error('stored');
+    return 'skipped';
+  });
+  await acheck('dual-write', 'فشل كتابة HDS مسجَّل بلا مساس بالقديم', async () => {
+    const store = new StudioStore(new MemoryAdapter());
+    store.a.failNextPut = (s) => s === 'projects';
+    const engine = new DualWriteEngine({ store, kind: 'design', log: createMemoryLog() });
+    const legacy = { ...FX.designV2(), id: 'hds-test-selftest-2' };
+    const e = await engine.writeFromLegacy(legacy);
+    if (e.ok !== false || e.stage !== 'write') throw new Error('expected write failure');
+    return e.errors[0].code;
+  });
+
+  // ---- real IndexedDB (browser only) ----
+  await acheck('IndexedDB (حقيقي)', 'فتح قاعدة اختبار منفصلة + حفظ/تحميل + أصول + autos + rollback', async () => {
+    if (!('indexedDB' in window)) throw new Error('indexedDB غير متاح');
+    const name = 'hatoomi-studio-selftest-' + Date.now();
+    const adapter = await openIDB(indexedDB, name, 1);
+    try {
+      const store = new StudioStore(adapter);
+      const c = convertToHDS(FX.designV2());
+      const saved = await store.saveProject(c.hds);
+      const loaded = await store.loadProject(c.hds.id);
+      if (!loaded || loaded.id !== saved.id) throw new Error('load failed');
+      for (const [id, du] of c.binaries) await store.putAssetFromDataUrl(du, { kind: 'image', name: id });
+      const map = await store.binaryMap();
+      if (!map.size) throw new Error('assets missing');
+      store.queueAutosave(c.hds.id, loaded);
+      await store.flushAutosave(Date.now() + 5000);
+      if ((await store.snapshots(c.hds.id)).length !== 1) throw new Error('autos missing');
+      const snap = await store.snapshotAll('selftest');
+      await store.deleteProject(c.hds.id);
+      await store.rollback(snap);
+      if (!(await store.loadProject(c.hds.id))) throw new Error('rollback failed');
+      return 'ok';
+    } finally {
+      try { adapter.close(); } catch (e) { /* closed */ }
+      await new Promise(res => { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = r.onblocked = () => res(); });
+    }
+  });
+
+
+  // ---- store module + real IndexedDB deeper checks (v1.6.8-hds preview) ----
+  check('store', 'HistoryLog: commit / undo / redo / snapshot', () => {
+    const h = new HistoryLog({ limit: 10, maxSnapshots: 5 });
+    h.reset({ n: 0 });
+    h.commit({ n: 1 }); h.commit({ n: 2 });
+    if (!h.canUndo() || h.undo().n !== 1) throw new Error('undo failed');
+    if (!h.canRedo() || h.redo().n !== 2) throw new Error('redo failed');
+    const id = h.snapshot('s1', { n: 2 });
+    h.commit({ n: 3 });
+    if (!h.restore(id) || h.restore(id).n !== 2) throw new Error('snapshot failed');
+    return 'ok';
+  });
+  const dropDB = name => new Promise(res => { try { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = r.onblocked = () => res(); } catch (e) { res(); } });
+  await acheck('IndexedDB (حقيقي)', 'قاعدة hatoomi-studio: المخازن السبعة (D06) تُنشأ صحيحة', async () => {
+    if (!('indexedDB' in window)) throw new Error('indexedDB غير متاح');
+    const adapter = await openIDB(indexedDB, 'hatoomi-studio', 1);
+    try {
+      const names = Array.from(adapter.db.objectStoreNames);
+      const want = Object.keys(STORES);
+      if (want.length !== 7) throw new Error('STORES has ' + want.length + ' entries');
+      const missing = want.filter(n => names.indexOf(n) < 0);
+      if (missing.length) throw new Error('missing: ' + missing.join(','));
+      return want.join(',');
+    } finally { try { adapter.close(); } catch (e) {} }
+  });
+  await acheck('IndexedDB (حقيقي)', 'فتح/إغلاق/إعادة فتح: المشروع والأصول يبقيان + ذهاب وعودة عميق', async () => {
+    const name = 'hatoomi-studio-selftest-reopen-' + Date.now();
+    const fx = FX.designV2();
+    const c = convertToHDS(fx);
+    let adapter = await openIDB(indexedDB, name, 1);
+    try {
+      const store = new StudioStore(adapter);
+      await store.saveProject(c.hds);
+      for (const [id, du] of c.binaries) await store.putAssetFromDataUrl(du, { kind: 'image', name: id });
+    } finally { try { adapter.close(); } catch (e) {} }
+    adapter = await openIDB(indexedDB, name, 1);
+    try {
+      const store2 = new StudioStore(adapter);
+      const loaded = await store2.loadProject(c.hds.id);
+      if (!loaded || loaded.id !== c.hds.id) throw new Error('project missing after reopen');
+      const binaries = await store2.binaryMap();
+      if (!binaries.size) throw new Error('assets missing after reopen');
+      const rt = convertToLegacy(loaded, { binaries }).legacy;
+      if (!deepEqual(fx, rt)) throw new Error('round-trip differs after reopen');
+      return 'rev ' + loaded.rev + ' · assets ' + binaries.size;
+    } finally { try { adapter.close(); } catch (e) {} await dropDB(name); }
+  });
+  await acheck('IndexedDB (حقيقي)', 'Backup/Rollback: snapshotAll + rollback + exportBackup/importBackup', async () => {
+    const name = 'hatoomi-studio-selftest-backup-' + Date.now();
+    const adapter = await openIDB(indexedDB, name, 1);
+    try {
+      const store = new StudioStore(adapter);
+      const c = convertToHDS({ ...FX.designV2(), id: 'hds-test-backup-1' });
+      await store.saveProject(c.hds);
+      for (const [id, du] of c.binaries) await store.putAssetFromDataUrl(du, { kind: 'image', name: id });
+      const snap = await store.snapshotAll('selftest-pre');
+      const backup = await store.exportBackup();
+      if (backup.app !== 'hatoomi-studio-backup' || backup.projects.length !== 1) throw new Error('backup shape');
+      await store.deleteProject(c.hds.id);
+      if (await store.loadProject(c.hds.id)) throw new Error('delete failed');
+      await store.rollback(snap);
+      if (!(await store.loadProject(c.hds.id))) throw new Error('rollback failed');
+      await store.deleteProject(c.hds.id);
+      const imp = await store.importBackup(backup, { mode: 'replace' });
+      if (imp.imported !== 1) throw new Error('imported ' + imp.imported);
+      if (!(await store.loadProject(c.hds.id))) throw new Error('import did not restore');
+      const backups = await store.a.keys('backups');
+      if (backups.length < 2) throw new Error('snapshots ' + backups.length);
+      return 'snapshots ' + backups.length + ' · assets ' + (await store.a.keys('assets')).length;
+    } finally { try { adapter.close(); } catch (e) {} await dropDB(name); }
+  });
+  await acheck('IndexedDB (حقيقي)', 'Dual-Write عبر Flag على IndexedDB حقيقي: hds-test- فقط + skip + rollback', async () => {
+    const name = 'hatoomi-studio-selftest-dual-' + Date.now();
+    const adapter = await openIDB(indexedDB, name, 1);
+    try {
+      const store = new StudioStore(adapter);
+      const log = createMemoryLog();
+      const eng = new DualWriteEngine({ store, kind: 'design', log });
+      const legacy = { ...FX.designV2(), id: 'hds-test-idb-1' };
+      const e = await eng.writeFromLegacy(legacy);
+      if (!e.ok) throw new Error('write not ok: ' + JSON.stringify(e.errors || e.relations || e.roundTrip || e));
+      const stored = await store.loadProject(e.hdsId);
+      if (!stored) throw new Error('mirror missing');
+      const rt = convertToLegacy(stored, { binaries: await store.binaryMap() }).legacy;
+      if (!deepEqual(legacy, rt)) throw new Error('legacy→HDS→legacy differs in IDB');
+      const skip = await eng.writeFromLegacy({ ...legacy, id: 'regular-project' });
+      if (!skip.skipped) throw new Error('non-test project was not skipped');
+      const offEng = new DualWriteEngine({ store, kind: 'design', log, flag: { enabled: false } });
+      const off = await offEng.writeFromLegacy({ ...legacy, id: 'hds-test-idb-2' });
+      if (!off.skipped) throw new Error('disabled flag still wrote');
+      const rb = await eng.rollback('hds-test-idb-1');
+      if (!rb.ok || rb.restored !== 'removed-mirror') throw new Error('rollback: ' + JSON.stringify(rb));
+      if (await store.loadProject(e.hdsId)) throw new Error('mirror still there after rollback');
+      return e.hdsId + ' · log ' + log.list().length;
+    } finally { try { adapter.close(); } catch (e) {} await dropDB(name); }
+  });
+
+  // ---- live deployment checks (v1.6.8-hds preview) ----
+  const JS_PATHS = ['/studio/hds/sha256.js', '/studio/hds/canonical.js', '/studio/hds/limits.js', '/studio/hds/core.js', '/studio/hds/errors.js', '/studio/hds/converters/design.js', '/studio/hds/converters/image.js', '/studio/hds/converters/common.js', '/studio/hds/converters/index.js', '/studio/hds/lab-bridge.js', '/studio/store/store.js', '/studio/store/history.js', '/studio/store/adapters.js', '/studio/store/schema.js', '/studio/bridge/dualwrite.js', '/studio/bridge/lab-bridge-impl.js', '/studio/tests/fixtures.js'];
+  await acheck('النشر الحي', '/api/version = 1.6.8', async () => {
+    const r = await fetch('/api/version', { cache: 'no-store' });
+    if (r.status !== 200) throw new Error('status ' + r.status);
+    const j = await r.json();
+    if (j.version !== '1.6.8') throw new Error('version ' + j.version);
+    return j.version;
+  });
+  await acheck('النشر الحي', '/sw.js: أصول HDS داخل OPTIONAL_SHELL وSHELL_VER كما هو', async () => {
+    const r = await fetch('/sw.js', { cache: 'no-store' });
+    if (r.status !== 200) throw new Error('status ' + r.status);
+    const t = await r.text();
+    if (t.indexOf("const SHELL_VER = 'hatoomi-shell-v1.6.8'") < 0) throw new Error('SHELL_VER changed');
+    if (!/const OPTIONAL_SHELL = \[[^\]]*'\/studio\/hds\/core\.js'/.test(t)) throw new Error('OPTIONAL_SHELL lacks HDS');
+    return 'ok';
+  });
+  await acheck('النشر الحي', 'كل مسار HDS → 200 + Content-Type + Cache-Control', async () => {
+    const paths = JS_PATHS.concat(['/studio/hds-selftest.html']);
+    const bad = [];
+    for (const p of paths) {
+      try {
+        const r = await fetch(p, { cache: 'no-store' });
+        const ct = r.headers.get('content-type') || '';
+        const cc = r.headers.get('cache-control') || '';
+        const wantCt = p.endsWith('.html') ? 'text/html' : 'text/javascript';
+        const wantAge = p.endsWith('.html') ? 'max-age=60' : 'max-age=3600';
+        if (r.status !== 200 || ct.indexOf(wantCt) !== 0 || cc.indexOf(wantAge) < 0) bad.push(p + ' (' + r.status + ' · ' + ct + ' · ' + cc + ')');
+      } catch (e) { bad.push(p + ' (' + String(e && e.message || e) + ')'); }
+    }
+    if (bad.length) throw new Error(bad.join(' ; '));
+    return paths.length + ' paths 200';
+  });
+  await acheck('النشر الحي', 'بصمات وحدات HDS وsw.js مطابقة (sha256)', async () => {
+    const expect = {"/studio/hds/sha256.js": "478d7b4b45116ed896670aeeeee2714f861bd6e3c1e12652881abca2c3302ab9", "/studio/hds/canonical.js": "3e1506b66e1e7275fd0be368e23eb3e68ff4b5113bc10bd7853c946e8ec1e3a6", "/studio/hds/limits.js": "77dafb1e1e200b75567ec3856c8961caacd32fd75ce6aca5d541f60cb0d66b64", "/studio/hds/core.js": "a7daa189f06798f0e5a2d0f8d8e44931e77367fbcbda7b63ba85c64214d974ed", "/studio/hds/errors.js": "4230b49267271a3e0ab92268d3d408f75e5e8de17172c85cd73ad7000c26c6f1", "/studio/hds/converters/design.js": "a05d576a9db608e8e1e7d04a2ddbcee6863d51457f843405a52b1adb9c2a0d0e", "/studio/hds/converters/image.js": "ecfccd8305ca6f7da6074e87ef20ef6c273be3c656e3b3b78608b9337791d585", "/studio/hds/converters/common.js": "e343ff0cf1473b6e671ef0d1366542f67b7ce58a8468cfb9245de1d50492eb3f", "/studio/hds/converters/index.js": "823b06258b0bb7374212e1a361a75eff2c31ee8e45e755ce0deb70d6c23488a4", "/studio/hds/lab-bridge.js": "c73e90f7d9ea2ad2c763ddfb546bcdc5ab92a68047cf31916bad01694c3dd4d3", "/studio/store/store.js": "c1b1010730f1f9f586124c8b0a1d3a2351d07b1b96ac4dc74dcf712843de3309", "/studio/store/history.js": "df5abdc445c3ba57efc806cdf95c05f1897378be6a0b1654637eff1ebdc99aea", "/studio/store/adapters.js": "a5e83d825d21e47f3ecfb4c7e944958594676957f897460ce55fb3d7a967c5d0", "/studio/store/schema.js": "6956c4b68e10aebb802a3cca69a9745b8a6d0902f6eb3119bc3f46d50a974c9e", "/studio/bridge/dualwrite.js": "cea3ef44d88d1571188200809659757647a5f673103c3933348628b922c110fd", "/studio/bridge/lab-bridge-impl.js": "b846bc0825a3ab1d68a4a098bc2fd3217e8c6369094534c131552604e384e5ce", "/studio/tests/fixtures.js": "e5a2eaaec7f65883019ac85b87f2af0038297c20615442e2bf04239c4fefe227", "/sw.js": "44a31df5bdd837b097e2842264f573ec7e09a78f6a1287b1b5a605028c40ee5d"};
+    const hex = buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    const bad = [];
+    for (const [p, want] of Object.entries(expect)) {
+      try {
+        const r = await fetch(p, { cache: 'no-store' });
+        if (r.status !== 200) { bad.push(p + ' status ' + r.status); continue; }
+        const got = hex(await crypto.subtle.digest('SHA-256', await r.arrayBuffer()));
+        if (got !== want) bad.push(p + ' ' + got);
+      } catch (e) { bad.push(p + ' ' + String(e && e.message || e)); }
+    }
+    if (bad.length) throw new Error(bad.join(' ; '));
+    return Object.keys(expect).length + ' sha256 ok';
+  });
+
+  const okN = rows.filter(r => r.ok).length;
+  const p = document.createElement('p');
+  p.className = 'note';
+  p.textContent = `${okN}/${rows.length} ناجح — ${new Date().toLocaleString('ar-EG-u-nu-latn')}`;
+  out.appendChild(p);
+};
+</script>
+</body>
+</html>

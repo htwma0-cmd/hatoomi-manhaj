@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجربة المزامنة — حتومي</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="data:,">
+<style>
+:root{ --tap:46px;
+  --font:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;
+}
+
+/* ===== UI layer v2 — الثيم الداكن (نفس لوحة الصفحات السبع): يتبع النظام، وdata-theme="light" يوقف التتبع ===== */
+
+
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--font)}
+main{max-width:560px;margin:0 auto;padding:20px 16px;display:grid;gap:16px}
+h1,p{margin:0}
+h1{font-size:23px}
+[hidden]{display:none!important}
+label.field{display:grid;gap:4px;font-weight:600}
+input[type=text],textarea{width:100%;min-height:var(--tap);padding:10px 12px;font:inherit;font-weight:400;color:inherit;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:var(--tap);font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--accent);border-radius:12px;
+  background:var(--panel);color:var(--accent)}
+button.primary{background:var(--accent);color:var(--on-accent)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:center;gap:10px;min-height:var(--tap)}
+.check input{width:22px;height:22px;accent-color:var(--accent)}
+.muted{color:var(--muted);font-size:14px}
+.error{color:var(--danger);font-weight:600}
+pre{margin:0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:13px;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:600}
+</style>
+<link rel="stylesheet" href="/ds.css?v=r72">
+<style id="v4-page">/* Hatoomi UI layer v4 — sync-demo.html (2026-12-27) */
+html.ds-v4-sync{--v4-page:1}
+html.ds-v4-sync main{max-width:780px;margin-inline:auto}
+html.ds-v4-sync .btn{min-height:44px;border-radius:12px}
+html.ds-v4-sync .card,html.ds-v4-sync .panel{border-radius:16px}
+html.ds-v4-sync .build-foot{display:block;text-align:center;font-size:12px;line-height:1.6;color:var(--muted);padding:12px 12px 6px;direction:rtl}
+</style>
+<style id="ds-paper">
+/* Written by tools/shell-sync.mjs from tokens.css. Never edit it here.
+   data-theme is the choice made in this page, data-app is what the app around it shows now; without both the system decides */
+html:root:root{
+  --world:#54617D; --world-soft:#EAF0FA; --bg:#F3F6FC; --bg2:#F3F6FC; --panel:#FFFFFF; --panel2:#EAF0FA; --line:#D3DCEC; --line2:#B3C0D6; --line-strong:#74829E; --text:#17233D; --muted:#54617D; --accent:var(--world); --accent2:color-mix(in oklab,var(--world),#17233D 22%); --accent-soft:var(--world-soft); --on-accent:#FFFFFF; --gold:#8D4F00; --danger:#B3261E; --on-danger:#FFFFFF; --danger-soft:color-mix(in srgb,var(--danger) 9%,#FFFFFF); --ok:#086E6A; --on-success:#FFFFFF; --success-soft:#D2EEEB; --warning-soft:#FBE7C6; --info:#3559D8; --info-soft:#DDE5FC; --scrim:rgba(23,35,61,.5); --guide:#c2185b; --shadow:none; --elev-1:none; --elev-2:0 6px 20px rgb(23 35 61/10%); --elev-3:0 18px 50px rgb(23 35 61/16%); --der:#1f55a5; --die:#b02a4c; --das:#7a5600;
+  --panel-2:var(--panel2); --ink:var(--text); --hair:var(--line2); --accent-dark:var(--accent2); --tint:var(--accent-soft); --wash:var(--accent-soft); --select:var(--accent); --focus:var(--accent); --v4-lab:var(--accent); --base:var(--info); --hero:var(--accent); --on-hero:var(--on-accent); --hero-btn:var(--on-accent); --on-hero-btn:var(--accent); --gold2:var(--gold); --gold-soft:var(--warning-soft); --gold-tint:var(--warning-soft); --warn-bg:var(--warning-soft); --hard:var(--gold); --hard-tint:var(--warning-soft); --easy:var(--info); --easy-tint:var(--info-soft); --bad:var(--danger); --bad-soft:var(--danger-soft); --bad-bg:var(--danger-soft); --danger-tint:var(--danger-soft); --ok-soft:var(--success-soft); --ok-bg:var(--success-soft); --shade:var(--scrim); --shadow-sm:var(--elev-1); --sh-1:var(--elev-1); --sh-2:var(--elev-2);
+  --r-sm:8px; --r-md:10px; --r-lg:12px; --r-pill:999px; --r1:8px; --r2:12px; --font-ui:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif; --font-display:'IBM Plex Sans Arabic','Plex AR Fallback',system-ui,Tahoma,sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){html:root:root:not([data-theme="light"],[data-app="light"]){
+  --world:#A3B0CC; --world-soft:#1C2942; --bg:#0D1424; --bg2:#0D1424; --panel:#151F35; --panel2:#1C2942; --line:#2B3A59; --line2:#43557A; --line-strong:#7D8DAE; --text:#EAF0FF; --muted:#A3B0CC; --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%); --on-accent:#0D1424; --gold:#F0B45E; --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#151F35); --ok:#50D6C8; --on-success:#0D1424; --success-soft:#123F44; --warning-soft:#47331A; --info:#8EA7FF; --info-soft:#202F5C; --scrim:rgba(0,0,0,.62); --guide:#ff7eb0; --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --der:#8db8ff; --die:#ff9db4; --das:#e6c069; color-scheme:dark;
+}}
+html:root:root[data-theme="dark"],html:root:root[data-app="dark"]:not([data-theme="light"]){
+  --world:#A3B0CC; --world-soft:#1C2942; --bg:#0D1424; --bg2:#0D1424; --panel:#151F35; --panel2:#1C2942; --line:#2B3A59; --line2:#43557A; --line-strong:#7D8DAE; --text:#EAF0FF; --muted:#A3B0CC; --accent2:color-mix(in oklab,var(--world),#FFFFFF 22%); --on-accent:#0D1424; --gold:#F0B45E; --danger:#FF9A8F; --on-danger:#2A0906; --danger-soft:color-mix(in srgb,var(--danger) 15%,#151F35); --ok:#50D6C8; --on-success:#0D1424; --success-soft:#123F44; --warning-soft:#47331A; --info:#8EA7FF; --info-soft:#202F5C; --scrim:rgba(0,0,0,.62); --guide:#ff7eb0; --elev-2:0 6px 20px rgb(0 0 0/40%); --elev-3:0 18px 50px rgb(0 0 0/50%); --der:#8db8ff; --die:#ff9db4; --das:#e6c069; color-scheme:dark;
+}
+</style>
+</head>
+<body><script>(function(){try{if(!/[?&]dev=1(?:&|$)/.test(location.search)){document.documentElement.innerHTML='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:16px/1.7 system-ui,Tahoma,sans-serif;padding:48px 22px;text-align:center;background:#0b1220;color:#e8eef7"><b>صفحة اختبار داخلية</b><br>مش متاحة للعامة.</body>';}}catch(e){}})();</script>
+<main>
+  <h1>تجربة المزامنة</h1>
+
+  <p id="fileNote" class="error" hidden>هذه الصفحة لا تعمل بالنقر المزدوج، لأن المتصفح يمنع تحميل ملف sync-client.js من القرص. شغّلها من خادم محلي على رابط يبدأ بـ http://localhost</p>
+
+  <div id="app" hidden style="display:grid;gap:16px">
+    <p class="muted">الخادم هنا وهمي، ويحفظ داخل هذا المتصفح فقط.</p>
+    <div>
+      <label class="field">رابط الربط
+        <input id="link" type="text" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="linkHint"></label>
+      <p id="linkHint" class="muted">الجزء الذي بعد علامة # فيه المفتاح السري، ولا يصل إلى الخادم. كل من معه الرابط يستطيع قراءة البيانات.</p>
+    </div>
+    <label class="field">بيانات هذا الجهاز
+      <textarea id="note">ورد اليوم: صفحة 12</textarea></label>
+    <div class="row">
+      <button id="push" class="primary" type="button">رفع</button>
+      <button id="pull" type="button">تنزيل</button>
+    </div>
+    <label class="check"><input id="offline" type="checkbox"> محاكاة انقطاع الاتصال</label>
+    <p id="message" role="status"></p>
+    <p id="status" class="muted"></p>
+    <details><summary>ما المحفوظ على الخادم؟</summary><pre id="server" dir="ltr"></pre></details>
+  </div>
+</main>
+<footer class="build-foot" aria-label="رقم البناء">حتومي</footer>
+
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const SERVER_KEY = 'hatoomi.syncdemo.server';
+const readServer = () => JSON.parse(localStorage.getItem(SERVER_KEY) || '{}');
+
+// Fake server: answers /api/sync/<code> as the contract says, everything else is untouched.
+const NOTHING_SAVED = { version: 0, data: null };
+const realFetch = window.fetch.bind(window);
+window.fetch = async (url, options = {}) => {
+  const match = /^\/api\/sync\/([^/?]+)$/.exec(url);
+  if (!match) return realFetch(url, options);
+  if ($('offline').checked) throw new TypeError('demo: offline');
+  const db = readServer();
+  if (options.method === 'POST') {
+    db[match[1]] = JSON.parse(options.body);
+    localStorage.setItem(SERVER_KEY, JSON.stringify(db));
+    return Response.json({ ok: true });
+  }
+  return Response.json(db[match[1]] || NOTHING_SAVED);
+};
+
+function showStatus(client) {
+  const s = client.getStatus();
+  const last = s.lastSyncAt ? new Date(s.lastSyncAt).toLocaleString('ar-EG') : 'لم تتم بعد';
+  $('status').textContent = 'آخر مزامنة: ' + last +
+    (s.needsChoice ? ' · توجد نسخة أحدث على الخادم، اختر رفع أو تنزيل' : s.pending ? ' · توجد مزامنة في الانتظار' : '');
+  $('push').disabled = $('pull').disabled = s.busy;
+  $('server').textContent = (s.code || '') + '\n' + JSON.stringify(readServer()[s.code] || NOTHING_SAVED, null, 2);
+}
+
+function showMessage(text, isError) {
+  $('message').textContent = text;
+  $('message').className = isError ? 'error' : '';
+}
+
+async function start() {
+  const client = await import('./sync-client.js');
+  $('app').hidden = false;
+  let acting = false; // true while a button's own work runs
+  let wasPending = client.getStatus().pending;
+  window.addEventListener('hatoomi-sync', ({ detail }) => {
+    // The queue is sent in the background, so this event is the only report of it.
+    if (!acting && !detail.busy) {
+      if (detail.lastError) showMessage(detail.lastError.message, true);
+      else if (wasPending && !detail.pending) showMessage('أُرسلت المزامنة التي كانت في الانتظار.');
+    }
+    wasPending = detail.pending;
+    showStatus(client);
+  });
+
+  const run = async action => {
+    acting = true;
+    try {
+      if ($('link').value.trim() !== client.getLink()) {
+        await client.connect($('link').value);
+        $('link').value = client.getLink();
+      }
+      const done = await action();
+      if (done.action === 'pulled') $('note').value = done.state.note;
+      showMessage(done.message);
+    } catch (err) { showMessage(err.message, true); }
+    acting = false;
+  };
+  $('push').onclick = () => run(() => client.push({ note: $('note').value }));
+  $('pull').onclick = () => run(() => client.pull());
+  $('offline').onchange = () => { if (!$('offline').checked) window.dispatchEvent(new Event('online')); };
+
+  // A link from another device arrives after '#'. Take it out of the address bar, then wait
+  // for a button press: connecting to a stranger's link must be the person's own choice.
+  const takeLink = () => {
+    if (!location.hash.startsWith('#sync=')) return;
+    $('link').value = location.href;
+    history.replaceState(null, '', location.pathname + location.search);
+    showMessage('وصل رابط ربط. اضغط تنزيل لجلب بياناته إلى هذا الجهاز.');
+  };
+  $('link').value = client.getLink() || client.createCode().link;
+  showStatus(client);
+  takeLink();
+  window.addEventListener('hashchange', takeLink);
+}
+
+// From file:// the browser refuses to import sync-client.js, so explain instead of failing.
+if (!location.protocol.startsWith('http')) $('fileNote').hidden = false;
+else start();
+</script>
+<script src="/ds.js?v=r72" defer></script>
+<script>(function(){var f=document.querySelector('.build-foot');if(!f)return;var n=null;try{var B=window.HATOOMI_BUILD||(window.parent!==window?window.parent.HATOOMI_BUILD:null);if(B)n=B.build||B.hash;}catch(e){}if(!n){var m=/^v?1\.6\.9\.(\d+)$/.exec(new URLSearchParams(location.search).get('v')||'');if(m)n=m[1];}if(!n)n='__BUILD__';f.textContent='حتومي · بناء '+n;})();</script>
+</body>
+</html>
