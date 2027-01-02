@@ -97,19 +97,31 @@ jobs:
 
 
           mid6=$(sed -n "s/^const MID6_BASE='\([^']*\)'.*/\1/p" "src/$now" | head -1)
+
+
+
+
+
+
+          mid7=$(sed -n "s/^const MID7_BASE='\([^']*\)'.*/\1/p" "src/$now" | head -1)
           [ -n "$base" ] || { echo "::error::no APP_BASE found in src/$now"; exit 1; }
           echo "::notice::APP_BASE=$base"
           # getHtml() reads index.html from APP_BASE only (no chain); without it the site answers 503.
           code=$(curl -sSL -o /dev/null -w '%{http_code}' "$base/index.html" || true)
           echo "gate APP_BASE index.html -> $code"
           [ "$code" = "200" ] || { echo "::error::$base/index.html answered $code; getHtml has no fallback and the site would return 503. Refusing to deploy."; exit 1; }
+          # the served page must announce the same build that /api/version reports
+          appver=$(sed -n "s/^const APP_VER='\([^']*\)'.*/\1/p" "src/$now" | head -1)
+          pagever=$(curl -sSL "$base/index.html" | grep -o "HATOOMI_BUILD = { version: '[^']*'" | head -1 | sed -n "s/.*version: '\([^']*\)'/\1/p")
+          echo "gate version marker: page=$pagever worker=$appver"
+          [ "$pagever" = "$appver" ] || { echo "::error::index.html announces '$pagever' but the worker build is '$appver'; /api/version would report a stale build. Refusing to deploy."; exit 1; }
           # everything else may come from any release already in the worker chain.
           LEGACY_BASE='https://github.com/htwma0-cmd/hatoomi-manhaj/releases/download/v1.6.9/'
           BASE2='https://github.com/htwma0-cmd/hatoomi-manhaj/releases/download/v1.7.0/'
           fail=0
           for f in sw.js german.html english-trainer.html desktop.css paste-fix.js design-lab.html design-lab-images.html design-lab-vector.html design-lab-video.html design-lab-3d.html design-lab-layout.html; do
             ok=0; seen=""
-            for b in "$base" "$old" "$mid" "$mid2" "$mid3" "$mid4" "$mid5" "$mid6" "$LEGACY_BASE" "$BASE2"; do
+            for b in "$base" "$old" "$mid" "$mid2" "$mid3" "$mid4" "$mid5" "$mid6" "$mid7" "$LEGACY_BASE" "$BASE2"; do
               [ -n "$b" ] || continue
               c=$(curl -sSL -o /dev/null -w '%{http_code}' "$b$f" || true); seen="$seen $c"
               [ "$c" = "200" ] && { ok=1; break; }
